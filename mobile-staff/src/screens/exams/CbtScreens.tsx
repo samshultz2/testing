@@ -812,6 +812,50 @@ export function CbtPasswordsScreen({ route }: any) {
 }
 
 /** Who is online on the student portal and app. */
+const ACT_HEAT = ['#eef2ff', '#c7d2fe', '#818cf8', '#4f46e5', '#312e81'];
+
+/** School-wide: students active each day, busy hours, shared devices. */
+function ActInsights({ ins }: { ins: any }) {
+  const [open, setOpen] = useState(false);
+  if (!ins) return null;
+  const tr = ins.trend || {}, hr = ins.hours || {};
+  return (
+    <View style={s.card}>
+      <Pressable onPress={() => setOpen(!open)} style={{ flexDirection: 'row', alignItems: 'center' }} accessibilityRole="button">
+        <View style={{ flex: 1 }}>
+          <Text style={{ fontWeight: '800', color: C.ink }}>Trends and busy hours</Text>
+          <Text style={{ color: C.muted, fontSize: 12.5 }}>About {tr.avg ?? 0} students a day{tr.change > 0.5 ? ' · rising' : tr.change < -0.5 ? ' · falling' : ''}{hr.busiest ? ` · busiest ${hr.busiest}` : ''}{ins.shared?.length ? ` · ${ins.shared.length} shared device${ins.shared.length === 1 ? '' : 's'}` : ''}</Text>
+        </View>
+        <Icon name={open ? 'chevron-up' : 'chevron-down'} size={18} color={C.muted} />
+      </Pressable>
+      {open ? (
+        <>
+          <Text style={{ color: C.slate, fontWeight: '700', marginTop: 10 }}>Students active each day (30 days)</Text>
+          <View style={{ flexDirection: 'row', alignItems: 'flex-end', height: 56, gap: 2, marginVertical: 6 }}>
+            {(tr.days || []).map((x: any, i: number) => {
+              const we = [0, 6].includes(new Date((x.day || '') + 'T00:00:00').getDay());
+              return <View key={i} style={{ flex: 1, height: `${Math.max(x.pct || 0, 3)}%`, borderRadius: 2, backgroundColor: tbg(we ? '#a5b4fc' : C.brand) }} />;
+            })}
+          </View>
+          <Text style={{ color: C.faint, fontSize: 11.5 }}>Lighter bars are weekends. Highest: {tr.peak ?? 0} in a day.</Text>
+          <Text style={{ color: C.slate, fontWeight: '700', marginTop: 12, marginBottom: 6 }}>Busy hours</Text>
+          {(hr.cells || []).map((row: any[], i: number) => (
+            <View key={i} style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 2 }}>
+              <Text style={{ width: 32, fontSize: 11, color: C.muted }}>{['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'][i]}</Text>
+              {row.map((c: any, j: number) => <View key={j} style={{ flex: 1, height: 11, marginRight: 1, borderRadius: 2, backgroundColor: tbg(ACT_HEAT[Math.min(c.lvl || 0, 4)]) }} />)}
+            </View>
+          ))}
+          <Text style={{ color: C.slate, fontWeight: '700', marginTop: 12, marginBottom: 4 }}>Devices used by more than one student</Text>
+          {(ins.shared || []).map((g: any, i: number) => (
+            <Text key={i} style={{ color: C.slate, fontSize: 13, marginBottom: 3 }}><Text style={{ fontWeight: '700', color: C.ink }}>{g.label || 'A device'}</Text> · {(g.students || []).map((x: any) => x[1]).join(', ')}</Text>
+          ))}
+          {!ins.shared?.length ? <Text style={{ color: C.muted, fontSize: 13 }}>None. Each device is used by one student.</Text> : null}
+        </>
+      ) : null}
+    </View>
+  );
+}
+
 export function CbtActivityScreen({ navigation, route }: any) {
   const p = useSite(route.params?.url || B + '/activity');
   const d = p.data;
@@ -824,7 +868,16 @@ export function CbtActivityScreen({ navigation, route }: any) {
         <>
           <Head title="Student activity" sub="Who is using the student portal and app" />
           <Tiles hero items={[{ label: 'Online now', value: st.online, tone: 'good' }, { label: 'Active today', value: st.today }, { label: 'Never signed in', value: st.never, tone: st.never ? 'mid' : 'good' }]} />
-          <Seg value={d.show} onChange={(v) => p.go({ show: v, page: 1 })} options={[{ value: 'online', label: 'Online' }, { value: 'all', label: 'Everyone' }, { value: 'inactive', label: 'Inactive 7d+' }]} />
+          <Tiles items={[{ label: 'In a test now', value: st.tests ?? 0 }, { label: 'Time today', value: (st.minutes_today || 0) >= 60 ? `${Math.floor(st.minutes_today / 60)}h ${st.minutes_today % 60}m` : `${st.minutes_today || 0} min` }, { label: 'Sign-in alerts', value: st.alerts ?? 0, tone: st.alerts ? 'mid' : 'good' }]} />
+          <ActInsights ins={d.insights} />
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginBottom: 10 }} contentContainerStyle={{ gap: 6 }}>
+            {([['online', 'Online', st.online], ['all', 'Everyone'], ['inactive', 'Inactive', (st.idle || 0) + (st.never || 0)], ['tests', 'In a test', st.tests], ['alerts', 'Sign-in alerts', st.alerts], ['progress', 'Progress']] as any[]).map(([v, label, n]) => (
+              <Pressable key={v} onPress={() => p.go({ show: v, page: 1 })} style={{ paddingHorizontal: 13, paddingVertical: 8, borderRadius: 18, borderWidth: 1, borderColor: tbd(d.show === v ? C.brand : '#e2e8f0'), backgroundColor: tbg(d.show === v ? '#eef2ff' : 'transparent') }}>
+                <Text style={{ color: d.show === v ? C.brand : C.slate, fontWeight: '700', fontSize: 13 }}>{label}{n != null ? ` ${n}` : ''}</Text>
+              </Pressable>
+            ))}
+          </ScrollView>
+          {d.progress_note ? <Text style={{ color: C.muted, marginBottom: 8 }}>{d.progress_note}</Text> : null}
           <View style={{ flexDirection: 'row', gap: 8 }}>
             <Select style={{ flex: 1 }} value={d.class_id ?? ''} blank="All classes" options={(d.classes || []).map((c: any) => ({ value: c.id, label: c.name }))} onChange={(v) => p.go({ class_id: v, page: 1 })} />
             <Select style={{ flex: 1 }} value={d.arm_id ?? ''} blank="All arms" options={(d.arms || []).map((c: any) => ({ value: c.id, label: c.name }))} onChange={(v) => p.go({ arm_id: v, page: 1 })} />
@@ -835,7 +888,20 @@ export function CbtActivityScreen({ navigation, route }: any) {
               <View style={{ width: 10, height: 10, borderRadius: 5, marginRight: 10, backgroundColor: tbg(r.online ? C.good : C.faint) }} />
               <View style={{ flex: 1 }}>
                 <Text style={{ fontWeight: '600', color: C.ink }}>{r.name}</Text>
-                <Text style={{ color: C.muted, fontSize: 12.5 }} numberOfLines={2}>{r.where || r.class_name || ''}{r.online ? ` · ${r.activity || 'online'}` : r.last_seen_ago ? ` · seen ${r.last_seen_ago}` : ' · never signed in'}{r.device ? ` · ${r.device}` : ''}</Text>
+                {d.show === 'progress' ? (
+                  <Text style={{ color: C.muted, fontSize: 12.5 }} numberOfLines={2}>{r.perf?.level != null
+                    ? `Level ${r.perf.level}%${r.perf.change != null ? ` · ${r.perf.change > 0 ? 'up' : r.perf.change < 0 ? 'down' : 'no change'}${r.perf.change ? ` ${r.perf.change > 0 ? '+' : ''}${r.perf.change}` : ''}` : ''}` + ((r.perf_subjects || []).length ? ' · ' + r.perf_subjects.slice(0, 4).map((x: any) => `${x.name} ${x.level != null ? x.level + '%' : '—'}${x.direction === 'improving' ? ' ↑' : x.direction === 'declining' ? ' ↓' : ''}`).join(' · ') : '')
+                    : 'No practice, mocks or results yet'}</Text>
+                ) : (
+                  <Text style={{ color: C.muted, fontSize: 12.5 }} numberOfLines={2}>{r.where || r.class_name || ''}{r.online ? ` · ${r.activity || 'online'}${r.idle ? ' (idle)' : ''}` : r.last_seen_ago ? ` · seen ${r.last_seen_ago}` : ' · never signed in'}{r.online && r.today_minutes ? ` · ${r.today_minutes} min today` : ''}{r.device ? ` · ${r.device}` : ''}</Text>
+                )}
+                {r.failed || r.new_device || r.shared ? (
+                  <View style={{ flexDirection: 'row', gap: 5, marginTop: 4, flexWrap: 'wrap' }}>
+                    {r.failed ? <Badge text={`${r.failed} wrong password${r.failed > 1 ? 's' : ''}`} tint="rose" /> : null}
+                    {r.new_device ? <Badge text="new device" tint="amber" /> : null}
+                    {r.shared ? <Badge text="shared device" tint="amber" /> : null}
+                  </View>
+                ) : null}
               </View>
               {r.week ? <Badge text={`${r.week} this week`} tint="slate" /> : null}
             </Pressable>

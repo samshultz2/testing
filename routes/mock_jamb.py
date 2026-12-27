@@ -5433,7 +5433,13 @@ def study_admin():
     except Exception:
         db.session.rollback()
         rep_job = None
-    return render_template('mock_jamb/study_admin.html', works=works, rep_subjects=rep_subjects, rep_job=rep_job, done=done, sizes=sizes,
+    try:
+        from models import QuestionTemplate
+        variants_waiting = QuestionTemplate.query.filter(QuestionTemplate.status == 'pending').count()
+    except Exception:
+        db.session.rollback()
+        variants_waiting = 0
+    return render_template('mock_jamb/study_admin.html', variants_waiting=variants_waiting, works=works, rep_subjects=rep_subjects, rep_job=rep_job, done=done, sizes=sizes,
                            classes=classes, arms=[a for a in arms if not getattr(a, 'is_default', False)],
                            cls_names=cls_names, arm_names=arm_names,
                            subjects=_study_subject_topics(), work_sizes=study_work.WORK_SIZES,

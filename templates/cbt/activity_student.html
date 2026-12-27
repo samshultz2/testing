@@ -124,7 +124,7 @@
     <section class="as-card"><h2>Signed in now <small>{{ sessions|length }}</small></h2>
       {% for t in sessions %}
       <div class="as-dev"><b>{{ t.device or ('Phone app' if t.kind == 'student' else 'Website') }}</b>
-        <small>{{ 'App' if t.kind == 'student' else 'Kept signed in on the website' }} · since {{ t.created_at.strftime('%d %b %Y') if t.created_at else '—' }} · last used {{ ago(t.last_used_at)|lower }}</small></div>
+        <small>{{ 'App' if t.kind == 'student' else 'Kept signed in on the website' }} · since {{ t.created_at.strftime('%d %b %Y') if t.created_at else '—' }} · last used {{ ago(t.last_used_at)|lower if t.last_used_at else 'not yet' }}</small></div>
       {% else %}<p class="muted" style="margin:0;font-size:.85rem">Not signed in on the app, or kept signed in on a browser.</p>{% endfor %}
       {% if can_sign_out and sessions %}
       <form method="post" action="{{ url_for('cbt.student_sign_out_everywhere', student_id=st.id) }}" style="margin-top:.6rem"

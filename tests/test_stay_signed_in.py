@@ -112,3 +112,37 @@ def test_staff_sign_out_of_every_device(app, client, kid, auth_client):
     finally:
         with app.app_context():
             ApiToken.query.filter_by(student_id=stid).delete(); db.session.commit()
+
+
+def test_staff_app_gets_the_tracking_without_secrets(app, client):
+    """The staff app's Student activity screens get performance, time, busy
+    hours, devices and sign-ins (no keys or password marks) and can sign a
+    student out of every device."""
+    from tests.test_api_v1_staff import school as _school_fixture, _sign_in, _h as _sh  # noqa: F401
+    import inspect
+    gen = inspect.unwrap(_school_fixture)(app)
+    sc = next(gen)
+    try:
+        stid = sc['kid']
+        with app.app_context():
+            st = db.session.get(Student, stid)
+            st.set_portal_password('pw-qqqqqq'); db.session.commit()
+            code = st.student_id
+        stok = client.post('/api/v1/auth/login', json={'student_id': code, 'password': 'pw-qqqqqq'}).get_json()['token']
+        tok = _sign_in(client, 'sapp_admin')
+        d = client.get('/api/v1/staff/site/cbt/activity/%d' % stid, headers=_sh(tok)).get_json()
+        for k in ('perf', 'spent', 'hours', 'devices', 'failed', 'sessions', 'can_sign_out'):
+            assert k in d, k
+        assert d['can_sign_out'] is True and len(d['sessions']) == 1
+        assert set(d['sessions'][0]) == {'kind', 'device', 'created_at', 'last_used_at'}
+        raw = client.get('/api/v1/staff/site/cbt/activity/%d' % stid, headers=_sh(tok)).get_data(as_text=True)
+        assert 'pw_mark' not in raw and 'token_hash' not in raw and stok not in raw
+        lst = client.get('/api/v1/staff/site/cbt/activity?show=progress', headers=_sh(tok)).get_json()
+        assert 'insights' in lst and 'stats' in lst and 'alerts' in lst['stats']
+        r = client.post('/api/v1/staff/site/cbt/activity/%d/sign-out' % stid, headers=_sh(tok), data={})
+        assert r.status_code < 400, r.get_data(as_text=True)[:300]
+        assert client.get('/api/v1/me', headers=_h(stok)).status_code == 401
+    finally:
+        with app.app_context():
+            ApiToken.query.filter_by(student_id=sc['kid']).delete(); db.session.commit()
+        next(gen, None)

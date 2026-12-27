@@ -527,9 +527,145 @@ export function CbtFillFromJambScreen({ navigation, route }: any) {
 const KIND: Record<string, [IconName, string]> = { login: ['log-in-outline', '#0369a1'], cbt: ['desktop-outline', '#4f46e5'], mock: ['document-text-outline', '#7c3aed'], study: ['book-outline', '#15803d'] };
 
 /** One student's portal activity over the last week, month or quarter. */
+const DIR: Record<string, [string, string]> = { improving: ['Going up', '#15803d'], declining: ['Going down', '#b91c1c'], steady: ['Steady', '#475569'], new: ['Not enough yet', '#94a3b8'] };
+const WD = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+const HEAT = ['#eef2ff', '#c7d2fe', '#818cf8', '#4f46e5', '#312e81'];
+
+function ago(iso?: string) {
+  if (!iso) return 'not yet';
+  const t = new Date(iso.length > 19 ? iso : iso + (iso.includes('T') ? '' : 'T00:00:00'));
+  const m = Math.round((Date.now() - +t) / 60000);
+  if (isNaN(m)) return iso.slice(0, 10);
+  if (m < 2) return 'just now';
+  if (m < 60) return `${m} min ago`;
+  if (m < 1440) return `${Math.round(m / 60)} h ago`;
+  const dd = Math.round(m / 1440);
+  return dd < 45 ? `${dd} day${dd === 1 ? '' : 's'} ago` : t.toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
+}
+
+/** Performance by subject: level, direction, weekly practice bars, weakest topics. */
+function ActPerformance({ perf }: { perf: any }) {
+  if (!perf?.subjects?.length) return null;
+  const o = perf.overall || {};
+  const sub = [o.level != null ? `Average ${o.level}%` : '', o.change != null ? `${o.change > 0 ? 'up' : o.change < 0 ? 'down' : 'no change'}${o.change ? ` ${o.change > 0 ? '+' : ''}${o.change}` : ''} · ${o.improving || 0} going up, ${o.declining || 0} going down` : ''].filter(Boolean).join(' · ');
+  return (
+    <View style={s.card}>
+      <Text style={{ fontWeight: '800', color: C.ink, fontSize: 15 }}>Performance by subject</Text>
+      {sub ? <Text style={{ color: C.muted, fontSize: 12.5, marginBottom: 6 }}>{sub}</Text> : null}
+      {perf.subjects.map((x: any, i: number) => {
+        const dr = DIR[x.direction] || DIR.new;
+        const bits = [
+          ...(x.changes || []).map(([c, w]: any) => `${w} ${c > 0 ? '+' : ''}${c}`),
+          x.mocks?.length ? 'mocks: ' + x.mocks.slice(-4).map((m: any) => m[1] + '%').join(', ') : '',
+          x.terms?.length ? 'terms: ' + x.terms.slice(-3).map((m: any) => m[1]).join(', ') : '',
+        ].filter(Boolean).join(' · ');
+        return (
+          <View key={i} style={{ paddingVertical: 9, borderTopWidth: i ? 1 : 0, borderColor: tbd('#e2e8f0') }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+              <Text style={{ flex: 1, fontWeight: '700', color: C.ink }}>{x.name}</Text>
+              <Text style={{ fontWeight: '800', color: C.ink, marginRight: 8 }}>{x.level != null ? `${x.level}%` : '—'}</Text>
+              <Text style={{ fontSize: 12, fontWeight: '700', color: tfg(dr[1]) }}>{dr[0]}</Text>
+            </View>
+            {x.study?.weekly?.length ? (
+              <View style={{ flexDirection: 'row', alignItems: 'flex-end', height: 26, gap: 3, marginTop: 5 }} accessibilityLabel="Practice accuracy each week, last 8 weeks">
+                {x.study.weekly.map((v: any, j: number) => (
+                  <View key={j} style={{ flex: 1, height: `${v == null ? 6 : Math.max(v, 6)}%`, borderRadius: 2, backgroundColor: tbg(v == null ? '#e2e8f0' : dr[1]) }} />
+                ))}
+              </View>
+            ) : null}
+            {bits ? <Text style={{ color: C.muted, fontSize: 12, marginTop: 4 }}>{bits}</Text> : null}
+            {x.weak?.length ? <Text style={{ color: C.slate, fontSize: 12, marginTop: 2 }}>Weakest: {x.weak.map((t: any) => `${t.topic} (${t.accuracy}%)`).join(', ')}</Text> : null}
+          </View>
+        );
+      })}
+      <Text style={{ color: C.faint, fontSize: 11.5, marginTop: 6 }}>Level: practice in the last 4 weeks, else the latest mock or test. Bars: practice accuracy each of the last 8 weeks.</Text>
+    </View>
+  );
+}
+
+/** Time on the portal, busy hours, signed-in devices and all devices. */
+function ActUsage({ d, onSignOut, busy }: { d: any; onSignOut: () => void; busy: boolean }) {
+  const sp = d.spent || {}, hr = d.hours || {};
+  return (
+    <>
+      {d.perf?.needs_work?.length ? (
+        <View style={s.card}>
+          <Text style={{ fontWeight: '800', color: C.ink, fontSize: 15, marginBottom: 4 }}>What needs work</Text>
+          {d.perf.needs_work.slice(0, 10).map(([kind, text]: any, i: number) => (
+            <View key={i} style={{ flexDirection: 'row', marginTop: 4 }}>
+              <Icon name={kind === 'down' || kind === 'low' ? 'trending-down-outline' : kind === 'memorised' ? 'repeat-outline' : kind === 'stale' ? 'time-outline' : 'arrow-forward-circle-outline'} size={17} color={tfg(kind === 'down' || kind === 'low' ? '#b91c1c' : kind === 'memorised' || kind === 'stale' ? '#b45309' : C.brand)} style={{ marginRight: 8, marginTop: 1 }} />
+              <Text style={{ flex: 1, color: C.slate, lineHeight: 19 }}>{text}</Text>
+            </View>
+          ))}
+        </View>
+      ) : null}
+      <View style={s.card}>
+        <Text style={{ fontWeight: '800', color: C.ink, fontSize: 15 }}>Time on the portal</Text>
+        <Text style={{ color: C.muted, fontSize: 12.5 }}>{sp.total || 0} min in {d.days} days{sp.app || sp.web ? ` · app ${sp.app || 0}, website ${sp.web || 0}` : ''}</Text>
+        <View style={{ flexDirection: 'row', alignItems: 'flex-end', height: 54, gap: 2, marginVertical: 8 }} accessibilityLabel="Minutes on the portal each day">
+          {(sp.days || []).map((x: any, i: number) => <View key={i} style={{ flex: 1, height: `${Math.max(x.pct || 0, 3)}%`, borderRadius: 2, backgroundColor: tbg(x.minutes ? C.brand : '#e2e8f0') }} />)}
+        </View>
+        {(sp.areas || []).map(([k, m]: any) => (
+          <View key={k} style={{ flexDirection: 'row', paddingVertical: 2 }}><Text style={{ flex: 1, color: C.slate }}>{k}</Text><Text style={{ fontWeight: '700', color: C.ink }}>{m} min</Text></View>
+        ))}
+        {sp.top?.length ? <Text style={{ color: C.muted, fontSize: 12, marginTop: 4 }}>Most time on: {sp.top.slice(0, 4).map(([k, m]: any) => `${k} (${m} min)`).join(', ')}</Text> : null}
+      </View>
+      <View style={s.card}>
+        <Text style={{ fontWeight: '800', color: C.ink, fontSize: 15 }}>When they use the portal</Text>
+        <Text style={{ color: C.muted, fontSize: 12.5, marginBottom: 6 }}>{hr.busiest ? `Busiest ${hr.busiest}` : 'No history yet'}</Text>
+        {(hr.cells || []).map((row: any[], i: number) => (
+          <View key={i} style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 2 }}>
+            <Text style={{ width: 32, fontSize: 11, color: C.muted }}>{WD[i]}</Text>
+            {row.map((c: any, j: number) => <View key={j} style={{ flex: 1, height: 11, marginRight: 1, borderRadius: 2, backgroundColor: tbg(HEAT[Math.min(c.lvl || 0, 4)]) }} />)}
+          </View>
+        ))}
+        <View style={{ flexDirection: 'row', marginLeft: 32 }}>{['0', '6', '12', '18'].map((h) => <Text key={h} style={{ flex: 1, fontSize: 10.5, color: C.faint }}>{h}:00</Text>)}</View>
+      </View>
+      <View style={s.card}>
+        <Text style={{ fontWeight: '800', color: C.ink, fontSize: 15, marginBottom: 4 }}>Signed in now ({(d.sessions || []).length})</Text>
+        {(d.sessions || []).map((t: any, i: number) => (
+          <View key={i} style={{ paddingVertical: 5 }}>
+            <Text style={{ fontWeight: '700', color: C.ink }}>{t.device || (t.kind === 'student' ? 'Phone app' : 'Website')}</Text>
+            <Text style={{ color: C.muted, fontSize: 12.5 }}>{t.kind === 'student' ? 'App' : 'Kept signed in on the website'} · since {(t.created_at || '').slice(0, 10) || '—'} · last used {ago(t.last_used_at)}</Text>
+          </View>
+        ))}
+        {!d.sessions?.length ? <Text style={{ color: C.muted, fontSize: 13 }}>Not signed in on the app, or kept signed in on a browser.</Text> : null}
+        {d.can_sign_out && d.sessions?.length ? (
+          <>
+            <Button title="Sign out of every device" icon="power-outline" kind="ghost" busy={busy} onPress={onSignOut} style={{ marginTop: 8 }} />
+            <Text style={{ color: C.faint, fontSize: 11.5, marginTop: 4 }}>For a lost or stolen phone. Changing their portal password does the same.</Text>
+          </>
+        ) : null}
+      </View>
+      <View style={s.card}>
+        <Text style={{ fontWeight: '800', color: C.ink, fontSize: 15, marginBottom: 4 }}>Devices ({(d.devices || []).length})</Text>
+        {(d.devices || []).map((x: any, i: number) => (
+          <View key={i} style={{ paddingVertical: 5 }}>
+            <Text style={{ fontWeight: '700', color: C.ink }}>{x.label}</Text>
+            <Text style={{ color: C.muted, fontSize: 12.5 }}>First {ago(x.first)} · last {ago(x.last)} · {x.logins} sign-in{x.logins === 1 ? '' : 's'}</Text>
+            {x.others?.length ? <Text style={{ color: tfg('#b45309'), fontSize: 12.5 }}>Also used by {x.others.join(', ')}</Text> : null}
+          </View>
+        ))}
+        {!d.devices?.length ? <Text style={{ color: C.muted, fontSize: 13 }}>Recorded from the next sign-in.</Text> : null}
+      </View>
+    </>
+  );
+}
+
 export function CbtStudentActivityScreen({ route }: any) {
   const p = useSite(route.params?.url);
   const d = p.data;
+  const { notify, banner } = useNotice();
+  const [busy, setBusy] = useState(false);
+  const signOut = async () => {
+    if (!(await confirm(`Sign ${d.st?.name || 'this student'} out of every device?`, 'Every phone and browser they are signed in on. They will need their password to sign in again.', 'Sign out'))) return;
+    setBusy(true);
+    const r = await act(`${B}/activity/${d.st?.id}/sign-out`);
+    setBusy(false);
+    if (!r.ok) return notify('error', r.error);
+    notify('success', 'Signed out of every device.');
+    p.refresh();
+  };
   const time = (iso: string) => (iso || '').slice(11, 16);
   const day = (iso: string) => { const x = new Date(iso + 'T00:00:00'); return isNaN(+x) ? iso : x.toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' }); };
   return (
@@ -539,12 +675,17 @@ export function CbtStudentActivityScreen({ route }: any) {
         <View style={[s.card, { flexDirection: 'row', alignItems: 'center' }]}>
           <View style={{ width: 10, height: 10, borderRadius: 5, marginRight: 10, backgroundColor: tbg(d.online ? C.good : C.faint) }} />
           <View style={{ flex: 1 }}>
-            <Text style={{ fontWeight: '700', color: C.ink }}>{d.online ? `Online: ${d.pres?.activity || 'on the portal'}` : 'Not online'}</Text>
+            <Text style={{ fontWeight: '700', color: C.ink }}>{d.online ? `Online: ${d.pres?.activity || 'on the portal'}${d.idle ? ' (idle)' : ''}` : 'Not online'}</Text>
             <Text style={{ color: C.muted, fontSize: 13 }}>{d.last_login?.[0] ? `Last sign-in ${d.last_login[0].slice(0, 16).replace('T', ' ')}${d.last_login[1] ? ` · ${d.last_login[1]}` : ''}` : 'Never signed in'}</Text>
           </View>
         </View>
         <Seg value={d.days} onChange={(v) => p.go({ days: v })} options={[{ value: 7, label: '7 days' }, { value: 30, label: '30 days' }, { value: 90, label: '90 days' }]} />
+        {banner}
         <Tiles hero items={[{ label: 'Days active', value: d.days_active }, { label: 'Sign-ins', value: d.n_logins }, { label: 'Practice answers', value: d.n_answers }]} />
+        <Tiles items={[{ label: 'Minutes today', value: d.spent?.today ?? 0 }, { label: 'Daily average', value: `${d.spent?.average ?? 0} min` }, { label: 'Wrong passwords', value: d.failed ?? 0 }]} />
+        <ActPerformance perf={d.perf} />
+        <ActUsage d={d} onSignOut={signOut} busy={busy} />
+        <Text style={{ color: C.ink, fontWeight: '800', fontSize: 15, marginTop: 6, marginBottom: 2 }}>What they did</Text>
         {(d.groups || []).map(([date, evs]: any) => (
           <View key={date} style={{ marginBottom: 6 }}>
             <Text style={{ color: C.slate, fontWeight: '700', marginBottom: 6, marginTop: 4 }}>{day(date)}</Text>

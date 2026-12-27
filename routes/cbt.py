@@ -1838,7 +1838,8 @@ def student_activity_detail(student_id):
                            last_login=logins, groups=groups, days=days, n_logins=n_logins, n_answers=n_answers,
                            days_active=days_active, ago=sa.ago, today=now.date(), perf=perf, spent=spent,
                            hours=hours, devices=sdev.for_student(st.id), failed=failed,
-                           sessions=__import__('utils.student_remember', fromlist=['x']).signed_in(st.id),
+                           sessions=[{'kind': t.kind, 'device': t.device, 'created_at': t.created_at, 'last_used_at': t.last_used_at}
+                                     for t in __import__('utils.student_remember', fromlist=['x']).signed_in(st.id)],
                            can_sign_out=_can_manage_portal())
 
 

@@ -45,9 +45,16 @@
 <div class="rs bx">
   {% call bx_head('fa-book-open-reader', 'Study area', 'What students do on their study page — set work for a class and follow who finished') %}
     <a href="{{ url_for('mock_jamb.study_notes_admin') }}" class="rs-btn ghost"><i class="fas fa-book-open" aria-hidden="true"></i><span class="rs-hide-sm">Topic notes</span></a>
-    <a href="{{ url_for('mock_jamb.study_variants_admin') }}" class="rs-btn ghost"><i class="fas fa-shuffle" aria-hidden="true"></i><span class="rs-hide-sm">New numbers</span></a>
+    <a href="{{ url_for('mock_jamb.study_variants_admin') }}" class="rs-btn ghost"><i class="fas fa-shuffle" aria-hidden="true"></i><span>New numbers{% if variants_waiting %} ({{ variants_waiting }}){% endif %}</span></a>
     <a href="{{ url_for('mock_jamb.bank_reports') }}" class="rs-btn ghost"><i class="fas fa-flag" aria-hidden="true"></i><span class="rs-hide-sm">Question reports{% if reports_open %} ({{ reports_open }}){% endif %}</span></a>
   {% endcall %}
+  {% if variants_waiting %}
+  <div class="rs-alert info" style="display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;margin-bottom:1rem">
+    <i class="fas fa-shuffle" aria-hidden="true"></i>
+    <span style="flex:1;min-width:14rem"><b>{{ variants_waiting }} question{{ 's' if variants_waiting != 1 }} waiting for you to approve new numbers.</b> Check each example (the bold option should be the right answer). Students only get new numbers after you approve.</span>
+    <a class="rs-btn" href="{{ url_for('mock_jamb.study_variants_admin', show='pending') }}"><i class="fas fa-check" aria-hidden="true"></i> Review and approve</a>
+  </div>
+  {% endif %}
   <div class="no-print">{{ mj_nav('study') }}</div>
 
   <div class="rs-tiles bx-tiles">
