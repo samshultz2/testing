@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Image, Linking, Platform, Pressable, ScrollView, Share, View } from 'react-native';
 import * as DocumentPicker from 'expo-document-picker';
 import * as Clipboard from 'expo-clipboard';
@@ -1078,6 +1078,55 @@ export function StudyVariantsScreen({ navigation, route }: any) {
 /** One question's new-numbers template, kept simple: the bank question, what
  *  students see, which numbers change, Approve / Switch off. The formula form
  *  is folded away, with Preview (nothing saved) before Save. */
+// Drawn outside the screen so typing in the formula boxes never rebuilds (and
+// re-measures) the maths drawings: that made the page jump on every letter.
+const VExampleList = React.memo(({ items }: { items: any[] }) => canDrawMaths() ? <MathList items={items} /> : (
+  <>{items.map((v: any) => (
+    <View key={v.id} style={s.card}><Text style={{ color: C.ink, lineHeight: 20 }}>{v.num ? `${v.num}. ` : ''}{v.html}</Text>
+      {v.options.map((o: any) => <Text key={o.L} style={{ color: o.ok ? C.good : C.slate, fontWeight: o.ok ? '700' : '400', marginTop: 3 }}>{o.L}. {o.html}{o.ok ? '  ✓' : ''}</Text>)}</View>
+  ))}</>
+));
+const VNumbers = React.memo(({ n }: { n: any }) => (
+  <View style={[s.card, { flexDirection: 'row', gap: 12 }]}>
+    {[['changes', 'Change in each example'], ['fixed', 'Stay as they are']].map(([k, label]) => (
+      <View key={k} style={{ flex: 1 }}>
+        <Text style={{ color: C.ink, fontWeight: '800', fontSize: 13, marginBottom: 4 }}>{label}</Text>
+        {(n?.[k] || []).length ? (n[k] as any[]).map((x: any, i: number) => <Text key={i} style={{ color: C.slate, fontSize: 13, lineHeight: 19 }}>• {x.text}</Text>)
+          : <Text style={{ color: C.muted, fontSize: 13 }}>Nothing</Text>}
+      </View>
+    ))}
+  </View>
+));
+const toVItems = (vs: any[], meta: string) => (vs || []).map((v: any, i: number) => ({
+  id: i + 1, num: String(i + 1), html: v.text, meta,
+  options: (v.options || []).map(([L, t]: any) => ({ L, html: t, ok: L === v.correct })),
+}));
+
+/** The formula boxes keep what's typed to themselves: only this part redraws. */
+function VFormulaForm({ init, printed, busy, onPreview, onSave, onAuto }: any) {
+  const [f, setF] = useState(init);
+  return (
+    <View style={s.card}>
+      {printed?.length ? (
+        <View style={{ backgroundColor: tbg('#f1f5f9'), borderRadius: 10, padding: 10, marginBottom: 8 }}>
+          <Text style={{ color: C.ink, fontWeight: '800', fontSize: 13 }}>Numbers in the question</Text>
+          <Text selectable style={{ color: C.brand, fontWeight: '700', marginVertical: 3 }}>{printed.join('    ')}</Text>
+          <Text style={{ color: C.muted, fontSize: 12, lineHeight: 17 }}>Givens must use these as written (or 0 for "from rest", or a constant the question states). Never a value you worked out: put that working inside the formula.</Text>
+        </View>
+      ) : null}
+      <Text style={{ color: C.slate, fontSize: 12.5, lineHeight: 18, marginBottom: 6 }}>Or write it yourself: the formula, the given values (one per line) and what to find, in LaTeX without \( \), e.g. \frac{'{'}v - u{'}'}{'{'}t{'}'}. Preview first; nothing is saved until you tap Save.</Text>
+      <Field label="Formula" value={f.formula} onChangeText={(v) => setF((x: any) => ({ ...x, formula: v }))} placeholder="a = \frac{v - u}{t}" autoCapitalize="none" autoCorrect={false} />
+      <Field label="Given (one per line)" value={f.givens} onChangeText={(v) => setF((x: any) => ({ ...x, givens: v }))} placeholder="u = 10\ \text{m/s}" multiline autoCapitalize="none" autoCorrect={false} />
+      <Field label="Find" value={f.find} onChangeText={(v) => setF((x: any) => ({ ...x, find: v }))} placeholder="a" autoCapitalize="none" autoCorrect={false} />
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+        <Button title="Preview" icon="eye-outline" kind="soft" onPress={() => onPreview(f)} />
+        <Button title="Save" icon="checkmark" busy={busy === 'save'} onPress={() => onSave(f)} />
+        <Button title="Read from worked solution" icon="refresh" kind="ghost" busy={busy === 'auto'} onPress={onAuto} />
+      </View>
+    </View>
+  );
+}
+
 export function StudyVariantEditScreen({ navigation, route }: any) {
   const p = useSite(route.params?.url);
   const d = p.data;
@@ -1085,9 +1134,7 @@ export function StudyVariantEditScreen({ navigation, route }: any) {
   const [busy, setBusy] = useState('');
   const [copied, setCopied] = useState(false);
   const [fixOpen, setFixOpen] = useState(false);
-  const [f, setF] = useState<{ formula: string; givens: string; find: string } | null>(null);
   useRefocus(navigation, p.refresh);       // back from editing it in the question bank: show the rebuilt examples
-  useEffect(() => { if (d?.form) setF({ formula: d.form.formula || '', givens: d.form.givens || '', find: d.form.find || '' }); }, [d?.form?.formula, d?.form?.givens, d?.form?.find]);
   useEffect(() => { if (d?.preview || (d && !(d.samples || []).length)) setFixOpen(true); }, [d]);
   const clearPreview = { preview: '', formula: '', givens: '', find: '' };
   const run = async (action: string, extra: Record<string, any> = {}, okText = 'Done.') => {
@@ -1095,46 +1142,41 @@ export function StudyVariantEditScreen({ navigation, route }: any) {
     const r = await act(route.params?.url, { action, ...extra });
     setBusy('');
     if (!r.ok) return notify('error', r.error);
+    if (r.notes?.length) return notify('error', r.notes.join(' '));
     notify('success', okText);
     if (action === 'save' || action === 'auto') { setFixOpen(false); p.go(clearPreview); } else p.refresh();
   };
-  const toItems = (vs: any[], meta: string) => (vs || []).map((v: any, i: number) => ({
-    id: i + 1, num: String(i + 1), html: v.text, meta,
-    options: (v.options || []).map(([L, t]: any) => ({ L, html: t, ok: L === v.correct })),
-  }));
-  const ExampleList = ({ items }: { items: any[] }) => canDrawMaths() ? <MathList items={items} /> : (
-    <>{items.map((v: any) => (
-      <View key={v.id} style={s.card}><Text style={{ color: C.ink, lineHeight: 20 }}>{v.num ? `${v.num}. ` : ''}{v.html}</Text>
-        {v.options.map((o: any) => <Text key={o.L} style={{ color: o.ok ? C.good : C.slate, fontWeight: o.ok ? '700' : '400', marginTop: 3 }}>{o.L}. {o.html}{o.ok ? '  ✓' : ''}</Text>)}</View>
-    ))}</>
-  );
-  const Numbers = ({ n }: { n: any }) => (
-    <View style={[s.card, { flexDirection: 'row', gap: 12 }]}>
-      {[['changes', 'Change in each example'], ['fixed', 'Stay as they are']].map(([k, label]) => (
-        <View key={k} style={{ flex: 1 }}>
-          <Text style={{ color: C.ink, fontWeight: '800', fontSize: 13, marginBottom: 4 }}>{label}</Text>
-          {(n?.[k] || []).length ? (n[k] as any[]).map((x: any, i: number) => <Text key={i} style={{ color: C.slate, fontSize: 13, lineHeight: 19 }}>• {x.text}</Text>)
-            : <Text style={{ color: C.muted, fontSize: 13 }}>Nothing</Text>}
-        </View>
-      ))}
-    </View>
-  );
+  const suggest = async () => {
+    setBusy('suggest');
+    const r = await act(route.params?.url, { action: 'suggest' });
+    setBusy('');
+    if (!r.ok) return notify('error', r.error);
+    if (!r.suggested || !r.form) return notify('error', (r.notes || []).join(' ') || "Couldn't work out a formula for this question.");
+    setFixOpen(true);
+    notify('success', 'Worked out for you. Check the examples in the Preview, then tap Save.');
+    p.go({ preview: '1', formula: r.form.formula, givens: r.form.givens, find: r.form.find });
+  };
+  const q = d?.q || {};
+  const bank = useMemo(() => d ? [{
+    id: 0, num: '', html: q.question_text || '', meta: 'The question as it is in the bank',
+    options: (d.q_options || []).map(([L, t]: any) => ({ L, html: t, ok: L === String(q.correct_option || '').toUpperCase() })),
+  }] : [], [d]);
+  const sampleItems = useMemo(() => toVItems(d?.samples, 'Example with new numbers · green is the right answer'), [d]);
+  const previewItems = useMemo(() => toVItems(d?.preview?.samples, 'Preview example · green is the right answer'), [d]);
+  const formulaItems = useMemo(() => d?.formula_html ? [{ id: 0, num: '', html: 'Formula used: ' + d.formula_html, options: [] }] : [], [d]);
+  const formInit = d?.form ? { formula: d.form.formula || '', givens: d.form.givens || '', find: d.form.find || '' } : null;
   return (
     <PageView p={p}>{() => {
-      const q = d.q || {}, row = d.row;
+      const row = d.row;
       const status = row?.status;
       const pv = d.preview;
-      const bank = [{
-        id: 0, num: '', html: q.question_text || '', meta: 'The question as it is in the bank',
-        options: (d.q_options || []).map(([L, t]: any) => ({ L, html: t, ok: L === String(q.correct_option || '').toUpperCase() })),
-      }];
       return (
         <>
           <Head title={`Question #${q.id || ''}`} sub={[d.subject?.name, status === 'check' ? 'Needs another look' : status === 'pending' ? 'Waiting for approval' : status === 'off' ? 'New numbers off' : status ? 'Approved' : 'No template yet'].filter(Boolean).join(' · ')} />
           {banner}
           {d.edit_note ? <Banner tone={/switched off/.test(d.edit_note) ? 'error' : 'info'} text={`The question was edited since its new numbers were made. ${d.edit_note}`} /> : null}
           {d.check_why ? <Banner tone="error" text={`Taken out of use: ${d.check_why} Students get the question with its own numbers until you check the examples and approve again, or fix the formula.`} /> : null}
-          <ExampleList items={bank} />
+          <VExampleList items={bank} />
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 6 }}>
             <Button title="Edit in question bank" icon="create-outline" kind="soft" onPress={() => hasWebView()
               ? navigation.navigate('CbtQuestionEditor', { mock: { questionId: q.id } })
@@ -1147,45 +1189,44 @@ export function StudyVariantEditScreen({ navigation, route }: any) {
           {(d.samples || []).length ? (
             <>
               <Text style={{ color: C.slate, fontSize: 13, lineHeight: 19, marginBottom: 8 }}>Check each one: the question makes sense and the green answer is right. If they are, approve.</Text>
-              <ExampleList items={toItems(d.samples, 'Example with new numbers · green is the right answer')} />
-              <Numbers n={d.numbers} />
-              {d.formula_html && canDrawMaths() ? <MathList flat={tbg('card')} items={[{ id: 0, num: '', html: 'Formula used: ' + d.formula_html, options: [] }]} /> : null}
+              <VExampleList items={sampleItems} />
+              <VNumbers n={d.numbers} />
+              {formulaItems.length && canDrawMaths() ? <MathList flat={tbg('card')} items={formulaItems} /> : null}
               <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginVertical: 10 }}>
                 {status === 'pending' || status === 'check' ? <Button title="They're right — approve" icon="checkmark" busy={busy === 'approve'} onPress={() => run('approve', {}, 'Approved: students who have seen it get new numbers.')} /> : null}
                 {row ? <Button title={status === 'off' ? 'Switch new numbers on' : 'Switch off'} kind="ghost" busy={busy === 'off' || busy === 'on'} onPress={() => run(status === 'off' ? 'on' : 'off', {}, status === 'off' ? 'Switched on.' : 'Switched off: the question keeps its own numbers.')} /> : null}
               </View>
             </>
           ) : (
-            <Text style={{ color: C.slate, fontSize: 13, lineHeight: 19, marginBottom: 10 }}>{row ? 'No examples could be made from the current formula.' : 'No template yet.'} Fix the formula below, or read it from the worked solution again.</Text>
+            <Text style={{ color: C.slate, fontSize: 13, lineHeight: 19, marginBottom: 10 }}>{row ? 'No examples could be made from the current formula.' : 'No template yet.'} Tap "Work out the formula for me" below.</Text>
           )}
 
           <Pressable onPress={() => setFixOpen(!fixOpen)} style={[s.card, { flexDirection: 'row', alignItems: 'center', gap: 8 }]} accessibilityRole="button">
             <Icon name={fixOpen ? 'chevron-down' : 'chevron-forward'} size={18} color={C.brand} />
             <Text style={{ color: C.brand, fontWeight: '800', flex: 1 }}>Examples look wrong? Fix the formula</Text>
           </Pressable>
-          {fixOpen && f ? (
-            <View style={s.card}>
-              <Text style={{ color: C.slate, fontSize: 12.5, lineHeight: 18, marginBottom: 6 }}>Write the formula, the given values (one per line, the way the question writes them) and what to find. Tap Preview to see new examples first; nothing is saved until you tap Save. LaTeX without \( \), e.g. \frac{'{'}v - u{'}'}{'{'}t{'}'}.</Text>
-              <Field label="Formula" value={f.formula} onChangeText={(v) => setF({ ...f, formula: v })} placeholder="a = \frac{v - u}{t}" autoCapitalize="none" autoCorrect={false} />
-              <Field label="Given (one per line)" value={f.givens} onChangeText={(v) => setF({ ...f, givens: v })} placeholder="u = 10\ \text{m/s}" multiline autoCapitalize="none" autoCorrect={false} />
-              <Field label="Find" value={f.find} onChangeText={(v) => setF({ ...f, find: v })} placeholder="a" autoCapitalize="none" autoCorrect={false} />
-              <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
-                <Button title="Preview" icon="eye-outline" kind="soft" onPress={() => p.go({ preview: '1', ...f })} />
-                <Button title="Save" icon="checkmark" busy={busy === 'save'} onPress={() => run('save', f, 'Your formula is checked and saved.')} />
-                <Button title="Read from worked solution" icon="refresh" kind="ghost" busy={busy === 'auto'} onPress={() => run('auto', {}, 'Read from the worked solution. Check the examples, then approve.')} />
-              </View>
+          {fixOpen ? (
+            <View style={[s.card, { gap: 6 }]}>
+              <Button title="Work out the formula for me" icon="sparkles-outline" busy={busy === 'suggest'} onPress={suggest} />
+              <Text style={{ color: C.muted, fontSize: 12, lineHeight: 17 }}>It fills the boxes and shows a Preview. Only suggestions that pass every check are shown, and nothing is saved until you tap Save.</Text>
             </View>
+          ) : null}
+          {fixOpen && formInit ? (
+            <VFormulaForm key={`${formInit.formula}|${formInit.givens}|${formInit.find}`} init={formInit} printed={d.printed} busy={busy}
+              onPreview={(f: any) => p.go({ preview: '1', ...f })}
+              onSave={(f: any) => run('save', f, 'Your formula is checked and saved.')}
+              onAuto={() => run('auto', {}, 'Read from the worked solution. Check the examples, then approve.')} />
           ) : null}
           {fixOpen && pv ? (
             <View style={[s.card, { borderWidth: 2, borderStyle: 'dashed', borderColor: '#818cf8' }]}>
               {pv.ok ? (
                 <>
                   <Text style={{ color: C.ink, fontWeight: '800', fontSize: 15, marginBottom: 6 }}>Preview — not saved yet</Text>
-                  <Numbers n={pv.numbers} />
-                  <ExampleList items={toItems(pv.samples, 'Preview example · green is the right answer')} />
+                  <VNumbers n={pv.numbers} />
+                  <VExampleList items={previewItems} />
                   <Text style={{ color: C.slate, fontSize: 13, marginTop: 4 }}>Look right? Tap Save above.</Text>
                 </>
-              ) : <Text style={{ color: C.bad, lineHeight: 20 }}>This formula can't be used: {pv.why}.</Text>}
+              ) : <Text style={{ color: C.bad, lineHeight: 20 }}>This formula can't be used: {pv.why}. Try "Work out the formula for me".</Text>}
             </View>
           ) : null}
         </>

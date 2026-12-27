@@ -742,3 +742,74 @@ def test_zero_given_from_rest_is_allowed_and_options_not_padded():
         speed = _nums(v['text'])[0]
         assert abs(_marked(v) - speed ** 2 / 20) < 1e-9                         # u = 0 stays 0: correct
         assert not any(re.search(r'\.\d*0 m$', t) for _L, t in v['options'])    # 24.2 m, not 24.20 m
+
+
+# ---- h is a height unless it has Planck's value; a fall stays under the starting height --------------
+def _ke_q():
+    return FakeQ(text='A body of mass 2 kg is released from a point 100 m above the ground. Calculate its kinetic '
+                      'energy 80m from the point of release. [g = 10 m/s\\(^2\\)]', explanation='',
+                 options=list(zip('ABCD', ['1600 J', '900 J', '600 J', '200 J'])), key='A')
+
+
+def test_letters_of_constants_change_unless_they_have_the_constants_value():
+    tpl, why = qv.build_from_parts(_ke_q(), 'KE = mgh', 'm = 2 \\text{kg}\ng = 10 \\text{m/s}^{2}\nh = 80 \\text{m}', 'KE')
+    assert tpl, why
+    n = qv.numbers(tpl)
+    assert any(x.startswith('h = 80') for x in n['changes']) and any(x.startswith('g = 10') for x in n['fixed'])
+    assert qv.is_constant({'tex': 'h', 'value': 6.63e-34}) and not qv.is_constant({'tex': 'h', 'value': 80})
+    assert qv.is_constant({'tex': 'F', 'value': 96500}) and not qv.is_constant({'tex': 'F', 'value': 20})
+
+
+def test_a_changing_number_stays_on_its_side_of_a_fixed_one():
+    tpl, _ = qv.build_from_parts(_ke_q(), 'KE = mgh', 'm = 2 \\text{kg}\ng = 10 \\text{m/s}^{2}\nh = 80 \\text{m}', 'KE')
+    seen = 0
+    for seed in range(60):
+        v = qv.make(tpl, seed)
+        if not v:
+            continue
+        m, _hundred, fall, _g = _nums(v['text'])
+        assert fall < 100, v['text']                                             # never "104 m" from 100 m up
+        assert _marked(v) == m * 10 * fall
+        seen += 1
+    assert seen >= 10
+
+
+def test_work_it_out_for_me_checks_every_suggestion_and_retries_with_the_reason():
+    import json as _json
+    from utils import formula_ai
+    calls = []
+
+    def fake(msgs):
+        calls.append(msgs)
+        if len(calls) == 1:                      # a worked-out value: refused, sent back with why
+            return _json.dumps([{'formula': 'KE = mgh', 'givens': ['m = 2 \\text{kg}', 'g = 10', 'h = 20 \\text{m}'], 'find': 'KE'}])
+        return 'Here: ' + _json.dumps([{'formula': 'KE = mgh', 'givens': ['m = 2\\ \\text{kg}', 'g = 10', 'h = 80\\ \\text{m}'], 'find': 'KE'}])
+    got, why = formula_ai.suggest(_ke_q(), 'Physics', ask=fake)
+    assert got and not why and 'h = 80' in got['givens']
+    assert len(calls) == 2 and 'refused' in calls[1][-1]['content']                 # told why the first failed
+    sent = _json.loads(calls[0][0]['content'].split('Question:\n', 1)[1])
+    assert set(sent) == {'question', 'options', 'marked_answer'}                  # only the question goes out
+    got, why = formula_ai.suggest(_ke_q(), 'Physics', ask=lambda m: '[]')
+    assert got is None and "doesn't look like" in why
+    got, why = formula_ai.suggest(_ke_q(), 'Physics', ask=lambda m: (_ for _ in ()).throw(TimeoutError()))
+    assert got is None and 'could not be reached' in why
+
+
+def test_edit_page_work_it_out_button_shows_a_preview_and_saves_nothing(app, auth_client, calc, monkeypatch):
+    from utils import formula_ai
+    _c, _sids, _stid, qid = calc
+    url = '/mock-jamb/study/variants/%d' % qid
+    page = auth_client.get(url).get_data(as_text=True)
+    assert 'value="suggest"' in page and 'Numbers in the question' in page
+    tok = re.search(r'name="_csrf_token" value="([0-9a-f]+)"', page).group(1)
+    with app.app_context():
+        before = QuestionTemplate.query.filter_by(question_id=qid).first().data
+    good = {'formula': 'a = \\frac{v - u}{t}', 'givens': 'u = 10\\ \\text{m/s}\nv = 30\\ \\text{m/s}\nt = 5\\ \\text{s}', 'find': 'a'}
+    monkeypatch.setattr(formula_ai, 'suggest', lambda q, s: (good, ''))
+    r = auth_client.post(url, data={'action': 'suggest', '_csrf_token': tok}).get_data(as_text=True)
+    assert 'Worked out for you' in r and 'Preview — not saved yet' in r
+    monkeypatch.setattr(formula_ai, 'suggest', lambda q, s: (None, 'no key'))
+    r = auth_client.post(url, data={'action': 'suggest', '_csrf_token': tok}).get_data(as_text=True)
+    assert "Couldn&#39;t work out a formula: no key" in r or "Couldn't work out a formula: no key" in r
+    with app.app_context():
+        assert QuestionTemplate.query.filter_by(question_id=qid).first().data == before

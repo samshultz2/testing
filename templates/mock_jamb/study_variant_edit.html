@@ -20,6 +20,7 @@
 .qv-preview{margin-top:1rem;padding:.8rem;border:2px dashed #818cf8;border-radius:14px}
 .qv-preview h4{margin:0 0 .4rem;font-size:.95rem}
 .qv-bad{color:#b91c1c}
+p.qv-ok{color:#166534;background:#dcfce7;padding:.5rem .7rem;border-radius:8px}.qv-printed{background:#f8fafc;border-radius:8px;padding:.5rem .7rem;font-size:.9rem}
 </style>
 {% endblock %}
 {% block content %}
@@ -77,9 +78,16 @@
 
 <details class="qv-card qv-fix" {% if preview or not samples %}open{% endif %}>
   <summary><b>Examples look wrong? Fix the formula</b></summary>
-  <p class="text-muted" style="margin:.6rem 0">Write the formula, the given values (one per line, written the way the question writes them) and what to find. Tap <b>Preview</b> to see new examples first; nothing is saved until you tap <b>Save</b>. Use LaTeX without \( \), e.g. <code>\frac{v - u}{t}</code>.</p>
+  <form method="post" style="margin:.7rem 0">
+    <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+    <button class="btn btn-primary" name="action" value="suggest"><i class="fas fa-magic"></i> Work out the formula for me</button>
+    <span class="text-muted" style="font-size:.85rem">Fills the boxes and shows a Preview. Only suggestions that pass every check are shown, and nothing is saved until you tap Save.</span>
+  </form>
+  {% if suggested %}<p class="qv-ok"><b>Worked out for you.</b> Check the examples in the Preview below. If they're right, tap Save.</p>{% endif %}
+  <p class="text-muted" style="margin:.6rem 0">Or write it yourself: the formula, the given values (one per line, written the way the question writes them) and what to find. Tap <b>Preview</b> to see new examples first; nothing is saved until you tap <b>Save</b>. Use LaTeX without \( \), e.g. <code>\frac{v - u}{t}</code>.</p>
   <form method="post" class="qv-f">
     <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+    {% if printed %}<p class="qv-printed"><b>Numbers in the question:</b> {% for n in printed %}<code>{{ n }}</code>{% if not loop.last %}, {% endif %}{% endfor %}<br><span class="text-muted">Givens must use these numbers as written (or 0 for "from rest", or a constant the question states). Don't give a value you worked out: put the working inside the formula instead.</span></p>{% endif %}
     <label for="f1">Formula</label><input id="f1" name="formula" value="{{ form.formula }}" placeholder="a = \frac{v - u}{t}">
     <label for="f2">Given (one per line)</label><textarea id="f2" name="givens" rows="4" placeholder="u = 10\ \text{m/s}">{{ form.givens }}</textarea>
     <label for="f3">Find</label><input id="f3" name="find" value="{{ form.find }}" placeholder="a">

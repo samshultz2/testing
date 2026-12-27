@@ -7568,6 +7568,17 @@ def study_variants_approve():
                             page=request.form.get('page', type=int) or 1))
 
 
+def _printed(text):
+    """The numbers the question prints, as they're written: the only values a
+    formula's givens may use (besides 0 and stated constants)."""
+    from utils import num_forms as nf
+    out = []
+    for t in nf.scan(text or ''):
+        if t['ok'] and t['raw'] not in out:
+            out.append(t['raw'])
+    return out
+
+
 @mock_jamb_bp.route('/study/variants/<int:question_id>', methods=['GET', 'POST'])
 @login_required
 @csrf_protect
@@ -7598,7 +7609,7 @@ def study_variant_edit(question_id):
             row = QuestionTemplate.query.filter_by(question_id=q.id).first()
     tpl = _json.loads(row.data) if row and row.data else None
     form = qv.parts(tpl)
-    why = ''
+    why, suggested = '', None
     if request.method == 'POST':
         act = request.form.get('action')
         if act in ('off', 'on', 'approve') and row is not None:
@@ -7627,12 +7638,21 @@ def study_variant_edit(question_id):
                 db.session.commit()
                 flash('Your template is checked and saved.', 'success')
                 return redirect(url_for('mock_jamb.study_variant_edit', question_id=q.id))
+        if act == 'suggest':
+            from utils import formula_ai
+            got, swhy = formula_ai.suggest(q, subject.name)
+            if got:
+                suggested = got                  # shown as a Preview below: nothing saved
+            else:
+                flash("Couldn't work out a formula: %s." % swhy, 'error')
         if why:
             flash("Not saved: %s." % why, 'error')
     # Preview (GET, nothing saved): examples from the formula typed in the form
     preview = None
     src = request.args if request.method == 'GET' else request.form
-    if (request.method == 'GET' and src.get('preview')) or (request.method == 'POST' and src.get('action') == 'preview'):
+    if suggested:
+        src = dict(suggested, preview='1')
+    if suggested or (request.method == 'GET' and src.get('preview')) or (request.method == 'POST' and src.get('action') == 'preview'):
         form = {k: src.get(k) or '' for k in ('formula', 'givens', 'find')}
         ptpl, pwhy = qv.build_from_parts(q, form['formula'], form['givens'], form['find'])
         preview = {'ok': bool(ptpl), 'why': pwhy or '', 'samples': [], 'numbers': None,
@@ -7664,6 +7684,8 @@ def study_variant_edit(question_id):
                            copy=qv.copy_text(q, samples[0] if samples else None, row.status if row else None),
                            q_options=[[L, getattr(q, 'option_' + L.lower())] for L in 'ABCD' if getattr(q, 'option_' + L.lower(), None)],
                            samples=samples, q_html=question_html(q.question_text), preview=preview,
+                           suggested=bool(suggested and preview and preview['ok']),
+                           printed=_printed(q.question_text),
                            numbers=_nums(tpl),
                            formula_html=(question_html('\\(%s\\)' % tpl['formula_tex']) if tpl and tpl.get('formula_tex') else ''),
                            bank_edit_url=url_for('mock_jamb.bank_edit_question', question_id=q.id,

@@ -35,7 +35,8 @@ import math
 import random
 import re
 
-VERSION = 2          # 2: every value the formula uses is printed in the question (or a constant)
+VERSION = 3          # 2: every value the formula uses is printed in the question (or a constant)
+                     # 3: a letter is a constant only with the constant's value (h = 80 m changes)
 SAMPLE_SEEDS = (11, 23, 37, 41, 53, 67)
 NEED_SAMPLES = 4
 TRIES = 150
@@ -392,7 +393,7 @@ def build(q, subject_name=None):
     # subscripts and labels like P1 are not numbers; unreadable ones are left out)
     toks = [t for t in nf.scan(text) if t['ok']]
     for sid, s in syms.items():
-        if norm_sym(s['tex']) in CONSTANTS:
+        if is_constant(s):
             continue
         hits = [t for t in toks if nf.close(t['value'], s['value'])]
         if len(hits) == 1 and any(a <= hits[0]['start'] < b for a, b in brackets):
@@ -400,6 +401,7 @@ def build(q, subject_name=None):
         if len(hits) == 1 and values.count(round(s['value'], 9)) == 1:
             s['var'] = True
             s['form'] = hits[0]['form']          # new values are written as the question writes this one
+            s['qunit'] = _unit_after(text, hits[0]['end'])
             if hits[0]['form'].get('k') == 'dec':
                 s['dec'] = hits[0]['form']['dec']
             spans.append((hits[0]['start'], hits[0]['end'], sid))
@@ -450,12 +452,34 @@ def build(q, subject_name=None):
     tpl = {'v': VERSION, 'text': tpl_text, 'expr': expr, 'solve': solve, 'syms': syms, 'find_tex': fd.group(1).strip(),
            'formula_tex': formula, 'deg': deg, 'opt': {'dec': dec, 'pre': pre, 'suf': suf, 'form': tform},
            'ratios': ratios, 'ans0': ans0, 'watch': (m.group(1).strip()[:400] if m else '')}
+    # numbers that stay as written, with their unit: a changing number keeps its
+    # side of each one ("released from 100 m": the fall stays under 100 m)
+    taken = {a for a, _b, _sid in spans}
+    tpl['fixed'] = [[t['value'], u] for t in toks if t['start'] not in taken
+                    for u in [_unit_after(text, t['end'])] if u]
     tpl['slips'] = match_slips(tpl, q)         # the mistakes the question's own wrong options come from
     why = verify(tpl, q)
     return (tpl, '') if not why else (None, why)
 
 
 CONSTANTS = {'g', 'c', 'h', 'G', 'R', 'k', 'e', 'N_A', 'NA', 'epsilon_0', 'mu_0', 'sigma', 'pi', 'F', 'L_A'}
+# the values each constant is written with in exam questions; the same letter
+# with any other value is an ordinary quantity (h = 80 m is a height, F = 20 N
+# a force, R = 5 ohm a resistance) and changes like the other numbers
+CONSTANT_VALUES = {
+    'g': (9.8, 9.81, 10), 'c': (3e8, 2.998e8), 'h': (6.6e-34, 6.63e-34, 6.626e-34),
+    'G': (6.67e-11, 6.674e-11), 'R': (8.31, 8.314, 0.082, 0.0821, 8.3), 'k': (1.38e-23, 9e9, 8.99e9),
+    'e': (1.6e-19, 1.602e-19, 2.718), 'N_A': (6.02e23, 6.022e23, 6e23), 'NA': (6.02e23, 6.022e23, 6e23),
+    'L_A': (6.02e23, 6.022e23, 6e23), 'epsilon_0': (8.85e-12, 8.854e-12), 'mu_0': (1.2566e-6, 1.26e-6),
+    'sigma': (5.67e-8,), 'pi': (3.14, 3.142, 3.1416, 22 / 7.0), 'F': (96500, 96485, 96000),
+}
+
+
+def is_constant(s):
+    """A given that is a physical constant (stays the same): its letter AND its value."""
+    vals = CONSTANT_VALUES.get(norm_sym(s['tex']))
+    v = s.get('value')
+    return bool(vals) and v is not None and any(abs(v - c) <= 0.03 * abs(c) for c in vals)
 
 # a value printed in another unit: 200 g in the question, 0.2 kg in the working
 _UNIT_SCALES = (1, 1000, 0.001, 100, 0.01, 60, 1 / 60.0, 3600, 1 / 3600.0, 1e6, 1e-6)
@@ -485,7 +509,7 @@ def unprinted(syms, text):
     (the mass left after decay, worked out from the starting mass) would stay
     the same while the numbers it came from change, giving a wrong answer."""
     for s in syms.values():
-        if s.get('var') or norm_sym(s['tex']) in CONSTANTS:
+        if s.get('var') or is_constant(s):
             continue
         if s['value'] == 0:
             continue                             # "from rest", "dropped": zero whatever the other numbers
@@ -626,7 +650,19 @@ def _kind(s):
     return ''
 
 
-def sensible(syms, vals):
+_UNIT_WORD = re.compile(r'\s*(?:\\(?:text|mathrm)\{)?\s*([A-Za-z\u03a9\u00b0][A-Za-z/\u03a9\u00b0]*)')
+_NOT_UNITS = {'is', 'of', 'and', 'or', 'to', 'the', 'a', 'an', 'in', 'on', 'at', 'from', 'by', 'for', 'with',
+              'was', 'are', 'were', 'times', 'each', 'per', 'if', 'then', 'when', 'what', 'find', 'calculate'}
+
+
+def _unit_after(text, end):
+    """The unit written right after a number ('100 m above' -> 'm', '80m' -> 'm'), or ''."""
+    m = _UNIT_WORD.match(text[end:end + 30])
+    u = m.group(1) if m else ''
+    return '' if u.lower() in _NOT_UNITS else u
+
+
+def sensible(syms, vals, fixed=()):
     """Common sense the arithmetic can't see: numbers keep their order
     (a car "speeding up from 10 to 30" never gets 30 to 10), a percentage
     stays at most 100, an angle stays in its range (below 90, below 180, ...),
@@ -641,6 +677,10 @@ def sensible(syms, vals):
             o, n = sa['value'] - sb['value'], va - vals[b]
             if (o > 0) != (n > 0) or (o == 0) != (n == 0):
                 return False
+        qu = sa.get('qunit')
+        for fv, fu in fixed if qu else ():
+            if fu == qu and fv != sa['value'] and (sa['value'] < fv) != (va < fv):
+                return False                     # crossed a number that stays: 104 m fall from 100 m up
         k = _kind(sa)
         if k == 'pct' and va > 100:
             return False
@@ -833,7 +873,7 @@ def make(tpl, seed):
             vals = {k: (_pick(rng, s) if s.get('var') else s['value']) for k, s in syms.items()}
         if all(vals[k] == s['value'] for k, s in syms.items() if s.get('var')):
             continue
-        if not sensible(syms, vals):
+        if not sensible(syms, vals, tpl.get('fixed', ())):
             continue
         ans = _answer(tpl['expr'], vals, deg, tpl.get('solve'))
         if ans is None or ans == 0 or (ans > 0) != (sign > 0):
@@ -1009,17 +1049,40 @@ def recheck_saved():
                 continue
             if tpl.get('v', 1) >= VERSION:
                 continue
-            if unprinted(tpl.get('syms', {}), texts.get(r.question_id, '')):
+            if tpl.get('v', 1) < 2 and unprinted(tpl.get('syms', {}), texts.get(r.question_id, '')):
                 if r.status != 'off':
                     r.status = 'off'
                     off += 1
             tpl['v'] = VERSION
             r.data = json.dumps(tpl)
+            if r.status == 'pending' and any(not x.get('var') and norm_sym(x['tex']) in CONSTANTS and not is_constant(x)
+                                             for x in tpl.get('syms', {}).values()):
+                _rebuild_pending(r, tpl)         # a height h / force F was kept fixed as if a constant
         db.session.commit()
     except Exception:
         db.session.rollback()
         _RECHECKED.discard(key)
     return off
+
+
+def _rebuild_pending(row, tpl):
+    """Build a not-yet-approved template again with today's rules, the same way
+    it was made (from the worked solution, or a teacher's formula); kept as it
+    was if the rebuild fails."""
+    from models import db, MockJAMBQuestion as Q
+    q = db.session.get(Q, row.question_id)
+    if q is None:
+        return
+    try:
+        if row.source == 'staff':
+            f = parts(tpl)
+            new, _why = build_from_parts(q, f['formula'], f['givens'], f['find'])
+        else:
+            new, _why = build(q)
+    except Exception:
+        new = None
+    if new:
+        row.data = json.dumps(new)
 
 
 def templates_for(ids):
