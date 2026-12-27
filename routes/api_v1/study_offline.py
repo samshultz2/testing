@@ -282,7 +282,7 @@ def study_offline_sync():
             dup += 1
             continue
         mode = row.get('mode') if row.get('mode') in ('daily', 'quiz', 'drill', 'practice') else 'offline'
-        study.record(st, q, selected=row.get('selected'), mode=mode)
+        study.record(st, q, selected=row.get('selected'), mode=mode, variant=row.get('variant'))
         db.session.flush()
         last = (StudyAnswer.query.filter_by(student_id=st.id, question_id=q.id)
                 .order_by(StudyAnswer.id.desc()).first())

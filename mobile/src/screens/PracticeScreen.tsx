@@ -23,6 +23,7 @@ type Item = {
   id: number; theory: boolean; html: string; options: [string, string][]; correct: string | null;
   answer: string; passage: { title: string; html: string } | null; image: string | null;
   explain: string; topic: string; year: string; body: string; bookmarked: boolean; subject: string;
+  variant?: number; variant_note?: string;
   note?: string; novel?: boolean; why?: string; calc?: boolean; oral?: string; subject_id?: number; has_notes?: boolean; notes_topic?: string;
 };
 type Mark = { picked: string | null; correct: boolean | null; key?: string; explain?: string };
@@ -117,7 +118,7 @@ export default function PracticeScreen({ route, navigation }: any) {
     try {
       if (legacy) await queueAnswer(baseUrl, { qid: q.id, selected: key, at: localIso() });
       else if (offline) await answerLocal(q as any, key, m);
-      else await api.post('/study/answer', { qid: q.id, selected: key, correct: right, mode: m, seconds: secs() });
+      else await api.post('/study/answer', { qid: q.id, selected: key, correct: right, mode: m, seconds: secs(), variant: q.variant || undefined });
     } catch (e: any) {
       if (e?.code === 'offline') { try { await answerLocal({ ...(q as any), subject_id: subjectId }, key, m); } catch (e2: any) { setErr(e2.message); } }
       else setErr(e.message);
@@ -146,7 +147,7 @@ export default function PracticeScreen({ route, navigation }: any) {
       return;
     }
     try {
-      const r = await api.post('/study/submit', { answers: items.filter((x) => !x.theory).map((x) => ({ qid: x.id, selected: picks[x.id] || null })) });
+      const r = await api.post('/study/submit', { answers: items.filter((x) => !x.theory).map((x) => ({ qid: x.id, selected: picks[x.id] || null, variant: x.variant || undefined })) });
       const mm: Record<number, Mark> = {};
       for (const x of items) {
         const res = r.results[String(x.id)];
@@ -410,7 +411,7 @@ export default function PracticeScreen({ route, navigation }: any) {
       {err ? <Text style={{ backgroundColor: tbg('#fff6f5'), color: C.bad, padding: 8 }} onPress={() => setErr('')}>{err}</Text> : null}
       <QuestionView base={baseUrl} onPick={answer} local={offline}
         q={{
-          num: [tag, q.subject, q.body, q.year, q.topic].filter(Boolean).join(' · '), html: q.html, image: q.image,
+          num: [tag, q.subject, q.body, q.year, q.topic, q.variant_note].filter(Boolean).join(' · '), html: q.html, image: q.image,
           passage: q.passage, selected: sel, locked: reveal,
           options: q.options.map(([L, h], n) => ({ key: L, label: 'ABCDEFGH'.charAt(n), html: h,
             state: reveal && !q.theory ? (L === key ? 'right' : L === mk?.picked ? 'wrong' : null) : null })),

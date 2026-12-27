@@ -26,7 +26,7 @@ export type Item = {
   id: number; html: string; options: [string, string][]; correct: string | null;
   passage: { title: string; html: string } | null; image: string | null; explain: string;
   topic: string; year: string; body: string; subject: string; subject_id?: number; note?: string;
-  novel?: boolean; why?: string; calc?: boolean; repeat?: number;
+  novel?: boolean; why?: string; calc?: boolean; repeat?: number; variant?: number;
   /** The school's fingerprint of this question: changes when it is edited. */
   v?: string;
 };
@@ -39,7 +39,7 @@ type Meta = {
   done_days: string[];                 // Daily mixes finished (school's record + this phone)
   usual: string | null; last_ok: number; overview: any;
 };
-type Answer = { qid: number; selected: string; at: number; mode: string };
+type Answer = { qid: number; selected: string; at: number; mode: string; variant?: number };
 type Report = { qid: number; reason: string; note: string };
 type DailyDone = { day: string; correct: number; at: number };
 type Queue = { answers: Answer[]; reports: Report[]; daily: DailyDone[] };
@@ -250,7 +250,7 @@ export async function answerLocal(it: Item, selected: string, mode: string) {
   const ok = !!selected && selected === (it.correct || '');
   const q = await getQueue();
   const at = Date.now();
-  q.answers.push({ qid: it.id, selected, at, mode });
+  q.answers.push(it.variant ? { qid: it.id, selected, at, mode, variant: it.variant } : { qid: it.id, selected, at, mode });
   await vault.set(QUEUE, q);
   const sid = it.subject_id || 0;
   const log = await getLog();

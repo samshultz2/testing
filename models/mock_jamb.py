@@ -629,6 +629,37 @@ class StudyWeekly(db.Model):
     __table_args__ = (db.UniqueConstraint('student_id', 'week', name='unique_study_weekly'),)
 
 
+class QuestionTemplate(db.Model):
+    """A calculation question's number template (utils/question_variants.py):
+    the question with slots for its numbers, the formula for the answer and
+    how to write the options. Read from the worked solution ('auto') or
+    written by a teacher ('staff'); 'off' templates are not used."""
+    __tablename__ = 'question_templates'
+
+    id = db.Column(db.Integer, primary_key=True)
+    question_id = db.Column(db.Integer, db.ForeignKey('mock_jamb_questions.id', ondelete='CASCADE'),
+                            nullable=False, unique=True)
+    subject_id = db.Column(db.Integer, index=True)
+    data = db.Column(db.Text)                      # JSON
+    status = db.Column(db.String(10), default='ok', index=True)   # ok | off
+    source = db.Column(db.String(10), default='auto')             # auto | staff
+    created_at = db.Column(db.DateTime, default=datetime.now)
+    updated_at = db.Column(db.DateTime, default=datetime.now)
+
+
+class QuestionVariantAnswer(db.Model):
+    """An answer given on a number variant (which numbers: the seed), so the
+    answer counts as fresh and can be marked again."""
+    __tablename__ = 'question_variant_answers'
+
+    id = db.Column(db.Integer, primary_key=True)
+    student_id = db.Column(db.Integer, db.ForeignKey('students.id', ondelete='CASCADE'), nullable=False, index=True)
+    question_id = db.Column(db.Integer, db.ForeignKey('mock_jamb_questions.id', ondelete='CASCADE'), nullable=False)
+    answer_id = db.Column(db.Integer, db.ForeignKey('study_answers.id', ondelete='CASCADE'), index=True)
+    seed = db.Column(db.BigInteger)
+    created_at = db.Column(db.DateTime, default=datetime.now)
+
+
 class StudyBookmark(db.Model):
     """A past question a student saved to come back to."""
     __tablename__ = 'study_bookmarks'

@@ -1173,7 +1173,13 @@ def student_mastery_view(student_id):
     from utils.access_control import assert_exam_student
     assert_exam_student(student_id)   # own-arm only for derived SSS3 exam teachers
     data = student_mastery(student_id)
-    return render_template('mock_jamb/student_mastery.html', data=data, student=student,
+    from utils import study_fresh
+    try:
+        remembering = study_fresh.memorised_report(student)
+    except Exception:
+        db.session.rollback()
+        remembering = []
+    return render_template('mock_jamb/student_mastery.html', data=data, student=student, remembering=remembering,
                            urls={'index': url_for('mock_jamb.index'),
                                  'mastery': url_for('mock_jamb.mastery')})
 
@@ -4876,7 +4882,7 @@ def study_daily():
         if not qs:
             flash('No questions for a Daily mix yet — ask your school to add past questions for your subjects.', 'info')
             return redirect(url_for('mock_jamb_portal.study_home'))
-        items = study.serialize(qs, student)
+        items = study.serialize(qs, student, variants=True)
         sched = study.review_schedule(student)
         from utils.study_paper import mock_wrong_ids
         missed = set(mock_wrong_ids(student))
@@ -4933,7 +4939,7 @@ def study_review():
         if not qs:
             flash('Nothing to review yet: practise a few topics this week and they come back here at the weekend.', 'info')
             return redirect(url_for('mock_jamb_portal.study_home'))
-        items = study.serialize(qs, student)
+        items = study.serialize(qs, student, variants=True)
         for it in items:
             it['why'] = 'review'
         return render_template('mock_jamb/study_session.html', student=student, subject=None, mode='review',
@@ -5027,7 +5033,7 @@ def study_session(subject_id):
             flash('No questions match that choice — try fewer filters.', 'info')
             return redirect(url_for('mock_jamb_portal.study_subject', subject_id=subject_id))
         minutes = max(5, round(len(qs) * 0.9)) if mode == 'quiz' else None   # JAMB pace: ~54s a question
-        items = study.serialize(qs, student)
+        items = study.serialize(qs, student, variants=True)
         from utils.mock_jamb_sitting import is_calculation_subject
         lesson = None
         if a.get('topic') and mode != 'quiz':        # the topic's lesson, to look back at mid-practice
@@ -5072,9 +5078,9 @@ def study_answer():
         ok = study.record(student, q, selected=d.get('selected'),
                           correct='partly' if raw == 'partly' else raw in ('1', 'true', 'yes'),
                           mode=d.get('mode') if d.get('mode') in ('daily', 'work', 'offline', 'drill', 'review') else 'practice',
-                          confident=d.get('sure'), seconds=d.get('seconds'))
+                          confident=d.get('sure'), seconds=d.get('seconds'), variant=d.get('variant'))
         db.session.commit()
-        return jsonify({'ok': True, 'correct': ok, 'key': (q.correct_option or '').upper()})
+        return jsonify({'ok': True, 'correct': ok, 'key': study.variant_key(q, d.get('variant'))})
     return _inner()
 
 
@@ -5120,8 +5126,9 @@ def study_submit():
             if q is None or q.question_type == 'theory':
                 continue
             out[q.id] = {'correct': study.record(student, q, selected=row.get('selected'), mode='quiz',
-                                                 confident=row.get('sure'), seconds=row.get('seconds')),
-                         'key': (q.correct_option or '').upper()}
+                                                 confident=row.get('sure'), seconds=row.get('seconds'),
+                                                 variant=row.get('variant')),
+                         'key': study.variant_key(q, row.get('variant'))}
         db.session.commit()
         return jsonify({'ok': True, 'results': out})
     return _inner()
@@ -5349,7 +5356,7 @@ def study_sync():
                 at = None
             if at is None or at > now or at < now - timedelta(days=60):
                 at = now
-            study.record(student, q, selected=row.get('selected'), mode='offline')
+            study.record(student, q, selected=row.get('selected'), mode='offline', variant=row.get('variant'))
             db.session.flush()
             last = StudyAnswer.query.filter_by(student_id=student.id, question_id=q.id).order_by(
                 StudyAnswer.id.desc()).first()
@@ -5913,7 +5920,7 @@ def study_paper_mistakes(paper_id):
         paper = _own_paper(paper_id, student)
         ids = sp.wrong_ids(paper)[:60]
         qs = {q.id: q for q in MockJAMBQuestion.query.filter(MockJAMBQuestion.id.in_(ids or [-1])).all()}
-        items = study.serialize([qs[i] for i in ids if i in qs], student)
+        items = study.serialize([qs[i] for i in ids if i in qs], student, variants=True)
         if not items:
             flash('Nothing to fix on that paper — well done.', 'success')
             return redirect(url_for('mock_jamb_portal.study_paper_sit', paper_id=paper.id))
@@ -5934,7 +5941,7 @@ def study_fix_mock():
         f = sp.mock_fix(student)
         ids = (f['left'] if f else [])[:40]
         qs = {q.id: q for q in MockJAMBQuestion.query.filter(MockJAMBQuestion.id.in_(ids or [-1])).all()}
-        items = study.serialize([qs[i] for i in ids if i in qs], student)
+        items = study.serialize([qs[i] for i in ids if i in qs], student, variants=True)
         if not items:
             flash('Nothing left to fix from your last mock.', 'success')
             return redirect(url_for('mock_jamb_portal.study_home'))
@@ -6025,7 +6032,7 @@ def study_sure_wrong():
         student = _study_student()
         ids = study_coach.confidence(student)['misconception_ids'][-40:]
         qs = {q.id: q for q in MockJAMBQuestion.query.filter(MockJAMBQuestion.id.in_(ids or [-1])).all()}
-        items = study.serialize([qs[i] for i in ids if i in qs], student)
+        items = study.serialize([qs[i] for i in ids if i in qs], student, variants=True)
         if not items:
             flash('Nothing to fix — no "sure but wrong" answers right now.', 'success')
             return redirect(url_for('mock_jamb_portal.study_progress'))
@@ -7438,3 +7445,97 @@ def offline_kit_apk():
         abort(404)
     return send_file(KIT_APK, mimetype='application/vnd.android.package-archive', as_attachment=True,
                      download_name='exam-kit.apk', max_age=0)
+
+
+# ---- number variants (utils/question_variants.py) -------------------------------------
+def _variant_subjects():
+    from utils import study, question_variants as qv
+    return sorted([s for s in study.subjects_for_staff() if qv.calc_subject(s.name)], key=lambda s: s.name.lower())
+
+
+@mock_jamb_bp.route('/study/variants')
+@login_required
+def study_variants_admin():
+    """Number templates: which calculation questions can be shown with new
+    numbers to a student who has seen them before."""
+    from utils import question_variants as qv
+    subs = _variant_subjects()
+    sid = request.args.get('subject_id', type=int) or (subs[0].id if subs else None)
+    subject = db.session.get(Subject, sid) if sid else None
+    rows = qv.subject_rows(sid) if subject else []
+    return render_template('mock_jamb/study_variants_admin.html', subjects=subs, subject=subject, rows=rows,
+                           counts=qv.counts(sid) if subject else {}, index_url=url_for('mock_jamb.index'),
+                           report=(request.args.get('report') or ''))
+
+
+@mock_jamb_bp.route('/study/variants/build', methods=['POST'])
+@login_required
+@csrf_protect
+def study_variants_build():
+    from utils import question_variants as qv
+    sid = request.form.get('subject_id', type=int)
+    subject = db.session.get(Subject, sid) if sid else None
+    if subject is None or subject not in _variant_subjects():
+        abort(404)
+    res = qv.build_subject(subject, apply=True)
+    top = sorted(res['reasons'].items(), key=lambda kv: -kv[1])[:4]
+    flash('Checked %d calculation question%s: %d can now get new numbers%s.' % (
+        res['checked'], '' if res['checked'] == 1 else 's', res['made'],
+        (' (left alone: ' + '; '.join('%s — %d' % kv for kv in top) + ')') if top else ''), 'success')
+    return redirect(url_for('mock_jamb.study_variants_admin', subject_id=sid))
+
+
+@mock_jamb_bp.route('/study/variants/<int:question_id>', methods=['GET', 'POST'])
+@login_required
+@csrf_protect
+def study_variant_edit(question_id):
+    """One question's template: see sample variants, switch it off/on, or
+    write the formula by hand."""
+    import json as _json
+    from models import QuestionTemplate
+    from utils import question_variants as qv
+    from utils.mathtext import question_html
+    q = db.get_or_404(MockJAMBQuestion, question_id)
+    subject = db.session.get(Subject, q.subject_id)
+    if subject is None or subject not in _variant_subjects():
+        abort(404)
+    qv.ensure_table()
+    row = QuestionTemplate.query.filter_by(question_id=q.id).first()
+    tpl = _json.loads(row.data) if row and row.data else None
+    form = qv.parts(tpl)
+    why = ''
+    if request.method == 'POST':
+        act = request.form.get('action')
+        if act in ('off', 'on') and row is not None:
+            row.status = 'off' if act == 'off' else 'ok'
+            db.session.commit()
+            flash('New numbers switched %s for this question.' % act, 'success')
+            return redirect(url_for('mock_jamb.study_variant_edit', question_id=q.id))
+        if act == 'auto':
+            new, why = qv.build(q, subject.name)
+            if new:
+                if row is not None:
+                    row.source = 'auto'
+                qv.save(q, new, 'auto')
+                db.session.commit()
+                flash('Template read from the worked solution and checked.', 'success')
+                return redirect(url_for('mock_jamb.study_variant_edit', question_id=q.id))
+        if act == 'save':
+            form = {k: request.form.get(k) or '' for k in ('formula', 'givens', 'find')}
+            new, why = qv.build_from_parts(q, form['formula'], form['givens'], form['find'])
+            if new:
+                qv.save(q, new, 'staff')
+                db.session.commit()
+                flash('Your template is checked and saved.', 'success')
+                return redirect(url_for('mock_jamb.study_variant_edit', question_id=q.id))
+        if why:
+            flash("Not saved: %s." % why, 'error')
+    samples = [v for v in (qv.make(tpl, s) for s in qv.SAMPLE_SEEDS[:3]) if v] if tpl else []
+    for v in samples:
+        v['html'] = question_html(v['text'])
+        v['opts'] = [(L, question_html(t)) for L, t in v['options']]
+        v['explain_html'] = question_html(v['explain'])
+    return render_template('mock_jamb/study_variant_edit.html', q=q, subject=subject, row=row, tpl=tpl, form=form,
+                           samples=samples, q_html=question_html(q.question_text),
+                           back=url_for('mock_jamb.study_variants_admin', subject_id=subject.id),
+                           index_url=url_for('mock_jamb.index'))

@@ -1,0 +1,294 @@
+"""Keeping remembered answers from passing for understanding: number
+variants (new numbers for a seen calculation question, read from its
+worked solution with no AI), repeats counting less, the "remembering?"
+flag, resting right answers, fresh questions for checks, shuffled options."""
+import datetime
+import random
+import re
+import time
+
+import pytest
+
+from models import db, MockJAMBQuestion, QuestionTemplate, QuestionVariantAnswer, Student, StudyAnswer
+from tests.test_api_v1_auth import _h
+from tests.test_api_v1_study_more import _tok
+from tests.test_study_more import four  # noqa: F401  (fixture)
+from utils import question_variants as qv, study_fresh as sf
+
+EXPLAIN = ('[b]Formula:[/b] \\(a = \\frac{v - u}{t}\\)[br][b]Where:[/b][ul][*]\\(a\\) = acceleration (in m/s²)[/ul]'
+           '[b]Given:[/b][ul][*]\\(u = 10\\ \\text{m/s}\\)[*]\\(v = 30\\ \\text{m/s}\\)[*]\\(t = 5\\ \\text{s}\\)[/ul]'
+           '[b]Find:[/b] \\(a\\)[br][b]Solution:[/b][br]\\(a = \\frac{30 - 10}{5}\\)[br]\\(a = 4\\)[br]'
+           '[b]Answer:[/b] 4 m/s²[br][b]Watch out:[/b] Divide the change in speed by the time.')
+TEXT = 'A car speeds up uniformly from 10 m/s to 30 m/s in 5 s. Find its acceleration.'
+OPTS = [('A', '2 m/s²'), ('B', '4 m/s²'), ('C', '6 m/s²'), ('D', '8 m/s²')]
+
+
+class FakeQ:
+    def __init__(self, text=TEXT, explanation=EXPLAIN, options=OPTS, key='B', **kw):
+        self.id = kw.get('id', 1)
+        self.question_type = 'objective'
+        self.image_url = kw.get('image_url')
+        self.passage_id = None
+        self.question_text = text
+        self.explanation = explanation
+        self.options = options
+        self.correct_option = key
+
+
+# ---- templates from the worked solution -------------------------------------------------
+def test_template_read_from_worked_solution_and_variants_are_right():
+    tpl, why = qv.build(FakeQ())
+    assert why == '' and tpl['text'] == 'A car speeds up uniformly from {s0} m/s to {s1} m/s in {s2} s. Find its acceleration.'
+    assert not qv.verify(tpl, FakeQ())
+    seen = set()
+    for seed in range(1, 40):
+        v = qv.make(tpl, seed)
+        assert v is not None
+        nums = [float(x) for x in re.findall(r'\d+(?:\.\d+)?', v['text'])]
+        u, vv, t = nums
+        want = (vv - u) / t
+        opts = dict(v['options'])
+        assert sorted(opts) == ['A', 'B', 'C', 'D'] and len(set(opts.values())) == 4
+        assert abs(float(opts[v['correct']].split()[0]) - want) < 0.51       # the key is the formula's answer
+        assert qv.letter_for(tpl, seed) == v['correct']                      # the same seed, the same question
+        assert 'Formula:' in v['explain'] and 'Given:' in v['explain'] and str(int(vv)) in v['explain']
+        seen.add(v['text'])
+    assert len(seen) > 20                                                    # really different numbers
+
+
+def test_template_refused_when_unsafe():
+    assert qv.build(FakeQ(key='C'))[1] == "the formula doesn't give the marked answer"
+    assert qv.build(FakeQ(image_url='/x.png'))[1] == 'has a picture or passage'
+    assert qv.build(FakeQ(explanation='Just reason it out.'))[1].startswith('no Formula')
+    assert qv.build(FakeQ(options=[('A', 'north'), ('B', '4 m/s²'), ('C', 'east'), ('D', 'west')]))[1] == \
+        'options are not all plain numbers'
+    two = TEXT.replace('in 5 s', 'in 10 s')                                  # 10 now appears twice
+    assert qv.build(FakeQ(text=two, explanation=EXPLAIN.replace('t = 5', 't = 10'),
+                          options=[('A', '1 m/s²'), ('B', '2 m/s²'), ('C', '3 m/s²'), ('D', '4 m/s²')]))[1] == \
+        'a number appears more than once in the question'
+
+
+def test_unknown_inside_the_formula_is_solved_and_constants_stay():
+    ex = ('[b]Formula:[/b] \\(P = \\rho g h\\)[br][b]Given:[/b][ul][*]\\(P = 102000\\ \\text{Pa}\\)'
+          '[*]\\(\\rho = 2600\\ \\text{kg/m}^{3}\\)[*]\\(g = 10\\ \\text{m/s}^{2}\\)[/ul][b]Find:[/b] \\(h\\)[br]'
+          '[b]Solution:[/b][br]x[br][b]Answer:[/b] 3.92 m')
+    q = FakeQ(text='What length of liquid supports a pressure of 102000 Pa if its density is 2600 kg/m³? [g = 10 m/s²]',
+              explanation=ex, options=[('A', '0.75 m'), ('B', '0.76 m'), ('C', '3.92 m'), ('D', '39.23 m')], key='C')
+    tpl, why = qv.build(q)
+    assert why == '' and tpl['solve'] and '[g = 10 m/s²]' in tpl['text']             # g is not changed
+    v = qv.make(tpl, 7)
+    p, rho = [float(x) for x in re.findall(r'\d+', v['text'])[:2]]
+    assert abs(float(dict(v['options'])[v['correct']].split()[0]) - p / (rho * 10)) < 0.006
+    assert 'make \\(h\\) the subject' in v['explain']
+
+
+def test_staff_template_by_hand():
+    q = FakeQ(explanation='See the notes.')
+    tpl, why = qv.build_from_parts(q, 'a = \\frac{v - u}{t}', 'u = 10\\ \\text{m/s}\nv = 30\\ \\text{m/s}\nt = 5\\ \\text{s}', 'a')
+    assert why == '' and tpl['expr']
+    assert qv.build_from_parts(q, 'a = \\frac{v + u}{t}', 'u = 10\nv = 30\nt = 5', 'a')[1] == \
+        "the formula doesn't give the marked answer"
+    assert qv.parts(tpl)['givens'].splitlines()[0] == 'u = 10 \\text{m/s}'
+
+
+def test_formula_evaluator_is_arithmetic_only():
+    assert qv.evaluate('s0 * 2 + sqrt(s1)', {'s0': 3, 's1': 16}) == 10
+    assert abs(qv.evaluate('sin(s0)', {'s0': 30}) - 0.5) < 1e-9                         # degrees
+    for bad in ("__import__('os')", 's0.__class__', '[1][0]', 'open("x")', 'lambda: 1'):
+        assert qv.evaluate(bad, {'s0': 1}) is None
+    t = time.time()
+    assert qv.evaluate('9 ** 9 ** 9', {}) is None and time.time() - t < 1             # no runaway powers
+    assert qv.to_expr('\\frac{v-u}{t}', {'v': 's0', 'u': 's1', 't': 's2'}) == '((s0-s1)/(s2))'
+    assert qv.to_expr('2\\pi r', {'r': 's0'}) == '2*pi*s0'
+    assert qv.to_expr('m y', {'m': 's0'}) is None                                      # a letter we don't know
+
+
+# ---- served to a student who has seen the question, marked on the server ----------------------
+@pytest.fixture()
+def calc(app, four):
+    c, sids, stid = four
+    with app.app_context():
+        q = MockJAMBQuestion(subject_id=sids[2], question_text=TEXT, option_a='2 m/s²', option_b='4 m/s²',
+                             option_c='6 m/s²', option_d='8 m/s²', correct_option='B', marks=1, exam_body='JAMB',
+                             topic='T1', exam_year='2021', explanation=EXPLAIN)
+        db.session.add(q)
+        db.session.commit()
+        qv.save(q, qv.build(q)[0])
+        db.session.commit()
+        qid = q.id
+    yield c, sids, stid, qid
+    with app.app_context():
+        QuestionVariantAnswer.query.filter_by(student_id=stid).delete()
+        QuestionTemplate.query.filter_by(question_id=qid).delete()
+        db.session.commit()
+
+
+def _seen(app, stid, sid, qid, n=1, ok=True, days_ago=10):
+    with app.app_context():
+        for k in range(n):
+            db.session.add(StudyAnswer(student_id=stid, question_id=qid, subject_id=sid, selected='B', is_correct=ok,
+                                       mode='practice', created_at=datetime.datetime.now() - datetime.timedelta(days=days_ago, minutes=k)))
+        db.session.commit()
+
+
+def test_variant_only_after_seen_and_marked_against_its_own_key(app, calc):
+    c, sids, stid, qid = calc
+    from utils import study
+    with app.app_context():
+        st, q = db.session.get(Student, stid), db.session.get(MockJAMBQuestion, qid)
+        it = study.serialize([q], st, variants=True)[0]
+        assert 'variant' not in it                                                   # first time: the real question
+    _seen(app, stid, sids[2], qid)
+    with app.app_context():
+        st, q = db.session.get(Student, stid), db.session.get(MockJAMBQuestion, qid)
+        assert 'variant' not in study.serialize([q], st)[0]                            # only where asked for
+        it = study.serialize([q], st, variants=True, rng=random.Random(5))[0]
+        seed, key = it['variant'], it['correct']
+        assert it['variant_note'] and '10 m/s to 30 m/s' not in it['html'] and it['year'] == ''
+        assert key == qv.letter_for(qv.template_for(qid), seed)
+    page = c.get('/exam/mock-jamb/study/%d/go?mode=practice&pick=all&n=20' % sids[2])
+    assert page.status_code in (200, 302)
+    tok = 'tok'
+    wrong = next(L for L in 'ABCD' if L != key)
+    r = c.post('/exam/mock-jamb/study/answer', json={'qid': qid, 'selected': key, 'variant': seed},
+               headers={'X-CSRFToken': tok, 'X-Requested-With': 'fetch'}).get_json()
+    assert r['correct'] is True and r['key'] == key
+    r = c.post('/exam/mock-jamb/study/answer', json={'qid': qid, 'selected': wrong, 'variant': seed},
+               headers={'X-CSRFToken': tok, 'X-Requested-With': 'fetch'}).get_json()
+    assert r['correct'] is False and r['key'] == key
+    with app.app_context():
+        rows = QuestionVariantAnswer.query.filter_by(student_id=stid, question_id=qid).all()
+        assert len(rows) == 2 and all(x.answer_id and x.seed == seed for x in rows)
+        assert {x.answer_id for x in rows} <= sf.variant_ids(db.session.get(Student, stid))
+
+
+def test_app_gets_variants_only_when_it_says_it_can(app, client, calc):
+    _c, sids, stid, qid = calc
+    _seen(app, stid, sids[2], qid)
+    tok = _tok(app, client, stid)
+    items = client.get('/api/v1/study/subjects/%d/questions?mode=practice&pick=all&n=60' % sids[2], headers=_h(tok)).get_json()['items']
+    assert not any(x.get('variant') for x in items)                                  # an older app
+    h = dict(_h(tok), **{'X-Study-Variants': '1'})
+    items = client.get('/api/v1/study/subjects/%d/questions?mode=practice&pick=all&n=60' % sids[2], headers=h).get_json()['items']
+    it = next(x for x in items if x['id'] == qid)
+    assert it['variant'] and it['correct']
+    r = client.post('/api/v1/study/answer', headers=h, json={'qid': qid, 'selected': it['correct'], 'variant': it['variant']}).get_json()
+    assert r['correct'] is True and r['key'] == it['correct']
+    r = client.post('/api/v1/study/submit', headers=h, json={'answers': [{'qid': qid, 'selected': it['correct'], 'variant': it['variant']}]}).get_json()
+    assert r['results'][str(qid)]['correct'] is True
+
+
+def test_staff_page_builds_and_switches_off(app, auth_client, calc):
+    _c, sids, _stid, qid = calc
+    page = auth_client.get('/mock-jamb/study/variants?subject_id=%d' % sids[2])
+    assert page.status_code == 200 and 'New numbers for seen questions' in page.get_data(as_text=True)
+    with auth_client.session_transaction() as s:
+        tok = s.get('_csrf_token')
+    r = auth_client.post('/mock-jamb/study/variants/build', data={'subject_id': sids[2], '_csrf_token': tok})
+    assert r.status_code == 302
+    one = auth_client.get('/mock-jamb/study/variants/%d' % qid).get_data(as_text=True)
+    assert 'What students see' in one and 'Write it yourself' in one
+    auth_client.post('/mock-jamb/study/variants/%d' % qid, data={'action': 'off', '_csrf_token': tok})
+    with app.app_context():
+        assert qv.template_for(qid) is None                                          # switched off: not used
+
+
+# ---- repeats count less; "remembering?" -------------------------------------------------------
+def test_repeats_count_less_and_memorised_flag():
+    assert [sf.weight(n) for n in (1, 2, 3, 4, 5, 9)] == [1.0, 0.75, 0.5, 0.35, 0.2, 0.2]
+    assert sf.weight(6, variant=True) == 1.0
+    rows = []
+    for q in range(1, 5):                     # four questions, first tries all wrong
+        rows.append(('T', q, False, 30, None))
+    for k in range(3):                        # then the same ones again and again, right
+        for q in range(1, 5):
+            rows.append(('T', q, True, 30, None))
+    t = sf.tally(rows)['T']
+    assert t.fresh() == 0 and t.repeat() == 100 and t.memorised()
+    assert t.accuracy() == 62                                                        # not 75% as a plain count
+    fast = sf.tally([('T', 1, True, 2, None), ('T', 2, True, 30, None)])['T']
+    assert fast.accuracy() == 75                                                     # a 2-second right answer counts half
+    var = sf.tally([('T', 1, False, 30, None), ('T', 1, True, 30, 77), ('T', 1, True, 30, 78)], {77, 78})['T']
+    assert var.fresh() == 67 and var.repeat() is None                                # variants are fresh tries
+
+
+def test_topic_stats_show_remembering(app, four):
+    c, sids, stid = four
+    sid = sids[1]
+    with app.app_context():
+        qs = [q.id for q in MockJAMBQuestion.query.filter_by(subject_id=sid, topic='T1').order_by(MockJAMBQuestion.id)][:4]
+    for q in qs:
+        _seen(app, stid, sid, q, 1, ok=False, days_ago=20)
+    for q in qs:
+        _seen(app, stid, sid, q, 3, ok=True, days_ago=5)
+    from utils import study
+    with app.app_context():
+        st = db.session.get(Student, stid)
+        r = next(x for x in study.topic_stats(st, sid) if x['topic'] == 'T1')
+        assert r['memorised'] and r['fresh'] == 0 and r['repeat'] == 100 and r['tried'] == 16
+        assert sf.memorised_report(st)[0]['topic'] == 'T1'
+    page = c.get('/exam/mock-jamb/study/%d' % sid).get_data(as_text=True)
+    assert 'Remembering answers, not the method?' in page and 'remembering?' in page
+
+
+# ---- resting right answers; fresh checks ---------------------------------------------------------
+def test_right_answers_rest_and_come_back(app, four):
+    _c, sids, stid = four
+    sid = sids[1]
+    with app.app_context():
+        ids = [q.id for q in MockJAMBQuestion.query.filter_by(subject_id=sid).order_by(MockJAMBQuestion.id)]
+    _seen(app, stid, sid, ids[0], 1, ok=True, days_ago=1)        # right yesterday: rests 3 days
+    _seen(app, stid, sid, ids[1], 1, ok=True, days_ago=5)        # right 5 days ago: rested enough
+    _seen(app, stid, sid, ids[2], 1, ok=False, days_ago=1)       # wrong: never rests
+    with app.app_context():
+        st = db.session.get(Student, stid)
+        rest = sf.resting_ids(st, sid)
+        assert ids[0] in rest and ids[1] not in rest and ids[2] not in rest
+        assert sf.rest_last([ids[0], ids[1], ids[2]], rest) == [ids[1], ids[2], ids[0]]
+        from utils import study
+        for _ in range(5):                                       # 9 of 10 can fill a set of 9
+            got = [q.id for q in study.build_set(st, sid, n=9, pick='all', rng=random.Random(_))]
+            assert ids[0] not in got
+        got = [q.id for q in study.build_set(st, sid, n=10, pick='all')]
+        assert ids[0] in got                                     # nothing else left: it comes back
+
+
+def test_learn_in_steps_ignores_remembered_right_answers(app, four):
+    _c, sids, stid = four
+    from utils import topic_steps as ts
+    with app.app_context():
+        ids = [q.id for q in MockJAMBQuestion.query.filter_by(subject_id=sids[1]).order_by(MockJAMBQuestion.id)]
+    _seen(app, stid, sids[1], ids[0], 3, ok=True)
+    with app.app_context():
+        st = db.session.get(Student, stid)
+        tries = ts._latest_ids(st, ids)
+        assert [t[1] for t in tries] == [False, True, True]       # newest first: the 3rd right doesn't count
+        assert all(t[1] for t in ts._latest_ids(st, ids[:1]))     # but with nothing fresh left it does
+
+
+def test_shuffled_options_everywhere():
+    """Options are shuffled for every set; the only places that don't are a
+    teacher's preview and the novel list for old apps."""
+    import pathlib
+    root = pathlib.Path(__file__).resolve().parent.parent
+    off = []
+    for p in list((root / 'routes').rglob('*.py')) + list((root / 'utils').rglob('*.py')):
+        for m in re.finditer(r'serialize\([^)]*shuffle_options=False', p.read_text()):
+            off.append(p.relative_to(root).as_posix())
+    assert sorted(off) == ['utils/study_work.py']
+
+
+def test_wrong_options_are_the_questions_own_mistakes_with_new_numbers():
+    """The original's wrong options come from slips (here: leaving out v, and
+    adding instead of subtracting); each variant's wrong options are the same
+    slips worked with the new numbers, and the solution names them."""
+    q = FakeQ(options=[('A', '2 m/s²'), ('B', '4 m/s²'), ('C', '8 m/s²'), ('D', '9 m/s²')])
+    tpl, why = qv.build(q)
+    labels = [l for _e, l in tpl['slips']]
+    assert why == '' and 'adding instead of subtracting' in labels and any(l.startswith('leaving out') for l in labels)
+    for seed in range(1, 15):
+        v = qv.make(tpl, seed)
+        u, vv, t = [float(x) for x in re.findall(r'\d+(?:\.\d+)?', v['text'])]
+        vals = {float(x.split()[0]) for _L, x in v['options']}
+        assert round((vv + u) / t) in vals and round(u / t) in vals or round(u / t) == round((vv - u) / t)
+        assert 'Adding instead of subtracting gives' in v['explain']

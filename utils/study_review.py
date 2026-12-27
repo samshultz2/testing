@@ -247,12 +247,21 @@ def _pick(student, today):
         if not ok:
             missed.setdefault((sid, t), []).append(qid)
     picks = []
+    from utils import study_fresh as sf
+    lately = sf.recent_ids(student, today=today)   # a check of understanding: not questions seen lately
 
     def sample(sid, topic, n, avoid):
         pool = _bank_query_filter(sid, topic=topic)(_objective(study.usable(sid), Q))
         if avoid:
             pool = pool.filter(~Q.id.in_(list(avoid)[:900]))
-        return [i for (i,) in pool.with_entities(Q.id).order_by(func.random()).limit(n).all()]
+        out = []
+        if lately:
+            out = [i for (i,) in pool.filter(~Q.id.in_(list(lately)[:2000])).with_entities(Q.id)
+                   .order_by(func.random()).limit(n).all()]
+        if len(out) < n:                         # too few unseen: seen ones too
+            out += [i for (i,) in pool.filter(~Q.id.in_(out or [-1])).with_entities(Q.id)
+                    .order_by(func.random()).limit(n - len(out)).all()]
+        return out
 
     def ok_ids(ids):
         if not ids:

@@ -39,6 +39,7 @@ export default function StudySubjectScreen({ route, navigation }: any) {
   const FEW = 12;
   const shown = allTopics || topics.length <= FEW + 2 ? topics
     : [...topics.slice(0, FEW), ...topics.slice(FEW).filter((t: any) => (t.topic || t.name) === topic)];
+  const mem: any[] = topics.filter((t: any) => t.memorised);
   return (
     <Screen>
       <H1>{name}</H1>
@@ -64,6 +65,17 @@ export default function StudySubjectScreen({ route, navigation }: any) {
           query: `mode=${mode}&pick=${pick}&n=${n}${topic ? '&topic=' + encodeURIComponent(topic) : ''}`,
         })} />
       </Card>
+      {mem.length ? (
+        <Card style={{ borderLeftWidth: 4, borderLeftColor: '#7c3aed' }}>
+          <H2>Remembering answers, not the method?</H2>
+          <P muted style={{ fontSize: 13 }}>You get questions you've seen before right much more often than new ones here. Practise with questions you haven't seen.</P>
+          {mem.map((t: any) => (
+            <Text key={t.topic} style={{ color: C.ink, marginTop: 8 }}
+              onPress={() => navigation.navigate('Practice', { subjectId, title: name + ' · ' + t.topic, mode: 'practice',
+                query: `mode=practice&pick=new&n=10&topic=${encodeURIComponent(t.topic)}` })}>
+              <Text style={{ fontWeight: '800' }}>{t.topic}</Text> — {t.repeat}% seen before, {t.fresh}% new · <Text style={{ color: C.brand, fontWeight: '700' }}>10 new questions ›</Text>
+            </Text>))}
+        </Card>) : null}
       {(data.rounds || []).length ? (
         <>
           <H2>Your recent scores</H2>

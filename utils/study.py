@@ -250,30 +250,36 @@ def _topic_stats(student, subject_id):
             t, _s = label(subject_id, code, topic, sub, maps, coded)
             if t:
                 avail[t] = avail.get(t, 0) + n
-    tries = {}
+    # each try weighted: repeats of the same question count less, variants
+    # and first tries in full (utils/study_fresh.py)
+    from utils import study_fresh as sf
+    extra = (StudyAnswer.question_id, StudyAnswer.is_correct, StudyAnswer.seconds, StudyAnswer.id)
     if eng:
-        rows = [(er.label(subject_id, code, topic, sub, sec, text, maps, coded), ok) for code, topic, sub, sec, text, ok in
-                db.session.query(Q.syllabus_item_code, Q.topic, Q.subtopic, Q.section, Q.question_text, StudyAnswer.is_correct)
+        rows = [(er.label(subject_id, code, topic, sub, sec, text, maps, coded), qid, ok, secs, aid)
+                for code, topic, sub, sec, text, qid, ok, secs, aid in
+                db.session.query(Q.syllabus_item_code, Q.topic, Q.subtopic, Q.section, Q.question_text, *extra)
                 .join(StudyAnswer, StudyAnswer.question_id == Q.id)
-                .filter(StudyAnswer.student_id == student.id, Q.subject_id == subject_id).all()]
+                .filter(StudyAnswer.student_id == student.id, Q.subject_id == subject_id)
+                .order_by(StudyAnswer.id).all()]
     else:
-        rows = [(label(subject_id, code, topic, sub, maps, coded)[0], ok) for code, topic, sub, ok in
-                db.session.query(Q.syllabus_item_code, Q.topic, Q.subtopic, StudyAnswer.is_correct)
+        rows = [(label(subject_id, code, topic, sub, maps, coded)[0], qid, ok, secs, aid)
+                for code, topic, sub, qid, ok, secs, aid in
+                db.session.query(Q.syllabus_item_code, Q.topic, Q.subtopic, *extra)
                 .join(StudyAnswer, StudyAnswer.question_id == Q.id)
-                .filter(StudyAnswer.student_id == student.id, Q.subject_id == subject_id).all()]
-    rows += [(label(subject_id, code, topic, sub, maps, coded)[0], ok)
+                .filter(StudyAnswer.student_id == student.id, Q.subject_id == subject_id)
+                .order_by(StudyAnswer.id).all()]
+    rows += [(label(subject_id, code, topic, sub, maps, coded)[0], None, ok, None, None)
              for code, topic, sub, ok in _school_mock_tries(student, subject_id)]
-    for t, ok in rows:
-        if t:
-            a = tries.setdefault(t, [0, 0])
-            a[0] += 1 if ok else 0
-            a[1] += 1
+    tries = sf.tally(rows, sf.variant_ids(student) if rows else set())
     rows = []
     for t, n in avail.items():
-        c, k = tries.get(t, (0, 0))
-        accv = round(100 * c / k) if k else None
+        tl = tries.get(t)
+        k = tl.n if tl else 0
+        accv = tl.accuracy() if tl else None
         rows.append({'topic': t, 'questions': n, 'tried': k, 'accuracy': accv,
-                     'weak': k >= 3 and accv is not None and accv < 60, 'uncoded': t == NOT_CODED})
+                     'weak': k >= 3 and accv is not None and accv < 60, 'uncoded': t == NOT_CODED,
+                     'fresh': tl.fresh() if tl else None, 'repeat': tl.repeat() if tl else None,
+                     'memorised': bool(tl and tl.memorised())})
     rows.sort(key=lambda r: (r['uncoded'], r['accuracy'] is None, r['accuracy'] if r['accuracy'] is not None else 0,
                              r['topic'].lower()))
     return rows
@@ -353,9 +359,21 @@ def build_set(student, subject_id, mode='practice', n=20, year=None, body=None, 
     else:
         ids = [i for (i,) in base.with_entities(Q.id).all()]
     rng.shuffle(ids)
+    if pick not in ('due', 'mistakes'):         # answered right lately: only when nothing else is left
+        ids = _rest_last(student, subject_id, ids)
     ids = ids[:max(1, min(int(n or 20), 60))]
+    rng.shuffle(ids)
     rows = {q.id: q for q in Q.query.filter(Q.id.in_(ids or [-1])).all()}
     return [rows[i] for i in ids if i in rows]
+
+
+def _rest_last(student, subject_id, ids):
+    from utils import study_fresh as sf
+    try:
+        resting = _req_memo('resting', (student.id, subject_id), lambda: sf.resting_ids(student, subject_id))
+    except Exception:
+        return ids
+    return sf.rest_last(ids, resting)
 
 
 # "Any": the share of a set each kind gets (of what it can give), in this
@@ -399,6 +417,7 @@ def _mixed_ids(student, subject_id, base, n, rng):
     def add(ids, k):
         ids = [i for i in ids if i not in seen]
         rng.shuffle(ids)
+        ids = _rest_last(student, subject_id, ids)
         for i in ids[:k]:
             seen.add(i); out.append(i)
     for kind, share in MIX:
@@ -446,7 +465,7 @@ def _en_note(q):
     return note_topic(q)
 
 
-def serialize(qs, student, shuffle_options=True, rng=None):
+def serialize(qs, student, shuffle_options=True, rng=None, variants=False):
     """Questions as the study page needs them (text already made safe HTML).
 
     ``shuffle_options``: list each question's options in a new random order
@@ -499,6 +518,13 @@ def serialize(qs, student, shuffle_options=True, rng=None):
             # oral forms: the app offers "Listen" (the phone's own voice)
             'oral': (q.section or '') if (q.section or '') in ORAL_KEYS else '',
         })
+    if variants:                                  # seen before: new numbers, same method
+        try:
+            from utils import question_variants as qv
+            qv.apply_to_items(out, qs, student, rng)
+        except Exception:
+            from models import db
+            db.session.rollback()
     return out
 
 
@@ -524,23 +550,44 @@ def _seconds(v):
     return n if 0 < n <= 3600 else None
 
 
-def record(student, question, selected=None, correct=None, mode='practice', confident=None, seconds=None):
+def record(student, question, selected=None, correct=None, mode='practice', confident=None, seconds=None,
+           variant=None):
     """Save one try. Objective: marked against the key. Theory: the student's
     own 'I got it' / 'I missed it'. ``confident`` is the student's "sure" /
-    "guessing"; ``seconds`` the time they spent on it."""
+    "guessing"; ``seconds`` the time they spent on it. ``variant``: the seed
+    of the new numbers it was shown with (utils/question_variants) — marked
+    against that variant's own answer."""
     from models import db, StudyAnswer
+    vkey = None
     if question.question_type == 'theory':
         partly = str(correct).lower() == 'partly'
         ok, sel = (False if partly else bool(correct)), ('P' if partly else None)
         mode = 'theory'
     else:
         sel = (selected or '').strip().upper()[:1] or None
-        ok = bool(sel) and sel == (question.correct_option or '').upper()
-    db.session.add(StudyAnswer(student_id=student.id, question_id=question.id, subject_id=question.subject_id,
-                               selected=sel, is_correct=ok, mode=mode,
-                               confident=None if mode == 'theory' else _confident(confident),
-                               seconds=None if mode == 'theory' else _seconds(seconds)))
+        if variant not in (None, '', 0, '0'):
+            from utils import question_variants as qv
+            vkey = qv.mark(question, variant)
+        ok = bool(sel) and sel == (vkey or (question.correct_option or '').upper())
+    row = StudyAnswer(student_id=student.id, question_id=question.id, subject_id=question.subject_id,
+                      selected=sel, is_correct=ok, mode=mode,
+                      confident=None if mode == 'theory' else _confident(confident),
+                      seconds=None if mode == 'theory' else _seconds(seconds))
+    db.session.add(row)
+    if vkey:
+        from utils import question_variants as qv
+        qv.remember(student, question, variant, row)
     return ok
+
+
+def variant_key(question, variant):
+    """The key to show back after an answer: the variant's own when it was one."""
+    if variant not in (None, '', 0, '0'):
+        from utils import question_variants as qv
+        k = qv.mark(question, variant)
+        if k:
+            return k
+    return (question.correct_option or '').upper()
 
 
 # ---- spaced repetition + the Daily mix -------------------------------------

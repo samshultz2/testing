@@ -42,6 +42,8 @@
 .ss-t:hover b{color:var(--px)}
 .ss-rv{display:inline-block;margin-left:.35rem;font-size:.66rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;border-radius:6px;padding:.05rem .35rem;vertical-align:middle}
 .ss-rv.due{background:#fee2e2;color:#b91c1c}.ss-rv.soon{background:#fef3c7;color:#92400e}.ss-rv.fresh{background:#dcfce7;color:#166534}
+.ss-mem{display:inline-block;margin-left:.35rem;font-size:.66rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;background:#ede9fe;color:#6d28d9;border-radius:6px;padding:.05rem .35rem;vertical-align:middle}
+.ss-memo{border-left:4px solid #7c3aed}.ss-memo li{margin:.3rem 0}
 .ss-weak{display:inline-block;margin-left:.35rem;font-size:.66rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;background:#fee2e2;color:#b91c1c;border-radius:6px;padding:.05rem .35rem;vertical-align:middle}
 .ss-go{position:sticky;bottom:0;padding:.7rem 0 .2rem;background:linear-gradient(transparent,#eef2f7 35%)}
 .good{color:#15803d}.mid{color:#b45309}.bad{color:#b91c1c}
@@ -139,6 +141,17 @@
 </section>
 {% endif %}
 
+{% set mem = (topics or [])|selectattr('memorised')|list %}
+{% if mem %}
+<section class="ss-card ss-memo">
+  <h2><i class="fas fa-brain" aria-hidden="true"></i> Remembering answers, not the method?</h2>
+  <p class="p-muted" style="margin:.2rem 0 .5rem">In {{ 'this topic' if mem|length == 1 else 'these topics' }} you get questions you've seen before right much more often than new ones. That usually means the answers are remembered, not worked out. Practise with questions you haven't seen.</p>
+  <ul style="margin:0;padding-left:1.1rem">
+    {% for t in mem %}<li><b>{{ t.topic }}</b> — {{ t.repeat }}% on questions seen before, {{ t.fresh }}% on new ones ·
+      <a href="{{ url_for('mock_jamb_portal.study_session', subject_id=subject.id, mode='practice', topic=t.topic, pick='new', n=10) }}">10 new questions</a></li>{% endfor %}
+  </ul>
+</section>
+{% endif %}
 {% if topics %}
 <section class="ss-card">
   <h2>Your topics <span class="p-muted" style="font-weight:500;font-size:.8rem">— weakest first · tap one to practise it</span></h2>
@@ -146,7 +159,7 @@
     {% for t in topics if not t.uncoded %}
     <div class="ss-tw{{ ' ss-hide' if loop.index > 8 }}" {% if loop.index > 8 %}hidden{% endif %}>
     <a class="ss-t" href="{{ url_for('mock_jamb_portal.study_session', subject_id=subject.id, mode='practice', topic=t.topic, n=20) }}">
-      <b>{{ t.topic }}{% if t.weak %}<span class="ss-weak">weak</span>{% endif %}{% set rvt = (revise or {}).get(t.topic) %}{% if rvt %}<span class="ss-rv {{ rvt.status }}" title="Due for revision {{ rvt.due }}">{{ 'revise now' if rvt.status == 'due' else ('revise tomorrow' if rvt.status == 'soon' else 'fresh') }}</span>{% endif %}{% if t.topic in noted %}<span class="ss-nb" title="Lesson notes">notes</span>{% endif %}</b>
+      <b>{{ t.topic }}{% if t.weak %}<span class="ss-weak">weak</span>{% endif %}{% if t.memorised %}<span class="ss-mem" title="Right on questions seen before ({{ t.repeat }}%) but not on new ones ({{ t.fresh }}%)">remembering?</span>{% endif %}{% set rvt = (revise or {}).get(t.topic) %}{% if rvt %}<span class="ss-rv {{ rvt.status }}" title="Due for revision {{ rvt.due }}">{{ 'revise now' if rvt.status == 'due' else ('revise tomorrow' if rvt.status == 'soon' else 'fresh') }}</span>{% endif %}{% if t.topic in noted %}<span class="ss-nb" title="Lesson notes">notes</span>{% endif %}</b>
       <span class="pc {{ ('good' if t.accuracy >= 70 else ('mid' if t.accuracy >= 50 else 'bad')) if t.accuracy is not none else 'p-muted' }}">{{ (t.accuracy ~ '%') if t.accuracy is not none else 'new' }}</span>
       <div class="bar" aria-hidden="true"><i style="width:{{ t.accuracy or 0 }}%;background:{{ '#16a34a' if (t.accuracy or 0) >= 70 else ('#f59e0b' if (t.accuracy or 0) >= 50 else '#ef4444') }}"></i></div>
       <small>{{ t.tried }} tried · {{ t.questions }} question{{ '' if t.questions == 1 else 's' }}</small>

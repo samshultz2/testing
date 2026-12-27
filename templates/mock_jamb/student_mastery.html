@@ -56,6 +56,17 @@
     </div>
 </div>
 
+{% if remembering %}
+<div class="card mt-3" style="border-left:4px solid #7c3aed"><div class="card-header"><h3><i class="fas fa-brain" style="color:#7c3aed;"></i> Study area: may be remembering answers</h3></div>
+    <div class="card-body">
+        <p class="text-sm text-muted">In these topics the student gets questions they have seen before right far more often than new ones — likely remembered answers rather than understanding. The study area now gives them unseen questions and new numbers here; a quick check in class helps too.</p>
+        <table class="table table-sm"><thead><tr><th>Subject</th><th>Topic</th><th>Seen before</th><th>New questions</th><th>Tries</th></tr></thead><tbody>
+        {% for r in remembering %}<tr><td>{{ r.subject }}</td><td>{{ r.topic }}</td><td>{{ r.repeat }}%</td><td>{{ r.fresh }}%</td><td>{{ r.tried }}</td></tr>{% endfor %}
+        </tbody></table>
+    </div>
+</div>
+{% endif %}
+
 {% if data.trend %}
 <div class="card mt-3"><div class="card-header"><h3><i class="fas fa-chart-line"></i> Progress across mocks</h3></div>
     <div class="card-body table-responsive">

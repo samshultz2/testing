@@ -8,6 +8,13 @@ from routes.api_v1 import api_v1_bp, api_error, body, student_required
 
 
 
+def variants_ok():
+    """Number variants only for app versions that send back which numbers
+    they showed (older ones would be marked against the original answer)."""
+    from flask import request
+    return request.headers.get('X-Study-Variants') == '1'
+
+
 def plain(v):
     """Make helper output JSON-safe (dates, model rows, tuples, sets)."""
     if isinstance(v, dict):
@@ -130,7 +137,7 @@ def study_review():
     if not qs:
         return api_error('Nothing to review yet: practise a few topics this week and they come back at the weekend.',
                          404, 'empty')
-    items = study.serialize(qs, st)
+    items = study.serialize(qs, st, variants=variants_ok())
     for it in items:
         it['why'] = 'review'
     return jsonify(items=plain(_abs_items(items)), done=bool(row.completed_at), title='Weekend review')
@@ -158,7 +165,7 @@ def study_daily():
     if not qs:
         return api_error('No questions for a Daily mix yet — ask your school to add past '
                          'questions for your subjects.', 404, 'empty')
-    items = study.serialize(qs, st)
+    items = study.serialize(qs, st, variants=variants_ok())
     sched = study.review_schedule(st)
     missed = set(mock_wrong_ids(st))
     for it in items:
@@ -285,7 +292,7 @@ def study_questions(subject_id):
                              topic=(a.get('topic') or None), qtype=qtype, pick=pick)
     if not qs:
         return api_error('No questions match that choice — try fewer filters.', 404, 'empty')
-    items = study.serialize(qs, st)
+    items = study.serialize(qs, st, variants=variants_ok())
     if mode == 'quiz':                         # marked on hand-in: don't ship the key
         for it in items:
             it['correct'] = None
@@ -330,9 +337,9 @@ def study_answer():
     ok = study.record(g.api_student, q, selected=d.get('selected'),
                       correct='partly' if raw == 'partly' else raw in ('1', 'true', 'yes'),
                       mode=d.get('mode') if d.get('mode') in ('daily', 'drill', 'review') else 'practice',
-                      confident=d.get('sure'), seconds=d.get('seconds'))
+                      confident=d.get('sure'), seconds=d.get('seconds'), variant=d.get('variant'))
     db.session.commit()
-    return jsonify(ok=True, correct=ok, key=(q.correct_option or '').upper())
+    return jsonify(ok=True, correct=ok, key=study.variant_key(q, d.get('variant')))
 
 
 @api_v1_bp.route('/study/round', methods=['POST'])
@@ -371,10 +378,11 @@ def study_submit():
         if q is None or q.question_type == 'theory':
             continue
         out[str(q.id)] = {'correct': study.record(g.api_student, q, selected=row.get('selected'), mode='quiz',
-                                                  confident=row.get('sure'), seconds=row.get('seconds')),
-                          'key': (q.correct_option or '').upper(),
-                          'explain': str(question_html(q.explanation))
-                          if (q.explanation and q.explanation_source != 'ai') else ''}
+                                                  confident=row.get('sure'), seconds=row.get('seconds'),
+                                                  variant=row.get('variant')),
+                          'key': study.variant_key(q, row.get('variant')),
+                          'explain': '' if row.get('variant') else (str(question_html(q.explanation))
+                          if (q.explanation and q.explanation_source != 'ai') else '')}
     db.session.commit()
     return jsonify(ok=True, results=out)
 

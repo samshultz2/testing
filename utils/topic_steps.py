@@ -342,15 +342,32 @@ def _latest(student, qids):
 
 
 def _latest_ids(student, qids):
-    """As _latest, with each answer's id: [(question_id, right, answer_id)]."""
+    """As _latest, with each answer's id: [(question_id, right, answer_id)].
+
+    A right answer on the 3rd or later try at the same question doesn't count
+    towards mastering a step (it may be remembered), unless it was on new
+    numbers (a variant) or every question in the step has already been
+    answered at least twice (nothing fresh is left)."""
     from models import StudyAnswer
+    from utils import study_fresh as sf
     if not qids:
         return []
     rows = (StudyAnswer.query.with_entities(StudyAnswer.question_id, StudyAnswer.is_correct, StudyAnswer.id)
             .filter(StudyAnswer.student_id == student.id, StudyAnswer.question_id.in_(list(qids)),
                     StudyAnswer.mode != 'theory')
-            .order_by(StudyAnswer.id.desc()).limit(200).all())
-    return [(a, bool(b), c) for a, b, c in rows]
+            .order_by(StudyAnswer.id).limit(2000).all())
+    count = {}
+    for a, _b, _c in rows:
+        count[a] = count.get(a, 0) + 1
+    exhausted = len(count) >= len(set(qids)) and min(count.values() or [0]) >= 2
+    variants = sf.variant_ids(student) if not exhausted and any(v >= 3 for v in count.values()) else set()
+    nth, out = {}, []
+    for a, b, c in rows:
+        nth[a] = nth.get(a, 0) + 1
+        ok = bool(b) and (nth[a] <= 2 or exhausted or c in variants)
+        out.append((a, ok, c))
+    out.reverse()
+    return out[:200]
 
 
 def _changed_after():

@@ -92,7 +92,7 @@
       return L;
     }
     function saveAnswer(q, body) {
-      var row = {qid: q.id, selected: body.selected || '', at: new Date().toISOString().slice(0, 19)};
+      var row = {qid: q.id, selected: body.selected || '', variant: q.variant || '', at: new Date().toISOString().slice(0, 19)};
       if (MODE === 'offline' || !U.answer) { if (!q.theory) { queue(row); flush(U.sync, CSRF, U.fresh); } return; }
       send(U.answer, body).catch(function () { if (!q.theory) queue(row); });
     }
@@ -101,6 +101,7 @@
       var s = state[n];
       var h = '<div class="sx-meta"><span class="n">' + (n + 1) + ' / ' + ITEMS.length + '</span>'
         + (q.body ? '<span>' + esc(q.body) + (q.year ? ' ' + esc(q.year) : '') + '</span>' : (q.year ? '<span>' + esc(q.year) + '</span>' : ''))
+        + (q.variant_note ? '<span title="You have seen this question before, so the numbers are new. Work it out again."><i class="fas fa-shuffle" aria-hidden="true"></i> ' + esc(q.variant_note) + '</span>' : '')
         + ((MODE === 'daily' || MODE === 'review' || MODE === 'offline' || MODE === 'fix') && q.subject ? '<span class="n">' + esc(q.subject) + '</span>' : '')
         + (q.why === 'review' ? '<span class="rv"><i class="fas fa-rotate"></i> Review</span>' : '')
         + (q.repeat >= 2 ? '<span class="rp" title="This question has been set in ' + q.repeat + ' different papers"><i class="fas fa-repeat"></i> Asked ' + q.repeat + '×</span>' : '')
@@ -188,7 +189,7 @@
       var q = ITEMS[i], s = state[i]; if (s.done || busy) return;
       s.secs = secondsOn(i); leaveView(); viewIdx = -1;
       s.sel = letter; s.done = true; s.ok = letter === q.correct; renderPractice();     // instant: the key is on the page
-      saveAnswer(q, {qid: q.id, selected: letter, mode: MODE === 'sprint' ? 'practice' : MODE,
+      saveAnswer(q, {qid: q.id, selected: letter, mode: MODE === 'sprint' ? 'practice' : MODE, variant: q.variant || '',
                      sure: s.sure === null ? '' : (s.sure ? 'sure' : 'guess'), seconds: s.secs});
       if (MODE === 'sprint') {                              // keep the pace: move on by itself
         if (s.ok) streak++; else streak = 0;
@@ -225,7 +226,7 @@
       busy = true; clearInterval(timer); leaveView(); viewIdx = -1;
       app.innerHTML = '<p class="p-muted" style="text-align:center;margin:1rem 0"><i class="fas fa-circle-notch fa-spin"></i> Marking…</p>';
       send(U.submit, {answers: ITEMS.map(function (q, k) { var st = state[k];
-        return {qid: q.id, selected: st.sel || '', sure: st.sure === null ? '' : (st.sure ? 'sure' : 'guess'),
+        return {qid: q.id, selected: st.sel || '', variant: q.variant || '', sure: st.sure === null ? '' : (st.sure ? 'sure' : 'guess'),
                 seconds: st.sel ? Math.max(1, Math.round(st.spent)) : ''}; })}).then(function (r) {
         ITEMS.forEach(function (q, k) { var x = (r.results || {})[q.id]; state[k].done = true; state[k].ok = !!(x && x.correct); });
         finished = true; busy = false; results();
@@ -234,7 +235,7 @@
         var at = new Date().toISOString().slice(0, 19);
         ITEMS.forEach(function (q, k) {              // mark here and keep the answers to send later
           state[k].done = true; state[k].ok = state[k].sel === q.correct;
-          queue({qid: q.id, selected: state[k].sel || '', at: at});
+          queue({qid: q.id, selected: state[k].sel || '', variant: q.variant || '', at: at});
         });
         finished = true; results(true);
       });

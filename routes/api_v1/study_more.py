@@ -23,9 +23,11 @@ def _abs(url):
     return url or ''
 
 
-def _items_for(qs, shuffle_options=True, **extra):
+def _items_for(qs, shuffle_options=True, variants=True, **extra):
     from utils import study
-    out = {'items': plain(_abs_items(study.serialize(qs, g.api_student, shuffle_options=shuffle_options)))}
+    from routes.api_v1.study import variants_ok
+    out = {'items': plain(_abs_items(study.serialize(qs, g.api_student, shuffle_options=shuffle_options,
+                                                     variants=variants and variants_ok())))}
     out.update(extra)
     return jsonify(out)
 
@@ -754,7 +756,7 @@ def study_sync():
             at = None
         if at is None or at > now or at < now - timedelta(days=60):
             at = now
-        study.record(st, q, selected=row.get('selected'), mode='offline')
+        study.record(st, q, selected=row.get('selected'), mode='offline', variant=row.get('variant'))
         db.session.flush()
         last = (StudyAnswer.query.filter_by(student_id=st.id, question_id=q.id)
                 .order_by(StudyAnswer.id.desc()).first())

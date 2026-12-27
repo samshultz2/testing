@@ -84,7 +84,7 @@ export function schoolUrlFrom(input: string): string | null {
 async function request<T>(method: string, path: string, body?: unknown, base?: string): Promise<T> {
   const root = base || baseUrl;
   if (!root) throw new ApiError('Choose your school first.', 0, 'no_school');
-  const headers: Record<string, string> = { Accept: 'application/json', 'X-App-Version': APP_VERSION };
+  const headers: Record<string, string> = { Accept: 'application/json', 'X-App-Version': APP_VERSION, 'X-Study-Variants': '1' };
   if (token && !base) headers.Authorization = `Bearer ${token}`;
   if (body !== undefined) headers['Content-Type'] = 'application/json';
   let res: Response;

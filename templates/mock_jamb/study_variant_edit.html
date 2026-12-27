@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}New numbers · question {{ q.id }} - {{ app_name }}{% endblock %}
+{% block breadcrumb %}<a href="{{ index_url }}">Mock JAMB</a> / <a href="{{ back }}">New numbers</a> / <span>Question {{ q.id }}</span>{% endblock %}
+{% block extra_css %}
+<style>
+.qv-card{background:var(--bg-card);border:1px solid var(--border-color);border-radius:18px;padding:1rem 1.1rem;margin-bottom:1rem}
+.qv-card h3{margin:0 0 .5rem;font-size:1rem}
+.qv-opts{margin:.4rem 0 0;padding-left:0;list-style:none}.qv-opts li{margin:.15rem 0}
+.qv-opts li.ok{font-weight:800;color:#047857}
+.qv-f label{display:block;font-weight:700;margin:.6rem 0 .2rem}
+.qv-f input,.qv-f textarea{width:100%;border:1px solid var(--border-color);border-radius:10px;padding:.5rem .6rem;font-family:ui-monospace,monospace;background:var(--bg-card);color:var(--text-primary)}
+.qv-f small{color:var(--text-muted)}
+</style>
+{% endblock %}
+{% block content %}
+<div class="qv-card">
+  <h3>{{ subject.name }} · question {{ q.id }}</h3>
+  <div>{{ q_html }}</div>
+  <ul class="qv-opts">{% for L, t in q.options %}{% if t %}<li class="{{ 'ok' if L == (q.correct_option or '')|upper }}">{{ L }}. {{ t }}</li>{% endif %}{% endfor %}</ul>
+  <p class="text-muted" style="margin:.6rem 0 0">
+    {% if row %}New numbers are <b>{{ 'off' if row.status == 'off' else 'on' }}</b> for this question ({{ 'your template' if row.source == 'staff' else 'read from the worked solution' }}).{% else %}No template yet.{% endif %}
+  </p>
+  <form method="post" style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.6rem">
+    <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+    {% if row %}<button class="btn btn-sm btn-secondary" name="action" value="{{ 'on' if row.status == 'off' else 'off' }}">Switch {{ 'on' if row.status == 'off' else 'off' }}</button>{% endif %}
+    <button class="btn btn-sm btn-secondary" name="action" value="auto">Read from the worked solution again</button>
+  </form>
+</div>
+{% if samples %}
+<div class="qv-card">
+  <h3>What students see (examples)</h3>
+  {% for v in samples %}
+  <div style="border-top:1px solid var(--border-color);padding:.6rem 0">
+    <div>{{ v.html }}</div>
+    <ul class="qv-opts">{% for L, t in v.opts %}<li class="{{ 'ok' if L == v.correct }}">{{ L }}. {{ t }}</li>{% endfor %}</ul>
+    <details><summary>Worked solution</summary><div>{{ v.explain_html }}</div></details>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+<div class="qv-card">
+  <h3>Write it yourself</h3>
+  <p class="text-muted">Use LaTeX without \( \). Each given value that appears once in the question will be changed; values not in the question (like g = 10) stay fixed. It is checked before saving: with the question's own numbers it must give the marked answer.</p>
+  <form method="post" class="qv-f">
+    <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+    <label for="f1">Formula</label><input id="f1" name="formula" value="{{ form.formula }}" placeholder="a = \frac{v - u}{t}">
+    <label for="f2">Given (one per line)</label><textarea id="f2" name="givens" rows="4" placeholder="u = 10\ \text{m/s}">{{ form.givens }}</textarea>
+    <label for="f3">Find</label><input id="f3" name="find" value="{{ form.find }}" placeholder="a">
+    <button class="btn btn-primary" name="action" value="save" style="margin-top:.7rem">Check and save</button>
+  </form>
+</div>
+{% endblock %}

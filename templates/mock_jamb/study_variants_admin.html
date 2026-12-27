@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}New numbers — Mock JAMB - {{ app_name }}{% endblock %}
+{% block breadcrumb %}<a href="{{ index_url }}">Mock JAMB</a> / <a href="{{ url_for('mock_jamb.study_admin') }}">Study area</a> / <span>New numbers</span>{% endblock %}
+{% block extra_css %}
+<style>
+.qv-bar{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin-bottom:1rem}
+.qv-bar select{flex:1 1 220px;max-width:320px;border:1px solid var(--border-color);border-radius:12px;padding:.6rem .7rem;background:var(--bg-card);color:var(--text-primary);font:inherit}
+.qv-card{background:var(--bg-card);border:1px solid var(--border-color);border-radius:18px;padding:1rem 1.1rem;margin-bottom:1rem}
+.qv-card p{margin:.3rem 0;color:var(--text-muted);font-size:.9rem}
+.qv-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.2rem .9rem;align-items:center;padding:.75rem 0;border-top:1px solid var(--border-color)}
+.qv-row:first-child{border-top:0}
+.qv-row .t{overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.qv-row small{color:var(--text-muted);font-size:.8rem}
+.qv-pill{display:inline-block;font-size:.7rem;font-weight:800;border-radius:999px;padding:.1rem .5rem;margin-left:.35rem;background:#ecfdf5;color:#047857}
+.qv-pill.off{background:#f3f4f6;color:#6b7280}.qv-pill.staff{background:#eef2ff;color:#4338ca}
+</style>
+{% endblock %}
+{% block content %}
+<div class="qv-card">
+  <h2 style="margin:0 0 .3rem">New numbers for seen questions</h2>
+  <p>A student who has answered a calculation question before gets it again with different numbers, so they have to work it out, not remember the answer. The numbers, the right answer, the wrong options and the worked solution are made from the question's own worked solution (its Formula / Given / Find lines) — no AI is used. A template is only kept if, with the original numbers, it gives exactly the marked answer.</p>
+  <p>Questions with a picture, a passage or several steps are left as they are. You can switch any template off, or write the formula yourself.</p>
+</div>
+<form class="qv-bar" method="get">
+  <select name="subject_id" onchange="this.form.submit()" aria-label="Subject">
+    {% for s in subjects %}<option value="{{ s.id }}" {{ 'selected' if subject and s.id == subject.id }}>{{ s.name }}</option>{% endfor %}
+  </select>
+  <noscript><button class="btn btn-secondary">Show</button></noscript>
+</form>
+{% if subject %}
+<div class="qv-card">
+  <b>{{ subject.name }}</b>: {{ counts.get('ok', 0) }} question{{ '' if counts.get('ok', 0) == 1 else 's' }} get new numbers{% if counts.get('off') %} · {{ counts.off }} switched off{% endif %}.
+  <form method="post" action="{{ url_for('mock_jamb.study_variants_build') }}" style="margin-top:.6rem">
+    <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="subject_id" value="{{ subject.id }}">
+    <button class="btn btn-primary"><i class="fas fa-shuffle"></i> Find questions that can get new numbers</button>
+    <small class="text-muted" style="display:block;margin-top:.3rem">Safe to run again after explanations change; templates you wrote yourself are kept.</small>
+  </form>
+</div>
+<div class="qv-card">
+  {% for r in rows %}
+  <div class="qv-row">
+    <div><div class="t">{{ (r.question.question_text if r.question else '(question removed)')|striptags|truncate(180) }}</div>
+      <small>#{{ r.row.question_id }}{% if r.sample %} · e.g. {{ r.sample.text|striptags|truncate(110) }}{% endif %}</small></div>
+    <div>{% if r.row.status == 'off' %}<span class="qv-pill off">off</span>{% else %}<span class="qv-pill">on</span>{% endif %}{% if r.row.source == 'staff' %}<span class="qv-pill staff">yours</span>{% endif %}
+      <a class="btn btn-sm btn-secondary" href="{{ url_for('mock_jamb.study_variant_edit', question_id=r.row.question_id) }}">Open</a></div>
+  </div>
+  {% else %}
+  <p>No templates yet. Press the button above to look through {{ subject.name }}'s calculation questions.</p>
+  {% endfor %}
+</div>
+{% else %}
+<div class="qv-card"><p>No calculation subjects with study questions yet.</p></div>
+{% endif %}
+{% endblock %}

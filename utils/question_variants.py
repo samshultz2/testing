@@ -1,0 +1,1016 @@
+"""Number variants: the same calculation with new numbers, so a student who
+has seen a question before can't just remember its answer.
+
+No AI is needed. A template is read from the question's worked solution,
+which for calculation questions is laid out as
+
+    Formula:  \\(a = \\frac{v - u}{t}\\)
+    Given:    • \\(u = 10\\ \\text{m/s}\\)  • \\(v = 30\\ \\text{m/s}\\)  • \\(t = 5\\ \\text{s}\\)
+    Find:     \\(a\\)
+
+The formula becomes the answer rule; each given value that appears exactly
+once in the question becomes a slot ({u}); given values not in the question
+(g = 10, constants) stay fixed. A template is kept only if
+
+* the formula, fed the original numbers, gives the original right answer;
+* every option is a plain number (so new options can be written the same way);
+* a few sample variants can be made (clean answers, four different options).
+
+A variant: new numbers in a range around the originals (same decimals,
+same roundness), the answer from the formula, three wrong options from
+common slips (an operation flipped, a term dropped, the original options'
+spread), shuffled; and a worked solution with the new numbers. The seed of
+the random numbers goes with the question, so the server can mark the
+answer itself (``letter_for``).
+
+Questions with a picture, a passage, several steps, or numbers that can't be
+matched one-to-one are left alone. Staff can switch a template off, or edit
+it by hand (the same check runs before saving).
+"""
+from __future__ import annotations
+
+import ast
+import json
+import math
+import random
+import re
+
+VERSION = 1
+SAMPLE_SEEDS = (11, 23, 37, 41, 53, 67)
+NEED_SAMPLES = 4
+TRIES = 150
+
+_READY = set()
+
+
+def ensure_table():
+    from models import db, QuestionTemplate, QuestionVariantAnswer
+    if 'ok' in _READY:
+        return
+    for M in (QuestionTemplate, QuestionVariantAnswer):
+        try:
+            M.__table__.create(bind=db.engine, checkfirst=True)
+        except Exception:
+            db.session.rollback()
+    _READY.add('ok')
+
+
+# ---- reading LaTeX ---------------------------------------------------------------
+_FUNCS = ('sqrt', 'sin', 'cos', 'tan', 'log', 'ln', 'pi')
+
+
+def norm_sym(tex):
+    """'v_{0}' -> 'v_0', '\\theta' -> 'theta', 'V_1' -> 'V_1'."""
+    s = re.sub(r'\\(mathrm|mathit|text)\{([^{}]*)\}', r'\2', str(tex or ''))
+    s = s.replace('\\', '').replace('{', '').replace('}', '').replace(' ', '')
+    return s
+
+
+def _braced(s, i):
+    """The {...} group starting at s[i] == '{': (inside, index after)."""
+    depth = 0
+    for j in range(i, len(s)):
+        if s[j] == '{':
+            depth += 1
+        elif s[j] == '}':
+            depth -= 1
+            if depth == 0:
+                return s[i + 1:j], j + 1
+    raise ValueError('unbalanced braces')
+
+
+def _unlatex(s):
+    """LaTeX maths -> a plain expression with (), *, /, ** and function names."""
+    s = re.sub(r'\\(left|right|displaystyle|,|;|!|:|quad)', ' ', s)
+    s = s.replace('\\ ', ' ').replace('\\times', '*').replace('\\cdot', '*').replace('\\div', '/')
+    s = s.replace('×', '*').replace('÷', '/').replace('−', '-')
+    out, i = [], 0
+    while i < len(s):
+        if s.startswith('\\frac', i) or s.startswith('\\dfrac', i) or s.startswith('\\tfrac', i):
+            i = s.index('{', i)
+            a, i = _braced(s, i)
+            while i < len(s) and s[i] == ' ':
+                i += 1
+            b, i = _braced(s, i)
+            out.append('((%s)/(%s))' % (_unlatex(a), _unlatex(b)))
+        elif s.startswith('\\sqrt', i):
+            i += 5
+            root = None
+            if i < len(s) and s[i] == '[':
+                k = s.index(']', i)
+                root, i = s[i + 1:k], k + 1
+            a, i = _braced(s, i)
+            out.append(('sqrt(%s)' % _unlatex(a)) if root is None else '((%s)**(1/(%s)))' % (_unlatex(a), _unlatex(root)))
+        elif s[i] == '^':
+            i += 1
+            if i < len(s) and s[i] == '{':
+                a, i = _braced(s, i)
+                if a.strip() in ('\\circ', 'o'):
+                    continue                     # degrees mark
+                out.append('**(%s)' % _unlatex(a))
+            else:
+                out.append('**' + s[i])
+                i += 1
+        elif s[i] == '\\':
+            m = re.match(r'\\([A-Za-z]+)', s[i:])
+            name = m.group(1) if m else ''
+            i += 1 + len(name)
+            if name == 'circ':
+                continue
+            out.append(' %s ' % name)
+        elif s[i] in '{}':
+            out.append('(' if s[i] == '{' else ')')
+            i += 1
+        else:
+            out.append(s[i])
+            i += 1
+    return ''.join(out)
+
+
+def to_expr(tex, symbols):
+    """Python expression over s0, s1 … for a LaTeX right-hand side, or None.
+    ``symbols``: {normalised symbol: identifier}. Implicit products
+    ("at", "2\\pi r") are made explicit; any other letters mean we can't read it."""
+    try:
+        plain = _unlatex(tex)
+    except (ValueError, IndexError):
+        return None
+    plain = re.sub(r'([A-Za-z]+)_\(([^()]*)\)', r'\1_\2', plain)     # v_(0) -> v_0
+    plain = plain.replace('\\', '')
+    names = sorted(symbols, key=len, reverse=True)
+    toks, i = [], 0
+    while i < len(plain):
+        c = plain[i]
+        if c.isspace():
+            i += 1
+            continue
+        m = re.match(r'\d+(?:\.\d+)?', plain[i:])
+        if m:
+            toks.append(('n', m.group(0)))
+            i += len(m.group(0))
+            continue
+        if plain.startswith('**', i):
+            toks.append(('o', '**'))
+            i += 2
+            continue
+        if c in '+-*/':
+            toks.append(('o', c))
+            i += 1
+            continue
+        if c in '()':
+            toks.append(('p', c))
+            i += 1
+            continue
+        hit = next((nm for nm in names if plain.startswith(nm, i)), None)
+        fn = next((f for f in _FUNCS if plain.startswith(f, i)), None)
+        if hit and (not fn or len(hit) >= len(fn)):
+            toks.append(('n', symbols[hit]))
+            i += len(hit)
+            continue
+        if fn:
+            toks.append(('f' if fn != 'pi' else 'n', fn))
+            i += len(fn)
+            continue
+        return None                              # a letter we don't know
+    out = []
+    for k, (kind, v) in enumerate(toks):
+        if out:
+            pk, pv = toks[k - 1]
+            if (pk == 'n' or (pk == 'p' and pv == ')')) and (kind in ('n', 'f') or (kind == 'p' and v == '(')):
+                out.append('*')
+        out.append(v)
+    expr = ''.join(out)
+    try:
+        _check(ast.parse(expr, mode='eval'))
+    except (SyntaxError, ValueError):
+        return None
+    return expr
+
+
+_OK_NODES = (ast.Expression, ast.BinOp, ast.UnaryOp, ast.Constant, ast.Name, ast.Load, ast.Call,
+             ast.Add, ast.Sub, ast.Mult, ast.Div, ast.Pow, ast.USub, ast.UAdd)
+
+
+def _check(tree):
+    for node in ast.walk(tree):
+        if not isinstance(node, _OK_NODES):
+            raise ValueError('not allowed')
+        if isinstance(node, ast.Call) and not (isinstance(node.func, ast.Name) and node.func.id in _FUNCS):
+            raise ValueError('function')
+
+
+class _Floats(ast.NodeTransformer):
+    def visit_Constant(self, node):
+        return ast.copy_location(ast.Constant(float(node.value)), node) if isinstance(node.value, (int, float)) else node
+
+
+_CODE = {}
+
+
+def _compiled(expr):
+    """The checked formula, compiled once. Only + - * / **, numbers, names
+    and the few maths functions pass _check, and numbers are made floats
+    (so a huge power overflows at once instead of running on)."""
+    code = _CODE.get(expr)
+    if code is None:
+        tree = ast.parse(expr, mode='eval')
+        _check(tree)
+        tree = ast.fix_missing_locations(_Floats().visit(tree))
+        code = compile(tree, '<formula>', 'eval')
+        if len(_CODE) > 5000:
+            _CODE.clear()
+        _CODE[expr] = code
+    return code
+
+
+def _env(deg):
+    def trig(f):
+        return (lambda x: f(math.radians(x))) if deg else f
+    return {'__builtins__': {}, 'sqrt': math.sqrt, 'sin': trig(math.sin), 'cos': trig(math.cos),
+            'tan': trig(math.tan), 'log': math.log10, 'ln': math.log, 'pi': math.pi}
+
+
+_ENVS = {True: _env(True), False: _env(False)}
+
+
+def evaluate(expr, values, deg=True):
+    """The value of ``expr`` with these values; None if it can't be worked out."""
+    try:
+        code = _compiled(expr)
+        env = dict(_ENVS[bool(deg)])
+        env.update(values)
+        v = eval(code, env)                     # noqa: S307 - checked above: arithmetic only
+        v = float(v)
+    except Exception:
+        return None
+    return v if not isinstance(v, complex) and math.isfinite(v) else None
+
+
+def _eval(n, env):
+    if isinstance(n, ast.Constant):
+        return n.value
+    if isinstance(n, ast.Name):
+        return env[n.id]
+    if isinstance(n, ast.UnaryOp):
+        v = _eval(n.operand, env)
+        return -v if isinstance(n.op, ast.USub) else v
+    if isinstance(n, ast.Call):
+        return env[n.func.id](*[_eval(a, env) for a in n.args])
+    a, b = _eval(n.left, env), _eval(n.right, env)
+    if isinstance(n.op, ast.Pow) and (abs(b) > 12 or abs(a) > 1e8):
+        raise ValueError('too big')
+    return {ast.Add: lambda: a + b, ast.Sub: lambda: a - b, ast.Mult: lambda: a * b,
+            ast.Div: lambda: a / b, ast.Pow: lambda: a ** b}[type(n.op)]()
+
+
+# ---- numbers in text -----------------------------------------------------------------
+_NUM = re.compile(r'(?<![\d.])-?\d{1,3}(?:,\d{3})+(?:\.\d+)?(?![\d.])|(?<![\d.])-?\d+(?:\.\d+)?(?![\d.])')
+_SCI = re.compile(r'\\times\s*10\^|×\s*10|x\s*10\^|e[+-]?\d', re.I)
+
+
+def _plain(s):
+    from utils.answer_ai import _plain as p
+    return p(s, 600)
+
+
+def option_number(text):
+    """(value, decimals, prefix, suffix) for an option that is one plain
+    number with words or a unit around it ('N 400', '\\(4\\ \\text{m/s}^2\\)',
+    '2.5 cm'), else None."""
+    t = str(text or '')
+    if _SCI.search(t):
+        return None
+    nums = list(_NUM.finditer(t))
+    if len(nums) != 1:
+        nums = [m for m in nums if not re.match(r'\^', t[max(0, m.start() - 2):m.start()].strip()[-1:] or ' ')]
+        if len(nums) != 1:
+            return None
+    m = nums[0]
+    raw = m.group(0).replace(',', '')
+    dec = len(raw.split('.')[1]) if '.' in raw else 0
+    return float(raw), dec, t[:m.start()], t[m.end():]
+
+
+def given_value(tex):
+    """(value, decimals, unit LaTeX) from '10\\ \\text{m/s}', else None (an
+    expression or a power of ten is not a simple given)."""
+    t = str(tex or '').strip()
+    if _SCI.search(t) or '\\frac' in t:
+        return None
+    m = re.match(r'\s*(-?\d+(?:\.\d+)?)', t)
+    if not m:
+        return None
+    raw = m.group(1)
+    unit = t[m.end():].strip()
+    unit = re.sub(r'^(\\[ ,;!]|~)+', '', unit).strip()
+    if re.match(r'^[\d.]', unit):
+        return None
+    return float(raw), (len(raw.split('.')[1]) if '.' in raw else 0), unit
+
+
+def fmt_num(v, dec):
+    s = ('%.' + str(dec) + 'f') % v
+    if s.startswith('-0') and float(s) == 0:
+        s = s[1:]
+    return s
+
+
+# ---- reading the worked solution -----------------------------------------------------
+_FORMULA = re.compile(r'\[b\]Formula[^\[]*:\[/b\]\s*\\\((.+?)\\\)', re.S)
+_FIND = re.compile(r'\[b\]Find:\[/b\]\s*\\\((.+?)\\\)', re.S)
+_GIVEN = re.compile(r'\[b\]Given:\[/b\]\s*\[ul\](.*?)\[/ul\]', re.S)
+_ITEM = re.compile(r'\[\*\]\s*\\\((.+?)\\\)')
+_WATCH = re.compile(r'\[b\]Watch out:\[/b\]\s*(.+)$', re.S)
+
+
+def calc_subject(name):
+    return bool(re.search(r'math|physics|chemistry|account|further', name or '', re.I))
+
+
+def build(q, subject_name=None):
+    """(template dict, '') or (None, why not)."""
+    if (q.question_type or '') == 'theory':
+        return None, 'theory'
+    if q.image_url or q.passage_id:
+        return None, 'has a picture or passage'
+    ex = q.explanation or ''
+    if '[b]Step ' in ex:
+        return None, 'several steps'
+    fm, fd, gv = _FORMULA.search(ex), _FIND.search(ex), _GIVEN.search(ex)
+    if not (fm and fd and gv):
+        return None, 'no Formula / Given / Find in the worked solution'
+    formula = fm.group(1).strip()
+    if formula.count('=') != 1:
+        return None, 'formula not "x = ..."'
+    lhs, rhs = [x.strip() for x in formula.split('=')]
+    find = norm_sym(fd.group(1))
+    solve = norm_sym(lhs) != find               # the unknown is inside: solved numerically
+    syms, ident = {}, {}
+    for k, item in enumerate(_ITEM.findall(gv.group(1))):
+        if item.count('=') != 1:
+            return None, 'a given is not "x = value"'
+        s, v = [x.strip() for x in item.split('=')]
+        gvv = given_value(v)
+        if gvv is None:
+            return None, 'a given value is not a plain number'
+        name = norm_sym(s)
+        if not name or name in ident:
+            return None, 'given symbols unclear'
+        sid = 's%d' % k
+        ident[name] = sid
+        syms[sid] = {'tex': s, 'value': gvv[0], 'dec': gvv[1], 'unit': gvv[2], 'var': False}
+    if not syms:
+        return None, 'nothing given'
+    if solve:
+        if find in ident or not find:
+            return None, 'formula does not give the thing to find'
+        ident[find] = 'x'
+        a, b = to_expr(lhs, ident), to_expr(rhs, ident)
+        expr = '(%s) - (%s)' % (a, b) if a and b else None
+        if expr is None or 'x' not in re.findall(r'\b[a-z]\w*', expr):
+            return None, "can't read the formula"
+    else:
+        expr = to_expr(rhs, ident)
+    if expr is None:
+        return None, "can't read the formula"
+    used = set(re.findall(r's\d+', expr))
+    syms = {k: v for k, v in syms.items() if k in used}
+    text = q.question_text or ''
+    deg = '\\circ' in ex or '°' in text
+    # each given that appears once in the question becomes a slot
+    spans = []
+    values = [round(s['value'], 9) for s in syms.values()]
+    brackets = [(m.start(), m.end()) for m in re.finditer(r'\[[^\]]*\]|\((?:take|use|given)[^)]*\)', text, re.I)]
+    for sid, s in syms.items():
+        if norm_sym(s['tex']) in CONSTANTS:
+            continue
+        raw = fmt_num(s['value'], s['dec'])
+        hits = [m for m in re.finditer(r'(?<![\d.,])' + re.escape(raw) + r'(?![\d]|\.\d)', text)]
+        if len(hits) == 1 and any(a <= hits[0].start() < b for a, b in brackets):
+            continue                             # "[g = 10 m/s²]", "(take g = 10)": a stated constant
+        if len(hits) == 1 and values.count(round(s['value'], 9)) == 1:
+            s['var'] = True
+            spans.append((hits[0].start(), hits[0].end(), sid))
+        elif len(hits) > 1:
+            return None, 'a number appears more than once in the question'
+    if not spans:
+        return None, 'no given number found in the question'
+    spans.sort()
+    if any(spans[i][1] > spans[i + 1][0] for i in range(len(spans) - 1)):
+        return None, 'numbers overlap'
+    tpl_text, last = '', 0
+    for a, b, sid in spans:
+        tpl_text += text[last:a].replace('{', '{{').replace('}', '}}') + '{' + sid + '}'
+        last = b
+    tpl_text += text[last:].replace('{', '{{').replace('}', '}}')
+    # the options: all plain numbers, written alike
+    opts = {L: option_number(v) for L, v in q.options if v}
+    key = (q.correct_option or '').strip().upper()[:1]
+    if len(opts) < 4 or key not in opts or any(v is None for v in opts.values()):
+        return None, 'options are not all plain numbers'
+    want, dec, pre, suf = opts[key]
+    ans0 = _answer(expr, {k: s['value'] for k, s in syms.items()}, deg, solve, want)
+    if ans0 is None or not _same(ans0, want, dec):
+        return None, "the formula doesn't give the marked answer"
+    ratios = [opts[L][0] / want for L in sorted(opts) if L != key and want]
+    if any(_same(opts[L][0], want, dec) for L in opts if L != key):
+        return None, 'two options are the same'
+    m = _WATCH.search(ex)
+    tpl = {'v': VERSION, 'text': tpl_text, 'expr': expr, 'solve': solve, 'syms': syms, 'find_tex': fd.group(1).strip(),
+           'formula_tex': formula, 'deg': deg, 'opt': {'dec': dec, 'pre': pre, 'suf': suf},
+           'ratios': ratios, 'ans0': ans0, 'watch': (m.group(1).strip()[:400] if m else '')}
+    tpl['slips'] = match_slips(tpl, q)         # the mistakes the question's own wrong options come from
+    why = verify(tpl, q)
+    return (tpl, '') if not why else (None, why)
+
+
+CONSTANTS = {'g', 'c', 'h', 'G', 'R', 'k', 'e', 'N_A', 'NA', 'epsilon_0', 'mu_0', 'sigma', 'pi', 'F', 'L_A'}
+
+
+def _answer(expr, vals, deg, solve=False, near=None):
+    """The answer: the formula's value, or (solve) the one root of
+    expr(x) = 0. With several roots: the one nearest ``near`` if given, else
+    None (ambiguous)."""
+    if not solve:
+        return evaluate(expr, vals, deg)
+    def f(x):
+        v = dict(vals)
+        v['x'] = x
+        return evaluate(expr, v, deg)
+    roots = []
+    for sign in (1, -1):
+        prev_x, prev_y = None, None
+        for i in range(161):                   # 1e-6 .. 1e10, ten points a decade
+            x = sign * 10 ** (-6 + i / 10.0)
+            y = f(x)
+            if y is None:
+                prev_x = None
+                continue
+            if y == 0:
+                roots.append(x)
+            elif prev_x is not None and (y > 0) != (prev_y > 0):
+                r = _bisect(f, prev_x, x, prev_y)
+                if r is not None:
+                    roots.append(r)
+            prev_x, prev_y = x, y
+    roots = sorted(set(round(r, 9) for r in roots))
+    if not roots:
+        return None
+    if near is not None:
+        return min(roots, key=lambda r: abs(r - near))
+    return roots[0] if len(roots) == 1 else None
+
+
+def _bisect(f, a, b, fa):
+    for _ in range(200):
+        m = (a + b) / 2
+        fm = f(m)
+        if fm is None:
+            return None
+        if fm == 0 or abs(b - a) <= 1e-12 * max(1.0, abs(m)):
+            break
+        if (fm > 0) == (fa > 0):
+            a, fa = m, fm
+        else:
+            b = m
+    m = (a + b) / 2
+    fm = f(m)
+    # a sign change with a jump (an asymptote), not a root
+    return m if fm is not None and abs(fm) < 1e-6 * max(1.0, abs(f(a) or 0), abs(f(b) or 0)) else None
+
+
+def _same(a, b, dec):
+    return abs(a - b) <= max(0.5 * 10 ** -dec, 0.005 * abs(b))
+
+
+def verify(tpl, q=None):
+    """'' when the template is safe to use, else why not."""
+    try:
+        syms = tpl['syms']
+        if not any(s.get('var') for s in syms.values()):
+            return 'no number to change'
+        if q is not None:
+            orig = tpl['text'].format(**{k: fmt_num(s['value'], s['dec']) for k, s in syms.items()})
+            if orig != (q.question_text or ''):
+                return "the template doesn't rebuild the question"
+            opts = {L: option_number(v) for L, v in q.options if v}
+            key = (q.correct_option or '').strip().upper()[:1]
+            a0 = _answer(tpl['expr'], {k: s['value'] for k, s in syms.items()}, tpl.get('deg', True),
+                         tpl.get('solve'), opts[key][0] if opts.get(key) else None)
+            if key not in opts or opts[key] is None or a0 is None or not _same(a0, opts[key][0], tpl['opt']['dec']):
+                return "the formula doesn't give the marked answer"
+        ok = sum(1 for s in SAMPLE_SEEDS if make(tpl, s) is not None)
+        return '' if ok >= NEED_SAMPLES else 'new numbers rarely give a clean answer'
+    except Exception as exc:                    # noqa: BLE001 - any broken template is just not used
+        return 'broken template (%s)' % type(exc).__name__
+
+
+# ---- making a variant -----------------------------------------------------------------
+def _pick(rng, s):
+    v, dec = s['value'], s['dec']
+    mag = abs(v)
+    if dec == 0 and mag >= 10:
+        z = len(str(int(mag))) - len(str(int(mag)).rstrip('0'))
+        step = 10 ** min(z, len(str(int(mag))) - 1)
+    else:
+        step = 10 ** -dec if dec else 1
+    lo, hi = max(step, mag * 0.4), mag * 1.6 + step
+    n = rng.randint(int(round(lo / step)), max(int(round(lo / step)), int(round(hi / step))))
+    x = round(n * step, dec)
+    return -x if v < 0 else x
+
+
+_FLIP = {ast.Add: (ast.Sub, 'subtracting instead of adding'), ast.Sub: (ast.Add, 'adding instead of subtracting'),
+         ast.Mult: (ast.Div, 'dividing instead of multiplying'), ast.Div: (ast.Mult, 'multiplying instead of dividing')}
+
+
+def _names(syms):
+    return {k: s['tex'] for k, s in syms.items()}
+
+
+def _show(node, syms):
+    """A part of the formula in LaTeX, with its symbols (for naming a mistake)."""
+    names = {k: v['tex'] for k, v in syms.items()}
+    if isinstance(node, ast.Name) and node.id in names:
+        return '\\(%s\\)' % names[node.id]
+    t = ast.unparse(node)
+    t = re.sub(r'\bs\d+\b', lambda m: names.get(m.group(0), m.group(0)), t)
+    t = re.sub(r'sqrt\(([^()]*)\)', r'\\sqrt{\1}', t)
+    t = t.replace('**', '^').replace('*', ' \\times ')
+    return '\\(%s\\)' % t
+
+
+def slips(expr, syms=None):
+    """Typical mistakes, each as (wrong formula, what the student did):
+    an operation the wrong way round, a term or factor left out, forgetting
+    to square / to take the square root, squaring when not needed, leaving
+    out a 1/2, g = 9.8 for 10 (or back), a Celsius temperature not changed
+    to kelvin, and a unit slip of 10, 100 or 1000."""
+    syms = syms or {}
+    out = []
+
+    def variants(edit):
+        t = ast.parse(expr, mode='eval')
+        for k, node in enumerate([n for n in ast.walk(t) if isinstance(n, (ast.BinOp, ast.Call, ast.Name))]):
+            t2 = ast.parse(expr, mode='eval')
+            node2 = [n for n in ast.walk(t2) if isinstance(n, (ast.BinOp, ast.Call, ast.Name))][k]
+            for new, label in edit(node2):
+                t3 = _replace(t2, node2, new)
+                out.append((ast.unparse(t3), label))
+                t2 = ast.parse(expr, mode='eval')
+                node2 = [n for n in ast.walk(t2) if isinstance(n, (ast.BinOp, ast.Call, ast.Name))][k]
+
+    def edit(n):
+        res = []
+        if isinstance(n, ast.BinOp):
+            if type(n.op) in _FLIP:
+                op, label = _FLIP[type(n.op)]
+                res.append((ast.BinOp(n.left, op(), n.right), label))
+            if isinstance(n.op, ast.Pow):
+                if isinstance(n.right, ast.Constant) and n.right.value == 2:
+                    res.append((n.left, 'forgetting to square ' + _show(n.left, syms)))
+                if isinstance(n.right, ast.Constant) and n.right.value == 0.5:
+                    res.append((n.left, 'forgetting the square root'))
+            elif isinstance(n.op, (ast.Mult, ast.Div)):
+                for keep, drop in ((n.left, n.right), (n.right, n.left)):
+                    if keep is n.right and isinstance(n.op, ast.Div):
+                        continue
+                    if isinstance(drop, ast.Constant) and drop.value in (2, 0.5):
+                        res.append((keep, 'leaving out the %s' % ('\\(\\frac{1}{2}\\)' if
+                                    (drop.value == 2) == isinstance(n.op, ast.Div) else 'factor 2')))
+                    else:
+                        res.append((keep, 'leaving out ' + _show(drop, syms)))
+            elif isinstance(n.op, (ast.Add, ast.Sub)):
+                res.append((n.left, 'leaving out ' + _show(n.right, syms)))
+                res.append((n.right, 'leaving out ' + _show(n.left, syms)))
+        elif isinstance(n, ast.Call) and n.func.id == 'sqrt':
+            res.append((n.args[0], 'forgetting the square root'))
+        elif isinstance(n, ast.Name) and n.id in syms:
+            s = syms[n.id]
+            name = norm_sym(s['tex'])
+            if name == 'g' and s['value'] in (10, 9.8, 9.81):
+                other = 9.8 if s['value'] == 10 else 10.0
+                res.append((ast.Constant(other), 'using \\(g = %g\\)' % other))
+            if 'K' in (s.get('unit') or '') and s['value'] > 273:
+                res.append((ast.BinOp(n, ast.Sub(), ast.Constant(273.0)),
+                            'using the Celsius temperature for ' + _show(n, syms) + ' instead of kelvin'))
+            res.append((ast.BinOp(n, ast.Pow(), ast.Constant(2.0)), 'squaring ' + _show(n, syms)))
+        return res
+
+    variants(edit)
+    for f in (10, 100, 1000):
+        out.append(('(%s) * %d' % (expr, f), 'a unit slip (%d times too big)' % f))
+        out.append(('(%s) / %d' % (expr, f), 'a unit slip (%d times too small)' % f))
+    seen, res = set(), []
+    for e, label in out:
+        if e not in seen and e != expr:
+            seen.add(e)
+            res.append((e, label))
+    return res
+
+
+_SLIPS = {}
+
+
+def _slips_cached(expr, syms):
+    k = (expr, json.dumps(syms, sort_keys=True))
+    if k not in _SLIPS:
+        if len(_SLIPS) > 2000:
+            _SLIPS.clear()
+        _SLIPS[k] = slips(expr, syms)
+    return _SLIPS[k]
+
+
+def _replace(tree, old, new):
+    if tree.body is old:
+        tree.body = new
+        return tree
+    for parent in ast.walk(tree):
+        for f, val in ast.iter_fields(parent):
+            if val is old:
+                setattr(parent, f, new)
+            elif isinstance(val, list):
+                for i, v in enumerate(val):
+                    if v is old:
+                        val[i] = new
+    return tree
+
+
+def _wrong_exprs(expr):
+    return [e for e, _l in slips(expr)]
+
+
+def _slip_value(tpl, e, vals, ans=None):
+    if not tpl.get('solve'):
+        return evaluate(e, vals, tpl.get('deg', True))
+    if ans is None:
+        ans = _answer(tpl['expr'], vals, tpl.get('deg', True), True)
+    return _answer(e, vals, tpl.get('deg', True), True, ans)
+
+
+def match_slips(tpl, q):
+    """Which mistakes give the question's own wrong options (with its own
+    numbers): [(wrong formula, label)], one for each option it explains."""
+    opts = {L: option_number(v) for L, v in q.options if v}
+    key = (q.correct_option or '').strip().upper()[:1]
+    vals = {k: s['value'] for k, s in tpl['syms'].items()}
+    dec = tpl['opt']['dec']
+    found = []
+    a0 = tpl.get('ans0')
+    cands = [(e, l, _slip_value(tpl, e, vals, a0)) for e, l in slips(tpl['expr'], tpl['syms'])]
+    for L, o in sorted(opts.items()):
+        if L == key or o is None:
+            continue
+        hit = next(((e, l) for e, l, v in cands if v is not None and _same(v, o[0], max(dec, o[1]))
+                    and (e, l) not in found), None)
+        if hit:
+            found.append(hit)
+    return found
+
+
+def make(tpl, seed):
+    """{text, options: [[L, text]], correct, explain, values} or None."""
+    rng = random.Random('%s-%s' % (seed, tpl['expr']))
+    syms, o = tpl['syms'], tpl['opt']
+    dec, deg = o['dec'], tpl.get('deg', True)
+    sign = 1 if tpl['ans0'] >= 0 else -1
+    for attempt in range(TRIES):
+        vals = {k: (_pick(rng, s) if s.get('var') else s['value']) for k, s in syms.items()}
+        if all(vals[k] == s['value'] for k, s in syms.items() if s.get('var')):
+            continue
+        ans = _answer(tpl['expr'], vals, deg, tpl.get('solve'))
+        if ans is None or ans == 0 or (ans > 0) != (sign > 0):
+            continue
+        if not (abs(tpl['ans0']) / 50 <= abs(ans) <= abs(tpl['ans0']) * 50):
+            continue                             # far from the original: numbers out of the question's world
+        strict = attempt < TRIES * 2 // 3
+        if strict and abs(ans - round(ans, dec)) > 1e-9 * max(1.0, abs(ans)):
+            continue
+        a_txt = fmt_num(ans, dec)
+        if float(a_txt) == 0:
+            continue
+        wrong, why_wrong = [], []
+        known = [tuple(x) for x in tpl.get('slips', [])]
+        others = [x for x in _slips_cached(tpl['expr'], syms) if x not in known
+                  and not x[1].startswith('squaring ')]   # only when the question itself has it
+        def cands():                          # worked out only until three are found
+            for e, l in known:
+                yield _slip_value(tpl, e, vals, ans), l, True
+            for e, l in others[:(12 if tpl.get('solve') else 40)]:
+                yield _slip_value(tpl, e, vals, ans), l, False
+            for r in tpl.get('ratios', []):
+                yield ans * r, '', False
+        for c, label, own in cands():              # the question's own kinds of mistake first
+            if c is None or (c > 0) != (sign > 0):
+                continue
+            if not own and not (abs(ans) / 20 <= abs(c) <= abs(ans) * 20):
+                continue
+            t = fmt_num(c, dec)
+            if float(t) == 0 or t == a_txt or t in wrong:
+                continue
+            if any(abs(float(t) - float(u)) < 0.03 * max(abs(float(t)), abs(float(u))) for u in [a_txt] + wrong):
+                continue                         # too close to another option
+            wrong.append(t)
+            why_wrong.append((t, label))
+            if len(wrong) == 3:
+                break
+        if len(wrong) < 3:
+            continue
+        texts = [a_txt] + wrong
+        order = list(range(4))
+        rng.shuffle(order)
+        letters = 'ABCD'
+        options = [[letters[i], o['pre'] + texts[j] + o['suf']] for i, j in enumerate(order)]
+        correct = letters[order.index(0)]
+        text = tpl['text'].format(**{k: fmt_num(v, syms[k]['dec']) for k, v in vals.items()})
+        return {'text': text, 'options': options, 'correct': correct, 'values': vals,
+                'explain': _explain(tpl, vals, a_txt, options[order.index(0)][1], why_wrong)}
+    return None
+
+
+def letter_for(tpl, seed):
+    v = make(tpl, seed)
+    return v['correct'] if v else None
+
+
+# ---- the worked solution with the new numbers ------------------------------------------
+_PREC = {ast.Add: 1, ast.Sub: 1, ast.Mult: 2, ast.Div: 3, ast.Pow: 4}
+
+
+def _tex(n, vals, syms, deg):
+    if isinstance(n, ast.Constant):
+        return fmt_num(n.value, 0) if float(n.value).is_integer() else str(n.value)
+    if isinstance(n, ast.Name):
+        if n.id == 'pi':
+            return '\\pi'
+        v = vals[n.id]
+        t = fmt_num(v, syms[n.id]['dec'])
+        return '(%s)' % t if v < 0 else t
+    if isinstance(n, ast.UnaryOp):
+        return '-' + _tex(n.operand, vals, syms, deg)
+    if isinstance(n, ast.Call):
+        a = _tex(n.args[0], vals, syms, deg)
+        f = n.func.id
+        if f == 'sqrt':
+            return '\\sqrt{%s}' % a
+        return '\\%s(%s%s)' % (f, a, '^\\circ' if deg and f in ('sin', 'cos', 'tan') else '')
+    op = type(n.op)
+    a, b = _tex(n.left, vals, syms, deg), _tex(n.right, vals, syms, deg)
+    if op is ast.Div:
+        return '\\frac{%s}{%s}' % (a, b)
+    p = _PREC[op]
+
+    def wrap(child, t, right=False):
+        if isinstance(child, ast.BinOp) and type(child.op) is not ast.Div and (
+                _PREC[type(child.op)] < p or (right and _PREC[type(child.op)] == p and op in (ast.Sub,))):
+            return '(%s)' % t
+        return t
+    if op is ast.Pow:
+        base = a if isinstance(n.left, (ast.Name, ast.Constant)) else '(%s)' % a
+        return '%s^{%s}' % (base, b)
+    sym = {ast.Add: ' + ', ast.Sub: ' - ', ast.Mult: ' \\times '}[op]
+    return wrap(n.left, a) + sym + wrap(n.right, b, True)
+
+
+def _sub_tex(side, syms, vals):
+    """One side of the formula with each given symbol replaced by its value."""
+    out = side.strip()
+    for k, s in sorted(syms.items(), key=lambda kv: -len(kv[1]['tex'])):
+        v = fmt_num(vals[k], s['dec'])
+        tex = s['tex'].strip()
+        pat = ((r'(?<![A-Za-z\\])' if tex[:1].isalpha() else '') + re.escape(tex)
+               + (r'(?![A-Za-z_{])' if tex[-1:].isalpha() else r'(?![_{])'))
+        out = re.sub(pat, lambda m: '(%s)' % v, out)
+    return out
+
+
+def _explain(tpl, vals, a_txt, answer_text, why_wrong=()):
+    syms = tpl['syms']
+    tree = ast.parse(tpl['expr'], mode='eval')
+    given = ''.join('[*]\\(%s = %s%s\\)' % (s['tex'], fmt_num(vals[k], s['dec']),
+                                           ('\\ ' + s['unit']) if s.get('unit') else '')
+                    for k, s in syms.items())
+    suf = tpl['opt']['suf']
+    unit = '' if ('\\' in suf or '\\)' in suf) else _plain(suf).strip()
+    if tpl.get('solve'):
+        lhs, rhs = tpl['formula_tex'].split('=')
+        lines = ['Put in the numbers, then make \\(%s\\) the subject:' % tpl['find_tex'],
+                 '\\(%s = %s\\)' % (_sub_tex(lhs, syms, vals), _sub_tex(rhs, syms, vals)),
+                 '\\(%s = %s\\)%s' % (tpl['find_tex'], a_txt, (' ' + unit) if unit else '')]
+    else:
+        lines = ['\\(%s = %s\\)' % (tpl['find_tex'], _tex(tree.body, vals, syms, tpl.get('deg', True))),
+                 '\\(%s = %s\\)%s' % (tpl['find_tex'], a_txt, (' ' + unit) if unit else '')]
+    out = ('[b]Formula:[/b] \\(%s\\)[br][b]Given:[/b][ul]%s[/ul][b]Find:[/b] \\(%s\\)[br]'
+           '[b]Solution:[/b][br]%s[br][b]Answer:[/b] %s' % (tpl['formula_tex'], given, tpl['find_tex'],
+                                                            '[br]'.join(lines), _plain(answer_text)))
+    pre = tpl['opt']['pre']
+    slipped = ['%s gives %s' % (label[:1].upper() + label[1:], pre + t + suf) for t, label in why_wrong if label]
+    if slipped:                                   # each wrong option is a real mistake: name it
+        out += '[br][b]Watch out:[/b][ul]' + ''.join('[*]' + x for x in slipped) + '[/ul]'
+    elif tpl.get('watch') and not re.search(r'\d', tpl['watch']):   # one quoting the old numbers is left out
+        out += '[br][b]Watch out:[/b] ' + tpl['watch']
+    return out
+
+
+# ---- stored templates --------------------------------------------------------------------
+def template_for(question_id):
+    """The working template for a question, or None."""
+    return templates_for([question_id]).get(question_id)
+
+
+def templates_for(ids):
+    from models import db, QuestionTemplate
+    ids = [i for i in ids if i]
+    if not ids:
+        return {}
+    ensure_table()
+    try:
+        rows = QuestionTemplate.query.filter(QuestionTemplate.question_id.in_(ids),
+                                             QuestionTemplate.status == 'ok').all()
+    except Exception:
+        db.session.rollback()
+        return {}
+    out = {}
+    for r in rows:
+        try:
+            out[r.question_id] = json.loads(r.data)
+        except ValueError:
+            continue
+    return out
+
+
+def save(q, tpl, source='auto'):
+    from models import db, QuestionTemplate, local_now
+    ensure_table()
+    row = QuestionTemplate.query.filter_by(question_id=q.id).first()
+    if row is None:
+        row = QuestionTemplate(question_id=q.id, subject_id=q.subject_id)
+        db.session.add(row)
+    elif row.source == 'staff' and source == 'auto':
+        return row                               # a teacher's own template is kept
+    row.data = json.dumps(tpl)
+    row.source = source
+    row.status = row.status if row.status == 'off' else 'ok'
+    row.updated_at = local_now()
+    return row
+
+
+def build_subject(subject, apply=False, limit=None):
+    """Find templates for a subject's calculation questions. Returns counts
+    {checked, made, kept_staff, reasons: {why: n}}. Saves only with apply."""
+    from models import db, MockJAMBQuestion as Q, QuestionTemplate
+    ensure_table()
+    qs = (Q.query.filter(Q.subject_id == subject.id, Q.mock_exam_id.is_(None),
+                         Q.explanation.like('%[b]Formula%'))
+          .order_by(Q.id))
+    if limit:
+        qs = qs.limit(limit)
+    staff = {r.question_id for r in QuestionTemplate.query.filter_by(subject_id=subject.id, source='staff').all()}
+    res = {'checked': 0, 'made': 0, 'kept_staff': 0, 'reasons': {}}
+    for q in qs.all():
+        res['checked'] += 1
+        if q.id in staff:
+            res['kept_staff'] += 1
+            continue
+        tpl, why = build(q, subject.name)
+        if tpl is None:
+            res['reasons'][why] = res['reasons'].get(why, 0) + 1
+            if apply:                            # a template that stopped working is dropped
+                QuestionTemplate.query.filter_by(question_id=q.id, source='auto').delete()
+            continue
+        res['made'] += 1
+        if apply:
+            save(q, tpl)
+    if apply:
+        db.session.commit()
+    return res
+
+
+def counts(subject_id):
+    from models import db, QuestionTemplate
+    ensure_table()
+    try:
+        rows = (db.session.query(QuestionTemplate.status, db.func.count(QuestionTemplate.id))
+                .filter(QuestionTemplate.subject_id == subject_id).group_by(QuestionTemplate.status).all())
+    except Exception:
+        db.session.rollback()
+        return {}
+    return dict(rows)
+
+
+# ---- serving and marking ------------------------------------------------------------------
+def seen_ids(student, ids):
+    """Of these questions, the ones this student has answered before."""
+    from models import db, StudyAnswer
+    ids = list(ids)
+    if not ids:
+        return set()
+    return {i for (i,) in db.session.query(StudyAnswer.question_id).filter(
+        StudyAnswer.student_id == student.id, StudyAnswer.question_id.in_(ids)).distinct().all()}
+
+
+def apply_to_items(items, qs, student, rng=None):
+    """Swap in a variant for each calculation question the student has seen
+    before (and has a working template). Each changed item gets 'variant'
+    (the seed) and 'variant_note'."""
+    from utils.mathtext import question_html
+    rng = rng or random.Random()
+    ids = [q.id for q in qs if (q.question_type or '') != 'theory']
+    tpls = templates_for(ids)
+    if not tpls:
+        return items
+    seen = seen_ids(student, tpls)
+    for it in items:
+        tpl = tpls.get(it.get('id'))
+        if tpl is None or it['id'] not in seen:
+            continue
+        seed = rng.randint(1, 2 ** 31 - 1)
+        v = make(tpl, seed)
+        if v is None:
+            continue
+        it['html'] = str(question_html(v['text']))
+        opts = [[L, str(question_html(t))] for L, t in v['options']]
+        rng.shuffle(opts)
+        it['options'] = opts
+        it['correct'] = v['correct']
+        it['explain'] = str(question_html(v['explain']))
+        it['explain_ai'] = False
+        it['variant'] = seed
+        it['variant_note'] = 'New numbers, same method'
+        it['year'] = ''
+    return items
+
+
+def mark(question, seed):
+    """The right letter for a variant of this question, or None (no template)."""
+    try:
+        seed = int(seed)
+    except (TypeError, ValueError):
+        return None
+    tpl = template_for(question.id)
+    return letter_for(tpl, seed) if tpl else None
+
+
+def remember(student, question, seed, answer):
+    from models import db, QuestionVariantAnswer
+    ensure_table()
+    try:
+        db.session.flush()
+        db.session.add(QuestionVariantAnswer(student_id=student.id, question_id=question.id, seed=int(seed),
+                                             answer_id=answer.id if answer is not None else None))
+    except Exception:
+        db.session.rollback()
+
+
+def variant_answer_ids(student):
+    """Ids of this student's StudyAnswer rows that were on a variant."""
+    from models import db, QuestionVariantAnswer
+    ensure_table()
+    try:
+        return {a for (a,) in db.session.query(QuestionVariantAnswer.answer_id).filter(
+            QuestionVariantAnswer.student_id == student.id, QuestionVariantAnswer.answer_id.isnot(None)).all()}
+    except Exception:
+        db.session.rollback()
+        return set()
+
+
+def build_from_parts(q, formula, givens, find):
+    """A teacher's own template: the formula, the given values (one
+    "symbol = value unit" per line) and the thing to find, in LaTeX without
+    \\( \\). The same checks as a template read from the worked solution."""
+    class _Q:
+        pass
+    p = _Q()
+    for k in ('id', 'question_type', 'image_url', 'passage_id', 'question_text', 'options', 'correct_option'):
+        setattr(p, k, getattr(q, k))
+    items = ''.join('[*]\\(%s\\)' % ln.strip() for ln in (givens or '').splitlines() if ln.strip())
+    p.explanation = '[b]Formula:[/b] \\(%s\\)[br][b]Given:[/b][ul]%s[/ul][b]Find:[/b] \\(%s\\)' % (
+        (formula or '').strip(), items, (find or '').strip())
+    return build(p)
+
+
+def parts(tpl):
+    """The formula, givens and find of a template, for the edit form."""
+    if not tpl:
+        return {'formula': '', 'givens': '', 'find': ''}
+    lines = ['%s = %s%s' % (s['tex'], fmt_num(s['value'], s['dec']), (' ' + s['unit']) if s.get('unit') else '')
+             for s in tpl['syms'].values()]
+    return {'formula': tpl.get('formula_tex', ''), 'givens': '\n'.join(lines), 'find': tpl.get('find_tex', '')}
+
+
+def subject_rows(subject_id, limit=300):
+    """Templates of one subject for the staff page: [{row, question, sample}]."""
+    from models import QuestionTemplate, MockJAMBQuestion as Q
+    ensure_table()
+    rows = (QuestionTemplate.query.filter_by(subject_id=subject_id)
+            .order_by(QuestionTemplate.id.desc()).limit(limit).all())
+    qs = {q.id: q for q in Q.query.filter(Q.id.in_([r.question_id for r in rows] or [-1])).all()}
+    out = []
+    for r in rows:
+        try:
+            tpl = json.loads(r.data or '{}')
+        except ValueError:
+            tpl = None
+        out.append({'row': r, 'question': qs.get(r.question_id), 'tpl': tpl,
+                    'sample': make(tpl, SAMPLE_SEEDS[0]) if tpl else None})
+    return out
