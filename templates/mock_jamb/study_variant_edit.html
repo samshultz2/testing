@@ -26,6 +26,8 @@
     {% if row and row.status == 'pending' %}<button class="btn btn-sm btn-primary" name="action" value="approve"><i class="fas fa-check"></i> I've checked the examples — approve</button>{% endif %}
     {% if row %}<button class="btn btn-sm btn-secondary" name="action" value="{{ 'on' if row.status == 'off' else 'off' }}">Switch {{ 'on' if row.status == 'off' else 'off' }}</button>{% endif %}
     <button class="btn btn-sm btn-secondary" name="action" value="auto">Read from the worked solution again</button>
+    <textarea hidden id="qvCopySrc">{{ copy }}</textarea>
+    <button type="button" class="btn btn-sm btn-secondary" id="qvCopy"><i class="fas fa-copy" aria-hidden="true"></i> Copy</button>
   </form>
 </div>
 {% if samples %}
@@ -51,4 +53,11 @@
     <button class="btn btn-primary" name="action" value="save" style="margin-top:.7rem">Check and save</button>
   </form>
 </div>
+<script nonce="{{ csp_nonce }}">
+document.getElementById('qvCopy').addEventListener('click',function(){
+  var b=this,text=document.getElementById('qvCopySrc').value;
+  var done=function(){var o=b.innerHTML;b.innerHTML='<i class="fas fa-check"></i> Copied';setTimeout(function(){b.innerHTML=o},1500)};
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(done)}else{var t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(t);done()}
+});
+</script>
 {% endblock %}

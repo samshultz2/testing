@@ -51,6 +51,11 @@
     <button class="btn btn-sm btn-secondary" name="all" value="1" data-confirm="Approve every waiting question in {{ subject.name }}? Only do this once you have checked their examples.">Approve all {{ counts.pending }} waiting</button>
   </div>
   {% endif %}
+  {% if rows %}
+  <div style="display:flex;justify-content:flex-end;margin-bottom:.3rem">
+    <button type="button" class="btn btn-sm btn-secondary" data-qv-copy-all><i class="fas fa-copy" aria-hidden="true"></i> Copy all on this page</button>
+  </div>
+  {% endif %}
   {% for r in rows %}
   <div class="qv-row">
     <div>
@@ -62,7 +67,9 @@
       </div>{% endif %}
       <small>#{{ r.row.question_id }}</small></div>
     <div>{% if r.row.status == 'off' %}<span class="qv-pill off">off</span>{% elif r.row.status == 'pending' %}<span class="qv-pill off" style="background:#fef3c7;color:#92400e">waiting</span>{% else %}<span class="qv-pill">approved</span>{% endif %}{% if r.row.source == 'staff' %}<span class="qv-pill staff">yours</span>{% endif %}
-      <a class="btn btn-sm btn-secondary" href="{{ url_for('mock_jamb.study_variant_edit', question_id=r.row.question_id) }}">Open</a></div>
+      {% if r.copy %}<textarea hidden class="qv-copy-src">{{ r.copy }}</textarea>
+      <button type="button" class="btn btn-sm btn-secondary" data-qv-copy title="Copy the question and its options"><i class="fas fa-copy" aria-hidden="true"></i> Copy</button>{% endif %}
+      <a class="btn btn-sm btn-secondary" href="{{ url_for('mock_jamb.study_variant_edit', question_id=r.row.question_id) }}"><i class="fas fa-pen" aria-hidden="true"></i> Edit</a></div>
   </div>
   {% else %}
   <p>No templates {{ 'here' if show else 'yet. Press the button above to look through ' ~ subject.name ~ "'s calculation questions" }}.</p>
@@ -75,6 +82,21 @@
   </nav>
   {% endif %}
 </form>
+<script nonce="{{ csp_nonce }}">
+(function(){
+  function put(text, btn){
+    var done=function(){var o=btn.innerHTML;btn.innerHTML='<i class="fas fa-check"></i> Copied';setTimeout(function(){btn.innerHTML=o},1500)};
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(done,function(){old(text);done()})}else{old(text);done()}
+  }
+  function old(text){var t=document.createElement('textarea');t.value=text;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(t)}
+  document.querySelectorAll('[data-qv-copy]').forEach(function(b){b.addEventListener('click',function(){
+    put(b.parentNode.querySelector('.qv-copy-src').value,b)})});
+  var all=document.querySelector('[data-qv-copy-all]');
+  if(all)all.addEventListener('click',function(){
+    var parts=[].map.call(document.querySelectorAll('.qv-copy-src'),function(t){return t.value});
+    put(parts.join('\n\n----------\n\n'),all)});
+})();
+</script>
 {% else %}
 <div class="qv-card"><p>No calculation subjects with study questions yet.</p></div>
 {% endif %}

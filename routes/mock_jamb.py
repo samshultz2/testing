@@ -7478,6 +7478,8 @@ def study_variants_admin():
     rows = qv.subject_rows(sid, status=show or None, page=page, per=per) if subject else []
     from utils.mathtext import question_html
     for r in rows:
+        if r['question'] is not None:
+            r['copy'] = qv.copy_text(r['question'], r['sample'], r['row'].status)
         if r['sample']:
             r['sample_html'] = question_html(r['sample']['text'])
             r['sample_opts'] = [(L, question_html(t)) for L, t in r['sample']['options']]
@@ -7578,6 +7580,8 @@ def study_variant_edit(question_id):
         v['opts'] = [(L, question_html(t)) for L, t in v['options']]
         v['explain_html'] = question_html(v['explain'])
     return render_template('mock_jamb/study_variant_edit.html', q=q, subject=subject, row=row, tpl=tpl, form=form,
+                           copy=qv.copy_text(q, samples[0] if samples else None, row.status if row else None),
+                           q_options=[[L, getattr(q, 'option_' + L.lower())] for L in 'ABCD' if getattr(q, 'option_' + L.lower(), None)],
                            samples=samples, q_html=question_html(q.question_text),
                            back=url_for('mock_jamb.study_variants_admin', subject_id=subject.id),
                            index_url=url_for('mock_jamb.index'))

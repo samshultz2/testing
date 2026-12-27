@@ -74,7 +74,7 @@ import { SalesAnalyticsScreen, SalesAssetAuditScreen, SalesAssetScreen, SalesAss
 import { FinAccountingScreen, FinBatchScreen, FinBillingScreen, FinCollectionsScreen, FinDefaultersScreen, FinExpensesScreen, FinHomeScreen, FinInstallmentsScreen, FinItemsScreen, FinLedgerScreen, FinPaymentEditScreen, FinPaymentsScreen, FinRecordScreen, FinReportsScreen, FinSearchScreen, FinStatementScreen, FinStructureScreen } from './src/screens/admin/FinanceScreens';
 import { AcArmsScreen, AcAssignmentScreen, AcAssignmentsScreen, AcClassesScreen, AcCopyScreen, AcSessionFormScreen, AcSessionsScreen, AcSetupScreen, AcTermFormScreen, AcTermScreen, AcTermsScreen } from './src/screens/admin/AcademicsScreens';
 import { MockAdmissionTargetsScreen, MockBankAnalyticsScreen, MockBankScreen, MockBankSyllabusScreen, MockNeedsImagesScreen, MockNovelChapterScreen, MockNovelReadingScreen, MockNovelScreen, MockNovelsScreen, MockReportsScreen, MockUncodedScreen } from './src/screens/exams/MockBankScreens';
-import { BranchOverviewScreen, DashboardCustomizeScreen, ErrorLogScreen, GenTeacherImportScreen, ScanBatchScreen, ShareAppScreen, StudyAdminScreen, StudyNoteScreen, StudyNotesScreen, StudyVariantsScreen, StudyWorkScreen, TasksScreen, TermAssessmentScreen, TermAssessmentsScreen } from './src/screens/Gap2Screens';
+import { BranchOverviewScreen, DashboardCustomizeScreen, ErrorLogScreen, GenTeacherImportScreen, ScanBatchScreen, ShareAppScreen, StudyAdminScreen, StudyNoteScreen, StudyNotesScreen, StudyVariantsScreen, StudyVariantEditScreen, StudyWorkScreen, TasksScreen, TermAssessmentScreen, TermAssessmentsScreen } from './src/screens/Gap2Screens';
 import { AdmissionsDataScreen, CheckinQrScreen, CheckinScreen, DocTemplatesScreen, DuplicatesScreen, ExamSittingScreen, ExamSubjectsScreen, MoveRecordsScreen, PerformanceScreen, StudyGroupSetScreen, StudyGroupsScreen, SupportScreen, SupportThreadScreen, TimetableDesignerScreen, WaecNumbersScreen, WaecVerifyScreen } from './src/screens/GapScreens';
 import { CbtBankImportScreen, CbtBankScreen, CbtFillFromJambScreen, CbtLabSetupScreen, CbtSettingsScreen, CbtStudentActivityScreen, CbtSubjectTopicsScreen, CbtSyllabusScreen } from './src/screens/exams/CbtBankScreens';
 import { CbtActivityScreen, CbtBankPickScreen, CbtDashboardScreen, CbtExamFormScreen, CbtExamScreen, CbtItemsScreen, CbtMonitorScreen, CbtPasswordsScreen, CbtResultsScreen, CbtReviewScreen } from './src/screens/exams/CbtScreens';
@@ -366,6 +366,7 @@ function Root() {
           <Stack.Screen name="StudyWork" component={StudyWorkScreen} options={{ title: 'Study work' }} />
           <Stack.Screen name="StudyNotes" component={StudyNotesScreen} options={{ title: 'Topic notes' }} />
           <Stack.Screen name="StudyVariants" component={StudyVariantsScreen} options={{ title: 'New numbers' }} />
+          <Stack.Screen name="StudyVariantEdit" component={StudyVariantEditScreen} options={{ title: 'Edit new numbers' }} />
           <Stack.Screen name="StudyNote" component={StudyNoteScreen} options={{ title: 'Notes' }} />
           <Stack.Screen name="ScanBatch" component={ScanBatchScreen} options={{ title: 'Batch scan' }} />
           <Stack.Screen name="Tasks" component={TasksScreen} options={{ title: 'Background tasks' }} />

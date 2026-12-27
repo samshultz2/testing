@@ -967,6 +967,23 @@ def build_subject(subject, apply=False, limit=None):
     return res
 
 
+def copy_text(q, sample=None, status=None):
+    """Plain text for the Copy buttons: the question as shown (with its new
+    numbers when there is an example, else as in the bank) and its options,
+    nothing else. Maths stays as LaTeX so it pastes anywhere."""
+    import re
+
+    def plain(t):
+        t = re.sub(r'<br\s*/?>', '\n', str(t or ''))
+        return re.sub(r'<[^>]+>', '', t).strip()
+    if sample:
+        lines = [plain(sample.get('text'))] + ['%s. %s' % (L, plain(t)) for L, t in sample.get('options') or []]
+    else:
+        lines = [plain(q.question_text)] + ['%s. %s' % (L, plain(getattr(q, 'option_' + L.lower(), None)))
+                                            for L in 'ABCD' if getattr(q, 'option_' + L.lower(), None)]
+    return '\n'.join(lines)
+
+
 def subject_total(subject_id, status=None):
     from models import QuestionTemplate
     ensure_table()

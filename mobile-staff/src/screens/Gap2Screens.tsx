@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Image, Linking, Platform, Pressable, ScrollView, Share, View } from 'react-native';
 import * as DocumentPicker from 'expo-document-picker';
+import * as Clipboard from 'expo-clipboard';
 import * as ImagePicker from 'expo-image-picker';
 import { getViewBranch, setViewBranch } from '../api';
 import { cameraAllowed } from '../camera';
@@ -954,7 +955,7 @@ export function GenTeacherImportScreen({ navigation, route }: any) {
 
 /** New numbers: check each auto-made calculation template's example and
  *  approve it, so students who have seen a question get fresh numbers. */
-export function StudyVariantsScreen({ route }: any) {
+export function StudyVariantsScreen({ navigation, route }: any) {
   const p = useSite(route.params?.url || '/mock-jamb/study/variants?show=pending');
   const d = p.data;
   const { notify, banner } = useNotice();
@@ -975,6 +976,13 @@ export function StudyVariantsScreen({ route }: any) {
     setPicked([]);
     p.refresh();
   };
+  const [copied, setCopied] = useState<number | 'all' | null>(null);
+  const copy = async (text: string, which: number | 'all') => {
+    await Clipboard.setStringAsync(text);
+    setCopied(which);
+    setTimeout(() => setCopied(null), 1500);
+  };
+  useRefocus(navigation, p.refresh);
   const turn = async (qid: number, action: 'off' | 'on' | 'approve') => {
     setBusy('q' + qid);
     const r = await act(`${BASE}/${qid}`, { action });
@@ -1009,10 +1017,18 @@ export function StudyVariantsScreen({ route }: any) {
           <Select value={d.subject?.id ?? ''} options={(d.subjects || []).map((x: any) => ({ value: x.id, label: x.name }))} onChange={(v) => p.go({ subject_id: v, page: 1 })} />
           <Seg value={d.show || ''} onChange={(v) => p.go({ show: v, page: 1 })} options={[{ value: 'pending', label: `Waiting ${c.pending || 0}` }, { value: 'ok', label: `Approved ${c.ok || 0}` }, { value: 'off', label: `Off ${c.off || 0}` }, { value: '', label: 'All' }]} />
           {d.show === 'pending' && rows.length ? <Text style={{ color: C.slate, marginBottom: 8, lineHeight: 19 }}>Each card is the question with new numbers. Check the green answer is right, then tap the card to tick it. Switch off any that look wrong.</Text> : null}
-          {d.show === 'pending' && rows.length ? (
-            <Pressable onPress={() => setPicked(picked.length === rows.length ? [] : rows.map((r: any) => r.row.question_id))} style={{ alignSelf: 'flex-start', marginBottom: 8 }}>
-              <Text style={{ color: C.brand, fontWeight: '700' }}>{picked.length === rows.length ? 'Untick all on this page' : `Tick all ${rows.length} on this page`}</Text>
-            </Pressable>
+          {rows.length ? (
+            <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 8, gap: 14 }}>
+              {d.show === 'pending' ? (
+                <Pressable onPress={() => setPicked(picked.length === rows.length ? [] : rows.map((r: any) => r.row.question_id))} hitSlop={6}>
+                  <Text style={{ color: C.brand, fontWeight: '700' }}>{picked.length === rows.length ? 'Untick all on this page' : `Tick all ${rows.length} on this page`}</Text>
+                </Pressable>
+              ) : null}
+              <Pressable onPress={() => copy(rows.map((r: any) => r.copy).filter(Boolean).join('\n\n----------\n\n'), 'all')} hitSlop={6} style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
+                <Icon name={copied === 'all' ? 'checkmark' : 'copy-outline'} size={16} color={C.brand} />
+                <Text style={{ color: C.brand, fontWeight: '700' }}>{copied === 'all' ? 'Copied' : 'Copy all on this page'}</Text>
+              </Pressable>
+            </View>
           ) : null}
           {canDrawMaths() ? (
             rows.length ? <MathList items={items} select={d.show === 'pending'} onTap={tap} /> : null
@@ -1024,8 +1040,10 @@ export function StudyVariantsScreen({ route }: any) {
             </Pressable>
           ))}
           {rows.map((r: any) => r.row.status !== 'off' || d.show === 'off' ? (
-            <View key={r.row.question_id} style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 6 }}>
+            <View key={r.row.question_id} style={{ flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: 6, flexWrap: 'wrap' }}>
               <Text style={{ flex: 1, color: C.muted, fontSize: 12.5 }}>#{r.row.question_id}</Text>
+              {r.copy ? <Button title={copied === r.row.question_id ? 'Copied' : 'Copy'} icon={copied === r.row.question_id ? 'checkmark' : 'copy-outline'} kind="ghost" onPress={() => copy(r.copy, r.row.question_id)} style={{ minHeight: 34 }} /> : null}
+              <Button title="Edit" icon="create-outline" kind="ghost" onPress={() => navigation.push('StudyVariantEdit', { url: `${BASE}/${r.row.question_id}` })} style={{ minHeight: 34 }} />
               {r.row.status === 'pending' ? <Button title="Approve" kind="soft" busy={busy === 'q' + r.row.question_id} onPress={() => turn(r.row.question_id, 'approve')} style={{ minHeight: 34 }} /> : null}
               {r.row.status !== 'off'
                 ? <Button title="Switch off" kind="ghost" busy={busy === 'q' + r.row.question_id} onPress={() => turn(r.row.question_id, 'off')} style={{ minHeight: 34 }} />
@@ -1041,6 +1059,76 @@ export function StudyVariantsScreen({ route }: any) {
           ) : null}
           {!rows.length ? <Blank icon="shuffle-outline" title={d.show === 'pending' ? 'Nothing waiting' : 'No questions here'}
             text={d.show === 'pending' ? 'Every question with new numbers in this subject is checked.' : 'Change the filter or subject.'} /> : null}
+        </>
+      );
+    }}</PageView>
+  );
+}
+
+/** One question's new-numbers template: examples, approve / switch off,
+ *  read it again from the worked solution, or write the formula yourself. */
+export function StudyVariantEditScreen({ navigation, route }: any) {
+  const p = useSite(route.params?.url);
+  const d = p.data;
+  const { notify, banner } = useNotice();
+  const [busy, setBusy] = useState('');
+  const [copied, setCopied] = useState(false);
+  const [f, setF] = useState<{ formula: string; givens: string; find: string } | null>(null);
+  useEffect(() => { if (d?.form) setF({ formula: d.form.formula || '', givens: d.form.givens || '', find: d.form.find || '' }); }, [d?.form?.formula, d?.form?.givens, d?.form?.find]);
+  const run = async (action: string, extra: Record<string, any> = {}, okText = 'Done.') => {
+    setBusy(action);
+    const r = await act(route.params?.url, { action, ...extra });
+    setBusy('');
+    if (!r.ok) return notify('error', r.error);
+    notify('success', okText);
+    p.refresh();
+  };
+  return (
+    <PageView p={p}>{() => {
+      const q = d.q || {}, row = d.row;
+      const status = row?.status;
+      const items = [{
+        id: q.id || 0, num: '', html: q.question_text || '',
+        options: (d.q_options || []).map(([L, t]: any) => ({ L, html: t, ok: L === String(q.correct_option || '').toUpperCase() })),
+        meta: 'The question as it is in the bank',
+      }];
+      const samples = (d.samples || []).map((v: any, i: number) => ({
+        id: i + 1, num: String(i + 1), html: v.text, options: (v.options || []).map(([L, t]: any) => ({ L, html: t, ok: L === v.correct })),
+        meta: 'Example with new numbers · green is the right answer',
+      }));
+      return (
+        <>
+          <Head title={`Question #${q.id || ''}`} sub={[d.subject?.name, status === 'pending' ? 'Waiting for approval' : status === 'off' ? 'New numbers off' : status ? 'Approved' : 'No template yet'].filter(Boolean).join(' · ')} />
+          {banner}
+          {canDrawMaths() ? <MathList items={items} /> : (
+            <View style={s.card}><Text style={{ color: C.ink, lineHeight: 20 }}>{q.question_text}</Text>
+              {items[0].options.map((o: any) => <Text key={o.L} style={{ color: o.ok ? C.good : C.slate, marginTop: 3 }}>{o.L}. {o.html}</Text>)}</View>
+          )}
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 12 }}>
+            {status === 'pending' ? <Button title="Approve" icon="checkmark" busy={busy === 'approve'} onPress={() => run('approve', {}, 'Approved: students who have seen it get new numbers.')} /> : null}
+            {row ? <Button title={status === 'off' ? 'Switch on' : 'Switch off'} kind="soft" busy={busy === 'off' || busy === 'on'} onPress={() => run(status === 'off' ? 'on' : 'off', {}, status === 'off' ? 'Switched on.' : 'Switched off: the question keeps its own numbers.')} /> : null}
+            <Button title="Read again" icon="refresh" kind="ghost" busy={busy === 'auto'} onPress={() => run('auto', {}, 'Read from the worked solution. Check the examples, then approve.')} />
+            <Button title={copied ? 'Copied' : 'Copy'} icon={copied ? 'checkmark' : 'copy-outline'} kind="ghost" onPress={async () => { await Clipboard.setStringAsync(d.copy || ''); setCopied(true); setTimeout(() => setCopied(false), 1500); }} />
+          </View>
+          {samples.length ? (
+            <>
+              <Text style={{ color: C.ink, fontWeight: '800', fontSize: 15, marginBottom: 6 }}>What students see</Text>
+              {canDrawMaths() ? <MathList items={samples} /> : samples.map((v: any) => (
+                <View key={v.id} style={s.card}><Text style={{ color: C.ink, lineHeight: 20 }}>{v.num}. {v.html}</Text>
+                  {v.options.map((o: any) => <Text key={o.L} style={{ color: o.ok ? C.good : C.slate, marginTop: 3 }}>{o.L}. {o.html}</Text>)}</View>
+              ))}
+            </>
+          ) : null}
+          {f ? (
+            <View style={s.card}>
+              <Text style={{ color: C.ink, fontWeight: '800', fontSize: 15 }}>Write it yourself</Text>
+              <Text style={{ color: C.slate, fontSize: 12.5, lineHeight: 18, marginVertical: 6 }}>LaTeX without \\( \\). Given values that appear once in the question are changed; others (like g = 10) stay fixed. It is checked before saving: with the question's own numbers it must give the marked answer.</Text>
+              <Field label="Formula" value={f.formula} onChangeText={(v) => setF({ ...f, formula: v })} placeholder="a = \\frac{v - u}{t}" autoCapitalize="none" autoCorrect={false} />
+              <Field label="Given (one per line)" value={f.givens} onChangeText={(v) => setF({ ...f, givens: v })} placeholder="u = 10\\ \\text{m/s}" multiline autoCapitalize="none" autoCorrect={false} />
+              <Field label="Find" value={f.find} onChangeText={(v) => setF({ ...f, find: v })} placeholder="a" autoCapitalize="none" autoCorrect={false} />
+              <Button title="Check and save" icon="checkmark" busy={busy === 'save'} onPress={() => run('save', f, 'Your template is checked and saved.')} />
+            </View>
+          ) : null}
         </>
       );
     }}</PageView>

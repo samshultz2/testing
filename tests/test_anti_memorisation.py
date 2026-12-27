@@ -394,3 +394,34 @@ def test_approval_page_has_20_per_page(app, auth_client, calc):
             QuestionTemplate.query.filter(QuestionTemplate.question_id.in_(made)).delete(synchronize_session=False)
             MockJAMBQuestion.query.filter(MockJAMBQuestion.id.in_(made)).delete(synchronize_session=False)
             db.session.commit()
+
+
+def test_copy_gives_only_the_question_and_options(app, auth_client, client, calc):
+    import inspect
+    from tests.test_api_v1_staff import school as _school, _sign_in, _h
+    _c, sids, _stid, qid = calc
+    with app.app_context():
+        q = db.session.get(MockJAMBQuestion, qid)
+        tpl = qv.template_for(qid)
+        sample = qv.make(tpl, qv.SAMPLE_SEEDS[0])
+        text = qv.copy_text(q, sample, 'ok')
+        lines = text.split('\n')
+        assert lines[0] == sample['text'] and lines[1:] == ['%s. %s' % (L, t) for L, t in sample['options']]
+        assert 'Answer' not in text and '#%d' % qid not in text and 'Worked' not in text
+        plain = qv.copy_text(q)
+        assert plain.split('\n')[1:] == ['A. 2 m/s²', 'B. 4 m/s²', 'C. 6 m/s²', 'D. 8 m/s²']
+    page = auth_client.get('/mock-jamb/study/variants?subject_id=%d' % sids[2]).get_data(as_text=True)
+    assert 'Copy all on this page' in page and 'data-qv-copy' in page and '> Edit</a>' in page
+    one = auth_client.get('/mock-jamb/study/variants/%d' % qid).get_data(as_text=True)
+    assert 'id="qvCopy"' in one
+    gen = inspect.unwrap(_school)(app)
+    next(gen)
+    try:
+        tok = _sign_in(client, 'sapp_admin')
+        d = client.get('/api/v1/staff/site/mock-jamb/study/variants?subject_id=%d' % sids[2], headers=_h(tok)).get_json()
+        row = [r for r in d['rows'] if r['row']['question_id'] == qid][0]
+        assert row['copy'].split('\n')[0] == row['sample']['text']
+        e = client.get('/api/v1/staff/site/mock-jamb/study/variants/%d' % qid, headers=_h(tok)).get_json()
+        assert e['copy'] and e['q_options'][1] == ['B', '4 m/s²'] and len(e['samples']) >= 1 and 'formula' in e['form']
+    finally:
+        next(gen, None)
