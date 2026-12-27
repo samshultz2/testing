@@ -500,7 +500,8 @@ def test_bank_export_row_is_full_and_has_no_student_data():
     r = _row(q, 'Mathematics')
     assert r['why'] == long_why and r['opts'] == {'A': '2', 'B': '-2'} and r['ans'] == 'A'
     assert set(r) == {'id', 'subject', 'q', 'opts', 'ans', 'why', 'why_by', 'model', 'model_by', 'exam', 'year',
-                      'topic', 'type', 'section', 'picture', 'needs_picture', 'passage'}
+                      'topic', 'type', 'section', 'picture', 'picture_url', 'needs_picture', 'passage'}
+    assert r['picture_url'] == ''                 # the question's own picture path, for checking it by hand
 
 
 def test_text_fix_never_drops_a_picture():

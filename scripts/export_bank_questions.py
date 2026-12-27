@@ -37,7 +37,7 @@ def _row(q, subject):
             'model': q.answer_text or '', 'model_by': q.answer_source or '',
             'exam': q.exam_body or '', 'year': q.exam_year or '', 'topic': q.topic or '',
             'type': q.question_type or 'objective', 'section': q.section or '',
-            'picture': bool(q.image_url), 'needs_picture': bool(q.needs_image or q.image_required),
+            'picture': bool(q.image_url), 'picture_url': q.image_url or '', 'needs_picture': bool(q.needs_image or q.image_required),
             'passage': ({'title': p.title or '', 'body': p.body or ''} if p is not None else None)}
 
 
