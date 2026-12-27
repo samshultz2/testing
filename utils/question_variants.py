@@ -273,42 +273,44 @@ def _plain(s):
     return p(s, 600)
 
 
+def option_read(text):
+    """{'value', 'form', 'pre', 'suf'} for an option that is one number with
+    words, a unit or a currency around it, in any form utils/num_forms reads
+    (plain, 1,200, 3 \\times 10^{8}, \\frac{3}{4}, 2\\sqrt{3}, \\frac{\\pi}{4}, ...), else None."""
+    from utils import num_forms as nf
+    return nf.read_option(text)
+
+
 def option_number(text):
-    """(value, decimals, prefix, suffix) for an option that is one plain
-    number with words or a unit around it ('N 400', '\\(4\\ \\text{m/s}^2\\)',
-    '2.5 cm'), else None."""
-    t = str(text or '')
-    if _SCI.search(t):
+    """(value, decimals, prefix, suffix) for an option that is one number
+    with words or a unit around it ('N 400', '\\(4\\ \\text{m/s}^2\\)',
+    '2.5 cm', '3 \\times 10^{8} m/s'), else None. Decimals stand for the
+    precision (exact forms like fractions count as 9)."""
+    from utils import num_forms as nf
+    r = nf.read_option(text)
+    if r is None:
         return None
-    nums = list(_NUM.finditer(t))
-    if len(nums) != 1:
-        # a power in the unit is not the number: m s^-1, ms^{-1}, m^{2}, s^{ -2 }
-        nums = [m for m in nums if not re.search(r'\^\s*\{?\s*$', t[:m.start()])]
-        if len(nums) != 1:
-            return None
-    m = nums[0]
-    if re.match(r'\s*\^', t[m.end():]):
-        return None                              # 2^{3}: a power, not a number and a unit
-    raw = m.group(0).replace(',', '')
-    dec = len(raw.split('.')[1]) if '.' in raw else 0
-    return float(raw), dec, t[:m.start()], t[m.end():]
+    return r['value'], nf.precision(r['form']), r['pre'], r['suf']
 
 
 def given_value(tex):
-    """(value, decimals, unit LaTeX) from '10\\ \\text{m/s}', else None (an
-    expression or a power of ten is not a simple given)."""
-    t = str(tex or '').strip()
-    if _SCI.search(t) or '\\frac' in t:
+    """(value, decimals, unit LaTeX) from '10\\ \\text{m/s}', '3.0 \\times 10^{8}\\ \\text{m/s}'
+    or '\\frac{1}{2}\\ \\text{kg}', else None (an expression is not a simple given)."""
+    from utils import num_forms as nf
+    r = nf.read_given(tex)
+    if r is None:
         return None
-    m = re.match(r'\s*(-?\d+(?:\.\d+)?)', t)
-    if not m:
-        return None
-    raw = m.group(1)
-    unit = t[m.end():].strip()
-    unit = re.sub(r'^(\\[ ,;!]|~)+', '', unit).strip()
-    if re.match(r'^[\d.]', unit):
-        return None
-    return float(raw), (len(raw.split('.')[1]) if '.' in raw else 0), unit
+    return r[0], nf.precision(r[1]), r[2]
+
+
+def sval(s, v):
+    """A symbol's value written the way the question writes it (or the
+    worked solution, for a value the question doesn't show)."""
+    from utils import num_forms as nf
+    f = s.get('form') or s.get('gform')
+    if f:
+        return nf.write(v, f)
+    return fmt_num(v, s['dec'])
 
 
 def fmt_num(v, dec):
@@ -332,6 +334,7 @@ def calc_subject(name):
 
 def build(q, subject_name=None):
     """(template dict, '') or (None, why not)."""
+    from utils import num_forms as nf
     if (q.question_type or '') == 'theory':
         return None, 'theory'
     if q.image_url or q.passage_id:
@@ -353,7 +356,7 @@ def build(q, subject_name=None):
         if item.count('=') != 1:
             return None, 'a given is not "x = value"'
         s, v = [x.strip() for x in item.split('=')]
-        gvv = given_value(v)
+        gvv = nf.read_given(v)
         if gvv is None:
             return None, 'a given value is not a plain number'
         name = norm_sym(s)
@@ -361,7 +364,8 @@ def build(q, subject_name=None):
             return None, 'given symbols unclear'
         sid = 's%d' % k
         ident[name] = sid
-        syms[sid] = {'tex': s, 'value': gvv[0], 'dec': gvv[1], 'unit': gvv[2], 'var': False}
+        syms[sid] = {'tex': s, 'value': gvv[0], 'dec': nf.precision(gvv[1]), 'unit': gvv[2], 'var': False,
+                     'gform': gvv[1], 'gtex': gvv[3]}
     if not syms:
         return None, 'nothing given'
     if solve:
@@ -384,17 +388,21 @@ def build(q, subject_name=None):
     spans = []
     values = [round(s['value'], 9) for s in syms.values()]
     brackets = [(m.start(), m.end()) for m in re.finditer(r'\[[^\]]*\]|\((?:take|use|given)[^)]*\)', text, re.I)]
+    # the numbers of the question, each read with how it is written (powers,
+    # subscripts and labels like P1 are not numbers; unreadable ones are left out)
+    toks = [t for t in nf.scan(text) if t['ok']]
     for sid, s in syms.items():
         if norm_sym(s['tex']) in CONSTANTS:
             continue
-        raw = fmt_num(s['value'], s['dec'])
-        hits = [m for m in re.finditer(r'(?<![\d.,])' + re.escape(raw) + r'(?![\d]|\.\d)', text)
-                if not re.search(r'\^\s*\{?\s*-?$', text[:m.start()])]    # m/s^2: a power, not a given
-        if len(hits) == 1 and any(a <= hits[0].start() < b for a, b in brackets):
+        hits = [t for t in toks if nf.close(t['value'], s['value'])]
+        if len(hits) == 1 and any(a <= hits[0]['start'] < b for a, b in brackets):
             continue                             # "[g = 10 m/s²]", "(take g = 10)": a stated constant
         if len(hits) == 1 and values.count(round(s['value'], 9)) == 1:
             s['var'] = True
-            spans.append((hits[0].start(), hits[0].end(), sid))
+            s['form'] = hits[0]['form']          # new values are written as the question writes this one
+            if hits[0]['form'].get('k') == 'dec':
+                s['dec'] = hits[0]['form']['dec']
+            spans.append((hits[0]['start'], hits[0]['end'], sid))
         elif len(hits) > 1:
             return None, 'a number appears more than once in the question'
     if not spans:
@@ -410,12 +418,26 @@ def build(q, subject_name=None):
         tpl_text += text[last:a].replace('{', '{{').replace('}', '}}') + '{' + sid + '}'
         last = b
     tpl_text += text[last:].replace('{', '{{').replace('}', '}}')
-    # the options: all plain numbers, written alike
-    opts = {L: option_number(v) for L, v in q.options if v}
+    # the options: each one number (any form num_forms reads), written alike
+    reads = {L: option_read(v) for L, v in q.options if v}
     key = (q.correct_option or '').strip().upper()[:1]
-    if len(opts) < 4 or key not in opts or any(v is None for v in opts.values()):
+    if len(reads) < 4 or key not in reads or any(v is None for v in reads.values()):
         return None, 'options are not all plain numbers'
-    want, dec, pre, suf = opts[key]
+    tform = dict(reads[key]['form'])
+    kinds = {r['form'].get('k') for r in reads.values()}
+    if kinds == {'dec'}:                         # 2 m and 2.5 m: written with one decimal
+        tform['dec'] = max(r['form'].get('dec', 0) for r in reads.values())
+    elif kinds == {'sci'}:
+        tform['mdec'] = max(r['form'].get('mdec', 0) for r in reads.values())
+    # exact check: the template must write every one of the question's own
+    # options back to the same value (anything misread is refused here)
+    for L, r in reads.items():
+        sh = nf.shown(r['value'], tform)
+        if sh is None or not nf.close(sh[1], r['value']):
+            return None, 'the options are not all written the same way'
+    opts = {L: (r['value'], nf.precision(r['form']), r['pre'], r['suf']) for L, r in reads.items()}
+    want, pre, suf = reads[key]['value'], reads[key]['pre'], reads[key]['suf']
+    dec = nf.precision(tform)
     ans0 = _answer(expr, {k: s['value'] for k, s in syms.items()}, deg, solve, want)
     if ans0 is None or not _same(ans0, want, dec):
         return None, "the formula doesn't give the marked answer"
@@ -424,7 +446,7 @@ def build(q, subject_name=None):
         return None, 'two options are the same'
     m = _WATCH.search(ex)
     tpl = {'v': VERSION, 'text': tpl_text, 'expr': expr, 'solve': solve, 'syms': syms, 'find_tex': fd.group(1).strip(),
-           'formula_tex': formula, 'deg': deg, 'opt': {'dec': dec, 'pre': pre, 'suf': suf},
+           'formula_tex': formula, 'deg': deg, 'opt': {'dec': dec, 'pre': pre, 'suf': suf, 'form': tform},
            'ratios': ratios, 'ans0': ans0, 'watch': (m.group(1).strip()[:400] if m else '')}
     tpl['slips'] = match_slips(tpl, q)         # the mistakes the question's own wrong options come from
     why = verify(tpl, q)
@@ -450,11 +472,9 @@ def _num_forms(x):
 
 def printed(value, text):
     """Is this value written in the question, as it is or in another unit?"""
-    for k in _UNIT_SCALES:
-        for f in _num_forms(value * k):
-            if re.search(r'(?<![\d.,])' + re.escape(f) + r'(?![\d]|\.\d)', text or ''):
-                return True
-    return False
+    from utils import num_forms as nf
+    toks = [t for t in nf.scan(text or '') if t['ok']]
+    return any(nf.close(t['value'], value * k) for k in _UNIT_SCALES for t in toks)
 
 
 def unprinted(syms, text):
@@ -467,7 +487,7 @@ def unprinted(syms, text):
             continue
         if not printed(s['value'], text):
             return '%s = %s is not in the question, so it would not change with the other numbers' % (
-                s['tex'], fmt_num(s['value'], s['dec']))
+                s['tex'], s.get('gtex') or fmt_num(s['value'], s['dec']))
     return ''
 
 
@@ -534,7 +554,7 @@ def verify(tpl, q=None):
         if not any(s.get('var') for s in syms.values()):
             return 'no number to change'
         if q is not None:
-            orig = tpl['text'].format(**{k: fmt_num(s['value'], s['dec']) for k, s in syms.items()})
+            orig = tpl['text'].format(**{k: sval(s, s['value']) or fmt_num(s['value'], s['dec']) for k, s in syms.items()})
             if orig != (q.question_text or ''):
                 return "the template doesn't rebuild the question"
             opts = {L: option_number(v) for L, v in q.options if v}
@@ -557,6 +577,11 @@ def _by_percent(s, pc):
     """The number increased or decreased by pc percent, rounded to the same
     kind of number: a whole number stays whole, 2.5 keeps one decimal."""
     v, dec = s['value'], s['dec']
+    f = s.get('form')
+    if f and f.get('k') != 'dec':                # 3 × 10^8, \\frac{1}{2}: same mantissa decimals / denominator
+        from utils import num_forms as nf
+        x = nf.snap(v * (1 + pc / 100.0), f)
+        return v if x is None else x
     step = 10 ** -dec if dec else 1              # rounded to whole numbers (or the same decimals)
     x = v * (1 + pc / 100.0)
     x = round(round(x / step) * step, dec)
@@ -567,6 +592,15 @@ def _by_percent(s, pc):
 
 def _pick(rng, s):
     v, dec = s['value'], s['dec']
+    f = s.get('form')
+    if f and f.get('k') in ('frac', 'slash', 'vulgar'):   # a new fraction: \\frac{2}{3}, \\frac{3}{4}, ...
+        d = rng.choice([f.get('d0') or 2, 2, 3, 4, 5, 6, 8])
+        n = max(1, round(abs(v) * rng.uniform(0.4, 1.6) * d))
+        return (-n if v < 0 else n) / d
+    if f and f.get('k') != 'dec':
+        from utils import num_forms as nf
+        x = nf.snap(v * rng.uniform(0.4, 1.6), f)
+        return v if x is None else x
     mag = abs(v)
     if dec == 0 and mag >= 10:
         z = len(str(int(mag))) - len(str(int(mag)).rstrip('0'))
@@ -614,6 +648,9 @@ def sensible(syms, vals):
                     break
         if 0 < abs(sa['value']) <= 1 and abs(va) > 1:
             return False
+        f = sa.get('form') or {}
+        if f.get('k') in ('frac', 'slash', 'vulgar') and not float(sa['value']).is_integer() and float(va).is_integer():
+            return False                         # a fraction stays a fraction (not "Simplify 1 + ...")
     return True
 
 
@@ -767,10 +804,19 @@ def match_slips(tpl, q):
 
 def make(tpl, seed):
     """{text, options: [[L, text]], correct, explain, values} or None."""
+    from utils import num_forms as nf
     rng = random.Random('%s-%s' % (seed, tpl['expr']))
     syms, o = tpl['syms'], tpl['opt']
     dec, deg = o['dec'], tpl.get('deg', True)
     sign = 1 if tpl['ans0'] >= 0 else -1
+    of = o.get('form')
+
+    def otext(x):                                # (text, the value it shows) or None
+        if of:
+            return nf.shown(x, of)
+        t = fmt_num(x, dec)
+        return t, float(t)
+    orig_ans = otext(tpl['ans0'])
     for attempt in range(TRIES):
         how = attempt % 3
         if how == 0:                             # every number by the same percentage
@@ -791,12 +837,15 @@ def make(tpl, seed):
         if not (abs(tpl['ans0']) / 50 <= abs(ans) <= abs(tpl['ans0']) * 50):
             continue                             # far from the original: numbers out of the question's world
         strict = attempt < TRIES * 2 // 3
-        if strict and abs(ans - round(ans, dec)) > 1e-9 * max(1.0, abs(ans)):
+        at = otext(ans)
+        if at is None:
+            continue                             # can't be written the question's way (not a nice fraction, ...)
+        a_txt, a_val = at
+        if strict and abs(ans - a_val) > 1e-9 * max(1.0, abs(ans)):
             continue
-        a_txt = fmt_num(ans, dec)
-        if float(a_txt) == 0 or float(a_txt) == float(fmt_num(tpl['ans0'], dec)):
+        if a_val == 0 or (orig_ans and nf.close(a_val, orig_ans[1])):
             continue                             # the same answer as the original could just be remembered
-        wrong, why_wrong = [], []
+        wrong, why_wrong, shown_vals = [], [], []
         known = [tuple(x) for x in tpl.get('slips', [])]
         others = [x for x in _slips_cached(tpl['expr'], syms) if x not in known
                   and not x[1].startswith('squaring ')]   # only when the question itself has it
@@ -812,12 +861,16 @@ def make(tpl, seed):
                 continue
             if not own and not (abs(ans) / 20 <= abs(c) <= abs(ans) * 20):
                 continue
-            t = fmt_num(c, dec)
-            if float(t) == 0 or t == a_txt or t in wrong:
+            ct = otext(c)
+            if ct is None:
                 continue
-            if any(abs(float(t) - float(u)) < 0.03 * max(abs(float(t)), abs(float(u))) for u in [a_txt] + wrong):
+            t, tv = ct
+            if tv == 0 or t == a_txt or t in wrong:
+                continue
+            if any(abs(tv - u) < 0.03 * max(abs(tv), abs(u)) for u in [a_val] + shown_vals):
                 continue                         # too close to another option
             wrong.append(t)
+            shown_vals.append(tv)
             why_wrong.append((t, label))
             if len(wrong) == 3:
                 break
@@ -829,7 +882,10 @@ def make(tpl, seed):
         letters = 'ABCD'
         options = [[letters[i], o['pre'] + texts[j] + o['suf']] for i, j in enumerate(order)]
         correct = letters[order.index(0)]
-        text = tpl['text'].format(**{k: fmt_num(v, syms[k]['dec']) for k, v in vals.items()})
+        written = {k: sval(syms[k], v) for k, v in vals.items()}
+        if any(w is None for w in written.values()):
+            continue
+        text = tpl['text'].format(**written)
         return {'text': text, 'options': options, 'correct': correct, 'values': vals,
                 'explain': _explain(tpl, vals, a_txt, options[order.index(0)][1], why_wrong)}
     return None
@@ -851,7 +907,7 @@ def _tex(n, vals, syms, deg):
         if n.id == 'pi':
             return '\\pi'
         v = vals[n.id]
-        t = fmt_num(v, syms[n.id]['dec'])
+        t = sval(syms[n.id], v) or fmt_num(v, syms[n.id]['dec'])
         return '(%s)' % t if v < 0 else t
     if isinstance(n, ast.UnaryOp):
         return '-' + _tex(n.operand, vals, syms, deg)
@@ -883,7 +939,7 @@ def _sub_tex(side, syms, vals):
     """One side of the formula with each given symbol replaced by its value."""
     out = side.strip()
     for k, s in sorted(syms.items(), key=lambda kv: -len(kv[1]['tex'])):
-        v = fmt_num(vals[k], s['dec'])
+        v = sval(s, vals[k]) or fmt_num(vals[k], s['dec'])
         tex = s['tex'].strip()
         pat = ((r'(?<![A-Za-z\\])' if tex[:1].isalpha() else '') + re.escape(tex)
                + (r'(?![A-Za-z_{])' if tex[-1:].isalpha() else r'(?![_{])'))
@@ -894,7 +950,7 @@ def _sub_tex(side, syms, vals):
 def _explain(tpl, vals, a_txt, answer_text, why_wrong=()):
     syms = tpl['syms']
     tree = ast.parse(tpl['expr'], mode='eval')
-    given = ''.join('[*]\\(%s = %s%s\\)' % (s['tex'], fmt_num(vals[k], s['dec']),
+    given = ''.join('[*]\\(%s = %s%s\\)' % (s['tex'], sval(s, vals[k]) or fmt_num(vals[k], s['dec']),
                                            ('\\ ' + s['unit']) if s.get('unit') else '')
                     for k, s in syms.items())
     suf = tpl['opt']['suf']
@@ -1379,7 +1435,8 @@ def numbers(tpl):
     LaTeX: which given values get new numbers and which stay as they are."""
     out = {'changes': [], 'fixed': []}
     for s in (tpl or {}).get('syms', {}).values():
-        line = '%s = %s%s' % (s['tex'], fmt_num(s['value'], s['dec']), ('\\ ' + s['unit']) if s.get('unit') else '')
+        line = '%s = %s%s' % (s['tex'], sval(s, s['value']) or fmt_num(s['value'], s['dec']),
+                              ('\\ ' + s['unit']) if s.get('unit') else '')
         out['changes' if s.get('var') else 'fixed'].append(line)
     return out
 
@@ -1388,7 +1445,7 @@ def parts(tpl):
     """The formula, givens and find of a template, for the edit form."""
     if not tpl:
         return {'formula': '', 'givens': '', 'find': ''}
-    lines = ['%s = %s%s' % (s['tex'], fmt_num(s['value'], s['dec']), (' ' + s['unit']) if s.get('unit') else '')
+    lines = ['%s = %s%s' % (s['tex'], s.get('gtex') or fmt_num(s['value'], s['dec']), (' ' + s['unit']) if s.get('unit') else '')
              for s in tpl['syms'].values()]
     return {'formula': tpl.get('formula_tex', ''), 'givens': '\n'.join(lines), 'find': tpl.get('find_tex', '')}
 

@@ -640,3 +640,94 @@ def test_stated_g_in_brackets_with_a_power_stays_and_powers_are_not_numbers():
         t = float(re.search(r'for ([\d.]+) s', v['text']).group(1))
         assert v['text'].endswith('[g = 10 m/s\\(^2\\)]')                    # g and its power untouched
         assert float(dict(v['options'])[v['correct']].split()[0]) == 10 * t
+
+
+# ---- LaTeX number forms (utils/num_forms): every new version checked independently ----------------
+def _fq(text, formula, givens, find, opts, key):
+    ex = '[b]Formula:[/b] \\(%s\\)[br][b]Given:[/b][ul]%s[/ul][b]Find:[/b] \\(%s\\)[br][b]Answer:[/b] x' % (
+        formula, ''.join('[*]\\(%s\\)' % g for g in givens), find)
+    return FakeQ(text=text, explanation=ex, options=list(zip('ABCD', opts)), key=key)
+
+
+def _versions(q):
+    tpl, why = qv.build(q, 'Physics')
+    assert tpl is not None, why
+    out = [qv.make(tpl, s) for s in qv.SAMPLE_SEEDS]
+    out = [v for v in out if v]
+    assert len(out) >= 4
+    return out
+
+
+def _nums(text):
+    from utils import num_forms as nf
+    return [t['value'] for t in nf.scan(text) if t['ok']]
+
+
+def _marked(v):
+    from utils import num_forms as nf
+    return nf.read_option(dict(v['options'])[v['correct']])['value']
+
+
+def test_forms_scientific_notation_physics():
+    import math
+    q = _fq('Light of frequency 5 \\times 10^{14} Hz travels in air. Find its wavelength. [c = 3 \\times 10^{8} m/s]',
+            '\\lambda = \\frac{c}{f}', ['f = 5 \\times 10^{14}\\ \\text{Hz}', 'c = 3 \\times 10^{8}\\ \\text{m/s}'], '\\lambda',
+            ['6 \\times 10^{-7} m', '1.5 \\times 10^{-6} m', '6 \\times 10^{-6} m', '2 \\times 10^{-7} m'], 'A')
+    for v in _versions(q):
+        f, c = _nums(v['text'])
+        assert c == 3e8 and math.isclose(_marked(v), round(c / f / 10 ** math.floor(math.log10(c / f)), 1) * 10 ** math.floor(math.log10(c / f)), rel_tol=1e-9)
+        assert all(re.fullmatch(r'\d+(\.\d)? \\times 10\^\{-?\d+\} m', t) for _L, t in v['options'])
+
+
+def test_forms_fractions_surds_pi_maths():
+    import math
+    from fractions import Fraction
+    q = _fq('Simplify \\frac{1}{2} + \\frac{1}{3}', 'x = a + b', ['a = \\frac{1}{2}', 'b = \\frac{1}{3}'], 'x',
+            ['\\frac{5}{6}', '\\frac{2}{5}', '\\frac{1}{6}', '\\frac{1}{5}'], 'A')
+    for v in _versions(q):
+        a, b = _nums(v['text'])
+        assert not a.is_integer() and not b.is_integer()                       # fractions stay fractions
+        assert Fraction(_marked(v)).limit_denominator(1000) == Fraction(a).limit_denominator(100) + Fraction(b).limit_denominator(100)
+    q = _fq('Find the length of the diagonal of a square of side 3 cm.', 'd = a\\sqrt{2}', ['a = 3\\ \\text{cm}'], 'd',
+            ['3\\sqrt{2} cm', '6\\sqrt{2} cm', '\\frac{3\\sqrt{2}}{2} cm', '9\\sqrt{2} cm'], 'A')
+    for v in _versions(q):
+        (a,) = _nums(v['text'])
+        assert math.isclose(_marked(v), a * math.sqrt(2)) and all('\\sqrt{2}' in t for _L, t in v['options'])
+    q = _fq('Find the circumference of a circle of radius 7 cm, leaving your answer in terms of \\(\\pi\\).', 'C = 2\\pi r',
+            ['r = 7\\ \\text{cm}'], 'C', ['14\\pi cm', '7\\pi cm', '49\\pi cm', '28\\pi cm'], 'A')
+    for v in _versions(q):
+        r, pi = _nums(v['text'])                                             # "in terms of \\(\\pi\\)" reads as π
+        assert math.isclose(pi, math.pi) and math.isclose(_marked(v), 2 * math.pi * r) and dict(v['options'])[v['correct']] == '%d\\pi cm' % (2 * r)
+
+
+def test_forms_accounting_amounts_with_commas():
+    q = _fq('A trader started business with capital of N12,000. Net profit for the year was N3,500 and drawings N1,200. '
+            'Find the closing capital.', 'C = A + P - D', ['A = 12000', 'P = 3500', 'D = 1200'], 'C',
+            ['N14,300', 'N16,700', 'N13,700', 'N10,300'], 'A')
+    for v in _versions(q):
+        a, p, d = _nums(v['text'])
+        assert _marked(v) == a + p - d
+        assert re.search(r'N\d{1,2},\d{3}\.', v['text']) and all(re.fullmatch(r'N\d{1,3}(,\d{3})*', t) for _L, t in v['options'])
+    from utils import num_forms as nf
+    assert nf.read_option('(1,200)')['value'] == -1200 and nf.read_option('N(1,200)')['value'] == -1200
+
+
+def test_forms_chemistry_subscripts_and_unit_powers():
+    q = _fq('Calculate the amount of CO_{2} in 4.4 g of the gas (molar mass of CO_{2} = 44 g mol^{-1}).', 'n = \\frac{m}{M}',
+            ['m = 4.4\\ \\text{g}', 'M = 44\\ \\text{g mol}^{-1}'], 'n', ['0.1 mol', '0.2 mol', '1.0 mol', '10 mol'], 'A')
+    for v in _versions(q):
+        assert v['text'].count('CO_{2}') == 2 and 'mol^{-1}' in v['text']      # subscripts and powers untouched
+        m, mm = _nums(v['text'])
+        assert abs(_marked(v) - m / mm) <= 0.05 + 1e-9                           # written to 1 decimal place
+
+
+def test_forms_misread_or_mixed_options_are_refused():
+    base = ('Find the length of the diagonal of a square of side 3 cm.', 'd = a\\sqrt{2}', ['a = 3\\ \\text{cm}'], 'd')
+    tpl, why = qv.build(_fq(*base, ['3\\sqrt{2} cm', '2\\sqrt{3} cm', '6\\sqrt{2} cm', '9 cm'], 'A'), 'Physics')
+    assert tpl is None and 'not all written the same way' in why                # √2 and √3 mixed: not written alike
+    q = _fq('Find the number of molecules in 2 mol of a gas. [L = 6.02*10^23]', 'N = nL', ['n = 2', 'L = 6.02*10^23'], 'N',
+            ['1.204*10^24', '3.01*10^23', '6.02*10^23', '1.2*10^23'], 'A')
+    assert qv.build(q, 'Chemistry')[0] is None                                   # 10^23 without braces: not read, refused
+    from utils import num_forms as nf
+    for t in ('2^{3}', 'x^2', 'P1', '1:2', '6.02*10^23'):
+        assert nf.read_option(t) is None, t
