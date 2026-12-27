@@ -18,7 +18,7 @@
 {% block content %}
 <div class="qv-card">
   <h2 style="margin:0 0 .3rem">New numbers for seen questions</h2>
-  <p>A student who has answered a calculation question before gets it again with different numbers, so they have to work it out, not remember the answer. The numbers, the right answer, the wrong options and the worked solution are made from the question's own worked solution (its Formula / Given / Find lines) — no AI is used. A template is only kept if, with the original numbers, it gives exactly the marked answer.</p>
+  <p>A student who has answered a calculation question before gets it again with different numbers, so they have to work it out, not remember the answer. The numbers, the right answer, the wrong options and the worked solution are made from the question's own worked solution (its Formula / Given / Find lines) — no AI is used. A template is only kept if, with the original numbers, it gives exactly the marked answer, and the new numbers follow common sense (same order, percentages up to 100, angles in range). A teacher then checks an example and approves it before any student sees it.</p>
   <p>Questions with a picture, a passage or several steps are left as they are. You can switch any template off, or write the formula yourself.</p>
 </div>
 <form class="qv-bar" method="get">
@@ -29,25 +29,44 @@
 </form>
 {% if subject %}
 <div class="qv-card">
-  <b>{{ subject.name }}</b>: {{ counts.get('ok', 0) }} question{{ '' if counts.get('ok', 0) == 1 else 's' }} get new numbers{% if counts.get('off') %} · {{ counts.off }} switched off{% endif %}.
+  <b>{{ subject.name }}</b>: {{ counts.get('ok', 0) }} approved and in use{% if counts.get('pending') %} · <b>{{ counts.pending }} waiting for approval</b>{% endif %}{% if counts.get('off') %} · {{ counts.off }} switched off{% endif %}.
   <form method="post" action="{{ url_for('mock_jamb.study_variants_build') }}" style="margin-top:.6rem">
     <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="subject_id" value="{{ subject.id }}">
     <button class="btn btn-primary"><i class="fas fa-shuffle"></i> Find questions that can get new numbers</button>
-    <small class="text-muted" style="display:block;margin-top:.3rem">Safe to run again after explanations change; templates you wrote yourself are kept.</small>
+    <small class="text-muted" style="display:block;margin-top:.3rem">New ones wait for a teacher to approve them; nothing reaches students before that. Templates you wrote yourself are kept.</small>
   </form>
 </div>
-<div class="qv-card">
+<div class="qv-bar">
+  {% for k, label in (('', 'All'), ('pending', 'Waiting'), ('ok', 'Approved'), ('off', 'Off')) %}
+  <a class="btn btn-sm {{ 'btn-primary' if show == k else 'btn-secondary' }}" href="{{ url_for('mock_jamb.study_variants_admin', subject_id=subject.id, show=k) }}">{{ label }}</a>
+  {% endfor %}
+</div>
+<form method="post" action="{{ url_for('mock_jamb.study_variants_approve') }}" class="qv-card">
+  <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="subject_id" value="{{ subject.id }}"><input type="hidden" name="show" value="{{ show }}">
+  {% if counts.get('pending') %}
+  <p style="margin-top:0">For each waiting question, check the example: it reads sensibly, the <b>bold</b> option is the right answer, and the other options are answers from real mistakes. Tick the ones that are right.</p>
+  <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.4rem">
+    <button class="btn btn-sm btn-primary" name="all" value="0"><i class="fas fa-check"></i> Approve ticked</button>
+    <button class="btn btn-sm btn-secondary" name="all" value="1" data-confirm="Approve every waiting question in {{ subject.name }}? Only do this once you have checked their examples.">Approve all {{ counts.pending }} waiting</button>
+  </div>
+  {% endif %}
   {% for r in rows %}
   <div class="qv-row">
-    <div><div class="t">{{ (r.question.question_text if r.question else '(question removed)')|striptags|truncate(180) }}</div>
-      <small>#{{ r.row.question_id }}{% if r.sample %} · e.g. {{ r.sample.text|striptags|truncate(110) }}{% endif %}</small></div>
-    <div>{% if r.row.status == 'off' %}<span class="qv-pill off">off</span>{% else %}<span class="qv-pill">on</span>{% endif %}{% if r.row.source == 'staff' %}<span class="qv-pill staff">yours</span>{% endif %}
+    <div>
+      {% if r.row.status == 'pending' %}<label style="font-weight:700"><input type="checkbox" name="question_id" value="{{ r.row.question_id }}"> Correct</label>{% endif %}
+      <div class="t">{{ (r.question.question_text if r.question else '(question removed)')|striptags|truncate(180) }}</div>
+      {% if r.sample %}<div style="margin-top:.35rem;padding:.4rem .6rem;border-radius:10px;background:var(--bg-secondary,#f8fafc)">
+        <small>Example with new numbers:</small><div>{{ r.sample_html }}</div>
+        <div>{% for L, t in r.sample_opts %}<span style="margin-right:.8rem;{{ 'font-weight:800;color:#047857' if L == r.sample.correct }}">{{ L }}. {{ t }}</span>{% endfor %}</div>
+      </div>{% endif %}
+      <small>#{{ r.row.question_id }}</small></div>
+    <div>{% if r.row.status == 'off' %}<span class="qv-pill off">off</span>{% elif r.row.status == 'pending' %}<span class="qv-pill off" style="background:#fef3c7;color:#92400e">waiting</span>{% else %}<span class="qv-pill">approved</span>{% endif %}{% if r.row.source == 'staff' %}<span class="qv-pill staff">yours</span>{% endif %}
       <a class="btn btn-sm btn-secondary" href="{{ url_for('mock_jamb.study_variant_edit', question_id=r.row.question_id) }}">Open</a></div>
   </div>
   {% else %}
-  <p>No templates yet. Press the button above to look through {{ subject.name }}'s calculation questions.</p>
+  <p>No templates {{ 'here' if show else 'yet. Press the button above to look through ' ~ subject.name ~ "'s calculation questions" }}.</p>
   {% endfor %}
-</div>
+</form>
 {% else %}
 <div class="qv-card"><p>No calculation subjects with study questions yet.</p></div>
 {% endif %}

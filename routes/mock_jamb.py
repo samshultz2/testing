@@ -7462,8 +7462,16 @@ def study_variants_admin():
     subs = _variant_subjects()
     sid = request.args.get('subject_id', type=int) or (subs[0].id if subs else None)
     subject = db.session.get(Subject, sid) if sid else None
+    show = request.args.get('show') if request.args.get('show') in ('pending', 'ok', 'off') else ''
     rows = qv.subject_rows(sid) if subject else []
-    return render_template('mock_jamb/study_variants_admin.html', subjects=subs, subject=subject, rows=rows,
+    if show:
+        rows = [r for r in rows if r['row'].status == show]
+    from utils.mathtext import question_html
+    for r in rows:
+        if r['sample']:
+            r['sample_html'] = question_html(r['sample']['text'])
+            r['sample_opts'] = [(L, question_html(t)) for L, t in r['sample']['options']]
+    return render_template('mock_jamb/study_variants_admin.html', subjects=subs, subject=subject, rows=rows, show=show,
                            counts=qv.counts(sid) if subject else {}, index_url=url_for('mock_jamb.index'),
                            report=(request.args.get('report') or ''))
 
@@ -7483,6 +7491,27 @@ def study_variants_build():
         res['checked'], '' if res['checked'] == 1 else 's', res['made'],
         (' (left alone: ' + '; '.join('%s — %d' % kv for kv in top) + ')') if top else ''), 'success')
     return redirect(url_for('mock_jamb.study_variants_admin', subject_id=sid))
+
+
+@mock_jamb_bp.route('/study/variants/approve', methods=['POST'])
+@login_required
+@csrf_protect
+def study_variants_approve():
+    """Approve waiting templates after looking at their examples: the ticked
+    ones, or every waiting one in the subject."""
+    from utils import question_variants as qv
+    sid = request.form.get('subject_id', type=int)
+    subject = db.session.get(Subject, sid) if sid else None
+    if subject is None or subject not in _variant_subjects():
+        abort(404)
+    ids = [int(x) for x in request.form.getlist('question_id') if str(x).isdigit()]
+    if not ids and request.form.get('all') != '1':
+        flash('Tick the questions you have checked, or approve them all.', 'error')
+    else:
+        n = qv.approve(ids if ids else None, subject_id=sid)
+        flash('%d question%s approved: students who have seen them now get new numbers.' % (n, '' if n == 1 else 's'),
+              'success')
+    return redirect(url_for('mock_jamb.study_variants_admin', subject_id=sid, show=request.form.get('show') or ''))
 
 
 @mock_jamb_bp.route('/study/variants/<int:question_id>', methods=['GET', 'POST'])
@@ -7506,10 +7535,11 @@ def study_variant_edit(question_id):
     why = ''
     if request.method == 'POST':
         act = request.form.get('action')
-        if act in ('off', 'on') and row is not None:
+        if act in ('off', 'on', 'approve') and row is not None:
             row.status = 'off' if act == 'off' else 'ok'
             db.session.commit()
-            flash('New numbers switched %s for this question.' % act, 'success')
+            flash('Approved: students who have seen this question now get new numbers.' if act == 'approve'
+                  else 'New numbers switched %s for this question.' % act, 'success')
             return redirect(url_for('mock_jamb.study_variant_edit', question_id=q.id))
         if act == 'auto':
             new, why = qv.build(q, subject.name)
@@ -7518,7 +7548,7 @@ def study_variant_edit(question_id):
                     row.source = 'auto'
                 qv.save(q, new, 'auto')
                 db.session.commit()
-                flash('Template read from the worked solution and checked.', 'success')
+                flash('Template read from the worked solution and checked. Look at the examples, then approve it.', 'success')
                 return redirect(url_for('mock_jamb.study_variant_edit', question_id=q.id))
         if act == 'save':
             form = {k: request.form.get(k) or '' for k in ('formula', 'givens', 'find')}

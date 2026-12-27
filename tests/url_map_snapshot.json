@@ -6614,6 +6614,13 @@
 ]
 ],
 [
+"mock_jamb.study_variants_approve",
+"/mock-jamb/study/variants/approve",
+[
+"POST"
+]
+],
+[
 "mock_jamb.study_variants_build",
 "/mock-jamb/study/variants/build",
 [

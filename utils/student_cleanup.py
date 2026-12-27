@@ -18,11 +18,11 @@ from sqlalchemy import event
 
 def _tables():
     from models import (QuestionVariantAnswer, StudyAnswer, StudyBookmark, StudyDaily, StudyWeekly, StudyNote, StudyPaper, StudyProgress, StudyPrefs,
-                        StudentPushSubscription, StudyCard, StudyPlan, StudyAssignmentResult, StudentPresence,
+                        StudentPushSubscription, StudyCard, StudyPlan, StudyAssignmentResult, StudentPresence, StudentActivityLog,
                         CBTLoginEvent, CBTDeviceSession, StudyBadge)
     from models.models_api import ApiToken      # app sign-ins (the database cascades too)
     return [QuestionVariantAnswer, StudyAnswer, StudyBookmark, StudyDaily, StudyWeekly, StudyNote, StudyPaper, StudyProgress, StudyPrefs,
-            StudentPushSubscription, StudyCard, StudyPlan, StudyAssignmentResult, StudentPresence,
+            StudentPushSubscription, StudyCard, StudyPlan, StudyAssignmentResult, StudentPresence, StudentActivityLog,
             CBTLoginEvent, CBTDeviceSession, StudyBadge, ApiToken]
 
 

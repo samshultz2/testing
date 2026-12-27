@@ -116,6 +116,8 @@ def calc(app, four):
         qv.save(q, qv.build(q)[0])
         db.session.commit()
         qid = q.id
+        assert qv.template_for(qid) is None                      # waits for a teacher
+        assert qv.approve([qid]) == 1
     yield c, sids, stid, qid
     with app.app_context():
         QuestionVariantAnswer.query.filter_by(student_id=stid).delete()
@@ -184,8 +186,18 @@ def test_staff_page_builds_and_switches_off(app, auth_client, calc):
     assert page.status_code == 200 and 'New numbers for seen questions' in page.get_data(as_text=True)
     with auth_client.session_transaction() as s:
         tok = s.get('_csrf_token')
+    with app.app_context():
+        QuestionTemplate.query.filter_by(question_id=qid).delete()
+        db.session.commit()
     r = auth_client.post('/mock-jamb/study/variants/build', data={'subject_id': sids[2], '_csrf_token': tok})
     assert r.status_code == 302
+    with app.app_context():
+        assert qv.template_for(qid) is None                                          # found, but waiting
+    page = auth_client.get('/mock-jamb/study/variants?subject_id=%d&show=pending' % sids[2]).get_data(as_text=True)
+    assert 'waiting for approval' in page and 'Example with new numbers' in page
+    auth_client.post('/mock-jamb/study/variants/approve', data={'subject_id': sids[2], 'question_id': qid, '_csrf_token': tok})
+    with app.app_context():
+        assert qv.template_for(qid) is not None                                      # approved: in use
     one = auth_client.get('/mock-jamb/study/variants/%d' % qid).get_data(as_text=True)
     assert 'What students see' in one and 'Write it yourself' in one
     auth_client.post('/mock-jamb/study/variants/%d' % qid, data={'action': 'off', '_csrf_token': tok})
@@ -292,3 +304,21 @@ def test_wrong_options_are_the_questions_own_mistakes_with_new_numbers():
         vals = {float(x.split()[0]) for _L, x in v['options']}
         assert round((vv + u) / t) in vals and round(u / t) in vals or round(u / t) == round((vv - u) / t)
         assert 'Adding instead of subtracting gives' in v['explain']
+
+
+def test_new_numbers_follow_common_sense():
+    """Order kept ("from 10 to 30" never becomes 30 to 10), percentages at
+    most 100, angles in range, fractions stay at most 1."""
+    syms = {'s0': {'tex': 'u', 'value': 10, 'dec': 0, 'unit': 'm/s', 'var': True},
+            's1': {'tex': 'v', 'value': 30, 'dec': 0, 'unit': 'm/s', 'var': True}}
+    assert qv.sensible(syms, {'s0': 12, 's1': 40}) and not qv.sensible(syms, {'s0': 40, 's1': 12})
+    pct = {'s0': {'tex': 'e', 'value': 80, 'dec': 0, 'unit': '\\%', 'var': True}}
+    assert qv.sensible(pct, {'s0': 95}) and not qv.sensible(pct, {'s0': 120})
+    ang = {'s0': {'tex': '\\theta', 'value': 30, 'dec': 0, 'unit': '^{\\circ}', 'var': True}}
+    assert qv.sensible(ang, {'s0': 60}) and not qv.sensible(ang, {'s0': 100})
+    frac = {'s0': {'tex': 'k', 'value': 0.8, 'dec': 1, 'unit': '', 'var': True}}
+    assert not qv.sensible(frac, {'s0': 1.2})
+    tpl, _ = qv.build(FakeQ())
+    for seed in range(1, 30):                     # the car always speeds up
+        u, v, _t = [float(x) for x in re.findall(r'\d+(?:\.\d+)?', qv.make(tpl, seed)['text'])]
+        assert u < v

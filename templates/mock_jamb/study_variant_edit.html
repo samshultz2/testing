@@ -18,10 +18,12 @@
   <div>{{ q_html }}</div>
   <ul class="qv-opts">{% for L, t in q.options %}{% if t %}<li class="{{ 'ok' if L == (q.correct_option or '')|upper }}">{{ L }}. {{ t }}</li>{% endif %}{% endfor %}</ul>
   <p class="text-muted" style="margin:.6rem 0 0">
-    {% if row %}New numbers are <b>{{ 'off' if row.status == 'off' else 'on' }}</b> for this question ({{ 'your template' if row.source == 'staff' else 'read from the worked solution' }}).{% else %}No template yet.{% endif %}
+    {% if row and row.status == 'pending' %}<b>Waiting for a teacher to approve.</b> Students don't get new numbers until then. Check each example below: the question makes sense, the marked answer is right, and the wrong options are real mistakes.
+    {% elif row %}New numbers are <b>{{ 'off' if row.status == 'off' else 'on' }}</b> for this question ({{ 'your template' if row.source == 'staff' else 'read from the worked solution' }}).{% else %}No template yet.{% endif %}
   </p>
   <form method="post" style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.6rem">
     <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+    {% if row and row.status == 'pending' %}<button class="btn btn-sm btn-primary" name="action" value="approve"><i class="fas fa-check"></i> I've checked the examples — approve</button>{% endif %}
     {% if row %}<button class="btn btn-sm btn-secondary" name="action" value="{{ 'on' if row.status == 'off' else 'off' }}">Switch {{ 'on' if row.status == 'off' else 'off' }}</button>{% endif %}
     <button class="btn btn-sm btn-secondary" name="action" value="auto">Read from the worked solution again</button>
   </form>

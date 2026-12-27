@@ -126,6 +126,44 @@ def _label(endpoint, args, view_args, labels=None):
     return area, text[:160]
 
 
+GAP_MINUTES = 10          # no request for this long: the next one starts a new stretch
+KEEP_DAYS = 120           # activity history kept this long
+_log_ready = False
+
+
+def _ensure_log():
+    global _log_ready
+    if _log_ready:
+        return
+    from models import db, StudentActivityLog
+    StudentActivityLog.__table__.create(db.engine, checkfirst=True)
+    _log_ready = True
+
+
+def log(student_id, area, activity, now, source, changed):
+    """Activity history: extend the student's current stretch, or start a new
+    one when the activity changed or they were away GAP_MINUTES. Caller commits."""
+    from models import db, StudentActivityLog as L
+    try:
+        _ensure_log()
+        last = L.query.filter_by(student_id=student_id).order_by(L.id.desc()).first()
+        away = last is None or last.ended_at is None or (now - last.ended_at).total_seconds() > GAP_MINUTES * 60
+        if last is not None and not away and not changed:
+            last.ended_at = now
+            return last
+        if last is not None and not away:
+            last.ended_at = now                      # the old stretch ran until now
+        if last is None or last.id % 50 == 0:       # now and then: drop old history
+            L.query.filter(L.student_id == student_id,
+                           L.started_at < now - timedelta(days=KEEP_DAYS)).delete(synchronize_session=False)
+        row = L(student_id=student_id, started_at=now, ended_at=now, area=(area or '')[:10],
+                activity=(activity or 'On the portal')[:160], source=source)
+        db.session.add(row)
+        return row
+    except Exception:
+        return None
+
+
 def touch(student_id):
     """Stamp presence for the current request (called from before_request)."""
     from flask import request
@@ -154,6 +192,7 @@ def touch(student_id):
             row.area, row.activity = label
             row.since = now
             row.path = (request.full_path or '')[:250].rstrip('?')
+        log(student_id, row.area, row.activity, now, 'web', page)
         if not row.device or page:
             from utils.useragent import parse_user_agent
             info = parse_user_agent(request.headers.get('User-Agent') or '')
@@ -191,6 +230,7 @@ def touch_app(student_id, token=None):
         elif row.area == 'out' or not (row.activity or '').startswith('App'):
             # Was on the website (or signed out) and now uses the app.
             row.area, row.activity, row.since = 'app', 'App: open', now
+        log(student_id, row.area, row.activity, now, 'app', bool(page) or row.since == now)
         dev = (getattr(token, 'device', '') or '').strip()
         row.device = ('EduSyncra app' + (' · ' + dev if dev else ''))[:80]
         row.ip = (request.headers.get('X-Forwarded-For', request.remote_addr) or '')[:60]
@@ -207,6 +247,14 @@ def clear(student_id):
         if row is not None:
             row.activity = 'Logged out'
             row.area = 'out'
+            try:
+                _ensure_log()
+                from models import StudentActivityLog as L, local_now
+                last = L.query.filter_by(student_id=student_id).order_by(L.id.desc()).first()
+                if last is not None:
+                    last.ended_at = local_now()
+            except Exception:
+                pass
             row.last_seen = row.last_seen and row.last_seen - timedelta(minutes=ONLINE_MINUTES + 1)
             db.session.commit()
     except Exception:

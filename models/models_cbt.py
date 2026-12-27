@@ -388,3 +388,19 @@ class StudentPresence(db.Model):
     path = db.Column(db.String(250))
     device = db.Column(db.String(80))
     ip = db.Column(db.String(60))
+
+
+class StudentActivityLog(db.Model):
+    """What a student did on the portal or the app and for how long: one row
+    per activity (a page or screen), from when they opened it to when they
+    moved on (utils.student_presence). Feeds the timeline, time on the
+    portal and the busy-hours chart."""
+    __tablename__ = 'student_activity_log'
+
+    id = db.Column(db.Integer, primary_key=True)
+    student_id = db.Column(db.Integer, db.ForeignKey('students.id', ondelete='CASCADE'), nullable=False, index=True)
+    started_at = db.Column(db.DateTime, nullable=False, index=True)
+    ended_at = db.Column(db.DateTime)
+    area = db.Column(db.String(10))
+    activity = db.Column(db.String(160))
+    source = db.Column(db.String(6))              # web / app

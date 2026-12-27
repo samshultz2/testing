@@ -520,6 +520,44 @@ def _pick(rng, s):
     return -x if v < 0 else x
 
 
+def _kind(s):
+    u = (s.get('unit') or '').replace(' ', '')
+    if '%' in u:
+        return 'pct'
+    if 'circ' in u or '°' in u or norm_sym(s['tex']) in ('theta', 'alpha', 'beta', 'phi', 'i', 'r'):
+        return 'angle' if ('circ' in u or '°' in u) else ''
+    return ''
+
+
+def sensible(syms, vals):
+    """Common sense the arithmetic can't see: numbers keep their order
+    (a car "speeding up from 10 to 30" never gets 30 to 10), a percentage
+    stays at most 100, an angle stays in its range (below 90, below 180, ...),
+    and a number that was at most 1 (an efficiency, a fraction) stays so."""
+    var = [k for k, s in syms.items() if s.get('var')]
+    for i, a in enumerate(var):
+        sa, va = syms[a], vals[a]
+        for b in var[i + 1:]:
+            sb = syms[b]
+            if (sa.get('unit') or '') != (sb.get('unit') or ''):
+                continue
+            o, n = sa['value'] - sb['value'], va - vals[b]
+            if (o > 0) != (n > 0) or (o == 0) != (n == 0):
+                return False
+        k = _kind(sa)
+        if k == 'pct' and va > 100:
+            return False
+        if k == 'angle':
+            for top in (90, 180, 360):
+                if sa['value'] < top:
+                    if va >= top:
+                        return False
+                    break
+        if 0 < abs(sa['value']) <= 1 and abs(va) > 1:
+            return False
+    return True
+
+
 _FLIP = {ast.Add: (ast.Sub, 'subtracting instead of adding'), ast.Sub: (ast.Add, 'adding instead of subtracting'),
          ast.Mult: (ast.Div, 'dividing instead of multiplying'), ast.Div: (ast.Mult, 'multiplying instead of dividing')}
 
@@ -677,6 +715,8 @@ def make(tpl, seed):
     for attempt in range(TRIES):
         vals = {k: (_pick(rng, s) if s.get('var') else s['value']) for k, s in syms.items()}
         if all(vals[k] == s['value'] for k, s in syms.items() if s.get('var')):
+            continue
+        if not sensible(syms, vals):
             continue
         ans = _answer(tpl['expr'], vals, deg, tpl.get('solve'))
         if ans is None or ans == 0 or (ans > 0) != (sign > 0):
@@ -848,11 +888,29 @@ def save(q, tpl, source='auto'):
         db.session.add(row)
     elif row.source == 'staff' and source == 'auto':
         return row                               # a teacher's own template is kept
-    row.data = json.dumps(tpl)
+    data = json.dumps(tpl)
+    if source == 'staff':
+        row.status = 'ok'                        # a teacher wrote it and saw the examples
+    elif row.data != data or row.status not in ('ok', 'off'):
+        row.status = 'pending'                   # new or changed: a teacher approves it first
+    row.data = data
     row.source = source
-    row.status = row.status if row.status == 'off' else 'ok'
     row.updated_at = local_now()
     return row
+
+
+def approve(question_ids=None, subject_id=None):
+    """A teacher has looked at the examples: waiting templates go live."""
+    from models import db, QuestionTemplate
+    ensure_table()
+    q = QuestionTemplate.query.filter(QuestionTemplate.status == 'pending')
+    if question_ids is not None:
+        q = q.filter(QuestionTemplate.question_id.in_(list(question_ids) or [-1]))
+    if subject_id is not None:
+        q = q.filter(QuestionTemplate.subject_id == subject_id)
+    n = q.update({'status': 'ok'}, synchronize_session=False)
+    db.session.commit()
+    return n
 
 
 def build_subject(subject, apply=False, limit=None):
