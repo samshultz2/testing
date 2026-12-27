@@ -506,6 +506,21 @@ def verify(tpl, q=None):
 
 
 # ---- making a variant -----------------------------------------------------------------
+PERCENTS = (-40, -30, -25, -20, -10, 10, 20, 25, 30, 40, 50, 60)
+
+
+def _by_percent(s, pc):
+    """The number increased or decreased by pc percent, rounded to the same
+    kind of number: a whole number stays whole, 2.5 keeps one decimal."""
+    v, dec = s['value'], s['dec']
+    step = 10 ** -dec if dec else 1              # rounded to whole numbers (or the same decimals)
+    x = v * (1 + pc / 100.0)
+    x = round(round(x / step) * step, dec)
+    if x == 0:
+        x = step if v > 0 else -step
+    return int(x) if dec == 0 else x
+
+
 def _pick(rng, s):
     v, dec = s['value'], s['dec']
     mag = abs(v)
@@ -713,7 +728,15 @@ def make(tpl, seed):
     dec, deg = o['dec'], tpl.get('deg', True)
     sign = 1 if tpl['ans0'] >= 0 else -1
     for attempt in range(TRIES):
-        vals = {k: (_pick(rng, s) if s.get('var') else s['value']) for k, s in syms.items()}
+        how = attempt % 3
+        if how == 0:                             # every number by the same percentage
+            pc = rng.choice(PERCENTS)
+            vals = {k: (_by_percent(s, pc) if s.get('var') else s['value']) for k, s in syms.items()}
+        elif how == 1:                           # each by its own (one up 20%, another down 10% ...)
+            vals = {k: (_by_percent(s, rng.choice(PERCENTS)) if s.get('var') else s['value'])
+                    for k, s in syms.items()}
+        else:
+            vals = {k: (_pick(rng, s) if s.get('var') else s['value']) for k, s in syms.items()}
         if all(vals[k] == s['value'] for k, s in syms.items() if s.get('var')):
             continue
         if not sensible(syms, vals):
@@ -727,8 +750,8 @@ def make(tpl, seed):
         if strict and abs(ans - round(ans, dec)) > 1e-9 * max(1.0, abs(ans)):
             continue
         a_txt = fmt_num(ans, dec)
-        if float(a_txt) == 0:
-            continue
+        if float(a_txt) == 0 or float(a_txt) == float(fmt_num(tpl['ans0'], dec)):
+            continue                             # the same answer as the original could just be remembered
         wrong, why_wrong = [], []
         known = [tuple(x) for x in tpl.get('slips', [])]
         others = [x for x in _slips_cached(tpl['expr'], syms) if x not in known

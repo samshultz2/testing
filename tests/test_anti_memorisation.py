@@ -322,3 +322,15 @@ def test_new_numbers_follow_common_sense():
     for seed in range(1, 30):                     # the car always speeds up
         u, v, _t = [float(x) for x in re.findall(r'\d+(?:\.\d+)?', qv.make(tpl, seed)['text'])]
         assert u < v
+
+
+def test_percentage_changes_and_never_the_same_answer():
+    """Numbers can move by a percentage (+20%, -10% ...), rounded to whole
+    numbers; and a new-number question never keeps the original answer."""
+    s = {'value': 30, 'dec': 0}
+    assert qv._by_percent(s, 20) == 36 and qv._by_percent(s, -10) == 27 and qv._by_percent(s, 25) == 38
+    assert qv._by_percent({'value': 2.5, 'dec': 1}, 20) == 3.0
+    tpl, _ = qv.build(FakeQ())
+    for seed in range(1, 40):
+        v = qv.make(tpl, seed)
+        assert v['options'][[L for L, _t in v['options']].index(v['correct'])][1].split()[0] != '4'
