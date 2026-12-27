@@ -47,6 +47,15 @@ Two kinds of correction:
   units, tables): an explanation or model answer it touches keeps its
   source (the AI's stays marked as the AI's).
 
+Syllabus codes for questions not yet coded are in data/question_codes.json:
+each entry has "fp" (the fingerprints of the question's wording it was
+written for), "code" (the syllabus item, e.g. "FMAT.PURE.6.B") and "sec"
+(codes for its other parts). A code is given only to a question that has
+none (a code staff or the AI tagger gave is never changed), only in a
+subject whose syllabus has that code, and it also sets the question's topic,
+sub-topic and paper section. A subject with no syllabus yet gets its bundled
+one (data/jamb_syllabi) first, when an entry needs it.
+
 Running it twice changes nothing the second time. Without --apply it only
 shows what it would change.
 
@@ -75,6 +84,8 @@ FIGURE = 'figure'                  # a drawn figure ("png": base64) for a questi
 FILE = 'file'                      # a drawing shown in an explanation or model answer: just saved
 FIGURES = os.path.join(ROOT, 'data', 'question_figures.json')
 FIGURE_DIR = os.path.join(ROOT, 'static', 'uploads', 'mock_jamb')
+CODES = os.path.join(ROOT, 'data', 'question_codes.json')
+SYLLABI = os.path.join(ROOT, 'data', 'jamb_syllabi')
 
 
 def fingerprint(text):
@@ -435,6 +446,103 @@ def apply_fixes(fixes, write=False, log=print, subject_ids=None, figure_dir=None
     return changed
 
 
+def load_codes(path=None):
+    """The syllabus codes for questions not yet coded: {fingerprint: entry}."""
+    path = path or CODES
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding='utf-8') as f:
+        entries = json.load(f)
+    out = {}
+    for e in entries:
+        for fp in e.get('fp') or ():
+            out[fp] = e
+    return out
+
+
+def _bundled_for(prefix, folder=None):
+    """{subject, text} of the bundled syllabus whose codes start with prefix."""
+    folder = folder or SYLLABI
+    for fn in sorted(os.listdir(folder)) if os.path.isdir(folder) else ():
+        if not fn.endswith('.json'):
+            continue
+        try:
+            with open(os.path.join(folder, fn), encoding='utf-8') as f:
+                text = f.read()
+            data = json.loads(text)
+        except (OSError, ValueError):
+            continue
+        if isinstance(data, dict) and (data.get('prefix') or '').strip().upper() == prefix:
+            return {'subject': data.get('subject') or '', 'text': text}
+    return None
+
+
+def apply_codes(codes, write=False, log=print, subject_ids=None, syllabi_dir=None):
+    """Give each uncoded question its syllabus code from the list. A subject
+    with no syllabus gets its bundled one first. Returns the number coded."""
+    if not codes:
+        return 0
+    from models import db, Subject, MockJAMBSyllabus, MockJAMBSyllabusNode, MockJAMBQuestion as Q
+    from utils.jamb_blueprint import norm_subject, sections_for
+    from utils.mock_bank_coded_retag import place_section
+    prefixes = {e['code'].split('.')[0] for e in codes.values()}
+    subjects = Subject.query.all() if subject_ids is None else Subject.query.filter(Subject.id.in_(subject_ids)).all()
+    # the questions that need a code, by subject
+    wanted = {}
+    query = Q.query.filter((Q.syllabus_item_code.is_(None)) | (Q.syllabus_item_code == ''))
+    if subject_ids is not None:
+        query = query.filter(Q.subject_id.in_(subject_ids))
+    for q in query.order_by(Q.id).all():
+        e = codes.get(fingerprint(q.question_text))
+        if e:
+            wanted.setdefault(q.subject_id, []).append((q, e))
+    coded = 0
+    for subject in subjects:
+        rows = wanted.get(subject.id)
+        if not rows:
+            continue
+        syll = MockJAMBSyllabus.query.filter_by(subject_id=subject.id).first()
+        if syll is None:
+            # the bundled syllabus for this subject, when one has these codes
+            b = next((b for b in (_bundled_for(p, syllabi_dir) for p in sorted(prefixes)) if b
+                      and norm_subject(b['subject']) == norm_subject(subject.name)), None)
+            if not b:
+                continue
+            log('  %s: coded syllabus %s' % (subject.name, 'imported' if write else 'to import'))
+            if not write:
+                coded += len(rows)
+                for q, e in rows:
+                    log('  #%d syllabus code %s' % (q.id, e['code']))
+                continue
+            from utils.jamb_syllabus_import import import_syllabus
+            import_syllabus(subject, b['text'], fmt='json')
+            syll = MockJAMBSyllabus.query.filter_by(subject_id=subject.id).first()
+            if syll is None:
+                continue
+        nodes = MockJAMBSyllabusNode.query.filter_by(syllabus_id=syll.id).all()
+        by_code = {n.code: n for n in nodes}
+        by_id = {n.id: n for n in nodes}
+        valid_sections = {s['section'] for s in sections_for(subject.name)}
+        for q, e in rows:
+            node = by_code.get(e['code'])
+            if node is None:            # not this subject's syllabus: leave it
+                continue
+            coded += 1
+            log('  #%d syllabus code %s' % (q.id, e['code']))
+            if not write:
+                continue
+            q.syllabus_item_code = e['code']
+            sec = [c for c in e.get('sec') or () if c in by_code and c != e['code']][:5]
+            q.syllabus_secondary_codes = ','.join(sec) or None
+            parent = by_id.get(node.parent_id)
+            q.subtopic = (node.name or '')[:120] or None
+            q.topic = ((parent.name if parent else node.name) or '')[:100] or None
+            place_section(q, subject.name, node, by_id, valid_sections)
+        if write:
+            db.session.commit()
+    return coded
+
+
 def _short(s, n=90):
     s = (s or '').replace('\n', ' ')
     return s if len(s) <= n else s[:n - 1] + '…'
@@ -447,6 +555,7 @@ def main(argv=None):
     ap.add_argument('--quiet', action='store_true', help='Print totals only.')
     args = ap.parse_args(argv)
     fixes = load()
+    codes = load_codes()
     from utils import tenancy, tenant_admin
     tenancy.init_control_plane()
     if args.subdomain:
@@ -460,9 +569,12 @@ def main(argv=None):
     for t in targets:
         app = tenant_admin.tenant_app(t.database_url)
         with app.app_context():
-            n = apply_fixes(fixes, write=args.apply, log=(lambda *_: None) if args.quiet else print)
+            log = (lambda *_: None) if args.quiet else print
+            n = apply_fixes(fixes, write=args.apply, log=log)
+            c = apply_codes(codes, write=args.apply, log=log)
         print('%s %s: %d question%s %s' % ('✓' if args.apply else '·', t.subdomain, n, '' if n == 1 else 's',
-                                          'corrected' if args.apply else 'to correct'))
+                                          'corrected' if args.apply else 'to correct')
+              + (', %d given a syllabus code' % c if c else ''))
     if not args.apply:
         print('\nNothing was changed yet. Run again with --apply to make these corrections.')
     return 0

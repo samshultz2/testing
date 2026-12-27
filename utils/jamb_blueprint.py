@@ -45,6 +45,11 @@ def norm_subject(name):
         'computerstudies': 'computer studies', 'computerscience': 'computer studies',
         'digitaltechnology': 'computer studies', 'digitaltechnologies': 'computer studies',
         'ict': 'computer studies', 'computer': 'computer studies',
+        # Further Mathematics (WAEC's "Mathematics (Elective)")
+        'furthermathematics': 'further mathematics', 'furthermaths': 'further mathematics',
+        'furthermath': 'further mathematics', 'fmaths': 'further mathematics', 'fmath': 'further mathematics',
+        'mathematicselective': 'further mathematics', 'electivemathematics': 'further mathematics',
+        'additionalmathematics': 'further mathematics', 'addmaths': 'further mathematics',
     }
     if key in aliases:
         return aliases[key]

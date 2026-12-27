@@ -540,3 +540,68 @@ def test_tidy_applies_only_to_the_text_it_was_written_for(app):
         assert b.explanation == 'Edited by a teacher since.' and b.option_b == '25 m'    # not the text it was for
         assert fq.apply_fixes(fixes, write=True, log=lambda *_: None, subject_ids=[s.id]) == 0
         db.session.delete(a); db.session.delete(b); db.session.delete(s); db.session.commit()
+
+
+def test_syllabus_codes_go_only_to_uncoded_questions(app, tmp_path):
+    """A subject with no syllabus gets its bundled one; each uncoded question in
+    the list gets its code, topic, sub-topic and section; a question already
+    coded keeps its code; a second run changes nothing."""
+    import json
+    from models import MockJAMBSyllabus
+    with app.app_context():
+        name = 'Elective Sums ' + uuid.uuid4().hex[:6]
+        s = Subject(name=name, is_active=True)
+        db.session.add(s); db.session.flush()
+        syll = {'subject': name, 'code': 'T-ES', 'prefix': 'TES', 'version': '1', 'total': 2,
+                'blueprint': [{'section': 'pure', 'label': 'Pure', 'count': 1},
+                              {'section': 'mechanics', 'label': 'Mechanics', 'count': 1}],
+                'sections': [{'code': 'PURE', 'name': 'Pure', 'blueprint_section': 'pure', 'topics': [
+                    {'code': 'PURE.1', 'name': 'Surds', 'items': [{'code': 'PURE.1.A', 'name': 'Rationalising'}]}]},
+                             {'code': 'MECH', 'name': 'Mechanics', 'blueprint_section': 'mechanics', 'topics': [
+                    {'code': 'MECH.1', 'name': 'Statics', 'items': [{'code': 'MECH.1.A', 'name': 'Moments'}]}]}]}
+        (tmp_path / 'elective.json').write_text(json.dumps(syll))
+        t1, t2, t3 = ('Rationalise 1/(2 - root 3) %s' % uuid.uuid4().hex[:4],
+                      'A beam rests on two supports %s' % uuid.uuid4().hex[:4],
+                      'Already coded %s' % uuid.uuid4().hex[:4])
+        qs = [MockJAMBQuestion(subject_id=s.id, question_text=t, option_a='1', option_b='2',
+                               correct_option='A', marks=1) for t in (t1, t2, t3)]
+        qs[2].syllabus_item_code = 'TES.PURE.1.A'
+        db.session.add_all(qs); db.session.commit()
+        entries = [{'fp': [fq.fingerprint(t1)], 'code': 'TES.PURE.1.A', 'sec': ['TES.MECH.1.A', 'TES.NOPE.9.Z']},
+                   {'fp': ['0' * 16, fq.fingerprint(t2)], 'code': 'TES.MECH.1.A'},
+                   {'fp': [fq.fingerprint(t3)], 'code': 'TES.MECH.1.A'}]
+        (tmp_path / 'codes.json').write_text(json.dumps(entries))
+        codes = fq.load_codes(str(tmp_path / 'codes.json'))
+        quiet = lambda *_: None
+        # a dry run shows them and changes nothing
+        assert fq.apply_codes(codes, log=quiet, subject_ids=[s.id], syllabi_dir=str(tmp_path)) == 2
+        assert MockJAMBSyllabus.query.filter_by(subject_id=s.id).first() is None
+        assert fq.apply_codes(codes, write=True, log=quiet, subject_ids=[s.id], syllabi_dir=str(tmp_path)) == 2
+        assert MockJAMBSyllabus.query.filter_by(subject_id=s.id).first() is not None
+        a, b, c = (db.session.get(MockJAMBQuestion, q.id) for q in qs)
+        assert (a.syllabus_item_code, a.syllabus_secondary_codes, a.topic, a.subtopic, a.section) == \
+            ('TES.PURE.1.A', 'TES.MECH.1.A', 'Surds', 'Rationalising', 'pure')
+        assert (b.syllabus_item_code, b.topic, b.section) == ('TES.MECH.1.A', 'Statics', 'mechanics')
+        assert c.syllabus_item_code == 'TES.PURE.1.A'          # already coded: kept
+        assert fq.apply_codes(codes, write=True, log=quiet, subject_ids=[s.id], syllabi_dir=str(tmp_path)) == 0
+
+
+def test_bundled_question_codes_are_in_their_syllabus():
+    """Every code in data/question_codes.json is an item of a bundled syllabus,
+    and no fingerprint is given two different codes."""
+    import json
+    import os
+    items = set()
+    for fn in os.listdir(fq.SYLLABI):
+        if fn.endswith('.json'):
+            d = json.load(open(os.path.join(fq.SYLLABI, fn), encoding='utf-8'))
+            for sec in d.get('sections') or ():
+                for t in sec.get('topics') or ():
+                    for it in t.get('items') or ():
+                        items.add('%s.%s' % (d.get('prefix'), it['code']))
+    seen = {}
+    for e in json.load(open(fq.CODES, encoding='utf-8')):
+        assert e['code'] in items, e
+        assert all(c in items for c in e.get('sec') or ()), e
+        for fp in e['fp']:
+            assert seen.setdefault(fp, e['code']) == e['code'], fp

@@ -1,0 +1,469 @@
+{
+  "subject": "Further Mathematics",
+  "code": "WAEC-FMAT",
+  "prefix": "FMAT",
+  "version": "WAEC",
+  "total": 40,
+  "blueprint": [
+    {
+      "section": "pure",
+      "label": "Pure Mathematics",
+      "count": 30
+    },
+    {
+      "section": "statistics",
+      "label": "Statistics and Probability",
+      "count": 4
+    },
+    {
+      "section": "mechanics",
+      "label": "Vectors and Mechanics",
+      "count": 6
+    }
+  ],
+  "sections": [
+    {
+      "code": "PURE",
+      "name": "Pure Mathematics",
+      "blueprint_section": "pure",
+      "topics": [
+        {
+          "code": "PURE.1",
+          "name": "Sets",
+          "items": [
+            {
+              "code": "PURE.1.A",
+              "name": "Set notation and sets defined by a property"
+            },
+            {
+              "code": "PURE.1.B",
+              "name": "Disjoint sets, universal set and complement of a set"
+            },
+            {
+              "code": "PURE.1.C",
+              "name": "Venn diagrams and problems on sets (up to three sets)"
+            },
+            {
+              "code": "PURE.1.D",
+              "name": "Laws of sets: commutative, associative, distributive and De Morgan's laws"
+            }
+          ]
+        },
+        {
+          "code": "PURE.2",
+          "name": "Surds",
+          "items": [
+            {
+              "code": "PURE.2.A",
+              "name": "Operations on surds"
+            },
+            {
+              "code": "PURE.2.B",
+              "name": "Rationalising the denominator of surds"
+            }
+          ]
+        },
+        {
+          "code": "PURE.3",
+          "name": "Binary Operations",
+          "items": [
+            {
+              "code": "PURE.3.A",
+              "name": "Closure, commutativity, associativity and distributivity"
+            },
+            {
+              "code": "PURE.3.B",
+              "name": "Identity elements and inverses"
+            }
+          ]
+        },
+        {
+          "code": "PURE.4",
+          "name": "Logical Reasoning",
+          "items": [
+            {
+              "code": "PURE.4.A",
+              "name": "Statements, implications and deductions (rules of logic)"
+            },
+            {
+              "code": "PURE.4.B",
+              "name": "Truth tables"
+            }
+          ]
+        },
+        {
+          "code": "PURE.5",
+          "name": "Functions",
+          "items": [
+            {
+              "code": "PURE.5.A",
+              "name": "Domain, co-domain, image and range of a function"
+            },
+            {
+              "code": "PURE.5.B",
+              "name": "One-to-one, onto, identity and constant mappings"
+            },
+            {
+              "code": "PURE.5.C",
+              "name": "Inverse of a function"
+            },
+            {
+              "code": "PURE.5.D",
+              "name": "Composite functions"
+            }
+          ]
+        },
+        {
+          "code": "PURE.6",
+          "name": "Polynomial Functions",
+          "items": [
+            {
+              "code": "PURE.6.A",
+              "name": "Linear functions, equations and inequalities (including linear programming)"
+            },
+            {
+              "code": "PURE.6.B",
+              "name": "Quadratic functions, equations and inequalities"
+            },
+            {
+              "code": "PURE.6.C",
+              "name": "Cubic functions and equations"
+            },
+            {
+              "code": "PURE.6.D",
+              "name": "Operations on polynomials; remainder and factor theorems"
+            }
+          ]
+        },
+        {
+          "code": "PURE.7",
+          "name": "Rational Functions",
+          "items": [
+            {
+              "code": "PURE.7.A",
+              "name": "Rational functions: operations, zeros, domain and range"
+            },
+            {
+              "code": "PURE.7.B",
+              "name": "Partial fractions"
+            }
+          ]
+        },
+        {
+          "code": "PURE.8",
+          "name": "Indices and Logarithmic Functions",
+          "items": [
+            {
+              "code": "PURE.8.A",
+              "name": "Indices and equations involving indices"
+            },
+            {
+              "code": "PURE.8.B",
+              "name": "Logarithms: laws, equations and change of base"
+            },
+            {
+              "code": "PURE.8.C",
+              "name": "Reduction to linear form and graphs of logarithmic functions"
+            }
+          ]
+        },
+        {
+          "code": "PURE.9",
+          "name": "Permutation and Combinations",
+          "items": [
+            {
+              "code": "PURE.9.A",
+              "name": "Arrangements (permutations)"
+            },
+            {
+              "code": "PURE.9.B",
+              "name": "Selections (combinations)"
+            }
+          ]
+        },
+        {
+          "code": "PURE.10",
+          "name": "Binomial Theorem",
+          "items": [
+            {
+              "code": "PURE.10.A",
+              "name": "Expansion of (a + b)^n"
+            },
+            {
+              "code": "PURE.10.B",
+              "name": "Approximation using (1 + x)^n ≈ 1 + nx"
+            }
+          ]
+        },
+        {
+          "code": "PURE.11",
+          "name": "Sequences and Series",
+          "items": [
+            {
+              "code": "PURE.11.A",
+              "name": "Finite and infinite sequences and series"
+            },
+            {
+              "code": "PURE.11.B",
+              "name": "Linear sequence and series (arithmetic progression)"
+            },
+            {
+              "code": "PURE.11.C",
+              "name": "Exponential sequence and series (geometric progression) and sum to infinity"
+            },
+            {
+              "code": "PURE.11.D",
+              "name": "Recurrence series"
+            }
+          ]
+        },
+        {
+          "code": "PURE.12",
+          "name": "Matrices and Linear Transformation",
+          "items": [
+            {
+              "code": "PURE.12.A",
+              "name": "Matrices: order, types, equality and operations"
+            },
+            {
+              "code": "PURE.12.B",
+              "name": "Determinants and simultaneous linear equations"
+            },
+            {
+              "code": "PURE.12.C",
+              "name": "Inverse of 2 × 2 matrices"
+            },
+            {
+              "code": "PURE.12.D",
+              "name": "Linear transformations"
+            }
+          ]
+        },
+        {
+          "code": "PURE.13",
+          "name": "Trigonometry",
+          "items": [
+            {
+              "code": "PURE.13.A",
+              "name": "Trigonometric ratios and rules (general angles, radians, sine and cosine rules, heights, distances and bearings)"
+            },
+            {
+              "code": "PURE.13.B",
+              "name": "Compound and multiple angles"
+            },
+            {
+              "code": "PURE.13.C",
+              "name": "Trigonometric functions, graphs and equations"
+            }
+          ]
+        },
+        {
+          "code": "PURE.14",
+          "name": "Co-ordinate Geometry",
+          "items": [
+            {
+              "code": "PURE.14.A",
+              "name": "Straight lines"
+            },
+            {
+              "code": "PURE.14.B",
+              "name": "Loci and the circle (including tangents and normals)"
+            },
+            {
+              "code": "PURE.14.C",
+              "name": "The parabola"
+            }
+          ]
+        },
+        {
+          "code": "PURE.15",
+          "name": "Differentiation",
+          "items": [
+            {
+              "code": "PURE.15.A",
+              "name": "The idea of a limit"
+            },
+            {
+              "code": "PURE.15.B",
+              "name": "The derivative from first principles"
+            },
+            {
+              "code": "PURE.15.C",
+              "name": "Differentiation of polynomials"
+            },
+            {
+              "code": "PURE.15.D",
+              "name": "Differentiation of trigonometric functions"
+            },
+            {
+              "code": "PURE.15.E",
+              "name": "Product, quotient and chain rules; implicit differentiation"
+            },
+            {
+              "code": "PURE.15.F",
+              "name": "Differentiation of transcendental functions (exponential and logarithmic)"
+            },
+            {
+              "code": "PURE.15.G",
+              "name": "Second derivatives, rates of change, small changes, tangents, maxima and minima"
+            }
+          ]
+        },
+        {
+          "code": "PURE.16",
+          "name": "Integration",
+          "items": [
+            {
+              "code": "PURE.16.A",
+              "name": "Indefinite integrals"
+            },
+            {
+              "code": "PURE.16.B",
+              "name": "Definite integrals (including substitution and trigonometric functions)"
+            },
+            {
+              "code": "PURE.16.C",
+              "name": "Applications: plane areas, kinematics, volumes of revolution and the trapezium rule"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "STAT",
+      "name": "Statistics and Probability",
+      "blueprint_section": "statistics",
+      "topics": [
+        {
+          "code": "STAT.1",
+          "name": "Statistics",
+          "items": [
+            {
+              "code": "STAT.1.A",
+              "name": "Tabulation and graphical representation of data (frequency tables, histograms, ogives)"
+            },
+            {
+              "code": "STAT.1.B",
+              "name": "Measures of location"
+            },
+            {
+              "code": "STAT.1.C",
+              "name": "Measures of dispersion"
+            },
+            {
+              "code": "STAT.1.D",
+              "name": "Correlation and regression (scatter diagrams, Spearman's rank, line of best fit)"
+            }
+          ]
+        },
+        {
+          "code": "STAT.2",
+          "name": "Probability",
+          "items": [
+            {
+              "code": "STAT.2.A",
+              "name": "Meaning of probability and relative frequency"
+            },
+            {
+              "code": "STAT.2.B",
+              "name": "Probability using sample spaces"
+            },
+            {
+              "code": "STAT.2.C",
+              "name": "Addition and multiplication of probabilities (mutually exclusive, independent and conditional events)"
+            },
+            {
+              "code": "STAT.2.D",
+              "name": "Binomial distribution"
+            },
+            {
+              "code": "STAT.2.E",
+              "name": "Poisson distribution"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "MECH",
+      "name": "Vectors and Mechanics",
+      "blueprint_section": "mechanics",
+      "topics": [
+        {
+          "code": "MECH.1",
+          "name": "Vectors",
+          "items": [
+            {
+              "code": "MECH.1.A",
+              "name": "Scalar and vector quantities and their representation"
+            },
+            {
+              "code": "MECH.1.B",
+              "name": "Algebra of vectors and their properties"
+            },
+            {
+              "code": "MECH.1.C",
+              "name": "Unit vectors and position vectors"
+            },
+            {
+              "code": "MECH.1.D",
+              "name": "Resolution and composition of vectors"
+            },
+            {
+              "code": "MECH.1.E",
+              "name": "Scalar (dot) product and its application"
+            },
+            {
+              "code": "MECH.1.F",
+              "name": "Vector (cross) product and its application"
+            }
+          ]
+        },
+        {
+          "code": "MECH.2",
+          "name": "Statics",
+          "items": [
+            {
+              "code": "MECH.2.A",
+              "name": "Forces: representation, composition and resolution; resultant"
+            },
+            {
+              "code": "MECH.2.B",
+              "name": "Equilibrium of bodies and Lami's theorem"
+            },
+            {
+              "code": "MECH.2.C",
+              "name": "Moments of forces"
+            },
+            {
+              "code": "MECH.2.D",
+              "name": "Friction"
+            }
+          ]
+        },
+        {
+          "code": "MECH.3",
+          "name": "Dynamics",
+          "items": [
+            {
+              "code": "MECH.3.A",
+              "name": "Concepts of motion: displacement, velocity, acceleration and composition of velocities"
+            },
+            {
+              "code": "MECH.3.B",
+              "name": "Equations of motion and Newton's laws (including inclined planes and motion under gravity)"
+            },
+            {
+              "code": "MECH.3.C",
+              "name": "Impulse and momentum"
+            },
+            {
+              "code": "MECH.3.D",
+              "name": "Projectiles"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
