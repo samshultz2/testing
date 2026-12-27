@@ -19,7 +19,8 @@ from flask import Blueprint, g, jsonify, request
 api_v1_bp = Blueprint('api_v1', __name__, url_prefix='/api/v1')
 
 API_VERSION = 1
-IDLE_DAYS = 90              # a phone unused this long must sign in again
+IDLE_DAYS = None            # no limit: a phone stays signed in until signed out, the password changes,
+                            # the student leaves, or staff sign it out (None = never idle out)
 _TOUCH_EVERY = timedelta(minutes=5)
 TOKEN_PREFIX = 'esa_'
 
@@ -66,11 +67,11 @@ def resolve_token(raw):
         return None
     from utils.test_student import everywhere, allow
     tok = everywhere(ApiToken.query.filter_by(token_hash=hash_token(raw))).first()
-    if tok is None or tok.revoked_at is not None:
+    if tok is None or tok.revoked_at is not None or (tok.kind or 'student') != 'student':
         return None
     allow(tok.student_id)                 # the test student's own requests see it
     now = timeutil.now()
-    if tok.last_used_at and now - tok.last_used_at > timedelta(days=IDLE_DAYS):
+    if IDLE_DAYS and tok.last_used_at and now - tok.last_used_at > timedelta(days=IDLE_DAYS):
         return None
     st = tok.student
     if st is None or not st.is_active or tok.pw_mark != pw_mark(st):

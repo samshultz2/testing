@@ -24,7 +24,9 @@ from flask import current_app, g, jsonify, request
 from flask.sessions import SessionMixin
 from werkzeug.exceptions import HTTPException
 
-from routes.api_v1 import api_error, api_v1_bp, body, hash_token, IDLE_DAYS, _bearer, _TOUCH_EVERY
+from routes.api_v1 import api_error, api_v1_bp, body, hash_token, _bearer, _TOUCH_EVERY
+
+IDLE_DAYS = 90              # a staff phone unused this long must sign in again (students: no limit)
 
 STAFF_PREFIX = 'ess_'
 MFA_MAX_AGE = 600            # seconds to enter the two-step code

@@ -2323,6 +2323,13 @@
 ]
 ],
 [
+"cbt.student_sign_out_everywhere",
+"/cbt/activity/<int:student_id>/sign-out",
+[
+"POST"
+]
+],
+[
 "cbt.subject_topics",
 "/cbt/subject-topics",
 [

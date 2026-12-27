@@ -121,6 +121,20 @@
         {% for row in hours.cells %}<b>{{ ('Mon','Tue','Wed','Thu','Fri','Sat','Sun')[loop.index0] }}</b>{% for c in row %}<i class="l{{ c.lvl }}" title="{{ c.m }} min"></i>{% endfor %}{% endfor %}
       </div>
     </section>
+    <section class="as-card"><h2>Signed in now <small>{{ sessions|length }}</small></h2>
+      {% for t in sessions %}
+      <div class="as-dev"><b>{{ t.device or ('Phone app' if t.kind == 'student' else 'Website') }}</b>
+        <small>{{ 'App' if t.kind == 'student' else 'Kept signed in on the website' }} · since {{ t.created_at.strftime('%d %b %Y') if t.created_at else '—' }} · last used {{ ago(t.last_used_at)|lower }}</small></div>
+      {% else %}<p class="muted" style="margin:0;font-size:.85rem">Not signed in on the app, or kept signed in on a browser.</p>{% endfor %}
+      {% if can_sign_out and sessions %}
+      <form method="post" action="{{ url_for('cbt.student_sign_out_everywhere', student_id=st.id) }}" style="margin-top:.6rem"
+            data-confirm="Sign {{ st.full_name }} out of every phone and browser? They will need their password to sign in again.">
+        <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+        <button class="rs-btn ghost"><i class="fas fa-power-off" aria-hidden="true"></i> Sign out of every device</button>
+        <small class="muted" style="display:block;margin-top:.3rem">For a lost or stolen phone. Changing their portal password does the same.</small>
+      </form>
+      {% endif %}
+    </section>
     <section class="as-card"><h2>Devices <small>{{ devices|length }}</small></h2>
       {% for d in devices %}
       <div class="as-dev"><b>{{ d.label }}</b>

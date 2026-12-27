@@ -265,13 +265,17 @@ def install(*blueprints):
     """Hook presence tracking onto the student portal blueprints."""
     from flask import session
 
+    from utils import student_remember
+
     def _hook():
+        student_remember.restore()           # "keep me signed in" on this browser
         sid = session.get('cbt_student_id')
         if sid:
             touch(sid)
 
     for bp in blueprints:
         bp.before_request(_hook)
+        bp.after_request(student_remember.after)
 
 
 def online_cut():

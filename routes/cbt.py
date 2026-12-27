@@ -1779,6 +1779,15 @@ def _activity_xlsx(rows, show):
     return xlsx_response(wb, 'student_activity_%s.xlsx' % show)
 
 
+def _can_manage_portal():
+    from utils.access_control import is_admin
+    from utils.branch_scope import is_central
+    try:
+        return bool(is_central() or is_admin())
+    except Exception:
+        return False
+
+
 @cbt_bp.route('/activity/<int:student_id>')
 @login_required
 def student_activity_detail(student_id):
@@ -1828,7 +1837,29 @@ def student_activity_detail(student_id):
     return render_template('cbt/activity_student.html', st=st, where=where, pres=pres, online=online, idle=idle,
                            last_login=logins, groups=groups, days=days, n_logins=n_logins, n_answers=n_answers,
                            days_active=days_active, ago=sa.ago, today=now.date(), perf=perf, spent=spent,
-                           hours=hours, devices=sdev.for_student(st.id), failed=failed)
+                           hours=hours, devices=sdev.for_student(st.id), failed=failed,
+                           sessions=__import__('utils.student_remember', fromlist=['x']).signed_in(st.id),
+                           can_sign_out=_can_manage_portal())
+
+
+@cbt_bp.route('/activity/<int:student_id>/sign-out', methods=['POST'])
+@login_required
+def student_sign_out_everywhere(student_id):
+    """End all of a student's app and kept website sign-ins (a lost phone).
+    Admins only, like portal passwords."""
+    from utils.access_control import is_admin
+    from utils.branch_scope import is_central, require_branch_access
+    if not (is_central() or is_admin()):
+        abort(403)
+    st = db.get_or_404(Student, student_id)
+    require_branch_access(st.branch_id)
+    from utils import student_remember, student_presence
+    n = student_remember.sign_out_everywhere(st.id)
+    student_presence.clear(st.id)
+    _record_login_event(st, event='signed_out_all')
+    flash('%s is signed out of %d device%s. They sign in again with their password.'
+          % (st.full_name, n, '' if n == 1 else 's'), 'success')
+    return redirect(url_for('cbt.student_activity_detail', student_id=st.id))
 
 
 @cbt_bp.route('/passwords', methods=['GET', 'POST'])
@@ -2181,6 +2212,9 @@ def login():
             resp = redirect(url_for('cbt_portal.home'))
             resp.set_cookie(sdev.COOKIE, dkey, max_age=63072000, httponly=True, samesite='Lax',
                             secure=request.is_secure)
+            if request.form.get('remember'):
+                from utils import student_remember
+                student_remember.issue(resp, student)
             return resp
         login_limiter.record_attempt(rkey)
         login_limiter.record_attempt(akey)
@@ -2196,7 +2230,8 @@ def logout():
     if sid:
         from utils import student_presence
         student_presence.clear(sid)
-    return redirect(url_for('cbt_portal.login'))
+    from utils import student_remember
+    return student_remember.forget(redirect(url_for('cbt_portal.login')))
 
 
 @cbt_portal_bp.route('/')

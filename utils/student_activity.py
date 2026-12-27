@@ -240,7 +240,9 @@ _EVENT = {'login': ('fa-right-to-bracket', 'Logged in on the website', 'login'),
           'app_login': ('fa-mobile-screen', 'Signed in on the app', 'login'),
           'login_failed': ('fa-triangle-exclamation', 'Wrong password on the website', 'warn'),
           'app_login_failed': ('fa-triangle-exclamation', 'Wrong password on the app', 'warn'),
-          'new_device': ('fa-mobile-retro', 'Signed in on a new device', 'warn')}
+          'new_device': ('fa-mobile-retro', 'Signed in on a new device', 'warn'),
+          'auto_login': ('fa-right-to-bracket', 'Came back (kept signed in on the website)', 'login'),
+          'signed_out_all': ('fa-power-off', 'Signed out of every device by staff', 'warn')}
 
 
 def _log_rows(student_ids, since):
