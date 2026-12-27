@@ -352,6 +352,7 @@ def build(q, subject_name=None):
         return None, 'formula not "x = ..."'
     lhs, rhs = [x.strip() for x in formula.split('=')]
     find = norm_sym(fd.group(1))
+    find_tex = fd.group(1).strip()
     solve = norm_sym(lhs) != find               # the unknown is inside: solved numerically
     syms, ident = {}, {}
     for k, item in enumerate(_ITEM.findall(gv.group(1))):
@@ -377,8 +378,20 @@ def build(q, subject_name=None):
         a, b = to_expr(lhs, ident), to_expr(rhs, ident)
         expr = '(%s) - (%s)' % (a, b) if a and b else None
         if expr is None or 'x' not in re.findall(r'\b[a-z]\w*', expr):
-            return None, "can't read the formula"
-    else:
+            # "Find" names a letter the formula doesn't have (M = ... with Find m_2):
+            # when the right side reads fully from the givens and the left side
+            # is one letter, that letter is what the formula works out. The
+            # answer check below still has to pass, so a wrong guess can't get through.
+            del ident[find]
+            lone = norm_sym(lhs)
+            if (lone and lone not in ident and to_expr(lhs, {lone: 'x'}) == 'x'
+                    and to_expr(rhs, ident) is not None):
+                find, find_tex, solve = lone, lhs, False
+            elif to_expr(rhs, ident) is not None or (a is not None and b is None):
+                return None, 'the thing to find (%s) is not in the formula' % find_tex
+            else:
+                return None, "can't read the formula"
+    if not solve:
         expr = to_expr(rhs, ident)
     if expr is None:
         return None, "can't read the formula"
@@ -452,7 +465,7 @@ def build(q, subject_name=None):
     if any(_same(opts[L][0], want, dec) for L in opts if L != key):
         return None, 'two options are the same'
     m = _WATCH.search(ex)
-    tpl = {'v': VERSION, 'text': tpl_text, 'expr': expr, 'solve': solve, 'syms': syms, 'find_tex': fd.group(1).strip(),
+    tpl = {'v': VERSION, 'text': tpl_text, 'expr': expr, 'solve': solve, 'syms': syms, 'find_tex': find_tex,
            'formula_tex': formula, 'deg': deg, 'opt': {'dec': dec, 'pre': pre, 'suf': suf, 'form': tform},
            'ratios': ratios, 'ans0': ans0, 'watch': (m.group(1).strip()[:400] if m else '')}
     # numbers that stay as written, with their unit: a changing number keeps its

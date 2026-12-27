@@ -1056,3 +1056,25 @@ def test_ai_versions_page(app, auth_client, calc, monkeypatch):
                                                        '_csrf_token': tok})
     with app.app_context():
         assert db.session.get(QuestionAIVersion, vid).status == 'ok'
+
+
+def test_find_letter_not_in_the_formula_uses_its_left_side():
+    """Find m_2 with M = ...: the formula's own left side is what it works out
+    (the answer check still has to pass); a find that fits nothing is named."""
+    from utils import question_variants as qv
+
+    class Q:
+        id, question_type, image_url, passage_id, correct_option = 1, 'objective', None, None, 'B'
+        question_text = ('A uniform bar AB of length 100 cm is balanced on a knife-edge which is 60 cm from B by a '
+                         'mass of 22 g which hangs at C, 10 cm from A. Calculate the mass of the bar.')
+        options = [('A', '133.2g'), ('B', '66.0g'), ('C', '60.0g'), ('D', '22.0g')]
+    f = 'M = \\frac{m(L - b - c)}{b - \\frac{L}{2}}'
+    g = 'm = 22 \\text{g}\nL = 100 \\text{cm}\nb = 60 \\text{cm}\nc = 10 \\text{cm}'
+    tpl, why = qv.build_from_parts(Q, f, g, 'm_{2}')
+    assert tpl, why
+    assert tpl['find_tex'] == 'M' and not tpl['solve']
+    v = qv.make(tpl, qv.SAMPLE_SEEDS[0])
+    assert v is not None
+    # a wrong formula is still refused, even with the left side taken as the answer
+    bad, why = qv.build_from_parts(Q, 'M = \\frac{m(L - b)}{b - \\frac{L}{2}}', g, 'm_{2}')
+    assert bad is None
