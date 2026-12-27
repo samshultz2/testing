@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Image, Linking, Platform, Pressable, ScrollView, Share, View } from 'react-native';
 import * as DocumentPicker from 'expo-document-picker';
 import * as Clipboard from 'expo-clipboard';
+import { hasWebView } from '../webview';
 import * as ImagePicker from 'expo-image-picker';
 import { getViewBranch, setViewBranch } from '../api';
 import { cameraAllowed } from '../camera';
@@ -1083,6 +1084,7 @@ export function StudyVariantEditScreen({ navigation, route }: any) {
   const [busy, setBusy] = useState('');
   const [copied, setCopied] = useState(false);
   const [f, setF] = useState<{ formula: string; givens: string; find: string } | null>(null);
+  useRefocus(navigation, p.refresh);       // back from editing it in the question bank: show the rebuilt examples
   useEffect(() => { if (d?.form) setF({ formula: d.form.formula || '', givens: d.form.givens || '', find: d.form.find || '' }); }, [d?.form?.formula, d?.form?.givens, d?.form?.find]);
   const run = async (action: string, extra: Record<string, any> = {}, okText = 'Done.') => {
     setBusy(action);
@@ -1109,6 +1111,7 @@ export function StudyVariantEditScreen({ navigation, route }: any) {
         <>
           <Head title={`Question #${q.id || ''}`} sub={[d.subject?.name, status === 'pending' ? 'Waiting for approval' : status === 'off' ? 'New numbers off' : status ? 'Approved' : 'No template yet'].filter(Boolean).join(' · ')} />
           {banner}
+          <Text style={{ color: C.slate, fontSize: 12.5, lineHeight: 18, marginBottom: 8 }}>Wording, options or answer wrong? Tap Edit in question bank. When you save, the new numbers are rebuilt from the new wording and wait for your approval again.</Text>
           {canDrawMaths() ? <MathList items={items} /> : (
             <View style={s.card}><Text style={{ color: C.ink, lineHeight: 20 }}>{q.question_text}</Text>
               {items[0].options.map((o: any) => <Text key={o.L} style={{ color: o.ok ? C.good : C.slate, marginTop: 3 }}>{o.L}. {o.html}</Text>)}</View>
@@ -1116,6 +1119,9 @@ export function StudyVariantEditScreen({ navigation, route }: any) {
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 12 }}>
             {status === 'pending' ? <Button title="Approve" icon="checkmark" busy={busy === 'approve'} onPress={() => run('approve', {}, 'Approved: students who have seen it get new numbers.')} /> : null}
             {row ? <Button title={status === 'off' ? 'Switch on' : 'Switch off'} kind="soft" busy={busy === 'off' || busy === 'on'} onPress={() => run(status === 'off' ? 'on' : 'off', {}, status === 'off' ? 'Switched on.' : 'Switched off: the question keeps its own numbers.')} /> : null}
+            <Button title="Edit in question bank" icon="create-outline" kind="soft" onPress={() => hasWebView()
+              ? navigation.navigate('CbtQuestionEditor', { mock: { questionId: q.id } })
+              : notify('error', 'Editing needs the maths editor. Install the newest app.')} />
             <Button title="Read again" icon="refresh" kind="ghost" busy={busy === 'auto'} onPress={() => run('auto', {}, 'Read from the worked solution. Check the examples, then approve.')} />
             <Button title={copied ? 'Copied' : 'Copy'} icon={copied ? 'checkmark' : 'copy-outline'} kind="ghost" onPress={async () => { await Clipboard.setStringAsync(d.copy || ''); setCopied(true); setTimeout(() => setCopied(false), 1500); }} />
           </View>

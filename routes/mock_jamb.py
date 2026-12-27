@@ -2633,6 +2633,14 @@ def bank_edit_question(question_id):
         db.session.commit()
         _theory_follow([q])
         msg = 'Question updated.'
+        try:
+            from utils import question_variants as qv
+            note = qv.follow_edit(q, subject.name if subject else None)
+        except Exception:
+            db.session.rollback()
+            note = ''
+        if note:
+            msg += ' ' + note
         if (q.correct_option or '') != (old_key or ''):
             # answers already given in mock sittings are marked on the new key
             from utils.mock_running import remark
@@ -2641,6 +2649,9 @@ def bank_edit_question(question_id):
                 msg += f" {r['answers']} answer{'s' if r['answers'] != 1 else ''} in mock sittings re-marked" \
                        + (f", {r['results']} result{'s' if r['results'] != 1 else ''} updated." if r['results'] else '.')
         flash(msg, 'success')
+        nxt = request.form.get('next') or ''
+        if nxt == url_for('mock_jamb.study_variant_edit', question_id=q.id):
+            return redirect(nxt)                 # opened from its New numbers page: back there
         return redirect(_bank_url(q.subject_id, q.section))
     from utils import mock_figures
     from utils.cbt_symbols import editor_config as _mx_config
@@ -2649,7 +2660,10 @@ def bank_edit_question(question_id):
                            src_link=mock_figures.source_link,
                            sections=sections_for(subject.name),
                            topic_tree=_mj_topic_tree(q.subject_id),
-                           back_url=_bank_url(q.subject_id, q.section))
+                           next_url=(request.args.get('next') if request.args.get('next') == url_for(
+                               'mock_jamb.study_variant_edit', question_id=q.id) else ''),
+                           back_url=(request.args.get('next') if request.args.get('next') == url_for(
+                               'mock_jamb.study_variant_edit', question_id=q.id) else _bank_url(q.subject_id, q.section)))
 
 
 @mock_jamb_bp.route('/bank/question/<int:question_id>/delete', methods=['POST'])
@@ -7595,5 +7609,7 @@ def study_variant_edit(question_id):
                            copy=qv.copy_text(q, samples[0] if samples else None, row.status if row else None),
                            q_options=[[L, getattr(q, 'option_' + L.lower())] for L in 'ABCD' if getattr(q, 'option_' + L.lower(), None)],
                            samples=samples, q_html=question_html(q.question_text),
+                           bank_edit_url=url_for('mock_jamb.bank_edit_question', question_id=q.id,
+                                                 next=url_for('mock_jamb.study_variant_edit', question_id=q.id)),
                            back=url_for('mock_jamb.study_variants_admin', subject_id=subject.id),
                            index_url=url_for('mock_jamb.index'))

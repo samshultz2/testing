@@ -17,6 +17,7 @@
   <h3>{{ subject.name }} · question {{ q.id }}</h3>
   <div>{{ q_html }}</div>
   <ul class="qv-opts">{% for L, t in q.options %}{% if t %}<li class="{{ 'ok' if L == (q.correct_option or '')|upper }}">{{ L }}. {{ t }}</li>{% endif %}{% endfor %}</ul>
+  <p class="text-muted" style="margin:.4rem 0 0;font-size:.9rem">Wording, options or answer wrong? Use <b>Edit in question bank</b>: when you save, the new numbers are rebuilt from the new wording and wait for your approval again.</p>
   <p class="text-muted" style="margin:.6rem 0 0">
     {% if row and row.status == 'pending' %}<b>Waiting for a teacher to approve.</b> Students don't get new numbers until then. Check each example below: the question makes sense, the marked answer is right, and the wrong options are real mistakes.
     {% elif row %}New numbers are <b>{{ 'off' if row.status == 'off' else 'on' }}</b> for this question ({{ 'your template' if row.source == 'staff' else 'read from the worked solution' }}).{% else %}No template yet.{% endif %}
@@ -27,6 +28,7 @@
     {% if row %}<button class="btn btn-sm btn-secondary" name="action" value="{{ 'on' if row.status == 'off' else 'off' }}">Switch {{ 'on' if row.status == 'off' else 'off' }}</button>{% endif %}
     <button class="btn btn-sm btn-secondary" name="action" value="auto">Read from the worked solution again</button>
     <textarea hidden id="qvCopySrc">{{ copy }}</textarea>
+    <a class="btn btn-sm btn-secondary" href="{{ bank_edit_url }}"><i class="fas fa-pen" aria-hidden="true"></i> Edit in question bank</a>
     <button type="button" class="btn btn-sm btn-secondary" id="qvCopy"><i class="fas fa-copy" aria-hidden="true"></i> Copy</button>
   </form>
 </div>

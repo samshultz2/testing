@@ -425,3 +425,28 @@ def test_copy_gives_only_the_question_and_options(app, auth_client, client, calc
         assert e['copy'] and e['q_options'][1] == ['B', '4 m/s²'] and len(e['samples']) >= 1 and 'formula' in e['form']
     finally:
         next(gen, None)
+
+
+def test_editing_the_bank_question_rebuilds_its_new_numbers(app, auth_client, calc):
+    import json as _json
+    _c, sids, _stid, qid = calc
+    page = auth_client.get('/mock-jamb/study/variants/%d' % qid).get_data(as_text=True)
+    assert 'Edit in question bank' in page and '/mock-jamb/bank/question/%d/edit?next=' % qid in page
+    back = '/mock-jamb/study/variants/%d' % qid
+    form = auth_client.get('/mock-jamb/bank/question/%d/edit?next=%s' % (qid, back)).get_data(as_text=True)
+    assert 'name="next" value="%s"' % back in form
+    tok = re.search(r'name="_csrf_token" value="([0-9a-f]+)"', form).group(1)
+    base = {'_csrf_token': tok, 'next': back, 'option_a': '2 m/s²', 'option_b': '4 m/s²', 'option_c': '6 m/s²',
+            'option_d': '8 m/s²', 'correct_option': 'B', 'exam_body': 'JAMB', 'exam_year': '2021', 'explanation': EXPLAIN}
+    # reworded: the template follows the new wording and waits for approval again
+    r = auth_client.post('/mock-jamb/bank/question/%d/edit' % qid, data=dict(base, question_text=TEXT.replace('A car', 'A lorry')))
+    assert r.status_code == 302 and r.headers['Location'].endswith(back)
+    with app.app_context():
+        row = QuestionTemplate.query.filter_by(question_id=qid).first()
+        assert row.status == 'pending' and 'A lorry' in _json.loads(row.data)['text']
+        assert qv.template_for(qid) is None                          # students don't get it until approved
+    # an edit the formula no longer fits: new numbers switch off for it
+    r = auth_client.post('/mock-jamb/bank/question/%d/edit' % qid, data=dict(base, question_text=TEXT, correct_option='C'))
+    with app.app_context():
+        assert QuestionTemplate.query.filter_by(question_id=qid).first().status == 'off'
+    assert 'switched off' in auth_client.get(back).get_data(as_text=True)

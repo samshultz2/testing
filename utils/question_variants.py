@@ -922,6 +922,55 @@ def save(q, tpl, source='auto'):
     return row
 
 
+def follow_edit(q, subject_name=None):
+    """A bank question was edited: its new-numbers template is rebuilt from
+    the new wording, options and worked solution, and waits for a teacher
+    again (the old one would keep showing students the old wording). A
+    teacher's own formula is kept and re-checked against the new question.
+    When it no longer fits, new numbers are switched off for the question.
+    Returns a short note for the teacher, or ''."""
+    from models import db, QuestionTemplate, local_now
+    ensure_table()
+    row = QuestionTemplate.query.filter_by(question_id=q.id).first()
+    if row is None:
+        if not calc_subject(subject_name or ''):
+            return ''
+        try:
+            new, _why = build(q, subject_name)
+        except Exception:
+            return ''
+        if not new:
+            return ''
+        save(q, new, 'auto')
+        db.session.commit()
+        return 'It can now get new numbers: approve it on the New numbers page.'
+    try:
+        old = json.loads(row.data or '{}')
+    except ValueError:
+        old = {}
+    try:
+        if row.source == 'staff':
+            p = parts(old)
+            new, why = build_from_parts(q, p['formula'], p['givens'], p['find'])
+        else:
+            new, why = build(q, subject_name)
+    except Exception as e:                       # never block saving the question
+        new, why = None, str(e) or 'it could not be read'
+    if not new:
+        row.status = 'off'
+        row.updated_at = local_now()
+        db.session.commit()
+        return 'New numbers are switched off for it (%s); open it on the New numbers page to fix the formula.' % why
+    data = json.dumps(new)
+    if data == row.data:
+        return ''                                # nothing the template uses changed
+    row.data = data
+    row.status = 'pending'
+    row.updated_at = local_now()
+    db.session.commit()
+    return 'Its new numbers were rebuilt from the new wording and wait for approval again.'
+
+
 def approve(question_ids=None, subject_id=None):
     """A teacher has looked at the examples: waiting templates go live."""
     from models import db, QuestionTemplate

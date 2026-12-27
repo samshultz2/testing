@@ -15,6 +15,7 @@
 <div class="card"><div class="card-body">
 <form method="post" action="{{ url_for('mock_jamb.bank_edit_question', question_id=q.id) }}" enctype="multipart/form-data">
     <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+    {% if next_url %}<input type="hidden" name="next" value="{{ next_url }}">{% endif %}
     {% if q.passage %}<p class="text-muted text-sm"><i class="fas fa-align-left"></i> Attached to passage: <strong>{{ q.passage.title or q.passage.kind_label }}</strong> (section inherited)</p>{% endif %}
     <div class="form-group"><label class="form-label">Question <span class="required">*</span></label>
         {% with tid='qtext_bedit', mx=math_editor %}{% include 'cbt/_math_toolbar.html' %}{% endwith %}
