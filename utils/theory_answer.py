@@ -36,7 +36,7 @@ CHUNK = 20
 _WORKERS = 5
 _ACTIVE = ('queued', 'writing')
 FOLLOW_MAX = 200
-NOTE = '(Model answer written by AI. If anything looks wrong, tell your teacher.)'
+NOTE = '(Model answer written by AI. If anything looks wrong, tell your teacher.)'   # no longer added; old answers may still end with it (hidden on display)
 
 
 # ---- which questions ------------------------------------------------------------
@@ -257,7 +257,6 @@ def render(r):
     tip = keep(r.get('tip'))
     if tip:
         out.append(f"[b]Examiner's tip:[/b] {tip}")
-    out.append(NOTE)
     text = ''
     for piece in out:
         if text and not text.endswith('[/ul]'):

@@ -103,7 +103,7 @@ def test_model_answers_for_theory_questions(app, monkeypatch):
         assert e.answer_source == 'ai' and e.answer_text == (
             '[b](a)[/b][br][ul][*]Soil is the loose top layer of the earth\'s crust in which plants grow.[/ul]'
             '[b](b)[/b][br][ul][*]It anchors plants.[*]It supplies water and nutrients.[/ul]'
-            "[b]Examiner's tip:[/b] Two functions means two separate points: one mark each.[br]" + ta.NOTE)
+            "[b]Examiner's tip:[/b] Two functions means two separate points: one mark each.")
         calc = get('calc').answer_text                   # the objective questions' calculation layout
         from utils.calc_explain import render as calc_render
         assert calc.startswith('[b](a)[/b] [3 marks][br]' + calc_render({'parts': _reply('calc')['parts'][0]['steps'],
@@ -117,13 +117,13 @@ def test_model_answers_for_theory_questions(app, monkeypatch):
         assert ta.eligible_ids(sid) == []
         assert set(ta.eligible_ids(sid, redo=True)) == {rows['empty'], rows['figure'], rows['calc']}
 
-    # what students see: the answer with the AI's note
+    # what students see: the answer, with no note about who wrote it
     from utils.study import serialize
     with app.app_context():
         st = NS(id=0)
         monkeypatch.setattr('utils.study.notes_for', lambda s, ids: {})
         item = serialize([db.session.get(MockJAMBQuestion, rows['empty'])], st)[0]
-        assert item['theory'] and 'It anchors plants.' in item['answer'] and 'written by AI' in item['answer']
+        assert item['theory'] and 'It anchors plants.' in item['answer'] and 'written by AI' not in item['answer']
 
     # a teacher's edit makes it theirs, without the note
     with app.app_context():
@@ -181,7 +181,7 @@ def test_model_answer_follows_waec_marking():
     assert '[b]Key words:[/b] water molecules; selectively permeable membrane' in t
     assert '[b](b)[/b][br]' in t and 'Also accepted: it stores water.' in t       # unreadable marks: none shown
     assert '[b]How to score full marks:[/b][ul][*]1 mark for each correct difference, up to 2.[/ul]' in t
-    assert '[b]Common mistakes to avoid:[/b][ul][*]Giving only one side' in t and t.endswith(ta.NOTE)
+    assert '[b]Common mistakes to avoid:[/b][ul][*]Giving only one side' in t and ta.NOTE not in t
     ins = ta.instructions('Biology', 'WAEC')
     assert 'Chief Examiners' in ins and '"full_marks"' in ins and '"pitfalls"' in ins and 'never claim it is the official' in ins
 
@@ -218,3 +218,15 @@ def test_choose_which_theory_answers_to_write(app, monkeypatch):
         assert t.answer_source == 'ai' and 'It anchors plants.' in t.answer_text
         assert db.session.get(MockJAMBQuestion, rows['figure']).answer_text is None   # couldn't answer: left as it was
         assert db.session.get(MockJAMBQuestion, rows['reported']).answer_text is None
+
+
+def test_old_ai_note_is_hidden(app):
+    """Answers saved with the old "(Model answer written by AI …)" line show
+    without it, on the site and in the staff app's raw text."""
+    from utils import theory_answer as ta
+    from utils.mathtext import drop_ai_note, question_html
+    old = '[b](a)[/b][br][ul][*]p[/ul][b]Examiner\'s tip:[/b] t[br]' + ta.NOTE + '[br][img: /static/x.png]'
+    assert drop_ai_note(old) == '[b](a)[/b][br][ul][*]p[/ul][b]Examiner\'s tip:[/b] t[br][img: /static/x.png]'
+    assert 'written by AI' not in str(question_html(old)) and 'x.png' in str(question_html(old))
+    assert drop_ai_note('Teacher answer.') == 'Teacher answer.' and drop_ai_note(None) is None
+

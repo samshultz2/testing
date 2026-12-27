@@ -372,6 +372,9 @@ def _model_json(v, depth=0):
             continue
         try:
             out[c.key] = _tpl_json(getattr(v, c.key), depth + 1) if depth < 1 else _scalar(getattr(v, c.key))
+            if c.key == 'answer_text' and isinstance(out[c.key], str):
+                from utils.mathtext import drop_ai_note
+                out[c.key] = drop_ai_note(out[c.key])      # the old AI note is not shown
         except Exception:
             continue
     for attr in ('full_name', 'display_name', 'name', 'title'):
@@ -1347,7 +1350,7 @@ def staff_cbt_question_editor():
                 # question can be either; a passage's questions are objective.
                 'theory': bool(mq and mq.question_type == 'theory'),
                 'can_switch': mq is None and not a.get('passage_id'),
-                'answer_text': (mq.answer_text or '') if mq else ''}
+                'answer_text': __import__('utils.mathtext', fromlist=['x']).drop_ai_note(mq.answer_text or '') if mq else ''}
         e = SimpleNamespace(subject=subj, subject_id=sid)
         return render_template('cbt/app_question_form.html', e=e, q=mq, sat=0, bank=True, mock=mock,
                                math_editor=editor_config(subj.name if subj else ''),

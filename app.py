@@ -995,6 +995,11 @@ def create_app(config_class=None):
         except (ValueError, TypeError):
             return []
 
+    @app.template_filter('drop_ai_note')
+    def drop_ai_note_filter(value):
+        from utils.mathtext import drop_ai_note
+        return drop_ai_note(value) or ''
+
     @app.template_filter('question_html')
     def question_html_filter(value):
         """Render a Mock JAMB question/passage/option for the browser: HTML-safe,

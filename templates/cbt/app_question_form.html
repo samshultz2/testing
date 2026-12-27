@@ -141,7 +141,7 @@ html.dark a{color:#a5b4fc}
   {% if mock %}
   <div class="card" id="ansCard"{% if not mock.theory %} hidden{% endif %}>
     <label class="form-label" for="qans">Model answer <span class="note">— students compare their own answer with it (optional; the AI can write it)</span></label>
-    <textarea name="answer_text" id="qans" class="form-control" rows="10" placeholder="The answer or marking points, part by part: (a) … (b) …" data-math-target="Model answer" data-math-explain="Model answer">{{ mock.answer_text or '' }}</textarea>
+    <textarea name="answer_text" id="qans" class="form-control" rows="10" placeholder="The answer or marking points, part by part: (a) … (b) …" data-math-target="Model answer" data-math-explain="Model answer">{{ (mock.answer_text or '') | drop_ai_note }}</textarea>
   </div>
   {% endif %}
 

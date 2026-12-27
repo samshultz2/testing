@@ -2494,6 +2494,9 @@ def _read_bank_question(form, q, files, subject):
             return 'Question text is required.'
         q.question_text = text
         new = (form.get('answer_text') or '').strip() or None
+        from utils.mathtext import drop_ai_note
+        if (new or '') == (drop_ai_note(q.answer_text or '') or '').strip():
+            new = q.answer_text                 # the form hides the old AI note: an unchanged answer stays as it is
         if (new or '') != (q.answer_text or ''):
             # a teacher's change makes it theirs (the AI's note goes with it)
             from utils.theory_answer import NOTE

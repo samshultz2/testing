@@ -203,8 +203,21 @@ def tabular_html(src):
     return ''.join(out)
 
 
+# Older AI model answers end with this line. It is no longer shown anywhere
+# (the stored texts keep it, so the fixes list still recognises them).
+_AI_NOTE = re.compile(r'(?:\[br\]|\s)*\(Model answer written by AI\. If anything looks wrong, tell your teacher\.\)')
+
+
+def drop_ai_note(text):
+    """``text`` without the old "(Model answer written by AI …)" line."""
+    if not text or 'written by AI' not in str(text):
+        return text
+    return _AI_NOTE.sub('', str(text))
+
+
 def question_html(text):
     """See _qhtml; LaTeX tables (\\begin{tabular} …) are drawn as tables."""
+    text = drop_ai_note(text)
     if text and '\\begin{' in str(text):
         from utils.latex_wrap import split_tabular
         parts = split_tabular(str(text))
