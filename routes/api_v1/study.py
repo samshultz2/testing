@@ -88,7 +88,7 @@ def study_home():
         'cards': sc.deck_counts(st), 'projection': proj, 'countdown': study.countdown(st),
         'target': study.target_info(st), 'plan_today': plan_today,
         'jamb_focus': study.jamb_focus(st),
-        'week_goal': sc.week_goal(st), 'revise': _revise_summary(st),
+        'week_goal': sc.week_goal(st), 'revise': _revise_summary(st), 'final_month': sc._final_safe(st, None),
     }))
 
 
@@ -111,7 +111,8 @@ def study_revise():
     st = g.api_student
     rows = sr.schedule(st)
     return jsonify(plain({'topics': rows, 'due': sum(1 for r in rows if r['status'] == 'due'),
-                          'review': sr.review_state(st, sched=rows), 'gaps': list(sr.GAPS)}))
+                          'review': sr.review_state(st, sched=rows), 'gaps': list(sr.GAPS),
+                          'final_month': __import__('utils.study_coach', fromlist=['x'])._final_safe(st, None)}))
 
 
 @api_v1_bp.route('/study/review')

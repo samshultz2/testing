@@ -3,7 +3,7 @@ import { View } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import { api } from '../api';
 import { useLoad } from '../useLoad';
-import { openPlanBlock } from './StudyMoreScreens';
+import { FinalMonthCard, openPlanBlock } from './StudyMoreScreens';
 import {
   Button, C, Card, Empty, ErrorBox, F, Grid, Group, Hero, HeroChips, HeroText, HeroTitle, IconButton, Loading, P, PageHead,
   Pill, Row, Screen, Section, Stats, Text, Tile, TINT, Tint,
@@ -129,6 +129,7 @@ export default function StudyScreen({ navigation }: any) {
         query: `mode=practice&word=${d.word.question_id}` })} /> : null}
       {d.week_goal ? <GoalCard g={d.week_goal} onPress={() => go('StudySubject', { subjectId: d.week_goal.subject_id, name: d.week_goal.subject })} /> : null}
 
+      <FinalMonthCard fm={d.final_month} onPress={() => go('Revise')} />
       <Section title="Today" action="My week" onAction={() => go('Plan')} />
       <Group>
         {(d.plan_today || []).map((b: any, k: number) => (b.kind === 'rest' || b.kind === 'exam') ? (

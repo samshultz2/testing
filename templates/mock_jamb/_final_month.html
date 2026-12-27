@@ -1,0 +1,8 @@
+{# The final month before JAMB: how many studied topics have been revised. #}
+{% if fm and fm.studied %}
+<a class="sa-card" href="{{ url_for('mock_jamb_portal.study_revise') }}" style="display:block;text-decoration:none;color:inherit;border-left:4px solid {{ '#16a34a' if not fm.left else '#f59e0b' }}">
+  <b style="display:block">JAMB revision: {{ fm.revised }} of {{ fm.studied }} topics revised</b>
+  <span style="display:block;height:8px;border-radius:999px;background:#e2e8f0;margin:.45rem 0;overflow:hidden"><i style="display:block;height:100%;width:{{ fm.pct }}%;background:{{ '#16a34a' if not fm.left else '#f59e0b' }}"></i></span>
+  <small class="sa-muted">{% if fm.left %}{{ fm.days_left }} day{{ '' if fm.days_left == 1 else 's' }} to JAMB · {{ fm.left }} topic{{ '' if fm.left == 1 else 's' }} still to revise, in your plan most-forgotten first. Next: {{ fm.next|map(attribute='topic')|join(' · ') }}{% else %}Every topic you've studied has been revised this month. Keep the papers going and rest the day before JAMB.{% endif %}</small>
+</a>
+{% endif %}

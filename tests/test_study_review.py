@@ -145,3 +145,75 @@ def test_website_and_app(app, client, four, monkeypatch):
     r = c.get('/exam/mock-jamb/study/review')
     assert r.status_code == 302 and '/study/revise' in r.headers['Location']
     assert client.get('/api/v1/study/review', headers=_h(tok)).status_code == 404
+
+
+# ---- the final month before JAMB ---------------------------------------------------
+def _plan_items(app, stid, week):
+    from utils import study_coach as sc
+    with app.app_context():
+        return sc.build_plan(db.session.get(Student, stid), week)
+
+
+def test_final_month_plan_revises_every_studied_topic(app, four, monkeypatch):
+    from utils import study_coach as sc
+    _c, sids, stid = four
+    week = MON + datetime.timedelta(days=28)                    # 4 weeks on: the exam is 20 days later
+    exam = week + datetime.timedelta(days=20)
+    monkeypatch.setattr(sc, '_today', lambda: week)
+    with app.app_context():
+        SchoolSettings.set('study_exam_date', exam.isoformat(), 'string', 'test')
+    try:
+        for s in sids:                                          # 8 topics studied a month or more ago
+            _answer(app, stid, s, 'T1', MON, True)
+            _answer(app, stid, s, 'T2', MON + datetime.timedelta(days=1), 1)
+        with app.app_context():
+            st = db.session.get(Student, stid)
+            fm = sc.final_month(st, week)
+            assert fm['studied'] == 8 and fm['revised'] == 0 and fm['left'] == 8 and len(fm['next']) == 5
+            assert fm['next'][0]['topic'] == 'T2'               # most forgotten (weakest) first
+            assert sc.final_month(st, exam - datetime.timedelta(days=sc.FINAL_MONTH + 1)) is None
+        items = _plan_items(app, stid, week)
+        rv = [i for i in items if i.get('revise')]
+        assert {(i['subject_id'], i['topic']) for i in rv} == {(s, t) for s in sids for t in ('T1', 'T2')}
+        assert all(i['why'] == 'Revise for JAMB' and i['n'] == sc.REVISE_BLOCK and i['fm'] for i in rv)
+        order = [i['subject_id'] for i in rv]
+        assert all(a != b for a, b in zip(order, order[1:]))   # never the same subject twice running
+        assert any(i['kind'] == 'paper' for i in items)
+        # revised since the month began: no longer in the list
+        _answer(app, stid, sids[0], 'T1', week, True)
+        with app.app_context():
+            fm = sc.final_month(db.session.get(Student, stid), week)
+            assert fm['revised'] == 1 and fm['left'] == 7
+        # the final week: light, one revision topic a day beside the flashcards
+        last = sc.week_start(exam - datetime.timedelta(days=3))
+        monkeypatch.setattr(sc, '_today', lambda: last)
+        items = _plan_items(app, stid, last)
+        days = {i['day'] for i in items if i.get('revise')}
+        reviews = {i['day'] for i in items if i['kind'] == 'review'}
+        assert days and days <= reviews and len(days) == sum(1 for i in items if i.get('revise'))
+    finally:
+        _no_exam(app)
+
+
+def test_final_month_on_pages(app, client, four, monkeypatch):
+    from utils import study_coach as sc
+    c, sids, stid = four
+    from models import local_now
+    today = local_now().date()
+    with app.app_context():
+        SchoolSettings.set('study_exam_date', (today + datetime.timedelta(days=12)).isoformat(), 'string', 'test')
+    try:
+        _answer(app, stid, sids[1], 'T1', today - datetime.timedelta(days=40), True)
+        assert 'JAMB revision: 0 of 1 topics revised' in c.get('/exam/mock-jamb/study').get_data(as_text=True)
+        assert 'JAMB revision: 0 of 1' in c.get('/exam/mock-jamb/study/plan').get_data(as_text=True)
+        assert 'JAMB revision: 0 of 1' in c.get('/exam/mock-jamb/study/revise').get_data(as_text=True)
+        tok = _tok(app, client, stid)
+        assert client.get('/api/v1/study', headers=_h(tok)).get_json()['final_month']['left'] == 1
+        plan = client.get('/api/v1/study/plan', headers=_h(tok)).get_json()
+        assert plan['final']['studied'] == 1
+        assert client.get('/api/v1/study/revise', headers=_h(tok)).get_json()['final_month']['revised'] == 0
+    finally:
+        _no_exam(app)
+    assert c.get('/exam/mock-jamb/study').status_code == 200
+    with app.app_context():
+        assert sc.final_month(db.session.get(Student, stid)) is None   # no date: nothing

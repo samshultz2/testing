@@ -101,6 +101,7 @@
   </section>
   {% endif %}
 
+  {% set fm = final_month %}{% include "mock_jamb/_final_month.html" %}
   <h2 class="sa-h">Today <a href="{{ url_for('mock_jamb_portal.study_plan') }}">My week</a></h2>
   <div class="sa-list">
     {% for it in plan_today %}

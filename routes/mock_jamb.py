@@ -4765,7 +4765,8 @@ def study_home():
                                daily_size=(row.total if row else study.daily_per_subject() * len(dsubs)),
                                proj=proj, countdown=study.countdown(student),
                                work=study_work.work_for(student), board=board,
-                               fixed=study_work.fixed_for(student), revise=_revise_summary(student))
+                               fixed=study_work.fixed_for(student), revise=_revise_summary(student),
+                               final_month=sc._final_safe(student, None))
     return _inner()
 
 
@@ -4962,7 +4963,8 @@ def study_revise():
         return render_template('mock_jamb/study_revise.html', student=student, rows=rows,
                                due=[r for r in rows if r['status'] == 'due'],
                                later=[r for r in rows if r['status'] != 'due'],
-                               review=sr.review_state(student, sched=rows), gaps=sr.GAPS)
+                               review=sr.review_state(student, sched=rows), gaps=sr.GAPS,
+                               fm=__import__('utils.study_coach', fromlist=['x'])._final_safe(student, None))
     return _inner()
 
 

@@ -785,6 +785,26 @@ export function RepeatsScreen({ route }: any) {
   );
 }
 
+// ---- the final month before JAMB -------------------------------------------------
+/** "JAMB revision: 18 of 40 topics revised" — shown in the last 30 days. */
+export function FinalMonthCard({ fm, onPress }: { fm: any; onPress?: () => void }) {
+  if (!fm || !fm.studied) return null;
+  const col = fm.left ? C.warn : C.good;
+  return (
+    <Pressable onPress={onPress}>
+      <Card style={{ marginBottom: 12, borderLeftWidth: 4, borderLeftColor: col }}>
+        <H2>JAMB revision: {fm.revised} of {fm.studied} topics revised</H2>
+        <View style={{ height: 8, backgroundColor: C.soft, borderRadius: 4, marginVertical: 6 }}>
+          <View style={{ height: 8, width: `${fm.pct}%`, backgroundColor: col, borderRadius: 4 }} />
+        </View>
+        <P muted style={{ fontSize: 13 }}>{fm.left
+          ? `${fm.days_left} day${fm.days_left === 1 ? '' : 's'} to JAMB · ${fm.left} topic${fm.left === 1 ? '' : 's'} still to revise, in your plan most-forgotten first. Next: ${fm.next.map((t: any) => t.topic).join(' · ')}`
+          : "Every topic you've studied has been revised this month. Keep the papers going and rest the day before JAMB."}</P>
+      </Card>
+    </Pressable>
+  );
+}
+
 // ---- due for revision + the weekend review -----------------------------------------
 const reviseWhen = (t: any) => t.status === 'due'
   ? (t.days_left === 0 ? 'Due today' : `Due ${-t.days_left} day${t.days_left === -1 ? '' : 's'} ago`)
@@ -823,6 +843,7 @@ export function ReviseScreen({ navigation }: any) {
           <P muted>Weekend review opens on Saturday.{rv.topics ? ` So far this week: ${rv.topics} topic${rv.topics === 1 ? '' : 's'}.` : ''} Every topic you practise this week goes into it, with the questions you missed.</P>
         )}
       </Card>
+      <FinalMonthCard fm={data.final_month} />
       {!data.topics.length ? <Card><P muted>Practise a few topics first. Each topic you study shows here, with the day it's due for revision, so you don't forget what you've learnt before JAMB.</P></Card> : null}
       {due.length ? <><Section title={`Revise now · ${due.length}`} /><Group>{due.map(row)}</Group></> : null}
       {later.length ? <><Section title="Coming up" /><Group>{later.map(row)}</Group></> : null}
@@ -902,6 +923,7 @@ export function PlanScreen({ navigation }: any) {
         {data.focus?.length > 1 ? <P muted style={{ marginTop: 6 }}>This week: {data.focus.map((f: any) => `${f.subject} ×${f.blocks}`).join(' · ')} — weaker subjects get more days.</P> : null}
         {!data.has_subjects ? <P muted style={{ marginTop: 8 }}>Your JAMB subjects aren't recorded yet. Ask your school to add them, and your plan will be made from just those subjects.</P> : null}
       </Card>
+      <FinalMonthCard fm={data.final} onPress={() => navigation.navigate('Revise')} />
       {data.days.map((d: any) => (
         <Card key={d.date} style={d.is_today ? { borderColor: C.brand, borderWidth: 2 } : undefined}>
           <H2>{DAY[new Date(d.date + 'T12:00:00').getDay()]} {d.date.slice(8)}{d.is_today ? ' · Today' : ''}</H2>

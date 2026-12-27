@@ -479,9 +479,17 @@ PHASES = (
     # (key, label, from days left (inclusive), topic blocks a day, paper days (0 = Monday), what it's for)
     ('build', 'Cover every topic', 91, 1, (6,), 'One topic a day, weakest first, so every topic gets covered.'),
     ('strengthen', 'Strengthen weak subjects', 31, 1, (6,), 'Weaker subjects get more days. A practice paper on Sundays.'),
-    ('practice', 'Exam practice', 8, 2, (2, 6), 'Two topics a day and practice papers on Wednesday and Sunday.'),
-    ('final', 'Final week', 0, 1, (2,), 'Light revision: flashcards, your mistakes and one last paper. Rest the day before.'),
+    ('practice', 'Exam practice', 8, 2, (2, 6), 'Every topic you have studied comes back for revision, '
+     'weakest first, with practice papers on Wednesday and Sunday.'),
+    ('final', 'Final week', 0, 1, (2,), 'Light revision: one topic you haven\'t revised yet a day, flashcards, '
+     'your mistakes and one last paper. Rest the day before.'),
 )
+
+# The final month: every topic the student has studied gets revised once
+# before JAMB (see final_month), most-forgotten first.
+FINAL_MONTH = 30               # days before JAMB
+REVISE_BLOCK = 10              # questions in a "Revise for JAMB" block
+MAX_PER_DAY = 4                # topic blocks a day when there's a lot left to revise
 
 
 def phase_for(days_left):
@@ -602,6 +610,53 @@ def _missed_last_week(student, week):
     return out
 
 
+def final_month(student, today=None):
+    """Progress of the final-month revision, or None outside the last
+    FINAL_MONTH days before JAMB (or with no JAMB date):
+    {days_left, start, studied, revised, left, pct, next: [{subject_id, subject, topic}]}.
+    A topic counts as revised once it's been practised since the month began."""
+    from utils import study, study_review
+    today = today or _today()
+    exam = study.exam_date()
+    if not exam or not (0 <= (exam - today).days <= FINAL_MONTH):
+        return None
+    start = exam - timedelta(days=FINAL_MONTH)
+    rows = study_review.schedule(student, today)
+    todo = _to_revise(rows, start)
+    done = len(rows) - len(todo)
+    return {'days_left': (exam - today).days, 'start': start.isoformat(), 'studied': len(rows), 'revised': done,
+            'left': len(todo), 'pct': round(100 * done / len(rows)) if rows else 0,
+            'next': [{'subject_id': r['subject_id'], 'subject': r['subject'], 'topic': r['topic']} for r in todo[:5]]}
+
+
+def _to_revise(rows, start):
+    """Schedule rows not practised since ``start``, most forgotten first, the
+    same subject not twice running."""
+    todo = sorted([r for r in rows if r['last'] < start.isoformat()],
+                  key=lambda r: (r['memory'], r['accuracy'] if r['accuracy'] is not None else 0, r['topic'].lower()))
+    out = []
+    while todo:
+        last = out[-1]['subject_id'] if out else None
+        pick = next((r for r in todo if r['subject_id'] != last), todo[0])
+        todo.remove(pick)
+        out.append(pick)
+    return out
+
+
+def _slots_ahead(exam, frm):
+    """Topic blocks the plan has room for from ``frm`` to the day before the
+    rest day: topic days at each week's usual rate, one a day in the final week."""
+    n, day = 0, frm
+    while day < exam - timedelta(days=1):
+        ph = phase_for((exam - week_start(day)).days)
+        if ph[0] == 'final':
+            n += 0 if day.weekday() in ph[4] else 1
+        elif day.weekday() not in ph[4]:
+            n += ph[3]
+        day += timedelta(days=1)
+    return n
+
+
 def build_plan(student, week=None):
     """The week's blocks, counting down to the JAMB date when the school has set
     one (see PHASES): weaker subjects get more days, weakest topics first, and
@@ -622,6 +677,15 @@ def build_plan(student, week=None):
     queues = {sub.id: _topic_queue(student, sub.id) for sub in subjects}
     used = {sub.id: 0 for sub in subjects}
     today = _today()
+    final = exam is not None and days_left <= FINAL_MONTH
+    revise = []
+    if final and subjects:              # the final month: revise every topic studied, most forgotten first
+        from utils import study_review
+        start = exam - timedelta(days=FINAL_MONTH)
+        revise = [r for r in _to_revise(study_review.schedule(student, max(today, week)), start) if r['subject_id'] in by_id]
+        ahead = _slots_ahead(exam, max(today, week))
+        if ph[0] != 'final' and ahead and len(revise) > ahead:
+            per_day = min(MAX_PER_DAY, -(-per_day * len(revise) // ahead))      # more a day to fit them all in
     days = []
     for d in range(7):
         day = week + timedelta(days=d)
@@ -640,12 +704,16 @@ def build_plan(student, week=None):
         else:
             days.append((day, 'topic'))
     room = sum(per_day for _day, kind in days if kind == 'topic')
+    light = sum(1 for _day, kind in days if kind == 'review') if final and ph[0] == 'final' else 0
     catch = [c for c in (_missed_last_week(student, week) if subjects else []) if c.get('subject_id') in by_id]
     catch = catch[:max(0, min(CATCH_UP_MAX, room - len(subjects)))] if room > len(subjects) else []
-    order = _share_slots(weights, room - len(catch))
+    rv = [{'kind': 'topic', 'subject_id': r['subject_id'], 'subject': r['subject'], 'topic': r['topic'],
+           'n': REVISE_BLOCK, 'revise': True, 'why': 'Revise for JAMB'} for r in revise[:room + light - len(catch)]]
+    order = _share_slots(weights, max(0, room - len(catch) - len(rv)))
     weakest = max(weights, key=weights.get) if len(weights) > 1 else None
     blocks = [{'kind': 'topic', 'subject_id': c['subject_id'], 'subject': c.get('subject'), 'topic': c.get('topic'),
                'n': c.get('n') or PLAN_BLOCK, 'catchup': True, 'why': 'Missed last week'} for c in catch]
+    blocks += rv
     for sid in order:
         q = queues.get(sid) or []
         topic = q[used[sid] % len(q)] if q else None
@@ -664,12 +732,17 @@ def build_plan(student, week=None):
             items.append({'day': iso, 'kind': 'paper', 'subject': 'Practice paper', 'topic': None, 'n': 0})
         elif kind == 'review':
             items.append({'day': iso, 'kind': 'review', 'subject': 'Review', 'topic': 'Flashcards and mistakes', 'n': 0})
+            if light and k < len(blocks) and blocks[k].get('revise'):     # final week: one topic a day
+                items.append(dict(blocks[k], day=iso))
+                k += 1
         elif kind == 'rest':
             items.append({'day': iso, 'kind': 'rest', 'subject': 'Rest day', 'topic': 'Rest, pack your things and sleep early', 'n': 0})
         else:
             items.append({'day': iso, 'kind': 'exam', 'subject': 'JAMB day', 'topic': 'Good luck! You have prepared for this.', 'n': 0})
     for it in items:
         it['v'] = PLAN_VERSION
+        if final:
+            it['fm'] = True             # made for the final month (see _stale)
     return items
 
 
@@ -696,11 +769,26 @@ def road(student, today=None):
     return out
 
 
+def _in_final_month(items):
+    from utils import study
+    exam = study.exam_date()
+    if not exam:
+        return False
+    try:
+        from datetime import date
+        week = week_start(date.fromisoformat(items[0]['day']))
+    except (KeyError, ValueError, TypeError):
+        return False
+    return 0 <= (exam - week).days <= FINAL_MONTH
+
+
 def _stale(items, student):
     """A saved week made by an older planner, or one that plans a subject the
     student no longer takes for JAMB (or topics when they have no JAMB subjects)."""
     if items and any(it.get('v') != PLAN_VERSION for it in items):
         return True
+    if items and not items[0].get('fm') and _in_final_month(items):
+        return True                     # made before the final month began: make it again with revision
     ids = {s.id for s in my_subjects(student)}
     return any(it.get('kind') == 'topic' and it.get('subject_id') not in ids for it in items)
 
@@ -786,6 +874,15 @@ def mark_note_read(student, subject_id, topic):
     return hit
 
 
+def _final_safe(student, today):
+    from models import db
+    try:
+        return final_month(student, today)
+    except Exception:
+        db.session.rollback()
+        return None
+
+
 def plan_view(student, week=None, today=None, only_today=False):
     """The week with each block's progress and state (done / today / missed / later).
     ``only_today`` counts progress for today's blocks only (the study home)."""
@@ -825,6 +922,7 @@ def plan_view(student, week=None, today=None, only_today=False):
             'done': sum(1 for x in ticks if x['complete']), 'total': len(ticks),
             'phase': phase_info(left), 'road': road(student, today),
             'catchup': sum(1 for x in out if x.get('catchup')),
+            'final': _final_safe(student, today),
             'today': [x for x in out if x['day'] == today.isoformat()]}
 
 

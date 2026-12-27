@@ -546,7 +546,7 @@ def _plan_json(st):
     return plain({'week': pv['week'], 'done': pv['done'], 'total': pv['total'],
                   'days': [{'date': d['iso'], 'is_today': d['is_today'], 'blocks': d['blocks']} for d in pv['days']],
                   'countdown': study.countdown(st), 'has_subjects': bool(sc.my_subjects(st)),
-                  'phase': pv['phase'], 'road': pv['road'], 'catchup': pv['catchup'],
+                  'phase': pv['phase'], 'road': pv['road'], 'catchup': pv['catchup'], 'final': pv['final'],
                   'focus': _plan_focus(pv)})
 
 
