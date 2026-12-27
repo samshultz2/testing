@@ -388,7 +388,8 @@ def build(q, subject_name=None):
         if norm_sym(s['tex']) in CONSTANTS:
             continue
         raw = fmt_num(s['value'], s['dec'])
-        hits = [m for m in re.finditer(r'(?<![\d.,])' + re.escape(raw) + r'(?![\d]|\.\d)', text)]
+        hits = [m for m in re.finditer(r'(?<![\d.,])' + re.escape(raw) + r'(?![\d]|\.\d)', text)
+                if not re.search(r'\^\s*\{?\s*-?$', text[:m.start()])]    # m/s^2: a power, not a given
         if len(hits) == 1 and any(a <= hits[0].start() < b for a, b in brackets):
             continue                             # "[g = 10 m/s²]", "(take g = 10)": a stated constant
         if len(hits) == 1 and values.count(round(s['value'], 9)) == 1:

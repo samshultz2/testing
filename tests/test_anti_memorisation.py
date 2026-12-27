@@ -627,3 +627,16 @@ def test_units_with_powers_are_read_and_edits_rebuild_on_the_page(app, auth_clie
         assert QuestionTemplate.query.filter_by(question_id=qid).first().status == 'pending'
     again = auth_client.get(url).get_data(as_text=True)
     assert 'was edited since' not in again                                    # said once
+
+
+def test_stated_g_in_brackets_with_a_power_stays_and_powers_are_not_numbers():
+    text = 'A stone falls from rest for 2 s. Find its speed. [g = 10 m/s\\(^2\\)]'
+    ex = ('[b]Formula:[/b] \\(v = gt\\)[br][b]Given:[/b][ul][*]\\(t = 2\\ \\text{s}\\)'
+          '[*]\\(g = 10\\ \\text{m/s}^{2}\\)[/ul][b]Find:[/b] \\(v\\)[br][b]Answer:[/b] 20 m/s')
+    tpl, why = qv.build(FakeQ(text=text, explanation=ex, options=[('A', '20 m/s'), ('B', '5 m/s'), ('C', '12 m/s'), ('D', '40 m/s')], key='A'))
+    assert tpl is not None, why
+    for s in qv.SAMPLE_SEEDS[:3]:
+        v = qv.make(tpl, s)
+        t = float(re.search(r'for ([\d.]+) s', v['text']).group(1))
+        assert v['text'].endswith('[g = 10 m/s\\(^2\\)]')                    # g and its power untouched
+        assert float(dict(v['options'])[v['correct']].split()[0]) == 10 * t
