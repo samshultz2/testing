@@ -1931,12 +1931,44 @@ def passwords():
                 roster = _password_directory(term)
                 where = {r['id']: r['where'] for r in roster}
                 return render_template('cbt/passwords.html', classes=classes, arms=arms, term=term,
-                    class_id=class_id, arm_id=arm_id, roster=roster,
-                    generated=[(st, pw, where.get(st.id, '')) for st, pw in generated])
+                    class_id=class_id, arm_id=arm_id, roster=_page_roster(roster, class_id, arm_id),
+                    generated=[(st, pw, where.get(st.id, '')) for st, pw in generated], **_roster_extra(roster))
         return redirect(url_for('cbt.passwords', class_id=class_id or '', arm_id=arm_id or ''))
 
+    roster = _password_directory(term)
     return render_template('cbt/passwords.html', classes=classes, arms=arms, term=term,
-        class_id=class_id, arm_id=arm_id, roster=_password_directory(term), generated=None)
+        class_id=class_id, arm_id=arm_id, roster=_page_roster(roster, class_id, arm_id), generated=None,
+        **_roster_extra(roster))
+
+
+APP_SEARCH_LIMIT = 60
+
+
+def _from_app():
+    from flask import g
+    return bool(getattr(g, 'site_endpoint', None))
+
+
+def _page_roster(roster, class_id, arm_id):
+    """The website gets every student (its page filters them live in the
+    browser). The staff app gets only what it shows — the chosen class / arm,
+    or students matching its search — so a phone doesn't download and sort the
+    whole school (hundreds of KB) on every load and after every password."""
+    if not _from_app():
+        return roster
+    if class_id:
+        return [r for r in roster if r['class_id'] == class_id and (not arm_id or r['arm_id'] == arm_id)]
+    q = (request.values.get('q') or '').strip().lower()
+    if q:
+        return [r for r in roster if q in ('%s %s' % (r['name'], r['student_id'])).lower()][:APP_SEARCH_LIMIT]
+    return []
+
+
+def _roster_extra(roster):
+    if not _from_app():
+        return {}
+    return {'roster_total': len(roster), 'app_scoped': True, 'q': (request.values.get('q') or '').strip(),
+            'search_limit': APP_SEARCH_LIMIT}
 
 
 def _password_directory(term):

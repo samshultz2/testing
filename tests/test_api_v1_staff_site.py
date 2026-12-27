@@ -286,7 +286,13 @@ def test_site_cbt_pages_answer_json(client, school, app):
     assert client.get('/api/v1/staff/site/cbt/exams/%d/results' % eid, headers=h).get_json()['attempts'] == []
     pw = client.get('/api/v1/staff/site/cbt/passwords', headers=h).get_json()
     assert 'roster' in pw and 'classes' in pw
-    assert pw['roster']
+    # the app is sent only what it shows: nothing until a class or a search
+    assert pw['roster'] == [] and pw['roster_total'] > 0 and pw['app_scoped']
+    pw = client.get('/api/v1/staff/site/cbt/passwords?q=sapp', headers=h).get_json()
+    assert pw['roster'] and all('sapp' in (r['name'] + r['student_id']).lower() for r in pw['roster'])
+    cid = pw['roster'][0]['class_id']
+    by_class = client.get('/api/v1/staff/site/cbt/passwords?class_id=%d' % cid, headers=h).get_json()['roster']
+    assert by_class and all(r['class_id'] == cid for r in by_class)
     if pw['roster']:
         # generating hands back each student's ID with the new password, so the
         # app can copy both, as the website does

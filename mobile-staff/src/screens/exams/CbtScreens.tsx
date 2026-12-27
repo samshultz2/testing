@@ -693,6 +693,16 @@ export function CbtPasswordsScreen({ route }: any) {
   const [one, setOne] = useState<any>(null);
   const [busy, setBusy] = useState('');
   const scope = { class_id: d?.class_id ?? '', arm_id: d?.arm_id ?? '' };
+  // The server sends the app one class (or search matches), not the whole school:
+  // with no class picked, the search box asks the server, a moment after typing stops.
+  const serverSearch = !!d?.app_scoped && !d?.class_id;
+  useEffect(() => {
+    if (!serverSearch) return;
+    const want = q.trim();
+    if (want === (d?.q || '') || (want.length === 1)) return;
+    const t = setTimeout(() => p.go({ q: want }), 450);
+    return () => clearTimeout(t);
+  }, [q, serverSearch]);
   const inScope = (d?.roster || []).filter((r: any) => (!d.class_id || r.class_id === d.class_id) && (!d.arm_id || r.arm_id === d.arm_id));
   const roster = inScope.filter((r: any) => !q.trim() || `${r.name} ${r.student_id}`.toLowerCase().includes(q.trim().toLowerCase()));
   const post = async (fields: any, label: string) => {
@@ -716,7 +726,7 @@ export function CbtPasswordsScreen({ route }: any) {
         <Head title="Student passwords" sub="For the exam portal and student app" />
         {banner}
         <View style={{ flexDirection: 'row', gap: 8 }}>
-          <Select style={{ flex: 1 }} label="Class" value={d.class_id ?? ''} blank="All classes" options={(d.classes || []).map((c: any) => ({ value: c.id, label: c.name }))} onChange={(v) => p.go({ class_id: v })} />
+          <Select style={{ flex: 1 }} label="Class" value={d.class_id ?? ''} blank="All classes" options={(d.classes || []).map((c: any) => ({ value: c.id, label: c.name }))} onChange={(v) => { setQ(''); p.go({ class_id: v, q: '' }); }} />
           <Select style={{ flex: 1 }} label="Arm" value={d.arm_id ?? ''} blank="All arms" options={(d.arms || []).map((c: any) => ({ value: c.id, label: c.name }))} onChange={(v) => p.go({ arm_id: v })} />
         </View>
         {gen ? (
@@ -786,7 +796,11 @@ export function CbtPasswordsScreen({ route }: any) {
             </Pressable>
           );
         })}
-        {!roster.length ? <Blank icon="people-outline" title="No students" text="Choose another class or arm." /> : null}
+        {!roster.length ? (serverSearch && !q.trim()
+          ? <Blank icon="search-outline" title="Pick a class, or search" text={`Choose a class above, or type a name or student ID to find one of ${d.roster_total || 0} students.`} />
+          : serverSearch && q.trim().length < 2 ? null
+          : <Blank icon="people-outline" title="No students" text={serverSearch ? 'No student matches that name or ID.' : 'Choose another class or arm.'} />) : null}
+        {serverSearch && roster.length >= (d.search_limit || 60) ? <Text style={{ color: C.muted, textAlign: 'center', marginTop: 6 }}>Showing the first {roster.length}. Type more of the name to narrow it.</Text> : null}
         {sel.length ? (
           <SaveBar text={`${sel.length} selected`} sub="New passwords for these students">
             <Button title="Same for all" kind="ghost" onPress={() => setSame('')} style={{ minHeight: 46, marginRight: 8 }} />
