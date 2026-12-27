@@ -7600,15 +7600,42 @@ def study_variant_edit(question_id):
                 return redirect(url_for('mock_jamb.study_variant_edit', question_id=q.id))
         if why:
             flash("Not saved: %s." % why, 'error')
-    samples = [v for v in (qv.make(tpl, s) for s in qv.SAMPLE_SEEDS[:3]) if v] if tpl else []
-    for v in samples:
-        v['html'] = question_html(v['text'])
-        v['opts'] = [(L, question_html(t)) for L, t in v['options']]
-        v['explain_html'] = question_html(v['explain'])
+    # Preview (GET, nothing saved): examples from the formula typed in the form
+    preview = None
+    src = request.args if request.method == 'GET' else request.form
+    if (request.method == 'GET' and src.get('preview')) or (request.method == 'POST' and src.get('action') == 'preview'):
+        form = {k: src.get(k) or '' for k in ('formula', 'givens', 'find')}
+        ptpl, pwhy = qv.build_from_parts(q, form['formula'], form['givens'], form['find'])
+        preview = {'ok': bool(ptpl), 'why': pwhy or '', 'samples': [], 'numbers': None,
+                   'formula_html': str(question_html('\\(%s\\)' % form['formula'])) if form['formula'].strip() else ''}
+        if ptpl:
+            preview['samples'] = [v for v in (qv.make(ptpl, s) for s in qv.SAMPLE_SEEDS[:3]) if v]
+            if not preview['samples']:
+                preview.update(ok=False, why="no sensible new numbers could be made from it")
+
+    from utils.mathtext import latex_to_text
+
+    def _nums(t):
+        n = qv.numbers(t)
+        return {k: [{'html': str(question_html('\\(%s\\)' % x)), 'text': latex_to_text(x)} for x in v] for k, v in n.items()}
+
+    def _show(vs):
+        for v in vs:
+            v['html'] = question_html(v['text'])
+            v['opts'] = [(L, question_html(t)) for L, t in v['options']]
+            v['explain_html'] = question_html(v['explain'])
+            v.pop('values', None)
+        return vs
+    samples = _show([v for v in (qv.make(tpl, s) for s in qv.SAMPLE_SEEDS[:3]) if v] if tpl else [])
+    if preview:
+        _show(preview['samples'])
+        preview['numbers'] = _nums(ptpl) if preview['ok'] else {'changes': [], 'fixed': []}
     return render_template('mock_jamb/study_variant_edit.html', q=q, subject=subject, row=row, tpl=tpl, form=form,
                            copy=qv.copy_text(q, samples[0] if samples else None, row.status if row else None),
                            q_options=[[L, getattr(q, 'option_' + L.lower())] for L in 'ABCD' if getattr(q, 'option_' + L.lower(), None)],
-                           samples=samples, q_html=question_html(q.question_text),
+                           samples=samples, q_html=question_html(q.question_text), preview=preview,
+                           numbers=_nums(tpl),
+                           formula_html=(question_html('\\(%s\\)' % tpl['formula_tex']) if tpl and tpl.get('formula_tex') else ''),
                            bank_edit_url=url_for('mock_jamb.bank_edit_question', question_id=q.id,
                                                  next=url_for('mock_jamb.study_variant_edit', question_id=q.id)),
                            back=url_for('mock_jamb.study_variants_admin', subject_id=subject.id),

@@ -1145,6 +1145,16 @@ def build_from_parts(q, formula, givens, find):
     return build(p)
 
 
+def numbers(tpl):
+    """{'changes': [...], 'fixed': [...]} — each "symbol = value unit" in
+    LaTeX: which given values get new numbers and which stay as they are."""
+    out = {'changes': [], 'fixed': []}
+    for s in (tpl or {}).get('syms', {}).values():
+        line = '%s = %s%s' % (s['tex'], fmt_num(s['value'], s['dec']), ('\\ ' + s['unit']) if s.get('unit') else '')
+        out['changes' if s.get('var') else 'fixed'].append(line)
+    return out
+
+
 def parts(tpl):
     """The formula, givens and find of a template, for the edit form."""
     if not tpl:

@@ -199,7 +199,7 @@ def test_staff_page_builds_and_switches_off(app, auth_client, calc):
     with app.app_context():
         assert qv.template_for(qid) is not None                                      # approved: in use
     one = auth_client.get('/mock-jamb/study/variants/%d' % qid).get_data(as_text=True)
-    assert 'What students see' in one and 'Write it yourself' in one
+    assert 'What students see' in one and 'Fix the formula' in one
     auth_client.post('/mock-jamb/study/variants/%d' % qid, data={'action': 'off', '_csrf_token': tok})
     with app.app_context():
         assert qv.template_for(qid) is None                                          # switched off: not used
@@ -450,3 +450,36 @@ def test_editing_the_bank_question_rebuilds_its_new_numbers(app, auth_client, ca
     with app.app_context():
         assert QuestionTemplate.query.filter_by(question_id=qid).first().status == 'off'
     assert 'switched off' in auth_client.get(back).get_data(as_text=True)
+
+
+def test_edit_page_preview_shows_examples_without_saving(app, auth_client, calc):
+    import json as _json
+    _c, sids, _stid, qid = calc
+    url = '/mock-jamb/study/variants/%d' % qid
+    page = auth_client.get(url).get_data(as_text=True)
+    assert 'What students see' in page and 'Change in each example' in page and 'Stay as they are' in page
+    assert 'Examples look wrong? Fix the formula' in page and 'value="preview"' in page
+    with app.app_context():
+        before = QuestionTemplate.query.filter_by(question_id=qid).first().data
+    tok = re.search(r'name="_csrf_token" value="([0-9a-f]+)"', page).group(1)
+    good = {'formula': 'a = \\frac{v - u}{t}', 'givens': 'u = 10\\ \\text{m/s}\nv = 30\\ \\text{m/s}\nt = 5\\ \\text{s}', 'find': 'a'}
+    r = auth_client.post(url, data=dict(good, _csrf_token=tok, action='preview')).get_data(as_text=True)
+    assert 'Preview — not saved yet' in r and r.count('class="qv-ex"') >= 4          # 3 current + preview ones
+    bad = dict(good, formula='a = v + u')
+    r = auth_client.post(url, data=dict(bad, _csrf_token=tok, action='preview')).get_data(as_text=True)
+    assert "This formula can't be used" in r
+    with app.app_context():
+        assert QuestionTemplate.query.filter_by(question_id=qid).first().data == before   # nothing saved
+    # the staff app previews with a GET
+    from urllib.parse import urlencode
+    from tests.test_api_v1_staff import school as _school, _sign_in, _h
+    import inspect
+    gen = inspect.unwrap(_school)(app); next(gen)
+    try:
+        client = app.test_client()
+        tk = _sign_in(client, 'sapp_admin')
+        d = client.get('/api/v1/staff/site' + url + '?' + urlencode(dict(good, preview=1)), headers=_h(tk)).get_json()
+        assert d['preview']['ok'] and len(d['preview']['samples']) == 3 and d['preview']['numbers']['changes']
+        assert d['numbers']['changes'][0]['text'] and d['formula_html']
+    finally:
+        next(gen, None)

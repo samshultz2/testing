@@ -10,51 +10,97 @@
 .qv-f label{display:block;font-weight:700;margin:.6rem 0 .2rem}
 .qv-f input,.qv-f textarea{width:100%;border:1px solid var(--border-color);border-radius:10px;padding:.5rem .6rem;font-family:ui-monospace,monospace;background:var(--bg-card);color:var(--text-primary)}
 .qv-f small{color:var(--text-muted)}
+.qv-ex{border-top:1px solid var(--border-color);padding:.6rem 0}
+.qv-n{display:inline-block;min-width:1.5rem;margin-right:.4rem;font-weight:800;color:#4f46e5}
+.qv-nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.6rem;margin-top:.6rem;padding:.6rem .8rem;border-radius:12px;background:var(--bg-secondary,rgba(99,102,241,.06))}
+.qv-nums ul{margin:.3rem 0 0;padding-left:1.1rem}
+.qv-badge{font-size:.75rem;font-weight:800;padding:.15rem .55rem;border-radius:999px;margin-left:.4rem;vertical-align:middle;background:#f1f5f9;color:#475569}
+.qv-badge.qv-pending{background:#fef3c7;color:#92400e}.qv-badge.qv-ok{background:#dcfce7;color:#166534}
+.qv-fix summary{cursor:pointer}
+.qv-preview{margin-top:1rem;padding:.8rem;border:2px dashed #818cf8;border-radius:14px}
+.qv-preview h4{margin:0 0 .4rem;font-size:.95rem}
+.qv-bad{color:#b91c1c}
 </style>
 {% endblock %}
 {% block content %}
-<div class="qv-card">
-  <h3>{{ subject.name }} · question {{ q.id }}</h3>
-  <div>{{ q_html }}</div>
-  <ul class="qv-opts">{% for L, t in q.options %}{% if t %}<li class="{{ 'ok' if L == (q.correct_option or '')|upper }}">{{ L }}. {{ t }}</li>{% endif %}{% endfor %}</ul>
-  <p class="text-muted" style="margin:.4rem 0 0;font-size:.9rem">Wording, options or answer wrong? Use <b>Edit in question bank</b>: when you save, the new numbers are rebuilt from the new wording and wait for your approval again.</p>
-  <p class="text-muted" style="margin:.6rem 0 0">
-    {% if row and row.status == 'pending' %}<b>Waiting for a teacher to approve.</b> Students don't get new numbers until then. Check each example below: the question makes sense, the marked answer is right, and the wrong options are real mistakes.
-    {% elif row %}New numbers are <b>{{ 'off' if row.status == 'off' else 'on' }}</b> for this question ({{ 'your template' if row.source == 'staff' else 'read from the worked solution' }}).{% else %}No template yet.{% endif %}
-  </p>
-  <form method="post" style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.6rem">
-    <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
-    {% if row and row.status == 'pending' %}<button class="btn btn-sm btn-primary" name="action" value="approve"><i class="fas fa-check"></i> I've checked the examples — approve</button>{% endif %}
-    {% if row %}<button class="btn btn-sm btn-secondary" name="action" value="{{ 'on' if row.status == 'off' else 'off' }}">Switch {{ 'on' if row.status == 'off' else 'off' }}</button>{% endif %}
-    <button class="btn btn-sm btn-secondary" name="action" value="auto">Read from the worked solution again</button>
-    <textarea hidden id="qvCopySrc">{{ copy }}</textarea>
-    <a class="btn btn-sm btn-secondary" href="{{ bank_edit_url }}"><i class="fas fa-pen" aria-hidden="true"></i> Edit in question bank</a>
-    <button type="button" class="btn btn-sm btn-secondary" id="qvCopy"><i class="fas fa-copy" aria-hidden="true"></i> Copy</button>
-  </form>
-</div>
-{% if samples %}
-<div class="qv-card">
-  <h3>What students see (examples)</h3>
-  {% for v in samples %}
-  <div style="border-top:1px solid var(--border-color);padding:.6rem 0">
-    <div>{{ v.html }}</div>
-    <ul class="qv-opts">{% for L, t in v.opts %}<li class="{{ 'ok' if L == v.correct }}">{{ L }}. {{ t }}</li>{% endfor %}</ul>
+{% macro example_list(vs) %}
+  {% for v in vs %}
+  <div class="qv-ex">
+    <div><span class="qv-n">{{ loop.index }}</span>{{ v.html }}</div>
+    <ul class="qv-opts">{% for L, t in v.opts %}<li class="{{ 'ok' if L == v.correct }}">{{ L }}. {{ t }}{% if L == v.correct %} ✓{% endif %}</li>{% endfor %}</ul>
     <details><summary>Worked solution</summary><div>{{ v.explain_html }}</div></details>
   </div>
   {% endfor %}
+{% endmacro %}
+{% macro number_lists(n) %}
+  <div class="qv-nums">
+    <div><b>Change in each example</b>{% if n.changes %}<ul>{% for x in n.changes %}<li>{{ x.html|safe }}</li>{% endfor %}</ul>{% else %}<p class="text-muted">Nothing.</p>{% endif %}</div>
+    <div><b>Stay as they are</b>{% if n.fixed %}<ul>{% for x in n.fixed %}<li>{{ x.html|safe }}</li>{% endfor %}</ul>{% else %}<p class="text-muted">Nothing.</p>{% endif %}</div>
+  </div>
+{% endmacro %}
+
+<div class="qv-card">
+  <h3>{{ subject.name }} · question {{ q.id }}
+    <span class="qv-badge qv-{{ row.status if row else 'none' }}">{{ {'pending': 'Waiting for approval', 'ok': 'Approved', 'off': 'New numbers off'}.get(row.status, '') if row else 'No template yet' }}</span></h3>
+  <div>{{ q_html }}</div>
+  <ul class="qv-opts">{% for L, t in q.options %}{% if t %}<li class="{{ 'ok' if L == (q.correct_option or '')|upper }}">{{ L }}. {{ t }}</li>{% endif %}{% endfor %}</ul>
+  <p class="text-muted" style="margin:.5rem 0 0;font-size:.9rem">The question as it is in the bank. Wording, options or answer wrong? Use <b>Edit in question bank</b>; when you save, the new numbers are rebuilt and wait for your approval again.</p>
+  <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.6rem">
+    <a class="btn btn-sm btn-secondary" href="{{ bank_edit_url }}"><i class="fas fa-pen" aria-hidden="true"></i> Edit in question bank</a>
+    <textarea hidden id="qvCopySrc">{{ copy }}</textarea>
+    <button type="button" class="btn btn-sm btn-secondary" id="qvCopy"><i class="fas fa-copy" aria-hidden="true"></i> Copy</button>
+  </div>
+</div>
+
+{% if samples %}
+<div class="qv-card">
+  <h3>What students see</h3>
+  <p class="text-muted" style="margin:0 0 .4rem">Check each one: the question makes sense and the ✓ answer is right. If they are, approve.</p>
+  {{ example_list(samples) }}
+  {{ number_lists(numbers) }}
+  {% if formula_html %}<p style="margin:.5rem 0 0"><b>Formula used:</b> {{ formula_html }}</p>{% endif %}
+  <form method="post" style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.8rem">
+    <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+    {% if row and row.status == 'pending' %}<button class="btn btn-primary" name="action" value="approve"><i class="fas fa-check"></i> They're right — approve</button>{% endif %}
+    {% if row %}<button class="btn btn-secondary" name="action" value="{{ 'on' if row.status == 'off' else 'off' }}">{{ 'Switch new numbers on' if row.status == 'off' else 'Switch off (keep the question as it is)' }}</button>{% endif %}
+  </form>
+</div>
+{% else %}
+<div class="qv-card">
+  <h3>What students see</h3>
+  <p class="text-muted" style="margin:0">{% if row %}No examples could be made from the current formula.{% else %}No template yet.{% endif %} Read it from the worked solution, or write the formula below.</p>
+  {% if row %}<form method="post" style="margin-top:.6rem"><input type="hidden" name="_csrf_token" value="{{ csrf_token() }}"><button class="btn btn-sm btn-secondary" name="action" value="{{ 'on' if row.status == 'off' else 'off' }}">{{ 'Switch new numbers on' if row.status == 'off' else 'Switch off' }}</button></form>{% endif %}
 </div>
 {% endif %}
-<div class="qv-card">
-  <h3>Write it yourself</h3>
-  <p class="text-muted">Use LaTeX without \( \). Each given value that appears once in the question will be changed; values not in the question (like g = 10) stay fixed. It is checked before saving: with the question's own numbers it must give the marked answer.</p>
+
+<details class="qv-card qv-fix" {% if preview or not samples %}open{% endif %}>
+  <summary><b>Examples look wrong? Fix the formula</b></summary>
+  <p class="text-muted" style="margin:.6rem 0">Write the formula, the given values (one per line, written the way the question writes them) and what to find. Tap <b>Preview</b> to see new examples first; nothing is saved until you tap <b>Save</b>. Use LaTeX without \( \), e.g. <code>\frac{v - u}{t}</code>.</p>
   <form method="post" class="qv-f">
     <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
     <label for="f1">Formula</label><input id="f1" name="formula" value="{{ form.formula }}" placeholder="a = \frac{v - u}{t}">
     <label for="f2">Given (one per line)</label><textarea id="f2" name="givens" rows="4" placeholder="u = 10\ \text{m/s}">{{ form.givens }}</textarea>
     <label for="f3">Find</label><input id="f3" name="find" value="{{ form.find }}" placeholder="a">
-    <button class="btn btn-primary" name="action" value="save" style="margin-top:.7rem">Check and save</button>
+    <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.7rem">
+      <button class="btn btn-secondary" name="action" value="preview"><i class="fas fa-eye"></i> Preview</button>
+      <button class="btn btn-primary" name="action" value="save"><i class="fas fa-check"></i> Save</button>
+      <button class="btn btn-secondary" name="action" value="auto" title="Read the formula from the question's worked solution again">Read from the worked solution again</button>
+    </div>
   </form>
-</div>
+  {% if preview %}
+  <div class="qv-preview">
+    {% if preview.ok %}
+      <h4>Preview — not saved yet</h4>
+      {% if preview.formula_html %}<p><b>Formula:</b> {{ preview.formula_html }}</p>{% endif %}
+      {{ number_lists(preview.numbers) }}
+      {{ example_list(preview.samples) }}
+      <p class="text-muted">Look right? Tap <b>Save</b> above.</p>
+    {% else %}
+      <p class="qv-bad"><b>This formula can't be used:</b> {{ preview.why }}.</p>
+    {% endif %}
+  </div>
+  {% endif %}
+</details>
 <script nonce="{{ csp_nonce }}">
 document.getElementById('qvCopy').addEventListener('click',function(){
   var b=this,text=document.getElementById('qvCopySrc').value;
