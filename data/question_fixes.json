@@ -283651,5 +283651,217 @@
 "new": "other",
 "note": "Bank check: the old answer to (b)(ii) was 22 m, but that is the height on the h scale. The ball is thrown from h = 2 m, so its highest point is 20 m above the point of throw.",
 "ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "63846d06ff452995",
+"field": "explanation",
+"set": true,
+"format_only": true,
+"was": "da39a3ee5e6b4b0d",
+"new": "[b]Formula (Lami's theorem):[/b] \\(\\frac{P}{\\sin(\\text{angle between Q and W})} = \\frac{W}{\\sin(\\text{angle between P and Q})}\\)[br][b]Given:[/b][ul][*]\\(W = 50\\) (N, vertically down)[*]\\(Q = \\text{along MX, at } \\theta \\text{ to the vertical}\\)[*]\\(P = \\text{along MY, at } 45^{\\circ} \\text{ to the horizontal, so } 45^{\\circ} \\text{ to the vertical}\\)[/ul][b]Find:[/b] \\(P\\)[br][b]Solution:[/b][br]Angle between P and Q (both measured from the upward vertical at M, on opposite sides):[br]\\(\\theta + 45^{\\circ}\\)[br]Angle between Q and the weight:[br]\\(180^{\\circ} - \\theta\\)[br]\\(\\frac{P}{\\sin(180^{\\circ} - \\theta)} = \\frac{50}{\\sin(\\theta + 45^{\\circ})}\\)[br]\\(P = \\frac{50\\sin\\theta}{\\sin(\\theta + 45^{\\circ})}\\)[br][b]How to do questions like this:[/b][ul][*]In Lami, each force goes with the sine of the angle between the other two forces.[*]\\(\\sin(180^{\\circ} - \\theta) = \\sin\\theta\\).[/ul][b]Answer:[/b] \\(\\frac{50\\sin\\theta}{\\sin(\\theta + 45^{\\circ})}\\)[br][b]Watch out:[/b] Pairing P with the angle between P and the weight, which gives a cosine of θ instead of a sine.",
+"ofp": "0515f3e0bbfcb03a"
+},
+{
+"fp": "a739306ba421012a",
+"field": "explanation",
+"set": true,
+"format_only": true,
+"was": "da39a3ee5e6b4b0d",
+"new": "[b]Formula (Angle sum of a triangle):[/b] \\(\\text{Angles in a triangle add up to } 180^{\\circ}\\)[br][b]Find:[/b] \\(\\text{the relation between x and y}\\)[br][b]Solution:[/b][br]In triangle NST, the angle at S is the supplement of x (x is on the other side of the ladder):[br]\\(\\angle NST = 180^{\\circ} - x\\)[br]\\(y + (180^{\\circ} - x) + 30^{\\circ} = 180^{\\circ}\\)[br]\\(y = x - 30^{\\circ}\\)[br][b]How to do questions like this:[/b][ul][*]Equivalently, x is an exterior angle of triangle NST, so x = y + 30°.[/ul][b]Answer:[/b] \\(y = x - 30\\)[br][b]Watch out:[/b] Adding 30° instead of subtracting it.",
+"ofp": "f3996e45be880ef3"
+},
+{
+"fp": "3e31fd46718c089f",
+"field": "explanation",
+"set": true,
+"format_only": true,
+"was": "da39a3ee5e6b4b0d",
+"new": "[b]Formula (Compound angle):[/b] \\(\\tan(A - B) = \\frac{\\tan A - \\tan B}{1 + \\tan A\\tan B}\\)[br][b]Given:[/b][ul][*]\\(y = x - 30^{\\circ}\\) ((from the diagram))[*]\\(\\tan 30^{\\circ} = \\frac{1}{\\sqrt{3}}\\)[/ul][b]Find:[/b] \\(\\tan y\\)[br][b]Solution:[/b][br]\\(\\tan y = \\frac{\\tan x - \\frac{1}{\\sqrt{3}}}{1 + \\frac{\\tan x}{\\sqrt{3}}}\\)[br]Multiply the top and bottom by √3:[br]\\(\\tan y = \\frac{\\sqrt{3}\\tan x - 1}{\\sqrt{3} + \\tan x}\\)[br][b]How to do questions like this:[/b][ul][*]First get y = x − 30° from the triangle (exterior angle), then use tan(A − B).[/ul][b]Answer:[/b] \\(\\frac{\\sqrt{3}\\tan x - 1}{\\sqrt{3} + \\tan x}\\)[br][b]Watch out:[/b] Using tan(A + B), which gives a plus on top and a minus below.",
+"ofp": "40680085945b3463"
+},
+{
+"fp": "94f31dd1f424d519",
+"field": "explanation",
+"set": true,
+"format_only": true,
+"was": "da39a3ee5e6b4b0d",
+"new": "[b]Formula (Resolving a vector):[/b] \\(\\mathbf{V} = |V|\\cos\\theta\\,\\mathbf{i} + |V|\\sin\\theta\\,\\mathbf{j}\\)[br][b]Given:[/b][ul][*]\\(|V| = 6\\) (N)[*]\\(\\theta = 60°\\) (from the i direction)[/ul][b]Find:[/b] \\(V\\)[br][b]Solution:[/b][br]\\(6\\cos 60^{\\circ} = 6 \\times \\frac{1}{2} = 3\\)[br]\\(6\\sin 60^{\\circ} = 6 \\times \\frac{\\sqrt{3}}{2} = 3\\sqrt{3}\\)[br]\\(\\mathbf{V} = 3\\mathbf{i} + 3\\sqrt{3}\\,\\mathbf{j}\\)[br][b]How to do questions like this:[/b][ul][*]Cosine goes with the side next to the angle (here i), sine with the opposite side (j).[/ul][b]Answer:[/b] \\(3i + 3\\sqrt{3}j\\)[br][b]Watch out:[/b] Swapping cos and sin, which gives \\(3\\sqrt{3}i + 3j\\).",
+"ofp": "80c8382b9b310400"
+},
+{
+"fp": "71e191753d0c9fb4",
+"field": "explanation",
+"set": true,
+"format_only": true,
+"was": "da39a3ee5e6b4b0d",
+"new": "[b]Rule:[/b] For a composite h[g(x)], work from the inside out: first follow the g arrow from x, then follow the h arrow from where you land.[br][b]Applying it:[/b][ul][*]From the diagram, the g arrow from 3 goes to s.[*]The h arrow from s goes to \\(\\beta\\), so \\(h[g(3)] = \\beta\\).[/ul][b]Why the others are wrong:[/b][ul][*]s: This is only g(3); h has not been applied yet.[*]\\(\\{s, \\beta\\}\\): A function gives one value, not a set of values.[*]\\(\\{s, w, \\beta\\}\\): Mixes several points; h[g(3)] is a single element of Z.[/ul][b]How to do questions like this:[/b][ul][*]Inside first: g(3), then h of that.[/ul][b]Answer:[/b] \\(\\beta\\)[br][b]Watch out:[/b] Stopping at g(3) = s.",
+"ofp": "043e41d078045c71"
+},
+{
+"fp": "71e191753d0c9fb4",
+"field": "explanation",
+"set": true,
+"format_only": true,
+"was": "da39a3ee5e6b4b0d",
+"new": "[b]Rule:[/b] For a composite h[g(x)], work from the inside out: first follow the g arrow from x, then follow the h arrow from where you land.[br][b]Applying it:[/b][ul][*]From the diagram, the g arrow from 3 goes to s.[*]The h arrow from s goes to \\(\\beta\\), so \\(h[g(3)] = \\beta\\).[/ul][b]Why the others are wrong:[/b][ul][*]s: This is only g(3); h has not been applied yet.[*]\\(\\{s, \\beta\\}\\): A function gives one value, not a set of values.[*]\\(\\{s, w, \\beta\\}\\): Mixes several points; h[g(3)] is a single element of Z.[/ul][b]How to do questions like this:[/b][ul][*]Inside first: g(3), then h of that.[/ul][b]Answer:[/b] \\(\\beta\\)[br][b]Watch out:[/b] Stopping at g(3) = s.",
+"ofp": "51c07a669a771d50"
+},
+{
+"fp": "2921b56ce1f8e725",
+"field": "explanation",
+"set": true,
+"format_only": true,
+"was": "da39a3ee5e6b4b0d",
+"new": "[b]Rule:[/b] A mapping is onto if every element of the second set is hit at least once; it is one-to-one if no two elements are sent to the same image.[br][b]Applying it:[/b][ul][*]Follow g then h for each element of X: 0 → t → π, 1 → r → α, 2 → w → β, 3 → s → β, 4 → u → θ, 5 → v → γ.[*]Every element of Z (α, β, γ, θ, π) is reached, so the composite is onto.[/ul][b]Why the others are wrong:[/b][ul][*]one-to-one: 2 and 3 both end at β, so it is not one-to-one.[*]a relation: Every function is a relation, but \"onto\" is the specific property shown here.[*]a series: A series is a sum of terms; it is not a type of mapping.[/ul][b]How to do questions like this:[/b][ul][*]The composite here means \"g first, then h\", taking X to Z.[/ul][b]Answer:[/b] onto[br][b]Watch out:[/b] Calling it one-to-one without checking for repeated images.",
+"ofp": "fc36606c912686c9"
+},
+{
+"fp": "263c5b3bedebea44",
+"field": "explanation",
+"set": true,
+"format_only": true,
+"was": "da39a3ee5e6b4b0d",
+"new": "[b]Formula (Area under a velocity–time graph):[/b] \\(\\text{Distance} = \\text{area under the graph}\\)[br][b]Given:[/b][ul][*]\\(v = 30\\) (m/s, constant from t = 3 to t = 8)[*]\\(t = 8 − 3 = 5\\) (s)[/ul][b]Find:[/b] \\(\\text{distance at zero acceleration}\\)[br][b]Solution:[/b][br]Acceleration is zero where the graph is flat:[br]\\(t = 3 \\text{ to } t = 8\\)[br]\\(\\text{Distance} = 30 \\times 5 = 150\\ \\text{m}\\)[br][b]How to do questions like this:[/b][ul][*]A flat v–t graph means constant velocity, which means zero acceleration.[/ul][b]Answer:[/b] 150 m[br][b]Watch out:[/b] Finding the whole area (210 m) instead of only the flat part.",
+"ofp": "5411fda758e64612"
+},
+{
+"fp": "a598a5a79e1d9e49",
+"field": "explanation",
+"set": true,
+"format_only": true,
+"was": "da39a3ee5e6b4b0d",
+"new": "[b]Formula (Horizontal components):[/b] \\(R_{x} = \\sum F\\cos\\theta\\)[br][b]Given:[/b][ul][*]\\(80 N = 45° above the horizontal, to the right\\)[*]\\(50 N = 30° above the horizontal, to the left\\)[/ul][b]Find:[/b] \\(R_{x}\\)[br][b]Solution:[/b][br]\\(80\\cos 45^{\\circ} = 56.57\\ \\text{N (right)}\\)[br]\\(50\\cos 30^{\\circ} = 43.30\\ \\text{N (left)}\\)[br]\\(R_{x} = 56.57 - 43.30 = 13.27 \\approx 13\\ \\text{N}\\)[br][b]How to do questions like this:[/b][ul][*]Components pointing in opposite directions subtract.[/ul][b]Answer:[/b] 13N[br][b]Watch out:[/b] Adding the two horizontal parts (giving about 100 N).",
+"ofp": "4759ccfdfc2886e0"
+},
+{
+"fp": "a57c0cfa27b650e9",
+"field": "explanation",
+"set": true,
+"format_only": true,
+"was": "da39a3ee5e6b4b0d",
+"new": "[b]Formula (Resultant of two forces):[/b] \\(|R| = \\sqrt{R_{x}^{2} + R_{y}^{2}}\\)[br][b]Given:[/b][ul][*]\\(8 N = 45° from the y-axis, so 45° above +x\\)[*]\\(5 N = 30° above −x\\)[/ul][b]Find:[/b] \\(|R|\\)[br][b]Solution:[/b][br]\\(R_{x} = 8\\cos 45^{\\circ} - 5\\cos 30^{\\circ} = 5.657 - 4.330 = 1.327\\)[br]\\(R_{y} = 8\\sin 45^{\\circ} + 5\\sin 30^{\\circ} = 5.657 + 2.5 = 8.157\\)[br]\\(|R| = \\sqrt{1.327^{2} + 8.157^{2}} = \\sqrt{68.30} \\approx 8.26\\ \\text{N}\\)[br][b]How to do questions like this:[/b][ul][*]Resolve each force, add the components, then use Pythagoras.[/ul][b]Answer:[/b] 8.26N[br][b]Watch out:[/b] Adding the magnitudes (13 N): forces at an angle do not add like numbers.",
+"ofp": "5f054f156b45ea0d"
+},
+{
+"fp": "609e8cd16aebcc4b",
+"field": "explanation",
+"set": true,
+"format_only": true,
+"was": "da39a3ee5e6b4b0d",
+"new": "[b]Formula (Direction of a resultant):[/b] \\(\\tan\\alpha = \\frac{R_{y}}{R_{x}}\\)[br][b]Given:[/b][ul][*]\\(R_{x} = 1.327\\) (N)[*]\\(R_{y} = 8.157\\) (N)[/ul][b]Find:[/b] \\(\\alpha\\)[br][b]Solution:[/b][br]Components from the diagram (8 N at 45° above +x, 5 N at 30° above −x):[br]\\(R_{x} = 5.657 - 4.330 = 1.327,\\quad R_{y} = 5.657 + 2.5 = 8.157\\)[br]\\(\\tan\\alpha = \\frac{8.157}{1.327} = 6.147\\)[br]\\(\\alpha \\approx 80.76^{\\circ}\\)[br][b]How to do questions like this:[/b][ul][*]Both components are positive, so the resultant is in the first quadrant.[/ul][b]Answer:[/b] 80.76°[br][b]Watch out:[/b] Using \\(\\tan\\alpha = R_{x}/R_{y}\\), which gives the angle with the vertical (9.24°).",
+"ofp": "b51045301e688734"
+},
+{
+"fp": "e4de1108f9f4d2e8",
+"field": "explanation",
+"set": true,
+"format_only": true,
+"was": "da39a3ee5e6b4b0d",
+"new": "[b]Rule:[/b] Find the equation of the boundary line from two points on it, then test a point in the shaded region to choose the inequality sign.[br][b]Applying it:[/b][ul][*]The line passes through (−3, 0) and (0, 1.5), so its gradient is \\(\\frac{1.5}{3} = \\frac{1}{2}\\) and its equation is \\(y = \\frac{1}{2}x + \\frac{3}{2}\\), i.e. \\(2y - x - 3 = 0\\).[*]The shading is on the side of the origin. Test (0, 0): \\(0 - 0 - 3 < 0\\), so the region is \\(2y - x - 3 < 0\\).[/ul][b]Why the others are wrong:[/b][ul][*]\\(2y + x - 3 < 0\\): This line slopes downward and crosses the x-axis at 3.[*]\\(2y - x + 3 < 0\\): This line crosses the x-axis at 3, not at −3.[*]\\(2y + x + 3 < 0\\): This line slopes downward.[/ul][b]How to do questions like this:[/b][ul][*]Read the positive x-axis as 1, 2, 3 (the picture misprints it as −1, −2, −3).[/ul][b]Answer:[/b] \\(2y - x - 3 < 0\\)[br][b]Watch out:[/b] Choosing the wrong sign without testing a point.",
+"ofp": "cacb2a32e014e801"
+},
+{
+"fp": "f1475023f03b05a4",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "1f46fcb64a6f48da",
+"new": "[img: /static/uploads/mock_jamb/33afd86c8d251229.png][br][b]Formula (Venn diagram):[/b] \\(n(\\text{only P}) + n(P \\cap Y) + n(\\text{only Y}) = n(U)\\)[br][b]Given:[/b][ul][*]\\(\\text{Only P} = 2x + 1\\)[*]\\(P \\cap Y = x\\)[*]\\(\\text{Only Y} = (x - 2)^{2}\\)[*]\\(n(U) = 25\\) ((every guest chose at least one))[/ul][b]Find:[/b] \\(x; P(only one)\\)[br][b]Solution:[/b][br]\\((2x + 1) + x + (x - 2)^{2} = 25\\)[br]\\(x^{2} - x + 5 = 25 \\Rightarrow x^{2} - x - 20 = 0\\)[br]\\((x - 5)(x + 4) = 0 \\Rightarrow x = 5 \\ (x \\text{ cannot be negative})\\)[br]\\(\\text{Only one} = (2x + 1) + (x - 2)^{2} = 11 + 9 = 20\\)[br]\\(P = \\frac{20}{25} = \\frac{4}{5}\\)[br][b]Answer:[/b] (a) x = 5 (b) \\(\\frac{4}{5}\\)[br][b]How to score full marks:[/b][ul][*]Add all regions and equate to 25.[*]Reject the negative root with a reason.[/ul][b]Common mistakes to avoid:[/b][ul][*]Including the overlap x in \"only one of the two\".[/ul][b]Examiner's tip:[/b] Check: 11 + 5 + 9 = 25 ✓.[br](Model answer written by AI. If anything looks wrong, tell your teacher.)",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "57b2d6b81cbe70fd",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "277fa6e98c0f14c4",
+"new": "[b](a)[/b][br][img: /static/uploads/mock_jamb/48ed5377914c07fe.png][br][b]Formula (Motion up a smooth slope):[/b] \\(a = g\\sin\\theta,\\quad v^{2} = u^{2} - 2as,\\quad v = u - at\\)[br][b]Given:[/b][ul][*]\\(\\theta = 30°\\)[*]\\(s = 15\\) (m)[*]\\(v = 0\\) (m/s at the top)[/ul][b]Find:[/b] \\(u, t\\)[br][b]Solution:[/b][br]\\(a = 10\\sin 30^{\\circ} = 5\\ \\text{m/s}^{2} \\text{ (retardation)}\\)[br]\\(0 = u^{2} - 2(5)(15) \\Rightarrow u = \\sqrt{150} \\approx 12.25\\ \\text{m/s}\\)[br]\\(t = \\frac{12.25}{5} \\approx 2.45\\ \\text{s}\\)[br][b]Answer:[/b] (i) \\(\\sqrt{150} = 5\\sqrt{6} \\approx 12.25\\) m/s (ii) about 2.45 s[br][b](b)[/b][br][b]Formula (Resultant of symmetric forces):[/b] \\(R_{x} = \\sum F\\cos\\theta,\\ R_{y} = \\sum F\\sin\\theta;\\ a = \\frac{|R|}{m}\\)[br][b]Given:[/b][ul][*]\\(\\text{Forces} = 5 \\text{ at } 60^{\\circ},\\ 5\\sqrt{3} \\text{ at } 30^{\\circ},\\ 10 \\text{ at } 0^{\\circ},\\ 5\\sqrt{3} \\text{ at } -30^{\\circ},\\ 5 \\text{ at } -60^{\\circ}\\) ((from the x-axis))[*]\\(m = 5\\) (kg)[/ul][b]Find:[/b] \\(|R|, a\\)[br][b]Solution:[/b][br]The forces above and below the x-axis are mirror images, so the y-components cancel:[br]\\(R_{y} = 0\\)[br]\\(R_{x} = 10 + 2(5\\sqrt{3}\\cos 30^{\\circ}) + 2(5\\cos 60^{\\circ}) = 10 + 15 + 5 = 30\\ \\text{N}\\)[br]\\(a = \\frac{30}{5} = 6\\ \\text{m/s}^{2}\\)[br][b]Answer:[/b] (i) 30 N (along the 10 N force) (ii) 6 m/s²[br][b]How to score full marks:[/b][ul][*]On a smooth slope the only force along it is mg sin θ.[*]Use the symmetry in (b) to save work, but show it.[/ul][b]Common mistakes to avoid:[/b][ul][*]Measuring the 5 N forces at 30° instead of 60° from the x-axis (they are 30° from the y-axis).[/ul][b]Examiner's tip:[/b] \\(5\\sqrt{3}\\cos 30^{\\circ} = 5\\sqrt{3} \\times \\frac{\\sqrt{3}}{2} = 7.5\\).[br](Model answer written by AI. If anything looks wrong, tell your teacher.)",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "d6a237f75d4a75f4",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "277fa6e98c0f14c4",
+"new": "[b](a)[/b][br][img: /static/uploads/mock_jamb/48ed5377914c07fe.png][br][b]Formula (Motion up a smooth slope):[/b] \\(a = g\\sin\\theta,\\quad v^{2} = u^{2} - 2as,\\quad v = u - at\\)[br][b]Given:[/b][ul][*]\\(\\theta = 30°\\)[*]\\(s = 15\\) (m)[*]\\(v = 0\\) (m/s at the top)[/ul][b]Find:[/b] \\(u, t\\)[br][b]Solution:[/b][br]\\(a = 10\\sin 30^{\\circ} = 5\\ \\text{m/s}^{2} \\text{ (retardation)}\\)[br]\\(0 = u^{2} - 2(5)(15) \\Rightarrow u = \\sqrt{150} \\approx 12.25\\ \\text{m/s}\\)[br]\\(t = \\frac{12.25}{5} \\approx 2.45\\ \\text{s}\\)[br][b]Answer:[/b] (i) \\(\\sqrt{150} = 5\\sqrt{6} \\approx 12.25\\) m/s (ii) about 2.45 s[br][b](b)[/b][br][b]Formula (Resultant of symmetric forces):[/b] \\(R_{x} = \\sum F\\cos\\theta,\\ R_{y} = \\sum F\\sin\\theta;\\ a = \\frac{|R|}{m}\\)[br][b]Given:[/b][ul][*]\\(\\text{Forces} = 5 \\text{ at } 60^{\\circ},\\ 5\\sqrt{3} \\text{ at } 30^{\\circ},\\ 10 \\text{ at } 0^{\\circ},\\ 5\\sqrt{3} \\text{ at } -30^{\\circ},\\ 5 \\text{ at } -60^{\\circ}\\) ((from the x-axis))[*]\\(m = 5\\) (kg)[/ul][b]Find:[/b] \\(|R|, a\\)[br][b]Solution:[/b][br]The forces above and below the x-axis are mirror images, so the y-components cancel:[br]\\(R_{y} = 0\\)[br]\\(R_{x} = 10 + 2(5\\sqrt{3}\\cos 30^{\\circ}) + 2(5\\cos 60^{\\circ}) = 10 + 15 + 5 = 30\\ \\text{N}\\)[br]\\(a = \\frac{30}{5} = 6\\ \\text{m/s}^{2}\\)[br][b]Answer:[/b] (i) 30 N (along the 10 N force) (ii) 6 m/s²[br][b]How to score full marks:[/b][ul][*]On a smooth slope the only force along it is mg sin θ.[*]Use the symmetry in (b) to save work, but show it.[/ul][b]Common mistakes to avoid:[/b][ul][*]Measuring the 5 N forces at 30° instead of 60° from the x-axis (they are 30° from the y-axis).[/ul][b]Examiner's tip:[/b] \\(5\\sqrt{3}\\cos 30^{\\circ} = 5\\sqrt{3} \\times \\frac{\\sqrt{3}}{2} = 7.5\\).[br](Model answer written by AI. If anything looks wrong, tell your teacher.)",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "d132e8d964d3b39b",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "6a54e15fadaf8e6e",
+"new": "[img: /static/uploads/mock_jamb/d0dcdbe1e0afc32b.png][br][b]Formula (Resolving coplanar forces):[/b] \\(R_{x} = \\sum F\\cos\\theta,\\ R_{y} = \\sum F\\sin\\theta\\)[br][b]Given:[/b][ul][*]\\(\\text{Angles from the 6 N force (east)} = 8 \\text{ N}: 55^{\\circ};\\ 4 \\text{ N}: 155^{\\circ};\\ 4 \\text{ N}: -25^{\\circ};\\ 5 \\text{ N}: -155^{\\circ}\\) ((anticlockwise positive, as in the diagram))[/ul][b]Find:[/b] \\(|R| and its direction\\)[br][b]Solution:[/b][br]\\(R_{x} = 6 + 8\\cos 55^{\\circ} + 4\\cos 155^{\\circ} + 4\\cos 25^{\\circ} + 5\\cos 205^{\\circ} = 6 + 4.589 - 3.625 + 3.625 - 4.532 = 6.057\\)[br]\\(R_{y} = 8\\sin 55^{\\circ} + 4\\sin 155^{\\circ} - 4\\sin 25^{\\circ} + 5\\sin 205^{\\circ} = 6.553 + 1.690 - 1.690 - 2.113 = 4.440\\)[br]\\(|R| = \\sqrt{6.057^{2} + 4.440^{2}} = \\sqrt{56.41} \\approx 7.51\\ \\text{N}\\)[br]\\(\\tan\\alpha = \\frac{4.440}{6.057} \\Rightarrow \\alpha \\approx 36.2^{\\circ} \\text{ north of east}\\)[br]\\(\\text{Bearing} = 090^{\\circ} - 36.2^{\\circ} \\approx 053.8^{\\circ}\\)[br][b]Answer:[/b] (a) about 7.51 N (b) bearing about 054° (36.2° from the 6 N force, towards the 8 N force)[br][b]How to score full marks:[/b][ul][*]Work out each force's angle from the 6 N force using the angles marked.[*]Change the final angle into a bearing, because the 6 N force is given as 090°.[/ul][b]Common mistakes to avoid:[/b][ul][*]Giving 36.2° as the bearing: bearings are measured clockwise from north.[/ul][b]Examiner's tip:[/b] The two 4 N forces lie on one straight line (155° and −25° are 180° apart), so they cancel each other exactly.[br](Model answer written by AI. If anything looks wrong, tell your teacher.)",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "022b42d5e1bbd4cf",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "2b2d1bdb3c24fcbb",
+"new": "[b](a)[/b][br][b]Formula (Vector of given length):[/b] \\(\\mathbf{r} = 15 \\times \\frac{\\mathbf{v}}{|\\mathbf{v}|}\\)[br][b]Find:[/b] \\(r\\)[br][b]Solution:[/b][br]\\(2p + 3q = (8 - 3)\\mathbf{i} + (-6 + 15)\\mathbf{j} = 5\\mathbf{i} + 9\\mathbf{j}\\)[br]\\(|5\\mathbf{i} + 9\\mathbf{j}| = \\sqrt{106}\\)[br]\\(\\mathbf{r} = \\frac{15}{\\sqrt{106}}(5\\mathbf{i} + 9\\mathbf{j}) \\approx 7.285\\mathbf{i} + 13.113\\mathbf{j}\\)[br][b]Answer:[/b] \\(\\mathbf{r} = \\frac{15}{\\sqrt{106}}(5\\mathbf{i} + 9\\mathbf{j}) \\approx 7.29\\mathbf{i} + 13.11\\mathbf{j}\\)[br][b](b)[/b][br][img: /static/uploads/mock_jamb/0ba1063c91da1673.png][br][b]Formula (Resultant of three forces):[/b] \\(|R| = \\sqrt{R_{x}^{2} + R_{y}^{2}}\\)[br][b]Given:[/b][ul][*]\\(8 N = 30° left of the vertical (120° from +x)\\)[*]\\(6 N = vertical (90°)\\)[*]\\(4 N = 60° right of the vertical (30° from +x)\\)[/ul][b]Find:[/b] \\(|R|, direction\\)[br][b]Solution:[/b][br]\\(R_{x} = 8\\cos 120^{\\circ} + 0 + 4\\cos 30^{\\circ} = -4 + 3.464 = -0.536\\)[br]\\(R_{y} = 8\\sin 120^{\\circ} + 6 + 4\\sin 30^{\\circ} = 6.928 + 6 + 2 = 14.928\\)[br]\\(|R| = \\sqrt{0.287 + 222.85} \\approx 14.94\\ \\text{N}\\)[br]\\(\\tan\\beta = \\frac{0.536}{14.928} \\Rightarrow \\beta \\approx 2.1^{\\circ} \\text{ to the left of the vertical}\\)[br][b]Answer:[/b] (i) about 14.94 N (ii) 2.1° to the left of the 6 N force, i.e. 92.1° from the horizontal (bearing about 357.9° with the 6 N force pointing north)[br][b]How to score full marks:[/b][ul][*]Find the direction vector, then scale it to length 15.[*]Draw the resultant to see its quadrant.[/ul][b]Common mistakes to avoid:[/b][ul][*]Giving 267.9° as the bearing: the resultant points almost straight up, so its bearing is close to 360°.[/ul][b]Examiner's tip:[/b] Check (a): √(7.285² + 13.113²) = 15 ✓.[br](Model answer written by AI. If anything looks wrong, tell your teacher.)",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "83fa4822b36de562",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "8c112e03bca3cf8f",
+"new": "[b]Formula (Direction of a resultant):[/b] \\(\\tan\\alpha = \\frac{|R_{y}|}{|R_{x}|}\\)[br][b]Given:[/b][ul][*]\\(10 N = 30° left of +y (120° from +x)\\)[*]\\(8\\sqrt{2}\\ \\text{N} = 45° from +y (45° from +x)\\)[*]\\(20 N = 60° below −x (240° from +x)\\)[/ul][b]Find:[/b] \\(\\text{the direction}\\)[br][b]Solution:[/b][br]\\(R_{x} = 10\\cos 120^{\\circ} + 8\\sqrt{2}\\cos 45^{\\circ} + 20\\cos 240^{\\circ} = -5 + 8 - 10 = -7\\)[br]\\(R_{y} = 10\\sin 120^{\\circ} + 8\\sqrt{2}\\sin 45^{\\circ} + 20\\sin 240^{\\circ} = 8.660 + 8 - 17.321 = -0.660\\)[br]Both components are negative, so the resultant is in the third quadrant.[br]\\(\\tan\\alpha = \\frac{0.660}{7} = 0.0943 \\Rightarrow \\alpha \\approx 5.39^{\\circ}\\)[br]\\(\\theta = 180^{\\circ} + 5.39^{\\circ} = 185.39^{\\circ} \\text{ from the positive x-axis}\\)[br][b]Answer:[/b] About 185.4° from the positive x-axis, i.e. 5.4° below the negative x-axis (bearing about 264.6° if +y is north)[br][b]How to score full marks:[/b][ul][*]Resolve, then use the signs of the components to place the resultant.[/ul][b]Common mistakes to avoid:[/b][ul][*]Giving only 5.39°, which does not say which way the resultant points.[/ul][b]Examiner's tip:[/b] \\(8\\sqrt{2} \\times \\frac{1}{\\sqrt{2}} = 8\\).[br](Model answer written by AI. If anything looks wrong, tell your teacher.)",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "619ee1517a3e2831",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "0fe9af067cae924e",
+"new": "[b](a)[/b][br][b]Formula (Reading a histogram):[/b] \\(\\text{Class boundaries} \\to \\text{class intervals}\\)[br][b]Find:[/b] \\(\\text{the table}\\)[br][b]Solution:[/b][br]The bars run from 8.5 to 88.5 in steps of 10 (the last label in the picture is printed 78.5 by mistake; it is 88.5).[br]\\begin{tabular}{|c|c|}\n\\hline\nScore & Frequency \\\\ \\hline\n9 - 18 & 4 \\\\ \\hline\n19 - 28 & 6 \\\\ \\hline\n29 - 38 & 8 \\\\ \\hline\n39 - 48 & 13 \\\\ \\hline\n49 - 58 & 15 \\\\ \\hline\n59 - 68 & 10 \\\\ \\hline\n69 - 78 & 3 \\\\ \\hline\n79 - 88 & 1 \\\\ \\hline\n\\end{tabular}[br]\\(8.5 - 18.5 \\Rightarrow 9 - 18,\\quad N = 4 + 6 + 8 + 13 + 15 + 10 + 3 + 1 = 60\\)[br][b]Answer:[/b] See the frequency table (60 candidates).[br][b](b)[/b][br][img: /static/uploads/mock_jamb/8ba7c44ea79e7ba4.png][br][b]Formula (Cumulative frequency):[/b] \\(\\text{Value} = L + \\frac{\\text{position} - F}{f} \\times c\\)[br][b]Find:[/b] \\(median, quartile deviation\\)[br][b]Solution:[/b][br]\\begin{tabular}{|c|c|c|}\n\\hline\nUpper boundary & Frequency & Cumulative frequency \\\\ \\hline\n18.5 & 4 & 4 \\\\ \\hline\n28.5 & 6 & 10 \\\\ \\hline\n38.5 & 8 & 18 \\\\ \\hline\n48.5 & 13 & 31 \\\\ \\hline\n58.5 & 15 & 46 \\\\ \\hline\n68.5 & 10 & 56 \\\\ \\hline\n78.5 & 3 & 59 \\\\ \\hline\n88.5 & 1 & 60 \\\\ \\hline\n\\end{tabular}[br]\\(\\text{Median (30th): } 38.5 + \\frac{30 - 18}{13} \\times 10 \\approx 47.7\\)[br]\\(Q_{1}\\ (15\\text{th}): 28.5 + \\frac{15 - 10}{8} \\times 10 \\approx 34.8\\)[br]\\(Q_{3}\\ (45\\text{th}): 48.5 + \\frac{45 - 31}{15} \\times 10 \\approx 57.8\\)[br]\\(\\text{Quartile deviation} = \\frac{57.8 - 34.8}{2} \\approx 11.5\\)[br][b]Answer:[/b] (i) median about 48 (ii) quartile deviation about 11.5 (readings from a drawn curve, e.g. 48.4 and 11.0, are accepted)[br][b]How to score full marks:[/b][ul][*]Turn the boundaries into class intervals (8.5 – 18.5 → 9 – 18).[*]Plot cumulative frequency at the upper boundaries; show the reading lines.[/ul][b]Common mistakes to avoid:[/b][ul][*]Using the boundaries themselves as class limits.[/ul][b]Examiner's tip:[/b] Quartile deviation = half the interquartile range.[br](Model answer written by AI. If anything looks wrong, tell your teacher.)",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "1377325296257835",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "6dedfa79d4eec288",
+"new": "[b](a)[/b][br][b]Formula (Angle between vectors):[/b] \\(\\cos\\theta = \\frac{x \\cdot y}{|x||y|}\\)[br][b]Find:[/b] \\(k\\)[br][b]Solution:[/b][br]\\(\\frac{6 - k}{\\sqrt{10}\\sqrt{4 + k^{2}}} = \\frac{\\sqrt{5}}{5}\\)[br]\\(5(6 - k) = \\sqrt{50(4 + k^{2})} \\Rightarrow (30 - 5k)^{2} = 200 + 50k^{2}\\)[br]\\(25k^{2} + 300k - 700 = 0 \\Rightarrow k^{2} + 12k - 28 = 0\\)[br]\\((k - 2)(k + 14) = 0 \\Rightarrow k = 2 \\text{ or } k = -14\\)[br]Both make 6 − k positive, so both keep the cosine positive and both are valid.[br][b]Answer:[/b] k = 2 or k = −14[br][b](b)[/b][br][img: /static/uploads/mock_jamb/8214d74d2aba18bd.png][br][b]Formula (Parallelogram test):[/b] \\(ABCD \\text{ is a parallelogram if } \\overrightarrow{AD} = \\overrightarrow{BC}\\)[br][b]Find:[/b] \\(\\text{whether ABCD is a parallelogram}\\)[br][b]Solution:[/b][br]\\(\\overrightarrow{AD} = \\overrightarrow{AB} + \\overrightarrow{BD} = \\begin{pmatrix} -5 \\\\ -1 \\end{pmatrix} + \\begin{pmatrix} 4 \\\\ -7 \\end{pmatrix} = \\begin{pmatrix} -1 \\\\ -8 \\end{pmatrix}\\)[br]\\(\\overrightarrow{BC} = \\overrightarrow{AC} - \\overrightarrow{AB} = \\begin{pmatrix} -6 \\\\ -9 \\end{pmatrix} - \\begin{pmatrix} -5 \\\\ -1 \\end{pmatrix} = \\begin{pmatrix} -1 \\\\ -8 \\end{pmatrix}\\)[br]\\(\\overrightarrow{AD} = \\overrightarrow{BC}\\)[br][b]Answer:[/b] AD and BC are equal and parallel, so ABCD is a parallelogram.[br][b]How to score full marks:[/b][ul][*]Squaring can bring in false roots, so check both values of k.[*]One pair of equal, parallel opposite sides is enough to prove a parallelogram.[/ul][b]Common mistakes to avoid:[/b][ul][*]Rejecting k = −14 without checking: it gives cos θ = 20/√2000 = √5/5 ✓.[/ul][b]Examiner's tip:[/b] Check k = 2: (6 − 2)/(√10 √8) = 4/√80 = √5/5 ✓.[br](Model answer written by AI. If anything looks wrong, tell your teacher.)",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "bb996c5ce1fd79bd",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "a630b4bf07a6d720",
+"new": "[b]Formula (Resolving):[/b] \\(T\\cos 45^{\\circ} = W,\\quad T\\sin 45^{\\circ} = R\\)[br][b]Given:[/b][ul][*]\\(W = 12 × 10 = 120\\) (N)[/ul][b]Find:[/b] \\(T, R\\)[br][b]Solution:[/b][br]\\(T = \\frac{120}{\\cos 45^{\\circ}} = 120\\sqrt{2} \\approx 169.71\\ \\text{N}\\)[br]\\(R = T\\sin 45^{\\circ} = 120\\ \\text{N}\\)[br][b]Answer:[/b] (a) \\(120\\sqrt{2} \\approx 169.71\\) N (b) 120 N[br][b]How to score full marks:[/b][ul][*]Resolve vertically for T, horizontally for R (or use Lami).[/ul][b]Common mistakes to avoid:[/b][ul][*]Using sin 45° in the vertical equation: the angle is from the vertical.[/ul][b]Examiner's tip:[/b] At 45° the horizontal pull equals the weight.[br](Model answer written by AI. If anything looks wrong, tell your teacher.)",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "3dda581bf211d074",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "a630b4bf07a6d720",
+"new": "[b]Formula (Resolving):[/b] \\(T\\cos 45^{\\circ} = W,\\quad T\\sin 45^{\\circ} = R\\)[br][b]Given:[/b][ul][*]\\(W = 12 × 10 = 120\\) (N)[/ul][b]Find:[/b] \\(T, R\\)[br][b]Solution:[/b][br]\\(T = \\frac{120}{\\cos 45^{\\circ}} = 120\\sqrt{2} \\approx 169.71\\ \\text{N}\\)[br]\\(R = T\\sin 45^{\\circ} = 120\\ \\text{N}\\)[br][b]Answer:[/b] (a) \\(120\\sqrt{2} \\approx 169.71\\) N (b) 120 N[br][b]How to score full marks:[/b][ul][*]Resolve vertically for T, horizontally for R (or use Lami).[/ul][b]Common mistakes to avoid:[/b][ul][*]Using sin 45° in the vertical equation: the angle is from the vertical.[/ul][b]Examiner's tip:[/b] At 45° the horizontal pull equals the weight.[br](Model answer written by AI. If anything looks wrong, tell your teacher.)",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "a739306ba421012a",
+"field": "flag",
+"new": "wrong_answer",
+"note": "Bank check: two of the options are the same (\"y = ½x + 30\" appears twice). The key (y = x − 30) is correct from the diagram, but one of the repeated options was probably meant to be something else.",
+"ofp": "f3996e45be880ef3"
+},
+{
+"fp": "e4de1108f9f4d2e8",
+"field": "flag",
+"new": "wrong_answer",
+"note": "Bank check: the positive x-axis in the picture is labelled −1, −2, −3, a misprint for 1, 2, 3. The key is correct when the axis is read as 1, 2, 3.",
+"ofp": "cacb2a32e014e801"
 }
 ]
