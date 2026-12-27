@@ -3,6 +3,7 @@ import { Pressable, View } from 'react-native';
 import { api } from '../api';
 import { useLoad } from '../useLoad';
 import { Button, C, Card, Empty, ErrorBox, Field, Icon, IconBox, Loading, P, PageHead, Pill, Screen, Text } from '../ui';
+import { tbd } from '../theme';
 
 export default function ResultsScreen({ navigation }: any) {
   // Terms, and released Mock WAEC ("competence") results for SSS3 (older servers have no list: none shown)
@@ -34,7 +35,7 @@ export default function ResultsScreen({ navigation }: any) {
   const toggle = (k: string) => { setErr(''); setOpen(open === k ? null : k); };
   // One result row: tap to open (or show the card box when it still needs a card)
   const row = (k: string, title: string, sub: string, unlocked: boolean, go: () => void, check: () => void, note: string) => (
-    <Card key={k} style={open === k ? { borderWidth: 1.5, borderColor: '#c7d2fe' } : undefined}>
+    <Card key={k} style={open === k ? { borderWidth: 1.5, borderColor: tbd('#c7d2fe') } : undefined}>
       <Pressable onPress={() => (unlocked ? go() : toggle(k))}
         style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center' }, pressed && { opacity: 0.6 }]}>
         <IconBox name={unlocked ? 'ribbon' : 'lock-closed'} tint={unlocked ? 'violet' : 'amber'} size={46} />

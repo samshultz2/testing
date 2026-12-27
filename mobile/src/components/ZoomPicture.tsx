@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Image, Modal, Platform, Pressable, ScrollView, StatusBar, Text, View } from 'react-native';
 import { WebView as RNWebView } from 'react-native-webview';
+import { tbd, tbg, tfg } from '../theme';
 
 /** A question picture full screen: pinch to zoom (tap to zoom in or out where
  *  pinching isn't available), Close or the back button to leave. */
@@ -16,24 +17,24 @@ img{display:block;width:100%;height:auto;background:#fff;transition:width .15s}b
   return (
     <Modal visible animationType="fade" onRequestClose={() => { setBig(false); onClose(); }} statusBarTranslucent>
       <StatusBar barStyle="light-content" />
-      <View style={{ flex: 1, backgroundColor: '#0f172a' }}>
+      <View style={{ flex: 1, backgroundColor: tbg('#0f172a') }}>
         {WebView ? (
-          <WebView originWhitelist={['*']} source={{ html }} style={{ flex: 1, backgroundColor: '#0f172a' }}
+          <WebView originWhitelist={['*']} source={{ html }} style={{ flex: 1, backgroundColor: tbg('#0f172a') }}
             scalesPageToFit setBuiltInZoomControls setDisplayZoomControls={false} javaScriptEnabled setSupportMultipleWindows={false}
             onShouldStartLoadWithRequest={(r: any) => r.url === 'about:blank' || r.url.startsWith('data:')} />
         ) : (
           <ScrollView horizontal={big} contentContainerStyle={{ flexGrow: 1, justifyContent: 'center' }} maximumZoomScale={6}>
             <Pressable onPress={() => setBig(!big)}>
               <Image source={{ uri }} resizeMode="contain" accessibilityLabel="Picture, enlarged"
-                style={{ width: big ? 1000 : '100%' as any, aspectRatio: 1.4, backgroundColor: '#fff' }} />
+                style={{ width: big ? 1000 : '100%' as any, aspectRatio: 1.4, backgroundColor: tbg('#fff') }} />
             </Pressable>
           </ScrollView>
         )}
         <Pressable onPress={() => { setBig(false); onClose(); }} accessibilityRole="button" hitSlop={10}
-          style={{ position: 'absolute', top: 44, right: 14, backgroundColor: '#0f172a', borderColor: '#475569', borderWidth: 1, borderRadius: 999, paddingVertical: 8, paddingHorizontal: 14 }}>
-          <Text style={{ color: '#fff', fontWeight: '700' }}>Close ✕</Text>
+          style={{ position: 'absolute', top: 44, right: 14, backgroundColor: tbg('#0f172a'), borderColor: tbd('#475569'), borderWidth: 1, borderRadius: 999, paddingVertical: 8, paddingHorizontal: 14 }}>
+          <Text style={{ color: tfg('#fff'), fontWeight: '700' }}>Close ✕</Text>
         </Pressable>
-        <Text style={{ position: 'absolute', bottom: 18, left: 0, right: 0, textAlign: 'center', color: '#cbd5e1', fontSize: 13 }}>
+        <Text style={{ position: 'absolute', bottom: 18, left: 0, right: 0, textAlign: 'center', color: tfg('#cbd5e1'), fontSize: 13 }}>
           {WebView ? 'Pinch or tap the picture to zoom' : 'Tap the picture to zoom in or out'}
         </Text>
       </View>

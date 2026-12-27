@@ -2,6 +2,7 @@
 // in for the phone's WebView.
 import React, { forwardRef, useEffect, useImperativeHandle, useMemo, useRef } from 'react';
 import { shellHtml } from './shell';
+import { DARK } from '../theme';
 import { isOnline } from '../offline/net';
 import { localMath } from '../offline/maths';
 
@@ -26,6 +27,6 @@ const WebDoc = forwardRef<WebDocHandle, Props>(({ base, dollars = false, body = 
     window.addEventListener('message', h);
     return () => window.removeEventListener('message', h);
   }, []);
-  return <iframe ref={frame} srcDoc={html} style={{ flex: 1, border: 0, width: '100%', height: '100%', background: '#fff' }} />;
+  return <iframe ref={frame} srcDoc={html} style={{ flex: 1, border: 0, width: '100%', height: '100%', background: DARK ? '#0b1220' : '#fff' }} />;
 });
 export default WebDoc;

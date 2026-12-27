@@ -7,6 +7,7 @@
 // settings stay on this phone.
 import { api } from '../api';
 import { vault } from './vault';
+import { DARK } from '../theme';
 
 export type Spot = { para: number; pct: number; at: number };
 export type ReadPrefs = { size: number; theme: 'light' | 'sepia' | 'dark'; guide: boolean; rate?: number };
@@ -31,7 +32,7 @@ export type Reading = {
 };
 
 const KEY = 'novel_reading';
-export const DEFAULT_PREFS: ReadPrefs = { size: 18, theme: 'light', guide: true, rate: 1 };
+export const DEFAULT_PREFS: ReadPrefs = { size: 18, theme: DARK ? 'dark' : 'light', guide: true, rate: 1 };
 export const GOALS = [5, 10, 15, 20, 30];
 
 function fresh(book: string, prefs?: ReadPrefs): Reading {

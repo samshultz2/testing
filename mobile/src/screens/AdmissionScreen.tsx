@@ -7,10 +7,11 @@ import { Pressable, View } from 'react-native';
 import { api } from '../api';
 import { useLoad } from '../useLoad';
 import { C, Card, ErrorBox, H1, Loading, P, Screen, Text } from '../ui';
+import { tbg, tfg } from '../theme';
 
 type Target = any;
 const LABEL: Record<string, [string, string, string]> = {
-  safe: ['Safe', '#dcfce7', '#166534'], borderline: ['Borderline', '#fef3c7', '#92400e'], risky: ['Risky', '#fee2e2', '#991b1b'],
+  safe: ['Safe', tbg('#dcfce7'), tfg('#166534')], borderline: ['Borderline', tbg('#fef3c7'), tfg('#92400e')], risky: ['Risky', tbg('#fee2e2'), tfg('#991b1b')],
 };
 const r2 = (x: number) => Math.round(x * 100) / 100;
 
@@ -105,16 +106,16 @@ function ChoiceCard({ t, head, j, pct, margin }: { t: Target; head: string; j: n
             <View><Text style={{ fontSize: 26, fontWeight: '800', color: C.ink }}>{t.cutoff.aggregate}</Text><Text style={{ color: C.muted, fontSize: 12 }}>Cut-off{t.cutoff.estimated ? ' (estimated)' : ''}</Text></View>
             {scale !== 100 ? <View><Text style={{ fontSize: 26, fontWeight: '800', color: C.ink }}>{r2(scale)}</Text><Text style={{ color: C.muted, fontSize: 12 }}>Highest possible</Text></View> : null}
           </View>
-          <View style={{ height: 12, borderRadius: 999, backgroundColor: '#eef2ff', marginTop: 10 }}>
-            <View style={{ position: 'absolute', left: 0, top: 0, bottom: 0, borderRadius: 999, backgroundColor: '#6366f1', width: `${Math.min(100, s ? (s.agg / scale) * 100 : 0)}%` }} />
+          <View style={{ height: 12, borderRadius: 999, backgroundColor: tbg('#eef2ff'), marginTop: 10 }}>
+            <View style={{ position: 'absolute', left: 0, top: 0, bottom: 0, borderRadius: 999, backgroundColor: tbg('#6366f1'), width: `${Math.min(100, s ? (s.agg / scale) * 100 : 0)}%` }} />
             <View style={{ position: 'absolute', top: -4, width: 3, height: 20, borderRadius: 2, backgroundColor: C.ink, left: `${Math.min(99, (t.cutoff.aggregate / scale) * 100)}%` }} />
           </View>
           {lines.map((x) => <Text key={x} style={{ color: C.ink, marginTop: 8, lineHeight: 21 }}>{x}</Text>)}
         </>
       ) : <P muted>No cut-off for this course yet. Your aggregate: {s ? s.agg : '—'}</P>}
       {t.reasons?.length ? (
-        <View style={{ backgroundColor: '#fef2f2', borderRadius: 10, padding: 10, marginTop: 10 }}>
-          {t.reasons.map((r: string) => <Text key={r} style={{ color: '#991b1b', lineHeight: 20 }}>⚠ {r}</Text>)}
+        <View style={{ backgroundColor: tbg('#fef2f2'), borderRadius: 10, padding: 10, marginTop: 10 }}>
+          {t.reasons.map((r: string) => <Text key={r} style={{ color: tfg('#991b1b'), lineHeight: 20 }}>⚠ {r}</Text>)}
         </View>
       ) : null}
       <Pressable onPress={() => setOpen(!open)} accessibilityRole="button" style={{ minHeight: 40, justifyContent: 'center', marginTop: 6 }}>

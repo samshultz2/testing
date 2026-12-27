@@ -3,6 +3,7 @@ import { Pressable, View } from 'react-native';
 import { api } from '../api';
 import { useLoad } from '../useLoad';
 import { Button, C, Card, ErrorBox, H1, H2, Loading, P, Row, Screen, Text } from '../ui';
+import { tfg } from '../theme';
 
 const MODE_LABEL: Record<string, string> = { practice: 'Practice (see answers as you go)', quiz: 'Timed quiz (JAMB pace)', drill: 'Quick drill' };
 const PICK_LABEL: Record<string, string> = { all: 'Any', new: 'New to me', due: 'Due for review', mistakes: 'My mistakes', bookmarks: 'Bookmarked', weak: 'Weak topics', repeats: 'Often repeated' };
@@ -12,7 +13,7 @@ function Chips({ items, value, onChange, label }: { items: [string, string][]; v
     <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginBottom: 6 }}>
       {items.map(([v, t]) => (
         <Pressable key={v} onPress={() => onChange(v)} style={{ paddingHorizontal: 12, paddingVertical: 8, borderRadius: 999, backgroundColor: value === v ? C.brand : C.soft }}>
-          <Text style={{ color: value === v ? '#fff' : C.brandDark, fontWeight: '600' }}>{label ? label(v) : t}</Text>
+          <Text style={{ color: tfg(value === v ? '#fff' : C.brandDark), fontWeight: '600' }}>{label ? label(v) : t}</Text>
         </Pressable>
       ))}
     </View>
@@ -68,7 +69,7 @@ export default function StudySubjectScreen({ route, navigation }: any) {
           <Card style={{ paddingVertical: 4 }}>
             {data.rounds.map((r: any) => (
               <View key={r.id} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: C.line }}>
-                <Text style={{ width: 58, fontWeight: '800', fontSize: 17, color: r.pct >= 70 ? C.good : r.pct >= 50 ? '#b45309' : C.bad }}>{r.pct}%</Text>
+                <Text style={{ width: 58, fontWeight: '800', fontSize: 17, color: tfg(r.pct >= 70 ? C.good : r.pct >= 50 ? '#b45309' : C.bad) }}>{r.pct}%</Text>
                 <View style={{ flex: 1 }}>
                   <Text style={{ fontWeight: '700', color: C.ink }}>{r.correct} of {r.answered} right{r.answered < r.asked ? ` · ${r.asked - r.answered} skipped` : ''}</Text>
                   <Text style={{ color: C.slate, fontSize: 12.5 }}>{[r.label, r.topic, r.step].filter(Boolean).join(' · ')}</Text>

@@ -6,6 +6,7 @@ import WebDoc from '../components/WebDoc';
 import { reviewHtml } from '../components/review';
 import { useLoad } from '../useLoad';
 import { C, ErrorBox, Loading, Screen, Text } from '../ui';
+import { tbg, tfg } from '../theme';
 
 export default function MockReviewScreen({ route }: any) {
   const { baseUrl } = useAuth();
@@ -18,11 +19,11 @@ export default function MockReviewScreen({ route }: any) {
   const rows = show === 'all' ? data.rows : data.rows.filter((r: any) => r.state !== 'correct');
   const chip = (label: string, on: boolean, press: () => void, key?: any) => (
     <Pressable key={key ?? label} onPress={press} style={{ paddingHorizontal: 14, paddingVertical: 8, borderRadius: 999, backgroundColor: on ? C.brand : C.soft }}>
-      <Text style={{ color: on ? '#fff' : C.brandDark, fontWeight: '700' }}>{label}</Text>
+      <Text style={{ color: tfg(on ? '#fff' : C.brandDark), fontWeight: '700' }}>{label}</Text>
     </Pressable>
   );
   return (
-    <View style={{ flex: 1, backgroundColor: '#fff' }}>
+    <View style={{ flex: 1, backgroundColor: tbg('#fff') }}>
       <View>
         <ScrollView horizontal contentContainerStyle={{ padding: 8, gap: 6 }} showsHorizontalScrollIndicator={false}>
           {data.subjects.map((s: any) => chip(s.name, s.id === data.subject_id, () => setSid(s.id), s.id))}

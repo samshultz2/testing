@@ -7,13 +7,14 @@ import {
   Button, C, Card, Empty, ErrorBox, F, Group, Hero, HeroChips, HeroText, HeroTitle, IconBox, Loading, Meta, PageHead,
   Pill, Row, Screen, Section, Text,
 } from '../ui';
+import { tbd } from '../theme';
 
 function ExamCard({ e, onOpen }: { e: any; onOpen?: () => void }) {
   const done = e.status === 'Submitted';
   const live = e.status === 'In progress';
   const open = e.state === 'open';
   return (
-    <Card style={open || live ? { borderWidth: 1.5, borderColor: '#c7d2fe' } : undefined}>
+    <Card style={open || live ? { borderWidth: 1.5, borderColor: tbd('#c7d2fe') } : undefined}>
       <View style={{ flexDirection: 'row', alignItems: 'flex-start' }}>
         <IconBox name={done ? 'checkmark-done' : 'create'} tint={done ? 'green' : 'indigo'} size={46} />
         <View style={{ flex: 1, marginLeft: 14 }}>

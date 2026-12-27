@@ -1,7 +1,23 @@
+import { DARK } from '../theme';
 // The HTML page questions are drawn in. MathJax and figures load from the
 // school's own website (the same files its CBT pages use). With ``localMath``
 // (the copy kept on the phone for offline sets) MathJax is written into the
 // page instead and draws formulas as SVG, so nothing has to be fetched.
+// Dark look (Me > Appearance): the app's dark palette. Pictures keep a white
+// card behind them, so diagrams drawn on white stay readable.
+const DARK_CSS = `:root{--ink:#e2e8f0;--muted:#9aa8bc;--line:#26324a;--brand:#a5b4fc;--soft:#1e2447;--bad:#f87171;--good:#34d399;color-scheme:dark}
+html,body{background:#0b1220}
+img{background:#fff}
+.passage,.extra{background:#151e2e}
+.opt{background:#151e2e;box-shadow:none}.opt .l{background:#1e293b;color:#cbd5e1}
+.opt.sel .l{background:#6366f1}.opt.right{background:#0f2e26}.opt.right .l{background:#059669}.opt.wrong{background:#3a1717}.opt.wrong .l{background:#dc2626}
+.tag.correct{background:#0f2e26}.tag.wrong{background:#3a1717}.tag.skipped{background:#1e293b}
+td,th{border-color:#334155!important}a{color:#a5b4fc}
+.whyb button{background:#151e2e!important;border-color:#26324a!important;color:#e2e8f0!important}
+#root [style*="background:#fff;"],#root [style*="background: #fff;"],#root [style$="background:#fff"],#root [style$="background: #fff"],#root [style*="background:#ffffff"],#root [style*="background: #ffffff"],#root [style*="background:#f8fafc"],#root [style*="background: #f8fafc"],#root [style*="background:#f1f5f9"],#root [style*="background: #f1f5f9"],#root [style*="background:#eef2ff"],#root [style*="background: #eef2ff"],#root [style*="background:#f9fafb"],#root [style*="background: #f9fafb"],#root [style*="background:#f3f4f6"],#root [style*="background: #f3f4f6"],#root [style*="background:white"],#root [style*="background: white"]{background:#151e2e!important}
+#root [style^="color:#000"],#root [style*=";color:#000"],#root [style*="; color:#000"],#root [style^="color: #000"],#root [style*=";color: #000"],#root [style*="; color: #000"],#root [style^="color:#0f172a"],#root [style*=";color:#0f172a"],#root [style*="; color:#0f172a"],#root [style^="color: #0f172a"],#root [style*=";color: #0f172a"],#root [style*="; color: #0f172a"],#root [style^="color:#111827"],#root [style*=";color:#111827"],#root [style*="; color:#111827"],#root [style^="color: #111827"],#root [style*=";color: #111827"],#root [style*="; color: #111827"],#root [style^="color:#1e293b"],#root [style*=";color:#1e293b"],#root [style*="; color:#1e293b"],#root [style^="color: #1e293b"],#root [style*=";color: #1e293b"],#root [style*="; color: #1e293b"],#root [style^="color:#334155"],#root [style*=";color:#334155"],#root [style*="; color:#334155"],#root [style^="color: #334155"],#root [style*=";color: #334155"],#root [style*="; color: #334155"],#root [style^="color:#374151"],#root [style*=";color:#374151"],#root [style*="; color:#374151"],#root [style^="color: #374151"],#root [style*=";color: #374151"],#root [style*="; color: #374151"],#root [style^="color:#475569"],#root [style*=";color:#475569"],#root [style*="; color:#475569"],#root [style^="color: #475569"],#root [style*=";color: #475569"],#root [style*="; color: #475569"],#root [style^="color:#333"],#root [style*=";color:#333"],#root [style*="; color:#333"],#root [style^="color: #333"],#root [style*=";color: #333"],#root [style*="; color: #333"],#root [style^="color:#222"],#root [style*=";color:#222"],#root [style*="; color:#222"],#root [style^="color: #222"],#root [style*=";color: #222"],#root [style*="; color: #222"]{color:#e2e8f0!important}
+#root [style*="#e2e8f0"],#root [style*="#cbd5e1"]{border-top-color:#26324a!important;border-right-color:#26324a!important;border-bottom-color:#26324a!important}`;
+
 export function shellHtml(base: string, dollars: boolean, body = '', localMath: string | null = null) {
   const inline = dollars ? "[['\\\\(','\\\\)'],['$','$']]" : "[['\\\\(','\\\\)']]";
   const display = dollars ? "[['\\\\[','\\\\]'],['$$','$$']]" : "[['\\\\[','\\\\]']]";
@@ -38,6 +54,7 @@ img.fit{display:block;width:100%;margin:6px 0}
 .tag.correct{background:#ecfdf5;color:var(--good)}.tag.wrong{background:#fef2f2;color:var(--bad)}.tag.skipped{background:#f1f5f9;color:var(--muted)}
 h1,h2,h3{color:var(--ink);line-height:1.3}
 mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden}
+${DARK ? DARK_CSS : ''}
 </style>
 <script>
 window.MathJax={tex:{inlineMath:${inline},displayMath:${display},

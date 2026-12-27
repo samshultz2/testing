@@ -9,6 +9,7 @@ import QuestionView from '../components/QuestionView';
 import { useAnswers, useCountdown } from '../useAnswers';
 import { Button, C, CalcButton, Card, ErrorBox, Field, H1, Loading, P, Screen, fmtClock, Text } from '../ui';
 import { isCalcSubject } from '../calc';
+import { tbg } from '../theme';
 
 export default function CbtSitScreen({ route, navigation }: any) {
   useKeepAwake();
@@ -114,16 +115,16 @@ export default function CbtSitScreen({ route, navigation }: any) {
   const q = qs[i];
   const answered = Object.keys(sync.answers).filter((k) => sync.answers[k]).length;
   return (
-    <View style={{ flex: 1, backgroundColor: '#fff' }}>
+    <View style={{ flex: 1, backgroundColor: tbg('#fff') }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', padding: 10, borderBottomWidth: 1, borderBottomColor: C.line }}>
         <Text style={{ flex: 1, fontWeight: '700', color: C.ink }}>Question {i + 1} of {qs.length}</Text>
         {/* Opening it stays inside the app, so it does not count as leaving the test. */}
         {exam.calculator || isCalcSubject(exam.subject) ? <CalcButton onPress={() => navigation.navigate('Calculator')} /> : null}
         <Text style={{ fontWeight: '700', fontSize: 17, color: left < 60 ? C.bad : C.brandDark }}>{fmtClock(left)}</Text>
       </View>
-      {warn ? <Text style={{ backgroundColor: '#fff4e0', color: C.warn, padding: 10 }} onPress={() => setWarn('')}>{warn}</Text> : null}
-      {err ? <Text style={{ backgroundColor: '#fff6f5', color: C.bad, padding: 10 }}>{err}</Text> : null}
-      {sync.lastError ? <Text style={{ backgroundColor: '#f2f2f2', color: C.muted, padding: 8, fontSize: 13 }}>{sync.lastError}</Text> : null}
+      {warn ? <Text style={{ backgroundColor: tbg('#fff4e0'), color: C.warn, padding: 10 }} onPress={() => setWarn('')}>{warn}</Text> : null}
+      {err ? <Text style={{ backgroundColor: tbg('#fff6f5'), color: C.bad, padding: 10 }}>{err}</Text> : null}
+      {sync.lastError ? <Text style={{ backgroundColor: tbg('#f2f2f2'), color: C.muted, padding: 8, fontSize: 13 }}>{sync.lastError}</Text> : null}
       <QuestionView base={baseUrl} dollars onPick={(k) => sync.set(q.id, k)}
         q={{ num: `Question ${i + 1}`, html: q.html, image: q.image, selected: sync.answers[String(q.id)] || null,
              options: q.options.map((o: any) => ({ key: o.value, label: o.label, html: o.html })) }} />

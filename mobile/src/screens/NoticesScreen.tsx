@@ -3,6 +3,7 @@ import { View } from 'react-native';
 import { api } from '../api';
 import { useLoad } from '../useLoad';
 import { C, Card, Empty, ErrorBox, IconBox, Loading, P, Pill, Screen, Text } from '../ui';
+import { tfg } from '../theme';
 
 export default function NoticesScreen() {
   const { data, error, loading, reload } = useLoad(() => api.get('/notices'));
@@ -23,7 +24,7 @@ export default function NoticesScreen() {
               </View>
             </View>
           </View>
-          {n.body ? <P style={{ color: '#334155' }}>{n.body}</P> : null}
+          {n.body ? <P style={{ color: tfg('#334155') }}>{n.body}</P> : null}
         </Card>
       ))}
     </Screen>

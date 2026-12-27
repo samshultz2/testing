@@ -17,6 +17,7 @@ import { useAnswers, useCountdown } from '../useAnswers';
 import { useLoad } from '../useLoad';
 import { Button, C, CalcButton, Card, ErrorBox, H1, H2, Loading, P, Row, Screen, fmtClock, Text } from '../ui';
 import { isCalcSubject } from '../calc';
+import { tbg, tfg } from '../theme';
 
 export function PaperHomeScreen({ navigation }: any) {
   const { data, error, loading, reload } = useLoad(() => api.get('/study/papers'));
@@ -56,7 +57,7 @@ export function PaperHomeScreen({ navigation }: any) {
               const on = pick.includes(s.id);
               return (
                 <Pressable key={s.id} onPress={() => toggle(s.id)} style={{ paddingHorizontal: 12, paddingVertical: 8, borderRadius: 999, backgroundColor: on ? C.brand : C.soft }}>
-                  <Text style={{ color: on ? '#fff' : C.brandDark, fontWeight: '600' }}>{s.name}{s.id === eng ? ' · compulsory' : ''}</Text>
+                  <Text style={{ color: tfg(on ? '#fff' : C.brandDark), fontWeight: '600' }}>{s.name}{s.id === eng ? ' · compulsory' : ''}</Text>
                 </Pressable>
               );
             })}
@@ -163,27 +164,27 @@ export function PaperSitScreen({ route, navigation }: any) {
   };
   if (!q) return <Screen><P muted>No questions in {S.name}.</P></Screen>;
   return (
-    <View style={{ flex: 1, backgroundColor: '#fff' }}>
+    <View style={{ flex: 1, backgroundColor: tbg('#fff') }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', padding: 10, borderBottomWidth: 1, borderBottomColor: C.line }}>
         <Text style={{ flex: 1, color: C.muted }}>{answered}/{total} answered</Text>
         {isCalcSubject(S.name) ? <CalcButton onPress={() => navigation.navigate('Calculator')} /> : null}
         <Text style={{ fontWeight: '700', fontSize: 17, color: left < 300 ? C.bad : C.brandDark }}>{fmtClock(left)}</Text>
         <Pressable onPress={askSubmit} disabled={busy} accessibilityRole="button" accessibilityLabel="Submit paper"
           style={{ marginLeft: 10, backgroundColor: C.brand, borderRadius: 10, paddingHorizontal: 12, paddingVertical: 7 }}>
-          <Text style={{ color: '#fff', fontWeight: '700' }}>Submit</Text>
+          <Text style={{ color: tfg('#fff'), fontWeight: '700' }}>Submit</Text>
         </Pressable>
       </View>
       <View>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ padding: 8, gap: 6 }}>
           {subjects.map((s, j) => (
             <Pressable key={s.id} onPress={() => setSub(j)} style={{ paddingHorizontal: 14, paddingVertical: 8, borderRadius: 999, backgroundColor: j === sub ? C.brand : C.soft }}>
-              <Text style={{ color: j === sub ? '#fff' : C.brandDark, fontWeight: '700' }}>{s.name}</Text>
+              <Text style={{ color: tfg(j === sub ? '#fff' : C.brandDark), fontWeight: '700' }}>{s.name}</Text>
             </Pressable>
           ))}
         </ScrollView>
       </View>
-      {err ? <Text style={{ backgroundColor: '#fff6f5', color: C.bad, padding: 10 }}>{err}</Text> : null}
-      {sync.lastError ? <Text style={{ backgroundColor: '#f2f2f2', color: C.muted, padding: 8, fontSize: 13 }}>{sync.lastError}</Text> : null}
+      {err ? <Text style={{ backgroundColor: tbg('#fff6f5'), color: C.bad, padding: 10 }}>{err}</Text> : null}
+      {sync.lastError ? <Text style={{ backgroundColor: tbg('#f2f2f2'), color: C.muted, padding: 8, fontSize: 13 }}>{sync.lastError}</Text> : null}
       <QuestionView base={baseUrl} onPick={(k) => sync.set(q.id, k)}
         q={{ num: `${S.name} · Question ${i + 1} of ${S.qs.length}`, html: q.html, image: q.image || null, passage: q.passage,
              selected: sync.answers[String(q.id)] || null,
@@ -229,7 +230,7 @@ export function PaperResultScreen({ route, navigation }: any) {
   if (data.status !== 'submitted') return <Screen><P>This paper is still in progress.</P></Screen>;
   const chip = (label: string, on: boolean, press: () => void, key?: any) => (
     <Pressable key={key ?? label} onPress={press} style={{ paddingHorizontal: 14, paddingVertical: 8, borderRadius: 999, backgroundColor: on ? C.brand : C.soft }}>
-      <Text style={{ color: on ? '#fff' : C.brandDark, fontWeight: '700' }}>{label}</Text>
+      <Text style={{ color: tfg(on ? '#fff' : C.brandDark), fontWeight: '700' }}>{label}</Text>
     </Pressable>
   );
   if (show === 'review') {
@@ -247,7 +248,7 @@ export function PaperResultScreen({ route, navigation }: any) {
       explanation: r.explain,
     }));
     return (
-      <View style={{ flex: 1, backgroundColor: '#fff' }}>
+      <View style={{ flex: 1, backgroundColor: tbg('#fff') }}>
         <View>
           <ScrollView horizontal contentContainerStyle={{ padding: 8, gap: 6 }} showsHorizontalScrollIndicator={false}>
             {chip('‹ Scores', false, () => setShow('score'))}
@@ -298,7 +299,7 @@ export function PaperResultScreen({ route, navigation }: any) {
 }
 
 function TimeCard({ t }: { t: any }) {
-  const tone = (a: number) => (a > 1.5 * t.pace ? C.bad : a > t.pace ? '#b45309' : C.good);
+  const tone = (a: number) => (a > 1.5 * t.pace ? C.bad : a > t.pace ? tfg('#b45309') : C.good);
   return (
     <Card>
       <H2>Where your time went</H2>

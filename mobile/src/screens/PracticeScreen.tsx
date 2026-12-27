@@ -17,6 +17,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { Button, C, CalcButton, Card, ErrorBox, Icon, Loading, P, Screen, fmtClock, Text } from '../ui';
 import { isCalcSubject } from '../calc';
 import OralListen from '../components/OralListen';
+import { tbd, tbg, tfg } from '../theme';
 
 type Item = {
   id: number; theory: boolean; html: string; options: [string, string][]; correct: string | null;
@@ -242,7 +243,7 @@ export default function PracticeScreen({ route, navigation }: any) {
   const results = () => {
     const doneN = items.filter((x) => marks[x.id]).length;
     const pct = doneN ? Math.round((100 * score) / doneN) : 0;
-    const tone = (p: number) => (p >= 70 ? C.good : p >= 50 ? '#b45309' : C.bad);
+    const tone = (p: number) => (p >= 70 ? C.good : p >= 50 ? tfg('#b45309') : C.bad);
     const tops: Record<string, [number, number]> = {};
     items.forEach((x: any) => { const mk2 = marks[x.id]; if (!mk2 || !x.topic) return; const t = tops[x.topic] = tops[x.topic] || [0, 0]; t[1]++; if (mk2.correct) t[0]++; });
     const tk = Object.keys(tops).sort((a, b) => tops[a][0] / tops[a][1] - tops[b][0] / tops[b][1]);
@@ -296,7 +297,7 @@ export default function PracticeScreen({ route, navigation }: any) {
                 <Text style={{ fontWeight: '800', color: C.ink, fontSize: 15, marginBottom: 6 }}>What you got wrong ({wrongIdx.length})</Text>
                 {wrongIdx.map((k) => (
                   <Pressable key={k} onPress={() => reviewWrong(k)} accessibilityRole="button" accessibilityLabel={`See question ${k + 1}, its answer and why`}
-                    style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', paddingVertical: 9, paddingHorizontal: 10, borderRadius: 12, backgroundColor: '#fef2f2', marginBottom: 6 }, pressed && { opacity: 0.7 }]}>
+                    style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', paddingVertical: 9, paddingHorizontal: 10, borderRadius: 12, backgroundColor: tbg('#fef2f2'), marginBottom: 6 }, pressed && { opacity: 0.7 }]}>
                     <Text style={{ fontWeight: '800', color: C.bad, width: 30 }}>{k + 1}.</Text>
                     <Text style={{ flex: 1, color: C.ink, fontSize: 13.5 }} numberOfLines={2}>{peek(items[k].html)}</Text>
                     <Icon name="chevron-forward" size={16} color={C.muted} />
@@ -316,12 +317,12 @@ export default function PracticeScreen({ route, navigation }: any) {
                     <Icon name="book" size={24} color="#fff" />
                   </View>
                   <View style={{ flex: 1, marginLeft: 12 }}>
-                    <Text style={{ color: '#fff', fontWeight: '800', fontSize: 15.5, lineHeight: 20 }}>
+                    <Text style={{ color: tfg('#fff'), fontWeight: '800', fontSize: 15.5, lineHeight: 20 }}>
                       {allT.length === 1 ? 'Boost your score: study the notes on ' : 'Your next step: study the notes on '}{focus.topic}</Text>
                     <Text style={{ color: 'rgba(255,255,255,0.92)', fontSize: 12.5, marginTop: 3, lineHeight: 17 }}>
                       You got {Math.round((100 * focus.ok) / focus.n)}% {allT.length === 1 ? 'in this topic' : 'in it'}. Read the notes, then try again, and watch your score climb!</Text>
-                    <View style={{ alignSelf: 'flex-start', backgroundColor: '#fff', borderRadius: 999, paddingHorizontal: 12, paddingVertical: 6, marginTop: 8, flexDirection: 'row', alignItems: 'center' }}>
-                      <Text style={{ color: '#be185d', fontWeight: '800', fontSize: 13 }}>Study notes</Text>
+                    <View style={{ alignSelf: 'flex-start', backgroundColor: tbg('#fff'), borderRadius: 999, paddingHorizontal: 12, paddingVertical: 6, marginTop: 8, flexDirection: 'row', alignItems: 'center' }}>
+                      <Text style={{ color: tfg('#be185d'), fontWeight: '800', fontSize: 13 }}>Study notes</Text>
                       <Icon name="arrow-forward" size={14} color="#be185d" style={{ marginLeft: 4 }} />
                     </View>
                   </View>
@@ -330,10 +331,10 @@ export default function PracticeScreen({ route, navigation }: any) {
             ) : null}
             {step ? (
               <View style={{ marginTop: 16, borderRadius: 16, padding: 14, borderWidth: 1,
-                backgroundColor: passed ? '#ecfdf5' : '#fff7ed', borderColor: passed ? '#a7f3d0' : '#fed7aa' }}>
-                <Text style={{ fontWeight: '800', fontSize: 16, color: passed ? '#065f46' : '#9a3412' }}>
+                backgroundColor: tbg(passed ? '#ecfdf5' : '#fff7ed'), borderColor: tbd(passed ? '#a7f3d0' : '#fed7aa') }}>
+                <Text style={{ fontWeight: '800', fontSize: 16, color: tfg(passed ? '#065f46' : '#9a3412') }}>
                   {passed ? (step.last ? '🎉 Topic mastered!' : '🎉 Step mastered! The next step is open.') : `Almost there: you need ${step.want} of ${step.need} right.`}</Text>
-                <Text style={{ marginTop: 4, fontSize: 13.5, lineHeight: 19, color: passed ? '#065f46' : '#9a3412' }}>
+                <Text style={{ marginTop: 4, fontSize: 13.5, lineHeight: 19, color: tfg(passed ? '#065f46' : '#9a3412') }}>
                   {passed ? (step.last ? 'You can answer every kind of question on this topic. Come back in a few days to keep it fresh.' : 'Well done. Go back to your steps for the next small piece.')
                     : 'Read the step again (check the ones you missed), then try a new round. Questions you missed come back.'}</Text>
               </View>
@@ -362,7 +363,7 @@ export default function PracticeScreen({ route, navigation }: any) {
   };
 
   return (
-    <View style={{ flex: 1, backgroundColor: '#fff' }}>
+    <View style={{ flex: 1, backgroundColor: tbg('#fff') }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', padding: 10, borderBottomWidth: 1, borderBottomColor: C.line }}>
         <Text style={{ flex: 1, fontWeight: '700', color: C.ink }} numberOfLines={1}>{data?.title || title}</Text>
         <Text style={{ fontWeight: '700', color: C.ink, marginLeft: 6, marginRight: 8 }}>{i + 1}/{items.length}</Text>
@@ -372,24 +373,24 @@ export default function PracticeScreen({ route, navigation }: any) {
               <Text style={{ color: C.brandDark, fontWeight: '700' }}>{score} right{finishedAll ? ' ›' : ''}</Text></Pressable>}
       </View>
       {data?.step ? (
-        <View style={{ backgroundColor: '#f5f3ff', paddingVertical: 8, paddingHorizontal: 10 }}>
+        <View style={{ backgroundColor: tbg('#f5f3ff'), paddingVertical: 8, paddingHorizontal: 10 }}>
           <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
-            <Text style={{ fontWeight: '800', color: '#4c1d95', fontSize: 13 }}>
+            <Text style={{ fontWeight: '800', color: tfg('#4c1d95'), fontSize: 13 }}>
               {finishedAll ? `All ${items.length} answered` : `Question ${i + 1} of ${items.length} · ${items.length - items.filter((x) => marks[x.id]).length} left`}</Text>
-            <Text style={{ color: '#047857', fontWeight: '700', fontSize: 12.5 }}>{score} right · need {data.step.want}</Text>
+            <Text style={{ color: tfg('#047857'), fontWeight: '700', fontSize: 12.5 }}>{score} right · need {data.step.want}</Text>
           </View>
           <View style={{ flexDirection: 'row', gap: 3, marginTop: 6 }}>
             {items.map((x, n) => {
               const m = marks[x.id];
               return <View key={x.id} style={{ flex: 1, height: 6, borderRadius: 3,
-                backgroundColor: m ? (m.correct ? '#10b981' : '#ef4444') : n === i ? '#7c3aed' : '#ddd6fe' }} />;
+                backgroundColor: tbg(m ? (m.correct ? '#10b981' : '#ef4444') : n === i ? '#7c3aed' : '#ddd6fe') }} />;
             })}
           </View>
-          <Text style={{ color: '#4c1d95', fontSize: 12, marginTop: 6 }} numberOfLines={2}>
-            <Text style={{ fontWeight: '800', color: '#4c1d95' }}>{data.step.label}</Text> · get {data.step.want} of {data.step.need} right to {data.step.last ? 'finish the topic' : 'open the next step'}</Text>
+          <Text style={{ color: tfg('#4c1d95'), fontSize: 12, marginTop: 6 }} numberOfLines={2}>
+            <Text style={{ fontWeight: '800', color: tfg('#4c1d95') }}>{data.step.label}</Text> · get {data.step.want} of {data.step.need} right to {data.step.last ? 'finish the topic' : 'open the next step'}</Text>
         </View>) : null}
       {offline ? <Text style={{ backgroundColor: C.soft, color: C.brandDark, padding: 6, fontSize: 12, textAlign: 'center' }}>Kept on this phone — marked here, sent to your school when you are online</Text> : null}
-      {err ? <Text style={{ backgroundColor: '#fff6f5', color: C.bad, padding: 8 }} onPress={() => setErr('')}>{err}</Text> : null}
+      {err ? <Text style={{ backgroundColor: tbg('#fff6f5'), color: C.bad, padding: 8 }} onPress={() => setErr('')}>{err}</Text> : null}
       <QuestionView base={baseUrl} onPick={answer} local={offline}
         q={{
           num: [tag, q.subject, q.body, q.year, q.topic].filter(Boolean).join(' · '), html: q.html, image: q.image,

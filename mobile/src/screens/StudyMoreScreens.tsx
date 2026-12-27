@@ -20,13 +20,14 @@ import { useLoad } from '../useLoad';
 import { isKept, keepAll, keptGet } from '../offline/kept';
 import { lessonFor, notesFromPack, subjectList } from '../offline/study';
 import { Button, C, Card, ErrorBox, Field, H1, H2, Icon, Loading, P, Pill, Row, Screen, Text } from '../ui';
+import { tbd, tbg, tfg } from '../theme';
 
 export function Chips({ items, value, onChange }: { items: [string, string][]; value: string; onChange: (v: string) => void }) {
   return (
     <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginBottom: 6 }}>
       {items.map(([v, t]) => (
         <Pressable key={v} onPress={() => onChange(v)} style={{ paddingHorizontal: 12, paddingVertical: 8, borderRadius: 999, backgroundColor: value === v ? C.brand : C.soft }}>
-          <Text style={{ color: value === v ? '#fff' : C.brandDark, fontWeight: '600' }}>{t}</Text>
+          <Text style={{ color: tfg(value === v ? '#fff' : C.brandDark), fontWeight: '600' }}>{t}</Text>
         </Pressable>
       ))}
     </View>
@@ -103,10 +104,10 @@ export function NovelScreen({ navigation }: any) {
                 ) : !last ? (
                   <Text style={{ color: C.muted, marginBottom: 10 }}>Your place is saved as you read, so you can always pick up where you stopped.</Text>
                 ) : (
-                  <Text style={{ color: '#059669', fontWeight: '700', marginBottom: 10 }}>🎉 You have read every chapter</Text>
+                  <Text style={{ color: tfg('#059669'), fontWeight: '700', marginBottom: 10 }}>🎉 You have read every chapter</Text>
                 )}
                 <View style={{ height: 8, borderRadius: 99, backgroundColor: C.line, overflow: 'hidden' }}>
-                  <View style={{ height: 8, width: `${chs.length ? (done / chs.length) * 100 : 0}%`, backgroundColor: '#10b981' }} />
+                  <View style={{ height: 8, width: `${chs.length ? (done / chs.length) * 100 : 0}%`, backgroundColor: tbg('#10b981') }} />
                 </View>
                 <Text style={{ color: C.muted, fontSize: 12.5, marginTop: 6 }}>{done} of {chs.length} chapters finished</Text>
               </Card>
@@ -168,7 +169,7 @@ function DailyReading({ rd, onGoal }: { rd: Reading; onGoal: (g: number) => void
   return (
     <Card>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
-        <View style={{ width: 54, height: 54, borderRadius: 27, borderWidth: 5, borderColor: mins >= goal ? '#10b981' : C.line, alignItems: 'center', justifyContent: 'center' }}>
+        <View style={{ width: 54, height: 54, borderRadius: 27, borderWidth: 5, borderColor: tbd(mins >= goal ? '#10b981' : C.line), alignItems: 'center', justifyContent: 'center' }}>
           <Text style={{ fontWeight: '800', color: C.ink }}>{mins}m</Text>
         </View>
         <View style={{ flex: 1 }}>
@@ -182,7 +183,7 @@ function DailyReading({ rd, onGoal }: { rd: Reading; onGoal: (g: number) => void
         <View style={{ flexDirection: 'row', gap: 5, alignItems: 'flex-end', height: 40, marginTop: 12 }}>
           {week.map((d) => (
             <View key={d.date} style={{ flex: 1, alignItems: 'center', gap: 3 }}>
-              <View style={{ width: '100%', height: Math.max(3, (d.minutes / top) * 28), borderRadius: 4, backgroundColor: d.minutes >= goal ? '#10b981' : '#c7d2fe' }} />
+              <View style={{ width: '100%', height: Math.max(3, (d.minutes / top) * 28), borderRadius: 4, backgroundColor: tbg(d.minutes >= goal ? '#10b981' : '#c7d2fe') }} />
               <Text style={{ fontSize: 10, color: C.faint }}>{d.day}</Text>
             </View>
           ))}
@@ -354,7 +355,7 @@ export function NovelChapterScreen({ route, navigation }: any) {
   if (error) return <Screen><ErrorBox message={error} onRetry={reload} /></Screen>;
   if (loading || !data || !body) return <Loading page />;
   return (
-    <View style={{ flex: 1, backgroundColor: '#fff' }}>
+    <View style={{ flex: 1, backgroundColor: tbg('#fff') }}>
       <View style={{ flexDirection: 'row', gap: 6, padding: 8, alignItems: 'center' }}>
         {data.summary_html ? (
           <View style={{ flex: 1 }}>
@@ -456,7 +457,7 @@ export function NovelPeopleScreen() {
         <Card key={p.name}>
           <View style={{ flexDirection: 'row', gap: 12 }}>
             <View style={{ width: 40, height: 40, borderRadius: 20, backgroundColor: COL[all.indexOf(p) % COL.length], alignItems: 'center', justifyContent: 'center' }}>
-              <Text style={{ color: '#fff', fontWeight: '800', fontSize: 16 }}>{p.name.slice(0, 1).toUpperCase()}</Text>
+              <Text style={{ color: tfg('#fff'), fontWeight: '800', fontSize: 16 }}>{p.name.slice(0, 1).toUpperCase()}</Text>
             </View>
             <View style={{ flex: 1 }}>
               <Text style={{ color: C.ink, fontWeight: '700', fontSize: 16 }}>{p.name}</Text>
@@ -555,7 +556,7 @@ export function NovelMarksScreen({ navigation }: any) {
   }).join('') : `<p style="color:#64748b">${all.length ? 'None in this colour yet.' : 'No highlights yet. Open a chapter, press and hold to select some text, then pick a colour: a key point, a quote to remember, a character, or a theme or lesson. Add a note to say why it matters for the exam. They all come together here for revision.'}</p>`;
   const counts = (k: string) => all.filter((m) => m.color === k).length;
   return (
-    <View style={{ flex: 1, backgroundColor: '#fff' }}>
+    <View style={{ flex: 1, backgroundColor: tbg('#fff') }}>
       <View style={{ padding: 8 }}>
         <Chips items={[['', `All (${all.length})`], ...Object.keys(MARK_COLORS).map((k) => [k, `${MARK_COLORS[k]} (${counts(k)})`] as [string, string])]} value={color} onChange={setColor} />
       </View>
@@ -611,16 +612,16 @@ export function TopicNotesScreen({ route, navigation }: any) {
     + `<div class="extra"><b>Answer (${esc(f.letter)}):</b> ${f.answer}${f.why ? '<br>' + f.why : ''}</div></div>`).join('')
     + (data.facts.length ? '' : '<p style="color:#64748b">No past questions on this topic yet.</p>');
   return (
-    <View style={{ flex: 1, backgroundColor: '#fff' }}>
+    <View style={{ flex: 1, backgroundColor: tbg('#fff') }}>
       {data.steps ? (
         <Pressable onPress={() => navigation.replace('TopicSteps', { subjectId, topic })} accessibilityRole="button"
           accessibilityLabel={`Learn ${topic} in small steps`}
-          style={({ pressed }) => [{ margin: 10, marginBottom: 0, borderRadius: 16, padding: 12, backgroundColor: '#6d28d9', flexDirection: 'row', alignItems: 'center' }, pressed && { opacity: 0.85 }]}>
+          style={({ pressed }) => [{ margin: 10, marginBottom: 0, borderRadius: 16, padding: 12, backgroundColor: tbg('#6d28d9'), flexDirection: 'row', alignItems: 'center' }, pressed && { opacity: 0.85 }]}>
           <View style={{ width: 40, height: 40, borderRadius: 12, backgroundColor: 'rgba(255,255,255,0.18)', alignItems: 'center', justifyContent: 'center' }}>
             <Icon name="footsteps" size={20} color="#fff" />
           </View>
           <View style={{ flex: 1, marginLeft: 10 }}>
-            <Text style={{ color: '#fff', fontWeight: '800', fontSize: 14.5 }}>
+            <Text style={{ color: tfg('#fff'), fontWeight: '800', fontSize: 14.5 }}>
               {data.steps.mastered ? 'Mastered! Practise again in steps' : data.steps.done ? 'Carry on learning in steps' : 'Too much at once? Learn it in small steps'}</Text>
             <Text style={{ color: 'rgba(255,255,255,0.9)', fontSize: 12, marginTop: 2 }}>
               Each step, then real JAMB/WAEC questions on just that step · {data.steps.done} of {data.steps.total} done</Text>
@@ -629,13 +630,13 @@ export function TopicNotesScreen({ route, navigation }: any) {
         </Pressable>
       ) : null}
       {tabs.length ? (
-        <View style={{ flexDirection: 'row', gap: 4, margin: 10, marginBottom: 2, padding: 4, borderRadius: 14, backgroundColor: '#e2e8f0' }}>
+        <View style={{ flexDirection: 'row', gap: 4, margin: 10, marginBottom: 2, padding: 4, borderRadius: 14, backgroundColor: tbg('#e2e8f0') }}>
           {tabs.map(([k, label, icon]) => (
             <Pressable key={k} onPress={() => setTab(k)} accessibilityRole="tab" accessibilityState={{ selected: cur === k }}
               style={{ flex: 1, minHeight: 40, borderRadius: 11, alignItems: 'center', justifyContent: 'center', flexDirection: 'row', gap: 4, paddingHorizontal: 4,
-                backgroundColor: cur === k ? '#fff' : 'transparent' }}>
-              <Icon name={icon as any} size={15} color={cur === k ? (k === 'tricks' ? '#9333ea' : k === 'fast' ? '#ea580c' : C.brand) : C.muted} />
-              <Text numberOfLines={2} style={{ fontSize: tabs.length > 3 ? 11.5 : 12.5, fontWeight: '800', textAlign: 'center', color: cur === k ? '#0f172a' : C.muted, flexShrink: 1 }}>{label}</Text>
+                backgroundColor: tbg(cur === k ? '#fff' : 'transparent') }}>
+              <Icon name={icon as any} size={15} color={tfg(cur === k ? (k === 'tricks' ? '#9333ea' : k === 'fast' ? '#ea580c' : C.brand) : C.muted)} />
+              <Text numberOfLines={2} style={{ fontSize: tabs.length > 3 ? 11.5 : 12.5, fontWeight: '800', textAlign: 'center', color: tfg(cur === k ? '#0f172a' : C.muted), flexShrink: 1 }}>{label}</Text>
             </Pressable>
           ))}
         </View>
@@ -674,9 +675,9 @@ export function TopicStepsScreen({ route, navigation }: any) {
   return (
     <Screen>
       {data.mastered ? (
-        <Card style={{ backgroundColor: '#059669' }}>
-          <Text style={{ color: '#fff', fontWeight: '800', fontSize: 17 }}>🎉 You've mastered {topic}!</Text>
-          <Text style={{ color: '#ecfdf5', marginTop: 4 }}>Come back in a few days and do the last step again to keep it fresh.</Text>
+        <Card style={{ backgroundColor: tbg('#059669') }}>
+          <Text style={{ color: tfg('#fff'), fontWeight: '800', fontSize: 17 }}>🎉 You've mastered {topic}!</Text>
+          <Text style={{ color: tfg('#ecfdf5'), marginTop: 4 }}>Come back in a few days and do the last step again to keep it fresh.</Text>
         </Card>
       ) : null}
       <Card>
@@ -684,8 +685,8 @@ export function TopicStepsScreen({ route, navigation }: any) {
           <Text style={{ fontWeight: '800', color: C.ink, fontSize: 16 }}>{data.done} of {data.total} steps mastered</Text>
           <Text style={{ color: C.muted, fontSize: 12.5 }}>{data.questions} real questions</Text>
         </View>
-        <View style={{ height: 10, borderRadius: 999, backgroundColor: '#ede9fe', marginTop: 10, overflow: 'hidden' }}>
-          <View style={{ width: `${pct}%`, height: '100%', borderRadius: 999, backgroundColor: '#7c3aed' }} />
+        <View style={{ height: 10, borderRadius: 999, backgroundColor: tbg('#ede9fe'), marginTop: 10, overflow: 'hidden' }}>
+          <View style={{ width: `${pct}%`, height: '100%', borderRadius: 999, backgroundColor: tbg('#7c3aed') }} />
         </View>
         <P muted style={{ marginTop: 10, fontSize: 13.5 }}>
           Read one small step, then answer real JAMB/WAEC questions on just that step. Each round is {data.master_of} questions (all of them when a step has fewer). Get {data.master_right} of {data.master_of} right and the next step opens. Missed ones come back until you get them.</P>
@@ -702,18 +703,18 @@ export function TopicStepsScreen({ route, navigation }: any) {
         return (
           <Pressable key={s.key} accessibilityRole="button" accessibilityLabel={`${fin ? '' : `Step ${s.num}: `}${s.title}. ${sub}`}
             onPress={() => locked ? (s.n ? confirm('Test out of this step?', 'Answer its questions now. Get most of them right and it counts as mastered.', 'Test me').then((ok) => ok && test(s)) : null) : open(s)}
-            style={({ pressed }) => [{ backgroundColor: '#fff', borderRadius: 18, padding: 14, marginBottom: 10, flexDirection: 'row', alignItems: 'center',
-              borderWidth: 2, borderColor: cur ? '#a78bfa' : 'transparent', opacity: locked ? 0.7 : 1 }, pressed && { opacity: 0.85 }]}>
+            style={({ pressed }) => [{ backgroundColor: tbg('#fff'), borderRadius: 18, padding: 14, marginBottom: 10, flexDirection: 'row', alignItems: 'center',
+              borderWidth: 2, borderColor: tbd(cur ? '#a78bfa' : 'transparent'), opacity: locked ? 0.7 : 1 }, pressed && { opacity: 0.85 }]}>
             <View style={{ width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center',
-              backgroundColor: s.state === 'done' ? '#10b981' : cur || s.state === 'read' ? '#7c3aed' : '#f1f5f9' }}>
+              backgroundColor: tbg(s.state === 'done' ? '#10b981' : cur || s.state === 'read' ? '#7c3aed' : '#f1f5f9') }}>
               {s.state === 'done' ? <Icon name="checkmark" size={22} color="#fff" />
                 : locked ? <Icon name="lock-closed" size={17} color="#64748b" />
-                : fin ? <Icon name="flag" size={18} color={cur ? '#fff' : '#64748b'} />
-                : <Text style={{ fontWeight: '800', color: cur || s.state === 'read' ? '#fff' : '#475569' }}>{s.num}</Text>}
+                : fin ? <Icon name="flag" size={18} color={tfg(cur ? '#fff' : '#64748b')} />
+                : <Text style={{ fontWeight: '800', color: tfg(cur || s.state === 'read' ? '#fff' : '#475569') }}>{s.num}</Text>}
             </View>
             <View style={{ flex: 1, marginLeft: 12 }}>
               <Text style={{ fontWeight: '800', color: C.ink, fontSize: 15, lineHeight: 20 }}>{fin ? '' : `Step ${s.num}: `}{s.title}</Text>
-              <Text style={{ color: s.tried && s.state === 'open' ? '#b45309' : C.muted, fontSize: 12.5, marginTop: 2 }}>{sub}</Text>
+              <Text style={{ color: tfg(s.tried && s.state === 'open' ? '#b45309' : C.muted), fontSize: 12.5, marginTop: 2 }}>{sub}</Text>
             </View>
             <Icon name={locked ? 'lock-closed-outline' : 'chevron-forward'} size={18} color="#94a3b8" />
           </Pressable>
@@ -744,7 +745,7 @@ export function TopicStepScreen({ route, navigation }: any) {
     h = `<p style="background:#fff7ed;color:#9a3412;border-radius:10px;padding:8px 12px">${s.of < s.need ? `You answered ${s.of} of ${s.need}, ${s.right} right. You need ${s.want} of ${s.need}.` : `Last round: ${s.right} of ${s.of} right. You need ${s.want}.`} Read the step again, then try again.</p>` + h;
   const count = s.need || Math.min(10, s.n);
   return (
-    <View style={{ flex: 1, backgroundColor: '#fff' }}>
+    <View style={{ flex: 1, backgroundColor: tbg('#fff') }}>
       <WebDoc base={baseUrl} body={`<div class="passage" style="font-size:16px">${h}</div>`} />
       <View style={{ padding: 10, borderTopWidth: 1, borderTopColor: C.line }}>
         {s.n ? <Button title={s.state === 'done' ? 'Practise this step again' : `Answer ${count} real question${count === 1 ? '' : 's'} on ${fin ? 'everything' : 'this step'}`}
@@ -771,7 +772,7 @@ export function RepeatsScreen({ route }: any) {
   }).join('');
   const pages = Math.ceil(data.total / data.per);
   return (
-    <View style={{ flex: 1, backgroundColor: '#fff' }}>
+    <View style={{ flex: 1, backgroundColor: tbg('#fff') }}>
       <WebDoc base={baseUrl} body={`<p style="color:#64748b">Questions JAMB asked more than once — learn these first.</p>${h}`} />
       {pages > 1 ? (
         <View style={{ flexDirection: 'row', padding: 10, gap: 8, borderTopWidth: 1, borderTopColor: C.line, alignItems: 'center' }}>
@@ -814,7 +815,7 @@ export function MyReportsScreen({ navigation, route }: any) {
     return b + '</div>';
   }).join('');
   return (
-    <View style={{ flex: 1, backgroundColor: '#fff' }}>
+    <View style={{ flex: 1, backgroundColor: tbg('#fff') }}>
       <WebDoc base={baseUrl} body={(data.fixed ? '<p style="color:#64748b">Thanks for flagging these. Here they are as they are now, with the right answer.</p>' : '') + h} />
       {mine && mine.status === 'fixed' && !(mine.q && mine.q.theory) ? (
         <View style={{ padding: 10, borderTopWidth: 1, borderTopColor: C.line }}>
@@ -974,9 +975,9 @@ export function BadgesScreen() {
       <H1>Badges</H1>
       <P>{data.earned} of {data.of} earned — from the studying you've done.</P>
       {data.new.length ? (
-        <Card style={{ backgroundColor: '#fff7ed' }}>
-          <Text style={{ fontWeight: '800', color: '#c2410c', marginBottom: 4 }}>New since you last looked 🎉</Text>
-          {data.new.map((n: any) => <Text key={n.key} style={{ color: '#9a3412' }}>• {n.title} — {n.line}</Text>)}
+        <Card style={{ backgroundColor: tbg('#fff7ed') }}>
+          <Text style={{ fontWeight: '800', color: tfg('#c2410c'), marginBottom: 4 }}>New since you last looked 🎉</Text>
+          {data.new.map((n: any) => <Text key={n.key} style={{ color: tfg('#9a3412') }}>• {n.title} — {n.line}</Text>)}
         </Card>
       ) : null}
       {data.families.map((f: any) => (
@@ -990,17 +991,17 @@ export function BadgesScreen() {
             {f.tiers.map((t: any) => (
               <View key={t.key} accessibilityLabel={`${t.name}: ${t.tier}${t.earned ? ', earned' : ', not yet'}`}
                 style={{ width: 70, height: 70, borderRadius: 16, alignItems: 'center', justifyContent: 'center',
-                  backgroundColor: t.earned ? '#ede9fe' : '#f1f5f9', borderWidth: t.earned ? 2 : 0, borderColor: '#a5b4fc' }}>
-                <Icon name={t.earned ? 'medal' : 'lock-closed'} size={16} color={t.earned ? '#4338ca' : '#94a3b8'} />
-                <Text style={{ fontWeight: '800', color: t.earned ? '#3730a3' : '#94a3b8' }}>{t.tier}</Text>
-                <Text style={{ fontSize: 10, color: t.earned ? '#3730a3' : '#94a3b8' }}>{t.name}</Text>
+                  backgroundColor: tbg(t.earned ? '#ede9fe' : '#f1f5f9'), borderWidth: t.earned ? 2 : 0, borderColor: tbd('#a5b4fc') }}>
+                <Icon name={t.earned ? 'medal' : 'lock-closed'} size={16} color={tfg(t.earned ? '#4338ca' : '#94a3b8')} />
+                <Text style={{ fontWeight: '800', color: tfg(t.earned ? '#3730a3' : '#94a3b8') }}>{t.tier}</Text>
+                <Text style={{ fontSize: 10, color: tfg(t.earned ? '#3730a3' : '#94a3b8') }}>{t.name}</Text>
               </View>
             ))}
           </View>
           {f.next ? (
             <>
-              <View style={{ height: 6, borderRadius: 3, backgroundColor: '#eef2f7', marginTop: 10, overflow: 'hidden' }}>
-                <View style={{ width: `${f.pct}%`, height: 6, backgroundColor: '#7c3aed' }} />
+              <View style={{ height: 6, borderRadius: 3, backgroundColor: tbg('#eef2f7'), marginTop: 10, overflow: 'hidden' }}>
+                <View style={{ width: `${f.pct}%`, height: 6, backgroundColor: tbg('#7c3aed') }} />
               </View>
               <Text style={{ color: C.slate, fontSize: 13, marginTop: 4 }}>Next: {f.next} — {f.next - f.count} to go</Text>
             </>

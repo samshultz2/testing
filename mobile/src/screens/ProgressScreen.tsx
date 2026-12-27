@@ -6,6 +6,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import {
   Button, C, Card, ErrorBox, F, H2, Hero, HeroChips, HeroText, HeroTitle, IconBox, Loading, P, Screen, Section, Stats, Text,
 } from '../ui';
+import { tfg } from '../theme';
 
 export default function ProgressScreen({ navigation }: any) {
   const { data, error, loading, reload } = useLoad(() => api.get('/study/progress'));
@@ -18,7 +19,7 @@ export default function ProgressScreen({ navigation }: any) {
       <Hero>
         <HeroText style={{ marginTop: 0 }}>Projected JAMB score</HeroText>
         {p.ready ? (
-          <Text style={{ fontFamily: F.head, color: '#fff', fontSize: 44, lineHeight: 52 }}>{p.total}<Text style={{ fontFamily: F.head, fontSize: 20, color: '#c7d2fe' }}> / {p.out_of}</Text></Text>
+          <Text style={{ fontFamily: F.head, color: tfg('#fff'), fontSize: 44, lineHeight: 52 }}>{p.total}<Text style={{ fontFamily: F.head, fontSize: 20, color: tfg('#c7d2fe') }}> / {p.out_of}</Text></Text>
         ) : <HeroTitle>Answer {p.need ?? 'a few'} more questions to see it</HeroTitle>}
         {p.tip ? <HeroText>Biggest gain: {p.tip.topic} in {p.tip.subject} (+{p.tip.points})</HeroText> : null}
         <HeroChips items={[

@@ -6,6 +6,7 @@ import QuestionView from '../components/QuestionView';
 import { useLoad } from '../useLoad';
 import { cardSet } from '../offline/study';
 import { Button, C, CalcButton, Card, ErrorBox, H2, Loading, P, Screen, Text } from '../ui';
+import { tbg } from '../theme';
 
 /** Flash cards from the school (spaced out by box) or, with route.params.local
  *  (a subject id), from a subject kept on the phone: missed ones first. */
@@ -63,7 +64,7 @@ export default function CardsScreen({ navigation, route }: any) {
       state: flipped ? (L === c.correct ? 'right' : L === picked ? 'wrong' : null) : null })) : [],
     extra: flipped ? (hasOptions ? whyHtml(c, picked) : c.back) : '' };
   return (
-    <View style={{ flex: 1, backgroundColor: '#fff' }}>
+    <View style={{ flex: 1, backgroundColor: tbg('#fff') }}>
       <QuestionView base={baseUrl} local={!!data.local} q={front as any} onPick={(k) => { setPicked(k); setFlipped(true); }} />
       <View style={{ padding: 10, borderTopWidth: 1, borderTopColor: C.line }}>
         {!flipped ? <Button title={hasOptions ? 'Show answer' : 'Flip card'} onPress={() => setFlipped(true)} /> : (

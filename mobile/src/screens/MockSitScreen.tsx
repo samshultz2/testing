@@ -8,6 +8,7 @@ import Palette from '../components/Palette';
 import QuestionView from '../components/QuestionView';
 import { useAnswers, useCountdown } from '../useAnswers';
 import { Button, C, CalcButton, Card, ErrorBox, H1, Loading, P, Screen, fmtClock, Text } from '../ui';
+import { tbg, tfg } from '../theme';
 
 type Flat = { id: number; html: string; image: string | null; options: any[]; passage: any };
 
@@ -90,7 +91,7 @@ export default function MockSitScreen({ route, navigation }: any) {
   const go = (k: number) => setPos(pos.map((p, j) => (j === sub ? k : p)));
   const lastOfAll = sub === subjects.length - 1 && i === S.qs.length - 1;
   return (
-    <View style={{ flex: 1, backgroundColor: '#fff' }}>
+    <View style={{ flex: 1, backgroundColor: tbg('#fff') }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', padding: 10, borderBottomWidth: 1, borderBottomColor: C.line }}>
         <Text style={{ flex: 1, color: C.muted }}>{answered}/{total} answered</Text>
         {S.calculator ? <CalcButton onPress={() => navigation.navigate('Calculator')} /> : null}
@@ -103,13 +104,13 @@ export default function MockSitScreen({ route, navigation }: any) {
               paddingHorizontal: 14, paddingVertical: 8, borderRadius: 999,
               backgroundColor: j === sub ? C.brand : C.soft,
             }}>
-              <Text style={{ color: j === sub ? '#fff' : C.brandDark, fontWeight: '700' }}>{s.name}</Text>
+              <Text style={{ color: tfg(j === sub ? '#fff' : C.brandDark), fontWeight: '700' }}>{s.name}</Text>
             </Pressable>
           ))}
         </ScrollView>
       </View>
-      {err ? <Text style={{ backgroundColor: '#fff6f5', color: C.bad, padding: 10 }}>{err}</Text> : null}
-      {sync.lastError ? <Text style={{ backgroundColor: '#f2f2f2', color: C.muted, padding: 8, fontSize: 13 }}>{sync.lastError}</Text> : null}
+      {err ? <Text style={{ backgroundColor: tbg('#fff6f5'), color: C.bad, padding: 10 }}>{err}</Text> : null}
+      {sync.lastError ? <Text style={{ backgroundColor: tbg('#f2f2f2'), color: C.muted, padding: 8, fontSize: 13 }}>{sync.lastError}</Text> : null}
       <QuestionView base={baseUrl} onPick={(k) => sync.set(q.id, k)}
         q={{ num: `${S.name} · Question ${i + 1} of ${S.qs.length}`, html: q.html, image: q.image, passage: q.passage,
              selected: sync.answers[String(q.id)] || null,

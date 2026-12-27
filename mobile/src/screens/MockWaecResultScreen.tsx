@@ -4,6 +4,7 @@ import { api, getBaseUrl, getToken } from '../api';
 import { openPdf } from '../pdf';
 import { useLoad } from '../useLoad';
 import { Button, C, Card, ErrorBox, H1, Loading, P, Pill, Screen, Text } from '../ui';
+import { tbg, tfg } from '../theme';
 
 /** An SSS3 student's Mock WAEC ("competence") result: subjects with score,
  *  grade and remark, the credits summary, and the printed slip as a PDF. */
@@ -45,7 +46,7 @@ export default function MockWaecResultScreen({ route }: any) {
         <Card style={{ padding: 8 }}>
           <Pressable onPress={download} accessibilityLabel="Open your result slip as a PDF"
             style={({ pressed }) => [pressed && { opacity: 0.8 }]}>
-            <View style={{ width: '100%', aspectRatio: 210 / 297, borderRadius: 8, overflow: 'hidden', backgroundColor: '#fff' }}>
+            <View style={{ width: '100%', aspectRatio: 210 / 297, borderRadius: 8, overflow: 'hidden', backgroundColor: tbg('#fff') }}>
               <Image source={{ uri: `${getBaseUrl()}/api/v1/results/mock/${examId}/slip.png?w=1000`, headers: { Authorization: 'Bearer ' + getToken() } }}
                 style={{ width: '100%', height: '100%' }} resizeMode="contain"
                 onLoad={() => setSlipState('ok')} onError={() => setSlipState('error')} />
@@ -84,7 +85,7 @@ export default function MockWaecResultScreen({ route }: any) {
           <View key={i} style={{ flexDirection: 'row', paddingVertical: 9, borderTopWidth: 1, borderTopColor: C.line, alignItems: 'center' }}>
             <Text style={[cell, { flex: 1 }]}>{s.subject}</Text>
             <Text style={[cell, num]}>{s.absent ? '–' : s.score ?? '–'}</Text>
-            <Text style={[cell, num, { fontWeight: '800', color: s.absent ? C.muted : GOOD.includes(s.grade) ? '#059669' : s.grade === 'F9' ? C.bad : C.ink }]}>{s.absent ? 'ABS' : s.grade || '–'}</Text>
+            <Text style={[cell, num, { fontWeight: '800', color: tfg(s.absent ? C.muted : GOOD.includes(s.grade) ? '#059669' : s.grade === 'F9' ? C.bad : C.ink) }]}>{s.absent ? 'ABS' : s.grade || '–'}</Text>
             <Text style={[cell, { width: 92, color: C.muted }]}>{s.remark}</Text>
           </View>
         ))}

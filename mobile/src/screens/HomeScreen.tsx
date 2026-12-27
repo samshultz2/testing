@@ -13,6 +13,7 @@ import { unreadUpdates } from './UpdatesScreen';
 import {
   Avatar, C, Card, Empty, ErrorBox, F, Group, Icon, IconBox, IconName, Loading, Row, Screen, Section, Text, TINT, Tint,
 } from '../ui';
+import { tbd, tbg, tfg } from '../theme';
 
 const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -84,7 +85,7 @@ export default function HomeScreen({ navigation }: any) {
       ) : null}
       <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 16 }}>
         {sch?.logo_url && online ? (
-          <Image source={{ uri: sch.logo_url }} style={{ width: 42, height: 42, borderRadius: 12, backgroundColor: '#fff', marginRight: 10 }} resizeMode="contain" />
+          <Image source={{ uri: sch.logo_url }} style={{ width: 42, height: 42, borderRadius: 12, backgroundColor: tbg('#fff'), marginRight: 10 }} resizeMode="contain" />
         ) : <View style={{ marginRight: 10 }}><IconBox name="school" tint="slate" size={42} /></View>}
         <Text style={{ flex: 1, fontFamily: F.head, fontSize: 17, color: C.ink }} numberOfLines={1}>{sch?.name || 'My school'}</Text>
         <Pressable onPress={() => go('Updates')} accessibilityRole="button" hitSlop={6}
@@ -93,15 +94,15 @@ export default function HomeScreen({ navigation }: any) {
           <Icon name={unread ? 'notifications' : 'notifications-outline'} size={21} color={TINT.amber[1]} />
           {unread ? (
             <View style={{ position: 'absolute', top: -2, right: -2, minWidth: 18, height: 18, borderRadius: 9, paddingHorizontal: 4,
-              backgroundColor: '#e11d48', alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: '#fff' }}>
-              <Text style={{ color: '#fff', fontSize: 10.5, fontWeight: '800' }}>{unread > 9 ? '9+' : unread}</Text>
+              backgroundColor: tbg('#e11d48'), alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: tbd('#fff') }}>
+              <Text style={{ color: tfg('#fff'), fontSize: 10.5, fontWeight: '800' }}>{unread > 9 ? '9+' : unread}</Text>
             </View>
           ) : null}
         </Pressable>
         <Pressable onPress={() => go('Me')} accessibilityLabel="Me" hitSlop={6}>
           {st?.has_photo && online ? (
             <Image source={{ uri: getBaseUrl() + '/api/v1/me/photo', headers: { Authorization: 'Bearer ' + getToken() } }}
-              style={{ width: 40, height: 40, borderRadius: 20, backgroundColor: '#e2e8f0' }} />
+              style={{ width: 40, height: 40, borderRadius: 20, backgroundColor: tbg('#e2e8f0') }} />
           ) : <Avatar name={`${st?.first_name || ''} ${st?.surname || ''}`} />}
         </Pressable>
       </View>
@@ -127,7 +128,7 @@ export default function HomeScreen({ navigation }: any) {
         {actions.map(([label, icon, tint, fn]) => (
           <Pressable key={label} onPress={fn} accessibilityRole="button" accessibilityLabel={label.replace('\n', ' ')}
             style={({ pressed }) => [{ width: 80, alignItems: 'center', paddingVertical: 2 }, pressed && { opacity: 0.6 }]}>
-            <View style={{ width: 58, height: 58, borderRadius: 19, backgroundColor: TINT[tint][0], alignItems: 'center', justifyContent: 'center' }}>
+            <View style={{ width: 58, height: 58, borderRadius: 19, backgroundColor: tbg(TINT[tint][0]), alignItems: 'center', justifyContent: 'center' }}>
               <Icon name={icon} size={25} color={TINT[tint][1]} />
             </View>
             <Text style={{ color: C.ink, fontFamily: F.semi, fontSize: 11.5, lineHeight: 15, textAlign: 'center', marginTop: 7 }}>{label}</Text>
@@ -143,7 +144,7 @@ export default function HomeScreen({ navigation }: any) {
           <Card style={{ paddingVertical: 8 }}>
             {periods.length ? periods.map((p: any, i: number) => (
               <View key={i} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 9,
-                borderBottomWidth: i < periods.length - 1 ? 1 : 0, borderBottomColor: '#f1f5f9' }}>
+                borderBottomWidth: i < periods.length - 1 ? 1 : 0, borderBottomColor: tbd('#f1f5f9') }}>
                 <View style={{ width: 96 }}>
                   <Text style={{ color: C.muted, fontSize: 13, fontWeight: '600' }}>{p.start}–{p.end}</Text>
                 </View>
@@ -185,7 +186,7 @@ export default function HomeScreen({ navigation }: any) {
 // (the cut-off plus a safety margin). The phone remembers the last aggregate it
 // showed, so a change since then (a new mock, practice) shows as up / down.
 const ADM_SEEN = 'adm_seen';
-const LABEL_TINT: Record<string, [string, string]> = { safe: ['#dcfce7', '#166534'], borderline: ['#fef3c7', '#92400e'], risky: ['#fee2e2', '#991b1b'] };
+const LABEL_TINT: Record<string, [string, string]> = { safe: [tbg('#dcfce7'), tfg('#166534')], borderline: [tbg('#fef3c7'), tfg('#92400e')], risky: [tbg('#fee2e2'), tfg('#991b1b')] };
 const fmt = (x: number) => (Math.round(x * 10) / 10).toFixed(1);
 
 function AdmissionCard({ adm, go }: { adm: any; go: (s: string, p?: any) => void }) {
@@ -223,7 +224,7 @@ function AdmissionCard({ adm, go }: { adm: any; go: (s: string, p?: any) => void
           const tint = LABEL_TINT[t.label] || null;
           const above = t.to_target != null && t.to_target >= 0;
           return (
-            <View key={k} style={{ paddingTop: 10, marginTop: i ? 8 : 0, borderTopWidth: i ? 1 : 0, borderTopColor: '#f1f5f9' }}>
+            <View key={k} style={{ paddingTop: 10, marginTop: i ? 8 : 0, borderTopWidth: i ? 1 : 0, borderTopColor: tbd('#f1f5f9') }}>
               <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                 <Text style={{ flex: 1, color: C.muted, fontSize: 12.5 }} numberOfLines={1}>{t.head} · {t.abbreviation || t.university} {t.course}</Text>
                 {tint ? <View style={{ backgroundColor: tint[0], borderRadius: 999, paddingHorizontal: 8, paddingVertical: 2 }}>
@@ -242,7 +243,7 @@ function AdmissionCard({ adm, go }: { adm: any; go: (s: string, p?: any) => void
                       {mv.d >= 0 ? '▲' : '▼'} {fmt(Math.abs(mv.d))}</Text> : null}
                   </View>
                   {t.progress != null ? (
-                    <View style={{ height: 8, borderRadius: 4, backgroundColor: '#eef2f7', marginTop: 6, overflow: 'hidden' }}>
+                    <View style={{ height: 8, borderRadius: 4, backgroundColor: tbg('#eef2f7'), marginTop: 6, overflow: 'hidden' }}>
                       <View style={{ width: `${Math.min(100, t.progress)}%`, height: 8, borderRadius: 4, backgroundColor: above ? C.good : C.brand }} />
                     </View>
                   ) : null}
@@ -330,11 +331,11 @@ function NowCard({ data, lessons, local, online, go }:
       <View style={{ position: 'absolute', right: -60, top: -60, width: 200, height: 200, borderRadius: 100, borderWidth: 28, borderColor: 'rgba(255,255,255,0.07)' }} />
       <View style={{ flexDirection: 'row', alignItems: 'center' }}>
         {icon === 'dot'
-          ? <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: '#4ade80', marginRight: 7 }} />
+          ? <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: tbg('#4ade80'), marginRight: 7 }} />
           : <Icon name={icon} size={15} color="#fff" style={{ marginRight: 6, opacity: 0.85 }} />}
         <Text style={{ color: 'rgba(255,255,255,0.85)', fontFamily: F.semi, fontSize: 11.5, letterSpacing: 0.6, flexShrink: 1 }} numberOfLines={1}>{label.toUpperCase()}</Text>
       </View>
-      <Text style={{ color: '#fff', fontFamily: F.head, fontSize: 21, marginTop: 8 }} numberOfLines={2}>{title}</Text>
+      <Text style={{ color: tfg('#fff'), fontFamily: F.head, fontSize: 21, marginTop: 8 }} numberOfLines={2}>{title}</Text>
       {sub ? <Text style={{ color: 'rgba(255,255,255,0.85)', fontSize: 13.5, marginTop: 3 }} numberOfLines={2}>{sub}</Text> : null}
       {progress ? (
         <>
@@ -350,7 +351,7 @@ function NowCard({ data, lessons, local, online, go }:
         {mini.map(([v, l], i) => (
           <Pressable key={i} disabled={i !== 1 || !mock} onPress={() => go('Exams')}
             style={{ flex: 1, backgroundColor: 'rgba(255,255,255,0.12)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.18)', borderRadius: 14, paddingVertical: 9, paddingHorizontal: 11 }}>
-            <Text style={{ color: '#fff', fontFamily: F.head, fontSize: 18 }}>{v}</Text>
+            <Text style={{ color: tfg('#fff'), fontFamily: F.head, fontSize: 18 }}>{v}</Text>
             <Text style={{ color: 'rgba(255,255,255,0.8)', fontSize: 11.5 }} numberOfLines={1}>{l}</Text>
           </Pressable>
         ))}
@@ -360,10 +361,10 @@ function NowCard({ data, lessons, local, online, go }:
           {buttons.slice(0, 2).map((b) => (
             <Pressable key={b.text} onPress={b.go} accessibilityRole="button" accessibilityLabel={b.text}
               style={({ pressed }) => [{ flex: 1, minHeight: 46, borderRadius: 14, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', paddingHorizontal: 8 },
-                b.primary ? { backgroundColor: '#fff' } : { backgroundColor: 'rgba(255,255,255,0.14)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.25)' },
+                b.primary ? { backgroundColor: tbg('#fff') } : { backgroundColor: 'rgba(255,255,255,0.14)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.25)' },
                 pressed && { opacity: 0.8 }]}>
-              <Icon name={b.icon} size={18} color={b.primary ? '#3730a3' : '#fff'} />
-              <Text style={{ color: b.primary ? '#3730a3' : '#fff', fontFamily: F.bold, fontSize: 14.5, marginLeft: 7 }} numberOfLines={1}>{b.text}</Text>
+              <Icon name={b.icon} size={18} color={tfg(b.primary ? '#3730a3' : '#fff')} />
+              <Text style={{ color: tfg(b.primary ? '#3730a3' : '#fff'), fontFamily: F.bold, fontSize: 14.5, marginLeft: 7 }} numberOfLines={1}>{b.text}</Text>
             </Pressable>
           ))}
         </View>

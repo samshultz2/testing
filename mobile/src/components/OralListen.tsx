@@ -6,6 +6,7 @@ import React, { useEffect, useState } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
 import { speech } from '../offline/speech';
 import { C, F, Icon, Text } from '../ui';
+import { tbg, tfg } from '../theme';
 
 type Part = { text: string; strong?: boolean };
 
@@ -99,10 +100,10 @@ export default function OralListen({ kind, html, options }:
       accessibilityLabel={on === id ? 'Stop' : `Listen: ${label}`}
       style={({ pressed }) => [{
         flexDirection: 'row', alignItems: 'center', borderRadius: 999, paddingHorizontal: 12, height: 34, marginRight: 8,
-        backgroundColor: on === id ? C.brand : main ? C.soft : '#f1f5f9',
+        backgroundColor: tbg(on === id ? C.brand : main ? C.soft : '#f1f5f9'),
       }, pressed && { opacity: 0.7 }]}>
-      <Icon name={on === id ? 'stop' : 'volume-high'} size={15} color={on === id ? '#fff' : C.brandDark} />
-      <Text style={{ marginLeft: 6, color: on === id ? '#fff' : C.brandDark, fontFamily: F.semi, fontSize: 13 }} numberOfLines={1}>{label}</Text>
+      <Icon name={on === id ? 'stop' : 'volume-high'} size={15} color={tfg(on === id ? '#fff' : C.brandDark)} />
+      <Text style={{ marginLeft: 6, color: tfg(on === id ? '#fff' : C.brandDark), fontFamily: F.semi, fontSize: 13 }} numberOfLines={1}>{label}</Text>
     </Pressable>
   );
   return (

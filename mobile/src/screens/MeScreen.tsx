@@ -1,11 +1,19 @@
 import React, { useEffect, useState } from 'react';
-import { Alert, Linking, Platform, View } from 'react-native';
+import { Alert, DevSettings, Linking, Platform, View } from 'react-native';
+import * as Updates from 'expo-updates';
 import { useAuth } from '../auth';
 import { hasPin } from '../offline/lock';
 import { registerPush, setPushOff, setUpdatesOn, testNotifications, updatesOn } from '../updates';
 import { PinSettingsCard } from './LockScreens';
 import { APP_VERSION } from '../config';
-import { Avatar, C, Group, Hero, HeroChips, HeroText, HeroTitle, PageHead, Row, Screen, Section, Text } from '../ui';
+import { saveThemeChoice, themeChoice, ThemeChoice } from '../theme';
+import { Avatar, C, Group, Hero, HeroChips, HeroText, HeroTitle, PageHead, Row, Screen, Section, Seg, Text } from '../ui';
+
+// The look is set once when the app starts, so a new choice restarts it.
+async function restart() {
+  try { if (Platform.OS === 'web') { (globalThis as any).location?.reload(); return; } await Updates.reloadAsync(); }
+  catch { try { DevSettings.reload(); } catch { Alert.alert('Restart the app', 'Close and reopen the app to see the new look.'); } }
+}
 
 export default function MeScreen({ navigation }: any) {
   const { student, school, signOut, changeSchool } = useAuth();
@@ -32,6 +40,13 @@ export default function MeScreen({ navigation }: any) {
         : [{ text: 'OK' }]);
     } finally { setTesting(false); }
   };
+  const [theme, setTheme] = useState<ThemeChoice>(themeChoice);
+  const pickTheme = async (v: ThemeChoice) => {
+    if (v === theme) return;
+    setTheme(v); await saveThemeChoice(v);
+    if (Platform.OS === 'web') { restart(); return; }
+    Alert.alert('New look', 'The app restarts to switch.', [{ text: 'Later', style: 'cancel' }, { text: 'Restart now', onPress: restart }]);
+  };
   const name = `${student?.first_name || ''} ${student?.surname || ''}`.trim();
   return (
     <Screen top>
@@ -56,6 +71,8 @@ export default function MeScreen({ navigation }: any) {
         <Row icon="stats-chart" tint="indigo" title="Study progress" sub="Scores, streaks and weak topics" onPress={() => navigation.navigate('Progress')} />
         <Row icon="calculator" tint="slate" title="Calculator" sub="The same one as in JAMB" onPress={() => navigation.navigate('Calculator')} />
       </Group>
+      <Section title="Appearance" />
+      <Seg value={theme} onChange={pickTheme} options={[{ value: 'system', label: 'Phone setting' }, { value: 'light', label: 'Light' }, { value: 'dark', label: 'Dark' }]} />
       <Section title="Notifications" />
       <Group>
         <Row icon={news ? 'notifications' : 'notifications-off-outline'} tint="amber" title={`School updates: ${news ? 'on' : 'off'}`}

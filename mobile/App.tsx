@@ -2,7 +2,7 @@ import { AdmissionTargetScreen } from './src/screens/AdmissionScreen';
 import React from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
-import { NavigationContainer, DefaultTheme } from '@react-navigation/native';
+import { NavigationContainer, DefaultTheme, DarkTheme } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -57,11 +57,13 @@ import { rememberRhythm, schedule } from './src/remind';
 import { ChallengeScreen, ChallengesScreen } from './src/screens/ChallengeScreens';
 import { navRef, startUpdates } from './src/updates';
 import { report, setScreen, startProblemReports } from './src/crash';
+import { DARK, tbg, tfg } from './src/theme';
 
 const Stack = createNativeStackNavigator();
 const Tabs = createBottomTabNavigator();
 
-const theme = { ...DefaultTheme, colors: { ...DefaultTheme.colors, primary: C.brand, background: C.bg, card: C.bg, text: C.ink, border: C.line } };
+const BASE = DARK ? DarkTheme : DefaultTheme;
+const theme = { ...BASE, colors: { ...BASE.colors, primary: C.brand, background: C.bg, card: C.bg, text: C.ink, border: C.line } };
 const header = {
   headerStyle: { backgroundColor: C.bg }, headerShadowVisible: false, headerTintColor: C.ink,
   headerTitleStyle: { fontFamily: F.head, fontSize: 19, color: C.ink }, headerBackButtonDisplayMode: 'minimal' as const,
@@ -85,7 +87,7 @@ function MainTabs() {
     <Tabs.Navigator screenOptions={{
       headerShown: false, tabBarActiveTintColor: C.brand, tabBarInactiveTintColor: C.faint, tabBarAllowFontScaling: false,
       tabBarLabelStyle: { fontSize: 11.5, lineHeight: 15, fontFamily: F.semi, marginTop: 2 },
-      tabBarStyle: { backgroundColor: '#fff', borderTopColor: C.line, height: 64 + insets.bottom },
+      tabBarStyle: { backgroundColor: DARK ? C.card : '#fff', borderTopColor: C.line, height: 64 + insets.bottom },
       tabBarItemStyle: { paddingTop: 6 },
       tabBarIconStyle: { width: 56, height: 30 },   // as big as the pill (Android squeezes the icon out of a smaller box)
       sceneStyle: { backgroundColor: C.bg },
@@ -194,14 +196,14 @@ class ErrorBoundary extends React.Component<{ children: React.ReactNode }, { err
     const e = this.state.error;
     if (!e) return this.props.children;
     return (
-      <ScrollView contentContainerStyle={{ flexGrow: 1, justifyContent: 'center', padding: 24, backgroundColor: '#fff' }}>
+      <ScrollView contentContainerStyle={{ flexGrow: 1, justifyContent: 'center', padding: 24, backgroundColor: tbg('#fff') }}>
         <Text style={{ fontSize: 20, fontWeight: '700', color: C.ink, marginBottom: 8 }}>Something went wrong</Text>
         <Text style={{ color: C.muted, marginBottom: 12 }}>The app hit a problem. Tap Try again. If it keeps happening, show this message to your school.</Text>
-        <View style={{ backgroundColor: '#f4f4f4', borderRadius: 8, padding: 12, marginBottom: 16 }}>
-          <Text selectable style={{ fontSize: 12, color: '#444' }}>{String(e?.message || e).slice(0, 600)}</Text>
+        <View style={{ backgroundColor: tbg('#f4f4f4'), borderRadius: 8, padding: 12, marginBottom: 16 }}>
+          <Text selectable style={{ fontSize: 12, color: tfg('#444') }}>{String(e?.message || e).slice(0, 600)}</Text>
         </View>
         <Pressable onPress={() => this.setState({ error: null })} style={{ backgroundColor: C.brand, padding: 14, borderRadius: 10, alignItems: 'center' }}>
-          <Text style={{ color: '#fff', fontWeight: '700' }}>Try again</Text>
+          <Text style={{ color: tfg('#fff'), fontWeight: '700' }}>Try again</Text>
         </Pressable>
       </ScrollView>
     );
@@ -219,7 +221,7 @@ export default function App() {
     <SafeAreaProvider>
       <AuthProvider>
         <NavigationContainer theme={theme} ref={navRef} onReady={() => setScreen(navRef.getCurrentRoute()?.name)} onStateChange={() => setScreen(navRef.getCurrentRoute()?.name)}>
-          <StatusBar style="dark" />
+          <StatusBar style={DARK ? 'light' : 'dark'} />
           <Root />
         </NavigationContainer>
       </AuthProvider>

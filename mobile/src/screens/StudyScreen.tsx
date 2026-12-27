@@ -8,6 +8,7 @@ import {
   Button, C, Card, Empty, ErrorBox, F, Grid, Group, Hero, HeroChips, HeroText, HeroTitle, IconButton, Loading, P, PageHead,
   Pill, Row, Screen, Section, Stats, Text, Tile, TINT, Tint,
 } from '../ui';
+import { tfg } from '../theme';
 
 const abbr = (n: string) => n.replace(/[^A-Za-z ]/g, '').split(' ').filter(Boolean)[0]?.slice(0, 2) || '?';
 const TINTS: Tint[] = ['indigo', 'orange', 'cyan', 'violet', 'green', 'rose', 'amber', 'sky'];
@@ -39,7 +40,7 @@ function Ring({ pct, size = 64, color }: { pct: number; size?: number; color: st
 }
 
 function GoalCard({ g, onPress }: { g: any; onPress: () => void }) {
-  const col = g.met ? '#16a34a' : C.brand;
+  const col = g.met ? tfg('#16a34a') : C.brand;
   return (
     <Card style={{ marginBottom: 12 }}>
       <Row lead={<Ring pct={g.pct} color={col} />} onPress={onPress}
@@ -54,7 +55,7 @@ function WordCard({ w, onTry }: { w: any; onTry: () => void }) {
   const [open, setOpen] = React.useState(false);
   return (
     <Card style={{ marginBottom: 12 }}>
-      <Text style={{ fontSize: 11, fontWeight: '800', letterSpacing: 0.8, color: '#7c3aed' }}>
+      <Text style={{ fontSize: 11, fontWeight: '800', letterSpacing: 0.8, color: tfg('#7c3aed') }}>
         WORD OF THE DAY · {w.kind === 'antonym' ? 'OPPOSITE' : 'SAME MEANING'}</Text>
       <Text style={{ fontSize: 26, fontWeight: '800', color: C.ink, marginTop: 2 }}>{w.word}</Text>
       {w.sentence ? <Text style={{ color: C.slate, fontStyle: 'italic', marginTop: 4 }}>“{w.sentence}”</Text> : null}

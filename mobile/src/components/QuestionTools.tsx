@@ -3,6 +3,7 @@ import { KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, TextInput
 import { api } from '../api';
 import { reportLocal } from '../offline/study';
 import { Button, C, s, Text } from '../ui';
+import { tbg, tfg } from '../theme';
 
 type Props = {
   visible: boolean; onClose: () => void; qid: number; note: string;
@@ -50,7 +51,7 @@ export default function QuestionTools({ visible, onClose, qid, note, reasons, on
     <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined}
         style={{ flex: 1, backgroundColor: 'rgba(0,0,0,.35)', justifyContent: 'flex-end' }}>
-        <View style={{ backgroundColor: '#fff', borderTopLeftRadius: 18, borderTopRightRadius: 18, padding: 16, maxHeight: '85%' }}>
+        <View style={{ backgroundColor: tbg('#fff'), borderTopLeftRadius: 18, borderTopRightRadius: 18, padding: 16, maxHeight: '85%' }}>
           <ScrollView keyboardShouldPersistTaps="handled">
             {local ? null : <>
             <Text style={s.h2}>My note on this question</Text>
@@ -66,7 +67,7 @@ export default function QuestionTools({ visible, onClose, qid, note, reasons, on
                 <Pressable key={k} onPress={() => setReason(k)} style={{
                   paddingHorizontal: 12, paddingVertical: 8, borderRadius: 999,
                   backgroundColor: reason === k ? C.brand : C.soft }}>
-                  <Text style={{ color: reason === k ? '#fff' : C.brandDark, fontWeight: '600' }}>{label}</Text>
+                  <Text style={{ color: tfg(reason === k ? '#fff' : C.brandDark), fontWeight: '600' }}>{label}</Text>
                 </Pressable>
               ))}
             </View>

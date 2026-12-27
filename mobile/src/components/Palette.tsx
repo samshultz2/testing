@@ -1,6 +1,7 @@
 import React from 'react';
 import { Modal, Pressable, ScrollView, View } from 'react-native';
 import { Button, C, Text } from '../ui';
+import { tbg, tfg } from '../theme';
 
 /** Grid of question numbers: answered ones filled, the current one outlined. */
 export default function Palette({ visible, count, current, answered, onPick, onClose, title }:
@@ -9,7 +10,7 @@ export default function Palette({ visible, count, current, answered, onPick, onC
   return (
     <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
       <View style={{ flex: 1, backgroundColor: 'rgba(0,0,0,.35)', justifyContent: 'flex-end' }}>
-        <View style={{ backgroundColor: '#fff', borderTopLeftRadius: 18, borderTopRightRadius: 18, padding: 16, maxHeight: '75%' }}>
+        <View style={{ backgroundColor: tbg('#fff'), borderTopLeftRadius: 18, borderTopRightRadius: 18, padding: 16, maxHeight: '75%' }}>
           <Text style={{ fontSize: 16, fontWeight: '700', marginBottom: 10 }}>{title || 'Questions'}</Text>
           <ScrollView contentContainerStyle={{ flexDirection: 'row', flexWrap: 'wrap' }}>
             {Array.from({ length: count }, (_, i) => {
@@ -17,10 +18,10 @@ export default function Palette({ visible, count, current, answered, onPick, onC
               return (
                 <Pressable key={i} onPress={() => { onPick(i); onClose(); }} style={{
                   width: 46, height: 46, margin: 4, borderRadius: 10, alignItems: 'center', justifyContent: 'center',
-                  backgroundColor: done ? C.brand : '#fff', borderWidth: i === current ? 3 : 1,
+                  backgroundColor: tbg(done ? C.brand : '#fff'), borderWidth: i === current ? 3 : 1,
                   borderColor: i === current ? C.warn : done ? C.brand : C.line,
                 }}>
-                  <Text style={{ color: done ? '#fff' : C.ink, fontWeight: '700' }}>{i + 1}</Text>
+                  <Text style={{ color: tfg(done ? '#fff' : C.ink), fontWeight: '700' }}>{i + 1}</Text>
                 </Pressable>
               );
             })}

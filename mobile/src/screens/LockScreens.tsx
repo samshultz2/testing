@@ -3,13 +3,14 @@ import { Alert, Image, View } from 'react-native';
 import { useAuth, OFFLINE_DAYS } from '../auth';
 import { bioOn, bioReady, bioUnlock, checkPin, clearPin, goodPin, setBio, setPin } from '../offline/lock';
 import { Button, C, Card, ErrorBox, F, Field, Hero, HeroText, HeroTitle, IconBox, Screen, Text } from '../ui';
+import { tbg } from '../theme';
 
 function SchoolHead() {
   const { school, student } = useAuth();
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 22, marginTop: 4 }}>
       {school?.logo_url ? (
-        <Image source={{ uri: school.logo_url }} style={{ width: 52, height: 52, borderRadius: 14, backgroundColor: '#fff', marginRight: 12 }} resizeMode="contain" />
+        <Image source={{ uri: school.logo_url }} style={{ width: 52, height: 52, borderRadius: 14, backgroundColor: tbg('#fff'), marginRight: 12 }} resizeMode="contain" />
       ) : <View style={{ marginRight: 12 }}><IconBox name="school" tint="slate" size={52} /></View>}
       <View style={{ flex: 1 }}>
         <Text style={{ fontFamily: F.head, fontSize: 19, color: C.ink }} numberOfLines={2}>{school?.name || 'Your school'}</Text>

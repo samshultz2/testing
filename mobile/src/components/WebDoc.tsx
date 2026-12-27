@@ -2,6 +2,7 @@ import React, { forwardRef, useImperativeHandle, useMemo, useRef, useState } fro
 import { View } from 'react-native';
 import { WebView } from 'react-native-webview';
 import { shellHtml } from './shell';
+import { DARK } from '../theme';
 import ZoomPicture from './ZoomPicture';
 import { isOnline } from '../offline/net';
 import { localMath } from '../offline/maths';
@@ -18,7 +19,7 @@ const WebDoc = forwardRef<WebDocHandle, Props>(({ base, dollars = false, body = 
   const html = useMemo(() => shellHtml(base, dollars, body, lm), [base, dollars, body, lm]);
   useImperativeHandle(ref, () => ({ run: (js: string) => wv.current?.injectJavaScript(js + ';true;') }), []);
   return (
-    <View style={{ flex: 1, backgroundColor: '#fff' }}>
+    <View style={{ flex: 1, backgroundColor: DARK ? '#0b1220' : '#fff' }}>
       <WebView ref={wv} originWhitelist={['*']} source={{ html, baseUrl: base + '/' }}
         javaScriptEnabled domStorageEnabled={false} setSupportMultipleWindows={false}
         allowsLinkPreview={false} textInteractionEnabled={selectable}

@@ -8,6 +8,7 @@ import QuestionView from '../components/QuestionView';
 import { useLoad } from '../useLoad';
 import { Chips } from './StudyMoreScreens';
 import { Button, C, Card, Empty, ErrorBox, Field, Hero, HeroChips, HeroText, HeroTitle, Loading, P, Pill, Row, Screen, Section, Text } from '../ui';
+import { tbg } from '../theme';
 
 const STATUS: Record<string, [string, any]> = {
   your_turn: ['Your turn', 'amber'], waiting: ['Waiting for them', 'slate'], done: ['Finished', 'indigo'],
@@ -179,7 +180,7 @@ export function ChallengeScreen({ route, navigation }: any) {
   }
 
   const header = reviewing ? (
-    <View style={{ padding: 12, backgroundColor: c.result === 'win' ? '#ecfdf5' : C.soft }}>
+    <View style={{ padding: 12, backgroundColor: tbg(c.result === 'win' ? '#ecfdf5' : C.soft) }}>
       <Text style={{ textAlign: 'center', fontWeight: '800', fontSize: 16, color: C.ink }}>
         {c.status === 'done' ? (c.result === 'win' ? '🏆 You won!' : c.result === 'lose' ? `${c.friend} won this one` : "It's a draw")
           : `You got ${c.my_score} of ${c.questions}`}
@@ -191,13 +192,13 @@ export function ChallengeScreen({ route, navigation }: any) {
   ) : null;
 
   return (
-    <View style={{ flex: 1, backgroundColor: '#fff' }}>
+    <View style={{ flex: 1, backgroundColor: tbg('#fff') }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', padding: 10, borderBottomWidth: 1, borderBottomColor: C.line }}>
         <Text style={{ flex: 1, fontWeight: '700', color: C.ink }} numberOfLines={1}>vs {c.friend} · {i + 1}/{items.length}</Text>
         {!reviewing ? <Text style={{ color: C.brandDark, fontWeight: '700' }}>{Object.keys(picks).length} answered</Text> : null}
       </View>
       {header}
-      {err ? <Text style={{ backgroundColor: '#fff6f5', color: C.bad, padding: 8 }} onPress={() => setErr('')}>{err}</Text> : null}
+      {err ? <Text style={{ backgroundColor: tbg('#fff6f5'), color: C.bad, padding: 8 }} onPress={() => setErr('')}>{err}</Text> : null}
       <QuestionView base={baseUrl} q={view} onPick={(k) => { if (!reviewing) setPicks((p) => ({ ...p, [q.id]: k })); }} />
       <View style={{ flexDirection: 'row', padding: 10, gap: 8, borderTopWidth: 1, borderTopColor: C.line }}>
         <Button title="" label="Back" icon="chevron-back" kind="ghost" onPress={() => setI(Math.max(0, i - 1))} disabled={i === 0} style={{ width: 52 }} />
