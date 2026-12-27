@@ -366,3 +366,31 @@ def test_staff_app_sees_examples_and_approves(app, client, calc):
             assert qv.template_for(qid) is None
     finally:
         next(gen, None)
+
+
+def test_approval_page_has_20_per_page(app, auth_client, calc):
+    """45 waiting templates: pages of 20, 20 and 5, on the website and in the app data."""
+    _c, sids, _stid, qid = calc
+    with app.app_context():
+        base = db.session.get(QuestionTemplate, QuestionTemplate.query.filter_by(question_id=qid).first().id)
+        made = []
+        for i in range(44):
+            q = MockJAMBQuestion(subject_id=sids[2], question_text=TEXT + ' (%d)' % i, option_a='2', option_b='4',
+                                 option_c='6', option_d='8', correct_option='B', marks=1, exam_body='JAMB')
+            db.session.add(q); db.session.flush()
+            db.session.add(QuestionTemplate(question_id=q.id, subject_id=sids[2], data=base.data, source='auto', status='pending'))
+            made.append(q.id)
+        base.status = 'pending'
+        db.session.commit()
+    try:
+        p1 = auth_client.get('/mock-jamb/study/variants?subject_id=%d&show=pending' % sids[2]).get_data(as_text=True)
+        assert p1.count('name="question_id"') == 20 and 'Page 1 of 3' in p1 and '1–20 of 45' in p1
+        p3 = auth_client.get('/mock-jamb/study/variants?subject_id=%d&show=pending&page=3' % sids[2]).get_data(as_text=True)
+        assert p3.count('name="question_id"') == 5 and 'Page 3 of 3' in p3
+        big = auth_client.get('/mock-jamb/study/variants?subject_id=%d&show=pending&page=99' % sids[2]).get_data(as_text=True)
+        assert 'Page 3 of 3' in big                                   # past the end: the last page
+    finally:
+        with app.app_context():
+            QuestionTemplate.query.filter(QuestionTemplate.question_id.in_(made)).delete(synchronize_session=False)
+            MockJAMBQuestion.query.filter(MockJAMBQuestion.id.in_(made)).delete(synchronize_session=False)
+            db.session.commit()

@@ -960,7 +960,7 @@ export function StudyVariantsScreen({ route }: any) {
   const { notify, banner } = useNotice();
   const [picked, setPicked] = useState<number[]>([]);
   const [busy, setBusy] = useState('');
-  useEffect(() => { setPicked([]); }, [d?.subject?.id, d?.show]);
+  useEffect(() => { setPicked([]); }, [d?.subject?.id, d?.show, d?.page]);
   const BASE = '/mock-jamb/study/variants';
   const approve = async (all: boolean) => {
     const n = all ? (d.counts?.pending || 0) : picked.length;
@@ -968,7 +968,7 @@ export function StudyVariantsScreen({ route }: any) {
     if (!(await confirm(all ? `Approve all ${n} waiting in ${d.subject?.name}?` : `Approve ${n} question${n === 1 ? '' : 's'}?`,
       'Students who have seen these questions will get them with new numbers.', 'Approve'))) return;
     setBusy(all ? 'all' : 'ticked');
-    const r = await act(BASE + '/approve', all ? { subject_id: d.subject.id, all: '1', show: d.show || '' } : { subject_id: d.subject.id, question_id: picked, show: d.show || '' });
+    const r = await act(BASE + '/approve', all ? { subject_id: d.subject.id, all: '1', show: d.show || '' } : { subject_id: d.subject.id, question_id: picked, show: d.show || '', page: d.page || 1 });
     setBusy('');
     if (!r.ok) return notify('error', r.error);
     notify('success', `${n} approved.`);
@@ -1006,9 +1006,14 @@ export function StudyVariantsScreen({ route }: any) {
         <>
           <Head title="New numbers" sub="Approve before students see a question with fresh numbers" />
           {banner}
-          <Select value={d.subject?.id ?? ''} options={(d.subjects || []).map((x: any) => ({ value: x.id, label: x.name }))} onChange={(v) => p.go({ subject_id: v })} />
-          <Seg value={d.show || ''} onChange={(v) => p.go({ show: v })} options={[{ value: 'pending', label: `Waiting ${c.pending || 0}` }, { value: 'ok', label: `Approved ${c.ok || 0}` }, { value: 'off', label: `Off ${c.off || 0}` }, { value: '', label: 'All' }]} />
+          <Select value={d.subject?.id ?? ''} options={(d.subjects || []).map((x: any) => ({ value: x.id, label: x.name }))} onChange={(v) => p.go({ subject_id: v, page: 1 })} />
+          <Seg value={d.show || ''} onChange={(v) => p.go({ show: v, page: 1 })} options={[{ value: 'pending', label: `Waiting ${c.pending || 0}` }, { value: 'ok', label: `Approved ${c.ok || 0}` }, { value: 'off', label: `Off ${c.off || 0}` }, { value: '', label: 'All' }]} />
           {d.show === 'pending' && rows.length ? <Text style={{ color: C.slate, marginBottom: 8, lineHeight: 19 }}>Each card is the question with new numbers. Check the green answer is right, then tap the card to tick it. Switch off any that look wrong.</Text> : null}
+          {d.show === 'pending' && rows.length ? (
+            <Pressable onPress={() => setPicked(picked.length === rows.length ? [] : rows.map((r: any) => r.row.question_id))} style={{ alignSelf: 'flex-start', marginBottom: 8 }}>
+              <Text style={{ color: C.brand, fontWeight: '700' }}>{picked.length === rows.length ? 'Untick all on this page' : `Tick all ${rows.length} on this page`}</Text>
+            </Pressable>
+          ) : null}
           {canDrawMaths() ? (
             rows.length ? <MathList items={items} select={d.show === 'pending'} onTap={tap} /> : null
           ) : items.map((it: any) => (
@@ -1027,6 +1032,13 @@ export function StudyVariantsScreen({ route }: any) {
                 : <Button title="Switch on" kind="soft" busy={busy === 'q' + r.row.question_id} onPress={() => turn(r.row.question_id, 'on')} style={{ minHeight: 34 }} />}
             </View>
           ) : null)}
+          {d.pages > 1 ? (
+            <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginVertical: 10 }}>
+              <Button title="Previous" kind="ghost" disabled={d.page <= 1} onPress={() => p.go({ page: d.page - 1 })} />
+              <Text style={{ color: C.muted, fontSize: 13 }}>Page {d.page} of {d.pages} · {d.total}</Text>
+              <Button title="Next" kind="ghost" disabled={d.page >= d.pages} onPress={() => p.go({ page: d.page + 1 })} />
+            </View>
+          ) : null}
           {!rows.length ? <Blank icon="shuffle-outline" title={d.show === 'pending' ? 'Nothing waiting' : 'No questions here'}
             text={d.show === 'pending' ? 'Every question with new numbers in this subject is checked.' : 'Change the filter or subject.'} /> : null}
         </>

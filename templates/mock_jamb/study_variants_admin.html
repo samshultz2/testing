@@ -42,11 +42,12 @@
   {% endfor %}
 </div>
 <form method="post" action="{{ url_for('mock_jamb.study_variants_approve') }}" class="qv-card">
-  <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="subject_id" value="{{ subject.id }}"><input type="hidden" name="show" value="{{ show }}">
+  <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="subject_id" value="{{ subject.id }}"><input type="hidden" name="show" value="{{ show }}"><input type="hidden" name="page" value="{{ page }}">
   {% if counts.get('pending') %}
   <p style="margin-top:0">For each waiting question, check the example: it reads sensibly, the <b>bold</b> option is the right answer, and the other options are answers from real mistakes. Tick the ones that are right.</p>
   <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.4rem">
     <button class="btn btn-sm btn-primary" name="all" value="0"><i class="fas fa-check"></i> Approve ticked</button>
+    <button type="button" class="btn btn-sm btn-secondary" onclick="this.form.querySelectorAll('input[name=question_id]').forEach(function(c){c.checked=true})">Tick all on this page</button>
     <button class="btn btn-sm btn-secondary" name="all" value="1" data-confirm="Approve every waiting question in {{ subject.name }}? Only do this once you have checked their examples.">Approve all {{ counts.pending }} waiting</button>
   </div>
   {% endif %}
@@ -66,6 +67,13 @@
   {% else %}
   <p>No templates {{ 'here' if show else 'yet. Press the button above to look through ' ~ subject.name ~ "'s calculation questions" }}.</p>
   {% endfor %}
+  {% if pages > 1 %}
+  <nav class="qv-pager" aria-label="Pages" style="display:flex;align-items:center;gap:.5rem;justify-content:space-between;margin-top:.8rem;flex-wrap:wrap">
+    {% if page > 1 %}<a class="btn btn-sm btn-secondary" href="{{ url_for('mock_jamb.study_variants_admin', subject_id=subject.id, show=show, page=page - 1) }}"><i class="fas fa-chevron-left"></i> Previous</a>{% else %}<span></span>{% endif %}
+    <small>Page {{ page }} of {{ pages }} · {{ (page - 1) * per + 1 }}–{{ [page * per, total]|min }} of {{ total }}</small>
+    {% if page < pages %}<a class="btn btn-sm btn-secondary" href="{{ url_for('mock_jamb.study_variants_admin', subject_id=subject.id, show=show, page=page + 1) }}">Next <i class="fas fa-chevron-right"></i></a>{% else %}<span></span>{% endif %}
+  </nav>
+  {% endif %}
 </form>
 {% else %}
 <div class="qv-card"><p>No calculation subjects with study questions yet.</p></div>

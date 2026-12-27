@@ -7471,9 +7471,11 @@ def study_variants_admin():
     sid = request.args.get('subject_id', type=int) or (subs[0].id if subs else None)
     subject = db.session.get(Subject, sid) if sid else None
     show = request.args.get('show') if request.args.get('show') in ('pending', 'ok', 'off') else ''
-    rows = qv.subject_rows(sid) if subject else []
-    if show:
-        rows = [r for r in rows if r['row'].status == show]
+    per = qv.PER_PAGE
+    total = qv.subject_total(sid, show or None) if subject else 0
+    pages = max(1, -(-total // per))
+    page = min(max(request.args.get('page', 1, type=int) or 1, 1), pages)
+    rows = qv.subject_rows(sid, status=show or None, page=page, per=per) if subject else []
     from utils.mathtext import question_html
     for r in rows:
         if r['sample']:
@@ -7481,6 +7483,7 @@ def study_variants_admin():
             r['sample_opts'] = [(L, question_html(t)) for L, t in r['sample']['options']]
     return render_template('mock_jamb/study_variants_admin.html', subjects=subs, subject=subject, rows=rows, show=show,
                            counts=qv.counts(sid) if subject else {}, index_url=url_for('mock_jamb.index'),
+                           page=page, pages=pages, per=per, total=total,
                            report=(request.args.get('report') or ''))
 
 
@@ -7519,7 +7522,8 @@ def study_variants_approve():
         n = qv.approve(ids if ids else None, subject_id=sid)
         flash('%d question%s approved: students who have seen them now get new numbers.' % (n, '' if n == 1 else 's'),
               'success')
-    return redirect(url_for('mock_jamb.study_variants_admin', subject_id=sid, show=request.form.get('show') or ''))
+    return redirect(url_for('mock_jamb.study_variants_admin', subject_id=sid, show=request.form.get('show') or '',
+                            page=request.form.get('page', type=int) or 1))
 
 
 @mock_jamb_bp.route('/study/variants/<int:question_id>', methods=['GET', 'POST'])

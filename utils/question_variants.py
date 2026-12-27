@@ -967,6 +967,15 @@ def build_subject(subject, apply=False, limit=None):
     return res
 
 
+def subject_total(subject_id, status=None):
+    from models import QuestionTemplate
+    ensure_table()
+    q = QuestionTemplate.query.filter_by(subject_id=subject_id)
+    if status:
+        q = q.filter(QuestionTemplate.status == status)
+    return q.count()
+
+
 def counts(subject_id):
     from models import db, QuestionTemplate
     ensure_table()
@@ -1079,12 +1088,20 @@ def parts(tpl):
     return {'formula': tpl.get('formula_tex', ''), 'givens': '\n'.join(lines), 'find': tpl.get('find_tex', '')}
 
 
-def subject_rows(subject_id, limit=300):
-    """Templates of one subject for the staff page: [{row, question, sample}]."""
+PER_PAGE = 20
+
+
+def subject_rows(subject_id, limit=300, status=None, page=None, per=PER_PAGE):
+    """Templates of one subject for the staff page: [{row, question, sample}].
+    With page (1-based): that page of ``per`` rows; the total is in
+    subject_total()."""
     from models import QuestionTemplate, MockJAMBQuestion as Q
     ensure_table()
-    rows = (QuestionTemplate.query.filter_by(subject_id=subject_id)
-            .order_by(QuestionTemplate.id.desc()).limit(limit).all())
+    q = QuestionTemplate.query.filter_by(subject_id=subject_id)
+    if status:
+        q = q.filter(QuestionTemplate.status == status)
+    q = q.order_by(QuestionTemplate.id.desc())
+    rows = (q.offset((page - 1) * per).limit(per) if page else q.limit(limit)).all()
     qs = {q.id: q for q in Q.query.filter(Q.id.in_([r.question_id for r in rows] or [-1])).all()}
     out = []
     for r in rows:
