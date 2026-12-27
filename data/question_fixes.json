@@ -268204,5 +268204,61 @@
 "format_only": true,
 "was": "197494b3520d30a2",
 "new": "[b]Formula (Longitude and time):[/b] \\(\\text{Time difference} = \\frac{\\text{longitude difference}}{15^\\circ} \\text{ hours}\\)[br][b]Given:[/b][ul][*]\\(\\text{place} = 45^\\circ\\text{W}\\)[*]\\(\\text{Accra} = 0^\\circ\\)[/ul][b]Find:[/b] the answer[br][b]Solution:[/b][br]Hours:[br]\\(\\frac{45}{15} = 3\\text{ h}\\)[br]Accra is east of 45°W, so add:[br]\\(12:00 + 3:00 = 3.00\\text{ p.m.}\\)[br][b]Answer:[/b] 3pm[br][b]Watch out:[/b] Accra is ahead of a western place."
+},
+{
+"fp": "d90abd07599c83c9",
+"field": "flag",
+"new": "wrong_answer",
+"note": "Bank check: The figures in the table do not give any of the options. Raw materials consumed = 32,160 + 145,000 + 7,000 carriage inwards - 29,640 = 154,520 (147,520 without carriage). Check the figures against the original paper and the answer key.",
+"ofp": "c2cf032eb3581522"
+},
+{
+"fp": "1d78ec58028373ad",
+"field": "flag",
+"new": "wrong_answer",
+"note": "Bank check: The figures in the table do not give any of the options. Raw materials consumed = 32,160 + 145,000 + 7,000 carriage inwards - 29,640 = 154,520 (147,520 without carriage). Check the figures against the original paper and the answer key.",
+"ofp": "c2cf032eb3581522"
+},
+{
+"fp": "a71273b52caf0ae0",
+"field": "flag",
+"new": "wrong_answer",
+"note": "Bank check: The question has no stem saying what to calculate, and from the table no option can be worked out (prime cost comes to about 219,020). Add the missing question and check the figures and key against the original paper.",
+"ofp": "390cf9b87f368de7"
+},
+{
+"fp": "ad91b4d041413e92",
+"field": "flag",
+"new": "wrong_answer",
+"note": "Bank check: The question has no stem saying what to calculate, and from the table no option can be worked out (prime cost comes to about 219,020). Add the missing question and check the figures and key against the original paper.",
+"ofp": "390cf9b87f368de7"
+},
+{
+"fp": "23f742fcc94615b5",
+"field": "flag",
+"new": "wrong_answer",
+"note": "Bank check: The table does not give any option. Department A: sales 3,000 - (opening stock 100 + purchases 1,500) = 1,400 gross profit, and wages and salaries are not split between the departments. Closing stock or other figures seem to be missing; check against the original paper.",
+"ofp": "fa36f98a5da7ddfd"
+},
+{
+"fp": "2e1d74ec89708270",
+"field": "flag",
+"new": "wrong_answer",
+"note": "Bank check: The table does not give any option. Department A: sales 3,000 - (opening stock 100 + purchases 1,500) = 1,400 gross profit, and wages and salaries are not split between the departments. Closing stock or other figures seem to be missing; check against the original paper.",
+"ofp": "fa36f98a5da7ddfd"
+},
+{
+"fp": "6ddca5803f9b1949",
+"field": "flag",
+"new": "wrong_answer",
+"note": "Bank check: The table belongs to another question. Its figures are in hundreds and thousands (cost of goods sold comes to 1,600 for A and 2,800 for B), but the options are 25,000 to 75,000. Find the question's own table in the original paper.",
+"ofp": "bc0cbaa9c1c8b92f"
+},
+{
+"fp": "ae59ae38acc5e194",
+"field": "flag",
+"new": "wrong_answer",
+"note": "Bank check: The table belongs to another question. Its figures are in hundreds and thousands (cost of goods sold comes to 1,600 for A and 2,800 for B), but the options are 25,000 to 75,000. Find the question's own table in the original paper.",
+"ofp": "bc0cbaa9c1c8b92f"
 }
 ]

@@ -113,7 +113,7 @@
         <div class="qr-reasons">{% for label, n in g.reasons.items() %}<span>{{ label }}{% if n > 1 %} ×{{ n }}{% endif %}</span>{% endfor %}</div>
         <div class="qr-notes">
           {% for r in g.reports %}{% set st = students.get(r.student_id) %}
-          <div class="qr-note"><small>{{ st.full_name if st else 'AI answer check' }} · {{ r.created_at.strftime('%d %b, %H:%M') if r.created_at }}</small>{{ r.note or r.reason_label }}</div>
+          <div class="qr-note">{% set bank = not st and (r.note or '').startswith('Bank check: ') %}<small>{{ st.full_name if st else ('Question bank check' if bank else 'AI answer check') }} · {{ r.created_at.strftime('%d %b, %H:%M') if r.created_at }}</small>{{ (r.note[12:] if bank else r.note) or r.reason_label }}</div>
           {% endfor %}
         </div>
         {% if can_edit %}

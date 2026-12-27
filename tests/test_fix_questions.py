@@ -92,6 +92,11 @@ def test_fix_file_is_valid():
             assert set(fx) <= {'fp', 'field', 'ofp', 'png'} and len(fx['fp']) == 16
             assert fq.figure_bytes(fx) and len(fx['png']) < 200_000, fx['fp']
             continue
+        if fx['field'] == fq.FLAG:        # a report for staff: a known reason and a note
+            assert set(fx) <= {'fp', 'field', 'new', 'note', 'ofp'} and len(fx['fp']) == 16
+            from models import QuestionReport
+            assert fx['new'] in dict(QuestionReport.REASONS) and 10 < len(fx['note']) <= 500
+            continue
         assert set(fx) <= {'fp', 'field', 'old', 'new', 'exact', 'set', 'on', 'ofp', 'was', 'format_only'} and len(fx['fp']) == 16
         assert 'was' not in fx or len(fx['was']) == 16
         assert 'ofp' not in fx or len(fx['ofp']) == 16
@@ -298,6 +303,27 @@ def test_reported_question_is_corrected_and_its_reports_closed(app, chem):
         assert fq.apply_fixes(fixes, write=True, log=lambda *_: None, subject_ids=[sid]) == 0
         QuestionReport.query.filter(QuestionReport.question_id.in_([q1, q2])).delete(synchronize_session=False)
         db.session.commit()
+
+
+def test_flag_opens_one_report_for_staff(app, chem):
+    """A "flag" entry reports the question once; after staff dismiss it, it stays dismissed."""
+    from models import QuestionReport
+    sid, (q1, q2) = chem
+    with app.app_context():
+        text = db.session.get(MockJAMBQuestion, q2).question_text
+        fq.apply_fixes([], write=True, log=lambda *_: None, subject_ids=[sid])       # the spelling rules first
+        text = db.session.get(MockJAMBQuestion, q2).question_text
+        fixes = [{'fp': fq.fingerprint(text), 'field': 'flag', 'new': 'wrong_answer', 'note': 'The table does not give any of the options.'}]
+        assert fq.apply_fixes(fixes, write=False, log=lambda *_: None, subject_ids=[sid]) == 1
+        assert not QuestionReport.query.filter_by(question_id=q2).count()        # a dry run makes none
+        assert fq.apply_fixes(fixes, write=True, log=lambda *_: None, subject_ids=[sid]) == 1
+        r = QuestionReport.query.filter_by(question_id=q2).one()
+        assert (r.reason, r.status, r.student_id) == ('wrong_answer', 'open', None)
+        assert not QuestionReport.query.filter_by(question_id=q1).count()
+        assert fq.apply_fixes(fixes, write=True, log=lambda *_: None, subject_ids=[sid]) == 0    # once
+        r.status = 'dismissed'; db.session.commit()
+        assert fq.apply_fixes(fixes, write=True, log=lambda *_: None, subject_ids=[sid]) == 0    # not reopened
+        QuestionReport.query.filter_by(question_id=q2).delete(); db.session.commit()
 
 
 def test_a_report_made_after_the_fix_stays_open(app, chem):

@@ -20,6 +20,9 @@ Two kinds of correction:
   "dismissed", with "on": when the entry was written; only reports made
   by then are closed, so a later report on the same question stays open), or sending a question that cannot be answered without its
   missing picture to the Needs images list (field "picture": "needed"), or
+  reporting a question for staff to check by hand (field "flag": the
+  report's reason, e.g. "wrong_answer", with "note": what is wrong; made
+  once, never again after staff fix or dismiss it), or
   taking it off that list because its table or figure is now written in the
   question ("picture": "not_needed"; a drawing this script attached earlier
   is removed). A text fix never loses a picture: any "[img: …]" the old
@@ -66,6 +69,7 @@ OPTION_FIELDS = ('option_a', 'option_b', 'option_c', 'option_d', 'option_e')
 FIELDS = ('question_text',) + OPTION_FIELDS + ('explanation', 'answer_text')   # answer_text: a theory model answer
 ANSWER = 'correct_option'          # a wrong key: changed only while it is still the old letter
 REPORT = 'report'                  # close the question's open reports: 'fixed' | 'dismissed'
+FLAG = 'flag'                      # open a report for staff to check by hand: new = reason, note = what is wrong
 PICTURE = 'picture'                # 'needed': send it to the Needs images list; 'not_needed': take it off
 FIGURE = 'figure'                  # a drawn figure ("png": base64) for a question with no picture
 FILE = 'file'                      # a drawing shown in an explanation or model answer: just saved
@@ -257,7 +261,7 @@ def fix_row(row, fixes_for=(), chemistry=False, rules=True):
             if (new.get(f) or '').strip().upper() == fx['old'].upper():
                 new[f] = fx['new'].upper()
             continue
-        if f in (REPORT, PICTURE, FIGURE):
+        if f in (REPORT, PICTURE, FIGURE, FLAG):
             continue
         if fx.get('was') and fingerprint(new.get(f)) != fx['was']:
             continue                      # the field has changed since the entry was written
@@ -355,9 +359,16 @@ def apply_fixes(fixes, write=False, log=print, subject_ids=None, figure_dir=None
         picture = (not fig and not unneeded and any(fx['field'] == PICTURE and fx['new'] == 'needed' for fx in mine)
                    and not (q.image_url or '').strip()
                    and not (q.needs_image and q.image_required and not q.image_not_needed))
-        if not diff and not close and not picture and not fig and not drop:
+        # a report for staff, made once: not again once they fixed or dismissed it
+        flags = [fx for fx in mine if fx['field'] == FLAG
+                 and not QuestionReport.query.filter_by(question_id=q.id, note=fx['note'][:500]).first()]
+        if not diff and not close and not picture and not fig and not drop and not flags:
             continue
         changed += 1
+        for fx in flags:
+            log('  #%d reported for staff to check: %s' % (q.id, _short(fx['note'])))
+            if write:
+                db.session.add(QuestionReport(question_id=q.id, reason=fx['new'], note=fx['note'][:500]))
         if drop:
             log('  #%d no picture needed: taken off the Needs images list' % q.id)
             if write:
