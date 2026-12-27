@@ -188,7 +188,7 @@ def test_subject_known_by_its_syllabus_and_the_install_is_reported(app, auth_cli
         ids = odd.id, coded.id, maths.id
         assert ready_notes.module_for_subject(odd) is not None
         assert ready_notes.module_for_subject(coded) is not None
-        assert ready_notes.module_for_subject(maths) is None
+        assert ready_notes.module_for_subject(maths).__name__.endswith('further_mathematics')   # not Maths' notes
         ready_notes.reset(); ready_notes.ensure(coded.id)
         lo = TopicNote.query.filter_by(subject_id=coded.id, topic='Living organisms').first()
         assert lo.source == 'ready' and 'Key ideas' not in lo.body
@@ -367,7 +367,8 @@ def test_mathematics_notes_install_but_not_for_further_maths(app):
             assert n and n.source == 'ready' and n.status == 'published'
             assert tn.note_for(sid, 'Sequence and series').body == n.body
             assert TopicNote.query.filter_by(subject_id=sid, source='ready').count() >= 23
-            assert ready_notes.module_for_subject(db.session.get(Subject, fid)) is None
+            fm = ready_notes.module_for_subject(db.session.get(Subject, fid))
+            assert fm is not None and fm.__name__.endswith('further_mathematics')   # its own notes, not Maths'
             assert ready_notes.module_for_subject(Subject(name='Physical and Health Education')) is None
         finally:
             TopicNote.query.filter(TopicNote.subject_id.in_([sid, fid])).delete()
@@ -393,8 +394,39 @@ def test_shortcuts_tab_for_maths_physics_chemistry():
     assert 'Le Chatelier' in shortcuts_for(Subject(name='Chemistry'), 'Chemical equilibria')
     assert '# Expansion of liquids' in shortcuts_for(Subject(name='Physics'), 'Liquids')     # two parts
     assert shortcuts_for(Subject(name='Biology'), 'Genetics') == ''
-    assert shortcuts_for(Subject(name='Further Mathematics'), 'Matrices') == ''
+    assert 'Swap, flip signs' in shortcuts_for(Subject(name='Further Mathematics'), 'Matrices')
+    assert 'Common difference' not in shortcuts_for(Subject(name='Further Mathematics'), 'Matrices')
     assert shortcuts_for(Subject(name='Mathematics'), 'Football') == ''
+
+
+def test_every_further_mathematics_note_is_well_formed():
+    import json as _j
+    from utils.ready_notes import further_mathematics as fm, match
+    from utils import topic_notes as tn, topic_steps as ts
+    coded = [t['name'] for s in _j.load(open('data/jamb_syllabi/further_mathematics.json'))['sections']
+             for t in s['topics']]
+    notes = fm.topics()
+    assert set(notes) == set(coded) == set(fm.KEYWORDS) == set(fm.SHORTCUTS)   # every coded topic
+    for name, body in notes.items():
+        full, easy = tn.split(body)
+        assert full.startswith('## ') and easy, name
+        assert len(full.split()) > 700, name
+        assert '\\(' in full and '**Example:**' in full and '**Answer:**' in full, name
+        assert '$' not in body and body.count('\\(') == body.count('\\)'), name
+        assert body.count('\\[') == body.count('\\]'), name
+        p = ts.parse(body)
+        assert len(p['steps']) >= 3, name
+        assert all(len(s['md'].split()) > 40 for s in p['steps']), name
+        html = str(tn.render(body))
+        assert '<script' not in html, name
+        assert '## ⚡' not in body, name
+    for part, md in fm.SHORTCUTS.items():
+        assert md.strip().startswith('## ⚡') and len(md.split()) > 40, part
+        assert '$' not in md and md.count('\\(') == md.count('\\)'), part
+    assert match('Further Mathematics', 'Partial fractions') == 'Rational Functions'
+    assert match('Further Maths', "Lami's theorem") == 'Statics'
+    assert match('Further Mathematics', 'Projectiles') == 'Dynamics'
+    assert match('Further Mathematics', 'Football') is None
 
 
 def test_every_economics_note_is_well_formed():

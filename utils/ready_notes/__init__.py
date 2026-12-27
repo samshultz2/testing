@@ -35,7 +35,10 @@ SUBJECTS = {'biology': 'biology', 'chemistry': 'chemistry', 'physics': 'physics'
             'agric science': 'agricultural_science', 'agriculture': 'agricultural_science',
             'agric': 'agricultural_science', 'accounting': 'accounting', 'accountancy': 'accounting',
             'book keeping': 'accounting', 'bookkeeping': 'accounting', 'financial accounts': 'accounting',
-            'principles of accounting': 'accounting'}          # normalised subject name -> module
+            'principles of accounting': 'accounting', 'further mathematics': 'further_mathematics',
+            'further maths': 'further_mathematics', 'further math': 'further_mathematics',
+            'mathematics elective': 'further_mathematics', 'elective mathematics': 'further_mathematics',
+            'additional mathematics': 'further_mathematics'}          # normalised subject name -> module
 # how a syllabus code/label must start to be the subject (default: its first 3
 # letters); 'COMP' (Computer Studies) is not 'COMM' (Commerce)
 _CODE = {'commerce': 'comm'}
@@ -83,8 +86,8 @@ def module_for(subject_name):
 
 def _other_subject(compact):
     """Names that look like a notes subject but are not one: Further Maths
-    is its own subject, Physical (and Health) Education is not Physics, and
-    Home Economics is not Economics."""
+    is not Mathematics (it has its own notes, found by name), Physical (and
+    Health) Education is not Physics, and Home Economics is not Economics."""
     return 'further' in compact or 'home' in compact or compact.startswith(('physical', 'phe', 'phed'))
 
 

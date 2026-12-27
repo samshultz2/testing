@@ -2,7 +2,7 @@
 (data/jamb_syllabi/mathematics.json). Maths is written in \\( ... \\) for
 MathJax, and worked examples use the Formula / Given / Solution / Answer
 layout of the bank's explanations. Further Mathematics is a different subject
-and does not get these notes.
+with its own notes (further_mathematics.py).
 """
 from utils.ready_notes import maths_number, maths_algebra, maths_geometry, maths_calcstat
 from utils.ready_notes.compose import compose
