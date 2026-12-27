@@ -1605,7 +1605,7 @@ def test_site_gaps_batch_two_through_the_app(client, school, app):
     """Study area admin, bulk scans, tasks, branches, dashboard widgets, error
     log, share page, per-term assessments and teacher import all answer JSON."""
     h = _hdr(client, 'sapp_admin')
-    pages = ['/mock-jamb/study', '/results/scan-batch', '/results/tasks',
+    pages = ['/mock-jamb/study', '/mock-jamb/study/versions', '/mock-jamb/study/variants', '/results/scan-batch', '/results/tasks',
              '/dashboard/customize', '/share-app', '/settings/term-assessments',
              '/timetable/generator/teachers/import']
     for url in pages:
@@ -1614,6 +1614,11 @@ def test_site_gaps_batch_two_through_the_app(client, school, app):
         if r.status_code == 200:
             j = r.get_json()
             assert j is not None and j.get('ok') is not False, url
+    v = client.get('/api/v1/staff/site/mock-jamb/study/versions', headers=h)
+    assert v.status_code == 200, v.status_code
+    if v.status_code == 200:
+        j = v.get_json()
+        assert 'ai' in j and 'counts' in j and 'rows' in j and j.get('show') == 'pending'
     d = client.get('/api/v1/staff/site/mock-jamb/study', headers=h).get_json()
     for w in d.get('works') or []:
         assert 'class_size' in w and 'finished' in w

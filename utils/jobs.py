@@ -392,3 +392,13 @@ def _handle_variants_ai(job, subject_id=None, ids=None, **_):
     job.message = ('AI: %d tried, %d can get new numbers (waiting for approval)' % (res['tried'], res['made'])
                    + ('. Stopped: %s' % res['stopped'] if res['stopped'] else ''))
     return res
+
+
+@register('ai_versions')
+def _handle_ai_versions(job, subject_id=None, ids=None, **_):
+    """Versions written by AI for questions students have met (waiting for approval)."""
+    from utils import ai_versions
+    res = ai_versions.run_bulk(subject_id, ids or [], job=job)
+    job.message = ('AI: %d questions, %d versions written (waiting for approval), %d refused by the checks' % (
+        res['tried'], res['made'], res['refused']) + ('. Stopped: %s' % res['stopped'] if res['stopped'] else ''))
+    return res

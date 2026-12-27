@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% block title %}Versions written by AI — Mock JAMB - {{ app_name }}{% endblock %}
+{% block breadcrumb %}<a href="{{ index_url }}">Mock JAMB</a> / <a href="{{ url_for('mock_jamb.study_admin') }}">Study area</a> / <a href="{{ url_for('mock_jamb.study_variants_admin') }}">New numbers</a> / <span>Versions written by AI</span>{% endblock %}
+{% block extra_css %}
+<style>
+.av-bar{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin-bottom:1rem}
+.av-bar select{flex:1 1 220px;max-width:320px;border:1px solid var(--border-color);border-radius:12px;padding:.6rem .7rem;background:var(--bg-card);color:var(--text-primary);font:inherit}
+.av-card{background:var(--bg-card);border:1px solid var(--border-color);border-radius:18px;padding:1rem 1.1rem;margin-bottom:1rem}
+.av-card p{margin:.3rem 0;color:var(--text-muted);font-size:.9rem}
+.av-row{padding:.8rem 0;border-top:1px solid var(--border-color)}
+.av-row:first-of-type{border-top:0}
+.av-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:.7rem}
+.av-box{padding:.55rem .7rem;border-radius:12px;background:var(--bg-secondary,#f8fafc)}
+.av-box small{color:var(--text-muted);font-weight:700}
+.av-ok{font-weight:800;color:#047857}
+.av-pill{display:inline-block;font-size:.7rem;font-weight:800;border-radius:999px;padding:.1rem .5rem;margin-left:.35rem;background:#ecfdf5;color:#047857}
+.av-pill.w{background:#fef3c7;color:#92400e}.av-pill.c{background:#fee2e2;color:#b91c1c}.av-pill.o{background:#f3f4f6;color:#6b7280}
+</style>
+{% endblock %}
+{% block content %}
+<div class="av-card">
+  <h2 style="margin:0 0 .3rem">Versions written by AI</h2>
+  <p>A student who has met a question before can get a version of it written by AI: new numbers or a new situation for a calculation, the same point in new words for other questions. Only the question, its options, its answer and its worked solution are sent to the AI.</p>
+  <p>A version is kept only if two separate AI solves, which don't see the marked answer, both pick it, and, for a calculation with a checked formula, the formula gives it too. Then you approve it here; no student gets one before that. With AI help off, nothing is written and students get the formula's new numbers or the question as it is.</p>
+</div>
+<form class="av-bar" method="get">
+  <select name="subject_id" data-av-go aria-label="Subject">
+    {% for s in subjects %}<option value="{{ s.id }}" {{ 'selected' if subject and s.id == subject.id }}>{{ s.name }}</option>{% endfor %}
+  </select>
+  <noscript><button class="btn btn-secondary">Show</button></noscript>
+</form>
+{% if subject %}
+<div class="av-card">
+  <b>{{ subject.name }}</b>: {{ counts.get('ok', 0) }} approved{% if counts.get('pending') %} · <b>{{ counts.pending }} waiting</b>{% endif %}{% if counts.get('check') %} · <b style="color:#b91c1c">{{ counts.check }} need another look</b>{% endif %}{% if counts.get('off') %} · {{ counts.off }} off{% endif %}.
+  {% if not ai.on %}
+    <p>AI help is switched off on the <a href="{{ url_for('mock_jamb.study_variants_admin', subject_id=subject.id) }}">New numbers</a> page, so no versions are written.</p>
+  {% elif not ai.ready %}
+    <p style="color:#b91c1c">{{ ai.why }}</p>
+  {% elif ai.job and ai.job.status in ('queued', 'running') %}
+    <p><i class="fas fa-spinner fa-spin"></i> AI is writing: {{ ai.job.message or 'starting…' }} (refresh to update)</p>
+  {% elif ai.left %}
+    <form method="post" class="av-run" style="margin-top:.5rem" data-confirm="Write versions for {{ ai.left }} question{{ '' if ai.left == 1 else 's' }}? That is about {{ ai.left * ai.calls }} AI calls (uses tokens).">
+      <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="subject_id" value="{{ subject.id }}">
+      <button class="btn btn-primary" name="action" value="write"><i class="fas fa-magic"></i> Write versions for {{ ai.left }} question{{ '' if ai.left == 1 else 's' }}</button>
+      <small class="text-muted" style="display:block;margin-top:.3rem">About {{ ai.calls }} AI calls per question. Questions students have already answered go first. Questions with a picture or passage are left out.</small>
+    </form>
+  {% else %}
+    <p>Every question the AI can read already has versions.</p>
+  {% endif %}
+  {% if ai.job and ai.job.status not in ('queued', 'running') and ai.job.message %}<small class="text-muted">Last run: {{ ai.job.message }}</small>{% endif %}
+</div>
+<div class="av-bar">
+  {% for k, label in (('pending', 'Waiting'), ('check', 'Needs another look'), ('ok', 'Approved'), ('off', 'Off'), ('all', 'All')) %}
+  <a class="btn btn-sm {{ 'btn-primary' if show == k else 'btn-secondary' }}" href="{{ url_for('mock_jamb.study_versions', subject_id=subject.id, show=k) }}">{{ label }}{% if counts.get(k) %} ({{ counts[k] }}){% endif %}</a>
+  {% endfor %}
+</div>
+<form method="post" class="av-card">
+  <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="subject_id" value="{{ subject.id }}"><input type="hidden" name="show" value="{{ show }}"><input type="hidden" name="page" value="{{ page }}">
+  {% if rows %}
+  <p style="margin-top:0">Check each version: it asks the same thing as the original, it reads well, and the <span class="av-ok">green</span> option is right. Tick the right ones.</p>
+  <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.4rem">
+    <button class="btn btn-sm btn-primary" name="action" value="approve"><i class="fas fa-check"></i> Approve ticked</button>
+    <button class="btn btn-sm btn-secondary" name="action" value="off">Switch ticked off</button>
+    <button type="button" class="btn btn-sm btn-secondary" data-av-tick>Tick all on this page</button>
+    {% if counts.get('pending') and show == 'pending' %}<button class="btn btn-sm btn-secondary av-run" name="action" value="approve" data-all="1" data-confirm="Approve all {{ counts.pending }} waiting versions in {{ subject.name }}? Only once you have checked them.">Approve all {{ counts.pending }} waiting</button>{% endif %}
+  </div>
+  <input type="hidden" name="all" value="0">
+  {% endif %}
+  {% for r in rows %}
+  <div class="av-row">
+    <label style="font-weight:700"><input type="checkbox" name="version_id" value="{{ r.id }}"> Right</label>
+    {% if r.status == 'ok' %}<span class="av-pill">approved</span>{% elif r.status == 'pending' %}<span class="av-pill w">waiting</span>{% elif r.status == 'check' %}<span class="av-pill c">needs another look</span>{% else %}<span class="av-pill o">off</span>{% endif %}
+    <span class="av-pill o">{{ 'new numbers' if r.kind == 'numbers' else 'new wording' }}</span>
+    {% if r.why %}<div style="color:#b91c1c;font-weight:700;margin:.25rem 0">Taken out of use: {{ r.why }}</div>{% endif %}
+    <div class="av-two" style="margin-top:.4rem">
+      <div class="av-box"><small>Version written by AI</small><div>{{ r.html|safe }}</div>
+        <div>{% for L, t in r.opts_html %}<div class="{{ 'av-ok' if L == r.correct }}">{{ L }}. {{ t|safe }}{{ '  ✓' if L == r.correct }}</div>{% endfor %}</div>
+        {% if r.explain_html %}<details style="margin-top:.3rem"><summary>Worked solution</summary>{{ r.explain_html|safe }}</details>{% endif %}
+        <small>Checked: {{ r.checks|join(', ') }}</small></div>
+      {% if r.original %}<div class="av-box"><small>Original #{{ r.question_id }}</small><div>{{ r.original.html|safe }}</div>
+        <div>{% for L, t in r.original.opts_html %}<div class="{{ 'av-ok' if L == r.original.correct }}">{{ L }}. {{ t|safe }}</div>{% endfor %}</div></div>{% endif %}
+    </div>
+  </div>
+  {% else %}
+  <p>No versions here.</p>
+  {% endfor %}
+  {% if pages > 1 %}
+  <nav aria-label="Pages" style="display:flex;align-items:center;gap:.5rem;justify-content:space-between;margin-top:.8rem;flex-wrap:wrap">
+    {% if page > 1 %}<a class="btn btn-sm btn-secondary" href="{{ url_for('mock_jamb.study_versions', subject_id=subject.id, show=show, page=page - 1) }}"><i class="fas fa-chevron-left"></i> Previous</a>{% else %}<span></span>{% endif %}
+    <small>Page {{ page }} of {{ pages }} · {{ total }} versions</small>
+    {% if page < pages %}<a class="btn btn-sm btn-secondary" href="{{ url_for('mock_jamb.study_versions', subject_id=subject.id, show=show, page=page + 1) }}">Next <i class="fas fa-chevron-right"></i></a>{% else %}<span></span>{% endif %}
+  </nav>
+  {% endif %}
+</form>
+{% else %}
+<div class="av-card"><p>No subjects with study questions yet.</p></div>
+{% endif %}
+<script nonce="{{ csp_nonce }}">
+(function(){
+  var go=document.querySelector('[data-av-go]');if(go)go.addEventListener('change',function(){go.form.submit()});
+  var t=document.querySelector('[data-av-tick]');if(t)t.addEventListener('click',function(){t.form.querySelectorAll('input[name=version_id]').forEach(function(c){c.checked=true})});
+  document.querySelectorAll('.av-run').forEach(function(el){
+    var f=el.tagName==='FORM'?el:el.form;
+    var stop=function(e){if(!confirm(el.dataset.confirm)){e.preventDefault();return false}if(el.dataset.all){f.querySelector('input[name=all]').value='1'}};
+    if(el.tagName==='FORM')el.addEventListener('submit',stop);else el.addEventListener('click',stop);
+  });
+})();
+</script>
+{% endblock %}

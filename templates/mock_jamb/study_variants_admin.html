@@ -52,6 +52,7 @@
       </form>
       {% if ai.job and ai.job.status in ('done', 'failed') %}<small class="text-muted">Last run: {{ ai.job.message }}</small>{% endif %}
     {% elif ai.job %}<small class="text-muted">Last run: {{ ai.job.message }}</small>{% endif %}
+    <p style="margin:.5rem 0 0"><a href="{{ url_for('mock_jamb.study_versions', subject_id=subject.id) }}"><i class="fas fa-pen-nib"></i> Versions written by AI</a>: whole new versions of questions (any subject), checked twice by AI, approved by you.</p>
   </div>
 </div>
 <div class="qv-bar">

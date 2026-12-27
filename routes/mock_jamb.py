@@ -7611,6 +7611,123 @@ def study_variants_ai():
 INLINE_AI = 10       # without the jobs worker, questions per tap (each is one AI call)
 
 
+def _version_subjects():
+    from utils import study
+    return sorted(study.subjects_for_staff(), key=lambda s: s.name.lower())
+
+
+def _job_of(kind, subject_id):
+    try:
+        from models import BackgroundJob
+        from utils.jobs import _ensure_table
+        _ensure_table()
+        j = (BackgroundJob.query.filter(BackgroundJob.kind == kind,
+                                        BackgroundJob.params.like('%%"subject_id": %d,%%' % subject_id))
+             .order_by(BackgroundJob.id.desc()).first())
+    except Exception:
+        db.session.rollback()
+        return None
+    return None if j is None else {'status': j.status, 'progress': j.progress or 0, 'total': j.total or 0,
+                                   'message': j.message or ''}
+
+
+INLINE_VERSIONS = 3      # without the jobs worker, questions per tap (each is about 7 AI calls)
+
+
+@mock_jamb_bp.route('/study/versions', methods=['GET', 'POST'])
+@login_required
+@csrf_protect
+def study_versions():
+    """Versions of questions written by AI: write them in bulk, check and
+    approve them. Students who have met a question get an approved version."""
+    from utils import ai_versions, formula_ai, jobs
+    from utils import question_variants as qv
+    from utils.mathtext import question_html
+    from models import QuestionAIVersion, local_now
+    subs = _version_subjects()
+    src = request.form if request.method == 'POST' else request.args
+    sid = src.get('subject_id', type=int) or (subs[0].id if subs else None)
+    subject = db.session.get(Subject, sid) if sid else None
+    if request.method == 'POST':
+        if subject is None or subject not in subs:
+            abort(404)
+        act = request.form.get('action')
+        back = dict(subject_id=sid, show=request.form.get('show') or 'pending', page=request.form.get('page', type=int) or 1)
+        if act == 'write':
+            st = formula_ai.status()
+            if not st['on']:
+                flash('AI help is switched off (New numbers page). Switch it on first.', 'error')
+            elif not st['ready']:
+                flash(st['why'], 'error')
+            else:
+                ids = ai_versions.candidates(subject.id)
+                if not ids:
+                    flash('Every question the AI can read in %s already has versions.' % subject.name, 'success')
+                elif jobs.async_enabled():
+                    jobs.enqueue('ai_versions', {'subject_id': subject.id, 'ids': ids})
+                    flash('AI is writing versions for %d questions in the background. Refresh to see progress; '
+                          'they wait for your approval.' % len(ids), 'success')
+                else:
+                    res = ai_versions.run_bulk(subject.id, ids[:INLINE_VERSIONS])
+                    flash('AI wrote %d versions for %d question%s (waiting for approval); the checks refused %d.%s' % (
+                        res['made'], res['tried'], '' if res['tried'] == 1 else 's', res['refused'],
+                        (' Stopped: %s.' % res['stopped']) if res['stopped'] else ''),
+                        'error' if res['stopped'] else 'success')
+        elif act in ('approve', 'off', 'on'):
+            ids = [int(x) for x in request.form.getlist('version_id') if str(x).isdigit()]
+            qy = QuestionAIVersion.query.filter(QuestionAIVersion.subject_id == sid)
+            if act == 'approve' and request.form.get('all') == '1':
+                qy = qy.filter(QuestionAIVersion.status == 'pending')
+            elif ids:
+                qy = qy.filter(QuestionAIVersion.id.in_(ids))
+            else:
+                qy = None
+                flash('Tick the versions you have checked.', 'error')
+            if qy is not None:
+                n = 0
+                for r in qy.all():
+                    r.status = 'off' if act == 'off' else 'ok'
+                    r.why = None if act != 'off' else r.why
+                    r.updated_at = local_now()
+                    n += 1
+                db.session.commit()
+                flash('%d version%s %s.' % (n, '' if n == 1 else 's', 'switched off' if act == 'off' else 'approved: students who have met these questions can now get them'), 'success')
+        return redirect(url_for('mock_jamb.study_versions', **back))
+    show = request.args.get('show') if request.args.get('show') in ('pending', 'ok', 'off', 'check', 'all') else 'pending'
+    per = qv.PER_PAGE
+    rows, total, counts = [], 0, {}
+    if subject:
+        qv.ensure_table()
+        qy = QuestionAIVersion.query.filter(QuestionAIVersion.subject_id == sid)
+        if show != 'all':
+            qy = qy.filter(QuestionAIVersion.status == show)
+        total = qy.count()
+        counts = ai_versions.counts(sid)
+    pages = max(1, -(-total // per))
+    page = min(max(request.args.get('page', 1, type=int) or 1, 1), pages)
+    if subject and total:
+        found = qy.order_by(QuestionAIVersion.question_id, QuestionAIVersion.id).offset((page - 1) * per).limit(per).all()
+        qs = {q.id: q for q in MockJAMBQuestion.query.filter(MockJAMBQuestion.id.in_({r.question_id for r in found})).all()}
+        for r in found:
+            d, q = ai_versions._d(r), qs.get(r.question_id)
+            rows.append({'id': r.id, 'question_id': r.question_id, 'status': r.status, 'kind': r.kind, 'why': r.why or '',
+                         'checks': d.get('checks') or [],
+                         'text': d.get('text', ''), 'options': d.get('options') or [], 'correct': d.get('correct', ''),
+                         'html': str(question_html(d.get('text', ''))),
+                         'opts_html': [[L, str(question_html(t))] for L, t in d.get('options') or []],
+                         'explain_html': str(question_html(d.get('explain') or '')),
+                         'original': ({'html': str(question_html(q.question_text)), 'correct': (q.correct_option or '').upper(),
+                                       'text': q.question_text, 'options': [[L, t] for L, t in q.options if t],
+                                       'opts_html': [[L, str(question_html(t))] for L, t in q.options if t]} if q else None)})
+    ai = formula_ai.status()
+    ai['left'] = len(ai_versions.candidates(sid)) if subject and ai['on'] and ai['ready'] else 0
+    ai['calls'] = ai_versions.CALLS_PER_QUESTION
+    ai['job'] = _job_of('ai_versions', sid) if subject else None
+    return render_template('mock_jamb/study_versions.html', subjects=subs, subject=subject, rows=rows, show=show,
+                           counts=counts, ai=ai, page=page, pages=pages, per=per, total=total,
+                           index_url=url_for('mock_jamb.index'))
+
+
 @mock_jamb_bp.route('/study/variants/approve', methods=['POST'])
 @login_required
 @csrf_protect

@@ -9,6 +9,7 @@ registerRoutes([
   [/^\/mock-jamb\/study\/notes\/?(\?|$)/, 'StudyNotes'],
   [/^\/mock-jamb\/study\/variants\/?(\?|$)/, 'StudyVariants'],
   [/^\/mock-jamb\/study\/variants\/\d+\/?(\?|$)/, 'StudyVariantEdit'],
+  [/^\/mock-jamb\/study\/versions\/?(\?|$)/, 'StudyVersions'],
   [/^\/mock-jamb\/study\/?(\?|$)/, 'StudyAdmin'],
   [/^\/results\/scan\/batch\/?(\?|$)/, 'ScanBatch'],
   [/^\/results\/tasks\/?(\?|$)/, 'Tasks'],

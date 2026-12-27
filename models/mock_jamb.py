@@ -660,6 +660,25 @@ class QuestionVariantAnswer(db.Model):
     created_at = db.Column(db.DateTime, default=datetime.now)
 
 
+class QuestionAIVersion(db.Model):
+    """A version of a bank question written by Claude (utils/ai_versions.py):
+    new numbers or a new situation, or for a non-calculation question the same
+    point asked in new words. Shown only to students who have met the question
+    before, and only once a teacher approved it. ``seed`` for marking is -id."""
+    __tablename__ = 'question_ai_versions'
+
+    id = db.Column(db.Integer, primary_key=True)
+    question_id = db.Column(db.Integer, db.ForeignKey('mock_jamb_questions.id', ondelete='CASCADE'),
+                            nullable=False, index=True)
+    subject_id = db.Column(db.Integer, index=True)
+    kind = db.Column(db.String(10), default='numbers')            # numbers | reword
+    data = db.Column(db.Text)                      # JSON {text, options [[L, t]], correct, explain, checks}
+    status = db.Column(db.String(10), default='pending', index=True)   # pending | ok | off | check
+    why = db.Column(db.String(300))                # why it was taken out of use
+    created_at = db.Column(db.DateTime, default=datetime.now)
+    updated_at = db.Column(db.DateTime, default=datetime.now)
+
+
 class QuestionReportVariant(db.Model):
     """The new-numbers version a student was looking at when they reported a
     question: what it said, its options, the answer it marked and what the

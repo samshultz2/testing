@@ -1063,6 +1063,7 @@ export function StudyVariantsScreen({ navigation, route }: any) {
                 <Button title={`Use AI on ${d.ai.left} question${d.ai.left === 1 ? '' : 's'} it skipped`} icon="sparkles-outline" busy={busy === 'ai-run'} onPress={runAi} />
               ) : null}
               {d.ai?.job && !['queued', 'running'].includes(d.ai.job.status) && d.ai.job.message ? <Text style={{ color: C.muted, fontSize: 12 }}>Last run: {d.ai.job.message}</Text> : null}
+              <Button title="Versions written by AI" icon="create-outline" kind="ghost" onPress={() => navigation.push('StudyVersions', { url: `/mock-jamb/study/versions?subject_id=${d.subject.id}&show=pending` })} />
             </View>
           ) : null}
           {d.show === 'pending' && rows.length ? <Text style={{ color: C.slate, marginBottom: 8, lineHeight: 19 }}>Each card is the question with new numbers. Check the green answer is right, then tap the card to tick it. Switch off any that look wrong.</Text> : null}
@@ -1133,11 +1134,17 @@ const toVItems = (vs: any[], meta: string) => (vs || []).map((v: any, i: number)
   options: (v.options || []).map(([L, t]: any) => ({ L, html: t, ok: L === v.correct })),
 }));
 
-/** The formula boxes keep what's typed to themselves: only this part redraws. */
-function VFormulaForm({ init, printed, busy, onPreview, onSave, onAuto }: any) {
-  const [f, setF] = useState(init);
+/** The formula boxes on a screen of their own. On the examples page, every
+ *  letter typed made Android scroll the long page (maths drawings and all) to
+ *  the cursor again: that was the shaking. Here there is nothing else to move.
+ *  Preview and Save hand the boxes back to the examples page. */
+export function StudyVariantFormulaScreen({ navigation, route }: any) {
+  const { init, printed } = route.params || {};
+  const [f, setF] = useState(init || { formula: '', givens: '', find: '' });
+  const back = (todo: string) => navigation.navigate({ name: 'StudyVariantEdit', params: { formulaDo: { todo, f, at: Date.now() } }, merge: true });
   return (
-    <View style={s.card}>
+    <ScrollView style={{ flex: 1, backgroundColor: C.bg }} contentContainerStyle={{ padding: 16, paddingBottom: 40 }} keyboardShouldPersistTaps="handled">
+      <View style={s.card}>
       {printed?.length ? (
         <View style={{ backgroundColor: tbg('#f1f5f9'), borderRadius: 10, padding: 10, marginBottom: 8 }}>
           <Text style={{ color: C.ink, fontWeight: '800', fontSize: 13 }}>Numbers in the question</Text>
@@ -1147,14 +1154,14 @@ function VFormulaForm({ init, printed, busy, onPreview, onSave, onAuto }: any) {
       ) : null}
       <Text style={{ color: C.slate, fontSize: 12.5, lineHeight: 18, marginBottom: 6 }}>Or write it yourself: the formula, the given values (one per line) and what to find, in LaTeX without \( \), e.g. \frac{'{'}v - u{'}'}{'{'}t{'}'}. Preview first; nothing is saved until you tap Save.</Text>
       <Field label="Formula" value={f.formula} onChangeText={(v) => setF((x: any) => ({ ...x, formula: v }))} placeholder="a = \frac{v - u}{t}" autoCapitalize="none" autoCorrect={false} />
-      <Field label="Given (one per line)" value={f.givens} onChangeText={(v) => setF((x: any) => ({ ...x, givens: v }))} placeholder="u = 10\ \text{m/s}" multiline autoCapitalize="none" autoCorrect={false} />
+      <Field label="Given (one per line)" value={f.givens} onChangeText={(v) => setF((x: any) => ({ ...x, givens: v }))} placeholder="u = 10\ \text{m/s}" multiline textAlignVertical="top" style={{ height: 110 }} autoCapitalize="none" autoCorrect={false} />
       <Field label="Find" value={f.find} onChangeText={(v) => setF((x: any) => ({ ...x, find: v }))} placeholder="a" autoCapitalize="none" autoCorrect={false} />
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
-        <Button title="Preview" icon="eye-outline" kind="soft" onPress={() => onPreview(f)} />
-        <Button title="Save" icon="checkmark" busy={busy === 'save'} onPress={() => onSave(f)} />
-        <Button title="Read from worked solution" icon="refresh" kind="ghost" busy={busy === 'auto'} onPress={onAuto} />
+        <Button title="Preview" icon="eye-outline" kind="soft" onPress={() => back('preview')} />
+        <Button title="Save" icon="checkmark" onPress={() => back('save')} />
       </View>
-    </View>
+      </View>
+    </ScrollView>
   );
 }
 
@@ -1167,6 +1174,13 @@ export function StudyVariantEditScreen({ navigation, route }: any) {
   const [fixOpen, setFixOpen] = useState(false);
   useRefocus(navigation, p.refresh);       // back from editing it in the question bank: show the rebuilt examples
   useEffect(() => { if (d?.preview || (d && !(d.samples || []).length)) setFixOpen(true); }, [d]);
+  const back = route.params?.formulaDo;
+  useEffect(() => {
+    if (!back) return;
+    navigation.setParams({ formulaDo: undefined });
+    if (back.todo === 'save') run('save', back.f, 'Your formula is checked and saved.');
+    else { setFixOpen(true); p.go({ preview: '1', ...back.f }); }
+  }, [back?.at]); // eslint-disable-line
   const clearPreview = { preview: '', formula: '', givens: '', find: '' };
   const run = async (action: string, extra: Record<string, any> = {}, okText = 'Done.') => {
     setBusy(action);
@@ -1244,10 +1258,14 @@ export function StudyVariantEditScreen({ navigation, route }: any) {
             </View>
           ) : null}
           {fixOpen && formInit ? (
-            <VFormulaForm key={`${formInit.formula}|${formInit.givens}|${formInit.find}`} init={formInit} printed={d.printed} busy={busy}
-              onPreview={(f: any) => p.go({ preview: '1', ...f })}
-              onSave={(f: any) => run('save', f, 'Your formula is checked and saved.')}
-              onAuto={() => run('auto', {}, 'Read from the worked solution. Check the examples, then approve.')} />
+            <View style={[s.card, { gap: 8 }]}>
+              {formInit.formula ? <Text selectable style={{ color: C.slate, fontSize: 13, lineHeight: 19 }}>Formula: {formInit.formula}{formInit.givens ? `\nGiven: ${formInit.givens.split('\n').join(';  ')}` : ''}{formInit.find ? `\nFind: ${formInit.find}` : ''}</Text> : null}
+              <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+                <Button title={formInit.formula ? 'Change the formula' : 'Write the formula'} icon="create-outline" kind="soft"
+                  onPress={() => navigation.push('StudyVariantFormula', { init: formInit, printed: d.printed })} />
+                <Button title="Read from worked solution" icon="refresh" kind="ghost" busy={busy === 'auto'} onPress={() => run('auto', {}, 'Read from the worked solution. Check the examples, then approve.')} />
+              </View>
+            </View>
           ) : null}
           {fixOpen && pv ? (
             <View style={[s.card, { borderWidth: 2, borderStyle: 'dashed', borderColor: '#818cf8' }]}>
@@ -1261,6 +1279,106 @@ export function StudyVariantEditScreen({ navigation, route }: any) {
               ) : <Text style={{ color: C.bad, lineHeight: 20 }}>This formula can't be used: {pv.why}. Try "Work out the formula for me".</Text>}
             </View>
           ) : null}
+        </>
+      );
+    }}</PageView>
+  );
+}
+
+
+/** Versions of questions written by AI: write them in bulk, then tick the right
+ *  ones and approve. Students who have met a question get an approved version. */
+export function StudyVersionsScreen({ navigation, route }: any) {
+  const p = useSite(route.params?.url || '/mock-jamb/study/versions?show=pending');
+  const d = p.data;
+  const { notify, banner } = useNotice();
+  const [picked, setPicked] = useState<number[]>([]);
+  const [busy, setBusy] = useState('');
+  useEffect(() => { setPicked([]); }, [d?.subject?.id, d?.show, d?.page]);
+  useRefocus(navigation, p.refresh);
+  const BASE = '/mock-jamb/study/versions';
+  const post = async (fields: Record<string, any>, key: string) => {
+    setBusy(key);
+    const r = await act(BASE, { subject_id: d.subject.id, show: d.show || 'pending', page: d.page || 1, ...fields });
+    setBusy('');
+    if (!r.ok) return notify('error', r.error);
+    notify(r.notes?.length ? 'error' : 'success', (r.notes?.length ? r.notes.join(' ') : r.message) || 'Done.');
+    setPicked([]);
+    p.refresh();
+  };
+  const write = async () => {
+    const n = d.ai?.left || 0;
+    if (!(await confirm(`Write versions for ${n} question${n === 1 ? '' : 's'}?`, `That is about ${n * (d.ai?.calls || 7)} AI calls (uses tokens). They wait for your approval.`, 'Write'))) return;
+    post({ action: 'write' }, 'write');
+  };
+  const approveAll = async () => {
+    const n = d.counts?.pending || 0;
+    if (!(await confirm(`Approve all ${n} waiting?`, 'Only once you have checked them.', 'Approve'))) return;
+    post({ action: 'approve', all: '1' }, 'all');
+  };
+  const strip = (t: string) => (t || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  return (
+    <PageView p={p} footer={() => d?.rows?.length ? (
+      <SaveBar text={picked.length ? `${picked.length} ticked` : 'Tap a card to tick it'} sub={`${d.counts?.pending || 0} waiting in ${d.subject?.name || ''}`} onClose={() => setPicked([])}>
+        <Button title="Switch off" kind="ghost" busy={busy === 'off'} disabled={!picked.length} onPress={() => post({ action: 'off', version_id: picked }, 'off')} style={{ flex: 1, minHeight: 44 }} />
+        <Button title={picked.length ? `Approve ${picked.length}` : 'Approve ticked'} icon="checkmark" busy={busy === 'ok'} disabled={!picked.length} onPress={() => post({ action: 'approve', version_id: picked }, 'ok')} style={{ flex: 1, minHeight: 44 }} />
+      </SaveBar>
+    ) : null}>{() => {
+      const c = d.counts || {};
+      const rows = d.rows || [];
+      const items = rows.map((r: any, i: number) => ({
+        id: r.id, num: String((d.page - 1) * (d.per || 20) + i + 1), html: r.text,
+        options: (r.options || []).map(([L, t]: any) => ({ L, html: t, ok: L === r.correct })),
+        picked: picked.includes(r.id),
+        badge: r.status === 'check' ? { text: 'Look again', bg: '#fee2e2', fg: '#b91c1c' } : r.status === 'pending' ? { text: 'Waiting', bg: '#fef3c7', fg: '#92400e' } : r.status === 'off' ? { text: 'Off', bg: '#f1f5f9', fg: '#475569' } : { text: 'Approved', bg: '#dcfce7', fg: '#166534' },
+        meta: `${r.why ? `⚠ Taken out of use: ${r.why}\n` : ''}${r.kind === 'numbers' ? 'New numbers' : 'New wording'} · checked: ${(r.checks || []).join(', ')} · green is its answer`
+          + (r.original ? `\nOriginal #${r.question_id}: ${strip(r.original.text).slice(0, 220)} (answer ${r.original.correct}: ${strip((r.original.options.find((o: any) => o[0] === r.original.correct) || ['', ''])[1])})` : ''),
+      }));
+      const tap = (id: number) => setPicked(picked.includes(id) ? picked.filter((x) => x !== id) : [...picked, id]);
+      return (
+        <>
+          <Head title="Versions written by AI" sub="Approve before a student who has met a question gets one" />
+          {banner}
+          <Select value={d.subject?.id ?? ''} options={(d.subjects || []).map((x: any) => ({ value: x.id, label: x.name }))} onChange={(v) => p.go({ subject_id: v, page: 1 })} />
+          {d.subject ? (
+            <View style={[s.card, { gap: 8 }]}>
+              <Text style={{ color: C.slate, fontSize: 13, lineHeight: 19 }}>A version is kept only if two separate AI solves both pick its marked answer, and for a calculation with a checked formula, the formula gives it too. Only the question, options, answer and worked solution are sent.</Text>
+              {!d.ai?.on ? <Text style={{ color: C.muted, fontSize: 12.5 }}>AI help is switched off (New numbers list), so no versions are written.</Text>
+                : !d.ai?.ready ? <Text style={{ color: C.bad, fontSize: 12.5 }}>{d.ai?.why}</Text>
+                : d.ai?.job && ['queued', 'running'].includes(d.ai.job.status) ? <Text style={{ color: C.brand, fontWeight: '700' }}>AI is writing: {d.ai.job.message || 'starting…'} (pull down to update)</Text>
+                : d.ai?.left ? <Button title={`Write versions for ${d.ai.left} question${d.ai.left === 1 ? '' : 's'}`} icon="sparkles-outline" busy={busy === 'write'} onPress={write} />
+                : <Text style={{ color: C.muted, fontSize: 12.5 }}>Every question the AI can read already has versions.</Text>}
+              {d.ai?.job && !['queued', 'running'].includes(d.ai.job.status) && d.ai.job.message ? <Text style={{ color: C.muted, fontSize: 12 }}>Last run: {d.ai.job.message}</Text> : null}
+            </View>
+          ) : null}
+          <Seg value={d.show || 'pending'} onChange={(v) => p.go({ show: v, page: 1 })} options={[{ value: 'pending', label: `Waiting ${c.pending || 0}` }, ...(c.check ? [{ value: 'check', label: `Look again ${c.check}` }] : []), { value: 'ok', label: `Approved ${c.ok || 0}` }, { value: 'off', label: `Off ${c.off || 0}` }, { value: 'all', label: 'All' }]} />
+          {rows.length ? (
+            <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 8, gap: 14, flexWrap: 'wrap' }}>
+              <Pressable onPress={() => setPicked(picked.length === rows.length ? [] : rows.map((r: any) => r.id))} hitSlop={6}>
+                <Text style={{ color: C.brand, fontWeight: '700' }}>{picked.length === rows.length ? 'Untick all on this page' : `Tick all ${rows.length} on this page`}</Text>
+              </Pressable>
+              {d.show === 'pending' && c.pending ? (
+                <Pressable onPress={approveAll} hitSlop={6}><Text style={{ color: C.brand, fontWeight: '700' }}>{busy === 'all' ? 'Approving…' : `Approve all ${c.pending} waiting`}</Text></Pressable>
+              ) : null}
+            </View>
+          ) : null}
+          {canDrawMaths() ? (
+            rows.length ? <MathList items={items} select onTap={tap} /> : null
+          ) : items.map((it: any) => (
+            <Pressable key={it.id} onPress={() => tap(it.id)} style={[s.card, it.picked && { borderColor: C.brand, borderWidth: 2 }]}>
+              <Text style={{ color: C.ink, lineHeight: 20 }}>{it.num}. {it.html}</Text>
+              {it.options.map((o: any) => <Text key={o.L} style={{ color: o.ok ? C.good : C.slate, fontWeight: o.ok ? '700' : '400', marginTop: 3 }}>{o.L}. {o.html}</Text>)}
+              <Text style={{ color: C.muted, fontSize: 12, marginTop: 4 }}>{it.badge.text} · {it.meta}</Text>
+            </Pressable>
+          ))}
+          {d.pages > 1 ? (
+            <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 8 }}>
+              <Button title="Previous" kind="ghost" disabled={d.page <= 1} onPress={() => p.go({ page: d.page - 1 })} />
+              <Text style={{ color: C.muted }}>Page {d.page} of {d.pages}</Text>
+              <Button title="Next" kind="ghost" disabled={d.page >= d.pages} onPress={() => p.go({ page: d.page + 1 })} />
+            </View>
+          ) : null}
+          {!rows.length ? <Blank icon="create-outline" title={d.show === 'pending' ? 'Nothing waiting' : 'No versions here'} text={d.show === 'pending' ? 'Write versions above, or change the filter.' : 'Change the filter or subject.'} /> : null}
         </>
       );
     }}</PageView>

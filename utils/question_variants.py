@@ -46,10 +46,10 @@ _READY = set()
 
 
 def ensure_table():
-    from models import db, QuestionTemplate, QuestionVariantAnswer, QuestionReportVariant
+    from models import db, QuestionTemplate, QuestionVariantAnswer, QuestionReportVariant, QuestionAIVersion
     if 'ok' in _READY:
         return
-    for M in (QuestionTemplate, QuestionVariantAnswer, QuestionReportVariant):
+    for M in (QuestionTemplate, QuestionVariantAnswer, QuestionReportVariant, QuestionAIVersion):
         try:
             M.__table__.create(bind=db.engine, checkfirst=True)
         except Exception:
@@ -1363,6 +1363,18 @@ def note_report(student, question, report, reason, seed=None):
                         seed, picked = va.seed, last.selected
         row = QuestionTemplate.query.filter_by(question_id=question.id).first()
         on_variant = False
+        if seed not in (None, '', 0, '0') and int(seed) < 0:           # a version written by AI
+            from utils import ai_versions
+            d = ai_versions.shown(question, seed)
+            if d is not None:
+                db.session.flush()
+                if not QuestionReportVariant.query.filter_by(report_id=report.id).first():
+                    db.session.add(QuestionReportVariant(report_id=report.id, question_id=question.id, seed=int(seed),
+                                                         shown=json.dumps({'text': d['text'], 'options': d['options'],
+                                                                           'correct': d['correct'], 'selected': picked})))
+                if reason == 'wrong_answer':
+                    ai_versions.put_aside(d['row'], 'A student reported the answer as wrong.')
+            return
         if seed not in (None, '', 0, '0') and row is not None and row.data:
             v = make(_data(row), int(seed))
             if v is not None:
@@ -1409,7 +1421,7 @@ def watch(question_id):
     except ValueError:
         since = None
     vq = (db.session.query(StudyAnswer.is_correct).join(QuestionVariantAnswer, QuestionVariantAnswer.answer_id == StudyAnswer.id)
-          .filter(StudyAnswer.question_id == question_id))
+          .filter(StudyAnswer.question_id == question_id, QuestionVariantAnswer.seed > 0))
     if since is not None:
         vq = vq.filter(StudyAnswer.created_at >= since)
     v = [bool(x) for (x,) in vq.all()]
@@ -1515,15 +1527,41 @@ def apply_to_items(items, qs, student, rng=None):
     before (and has a working template). Each changed item gets 'variant'
     (the seed) and 'variant_note'."""
     from utils.mathtext import question_html
+    from utils import ai_versions
     rng = rng or random.Random()
     ids = [q.id for q in qs if (q.question_type or '') != 'theory']
     tpls = templates_for(ids)
-    if not tpls:
+    try:
+        written = ai_versions.approved_for(ids)       # versions written by AI, approved by a teacher
+    except Exception:
+        from models import db
+        db.session.rollback()
+        written = {}
+    if not tpls and not written:
         return items
-    seen = seen_ids(student, tpls)
+    seen = seen_ids(student, set(tpls) | set(written))
+    had = _seeds_seen(student, [i for i in written if i in seen]) if written else {}
     for it in items:
         tpl = tpls.get(it.get('id'))
-        if tpl is None or it['id'] not in seen:
+        mine = written.get(it.get('id')) or []
+        if (tpl is None and not mine) or it['id'] not in seen:
+            continue
+        # a written version the student hasn't had yet, or the formula's new numbers
+        fresh = [r for r in mine if -r.id not in had.get(it['id'], ())] or mine
+        pool = ([None] if tpl is not None else []) + fresh
+        pick = rng.choice(pool)
+        if pick is not None:
+            d = ai_versions._d(pick)
+            it['html'] = str(question_html(d['text']))
+            opts = [[L, str(question_html(t))] for L, t in d['options']]
+            rng.shuffle(opts)
+            it['options'] = opts
+            it['correct'] = d['correct']
+            it['explain'] = str(question_html(d.get('explain') or ''))
+            it['explain_ai'] = False
+            it['variant'] = -pick.id
+            it['variant_note'] = 'New numbers, same method' if pick.kind == 'numbers' else 'Same point, new wording'
+            it['year'] = ''
             continue
         seed = rng.randint(1, 2 ** 31 - 1)
         v = make(tpl, seed)
@@ -1542,12 +1580,29 @@ def apply_to_items(items, qs, student, rng=None):
     return items
 
 
+def _seeds_seen(student, ids):
+    """{question id: {seeds this student has answered}}."""
+    from models import db, QuestionVariantAnswer
+    if not ids:
+        return {}
+    out = {}
+    for qid, sd in db.session.query(QuestionVariantAnswer.question_id, QuestionVariantAnswer.seed).filter(
+            QuestionVariantAnswer.student_id == student.id, QuestionVariantAnswer.question_id.in_(list(ids))).all():
+        out.setdefault(qid, set()).add(sd)
+    return out
+
+
 def mark(question, seed):
-    """The right letter for a variant of this question, or None (no template)."""
+    """The right letter for a variant of this question, or None (no template).
+    A negative seed is a version written by AI (-its id)."""
     try:
         seed = int(seed)
     except (TypeError, ValueError):
         return None
+    if seed < 0:
+        from utils import ai_versions
+        d = ai_versions.shown(question, seed)
+        return d['correct'] if d else None
     tpl = template_for(question.id)
     return letter_for(tpl, seed) if tpl else None
 
@@ -1565,7 +1620,11 @@ def remember(student, question, seed, answer):
     if answer is not None and not answer.is_correct:
         try:
             db.session.flush()
-            watch(question.id)
+            if int(seed) < 0:
+                from utils import ai_versions
+                ai_versions.watch(-int(seed))
+            else:
+                watch(question.id)
         except Exception:
             pass
 

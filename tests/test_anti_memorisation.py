@@ -866,6 +866,10 @@ def _ai_q(app, sid, text, opts, key, img=None):
         db.session.commit()
         # the test database reuses a deleted question's id: drop any template left behind
         QuestionTemplate.query.filter_by(question_id=q.id).delete()
+        from models import QuestionAIVersion
+        from utils import question_variants as qv
+        qv.ensure_table()
+        QuestionAIVersion.query.filter_by(question_id=q.id).delete()
         db.session.commit()
         return q.id
 
@@ -924,3 +928,131 @@ def test_ai_pages_switch_and_run(app, auth_client, calc, monkeypatch):
     r = auth_client.post('/mock-jamb/study/variants/ai', data={'subject_id': sids[2], 'action': 'run', '_csrf_token': tok},
                          follow_redirects=True).get_data(as_text=True)
     assert seen and 'can now get new numbers' in r, re.findall(r'(AI[^<]{0,120}|No questions[^<]{0,80})', r)
+
+
+# ---- versions written by AI ----------------------------------------------------------------------
+def _fake_ai(versions, solve_letter=None):
+    """ask(prompt, what): writes ``versions``; solves by reading the options shown
+    and picking the one equal to the version's marked option text."""
+    import json as _json
+
+    def ask(prompt, what):
+        if what == 'write':
+            return _json.dumps(versions)
+        if solve_letter:
+            return _json.dumps({'answer': solve_letter})
+        for v in versions:
+            if v['question'] in prompt:
+                right = v['options'][v['answer']]
+                for line in prompt.splitlines():
+                    if len(line) > 3 and line[1:3] == '. ' and line[3:].strip() == right:
+                        return _json.dumps({'answer': line[0]})
+        return '{}'
+    return ask
+
+
+def test_ai_versions_checked_saved_served_marked(app, calc):
+    from utils import ai_versions, study
+    from utils import question_variants as qv
+    _c, sids, stid, _qid = calc
+    sid = sids[2]
+    qid = _ai_q(app, sid, 'Which of these quantities is a vector?', ['mass', 'speed', 'force', 'time'], 'C')
+    good = {'kind': 'reword', 'question': 'Which one of the following has both size and direction?',
+            'options': {'A': 'time', 'B': 'displacement', 'C': 'energy', 'D': 'volume'}, 'answer': 'B',
+            'explanation': 'Displacement has direction.'}
+    dollar = dict(good, question='A vector costs $5. Which is a vector?')
+    same = dict(good, options={'A': 'time', 'B': 'time', 'C': 'energy', 'D': 'volume'})
+    with app.app_context():
+        q = db.session.get(MockJAMBQuestion, qid)
+        kept, refused, err = ai_versions.write(q, 'Physics', ask=_fake_ai([good, dollar, same]))
+        assert not err and len(kept) == 1 and len(refused) == 2
+        assert any('$' in r for r in refused) and any('same' in r for r in refused)
+        # the two solves must both agree with the marked answer
+        k2, r2, _ = ai_versions.write(q, 'Physics', ask=_fake_ai([good], solve_letter='A'))
+        assert not k2 and 'two separate solves' in r2[0]
+        ai_versions.save(q, kept)
+        db.session.commit()
+        from models import QuestionAIVersion, Student
+        row = QuestionAIVersion.query.filter_by(question_id=qid).one()
+        assert row.status == 'pending' and qid not in ai_versions.candidates(sid)
+        student = db.session.get(Student, stid)
+        # a student who has met the question: nothing until a teacher approves
+        study.record(student, q, selected='C')
+        db.session.commit()
+        items = [{'id': qid, 'html': 'x', 'options': [], 'correct': 'C'}]
+        qv.apply_to_items(items, [q], student)
+        assert 'variant' not in items[0]
+        row.status = 'ok'
+        db.session.commit()
+        items = [{'id': qid, 'html': 'x', 'options': [], 'correct': 'C'}]
+        qv.apply_to_items(items, [q], student)
+        assert items[0]['variant'] == -row.id and items[0]['correct'] == 'B'
+        assert 'size and direction' in items[0]['html']
+        # marked against the version's own answer, and remembered
+        assert study.record(student, q, selected='B', variant=-row.id) is True
+        assert study.variant_key(q, -row.id) == 'B'
+        db.session.commit()
+        # another question's version id is not accepted for this one
+        other = _ai_q(app, sid, 'Which is a scalar?', ['force', 'mass', 'velocity', 'weight'], 'B')
+        assert qv.mark(db.session.get(MockJAMBQuestion, other), -row.id) is None
+
+
+def test_ai_version_formula_check_and_wrong_answer_report(app, calc):
+    from utils import ai_versions
+    from utils import question_variants as qv
+    _c, sids, stid, _qid = calc
+    sid = sids[2]
+    qid = _ai_q(app, sid, 'A car of mass 4 kg moves at 10 m/s. Find its kinetic energy.', ['200 J', '40 J', '400 J', '20 J'], 'A')
+    with app.app_context():
+        q = db.session.get(MockJAMBQuestion, qid)
+        tpl, why = qv.build_from_parts(q, 'KE = \\frac{1}{2} m v^2', 'm = 4\\ \\text{kg}\nv = 10\\ \\text{m/s}', 'KE')
+        assert tpl, why
+        qv.save(q, tpl, 'staff')
+        db.session.commit()
+        right = {'kind': 'numbers', 'question': 'A ball of mass 6 kg moves at 10 m/s. Find its kinetic energy.',
+                 'options': {'A': '60 J', 'B': '300 J', 'C': '600 J', 'D': '30 J'}, 'answer': 'B',
+                 'givens': ['m = 6\\ \\text{kg}', 'v = 10\\ \\text{m/s}'], 'explanation': ''}
+        wrong = dict(right, question='A ball of mass 8 kg moves at 10 m/s. Find its kinetic energy.',
+                     givens=['m = 8\\ \\text{kg}', 'v = 10\\ \\text{m/s}'])    # marks 300 J: the formula says 400 J
+        kept, refused, err = ai_versions.write(q, 'Physics', ask=_fake_ai([right, wrong]))
+        assert len(kept) == 1 and 'formula' in kept[0]['checks'] and 'formula check' in refused[0]
+        ai_versions.save(q, kept)
+        db.session.commit()
+        from models import QuestionAIVersion, QuestionReport, Student
+        row = QuestionAIVersion.query.filter_by(question_id=qid).one()
+        row.status = 'ok'
+        db.session.commit()
+        student = db.session.get(Student, stid)
+        rep = QuestionReport(question_id=qid, student_id=stid, reason='wrong_answer')
+        db.session.add(rep)
+        db.session.flush()
+        qv.note_report(student, q, rep, 'wrong_answer', -row.id)
+        db.session.commit()
+        assert row.status == 'check'
+        assert qv.shown_for_reports([rep.id])[rep.id]['correct'] == 'B'
+        assert QuestionTemplate.query.filter_by(question_id=qid).one().status == 'ok'   # the formula stays
+
+
+def test_ai_versions_page(app, auth_client, calc, monkeypatch):
+    from utils import ai_versions, formula_ai
+    _c, sids, _stid, _qid = calc
+    page = auth_client.get('/mock-jamb/study/versions?subject_id=%d' % sids[2]).get_data(as_text=True)
+    assert 'Versions written by AI' in page
+    tok = re.search(r'name="_csrf_token" value="([0-9a-f]+)"', page).group(1)
+    qid = _ai_q(app, sids[2], 'Which of these quantities is a vector?', ['mass', 'speed', 'force', 'time'], 'C')
+    monkeypatch.setattr(formula_ai, 'status', lambda: {'on': True, 'ready': True, 'why': ''})
+    good = {'kind': 'reword', 'question': 'Which one of the following has both size and direction?',
+            'options': {'A': 'time', 'B': 'displacement', 'C': 'energy', 'D': 'volume'}, 'answer': 'B', 'explanation': ''}
+    real = ai_versions.write
+    monkeypatch.setattr(ai_versions, 'write', lambda q, name='', ask=None, n=3: real(q, name, ask=_fake_ai([good]), n=n))
+    monkeypatch.setattr(ai_versions, 'candidates', lambda sid, limit=3000: [qid])
+    r = auth_client.post('/mock-jamb/study/versions', data={'subject_id': sids[2], 'action': 'write', '_csrf_token': tok},
+                         follow_redirects=True).get_data(as_text=True)
+    assert 'AI wrote 1 versions' in r and 'size and direction' in r
+    from models import QuestionAIVersion
+    with app.app_context():
+        vid = QuestionAIVersion.query.filter_by(question_id=qid).one().id
+    auth_client.post('/mock-jamb/study/versions', data={'subject_id': sids[2], 'action': 'approve', 'version_id': vid,
+                                                       '_csrf_token': tok})
+    with app.app_context():
+        assert db.session.get(QuestionAIVersion, vid).status == 'ok'
