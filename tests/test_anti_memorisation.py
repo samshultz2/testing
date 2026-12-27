@@ -731,3 +731,14 @@ def test_forms_misread_or_mixed_options_are_refused():
     from utils import num_forms as nf
     for t in ('2^{3}', 'x^2', 'P1', '1:2', '6.02*10^23'):
         assert nf.read_option(t) is None, t
+
+
+def test_zero_given_from_rest_is_allowed_and_options_not_padded():
+    q = _fq('A ball is released from rest and falls freely. Find the height from which it fell if it hits the ground '
+            'at 5.0 m/s. [g = 10 m/s\\(^2\\)]', 'v^2 = u^2 + 2gH',
+            ['v = 5.0\\ \\text{m/s}', 'u = 0\\ \\text{m/s}', 'g = 10\\ \\text{m/s}^{2}'], 'H',
+            ['1.25 m', '2.5 m', '0.25 m', '12.5 m'], 'A')
+    for v in _versions(q):
+        speed = _nums(v['text'])[0]
+        assert abs(_marked(v) - speed ** 2 / 20) < 1e-9                         # u = 0 stays 0: correct
+        assert not any(re.search(r'\.\d*0 m$', t) for _L, t in v['options'])    # 24.2 m, not 24.20 m

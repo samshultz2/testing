@@ -427,6 +427,8 @@ def build(q, subject_name=None):
     kinds = {r['form'].get('k') for r in reads.values()}
     if kinds == {'dec'}:                         # 2 m and 2.5 m: written with one decimal
         tform['dec'] = max(r['form'].get('dec', 0) for r in reads.values())
+        if len({r['form'].get('dec', 0) for r in reads.values()}) > 1:
+            tform['trim'] = True                 # 45 m beside 4.5 m: no padding to 45.0 m
     elif kinds == {'sci'}:
         tform['mdec'] = max(r['form'].get('mdec', 0) for r in reads.values())
     # exact check: the template must write every one of the question's own
@@ -485,6 +487,8 @@ def unprinted(syms, text):
     for s in syms.values():
         if s.get('var') or norm_sym(s['tex']) in CONSTANTS:
             continue
+        if s['value'] == 0:
+            continue                             # "from rest", "dropped": zero whatever the other numbers
         if not printed(s['value'], text):
             return '%s = %s is not in the question, so it would not change with the other numbers' % (
                 s['tex'], s.get('gtex') or fmt_num(s['value'], s['dec']))

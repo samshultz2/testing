@@ -78,6 +78,8 @@ def _write_dec(v, f):
     s = ('%.' + str(dec) + 'f') % abs(v)
     neg = v < 0 and float(s) != 0
     ip, _, fp = s.partition('.')
+    if f.get('trim'):
+        fp = fp.rstrip('0')                     # options written as 22.5 and 11.25, not 22.50
     ip = _group(ip, f.get('sep', ''))
     if not f.get('lead', True) and ip == '0' and fp:
         ip = ''
