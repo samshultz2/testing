@@ -245,6 +245,32 @@ def _default_novel(novel_questions):
     return max(agg.items(), key=lambda kv: (kv[1]['max_year'], kv[1]['count']))[0]
 
 
+def paper_novel(exam, qrows):
+    """The one novel a Use of English paper tests: the mock's own choice, else
+    the novel students are studying now (staff's pick, else JAMB's text for the
+    coming UTME), else the most recent text in the pool."""
+    t = (getattr(exam, 'novel_title', None) or '').strip()
+    if t:
+        return t
+    try:
+        from utils import study
+        t = (study.current_novel() or '').strip()
+    except Exception:
+        t = ''
+    return t or (_default_novel([q for q in qrows if (q.section or '') == 'novel']) or '').strip()
+
+
+def _current_novel_only(exam, qrows):
+    """Drop stand-alone questions on any other novel than the paper's — Novel
+    section or filed elsewhere (named in their tag or wording). Passage
+    questions stay with their passage."""
+    novel = paper_novel(exam, qrows)
+    if not novel:
+        return qrows
+    from utils.novels import fits_novel
+    return [q for q in qrows if q.passage_id or fits_novel(q, novel)]
+
+
 # Drawing many papers in one go (the offline package draws one per student)
 # would reload each subject's whole bank per student. Inside ``shared_pools()``
 # the pool and the coded-topic map are read once per subject for the thread.
@@ -451,16 +477,13 @@ def _fit_english(exam, subject_id, attempt, items, served, subject=None):
         return items, served
     passages, qrows = _subject_pool(exam, subject_id)
     rng = random.Random(_seed(attempt, subject_id, 'topup'))
-    novel = (getattr(exam, 'novel_title', None) or '').strip().lower()
-    if not novel:
-        novel = (_default_novel([q for q in qrows if (q.section or '') == 'novel']) or '').strip().lower()
+    novel = paper_novel(exam, qrows)
 
     def ok_novel(q):
-        if (q.section or '') != 'novel':
-            return True
-        from utils.myschool import same_novel
-        from utils.novels import allowed
-        return bool(novel) and same_novel(novel, q.topic or '') and allowed(q, novel)
+        from utils.novels import fits_novel, book_of
+        if not novel:
+            return book_of(q) is None
+        return fits_novel(q, novel)
 
     loose = [q for q in qrows if not q.passage_id and q.id not in served and ok_novel(q)]
     tagged = [q for q in loose if (q.section or '').strip()]
@@ -525,6 +548,10 @@ def _draw_subject_items(exam, subject_id, attempt, subject=None):
     passages, qrows = _subject_pool(exam, subject_id)
     if not qrows:
         return [], set()
+    if subject is None:
+        subject = db.session.get(Subject, subject_id)
+    if _english_subject(exam, subject_id, subject):
+        qrows = _current_novel_only(exam, qrows)
 
     by_passage, standalone = {}, []
     for q in qrows:
@@ -535,8 +562,6 @@ def _draw_subject_items(exam, subject_id, attempt, subject=None):
 
     rng = random.Random(_seed(attempt, subject_id, 'order'))
 
-    if subject is None:
-        subject = db.session.get(Subject, subject_id)
     subj_name = subject.name if subject else ''
     has_sections = any((q.section or '').strip() for q in qrows)
     item_topic_map = _coded_item_topic_map(subject_id)
@@ -558,12 +583,10 @@ def _draw_subject_items(exam, subject_id, attempt, subject=None):
         # each year's paper tests the correct JAMB-recommended text. Questions are
         # tagged with the novel in their ``topic``. If the mock names no novel, any
         # novel question is eligible.
-        novel = (getattr(exam, 'novel_title', None) or '').strip().lower()
         nq = questions_by_section.get('novel')
-        # never mix novels from several years: use the mock's named novel, else
-        # default to the most recent recommended text present in the pool.
-        if not novel and nq:
-            novel = (_default_novel(nq) or '').strip().lower()
+        # never mix novels from several years: the mock's named novel, else the
+        # one students study now, else the most recent text in the pool.
+        novel = paper_novel(exam, qrows).lower() if nq else ''
         if novel and nq:
             def _novel_match(q):
                 # tolerant match: the mock's title and the question's novel tag

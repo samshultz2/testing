@@ -125,10 +125,12 @@ def test_bank_comprehension_keeps_passages_whole(app):
         assert all(len(pi['questions']) == 5 for pi in passage_items)
 
 
-def test_bank_novel_defaults_to_one_recommended_text(app):
+def test_bank_novel_defaults_to_one_recommended_text(app, monkeypatch):
     """With no novel named on the mock, the draw serves questions from only ONE
-    novel (the most recent), never mixing novels from several years."""
+    novel — the one students study now — never an older year's text."""
     from utils.mock_jamb_sitting import subject_items
+    from utils import study
+    monkeypatch.setattr(study, 'current_novel', lambda today=None: 'The Life Changer — Khadija Abubakar Jalli')
     with app.app_context():
         _SEQ[0] += 1
         bid = Branch.get_default().id
@@ -147,7 +149,7 @@ def test_bank_novel_defaults_to_one_recommended_text(app):
         att = MockJAMBAttempt(mock_exam_id=ex.id, student_id=1); db.session.add(att); db.session.flush()
         items, served = subject_items(ex, eng.id, att)
         topics = {db.session.get(MockJAMBQuestion, qid).topic for qid in served}
-        assert topics == {'The Life Changer'}          # only the most recent novel, not both
+        assert topics == {'The Life Changer'}          # only the current novel, not both
 
 
 def test_draw_paper_arrange_keeps_section_order():

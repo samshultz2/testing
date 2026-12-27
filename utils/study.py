@@ -57,9 +57,10 @@ def not_reported(model):
     return model.id.notin_(held)
 
 
-def usable(subject_id=None):
+def usable(subject_id=None, all_novels=False):
     """Bank questions a student may study: not tied to one mock, not waiting
-    for a missing picture, not under an open report."""
+    for a missing picture, not under an open report, and (Use of English) not
+    on an older novel unless ``all_novels``."""
     from models import MockJAMBQuestion as Q
     q = Q.query.filter(Q.mock_exam_id.is_(None), Q.needs_image.isnot(True))
     held = not_reported(Q)
@@ -74,7 +75,39 @@ def usable(subject_id=None):
     # a novel set to "real JAMB only" / "practice only" hides the other kind
     from utils.novels import hidden_clause
     hide = hidden_clause(Q)
-    return q.filter(hide) if hide is not None else q
+    if hide is not None:
+        q = q.filter(hide)
+    # Use of English: questions on JAMB's older texts stay out — only the
+    # novel students are studying now (see current_novel)
+    old = set() if all_novels else _old_novel_ids(subject_id)
+    return q.filter(~Q.id.in_(sorted(old))) if old else q
+
+
+def _english_ids():
+    from models import Subject
+    from utils.jamb_blueprint import norm_subject
+    return [s.id for s in Subject.query.filter(Subject.name.ilike('%english%')).all()
+            if norm_subject(s.name) == 'english language']
+
+
+def _old_novel_ids(subject_id=None):
+    """Ids of English questions on a novel other than the current one."""
+    try:
+        eng = _req_memo('english_ids', None, _english_ids)
+        if subject_id and subject_id not in eng:
+            return set()
+        title = _req_memo('current_novel', None, current_novel)
+        if not title:
+            return set()
+        from utils.novels import other_novel_ids
+        out = set()
+        for sid in ([subject_id] if subject_id else eng):
+            out |= other_novel_ids(sid, title)
+        return out
+    except Exception:
+        from models import db
+        db.session.rollback()
+        return set()
 
 
 def student_subject_names(student):
@@ -1229,7 +1262,7 @@ def novel_titles(subject_id):
     from models import MockJAMBQuestion as Q
     from utils import myschool as ms
     agg, names = {}, {}
-    for topic, n in (usable(subject_id).filter(Q.section == 'novel')
+    for topic, n in (usable(subject_id, all_novels=True).filter(Q.section == 'novel')
                      .with_entities(Q.topic, func.count(Q.id)).group_by(Q.topic).all()):
         if not topic or ms.is_generic_novel_tag(topic):
             continue

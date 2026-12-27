@@ -103,6 +103,102 @@ def mode_for(title):
     return 'both'
 
 
+# ---------------------------------------------------------------------------
+# only the current novel: questions on JAMB's older texts stay out
+# ---------------------------------------------------------------------------
+
+UNKNOWN_BOOK = '?'
+
+
+def _catalogued(topic, title=None):
+    """The topic names a recommended text (built-in, the school's own, or the
+    novel now being studied)."""
+    from utils.myschool import novel_catalogue, same_novel
+    t = (topic or '').strip()
+    if not t:
+        return False
+    if title and same_novel(title, t):
+        return True
+    return any(same_novel(c['value'], t) for c in novel_catalogue())
+
+
+def book_of(q, title=None):
+    """The recommended text an English question is on: its tag, else (Novel
+    section) the text JAMB set for its exam year, else UNKNOWN_BOOK; for a
+    question filed elsewhere, a novel named in its tag or wording. None when
+    it is not a novel question."""
+    from utils import myschool as ms
+    topic = (getattr(q, 'topic', None) or '').strip()
+    if (getattr(q, 'section', None) or '') == 'novel':
+        if _catalogued(topic, title):
+            return topic
+        return ms.novel_for_year(getattr(q, 'exam_year', None)) or UNKNOWN_BOOK
+    if topic and not ms.is_generic_novel_tag(topic) and _catalogued(topic, title):
+        return topic
+    text = getattr(q, 'question_text', None) or ''
+    from utils.novel_repair import _clearly_other, _title_in_text
+    if text and not _clearly_other(text):
+        return _title_in_text(text)
+    return None
+
+
+def fits_novel(q, title):
+    """May this question be served while ``title`` is the set novel? Every
+    non-novel question may; a novel question only when it is on ``title`` (and
+    the novel's question setting allows it). No title known: no filtering."""
+    if not (title or '').strip():
+        return True
+    book = book_of(q, title)
+    if book is None:
+        return True
+    from utils.myschool import same_novel
+    return book != UNKNOWN_BOOK and same_novel(title, book) and allowed(q, title)
+
+
+def other_novel_ids(subject_id, title):
+    """Ids of a subject's questions on any novel but ``title`` (see fits_novel)
+    — the Novel section, plus questions filed elsewhere whose tag or wording
+    names a recommended text. Cached for the request."""
+    if not subject_id or not (title or '').strip():
+        return set()
+    try:
+        from flask import g, has_app_context
+        cache = g.setdefault('_other_novel_ids', {}) if has_app_context() else {}
+    except Exception:
+        cache = {}
+    key = (subject_id, title)
+    if key in cache:
+        return cache[key]
+    from sqlalchemy import or_
+    from models import MockJAMBQuestion as Q
+    from utils.myschool import novel_catalogue
+    words = set()
+    for c in novel_catalogue():
+        t = (c.get('title') or '').strip()
+        t = t[4:] if t.lower().startswith('the ') else t
+        if len(t) >= 6:
+            words.add(t)
+    t = title.split(' — ')[0].strip()
+    t = t[4:] if t.lower().startswith('the ') else t
+    if len(t) >= 6:
+        words.add(t)
+    from models import db
+    topics = [tp for (tp,) in db.session.query(Q.topic).filter(
+        Q.subject_id == subject_id, Q.topic.isnot(None), Q.topic != '').distinct().all()]
+    named = [tp for tp in topics if _catalogued(tp, title)]
+    conds = [Q.section == 'novel']
+    if named:
+        conds.append(Q.topic.in_(named))
+    conds += [Q.question_text.ilike('%' + w.replace('%', '').replace('_', ' ') + '%') for w in words]
+    out = set()
+    for row in (Q.query.filter(Q.subject_id == subject_id, or_(*conds))
+                .with_entities(Q.id, Q.section, Q.topic, Q.exam_year, Q.question_text, Q.source).all()):
+        if not fits_novel(row, title):
+            out.add(row.id)
+    cache[key] = out
+    return out
+
+
 _CH_TAG = re.compile(r'^\s*(?:chapter|chap\.?|ch\.?)\s*(\d{1,3})\s*$', re.I)
 
 
