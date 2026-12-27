@@ -1141,7 +1141,8 @@ const toVItems = (vs: any[], meta: string) => (vs || []).map((v: any, i: number)
 export function StudyVariantFormulaScreen({ navigation, route }: any) {
   const { init, printed } = route.params || {};
   const [f, setF] = useState(init || { formula: '', givens: '', find: '' });
-  const back = (todo: string) => navigation.navigate({ name: 'StudyVariantEdit', params: { formulaDo: { todo, f, at: Date.now() } }, merge: true });
+  // popTo: back to the examples page already open (navigate would open a second, empty one)
+  const back = (todo: string) => navigation.popTo('StudyVariantEdit', { formulaDo: { todo, f, at: Date.now() } }, { merge: true });
   return (
     <ScrollView style={{ flex: 1, backgroundColor: C.bg }} contentContainerStyle={{ padding: 16, paddingBottom: 40 }} keyboardShouldPersistTaps="handled">
       <View style={s.card}>

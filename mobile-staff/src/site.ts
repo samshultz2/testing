@@ -75,7 +75,7 @@ export function useSite<T = any>(initialUrl: string): SitePage<T> {
 
 export function queryOf(url: string): Record<string, string> {
   const out: Record<string, string> = {};
-  (url.split('?')[1] || '').split('&').filter(Boolean).forEach((kv) => {
+  ((url || '').split('?')[1] || '').split('&').filter(Boolean).forEach((kv) => {
     const [k, v = ''] = kv.split('=').map((x) => decodeURIComponent(x.replace(/\+/g, ' ')));
     out[k] = v;
   });
