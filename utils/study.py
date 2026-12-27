@@ -200,20 +200,19 @@ def overview(student):
 
 
 def mistake_ids(student, subject_id=None):
-    """Questions whose LATEST try was wrong."""
+    """Questions whose LATEST try was wrong (one query: the database picks each
+    question's latest try)."""
+    return set(_req_memo('mistake_ids', (student.id, subject_id), lambda: _mistake_ids(student, subject_id)))
+
+
+def _mistake_ids(student, subject_id):
     from models import db, StudyAnswer
-    q = db.session.query(StudyAnswer.question_id, func.max(StudyAnswer.id)).filter(
-        StudyAnswer.student_id == student.id)
+    latest = db.session.query(func.max(StudyAnswer.id)).filter(StudyAnswer.student_id == student.id)
     if subject_id:
-        q = q.filter(StudyAnswer.subject_id == subject_id)
-    latest = [mid for _qid, mid in q.group_by(StudyAnswer.question_id).all()]
-    if not latest:
-        return set()
-    wrong = set()
-    for i in range(0, len(latest), 500):
-        wrong |= {qid for (qid,) in db.session.query(StudyAnswer.question_id).filter(
-            StudyAnswer.id.in_(latest[i:i + 500]), StudyAnswer.is_correct.is_(False)).all()}
-    return wrong
+        latest = latest.filter(StudyAnswer.subject_id == subject_id)
+    latest = latest.group_by(StudyAnswer.question_id)
+    return frozenset(qid for (qid,) in db.session.query(StudyAnswer.question_id).filter(
+        StudyAnswer.id.in_(latest.scalar_subquery()), StudyAnswer.is_correct.is_(False)).all())
 
 
 def _topic_of(q, maps, coded):

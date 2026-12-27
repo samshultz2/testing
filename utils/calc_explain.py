@@ -198,9 +198,38 @@ def eligible_ids(subject_id, redo=False, only=None, aside=False):
     return [q.id for q in rows if not skip_reason(q)]
 
 
-def counts(subject_id):
+_COUNTS = {}
+COUNTS_TTL = 120          # seconds
+
+
+def counts(subject_id, fresh=False):
     """For the card: what a run would send ("waiting"), and what it can't
-    send or has set aside, so the waiting count can reach 0."""
+    send or has set aside, so the waiting count can reach 0.
+
+    Reading and checking every calculation question of a subject takes a
+    noticeable part of a second on a big bank, and the bank page shows this
+    on every visit, so it is remembered for two minutes per school database
+    (a finished run clears it)."""
+    import time as _t
+    from models import db
+    key = (str(db.engine.url), subject_id)
+    from flask import current_app
+    fresh = fresh or current_app.testing
+    hit = _COUNTS.get(key)
+    if not fresh and hit and _t.monotonic() - hit[0] < COUNTS_TTL:
+        return dict(hit[1])
+    out = _counts(subject_id)
+    if len(_COUNTS) > 500:
+        _COUNTS.clear()
+    _COUNTS[key] = (_t.monotonic(), out)
+    return dict(out)
+
+
+def forget_counts():
+    _COUNTS.clear()
+
+
+def _counts(subject_id):
     from models import MockJAMBQuestion
     from utils.answer_ai import skip_reason
     rows = eligible_query(subject_id).with_entities(MockJAMBQuestion).all()
@@ -533,6 +562,7 @@ def running(subject_id):
 
 
 def start(subject, ids, created_by=None):
+    forget_counts()
     from models import local_now
     from utils import jobs
     ids = list(ids)[:MAX_QUESTIONS]
@@ -693,6 +723,7 @@ def run_job(job, subject_id=None, ids=(), phase='submit', batch_id=None, attempt
         db.session.commit()
     st['why'] = why
     st.update(stage='done', message=summary(st))
+    forget_counts()
     _save(subject_id, st)
     return {'phase': 'done', **res}
 
@@ -779,6 +810,7 @@ def _run_quick(subject, st, ids, cfg):
         st.update(stage='failed', message=answer_ai._friendly(errors[0]))
     else:
         st.update(stage='done', message=summary(st))
+    forget_counts()
     _save(sid, st)
     return {'phase': 'done', **res}
 

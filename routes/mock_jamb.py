@@ -2954,9 +2954,14 @@ def bank_needs_images():
     alarm) inline. Queued questions are held out of exams until resolved."""
     from sqlalchemy import func
     from utils import mock_figures
-    # Re-scan at most every 30s (uploads and "not needed" clear their own
-    # question's flag at once); tests always re-scan.
-    mock_figures.sync(force=current_app.testing, every=30)
+    # The scan for newly worded-around-a-figure questions reads the whole bank
+    # (seconds on a big one), so it runs in the background, at most every 30s;
+    # the list shows what is flagged now. Uploads and "not needed" clear their
+    # own question's flag at once. Tests scan inline.
+    if current_app.testing:
+        mock_figures.sync(force=True)
+    else:
+        mock_figures.sync_soon(every=30)
     subjects = _mock_subjects()
     subject_id = request.args.get('subject_id', type=int)
     year = (request.args.get('year') or '').strip()

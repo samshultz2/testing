@@ -43,7 +43,21 @@ def _subject_rows(student):
 
 def _tries(student, subject_ids, since=None):
     """[(subject_id, topic, question_id, is_correct, date)] oldest first,
-    topics as students see them (coded syllabus names where coded)."""
+    topics as students see them (coded syllabus names where coded).
+
+    Read once per request (the study home asks for every try and for this
+    week's); ``since`` filters that list."""
+    from utils import study
+    if not subject_ids:
+        return []
+    rows = study._req_memo('review_tries', (student.id, tuple(sorted(subject_ids))),
+                           lambda: _read_tries(student, subject_ids))
+    if since is None:
+        return list(rows)
+    return [r for r in rows if r[4] >= since]
+
+
+def _read_tries(student, subject_ids):
     from models import db, StudyAnswer, MockJAMBQuestion as Q
     from utils.coded_topics import label_maps, NOT_CODED
     if not subject_ids:
@@ -52,9 +66,6 @@ def _tries(student, subject_ids, since=None):
                           StudyAnswer.question_id, StudyAnswer.is_correct, StudyAnswer.created_at)
          .join(StudyAnswer, StudyAnswer.question_id == Q.id)
          .filter(StudyAnswer.student_id == student.id, Q.subject_id.in_(list(subject_ids))))
-    if since is not None:
-        from datetime import datetime
-        q = q.filter(StudyAnswer.created_at >= datetime.combine(since, datetime.min.time()))
     rows = q.order_by(StudyAnswer.id).all()
     maps, coded = label_maps(set(subject_ids))
     from utils import english_revision as er

@@ -44,8 +44,10 @@ def _memo(name, key, fn):
 
 
 def english_ids():
+    # one frozen set per request (this is asked once per answer row, thousands
+    # of times on the study home: copying it each time was most of the cost)
     from utils import study
-    return set(_memo('english_ids', None, study._english_ids))
+    return _memo('english_ids_f', None, lambda: frozenset(study._english_ids()))
 
 
 def is_english(subject_id):
@@ -80,9 +82,14 @@ def label(subject_id, code, topic, subtopic, section, text, maps, coded):
     """As coded_topics.label (the topic only), with English put under its section."""
     from utils.coded_topics import label as coded_label
     if is_english(subject_id):
-        t = topic_for(section, text, subtopic)
-        if t:
-            return t
+        # the same question is labelled many times a request (once per try):
+        # reading its wording for the section is the slow part, so remember it
+        memo = _memo('en_labels', None, dict)
+        k = (subject_id, code, topic, subtopic, section, text)
+        if k not in memo:
+            t = topic_for(section, text, subtopic)
+            memo[k] = t if t else coded_label(subject_id, code, topic, subtopic, maps, coded)[0]
+        return memo[k]
     t, _s = coded_label(subject_id, code, topic, subtopic, maps, coded)
     return t
 

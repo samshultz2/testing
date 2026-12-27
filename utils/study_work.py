@@ -283,8 +283,11 @@ def open_report_count():
 
 def grouped_reports(status='open', subject_id=None):
     """One entry per question: the question, its reports, reasons counted."""
+    from sqlalchemy.orm import contains_eager
     from models import QuestionReport, MockJAMBQuestion as Q
-    q = QuestionReport.query.join(Q, Q.id == QuestionReport.question_id).filter(QuestionReport.status == status)
+    # the question comes in the same query (not one query per report)
+    q = (QuestionReport.query.join(Q, Q.id == QuestionReport.question_id)
+         .options(contains_eager(QuestionReport.question)).filter(QuestionReport.status == status))
     if subject_id:
         q = q.filter(Q.subject_id == subject_id)
     groups = {}
