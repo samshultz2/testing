@@ -334,3 +334,35 @@ def test_percentage_changes_and_never_the_same_answer():
     for seed in range(1, 40):
         v = qv.make(tpl, seed)
         assert v['options'][[L for L, _t in v['options']].index(v['correct'])][1].split()[0] != '4'
+
+
+def test_staff_app_sees_examples_and_approves(app, client, calc):
+    """The staff app's New numbers screen: waiting examples with the right
+    answer marked, approve from the phone, and the Study area count."""
+    import inspect
+    from tests.test_api_v1_staff import school as _school, _sign_in, _h
+    _c, sids, _stid, qid = calc
+    gen = inspect.unwrap(_school)(app)
+    next(gen)
+    try:
+        with app.app_context():
+            QuestionTemplate.query.filter_by(question_id=qid).update({'status': 'pending'})
+            db.session.commit()
+        tok = _sign_in(client, 'sapp_admin')
+        home = client.get('/api/v1/staff/site/mock-jamb/study', headers=_h(tok)).get_json()
+        assert home['variants_waiting'] >= 1
+        d = client.get('/api/v1/staff/site/mock-jamb/study/variants?subject_id=%d&show=pending' % sids[2], headers=_h(tok)).get_json()
+        assert 'rows' in d, sorted(d)
+        row = [r for r in d['rows'] if r['row']['question_id'] == qid][0]
+        assert row['row']['status'] == 'pending' and row['sample']['correct'] in 'ABCD' and row['sample']['options']
+        assert d['counts']['pending'] >= 1
+        r = client.post('/api/v1/staff/site/mock-jamb/study/variants/approve', headers=_h(tok),
+                        data={'subject_id': sids[2], 'question_id': qid, 'show': 'pending'})
+        assert r.status_code < 400, r.get_data(as_text=True)[:300]
+        with app.app_context():
+            assert qv.template_for(qid) is not None
+        client.post('/api/v1/staff/site/mock-jamb/study/variants/%d' % qid, headers=_h(tok), data={'action': 'off'})
+        with app.app_context():
+            assert qv.template_for(qid) is None
+    finally:
+        next(gen, None)

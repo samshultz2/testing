@@ -494,7 +494,7 @@ TEMPLATE_DATA = {
     # Smaller pages: Mock JAMB study area admin, batch result scans, background
     # tasks, branch overview, dashboard widgets, error log, share the app,
     # per-term assessment settings, timetable generator teacher import
-    'mock_jamb.study_admin', 'mock_jamb.study_work_view', 'mock_jamb.study_notes_admin', 'mock_jamb.study_note_edit',
+    'mock_jamb.study_admin', 'mock_jamb.study_variants_admin', 'mock_jamb.study_variants_approve', 'mock_jamb.study_variant_edit', 'mock_jamb.study_work_view', 'mock_jamb.study_notes_admin', 'mock_jamb.study_note_edit',
     'results.scan_batch', 'results.tasks', 'main.branch_overview', 'main.dashboard_customize', 'main.error_log',
     'main.share_app', 'settings.term_assessments', 'settings.term_assessment_edit', 'generator.import_teachers',
 }

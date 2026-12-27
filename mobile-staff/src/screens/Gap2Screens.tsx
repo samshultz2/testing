@@ -105,10 +105,22 @@ export function StudyAdminScreen({ navigation, route }: any) {
           <Head title="Study area" sub="Set work for a class and follow who finished"
             right={<ActionMenu items={[
               { icon: 'book-outline', label: 'Topic notes', onPress: () => navigation.push('StudyNotes', { url: '/mock-jamb/study/notes' }) },
+              { icon: 'shuffle-outline', label: `New numbers${d.variants_waiting ? ` (${d.variants_waiting} to approve)` : ''}`, onPress: () => navigation.push('StudyVariants', { url: '/mock-jamb/study/variants?show=pending' }) },
               { icon: 'flag-outline', label: `Question reports${d.reports_open ? ` (${d.reports_open})` : ''}`, onPress: () => navigation.push('MockReports', { url: '/mock-jamb/bank/reports' }) },
               { icon: 'library-outline', label: 'Novel PDFs, chapters and questions', onPress: () => navigation.push('MockNovels', { url: '/mock-jamb/novels' }) },
             ]} />} />
           {banner}
+          {d.variants_waiting ? (
+            <Pressable onPress={() => navigation.push('StudyVariants', { url: '/mock-jamb/study/variants?show=pending' })} accessibilityRole="button"
+              style={[s.card, { flexDirection: 'row', alignItems: 'center', backgroundColor: tbg('#eef2ff'), borderColor: tbd('#c7d2fe') }]}>
+              <Icon name="shuffle-outline" size={20} color={C.brand} style={{ marginRight: 10 }} />
+              <View style={{ flex: 1 }}>
+                <Text style={{ fontWeight: '700', color: C.ink }}>{d.variants_waiting} question{d.variants_waiting === 1 ? '' : 's'} waiting for new-number approval</Text>
+                <Text style={{ color: C.slate, fontSize: 12.5 }}>Students get new numbers only after you approve. Tap to review.</Text>
+              </View>
+              <Icon name="chevron-forward" size={18} color={C.muted} />
+            </Pressable>
+          ) : null}
           <Tiles hero items={[
             { label: 'Study work set', value: works.length, sub: `${open} still open` },
             { label: 'Questions reported', value: d.reports_open || 0, tone: d.reports_open ? 'bad' : 'good', sub: d.reports_open ? 'waiting for a check' : 'nothing waiting',
@@ -937,5 +949,88 @@ export function GenTeacherImportScreen({ navigation, route }: any) {
         </View>
       </>
     )}</PageView>
+  );
+}
+
+/** New numbers: check each auto-made calculation template's example and
+ *  approve it, so students who have seen a question get fresh numbers. */
+export function StudyVariantsScreen({ route }: any) {
+  const p = useSite(route.params?.url || '/mock-jamb/study/variants?show=pending');
+  const d = p.data;
+  const { notify, banner } = useNotice();
+  const [picked, setPicked] = useState<number[]>([]);
+  const [busy, setBusy] = useState('');
+  useEffect(() => { setPicked([]); }, [d?.subject?.id, d?.show]);
+  const BASE = '/mock-jamb/study/variants';
+  const approve = async (all: boolean) => {
+    const n = all ? (d.counts?.pending || 0) : picked.length;
+    if (!n) return;
+    if (!(await confirm(all ? `Approve all ${n} waiting in ${d.subject?.name}?` : `Approve ${n} question${n === 1 ? '' : 's'}?`,
+      'Students who have seen these questions will get them with new numbers.', 'Approve'))) return;
+    setBusy(all ? 'all' : 'ticked');
+    const r = await act(BASE + '/approve', all ? { subject_id: d.subject.id, all: '1', show: d.show || '' } : { subject_id: d.subject.id, question_id: picked, show: d.show || '' });
+    setBusy('');
+    if (!r.ok) return notify('error', r.error);
+    notify('success', `${n} approved.`);
+    setPicked([]);
+    p.refresh();
+  };
+  const turn = async (qid: number, action: 'off' | 'on' | 'approve') => {
+    setBusy('q' + qid);
+    const r = await act(`${BASE}/${qid}`, { action });
+    setBusy('');
+    if (!r.ok) return notify('error', r.error);
+    notify('success', action === 'off' ? 'Switched off: this question keeps its own numbers.' : 'Approved.');
+    p.refresh();
+  };
+  return (
+    <PageView p={p} footer={() => d?.rows?.length && d.show === 'pending' ? (
+      <SaveBar text={picked.length ? `${picked.length} ticked` : 'Tick the ones you checked'} sub={`${d.counts?.pending || 0} waiting in ${d.subject?.name || ''}`}>
+        <View style={{ flexDirection: 'row', gap: 6 }}>
+          <Button title="Approve all" kind="ghost" busy={busy === 'all'} onPress={() => approve(true)} style={{ minHeight: 44 }} />
+          <Button title="Approve ticked" icon="checkmark" busy={busy === 'ticked'} disabled={!picked.length} onPress={() => approve(false)} style={{ minHeight: 44 }} />
+        </View>
+      </SaveBar>
+    ) : null}>{() => {
+      const c = d.counts || {};
+      const rows = (d.rows || []).filter((r: any) => r.question && r.sample);
+      const items = rows.map((r: any, i: number) => ({
+        id: r.row.question_id, num: String(i + 1), html: r.sample.text,
+        options: (r.sample.options || []).map(([L, t]: any) => ({ L, html: t, ok: L === r.sample.correct })),
+        picked: picked.includes(r.row.question_id),
+        badge: r.row.status === 'pending' ? { text: 'Waiting', bg: '#fef3c7', fg: '#92400e' } : r.row.status === 'off' ? { text: 'Off', bg: '#f1f5f9', fg: '#475569' } : { text: 'Approved', bg: '#dcfce7', fg: '#166534' },
+        meta: `Question #${r.row.question_id}${r.question.exam_year ? ` · ${r.question.exam_year}` : ''}${r.row.source === 'staff' ? ' · written by staff' : ''} · example with new numbers; green is the right answer`,
+      }));
+      const tap = (id: number) => d.show === 'pending' ? setPicked(picked.includes(id) ? picked.filter((x) => x !== id) : [...picked, id]) : undefined;
+      return (
+        <>
+          <Head title="New numbers" sub="Approve before students see a question with fresh numbers" />
+          {banner}
+          <Select value={d.subject?.id ?? ''} options={(d.subjects || []).map((x: any) => ({ value: x.id, label: x.name }))} onChange={(v) => p.go({ subject_id: v })} />
+          <Seg value={d.show || ''} onChange={(v) => p.go({ show: v })} options={[{ value: 'pending', label: `Waiting ${c.pending || 0}` }, { value: 'ok', label: `Approved ${c.ok || 0}` }, { value: 'off', label: `Off ${c.off || 0}` }, { value: '', label: 'All' }]} />
+          {d.show === 'pending' && rows.length ? <Text style={{ color: C.slate, marginBottom: 8, lineHeight: 19 }}>Each card is the question with new numbers. Check the green answer is right, then tap the card to tick it. Switch off any that look wrong.</Text> : null}
+          {canDrawMaths() ? (
+            rows.length ? <MathList items={items} select={d.show === 'pending'} onTap={tap} /> : null
+          ) : items.map((it: any) => (
+            <Pressable key={it.id} onPress={() => tap(it.id)} style={[s.card, it.picked && { borderColor: C.brand, borderWidth: 2 }]}>
+              <Text style={{ color: C.ink, lineHeight: 20 }}>{it.num}. {it.html}</Text>
+              {it.options.map((o: any) => <Text key={o.L} style={{ color: o.ok ? C.good : C.slate, fontWeight: o.ok ? '700' : '400', marginTop: 3 }}>{o.L}. {o.html}</Text>)}
+              <Text style={{ color: C.muted, fontSize: 12, marginTop: 4 }}>{it.badge.text} · {it.meta}</Text>
+            </Pressable>
+          ))}
+          {rows.map((r: any) => r.row.status !== 'off' || d.show === 'off' ? (
+            <View key={r.row.question_id} style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 6 }}>
+              <Text style={{ flex: 1, color: C.muted, fontSize: 12.5 }}>#{r.row.question_id}</Text>
+              {r.row.status === 'pending' ? <Button title="Approve" kind="soft" busy={busy === 'q' + r.row.question_id} onPress={() => turn(r.row.question_id, 'approve')} style={{ minHeight: 34 }} /> : null}
+              {r.row.status !== 'off'
+                ? <Button title="Switch off" kind="ghost" busy={busy === 'q' + r.row.question_id} onPress={() => turn(r.row.question_id, 'off')} style={{ minHeight: 34 }} />
+                : <Button title="Switch on" kind="soft" busy={busy === 'q' + r.row.question_id} onPress={() => turn(r.row.question_id, 'on')} style={{ minHeight: 34 }} />}
+            </View>
+          ) : null)}
+          {!rows.length ? <Blank icon="shuffle-outline" title={d.show === 'pending' ? 'Nothing waiting' : 'No questions here'}
+            text={d.show === 'pending' ? 'Every question with new numbers in this subject is checked.' : 'Change the filter or subject.'} /> : null}
+        </>
+      );
+    }}</PageView>
   );
 }
