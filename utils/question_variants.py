@@ -35,7 +35,7 @@ import math
 import random
 import re
 
-VERSION = 1
+VERSION = 2          # 2: every value the formula uses is printed in the question (or a constant)
 SAMPLE_SEEDS = (11, 23, 37, 41, 53, 67)
 NEED_SAMPLES = 4
 TRIES = 150
@@ -395,6 +395,9 @@ def build(q, subject_name=None):
             return None, 'a number appears more than once in the question'
     if not spans:
         return None, 'no given number found in the question'
+    bad = unprinted(syms, text)
+    if bad:
+        return None, bad
     spans.sort()
     if any(spans[i][1] > spans[i + 1][0] for i in range(len(spans) - 1)):
         return None, 'numbers overlap'
@@ -425,6 +428,43 @@ def build(q, subject_name=None):
 
 
 CONSTANTS = {'g', 'c', 'h', 'G', 'R', 'k', 'e', 'N_A', 'NA', 'epsilon_0', 'mu_0', 'sigma', 'pi', 'F', 'L_A'}
+
+# a value printed in another unit: 200 g in the question, 0.2 kg in the working
+_UNIT_SCALES = (1, 1000, 0.001, 100, 0.01, 60, 1 / 60.0, 3600, 1 / 3600.0, 1e6, 1e-6)
+
+
+def _num_forms(x):
+    out = set()
+    for d in range(0, 7):
+        s = ('%.' + str(d) + 'f') % x
+        if abs(float(s) - x) <= 1e-9 * max(1.0, abs(x)):
+            out.add(s)
+            out.add(s.rstrip('0').rstrip('.') if '.' in s else s)
+            break
+    return {f for f in out if f and f not in ('0', '-0')}
+
+
+def printed(value, text):
+    """Is this value written in the question, as it is or in another unit?"""
+    for k in _UNIT_SCALES:
+        for f in _num_forms(value * k):
+            if re.search(r'(?<![\d.,])' + re.escape(f) + r'(?![\d]|\.\d)', text or ''):
+                return True
+    return False
+
+
+def unprinted(syms, text):
+    """'' when every value that stays fixed is a constant or written in the
+    question; else why not. A worked-out value the question doesn't print
+    (the mass left after decay, worked out from the starting mass) would stay
+    the same while the numbers it came from change, giving a wrong answer."""
+    for s in syms.values():
+        if s.get('var') or norm_sym(s['tex']) in CONSTANTS:
+            continue
+        if not printed(s['value'], text):
+            return '%s = %s is not in the question, so it would not change with the other numbers' % (
+                s['tex'], fmt_num(s['value'], s['dec']))
+    return ''
 
 
 def _answer(expr, vals, deg, solve=False, near=None):
@@ -881,12 +921,50 @@ def template_for(question_id):
     return templates_for([question_id]).get(question_id)
 
 
+_RECHECKED = set()
+
+
+def recheck_saved():
+    """Once per school database: templates saved before the "every value is
+    printed in the question" rule are checked against it; those that break it
+    are switched off (students get the question with its own numbers)."""
+    from models import db, QuestionTemplate, MockJAMBQuestion as Q
+    key = str(db.engine.url)
+    if key in _RECHECKED:
+        return 0
+    _RECHECKED.add(key)
+    off = 0
+    try:
+        rows = QuestionTemplate.query.all()
+        texts = dict(db.session.query(Q.id, Q.question_text).filter(
+            Q.id.in_([r.question_id for r in rows] or [-1])).all())
+        for r in rows:
+            try:
+                tpl = json.loads(r.data or '{}')
+            except ValueError:
+                continue
+            if tpl.get('v', 1) >= VERSION:
+                continue
+            if unprinted(tpl.get('syms', {}), texts.get(r.question_id, '')):
+                if r.status != 'off':
+                    r.status = 'off'
+                    off += 1
+            tpl['v'] = VERSION
+            r.data = json.dumps(tpl)
+        db.session.commit()
+    except Exception:
+        db.session.rollback()
+        _RECHECKED.discard(key)
+    return off
+
+
 def templates_for(ids):
     from models import db, QuestionTemplate
     ids = [i for i in ids if i]
     if not ids:
         return {}
     ensure_table()
+    recheck_saved()
     try:
         rows = QuestionTemplate.query.filter(QuestionTemplate.question_id.in_(ids),
                                              QuestionTemplate.status == 'ok').all()
@@ -1045,6 +1123,7 @@ def subject_total(subject_id, status=None):
 def counts(subject_id):
     from models import db, QuestionTemplate
     ensure_table()
+    recheck_saved()
     try:
         rows = (db.session.query(QuestionTemplate.status, db.func.count(QuestionTemplate.id))
                 .filter(QuestionTemplate.subject_id == subject_id).group_by(QuestionTemplate.status).all())
@@ -1173,6 +1252,7 @@ def subject_rows(subject_id, limit=300, status=None, page=None, per=PER_PAGE):
     subject_total()."""
     from models import QuestionTemplate, MockJAMBQuestion as Q
     ensure_table()
+    recheck_saved()
     q = QuestionTemplate.query.filter_by(subject_id=subject_id)
     if status:
         q = q.filter(QuestionTemplate.status == status)

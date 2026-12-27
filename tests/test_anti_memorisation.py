@@ -483,3 +483,45 @@ def test_edit_page_preview_shows_examples_without_saving(app, auth_client, calc)
         assert d['numbers']['changes'][0]['text'] and d['formula_html']
     finally:
         next(gen, None)
+
+
+def test_worked_out_value_not_in_question_blocks_new_numbers():
+    # the half-life question: the mass left (62.5 g) is worked out, not printed;
+    # it must not stay fixed while the starting mass changes
+    text = ('The half-life of a radioactive substance is 10 hours. If at some instance, the sample has a mass of 500 g, '
+            'calculate the time it will take \\(\\frac{7}{8}\\) of the sample to decay')
+    ex = ('[b]Formula:[/b] \\(t = T \\frac{\\log(N_0 / N)}{\\log 2}\\)[br][b]Given:[/b][ul][*]\\(T = 10\\ \\text{hours}\\)'
+          '[*]\\(N_0 = 500\\ \\text{g}\\)[*]\\(N = 62.5\\ \\text{g}\\)[/ul][b]Find:[/b] \\(t\\)[br][b]Answer:[/b] 30 hours')
+    q = FakeQ(text=text, explanation=ex, options=[('A', '10 hours'), ('B', '30 hours'), ('C', '20 hours'), ('D', '3 hours')], key='B')
+    tpl, why = qv.build(q)
+    assert tpl is None and 'N = 62.5' in why and 'not in the question' in why
+    # a value printed in another unit (200 g -> 0.2 kg) is fine: it stays as printed
+    stone = ('A stone of mass 200 g attached to a string is made to revolve in a vertical circle of radius 1.5 m at a '
+             'steady speed of 5 m/s. Calculate the tension in the string at the bottom of the circle.')
+    ex2 = ('[b]Formula:[/b] \\(T = mg + \\frac{mv^{2}}{r}\\)[br][b]Given:[/b][ul][*]\\(m = 0.2\\ \\text{kg}\\)'
+           '[*]\\(v = 5\\ \\text{m/s}\\)[*]\\(r = 1.5\\ \\text{m}\\)[*]\\(g = 9.8\\ \\text{m/s}^{2}\\)[/ul][b]Find:[/b] \\(T\\)'
+           '[br][b]Answer:[/b] 5.3 N')
+    tpl2, why2 = qv.build(FakeQ(text=stone, explanation=ex2, options=[('A', '5.3 N'), ('B', '3.3 N'), ('C', '2.0 N'), ('D', '1.3 N')], key='A'))
+    assert tpl2 is not None, why2
+    v = qv.make(tpl2, 11)
+    r, sp = [float(x) for x in re.findall(r'radius ([\d.]+) m at a steady speed of ([\d.]+)', v['text'])[0]]
+    right = dict(v['options'])[v['correct']]
+    assert abs(float(right.split()[0]) - round(0.2 * 9.8 + 0.2 * sp * sp / r, 1)) < 1e-9
+
+
+def test_saved_templates_breaking_the_rule_are_switched_off(app, calc):
+    import json as _json
+    _c, sids, _stid, qid = calc
+    with app.app_context():
+        row = QuestionTemplate.query.filter_by(question_id=qid).first()
+        tpl = _json.loads(row.data)
+        tpl['v'] = 1
+        k = next(iter(tpl['syms']))
+        tpl['syms'][k]['var'] = False
+        tpl['syms'][k]['value'] = 77.7                           # a fixed value the question doesn't print
+        row.data, row.status = _json.dumps(tpl), 'ok'
+        db.session.commit()
+        qv._RECHECKED.clear()
+        assert qv.template_for(qid) is None
+        row = QuestionTemplate.query.filter_by(question_id=qid).first()
+        assert row.status == 'off' and _json.loads(row.data)['v'] == qv.VERSION
