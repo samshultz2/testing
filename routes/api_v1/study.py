@@ -129,10 +129,11 @@ def study_review():
     """The weekend review set (Saturday and Sunday)."""
     from utils import study, study_review as sr
     st = g.api_student
-    if not sr.is_open():
+    day = sr.review_day(st)
+    if not sr.is_open(day):
         return api_error('Your weekend review opens on Saturday. Every topic you practise this week goes into it.',
                          404, 'closed')
-    row = sr.review(st)
+    row = sr.review(st, day)
     qs = sr.questions(row) if row else []
     if not qs:
         return api_error('Nothing to review yet: practise a few topics this week and they come back at the weekend.',
@@ -147,7 +148,7 @@ def study_review():
 @student_required
 def study_review_done():
     from utils import study_review as sr
-    row = sr.review(g.api_student, create=False)
+    row = sr.review(g.api_student, sr.review_day(g.api_student), create=False)
     if row is None:
         return api_error('No weekend review this week.', 404, 'none')
     sr.mark_done(row, body().get('correct'))

@@ -4931,10 +4931,11 @@ def study_review():
     def _inner():
         from utils import study, study_review as sr
         student = _study_student()
-        if not sr.is_open():
+        day = sr.review_day(student)
+        if not sr.is_open(day):
             flash('Your weekend review opens on Saturday. Keep studying this week: every topic you do goes into it.', 'info')
             return redirect(url_for('mock_jamb_portal.study_revise'))
-        row = sr.review(student)
+        row = sr.review(student, day)
         qs = sr.questions(row) if row else []
         if not qs:
             flash('Nothing to review yet: practise a few topics this week and they come back here at the weekend.', 'info')
@@ -4958,7 +4959,8 @@ def study_review_done():
     @cbt_login_required
     def _inner():
         from utils import study_review as sr
-        row = sr.review(_study_student(), create=False)
+        student = _study_student()
+        row = sr.review(student, sr.review_day(student), create=False)
         if row is None:
             return jsonify({'error': 'no review this week'}), 404
         sr.mark_done(row, (request.get_json(silent=True) or {}).get('correct'))

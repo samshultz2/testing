@@ -217,3 +217,45 @@ def test_final_month_on_pages(app, client, four, monkeypatch):
     assert c.get('/exam/mock-jamb/study').status_code == 200
     with app.app_context():
         assert sc.final_month(db.session.get(Student, stid)) is None   # no date: nothing
+
+
+def test_missed_weekend_review_can_be_caught_up_on_monday(app, client, four, monkeypatch):
+    c, sids, stid = four
+    _no_exam(app)
+    _answer(app, stid, sids[1], 'T1', MON + datetime.timedelta(days=2), 1, n=3)
+    nxt = MON + datetime.timedelta(days=7)                       # the Monday after
+    with app.app_context():
+        st = db.session.get(Student, stid)
+        assert sr.review_day(st, nxt) == nxt - datetime.timedelta(days=1)
+        state = sr.review_state(st, nxt)
+        assert state['open'] and state['catch_up'] and state['topics'] == 1
+        assert sr.reminder(st, nxt - datetime.timedelta(days=1), catch_up=True)[0].startswith('Catch up')
+        assert sr.review_day(st, nxt + datetime.timedelta(days=1)) == nxt + datetime.timedelta(days=1)   # Tuesday: gone
+    monkeypatch.setattr(sr, '_today', lambda today=None: today or nxt)
+    home = c.get('/exam/mock-jamb/study').get_data(as_text=True)
+    assert "Catch up on last weekend" in home and 'Today only' in home
+    r = c.get('/exam/mock-jamb/study/review')
+    assert r.status_code == 200
+    assert c.post('/exam/mock-jamb/study/review/done', json={'correct': 1},
+                  headers={'X-CSRFToken': 'tok'}).get_json()['ok'] is True
+    with app.app_context():
+        st = db.session.get(Student, stid)
+        assert sr.review_day(st, nxt) == nxt and not sr.review_state(st, nxt)['open']   # done: back to normal
+        StudyWeekly.query.filter_by(student_id=stid).delete()
+        db.session.commit()
+
+
+def test_finished_items_fold_into_done_today(app, four, monkeypatch):
+    c, sids, stid = four
+    _no_exam(app)
+    _answer(app, stid, sids[1], 'T1', MON + datetime.timedelta(days=2), 1, n=3)
+    monkeypatch.setattr(sr, '_today', lambda today=None: today or SAT)
+    with app.app_context():
+        st = db.session.get(Student, stid)
+        sr.mark_done(sr.review(st, SAT), 2)
+    home = c.get('/exam/mock-jamb/study').get_data(as_text=True)
+    left, _sep, folded = home.partition('Done today (')
+    assert folded and 'Weekend review' in folded and 'Weekend review' not in left
+    with app.app_context():
+        StudyWeekly.query.filter_by(student_id=stid).delete()
+        db.session.commit()

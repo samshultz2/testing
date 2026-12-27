@@ -200,10 +200,32 @@ def _row(student, today=None):
     return StudyWeekly.query.filter_by(student_id=student.id, week=week_start(today)).first()
 
 
+def review_day(student, today=None):
+    """The day the weekend review is worked out for: today, except on a
+    Monday when last weekend's review was missed (not done, and there was
+    something to review): then Sunday, so it can still be caught up."""
+    today = _today(today)
+    if today.weekday() != 0:
+        return today
+    sunday = today - timedelta(days=1)
+    try:
+        row = _safe_row(student, sunday)
+        if row is not None:
+            return today if row.completed_at else sunday
+        return sunday if week_topics(student, sunday) else today
+    except Exception:
+        return today
+
+
 def review_state(student, today=None, sched=None):
     """{open, done, correct, total, topics (this week), due (older topics due),
-    opens (the Saturday's date)}."""
+    opens (the Saturday's date), catch_up (Monday, last weekend's missed)}."""
     today = _today(today)
+    day = review_day(student, today)
+    if day != today:
+        st = review_state(student, day, sched)
+        st['catch_up'] = True
+        return st
     row = _safe_row(student, today)
     sched = sched if sched is not None else schedule(student, today)
     week = week_topics(student, today)
@@ -212,7 +234,7 @@ def review_state(student, today=None, sched=None):
     return {'open': is_open(today), 'done': bool(row and row.completed_at),
             'correct': row.correct if row else None, 'total': row.total if row else None,
             'topics': len(week), 'due': len(older_due),
-            'opens': (week_start(today) + timedelta(days=5)).isoformat()}
+            'opens': (week_start(today) + timedelta(days=5)).isoformat(), 'catch_up': False}
 
 
 def _safe_row(student, today):
@@ -327,7 +349,7 @@ def mark_done(row, correct):
     db.session.commit()
 
 
-def reminder(student, today=None):
+def reminder(student, today=None, catch_up=False):
     """(title, body) for a weekend reminder, or None (weekday, done, or
     nothing studied this week and nothing due)."""
     today = _today(today)
@@ -336,6 +358,8 @@ def reminder(student, today=None):
     st = review_state(student, today)
     if st['done'] or not (st['topics'] or st['due']):
         return None
+    if catch_up:
+        return 'Catch up on last weekend\'s review', 'You missed it at the weekend. It is here until tonight. About 15 minutes.'
     bits = []
     if st['topics']:
         bits.append('%d topic%s you studied this week' % (st['topics'], '' if st['topics'] == 1 else 's'))

@@ -35,6 +35,101 @@
 .sh-more[open] summary .fa-chevron-down{transform:rotate(180deg)}
 @media (max-width:420px){.sh-subs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>{% endblock %}
+{% macro today_rows(want) %}
+{% set done_today = daily_row and daily_row.completed_at %}
+{% set novel_done = (english and english.novel and not english.novel.finished and not english.novel.week_left
+     and not (english.novel.this_week|selectattr('read')|rejectattr('quiz_done')|selectattr('questions')|list)) or False %}
+    {% for it in plan_today %}
+    {% if it.kind in ('rest', 'exam') %}{% if not want %}
+    <div class="sa-row"><span class="ic {{ 'gr' if it.kind == 'exam' else 'sl' }}"><i class="fas {{ 'fa-flag-checkered' if it.kind == 'exam' else 'fa-bed' }}" aria-hidden="true"></i></span>
+      <span class="tx"><b>{{ it.subject }}</b><small>{{ it.topic }}</small></span></div>{% endif %}
+    {% elif (true if it.complete else false) == want %}
+    {% set href = url_for('mock_jamb_portal.study_paper_home') if it.kind == 'paper' else (url_for('mock_jamb_portal.study_cards') if it.kind == 'review' else (url_for('mock_jamb_portal.study_topic_notes', subject_id=it.subject_id, topic=it.topic, plan=it.n) if it.read_first else url_for('mock_jamb_portal.study_session', subject_id=it.subject_id, mode='practice', topic=it.topic or '', n=it.n))) %}
+    <a class="sa-row" href="{{ href }}">
+      <span class="ic {{ 'gr' if it.complete else 'in' }}"><i class="fas {{ 'fa-circle-check' if it.complete else ('fa-file-lines' if it.kind == 'paper' else ('fa-layer-group' if it.kind == 'review' else 'fa-route')) }}" aria-hidden="true"></i></span>
+      <span class="tx"><b>{{ it.subject }}{% if it.topic and it.kind == 'topic' %} · {{ it.topic }}{% endif %}</b><small>Your plan for today · {% if it.kind == 'paper' %}a full practice paper{% elif it.kind == 'review' %}flashcards and mistakes{% elif it.read_first %}read the note, then {{ it.n }} questions{% elif it.note %}note read ✓ · {{ it.n }} questions{% else %}{{ it.n }} questions{% endif %}</small></span>
+      <span class="end"><span class="tag {{ 'good' if it.complete else '' }}">{% if it.complete %}Done{% elif it.kind == 'paper' %}To do{% elif it.read_first %}Read first{% else %}{{ it.done }}/{{ it.need }}{% endif %}</span><i class="fas fa-chevron-right" aria-hidden="true"></i></span>
+    </a>
+    {% endif %}
+    {% endfor %}
+    {% if not daily_subjects and not want %}
+    <div class="sa-row">
+      <span class="ic sl"><i class="fas fa-list-check" aria-hidden="true"></i></span>
+      <span class="tx"><b>Your JAMB subjects aren't recorded yet</b><small>Ask your school to add them. Your plan and Daily mix then use just those subjects.</small></span>
+    </div>
+    {% endif %}
+    {% if daily_subjects and (true if done_today else false) == want %}
+    <a class="sa-row" href="{{ url_for('mock_jamb_portal.study_daily') }}">
+      <span class="ic {{ 'gr' if done_today else 'or' }}"><i class="fas {{ 'fa-circle-check' if done_today else 'fa-calendar-day' }}" aria-hidden="true"></i></span>
+      <span class="tx"><b>Daily mix</b><small>{% if done_today %}Done — {{ daily_row.correct or 0 }} of {{ daily_row.total }} correct. New mix tomorrow.{% else %}{{ daily_size }} questions · about {{ (daily_size * 0.75)|round|int }} min · reviews, weak topics and new{% endif %}</small></span>
+      <span class="end">{% if daily_streak %}<span class="tag warn"><i class="fas fa-fire" aria-hidden="true"></i> {{ daily_streak }}</span>{% endif %}<i class="fas fa-chevron-right" aria-hidden="true"></i></span>
+    </a>
+    {% endif %}
+    {% if english and english.novel and not english.novel.finished and (true if novel_done else false) == want %}
+    <a class="sa-row" href="{{ url_for('mock_jamb_portal.study_novel') }}">
+      <span class="ic {{ 'gr' if novel_done else 'cy' }}"><i class="fas {{ 'fa-circle-check' if novel_done else 'fa-book' }}" aria-hidden="true"></i></span>
+      <span class="tx"><b>Novel reading plan</b><small>{{ english.novel_line }}{% if english.novel.this_week|selectattr('read')|rejectattr('quiz_done')|selectattr('questions')|list %} · a chapter quiz is waiting{% endif %}</small></span>
+      <span class="end"><span class="tag {{ 'good' if not english.novel.week_left else 'warn' }}">{{ english.novel.read }}/{{ english.novel.total }}</span><i class="fas fa-chevron-right" aria-hidden="true"></i></span>
+    </a>
+    {% endif %}
+    {% if english and english.sound and (true if english.sound.done_today else false) == want %}{% set sd = english.sound %}
+    <a class="sa-row" href="{{ url_for('mock_jamb_portal.study_steps', subject_id=sd.subject_id, topic=sd.topic) if sd.step_key else url_for('mock_jamb_portal.study_session', subject_id=sd.subject_id, mode='practice', topic=sd.topic, n=10) }}">
+      <span class="ic {{ 'gr' if sd.done_today else 'rd' }}"><i class="fas {{ 'fa-circle-check' if sd.done_today else 'fa-volume-high' }}" aria-hidden="true"></i></span>
+      <span class="tx"><b>{{ 'Your weakest sound' if sd.step_key else 'Your weakest oral form' }}: {{ sd.step or sd.topic }}</b><small>{{ sd.topic }} · {{ sd.accuracy }}% right · {{ 'read that step of the note, then practise it' if sd.step_key else 'practise it' }}. Your English sprints and Daily mix give you more of these.</small></span>
+      <span class="end"><i class="fas fa-chevron-right" aria-hidden="true"></i></span>
+    </a>
+    {% endif %}
+    {% if revise and revise.total %}{% set rv = revise.review %}
+    {% if rv.open and (rv.topics or rv.due or rv.done) and (true if rv.done else false) == want %}
+    <a class="sa-row" href="{{ url_for('mock_jamb_portal.study_review') if not rv.done else url_for('mock_jamb_portal.study_revise') }}">
+      <span class="ic {{ 'gr' if rv.done else 'in' }}"><i class="fas {{ 'fa-circle-check' if rv.done else 'fa-rotate-left' }}" aria-hidden="true"></i></span>
+      <span class="tx"><b>{{ "Catch up on last weekend's review" if rv.catch_up else 'Weekend review' }}</b><small>{% if rv.done %}Done — {{ rv.correct or 0 }} of {{ rv.total }} correct. The next one opens on Saturday.{% else %}{{ rv.topics }} topic{{ '' if rv.topics == 1 else 's' }} from {{ 'last week' if rv.catch_up else 'this week' }}{% if rv.due %} + {{ rv.due }} older topic{{ '' if rv.due == 1 else 's' }} due{% endif %} · about 15 min{% endif %}</small></span>
+      <span class="end"><span class="tag {{ 'good' if rv.done else ('bad' if rv.catch_up else 'warn') }}">{{ 'Done' if rv.done else ('Today only' if rv.catch_up else 'This weekend') }}</span><i class="fas fa-chevron-right" aria-hidden="true"></i></span>
+    </a>
+    {% endif %}
+    {% if (false if revise.due else true) == want %}
+    <a class="sa-row" href="{{ url_for('mock_jamb_portal.study_revise') }}">
+      <span class="ic {{ 'rd' if revise.due else 'gr' }}"><i class="fas fa-brain" aria-hidden="true"></i></span>
+      <span class="tx"><b>Due for revision</b><small>{% if revise.due %}{{ revise.top|map(attribute='topic')|join(' · ') }}{% if revise.due > revise.top|length %} and {{ revise.due - revise.top|length }} more{% endif %}{% else %}All {{ revise.total }} topic{{ '' if revise.total == 1 else 's' }} you've studied are fresh.{% if not rv.open and rv.topics %} Weekend review: {{ rv.topics }} topic{{ '' if rv.topics == 1 else 's' }} so far this week.{% endif %}{% endif %}</small></span>
+      <span class="end"><span class="tag {{ 'bad' if revise.due else 'good' }}">{{ (revise.due ~ ' due') if revise.due else 'Fresh' }}</span><i class="fas fa-chevron-right" aria-hidden="true"></i></span>
+    </a>
+    {% endif %}
+    {% endif %}
+    {% if cards and cards.due and not want %}
+    <a class="sa-row" href="{{ url_for('mock_jamb_portal.study_cards') }}">
+      <span class="ic gr"><i class="fas fa-layer-group" aria-hidden="true"></i></span>
+      <span class="tx"><b>Flashcards</b><small>{{ cards.due }} card{{ '' if cards.due == 1 else 's' }} due today · a few minutes</small></span>
+      <span class="end"><i class="fas fa-chevron-right" aria-hidden="true"></i></span>
+    </a>
+    {% endif %}
+    {% for w in work if (true if w.done else false) == want %}
+    <a class="sa-row" href="{{ url_for('mock_jamb_portal.study_work_session', work_id=w.a.id) }}">
+      <span class="ic {{ 'gr' if w.done else ('rd' if w.overdue else 'cy') }}"><i class="fas {{ 'fa-circle-check' if w.done else 'fa-chalkboard-user' }}" aria-hidden="true"></i></span>
+      <span class="tx"><b>{{ w.a.title }}</b><small>From your teacher · {{ w.a.subject.name if w.a.subject }} · {{ w.a.total }} questions</small></span>
+      <span class="end"><span class="tag {{ 'good' if w.done else ('bad' if w.overdue else 'warn') }}">{% if w.done %}{{ w.result.correct }}/{{ w.result.total }}{% elif w.overdue %}Overdue{% elif w.days_left is not none %}{{ 'Due today' if w.days_left == 0 else ('Tomorrow' if w.days_left == 1 else w.days_left ~ ' days') }}{% else %}To do{% endif %}</span><i class="fas fa-chevron-right" aria-hidden="true"></i></span>
+    </a>
+    {% endfor %}
+    {% if fix and fix.left and not want %}
+    <a class="sa-row" href="{{ url_for('mock_jamb_portal.study_fix_mock') }}">
+      <span class="ic rd"><i class="fas fa-wrench" aria-hidden="true"></i></span>
+      <span class="tx"><b>Fix your mock</b><small>{{ fix.name }} · {{ fix.left|length }} of {{ fix.total }} missed questions still to put right</small></span>
+      <span class="end"><span class="tag">School mock</span><i class="fas fa-chevron-right" aria-hidden="true"></i></span>
+    </a>
+    {% endif %}
+    {% if want %}{% elif fixed and fixed.count %}
+    <a class="sa-row" href="{{ url_for('mock_jamb_portal.study_my_reports') }}">
+      <span class="ic gr"><i class="fas fa-flag-checkered" aria-hidden="true"></i></span>
+      <span class="tx"><b>{{ fixed.count }} question{{ '' if fixed.count == 1 else 's' }} you reported {{ 'was' if fixed.count == 1 else 'were' }} fixed</b><small>Thanks for flagging {{ 'it' if fixed.count == 1 else 'them' }}{% if fixed['items'] %} · “{{ fixed['items'][0].question }}”{% endif %}</small></span>
+      <span class="end"><span class="tag good">See {{ 'it' if fixed.count == 1 else 'them' }}</span><i class="fas fa-chevron-right" aria-hidden="true"></i></span>
+    </a>
+    {% elif fixed and fixed.any %}
+    <a class="sa-row" href="{{ url_for('mock_jamb_portal.study_my_reports') }}">
+      <span class="ic sl"><i class="fas fa-flag" aria-hidden="true"></i></span>
+      <span class="tx"><b>Questions you reported</b><small>See what was fixed, with the right answers</small></span>
+      <span class="end"><i class="fas fa-chevron-right" aria-hidden="true"></i></span>
+    </a>
+    {% endif %}
+{% endmacro %}
 {% block content %}
 {% set done_today = daily_row and daily_row.completed_at %}
 <header class="sa-bar">
@@ -103,87 +198,30 @@
 
   {% set fm = final_month %}{% include "mock_jamb/_final_month.html" %}
   <h2 class="sa-h">Today <a href="{{ url_for('mock_jamb_portal.study_plan') }}">My week</a></h2>
+  {% set rv0 = revise.review if revise else {} %}
+  {% set novel_done = (english and english.novel and not english.novel.finished and not english.novel.week_left
+       and not (english.novel.this_week|selectattr('read')|rejectattr('quiz_done')|selectattr('questions')|list)) or False %}
+  {% set n_done = (plan_today|rejectattr('kind', 'in', ['rest', 'exam'])|selectattr('complete')|list|length)
+       + (1 if daily_subjects and done_today else 0) + (1 if novel_done else 0)
+       + (1 if english and english.sound and english.sound.done_today else 0)
+       + (1 if revise and revise.total and rv0.open and rv0.done else 0)
+       + (1 if revise and revise.total and not revise.due else 0)
+       + (work|selectattr('done')|list|length) %}
+  {% set left_html = today_rows(False) %}
   <div class="sa-list">
-    {% for it in plan_today %}
-    {% if it.kind in ('rest', 'exam') %}
-    <div class="sa-row"><span class="ic {{ 'gr' if it.kind == 'exam' else 'sl' }}"><i class="fas {{ 'fa-flag-checkered' if it.kind == 'exam' else 'fa-bed' }}" aria-hidden="true"></i></span>
-      <span class="tx"><b>{{ it.subject }}</b><small>{{ it.topic }}</small></span></div>
-    {% else %}
-    {% set href = url_for('mock_jamb_portal.study_paper_home') if it.kind == 'paper' else (url_for('mock_jamb_portal.study_cards') if it.kind == 'review' else (url_for('mock_jamb_portal.study_topic_notes', subject_id=it.subject_id, topic=it.topic, plan=it.n) if it.read_first else url_for('mock_jamb_portal.study_session', subject_id=it.subject_id, mode='practice', topic=it.topic or '', n=it.n))) %}
-    <a class="sa-row" href="{{ href }}">
-      <span class="ic {{ 'gr' if it.complete else 'in' }}"><i class="fas {{ 'fa-circle-check' if it.complete else ('fa-file-lines' if it.kind == 'paper' else ('fa-layer-group' if it.kind == 'review' else 'fa-route')) }}" aria-hidden="true"></i></span>
-      <span class="tx"><b>{{ it.subject }}{% if it.topic and it.kind == 'topic' %} · {{ it.topic }}{% endif %}</b><small>Your plan for today · {% if it.kind == 'paper' %}a full practice paper{% elif it.kind == 'review' %}flashcards and mistakes{% elif it.read_first %}read the note, then {{ it.n }} questions{% elif it.note %}note read ✓ · {{ it.n }} questions{% else %}{{ it.n }} questions{% endif %}</small></span>
-      <span class="end"><span class="tag {{ 'good' if it.complete else '' }}">{% if it.complete %}Done{% elif it.kind == 'paper' %}To do{% elif it.read_first %}Read first{% else %}{{ it.done }}/{{ it.need }}{% endif %}</span><i class="fas fa-chevron-right" aria-hidden="true"></i></span>
-    </a>
+    {% if n_done and not ('sa-row' in left_html|string) %}
+    <div class="sa-row"><span class="ic gr"><i class="fas fa-trophy" aria-hidden="true"></i></span>
+      <span class="tx"><b>All done for today 🎉</b><small>Everything on today's list is finished{% if daily_streak %} · {{ daily_streak }}-day streak{% endif %}. New ones come tomorrow.</small></span></div>
     {% endif %}
-    {% endfor %}
-    {% if not daily_subjects %}
-    <div class="sa-row">
-      <span class="ic sl"><i class="fas fa-list-check" aria-hidden="true"></i></span>
-      <span class="tx"><b>Your JAMB subjects aren't recorded yet</b><small>Ask your school to add them. Your plan and Daily mix then use just those subjects.</small></span>
-    </div>
-    {% endif %}
-    {% if daily_subjects %}
-    <a class="sa-row" href="{{ url_for('mock_jamb_portal.study_daily') }}">
-      <span class="ic {{ 'gr' if done_today else 'or' }}"><i class="fas {{ 'fa-circle-check' if done_today else 'fa-calendar-day' }}" aria-hidden="true"></i></span>
-      <span class="tx"><b>Daily mix</b><small>{% if done_today %}Done — {{ daily_row.correct or 0 }} of {{ daily_row.total }} correct. New mix tomorrow.{% else %}{{ daily_size }} questions · about {{ (daily_size * 0.75)|round|int }} min · reviews, weak topics and new{% endif %}</small></span>
-      <span class="end">{% if daily_streak %}<span class="tag warn"><i class="fas fa-fire" aria-hidden="true"></i> {{ daily_streak }}</span>{% endif %}<i class="fas fa-chevron-right" aria-hidden="true"></i></span>
-    </a>
-    {% endif %}
-    {% if english and english.novel and not english.novel.finished %}
-    <a class="sa-row" href="{{ url_for('mock_jamb_portal.study_novel') }}">
-      <span class="ic cy"><i class="fas fa-book" aria-hidden="true"></i></span>
-      <span class="tx"><b>Novel reading plan</b><small>{{ english.novel_line }}{% if english.novel.this_week|selectattr('read')|rejectattr('quiz_done')|selectattr('questions')|list %} · a chapter quiz is waiting{% endif %}</small></span>
-      <span class="end"><span class="tag {{ 'good' if not english.novel.week_left else 'warn' }}">{{ english.novel.read }}/{{ english.novel.total }}</span><i class="fas fa-chevron-right" aria-hidden="true"></i></span>
-    </a>
-    {% endif %}
-    {% if english and english.sound %}{% set sd = english.sound %}
-    <a class="sa-row" href="{{ url_for('mock_jamb_portal.study_steps', subject_id=sd.subject_id, topic=sd.topic) if sd.step_key else url_for('mock_jamb_portal.study_session', subject_id=sd.subject_id, mode='practice', topic=sd.topic, n=10) }}">
-      <span class="ic rd"><i class="fas fa-volume-high" aria-hidden="true"></i></span>
-      <span class="tx"><b>{{ 'Your weakest sound' if sd.step_key else 'Your weakest oral form' }}: {{ sd.step or sd.topic }}</b><small>{{ sd.topic }} · {{ sd.accuracy }}% right · {{ 'read that step of the note, then practise it' if sd.step_key else 'practise it' }}. Your English sprints and Daily mix give you more of these.</small></span>
-      <span class="end"><i class="fas fa-chevron-right" aria-hidden="true"></i></span>
-    </a>
-    {% endif %}
-    {% if revise and revise.total %}{% set rv = revise.review %}
-    {% if rv.open and (rv.topics or rv.due or rv.done) %}
-    <a class="sa-row" href="{{ url_for('mock_jamb_portal.study_review') if not rv.done else url_for('mock_jamb_portal.study_revise') }}">
-      <span class="ic {{ 'gr' if rv.done else 'in' }}"><i class="fas {{ 'fa-circle-check' if rv.done else 'fa-rotate-left' }}" aria-hidden="true"></i></span>
-      <span class="tx"><b>Weekend review</b><small>{% if rv.done %}Done — {{ rv.correct or 0 }} of {{ rv.total }} correct. Topics you got right now wait longer before coming back.{% else %}{{ rv.topics }} topic{{ '' if rv.topics == 1 else 's' }} from this week{% if rv.due %} + {{ rv.due }} older topic{{ '' if rv.due == 1 else 's' }} due{% endif %} · about 15 min{% endif %}</small></span>
-      <span class="end"><span class="tag {{ 'good' if rv.done else 'warn' }}">{{ 'Done' if rv.done else 'This weekend' }}</span><i class="fas fa-chevron-right" aria-hidden="true"></i></span>
-    </a>
-    {% endif %}
-    <a class="sa-row" href="{{ url_for('mock_jamb_portal.study_revise') }}">
-      <span class="ic {{ 'rd' if revise.due else 'gr' }}"><i class="fas fa-brain" aria-hidden="true"></i></span>
-      <span class="tx"><b>Due for revision</b><small>{% if revise.due %}{{ revise.top|map(attribute='topic')|join(' · ') }}{% if revise.due > revise.top|length %} and {{ revise.due - revise.top|length }} more{% endif %}{% else %}All {{ revise.total }} topic{{ '' if revise.total == 1 else 's' }} you've studied are fresh.{% if not rv.open and rv.topics %} Weekend review: {{ rv.topics }} topic{{ '' if rv.topics == 1 else 's' }} so far this week.{% endif %}{% endif %}</small></span>
-      <span class="end"><span class="tag {{ 'bad' if revise.due else 'good' }}">{{ (revise.due ~ ' due') if revise.due else 'Fresh' }}</span><i class="fas fa-chevron-right" aria-hidden="true"></i></span>
-    </a>
-    {% endif %}
-    {% for w in work %}
-    <a class="sa-row" href="{{ url_for('mock_jamb_portal.study_work_session', work_id=w.a.id) }}">
-      <span class="ic {{ 'gr' if w.done else ('rd' if w.overdue else 'cy') }}"><i class="fas {{ 'fa-circle-check' if w.done else 'fa-chalkboard-user' }}" aria-hidden="true"></i></span>
-      <span class="tx"><b>{{ w.a.title }}</b><small>From your teacher · {{ w.a.subject.name if w.a.subject }} · {{ w.a.total }} questions</small></span>
-      <span class="end"><span class="tag {{ 'good' if w.done else ('bad' if w.overdue else 'warn') }}">{% if w.done %}{{ w.result.correct }}/{{ w.result.total }}{% elif w.overdue %}Overdue{% elif w.days_left is not none %}{{ 'Due today' if w.days_left == 0 else ('Tomorrow' if w.days_left == 1 else w.days_left ~ ' days') }}{% else %}To do{% endif %}</span><i class="fas fa-chevron-right" aria-hidden="true"></i></span>
-    </a>
-    {% endfor %}
-    {% if fix and fix.left %}
-    <a class="sa-row" href="{{ url_for('mock_jamb_portal.study_fix_mock') }}">
-      <span class="ic rd"><i class="fas fa-wrench" aria-hidden="true"></i></span>
-      <span class="tx"><b>Fix your mock</b><small>{{ fix.name }} · {{ fix.left|length }} of {{ fix.total }} missed questions still to put right</small></span>
-      <span class="end"><span class="tag">School mock</span><i class="fas fa-chevron-right" aria-hidden="true"></i></span>
-    </a>
-    {% endif %}
-    {% if fixed and fixed.count %}
-    <a class="sa-row" href="{{ url_for('mock_jamb_portal.study_my_reports') }}">
-      <span class="ic gr"><i class="fas fa-flag-checkered" aria-hidden="true"></i></span>
-      <span class="tx"><b>{{ fixed.count }} question{{ '' if fixed.count == 1 else 's' }} you reported {{ 'was' if fixed.count == 1 else 'were' }} fixed</b><small>Thanks for flagging {{ 'it' if fixed.count == 1 else 'them' }}{% if fixed['items'] %} · “{{ fixed['items'][0].question }}”{% endif %}</small></span>
-      <span class="end"><span class="tag good">See {{ 'it' if fixed.count == 1 else 'them' }}</span><i class="fas fa-chevron-right" aria-hidden="true"></i></span>
-    </a>
-    {% elif fixed and fixed.any %}
-    <a class="sa-row" href="{{ url_for('mock_jamb_portal.study_my_reports') }}">
-      <span class="ic sl"><i class="fas fa-flag" aria-hidden="true"></i></span>
-      <span class="tx"><b>Questions you reported</b><small>See what was fixed, with the right answers</small></span>
-      <span class="end"><i class="fas fa-chevron-right" aria-hidden="true"></i></span>
-    </a>
+    {{ left_html }}
+    {% if n_done %}
+    <style nonce="{{ csp_nonce }}">.sa-done>summary{list-style:none}.sa-done>summary::-webkit-details-marker{display:none}.sa-done[open]>summary .fa-chevron-down{transform:rotate(180deg)}</style>
+    <details class="sa-done">
+      <summary class="sa-row"><span class="ic gr"><i class="fas fa-check-double" aria-hidden="true"></i></span>
+        <span class="tx"><b>Done today ({{ n_done }})</b><small>Tap to see what you finished</small></span>
+        <span class="end"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></summary>
+      {{ today_rows(True) }}
+    </details>
     {% endif %}
   </div>
 

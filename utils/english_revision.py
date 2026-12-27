@@ -282,6 +282,22 @@ def sprint_share(student, subject_id, section, n, rng):
     return lean_on(student, focus['ids'], max(1, round(n * share)), rng)
 
 
+def practised_today(student, focus):
+    """Answered a question on the weakest sound today (it then leaves Today)."""
+    from datetime import datetime
+    from models import db, StudyAnswer, local_now
+    ids = (focus or {}).get('ids') or []
+    if not ids:
+        return False
+    start = datetime.combine(local_now().date(), datetime.min.time())
+    try:
+        return StudyAnswer.query.filter(StudyAnswer.student_id == student.id, StudyAnswer.question_id.in_(ids),
+                                        StudyAnswer.created_at >= start).first() is not None
+    except Exception:
+        db.session.rollback()
+        return False
+
+
 def public(focus):
     """The weakest sound for pages and the app (no question ids)."""
     if not focus:
@@ -295,7 +311,11 @@ def card(student):
     from utils import novel_plan
     try:
         p = novel_plan.plan(student)
-        return {'novel': p, 'novel_line': novel_plan.line(p), 'sound': public(weakest_sound(student))}
+        focus = weakest_sound(student)
+        snd = public(focus)
+        if snd is not None:
+            snd['done_today'] = practised_today(student, focus)
+        return {'novel': p, 'novel_line': novel_plan.line(p), 'sound': snd}
     except Exception:
         db.session.rollback()
         return None

@@ -108,11 +108,11 @@ def _mix_line(student, day):
     return ('%d questions, about %d minutes.' % (n, max(1, round(n * 0.75)))) if n else 'A few questions picked for you.'
 
 
-def _review_item(student, day):
+def _review_item(student, day, catch_up=False):
     """Saturday and Sunday: the weekend review, unless done or empty."""
     try:
         from utils import study_review
-        rv = study_review.reminder(student, day)
+        rv = study_review.reminder(student, day, catch_up)
     except Exception:
         return None
     if not rv:
@@ -285,8 +285,10 @@ def todos(student, now=None):
 
     from utils import study
     try:
-        if 'review' in due and today.weekday() >= 5:
-            item = _review_item(student, today)
+        from utils import study_review as _sr
+        rday = _sr.review_day(student, today)
+        if 'review' in due and rday.weekday() >= 5:      # the weekend, or Monday's catch-up
+            item = _review_item(student, rday, rday != today)
             if item:
                 add('review', item['title'], item['body'], item['screen'], item['params'])
         if 'novel' in due and today.weekday() in NOVEL_DAYS:

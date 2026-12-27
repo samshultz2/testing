@@ -73,6 +73,115 @@ function WordCard({ w, onTry }: { w: any; onTry: () => void }) {
   );
 }
 
+type TodayItem = { key: string; done?: boolean; info?: boolean; el: React.ReactElement };
+
+// Today's to-dos. A finished one (Daily mix done, weekend review done,
+// this week's chapters read, no cards or topics due...) folds into "Done
+// today"; it comes back when it is due again (tomorrow, next weekend...).
+function todayItems(d: any, { go, navigation, hasJamb, work, dueText }: any): TodayItem[] {
+  const out: TodayItem[] = [];
+  (d.plan_today || []).forEach((b: any, k: number) => {
+    if (b.kind === 'rest' || b.kind === 'exam') {
+      out.push({ key: 'p' + k, info: true, el: <Row key={'p' + k} icon={b.kind === 'exam' ? 'flag' : 'bed-outline'} tint={b.kind === 'exam' ? 'green' : 'slate'} title={b.subject} sub={b.topic} /> });
+      return;
+    }
+    out.push({ key: 'p' + k, done: !!b.complete, el: (
+      <Row key={'p' + k} icon={b.complete ? 'checkmark-circle' : b.read_first ? 'book-outline' : 'git-branch-outline'}
+        tint={b.complete ? 'green' : 'indigo'} title={b.topic || b.subject}
+        sub={b.kind === 'topic'
+          ? `${b.read_first ? `Read the note, then ${b.need} questions` : b.note ? `Note read ✓ · ${b.need} questions` : `Your plan for today · ${b.need} questions`}${b.topic ? ' · ' + b.subject : ''}`
+          : `Your plan for today${b.kind === 'paper' ? ' · a practice paper' : ' · flashcards and mistakes'}`}
+        right={<Pill text={b.complete ? 'Done' : b.read_first ? 'Read first' : `${b.done}/${b.need}`} tint={b.complete ? 'green' : b.read_first ? 'indigo' : 'slate'} />}
+        onPress={() => openPlanBlock(navigation, b)} />) });
+  });
+  if (hasJamb) {
+    out.push({ key: 'mix', done: !!d.daily.done, el: (
+      <Row key="mix" icon={d.daily.done ? 'checkmark-circle' : 'calendar'} tint={d.daily.done ? 'green' : 'orange'} title="Daily mix"
+        sub={d.daily.done ? `Done today — ${d.daily.correct ?? 0}/${d.daily.size} correct · a new one tomorrow` : `${d.daily.size} questions · reviews, weak topics and new`}
+        right={d.daily.streak ? <Pill text={`🔥 ${d.daily.streak}`} tint="amber" /> : undefined}
+        onPress={() => go('Practice', { daily: true, title: 'Daily mix' })} />) });
+  } else {
+    out.push({ key: 'nojamb', info: true, el: <Row key="nojamb" icon="list" tint="slate" title="Your JAMB subjects aren't recorded yet"
+      sub="Ask your school to add them. Your plan and Daily mix then use just those subjects." /> });
+  }
+  const rv = d.revise?.review;
+  if (rv?.open && (rv.topics || rv.due || rv.done)) {
+    const title = rv.catch_up ? "Catch up on last weekend's review" : 'Weekend review';
+    out.push({ key: 'review', done: !!rv.done, el: (
+      <Row key="review" icon={rv.done ? 'checkmark-circle' : 'refresh'} tint={rv.done ? 'green' : 'violet'} title={title}
+        sub={rv.done ? `Done — ${rv.correct ?? 0} of ${rv.total} correct · the next one opens on Saturday`
+          : `${rv.topics} topic${rv.topics === 1 ? '' : 's'} from ${rv.catch_up ? 'last week' : 'this week'}${rv.due ? ` + ${rv.due} older due` : ''} · about 15 min`}
+        right={<Pill text={rv.done ? 'Done' : rv.catch_up ? 'Today only' : 'This weekend'} tint={rv.done ? 'green' : rv.catch_up ? 'rose' : 'amber'} />}
+        onPress={() => (rv.done ? go('Revise') : go('Practice', { source: '/study/review', doneUrl: '/study/review/done', title }))} />) });
+  }
+  const nv = d.english?.novel;
+  if (nv && !nv.finished) {
+    const quiz = (nv.this_week || []).some((c: any) => c.read && c.questions && !c.quiz_done);
+    out.push({ key: 'novel', done: !nv.week_left && !quiz, el: (
+      <Row key="novel" icon={!nv.week_left && !quiz ? 'checkmark-circle' : 'book'} tint={!nv.week_left && !quiz ? 'green' : 'cyan'} title="Novel reading plan"
+        sub={d.english.novel_line + (quiz ? ' · a chapter quiz is waiting' : '')}
+        right={<Pill text={`${nv.read}/${nv.total}`} tint={nv.week_left ? 'amber' : 'green'} />}
+        onPress={() => go('Novel')} />) });
+  }
+  if (d.english?.sound) out.push({ key: 'sound', done: !!d.english.sound.done_today, el: <WeakSoundRow key="sound" sound={d.english.sound} navigation={navigation} /> });
+  if (d.revise?.total) {
+    out.push({ key: 'due', done: !d.revise.due, el: (
+      <Row key="due" icon={d.revise.due ? 'bulb' : 'checkmark-circle'} tint={d.revise.due ? 'rose' : 'green'} title="Due for revision"
+        sub={d.revise.due ? d.revise.top.map((t: any) => t.topic).join(' · ') + (d.revise.due > d.revise.top.length ? ` and ${d.revise.due - d.revise.top.length} more` : '')
+          : `All ${d.revise.total} topic${d.revise.total === 1 ? '' : 's'} you've studied are fresh${!rv?.open && rv?.topics ? ` · weekend review: ${rv.topics} so far` : ''}`}
+        right={<Pill text={d.revise.due ? `${d.revise.due} due` : 'Fresh'} tint={d.revise.due ? 'rose' : 'green'} />}
+        onPress={() => go('Revise')} />) });
+  }
+  if (d.cards?.due) {
+    out.push({ key: 'cards', el: <Row key="cards" icon="layers" tint="green" title="Flashcards"
+      sub={`${d.cards.due} card${d.cards.due === 1 ? '' : 's'} due today · a few minutes`} onPress={() => go('Cards')} /> });
+  }
+  work.forEach((w: any) => out.push({ key: 'w' + w.id, el: (
+    <Row key={'w' + w.id} icon="easel" tint="cyan" title={w.title}
+      sub={`From your teacher · ${w.subject} · ${w.total} questions${w.note ? '\n' + w.note : ''}`}
+      right={w.due ? <Pill text={dueText(w)} tint={w.overdue ? 'rose' : 'amber'} /> : undefined}
+      onPress={() => go('Practice', { source: `/study/work/${w.id}`, workId: w.id, title: w.title })} />) }));
+  if (d.fix && d.fix.left) {
+    out.push({ key: 'fix', el: <Row key="fix" icon="construct" tint="rose" title="Fix your mock"
+      sub={`${d.fix.left} of ${d.fix.total} missed in ${d.fix.name} still to put right`}
+      onPress={() => go('Practice', { source: '/study/fix', title: 'Fix your mock' })} /> });
+  }
+  if (d.fixed?.count) {
+    out.push({ key: 'fixed', info: true, el: (
+      <Row key="fixed" icon="flag" tint="green"
+        title={`${d.fixed.count} question${d.fixed.count === 1 ? '' : 's'} you reported ${d.fixed.count === 1 ? 'was' : 'were'} fixed`}
+        sub={`Thanks for flagging ${d.fixed.count === 1 ? 'it' : 'them'}${d.fixed.items?.[0] ? ' · “' + d.fixed.items[0].question + '”' : ''}`}
+        right={<Pill text={d.fixed.count === 1 ? 'See it' : 'See them'} tint="green" />}
+        onPress={() => go('MyReports', d.fixed.count === 1 && d.fixed.items?.[0]?.question_id ? { qid: d.fixed.items[0].question_id } : {})} />) });
+  } else if (d.fixed?.any) {
+    out.push({ key: 'reports', info: true, el: <Row key="reports" icon="flag-outline" tint="slate" title="Questions you reported" sub="See what was fixed, with the right answers"
+      onPress={() => go('MyReports')} /> });
+  }
+  return out;
+}
+
+function TodayList({ items, streak }: { items: TodayItem[]; streak?: number }) {
+  const [open, setOpen] = React.useState(false);
+  const left = items.filter((i) => !i.done && !i.info);
+  const info = items.filter((i) => i.info);
+  const done = items.filter((i) => i.done);
+  return (
+    <Group>
+      {!left.length && done.length ? (
+        <Row icon="trophy" tint="green" title="All done for today 🎉"
+          sub={`Everything on today's list is finished${streak ? ` · 🔥 ${streak}-day streak` : ''}. New ones come tomorrow.`} />
+      ) : null}
+      {left.map((i) => i.el)}
+      {info.map((i) => i.el)}
+      {done.length ? (
+        <Row icon={open ? 'chevron-up' : 'checkmark-done'} tint="green" title={`Done today (${done.length})`}
+          sub={open ? 'Tap to fold away' : 'Tap to see what you finished'} onPress={() => setOpen(!open)} />
+      ) : null}
+      {open ? done.map((i) => i.el) : null}
+    </Group>
+  );
+}
+
 export default function StudyScreen({ navigation }: any) {
   const { data, error, code, loading, reload } = useLoad(() => api.get('/study'));
   useFocusEffect(React.useCallback(() => { reload(); }, [reload]));
@@ -131,71 +240,7 @@ export default function StudyScreen({ navigation }: any) {
 
       <FinalMonthCard fm={d.final_month} onPress={() => go('Revise')} />
       <Section title="Today" action="My week" onAction={() => go('Plan')} />
-      <Group>
-        {(d.plan_today || []).map((b: any, k: number) => (b.kind === 'rest' || b.kind === 'exam') ? (
-          <Row key={'p' + k} icon={b.kind === 'exam' ? 'flag' : 'bed-outline'} tint={b.kind === 'exam' ? 'green' : 'slate'} title={b.subject} sub={b.topic} />
-        ) : (
-          <Row key={'p' + k} icon={b.complete ? 'checkmark-circle' : b.read_first ? 'book-outline' : 'git-branch-outline'}
-            tint={b.complete ? 'green' : 'indigo'} title={b.topic || b.subject}
-            sub={b.kind === 'topic'
-              ? `${b.read_first ? `Read the note, then ${b.need} questions` : b.note ? `Note read ✓ · ${b.need} questions` : `Your plan for today · ${b.need} questions`}${b.topic ? ' · ' + b.subject : ''}`
-              : `Your plan for today${b.kind === 'paper' ? ' · a practice paper' : ' · flashcards and mistakes'}`}
-            right={<Pill text={b.complete ? 'Done' : b.read_first ? 'Read first' : `${b.done}/${b.need}`} tint={b.complete ? 'green' : b.read_first ? 'indigo' : 'slate'} />}
-            onPress={() => openPlanBlock(navigation, b)} />
-        ))}
-        {hasJamb ? (
-          <Row icon="calendar" tint="orange" title="Daily mix"
-            sub={d.daily.done ? `Done today — ${d.daily.correct ?? 0}/${d.daily.size} correct` : `${d.daily.size} questions · reviews, weak topics and new`}
-            right={d.daily.streak ? <Pill text={`🔥 ${d.daily.streak}`} tint="amber" /> : undefined}
-            onPress={() => go('Practice', { daily: true, title: 'Daily mix' })} />
-        ) : (
-          <Row icon="list" tint="slate" title="Your JAMB subjects aren't recorded yet"
-            sub="Ask your school to add them. Your plan and Daily mix then use just those subjects." />
-        )}
-        {d.revise?.review?.open && (d.revise.review.topics || d.revise.review.due || d.revise.review.done) ? (
-          <Row icon={d.revise.review.done ? 'checkmark-circle' : 'refresh'} tint={d.revise.review.done ? 'green' : 'violet'} title="Weekend review"
-            sub={d.revise.review.done ? `Done — ${d.revise.review.correct ?? 0} of ${d.revise.review.total} correct`
-              : `${d.revise.review.topics} topic${d.revise.review.topics === 1 ? '' : 's'} from this week${d.revise.review.due ? ` + ${d.revise.review.due} older due` : ''} · about 15 min`}
-            right={<Pill text={d.revise.review.done ? 'Done' : 'This weekend'} tint={d.revise.review.done ? 'green' : 'amber'} />}
-            onPress={() => (d.revise.review.done ? go('Revise')
-              : go('Practice', { source: '/study/review', doneUrl: '/study/review/done', title: 'Weekend review' }))} />
-        ) : null}
-        {d.english?.novel && !d.english.novel.finished ? (
-          <Row icon="book" tint="cyan" title="Novel reading plan"
-            sub={d.english.novel_line + (d.english.novel.this_week.some((c: any) => c.read && c.questions && !c.quiz_done) ? ' · a chapter quiz is waiting' : '')}
-            right={<Pill text={`${d.english.novel.read}/${d.english.novel.total}`} tint={d.english.novel.week_left ? 'amber' : 'green'} />}
-            onPress={() => go('Novel')} />
-        ) : null}
-        <WeakSoundRow sound={d.english?.sound} navigation={navigation} />
-        {d.revise?.total ? (
-          <Row icon="bulb" tint={d.revise.due ? 'rose' : 'green'} title="Due for revision"
-            sub={d.revise.due ? d.revise.top.map((t: any) => t.topic).join(' · ') + (d.revise.due > d.revise.top.length ? ` and ${d.revise.due - d.revise.top.length} more` : '')
-              : `All ${d.revise.total} topic${d.revise.total === 1 ? '' : 's'} you've studied are fresh${!d.revise.review?.open && d.revise.review?.topics ? ` · weekend review: ${d.revise.review.topics} so far` : ''}`}
-            right={<Pill text={d.revise.due ? `${d.revise.due} due` : 'Fresh'} tint={d.revise.due ? 'rose' : 'green'} />}
-            onPress={() => go('Revise')} />
-        ) : null}
-        {work.map((w: any) => (
-          <Row key={w.id} icon="easel" tint="cyan" title={w.title}
-            sub={`From your teacher · ${w.subject} · ${w.total} questions${w.note ? '\n' + w.note : ''}`}
-            right={w.due ? <Pill text={dueText(w)} tint={w.overdue ? 'rose' : 'amber'} /> : undefined}
-            onPress={() => go('Practice', { source: `/study/work/${w.id}`, workId: w.id, title: w.title })} />
-        ))}
-        {d.fix && d.fix.left ? (
-          <Row icon="construct" tint="rose" title="Fix your mock"
-            sub={`${d.fix.left} of ${d.fix.total} missed in ${d.fix.name} still to put right`}
-            onPress={() => go('Practice', { source: '/study/fix', title: 'Fix your mock' })} />
-        ) : null}
-        {d.fixed?.count ? (
-          <Row icon="flag" tint="green"
-            title={`${d.fixed.count} question${d.fixed.count === 1 ? '' : 's'} you reported ${d.fixed.count === 1 ? 'was' : 'were'} fixed`}
-            sub={`Thanks for flagging ${d.fixed.count === 1 ? 'it' : 'them'}${d.fixed.items?.[0] ? ' · “' + d.fixed.items[0].question + '”' : ''}`}
-            right={<Pill text={d.fixed.count === 1 ? 'See it' : 'See them'} tint="green" />}
-            onPress={() => go('MyReports', d.fixed.count === 1 && d.fixed.items?.[0]?.question_id ? { qid: d.fixed.items[0].question_id } : {})} />
-        ) : d.fixed?.any ? (
-          <Row icon="flag-outline" tint="slate" title="Questions you reported" sub="See what was fixed, with the right answers"
-            onPress={() => go('MyReports')} />
-        ) : null}
-      </Group>
+      <TodayList items={todayItems(d, { go, navigation, hasJamb, work, dueText })} streak={d.daily?.streak} />
 
       <Section title="Practise" />
       <Grid>
