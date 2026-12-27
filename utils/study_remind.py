@@ -98,13 +98,21 @@ def push_students(student_ids, title, body='', url=None, app=None, wait=False):
 
 
 def reminder_text(student, today):
-    """(title, body) for today's reminder, or None if they've studied today."""
+    """(title, body[, url]) for today's reminder, or None if they've studied
+    today. At the weekend it's the weekend review until that's done."""
     from datetime import datetime
     from models import StudyAnswer, StudyDaily
     from utils import study
     start = datetime.combine(today, datetime.min.time())
     if StudyAnswer.query.filter(StudyAnswer.student_id == student.id, StudyAnswer.created_at >= start).first():
         return None
+    try:                                 # Saturday and Sunday: the weekend review first
+        from utils import study_review
+        rv = study_review.reminder(student, today)
+        if rv:
+            return rv[0], rv[1], '/exam/mock-jamb/study/review'
+    except Exception:
+        pass
     row = StudyDaily.query.filter_by(student_id=student.id, day=today).first()
     if row is not None and row.completed_at:
         return None
@@ -218,7 +226,8 @@ def run_reminders(app, now=None):
             continue
         msg = reminder_text(st, today)
         if msg:
-            sent += 1 if push_students([st.id], msg[0], msg[1], '/exam/mock-jamb/study/daily', app=app) else 0
+            url = msg[2] if len(msg) > 2 else '/exam/mock-jamb/study/daily'
+            sent += 1 if push_students([st.id], msg[0], msg[1], url, app=app) else 0
     db.session.commit()
     return sent
 

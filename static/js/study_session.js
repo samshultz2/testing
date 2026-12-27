@@ -101,7 +101,7 @@
       var s = state[n];
       var h = '<div class="sx-meta"><span class="n">' + (n + 1) + ' / ' + ITEMS.length + '</span>'
         + (q.body ? '<span>' + esc(q.body) + (q.year ? ' ' + esc(q.year) : '') + '</span>' : (q.year ? '<span>' + esc(q.year) + '</span>' : ''))
-        + ((MODE === 'daily' || MODE === 'offline' || MODE === 'fix') && q.subject ? '<span class="n">' + esc(q.subject) + '</span>' : '')
+        + ((MODE === 'daily' || MODE === 'review' || MODE === 'offline' || MODE === 'fix') && q.subject ? '<span class="n">' + esc(q.subject) + '</span>' : '')
         + (q.why === 'review' ? '<span class="rv"><i class="fas fa-rotate"></i> Review</span>' : '')
         + (q.repeat >= 2 ? '<span class="rp" title="This question has been set in ' + q.repeat + ' different papers"><i class="fas fa-repeat"></i> Asked ' + q.repeat + '×</span>' : '')
         + (MODE === 'sprint' && streak >= 3 ? '<span class="rv"><i class="fas fa-fire"></i> ' + streak + ' in a row</span>' : '')
@@ -319,15 +319,16 @@
           + '<small>You got ' + focus.pct + '% in ' + (focus.single ? 'this topic' : 'it') + '. Read the notes, then try again, and watch your score climb!</small></span>'
           + '<span class="go">Study notes <i class="fas fa-arrow-right"></i></span></a>';
       }
-      if (STEP) { /* buttons above */ } else if (MODE === 'daily' || MODE === 'work') {
+      if (STEP) { /* buttons above */ } else if (MODE === 'daily' || MODE === 'work' || MODE === 'review') {
         h += '<p class="sx-streak" id="sxStreak"></p><div class="sx-acts"><a class="p-btn" data-nav="back" href="' + esc(U.home) + '"><i class="fas fa-house"></i> Back to study</a>'
           + (MODE === 'work' ? '<a class="p-btn ghost" data-nav="replace" href="' + esc(U.again) + '"><i class="fas fa-rotate"></i> Try it again</a>' : '') + '</div>'
-          + '<p class="p-muted" style="font-size:.85rem;text-align:center;margin:.7rem 0 0">' + (MODE === 'work' ? 'Your teacher sees your best score.' : 'Questions you missed come back tomorrow; the ones you got right return later, to make them stick.') + '</p>';
+          + '<p class="p-muted" style="font-size:.85rem;text-align:center;margin:.7rem 0 0">' + (MODE === 'work' ? 'Your teacher sees your best score.' : MODE === 'review' ? 'Topics you got right now wait longer before they come back; the ones you missed come back sooner. See them on Due for revision.' : 'Questions you missed come back tomorrow; the ones you got right return later, to make them stick.') + '</p>';
         if (!offline && !doneSent && U.done) {
           doneSent = true;
           send(U.done, {correct: ok}).then(function (r) {
             var el = document.getElementById('sxStreak'); if (!el) return;
             if (r.streak) el.innerHTML = '<i class="fas fa-fire"></i> ' + r.streak + '-day streak';
+            else if (r.total && MODE === 'review') el.textContent = 'Weekend review done: ' + r.correct + ' of ' + r.total;
             else if (r.total) el.textContent = 'Best score: ' + r.best + ' of ' + r.total;
           }).catch(function () {});
         }

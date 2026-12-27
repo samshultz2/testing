@@ -10,7 +10,8 @@ from datetime import timedelta
 
 STUDY_GAP_MINUTES = 30          # answers further apart than this start a new study session
 _MODE_LABEL = {'practice': 'practice', 'quiz': 'timed quiz', 'daily': 'Daily mix', 'work': 'study work',
-               'offline': 'offline set', 'drill': 'speed drill', 'theory': 'theory'}
+               'offline': 'offline set', 'drill': 'speed drill', 'theory': 'theory',
+               'review': 'weekend review'}
 
 
 def ago(dt, now=None):

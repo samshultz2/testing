@@ -6,7 +6,7 @@
 {% set ns = namespace(calc=false) %}{% for it in items %}{% if not ns.calc and is_calc_subject(it.subject) %}{% set ns.calc = true %}{% endif %}{% endfor %}
 <div class="sx-top">
   <a class="back" data-nav="back" href="{{ back_url }}" aria-label="Back"><i class="fas fa-xmark"></i></a>
-  <div class="ttl"><b>{{ title }}</b><small>{{ {'quiz': 'Timed quiz', 'daily': daily_row.day.strftime('%a %d %b') if daily_row else 'Today', 'fix': 'Put it right', 'sprint': 'Quick-fire', 'drill': 'Timed drill · JAMB pace', 'work': 'Set by your teacher' ~ ((' · due ' ~ work.due_date.strftime('%a %d %b')) if work and work.due_date else '')}.get(mode, 'Practice') }} · <span id="sxCount"></span></small></div>
+  <div class="ttl"><b>{{ title }}</b><small>{{ {'quiz': 'Timed quiz', 'daily': daily_row.day.strftime('%a %d %b') if daily_row else 'Today', 'fix': 'Put it right', 'sprint': 'Quick-fire', 'drill': 'Timed drill · JAMB pace', 'review': 'This week + topics due', 'work': 'Set by your teacher' ~ ((' · due ' ~ work.due_date.strftime('%a %d %b')) if work and work.due_date else '')}.get(mode, 'Practice') }} · <span id="sxCount"></span></small></div>
   {% if lesson %}<button type="button" class="jc-tg sx-notes-tg" id="sxNotesTg" aria-label="Notes on {{ lesson_topic }}" aria-controls="sxNotes" aria-expanded="false" title="Notes"><i class="fas fa-book-open" aria-hidden="true"></i></button>{% endif %}
   {% set fsheet = study_sheet_for(items) if mode not in ('quiz', 'drill') else None %}
   {% if fsheet %}<button type="button" class="jc-tg sx-notes-tg" id="sxSheetTg" aria-label="Formula sheet" aria-controls="sxSheet" aria-expanded="false" title="Formula sheet"><i class="fas fa-square-root-variable" aria-hidden="true"></i></button>{% endif %}
@@ -111,7 +111,7 @@
     'notes': url_for('mock_jamb_portal.study_topic_notes', subject_id=987654321), 'home': url_for('mock_jamb_portal.study_home'),
     'progress': url_for('mock_jamb_portal.study_progress') ~ '#speed',
     'round': (url_for('mock_jamb_portal.study_round') if subject and mode in ('practice', 'quiz', 'drill') else ''),
-    'done': (url_for('mock_jamb_portal.study_daily_done') if mode == 'daily' else (url_for('mock_jamb_portal.study_work_done', work_id=work.id) if mode == 'work' and work else '')),
+    'done': (url_for('mock_jamb_portal.study_daily_done') if mode == 'daily' else url_for('mock_jamb_portal.study_review_done') if mode == 'review' else (url_for('mock_jamb_portal.study_work_done', work_id=work.id) if mode == 'work' and work else '')),
     'mistakes': (url_for('mock_jamb_portal.study_session', subject_id=subject.id, mode='practice', pick='mistakes', n=20) if subject and mode in ('practice', 'quiz') else '')}
 }|tojson }}</script>
 <script src="{{ url_for('static', filename='js/study_session.js') }}"></script>

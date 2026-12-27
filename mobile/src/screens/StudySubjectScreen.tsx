@@ -53,7 +53,8 @@ export default function StudySubjectScreen({ route, navigation }: any) {
         {topics.length ? (
           <>
             <H2>Topic</H2>
-            <Chips items={[['', 'All topics'], ...shown.map((t: any) => [t.topic || t.name, `${t.topic || t.name}${t.accuracy != null ? ` (${t.accuracy}%)` : ''}`] as [string, string]),
+            {topics.some((t: any) => t.revise === 'due') ? <P muted style={{ fontSize: 12.5, marginTop: -2, marginBottom: 6 }}>🔁 = due for revision</P> : null}
+            <Chips items={[['', 'All topics'], ...shown.map((t: any) => [t.topic || t.name, `${t.revise === 'due' ? '🔁 ' : ''}${t.topic || t.name}${t.accuracy != null ? ` (${t.accuracy}%)` : ''}`] as [string, string]),
               ...(shown.length < topics.length ? [['__more', `Show all ${topics.length} topics`] as [string, string]] : [])]}
               value={topic} onChange={(v) => (v === '__more' ? setAllTopics(true) : setTopic(v))} />
           </>

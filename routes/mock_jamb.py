@@ -4765,8 +4765,17 @@ def study_home():
                                daily_size=(row.total if row else study.daily_per_subject() * len(dsubs)),
                                proj=proj, countdown=study.countdown(student),
                                work=study_work.work_for(student), board=board,
-                               fixed=study_work.fixed_for(student))
+                               fixed=study_work.fixed_for(student), revise=_revise_summary(student))
     return _inner()
+
+
+def _revise_summary(student):
+    from utils import study_review as sr
+    try:
+        return sr.summary(student)
+    except Exception:
+        db.session.rollback()
+        return None
 
 
 @mock_jamb_portal_bp.route('/study/reports')
@@ -4821,7 +4830,13 @@ def study_subject(subject_id):
             flash('There are no past questions for this subject yet.', 'info')
             return redirect(url_for('mock_jamb_portal.study_home'))
         from utils import fact_sheets as _fs
-        return render_template('mock_jamb/study_subject.html', student=student, subject=subject,
+        from utils import study_review as _sr
+        try:
+            revise = _sr.by_topic(student, subject_id)
+        except Exception:
+            db.session.rollback()
+            revise = {}
+        return render_template('mock_jamb/study_subject.html', student=student, subject=subject, revise=revise,
                                has_sheet=_fs.has_sheet(subject_id),
                                due=len(study.due_ids(student, subject_id)),
                                topics=study.topic_stats(student, subject_id),
@@ -4886,6 +4901,68 @@ def study_daily_done():
             row.completed_at = local_now()
         db.session.commit()
         return jsonify({'ok': True, 'streak': study.daily_streak(student)})
+    return _inner()
+
+
+@mock_jamb_portal_bp.route('/study/review')
+def study_review():
+    """The weekend review (Saturday and Sunday): this week's topics, the
+    questions missed this week, then older topics due for revision."""
+    from routes.cbt import cbt_login_required
+
+    @cbt_login_required
+    def _inner():
+        from utils import study, study_review as sr
+        student = _study_student()
+        if not sr.is_open():
+            flash('Your weekend review opens on Saturday. Keep studying this week: every topic you do goes into it.', 'info')
+            return redirect(url_for('mock_jamb_portal.study_revise'))
+        row = sr.review(student)
+        qs = sr.questions(row) if row else []
+        if not qs:
+            flash('Nothing to review yet: practise a few topics this week and they come back here at the weekend.', 'info')
+            return redirect(url_for('mock_jamb_portal.study_home'))
+        items = study.serialize(qs, student)
+        for it in items:
+            it['why'] = 'review'
+        return render_template('mock_jamb/study_session.html', student=student, subject=None, mode='review',
+                               title='Weekend review', back_url=url_for('mock_jamb_portal.study_home'),
+                               items=items, minutes=None, pick='review', daily_row=None,
+                               show_math=any(('\\(' in i['html'] or '\\[' in i['html']) for i in items),
+                               show_calc=False, again_url=url_for('mock_jamb_portal.study_home'),
+                               **_study_flags())
+    return _inner()
+
+
+@mock_jamb_portal_bp.route('/study/review/done', methods=['POST'])
+def study_review_done():
+    from routes.cbt import cbt_login_required
+
+    @cbt_login_required
+    def _inner():
+        from utils import study_review as sr
+        row = sr.review(_study_student(), create=False)
+        if row is None:
+            return jsonify({'error': 'no review this week'}), 404
+        sr.mark_done(row, (request.get_json(silent=True) or {}).get('correct'))
+        return jsonify({'ok': True, 'correct': row.correct, 'total': row.total})
+    return _inner()
+
+
+@mock_jamb_portal_bp.route('/study/revise')
+def study_revise():
+    """Every topic the student has studied, with when it's due for revision."""
+    from routes.cbt import cbt_login_required
+
+    @cbt_login_required
+    def _inner():
+        from utils import study_review as sr
+        student = _study_student()
+        rows = sr.schedule(student)
+        return render_template('mock_jamb/study_revise.html', student=student, rows=rows,
+                               due=[r for r in rows if r['status'] == 'due'],
+                               later=[r for r in rows if r['status'] != 'due'],
+                               review=sr.review_state(student, sched=rows), gaps=sr.GAPS)
     return _inner()
 
 
@@ -4982,7 +5059,7 @@ def study_answer():
         raw = str(d.get('correct', '')).lower()
         ok = study.record(student, q, selected=d.get('selected'),
                           correct='partly' if raw == 'partly' else raw in ('1', 'true', 'yes'),
-                          mode=d.get('mode') if d.get('mode') in ('daily', 'work', 'offline', 'drill') else 'practice',
+                          mode=d.get('mode') if d.get('mode') in ('daily', 'work', 'offline', 'drill', 'review') else 'practice',
                           confident=d.get('sure'), seconds=d.get('seconds'))
         db.session.commit()
         return jsonify({'ok': True, 'correct': ok, 'key': (q.correct_option or '').upper()})

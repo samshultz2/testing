@@ -129,6 +129,20 @@
       <span class="end">{% if daily_streak %}<span class="tag warn"><i class="fas fa-fire" aria-hidden="true"></i> {{ daily_streak }}</span>{% endif %}<i class="fas fa-chevron-right" aria-hidden="true"></i></span>
     </a>
     {% endif %}
+    {% if revise and revise.total %}{% set rv = revise.review %}
+    {% if rv.open and (rv.topics or rv.due or rv.done) %}
+    <a class="sa-row" href="{{ url_for('mock_jamb_portal.study_review') if not rv.done else url_for('mock_jamb_portal.study_revise') }}">
+      <span class="ic {{ 'gr' if rv.done else 'in' }}"><i class="fas {{ 'fa-circle-check' if rv.done else 'fa-rotate-left' }}" aria-hidden="true"></i></span>
+      <span class="tx"><b>Weekend review</b><small>{% if rv.done %}Done — {{ rv.correct or 0 }} of {{ rv.total }} correct. Topics you got right now wait longer before coming back.{% else %}{{ rv.topics }} topic{{ '' if rv.topics == 1 else 's' }} from this week{% if rv.due %} + {{ rv.due }} older topic{{ '' if rv.due == 1 else 's' }} due{% endif %} · about 15 min{% endif %}</small></span>
+      <span class="end"><span class="tag {{ 'good' if rv.done else 'warn' }}">{{ 'Done' if rv.done else 'This weekend' }}</span><i class="fas fa-chevron-right" aria-hidden="true"></i></span>
+    </a>
+    {% endif %}
+    <a class="sa-row" href="{{ url_for('mock_jamb_portal.study_revise') }}">
+      <span class="ic {{ 'rd' if revise.due else 'gr' }}"><i class="fas fa-brain" aria-hidden="true"></i></span>
+      <span class="tx"><b>Due for revision</b><small>{% if revise.due %}{{ revise.top|map(attribute='topic')|join(' · ') }}{% if revise.due > revise.top|length %} and {{ revise.due - revise.top|length }} more{% endif %}{% else %}All {{ revise.total }} topic{{ '' if revise.total == 1 else 's' }} you've studied are fresh.{% if not rv.open and rv.topics %} Weekend review: {{ rv.topics }} topic{{ '' if rv.topics == 1 else 's' }} so far this week.{% endif %}{% endif %}</small></span>
+      <span class="end"><span class="tag {{ 'bad' if revise.due else 'good' }}">{{ (revise.due ~ ' due') if revise.due else 'Fresh' }}</span><i class="fas fa-chevron-right" aria-hidden="true"></i></span>
+    </a>
+    {% endif %}
     {% for w in work %}
     <a class="sa-row" href="{{ url_for('mock_jamb_portal.study_work_session', work_id=w.a.id) }}">
       <span class="ic {{ 'gr' if w.done else ('rd' if w.overdue else 'cy') }}"><i class="fas {{ 'fa-circle-check' if w.done else 'fa-chalkboard-user' }}" aria-hidden="true"></i></span>

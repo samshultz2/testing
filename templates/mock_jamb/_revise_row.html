@@ -1,0 +1,7 @@
+<a class="rv-row" style="text-decoration:none" href="{{ url_for('mock_jamb_portal.study_session', subject_id=r.subject_id, mode='practice', topic=r.topic, n=10) }}">
+  <span class="tx"><b>{{ r.topic }}</b>
+    <small>{{ r.subject }} · last studied {{ r.last }}{% if r.accuracy is not none %} · {{ r.accuracy }}% right overall{% endif %}</small>
+    <span class="rv-bar" title="How fresh it is"><i class="{{ 'good' if r.memory >= 70 else ('mid' if r.memory >= 45 else 'bad') }}" style="width:{{ r.memory }}%"></i></span>
+  </span>
+  <span class="rv-tag {{ r.status }}">{% if r.status == 'due' %}{{ 'Due today' if r.days_left == 0 else ('Due ' ~ (-r.days_left) ~ ' day' ~ ('' if r.days_left == -1 else 's') ~ ' ago') }}{% elif r.status == 'soon' %}Tomorrow{% else %}In {{ r.days_left }} days{% endif %}</span>
+</a>

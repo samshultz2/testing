@@ -108,6 +108,19 @@ def _mix_line(student, day):
     return ('%d questions, about %d minutes.' % (n, max(1, round(n * 0.75)))) if n else 'A few questions picked for you.'
 
 
+def _review_item(student, day):
+    """Saturday and Sunday: the weekend review, unless done or empty."""
+    try:
+        from utils import study_review
+        rv = study_review.reminder(student, day)
+    except Exception:
+        return None
+    if not rv:
+        return None
+    return {'kind': 'review', 'title': rv[0], 'body': rv[1], 'screen': 'Practice',
+            'params': {'source': '/study/review', 'doneUrl': '/study/review/done', 'title': 'Weekend review'}}
+
+
 def daily_plan(student, today=None, days=7):
     """[{day, kind, title, body, screen, params}] for the phone's daily reminder.
     Worked out once a day per student (kept in AnalyticsCache)."""
@@ -138,6 +151,8 @@ def daily_plan(student, today=None, days=7):
             item = {'kind': 'notes', 'title': 'Read up on %s' % topic,
                     'body': 'Your weakest topic in %s right now. The notes take about 5 minutes.' % name,
                     'screen': 'TopicNotes', 'params': {'subjectId': sid, 'topic': topic}}
+        if item is None and day.weekday() >= 5:
+            item = _review_item(student, day)
         if item is None:
             item = {'kind': 'mix', 'title': 'Your Daily mix is ready', 'body': _mix_line(student, day),
                     'screen': 'Study', 'params': {}}

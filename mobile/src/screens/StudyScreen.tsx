@@ -151,6 +151,21 @@ export default function StudyScreen({ navigation }: any) {
           <Row icon="list" tint="slate" title="Your JAMB subjects aren't recorded yet"
             sub="Ask your school to add them. Your plan and Daily mix then use just those subjects." />
         )}
+        {d.revise?.review?.open && (d.revise.review.topics || d.revise.review.due || d.revise.review.done) ? (
+          <Row icon={d.revise.review.done ? 'checkmark-circle' : 'refresh'} tint={d.revise.review.done ? 'green' : 'violet'} title="Weekend review"
+            sub={d.revise.review.done ? `Done — ${d.revise.review.correct ?? 0} of ${d.revise.review.total} correct`
+              : `${d.revise.review.topics} topic${d.revise.review.topics === 1 ? '' : 's'} from this week${d.revise.review.due ? ` + ${d.revise.review.due} older due` : ''} · about 15 min`}
+            right={<Pill text={d.revise.review.done ? 'Done' : 'This weekend'} tint={d.revise.review.done ? 'green' : 'amber'} />}
+            onPress={() => (d.revise.review.done ? go('Revise')
+              : go('Practice', { source: '/study/review', doneUrl: '/study/review/done', title: 'Weekend review' }))} />
+        ) : null}
+        {d.revise?.total ? (
+          <Row icon="bulb" tint={d.revise.due ? 'rose' : 'green'} title="Due for revision"
+            sub={d.revise.due ? d.revise.top.map((t: any) => t.topic).join(' · ') + (d.revise.due > d.revise.top.length ? ` and ${d.revise.due - d.revise.top.length} more` : '')
+              : `All ${d.revise.total} topic${d.revise.total === 1 ? '' : 's'} you've studied are fresh${!d.revise.review?.open && d.revise.review?.topics ? ` · weekend review: ${d.revise.review.topics} so far` : ''}`}
+            right={<Pill text={d.revise.due ? `${d.revise.due} due` : 'Fresh'} tint={d.revise.due ? 'rose' : 'green'} />}
+            onPress={() => go('Revise')} />
+        ) : null}
         {work.map((w: any) => (
           <Row key={w.id} icon="easel" tint="cyan" title={w.title}
             sub={`From your teacher · ${w.subject} · ${w.total} questions${w.note ? '\n' + w.note : ''}`}

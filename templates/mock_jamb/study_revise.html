@@ -1,0 +1,55 @@
+{% extends "cbt/portal_base.html" %}
+{% block title %}Due for revision · Study{% endblock %}
+{% block head_extra %}{% include "mock_jamb/_study_head.html" %}<style>
+.portal-wrap{max-width:860px}
+.rv-row{display:flex;align-items:center;gap:.75rem;background:#fff;border-radius:16px;padding:.75rem .9rem;margin-top:.55rem;box-shadow:0 1px 2px rgba(15,23,42,.05),0 6px 18px rgba(15,23,42,.06)}
+.rv-row .tx{flex:1;min-width:0}
+.rv-row .tx b{display:block;color:#0f172a;font-size:.96rem}
+.rv-row .tx small{display:block;color:#64748b;font-size:.8rem;margin-top:.1rem}
+.rv-bar{height:6px;border-radius:999px;background:#e2e8f0;margin-top:.4rem;overflow:hidden}
+.rv-bar i{display:block;height:100%;border-radius:999px}
+.rv-bar i.good{background:#16a34a}.rv-bar i.mid{background:#f59e0b}.rv-bar i.bad{background:#dc2626}
+.rv-tag{flex:none;font-size:.74rem;font-weight:800;border-radius:999px;padding:.2rem .6rem;background:#f1f5f9;color:#475569}
+.rv-tag.due{background:#fee2e2;color:#b91c1c}.rv-tag.soon{background:#fef3c7;color:#92400e}.rv-tag.fresh{background:#dcfce7;color:#166534}
+.rv-how{font-size:.86rem;line-height:1.55;color:#475569}
+.rv-how b{color:#0f172a}
+</style>{% endblock %}
+{% block content %}
+<header class="sa-bar">
+  <a href="{{ url_for('mock_jamb_portal.study_home') }}" class="ic-btn" aria-label="Back to Study"><i class="fas fa-arrow-left" aria-hidden="true"></i></a>
+  <div class="t"><h1>Due for revision</h1><p>{{ due|length }} due now · {{ rows|length }} topic{{ '' if rows|length == 1 else 's' }} studied</p></div>
+</header>
+
+<section class="sa-card">
+  {% if review.open %}
+    {% if review.done %}
+    <p style="margin:0"><b>Weekend review done ✓</b> — {{ review.correct or 0 }} of {{ review.total }} correct.</p>
+    {% elif review.topics or review.due %}
+    <p style="margin:0 0 .6rem"><b>Your weekend review is ready.</b> {{ review.topics }} topic{{ '' if review.topics == 1 else 's' }} from this week{% if review.due %} and {{ review.due }} older topic{{ '' if review.due == 1 else 's' }} due.{% endif %}</p>
+    <a class="p-btn" href="{{ url_for('mock_jamb_portal.study_review') }}"><i class="fas fa-rotate-left" aria-hidden="true"></i> Start the weekend review</a>
+    {% endif %}
+  {% else %}
+  <p style="margin:0" class="rv-how"><b>Weekend review opens on Saturday.</b> {% if review.topics %}So far this week: {{ review.topics }} topic{{ '' if review.topics == 1 else 's' }}. {% endif %}Every topic you practise this week goes into it, with the questions you missed.</p>
+  {% endif %}
+</section>
+
+{% if not rows %}
+<section class="sa-card"><p class="sa-muted" style="margin:0">Practise a few topics first. Each topic you study shows here, with the day it's due for revision, so you never forget what you've learnt before JAMB.</p></section>
+{% endif %}
+
+{% if due %}
+<h2 class="sa-h">Revise now</h2>
+{% for r in due %}{% include "mock_jamb/_revise_row.html" %}{% endfor %}
+{% endif %}
+
+{% if later %}
+<h2 class="sa-h">Coming up</h2>
+{% for r in later %}{% include "mock_jamb/_revise_row.html" %}{% endfor %}
+{% endif %}
+
+<section class="sa-card rv-how" style="margin-top:1rem">
+  <b>How this works.</b> Each topic comes back after a gap. Revise it well (60% or more right) and the gap grows:
+  {{ gaps|join(', ') }} days. Do poorly and it comes back sooner. That's the quickest way to remember a topic until JAMB: a short revision just as you're about to forget it.
+  When your school has set the JAMB date, every topic you studied earlier comes back once in the last two weeks.
+</section>
+{% endblock %}

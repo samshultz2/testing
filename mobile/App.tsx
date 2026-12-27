@@ -48,6 +48,7 @@ import {
   SheetScreen,
   BadgesScreen,
   FriendsScreen,
+  ReviseScreen,
 } from './src/screens/StudyMoreScreens';
 import OfflineStudyScreen, { OfflineSubjectScreen, useReminderRefresh } from './src/screens/OfflineStudyScreen';
 import { api } from './src/api';
@@ -172,6 +173,7 @@ function Routes({ baseUrl, school, student }: { baseUrl: string; school: any; st
           <Stack.Screen name="TopicSteps" component={TopicStepsScreen} options={({ route }: any) => ({ title: `${route.params?.topic || 'Topic'} in steps` })} />
           <Stack.Screen name="TopicStep" component={TopicStepScreen} options={({ route }: any) => ({ title: route.params?.step?.key === route.params?.finalKey ? (route.params?.step?.title || 'Step') : `Step ${route.params?.step?.num || ''}` })} />
           <Stack.Screen name="MyReports" component={MyReportsScreen} options={{ title: 'Questions you reported' }} />
+          <Stack.Screen name="Revise" component={ReviseScreen} options={{ title: 'Due for revision' }} />
           <Stack.Screen name="Repeats" component={RepeatsScreen} options={({ route }: any) => ({ title: 'Repeated · ' + (route.params?.name || '') })} />
           <Stack.Screen name="Plan" component={PlanScreen} options={{ title: 'Study plan' }} />
           <Stack.Screen name="Leaderboard" component={LeaderboardScreen} options={{ title: 'Class leaderboard' }} />

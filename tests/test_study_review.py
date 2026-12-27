@@ -1,0 +1,147 @@
+"""Keeping studied topics fresh: the "due for revision" schedule (gaps that
+grow with each good revision, the final sweep before JAMB) and the weekend
+review (this week's topics, missed questions, older topics due)."""
+import datetime
+
+from models import db, MockJAMBQuestion, SchoolSettings, Student, StudyAnswer, StudyWeekly
+from tests.test_api_v1_auth import _h
+from tests.test_api_v1_study_more import _tok
+from tests.test_study_more import four  # noqa: F401  (fixture)
+from utils import study_review as sr
+
+MON = datetime.date(2027, 3, 1)                 # a Monday
+SAT = MON + datetime.timedelta(days=5)
+
+
+def _no_exam(app):
+    with app.app_context():
+        SchoolSettings.set('study_exam_date', '', 'string', 'test')
+
+
+def _answer(app, stid, sid, topic, day, right, n=3, skip=0):
+    """n answers on one topic, on one day (right=True/False or a count right)."""
+    with app.app_context():
+        qs = [q for q in MockJAMBQuestion.query.filter_by(subject_id=sid, mock_exam_id=None, topic=topic)
+              .order_by(MockJAMBQuestion.id).all() if q.question_type != 'theory'][skip:skip + n]
+        good = n if right is True else (0 if right is False else right)
+        for k, q in enumerate(qs):
+            ok = k < good
+            db.session.add(StudyAnswer(student_id=stid, question_id=q.id, subject_id=sid, selected='A' if ok else 'B',
+                                       is_correct=ok, mode='practice',
+                                       created_at=datetime.datetime.combine(day, datetime.time(17, 0))))
+        db.session.commit()
+        return [q.id for q in qs]
+
+
+def _sched(app, stid, today):
+    with app.app_context():
+        return {(r['subject_id'], r['topic']): r for r in sr.schedule(db.session.get(Student, stid), today)}
+
+
+def test_gaps_grow_with_good_revisions_and_shrink_after_bad():
+    d = MON
+    assert sr._level_walk([(d, 3, 3)])[0] == 0
+    walk = [(d, 3, 3), (d + datetime.timedelta(days=1), 3, 3), (d + datetime.timedelta(days=4), 3, 3)]
+    assert sr._level_walk(walk)[0] == 2                         # 1 day, then 3 days: on time and right
+    early = [(d, 3, 3), (d, 3, 3)]
+    assert sr._level_walk(early)[0] == 0                        # same day again: no credit
+    assert sr._level_walk(walk + [(d + datetime.timedelta(days=11), 1, 2)])[0] == 1   # 50%: one gap back
+    assert sr._level_walk(walk + [(d + datetime.timedelta(days=11), 0, 3)])[0] == 0   # poor: back to the start
+
+
+def test_schedule_due_soon_fresh(app, four):
+    _c, sids, stid = four
+    _no_exam(app)
+    _answer(app, stid, sids[1], 'T1', MON, True)
+    s = _sched(app, stid, MON)
+    r = s[(sids[1], 'T1')]
+    assert r['level'] == 0 and r['due'] == (MON + datetime.timedelta(days=1)).isoformat() and r['status'] == 'soon'
+    assert (sids[1], 'T2') not in s                             # never studied: not listed
+    _answer(app, stid, sids[1], 'T1', MON + datetime.timedelta(days=1), True)
+    r = _sched(app, stid, MON + datetime.timedelta(days=2))[(sids[1], 'T1')]
+    assert r['level'] == 1 and r['days_left'] == 2 and r['status'] == 'fresh'
+    r = _sched(app, stid, MON + datetime.timedelta(days=6))[(sids[1], 'T1')]
+    assert r['status'] == 'due' and r['days_left'] == -2 and r['memory'] < 50
+
+
+def test_final_sweep_before_jamb(app, four):
+    _c, sids, stid = four
+    exam = MON + datetime.timedelta(days=30)            # gap would end on day 25, after the sweep starts (day 16)
+    with app.app_context():
+        SchoolSettings.set('study_exam_date', exam.isoformat(), 'string', 'test')
+    try:
+        for k in (0, 1, 4, 11):                                 # up to the 14-day gap
+            _answer(app, stid, sids[2], 'T1', MON + datetime.timedelta(days=k), True)
+        r = _sched(app, stid, MON + datetime.timedelta(days=12))[(sids[2], 'T1')]
+        assert r['level'] == 3
+        assert r['due'] == (exam - datetime.timedelta(days=sr.SWEEP_DAYS)).isoformat()   # not after JAMB
+    finally:
+        _no_exam(app)
+
+
+def test_weekend_review_picks_this_weeks_topics_and_mistakes(app, four):
+    _c, sids, stid = four
+    _no_exam(app)
+    old = MON - datetime.timedelta(days=10)
+    _answer(app, stid, sids[3], 'T2', old, True)                # an older topic, due by Saturday
+    asked = _answer(app, stid, sids[1], 'T1', MON + datetime.timedelta(days=2), 1, n=3)   # 2 missed
+    with app.app_context():
+        st = db.session.get(Student, stid)
+        assert sr.review(st, MON + datetime.timedelta(days=2)) is None      # a weekday: not open
+        state = sr.review_state(st, SAT)
+        assert state['open'] and state['topics'] == 1 and state['due'] >= 1
+        row = sr.review(st, SAT)
+        ids = sr.questions(row)
+        got = {q.id for q in ids}
+        topics = {(q.subject_id, q.topic) for q in ids}
+        assert (sids[1], 'T1') in topics and (sids[3], 'T2') in topics
+        assert got & set(asked[1:])                             # a question missed this week, asked again
+        assert len(got) == len(ids) <= sr.REVIEW_MAX
+        assert all(q.question_type != 'theory' for q in ids)
+        again = sr.review(st, SAT + datetime.timedelta(days=1))  # Sunday: the same set
+        assert again.id == row.id
+        assert sr.reminder(st, SAT)[0] == 'Your weekend review is ready'
+        sr.mark_done(row, 99)
+        assert row.correct == row.total and sr.reminder(st, SAT) is None
+        StudyWeekly.query.filter_by(student_id=stid).delete()
+        db.session.commit()
+
+
+def test_website_and_app(app, client, four, monkeypatch):
+    c, sids, stid = four
+    _no_exam(app)
+    _answer(app, stid, sids[1], 'T1', MON - datetime.timedelta(days=9), True)
+    _answer(app, stid, sids[1], 'T2', SAT - datetime.timedelta(days=1), 1, n=3)
+    monkeypatch.setattr(sr, '_today', lambda today=None: today or SAT)
+    home = c.get('/exam/mock-jamb/study').get_data(as_text=True)
+    assert 'Weekend review' in home and 'Due for revision' in home
+    page = c.get('/exam/mock-jamb/study/revise').get_data(as_text=True)
+    assert 'Revise now' in page and 'T1' in page and 'Start the weekend review' in page
+    sub = c.get('/exam/mock-jamb/study/%d' % sids[1]).get_data(as_text=True)
+    assert 'revise now' in sub
+    r = c.get('/exam/mock-jamb/study/review')
+    assert r.status_code == 200 and 'Weekend review' in r.get_data(as_text=True)
+    assert c.post('/exam/mock-jamb/study/review/done', json={'correct': 2},
+                  headers={'X-CSRFToken': 'tok'}).get_json()['ok'] is True
+    tok = _tok(app, client, stid)
+    data = client.get('/api/v1/study', headers=_h(tok)).get_json()['revise']
+    assert data['due'] >= 1 and data['review']['done'] is True
+    rv = client.get('/api/v1/study/revise', headers=_h(tok)).get_json()
+    assert any(t['topic'] == 'T1' and t['status'] == 'due' for t in rv['topics'])
+    info = client.get('/api/v1/study/subjects/%d' % sids[1], headers=_h(tok)).get_json()
+    assert {t['topic']: t['revise'] for t in info['topics']}['T1'] == 'due'
+    items = client.get('/api/v1/study/review', headers=_h(tok)).get_json()['items']
+    assert items and all(i['why'] == 'review' for i in items)
+    assert client.post('/api/v1/study/answer', headers=_h(tok),
+                       json={'qid': items[0]['id'], 'selected': 'A', 'mode': 'review'}).get_json()['ok']
+    with app.app_context():
+        assert StudyAnswer.query.filter_by(student_id=stid, mode='review').count() == 1
+        from utils import study_nudge
+        plan = study_nudge.daily_plan(db.session.get(Student, stid), SAT)
+        StudyWeekly.query.filter_by(student_id=stid).delete()
+        db.session.commit()
+    assert plan[0]['kind'] == 'mix'                             # done this weekend: back to the Daily mix
+    monkeypatch.setattr(sr, '_today', lambda today=None: today or MON + datetime.timedelta(days=2))
+    r = c.get('/exam/mock-jamb/study/review')
+    assert r.status_code == 302 and '/study/revise' in r.headers['Location']
+    assert client.get('/api/v1/study/review', headers=_h(tok)).status_code == 404

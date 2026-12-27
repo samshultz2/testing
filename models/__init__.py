@@ -131,7 +131,7 @@ from models.analytics_models import (
 from models.mock_jamb import (MockJAMBExam, MockJAMBResult, MockJAMBAnalytics,
                               MockJAMBPassage, MockJAMBQuestion, MockJAMBAttempt,
                               MockJAMBAnswer, MockJAMBSyllabus, MockJAMBSyllabusNode,
-                              StudyAnswer, StudyBookmark, StudyDaily, StudyNote,
+                              StudyAnswer, StudyBookmark, StudyDaily, StudyWeekly, StudyNote,
                               QuestionReport, StudyAssignment, StudyAssignmentResult,
                               StudyPaper, StudyPaperTime, SubjectSheet, StudyBadge, StudyBuddy, StudyProgress, StudyPrefs, StudentPushSubscription, StudyWeekGoal, StudyRound,
                               TopicNote, TopicStepTag, StudyCard, StudyPlan, JambNovel, JambNovelChapter, NovelMark, NovelReading, NovelWordMeaning,

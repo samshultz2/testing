@@ -34,12 +34,14 @@ export const DEFAULT_REASONS: [string, string][] = [
 
 /** Any set of study questions. Where they come from (route params):
  *  daily | subjectId+query | source (an API path) | packKey (an older saved set)
- *  | local {sid, set, topic, year, n} (a subject kept on the phone). The Daily
+ *  | local {sid, set, topic, year, n} (a subject kept on the phone); doneUrl:
+ *  where to send the score at the end (the weekend review). The Daily
  *  mix falls back to the one saved ahead when there is no connection.
  *  mode: practice (answers as you go) | quiz (timed, marked at the end) | drill. */
 export default function PracticeScreen({ route, navigation }: any) {
   const { baseUrl } = useAuth();
-  const { daily, subjectId, query, source, packKey, workId, mode: m0, title, local } = route.params;
+  const { daily, subjectId, query, source, packKey, workId, mode: m0, title, local, doneUrl } = route.params;
+  const weekly = doneUrl === '/study/review/done';   // the weekend review
   const reasons: [string, string][] = route.params.reasons || DEFAULT_REASONS;
   const mode: 'practice' | 'quiz' | 'drill' | 'daily' = daily ? 'daily' : (m0 || 'practice');
   const quiz = mode === 'quiz';
@@ -111,7 +113,7 @@ export default function PracticeScreen({ route, navigation }: any) {
     if (marks[q.id]) return;
     const right = key === q.correct;
     setMarks((mm) => ({ ...mm, [q.id]: { picked: key, correct: right, key: q.correct || '' } }));
-    const m = mode === 'daily' ? 'daily' : mode === 'drill' ? 'drill' : 'practice';
+    const m = mode === 'daily' ? 'daily' : weekly ? 'review' : mode === 'drill' ? 'drill' : 'practice';
     try {
       if (legacy) await queueAnswer(baseUrl, { qid: q.id, selected: key, at: localIso() });
       else if (offline) await answerLocal(q as any, key, m);
@@ -194,8 +196,9 @@ export default function PracticeScreen({ route, navigation }: any) {
         if (daily && offline) await dailyDoneLocal(day, score);
         else if (daily) { await api.post('/study/daily/done', { correct: score }); await noteDailyDone(day, score); }
         else if (workId) await api.post(`/study/work/${workId}/done`, { correct: score });
+        else if (doneUrl && !offline) await api.post(doneUrl, { correct: score });
       } catch (e: any) { if (daily && e?.code === 'offline') await dailyDoneLocal(day, score).catch(() => {}); }
-      if (daily) remindAfterStudy(true);
+      if (daily || weekly) remindAfterStudy(true);
     }
     navigation.goBack();
   };

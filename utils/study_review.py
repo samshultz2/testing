@@ -1,0 +1,330 @@
+"""Keep every topic a student has studied fresh until JAMB.
+
+1. **Due for revision.** Each topic a student has answered questions on gets a
+   revision gap that grows each time they revise it well: 1, 3, 7, 14, 30 and
+   then 60 days. A day with at least 60% right on or after the due date moves
+   the topic up one gap. A poor day moves it back (below 40% right: back to
+   the start). Revising early does no harm but doesn't move it up. When the
+   school has set the JAMB date, every topic last studied before the final two
+   weeks comes due again inside them, so nothing is left unrevised on the day.
+   Worked out from the answers already saved; nothing new is stored.
+
+2. **Weekend review.** On Saturday and Sunday a fixed set (like the Daily
+   mix) of up to 25 objective questions: for each topic practised Monday to
+   Sunday, a question the student got wrong this week (asked again) and two
+   they haven't seen this week, then one or two from each older topic that's
+   due. Stored one row per student per week (``study_weekly``).
+"""
+import json
+import random
+from datetime import timedelta
+
+GAPS = (1, 3, 7, 14, 30, 60)       # days until a topic is due again, by level
+GOOD = 60                          # % right on a day that counts as "remembered"
+BAD = 40                           # below this: back to the first gap
+SWEEP_DAYS = 14                    # the final weeks before JAMB: everything comes back once
+HOME_SHOWN = 5                     # topics listed on Study home
+
+REVIEW_MAX = 25                    # questions in a weekend review
+PER_WEEK_TOPIC = 3                 # one missed this week + two not seen this week
+PER_DUE_TOPIC = 2
+REVIEW_TOPICS = 10                 # this week's topics in the review, most missed first
+
+
+def _today(today=None):
+    from models import local_now
+    return today or local_now().date()
+
+
+def _subject_rows(student):
+    from utils import study
+    return study.subjects_for(student)
+
+
+def _tries(student, subject_ids, since=None):
+    """[(subject_id, topic, question_id, is_correct, date)] oldest first,
+    topics as students see them (coded syllabus names where coded)."""
+    from models import db, StudyAnswer, MockJAMBQuestion as Q
+    from utils.coded_topics import label_maps, label, NOT_CODED
+    if not subject_ids:
+        return []
+    q = (db.session.query(Q.subject_id, Q.syllabus_item_code, Q.topic, Q.subtopic, StudyAnswer.question_id,
+                          StudyAnswer.is_correct, StudyAnswer.created_at)
+         .join(StudyAnswer, StudyAnswer.question_id == Q.id)
+         .filter(StudyAnswer.student_id == student.id, Q.subject_id.in_(list(subject_ids))))
+    if since is not None:
+        from datetime import datetime
+        q = q.filter(StudyAnswer.created_at >= datetime.combine(since, datetime.min.time()))
+    rows = q.order_by(StudyAnswer.id).all()
+    maps, coded = label_maps(set(subject_ids))
+    out = []
+    for sid, code, topic, sub, qid, ok, at in rows:
+        t, _s = label(sid, code, topic, sub, maps, coded)
+        t = (t or '').strip()
+        if not t or t == NOT_CODED or at is None:
+            continue
+        out.append((sid, t, qid, bool(ok), at.date()))
+    return out
+
+
+def _level_walk(days):
+    """days: [(date, right, asked)] oldest first -> (level, last date, last %)."""
+    level, last, pct = 0, None, None
+    for d, right, asked in days:
+        pct = round(100 * right / asked) if asked else 0
+        if last is not None:
+            due = last + timedelta(days=GAPS[level])
+            if pct < BAD:
+                level = 0
+            elif pct < GOOD:
+                level = max(0, level - 1)
+            elif d >= due:
+                level = min(level + 1, len(GAPS) - 1)
+        last = d
+    return level, last, pct
+
+
+def _due_date(level, last, exam=None):
+    due = last + timedelta(days=GAPS[level])
+    if exam is not None:
+        sweep = exam - timedelta(days=SWEEP_DAYS)
+        if last < sweep < due:            # studied before the final weeks: back once inside them
+            due = sweep
+    return due
+
+
+def schedule(student, today=None, subject_id=None):
+    """Every topic the student has studied, most overdue first:
+    {subject_id, subject, topic, level, gap, last, due, days_left, status
+    ('due' | 'soon' | 'fresh'), memory (0-100), tried, accuracy, last_pct}.
+    Only the subjects the study area shows them (JAMB subjects before JAMB)."""
+    from utils import study
+    today = _today(today)
+    subs = {r['id']: r['name'] for r in _subject_rows(student)}
+    if subject_id is not None:
+        subs = {k: v for k, v in subs.items() if k == subject_id}
+    exam = study.exam_date()
+    if exam is not None and exam < today:
+        exam = None
+    per = {}
+    for sid, t, _qid, ok, d in _tries(student, subs.keys()):
+        topic = per.setdefault((sid, t), {})
+        a = topic.setdefault(d, [0, 0])
+        a[0] += 1 if ok else 0
+        a[1] += 1
+    out = []
+    for (sid, t), days in per.items():
+        seq = sorted((d, r, n) for d, (r, n) in days.items())
+        level, last, pct = _level_walk(seq)
+        due = _due_date(level, last, exam)
+        left = (due - today).days
+        gap = max(1, (due - last).days)
+        since = max(0, (today - last).days)
+        right = sum(r for _d, r, _n in seq)
+        tried = sum(n for _d, _r, n in seq)
+        out.append({'subject_id': sid, 'subject': subs[sid], 'topic': t, 'level': level, 'gap': gap,
+                    'last': last.isoformat(), 'due': due.isoformat(), 'days_left': left,
+                    'status': 'due' if left <= 0 else ('soon' if left == 1 else 'fresh'),
+                    'memory': max(5, min(100, round(100 * 0.5 ** (since / gap)))),
+                    'tried': tried, 'accuracy': round(100 * right / tried) if tried else None,
+                    'last_pct': pct})
+    out.sort(key=lambda r: (r['days_left'], r['memory'], r['subject'].lower(), r['topic'].lower()))
+    return out
+
+
+def summary(student, today=None, shown=HOME_SHOWN):
+    """For Study home: {due, soon, total, top: [due topics, most overdue first],
+    review: weekend review state}."""
+    rows = schedule(student, today)
+    due = [r for r in rows if r['status'] == 'due']
+    return {'due': len(due), 'soon': sum(1 for r in rows if r['status'] == 'soon'), 'total': len(rows),
+            'top': due[:shown], 'review': review_state(student, today, rows)}
+
+
+def by_topic(student, subject_id, today=None):
+    """{topic: schedule row} for one subject (the subject page's tags)."""
+    return {r['topic']: r for r in schedule(student, today, subject_id=subject_id)}
+
+
+# ---- the weekend review ------------------------------------------------------------
+def week_start(today=None):
+    today = _today(today)
+    return today - timedelta(days=today.weekday())
+
+
+def is_open(today=None):
+    """Saturday and Sunday."""
+    return _today(today).weekday() >= 5
+
+
+def week_topics(student, today=None):
+    """[(subject_id, subject, topic, asked, wrong)] practised this week,
+    most missed first."""
+    today = _today(today)
+    subs = {r['id']: r['name'] for r in _subject_rows(student)}
+    agg = {}
+    for sid, t, _qid, ok, _d in _tries(student, subs.keys(), since=week_start(today)):
+        a = agg.setdefault((sid, t), [0, 0])
+        a[0] += 1
+        a[1] += 0 if ok else 1
+    rows = [(sid, subs[sid], t, n, w) for (sid, t), (n, w) in agg.items()]
+    rows.sort(key=lambda r: (-r[4], -r[3], r[1].lower(), r[2].lower()))
+    return rows
+
+
+_READY = set()
+
+
+def ensure_table():
+    """Create study_weekly on first use (each school's database), as the
+    other newer study tables do; the migration does the same."""
+    from models import db, StudyWeekly
+    try:
+        key = str(db.engine.url)
+        if key in _READY:
+            return
+        StudyWeekly.__table__.create(bind=db.engine, checkfirst=True)
+        _READY.add(key)
+    except Exception:
+        db.session.rollback()
+
+
+def _row(student, today=None):
+    from models import StudyWeekly
+    ensure_table()
+    return StudyWeekly.query.filter_by(student_id=student.id, week=week_start(today)).first()
+
+
+def review_state(student, today=None, sched=None):
+    """{open, done, correct, total, topics (this week), due (older topics due),
+    opens (the Saturday's date)}."""
+    today = _today(today)
+    row = _safe_row(student, today)
+    sched = sched if sched is not None else schedule(student, today)
+    week = week_topics(student, today)
+    keys = {(r[0], r[2]) for r in week}
+    older_due = [r for r in sched if r['status'] == 'due' and (r['subject_id'], r['topic']) not in keys]
+    return {'open': is_open(today), 'done': bool(row and row.completed_at),
+            'correct': row.correct if row else None, 'total': row.total if row else None,
+            'topics': len(week), 'due': len(older_due),
+            'opens': (week_start(today) + timedelta(days=5)).isoformat()}
+
+
+def _safe_row(student, today):
+    from models import db
+    try:
+        return _row(student, today)
+    except Exception:                       # table not there yet (before the migration)
+        db.session.rollback()
+        return None
+
+
+def _objective(pool, Q):
+    return pool.filter((Q.question_type.is_(None)) | (Q.question_type != 'theory'))
+
+
+def _pick(student, today):
+    """The review's question ids: this week's topics first (most missed
+    first), then older topics that are due."""
+    from models import MockJAMBQuestion as Q
+    from sqlalchemy import func
+    from routes.mock_jamb import _bank_query_filter
+    from utils import study
+    rng = random.Random('review-%s-%s' % (student.id, week_start(today).isoformat()))
+    subs = {r['id'] for r in _subject_rows(student)}
+    this_week = _tries(student, subs, since=week_start(today))
+    seen = {qid for _s, _t, qid, _ok, _d in this_week}
+    last_try = {}
+    for sid, t, qid, ok, _d in this_week:
+        last_try[qid] = (sid, t, ok)
+    missed = {}
+    for qid, (sid, t, ok) in last_try.items():
+        if not ok:
+            missed.setdefault((sid, t), []).append(qid)
+    picks = []
+
+    def sample(sid, topic, n, avoid):
+        pool = _bank_query_filter(sid, topic=topic)(_objective(study.usable(sid), Q))
+        if avoid:
+            pool = pool.filter(~Q.id.in_(list(avoid)[:900]))
+        return [i for (i,) in pool.with_entities(Q.id).order_by(func.random()).limit(n).all()]
+
+    def ok_ids(ids):
+        if not ids:
+            return []
+        good = {i for (i,) in _objective(Q.query, Q).filter(Q.id.in_(ids), Q.mock_exam_id.is_(None))
+                .with_entities(Q.id).all()}
+        return [i for i in ids if i in good]
+
+    for sid, _name, t, _n, _w in week_topics(student, today)[:REVIEW_TOPICS]:
+        wrong = ok_ids(missed.get((sid, t), []))
+        rng.shuffle(wrong)
+        take = wrong[:1]
+        take += sample(sid, t, PER_WEEK_TOPIC - len(take), seen | set(picks))
+        picks += [i for i in take if i not in picks]
+        if len(picks) >= REVIEW_MAX:
+            break
+    keys = {(s, t) for s, t, _q, _o, _d in this_week}
+    for r in schedule(student, today):
+        if len(picks) >= REVIEW_MAX:
+            break
+        if r['status'] != 'due' or (r['subject_id'], r['topic']) in keys:
+            continue
+        picks += [i for i in sample(r['subject_id'], r['topic'], PER_DUE_TOPIC, seen | set(picks)) if i not in picks]
+    picks = picks[:REVIEW_MAX]
+    rng.shuffle(picks)
+    return picks
+
+
+def review(student, today=None, create=True):
+    """This week's review row (made on first open at the weekend, then fixed)."""
+    from models import db, StudyWeekly
+    today = _today(today)
+    row = _row(student, today)
+    if row is None and create and is_open(today):
+        ids = _pick(student, today)
+        if not ids:
+            return None
+        row = StudyWeekly(student_id=student.id, week=week_start(today), question_ids=json.dumps(ids), total=len(ids))
+        db.session.add(row)
+        try:
+            db.session.commit()
+        except Exception:                   # opened twice at once
+            db.session.rollback()
+            row = _row(student, today)
+    return row
+
+
+def questions(row):
+    from models import MockJAMBQuestion as Q
+    ids = json.loads(row.question_ids or '[]')
+    got = {q.id: q for q in Q.query.filter(Q.id.in_(ids or [-1]), Q.mock_exam_id.is_(None)).all()}
+    return [got[i] for i in ids if i in got]
+
+
+def mark_done(row, correct):
+    from models import db, local_now
+    try:
+        row.correct = max(0, min(int(correct or 0), row.total or 0))
+    except (TypeError, ValueError):
+        row.correct = 0
+    if row.completed_at is None:
+        row.completed_at = local_now()
+    db.session.commit()
+
+
+def reminder(student, today=None):
+    """(title, body) for a weekend reminder, or None (weekday, done, or
+    nothing studied this week and nothing due)."""
+    today = _today(today)
+    if not is_open(today):
+        return None
+    st = review_state(student, today)
+    if st['done'] or not (st['topics'] or st['due']):
+        return None
+    bits = []
+    if st['topics']:
+        bits.append('%d topic%s you studied this week' % (st['topics'], '' if st['topics'] == 1 else 's'))
+    if st['due']:
+        bits.append('%d older topic%s due for revision' % (st['due'], '' if st['due'] == 1 else 's'))
+    return 'Your weekend review is ready', 'Questions on %s. About 15 minutes.' % ' and '.join(bits)

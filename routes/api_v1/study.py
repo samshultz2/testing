@@ -88,8 +88,61 @@ def study_home():
         'cards': sc.deck_counts(st), 'projection': proj, 'countdown': study.countdown(st),
         'target': study.target_info(st), 'plan_today': plan_today,
         'jamb_focus': study.jamb_focus(st),
-        'week_goal': sc.week_goal(st),
+        'week_goal': sc.week_goal(st), 'revise': _revise_summary(st),
     }))
+
+
+def _revise_summary(st):
+    from models import db
+    from utils import study_review as sr
+    try:
+        return sr.summary(st)
+    except Exception:
+        db.session.rollback()
+        return None
+
+
+@api_v1_bp.route('/study/revise')
+@student_required
+def study_revise():
+    """Every topic studied, with when it's due for revision, and this
+    week's weekend review."""
+    from utils import study_review as sr
+    st = g.api_student
+    rows = sr.schedule(st)
+    return jsonify(plain({'topics': rows, 'due': sum(1 for r in rows if r['status'] == 'due'),
+                          'review': sr.review_state(st, sched=rows), 'gaps': list(sr.GAPS)}))
+
+
+@api_v1_bp.route('/study/review')
+@student_required
+def study_review():
+    """The weekend review set (Saturday and Sunday)."""
+    from utils import study, study_review as sr
+    st = g.api_student
+    if not sr.is_open():
+        return api_error('Your weekend review opens on Saturday. Every topic you practise this week goes into it.',
+                         404, 'closed')
+    row = sr.review(st)
+    qs = sr.questions(row) if row else []
+    if not qs:
+        return api_error('Nothing to review yet: practise a few topics this week and they come back at the weekend.',
+                         404, 'empty')
+    items = study.serialize(qs, st)
+    for it in items:
+        it['why'] = 'review'
+    return jsonify(items=plain(_abs_items(items)), done=bool(row.completed_at), title='Weekend review')
+
+
+@api_v1_bp.route('/study/review/done', methods=['POST'])
+@student_required
+def study_review_done():
+    from utils import study_review as sr
+    row = sr.review(g.api_student, create=False)
+    if row is None:
+        return api_error('No weekend review this week.', 404, 'none')
+    sr.mark_done(row, body().get('correct'))
+    return jsonify(ok=True, correct=row.correct, total=row.total)
 
 
 @api_v1_bp.route('/study/daily')
@@ -131,6 +184,22 @@ def study_daily_done():
 
 
 
+def _with_revise(st, subject_id, topics):
+    """Each topic row gets its revision tag ('due' | 'soon' | 'fresh') and due date."""
+    from models import db
+    from utils import study_review as sr
+    try:
+        tags = sr.by_topic(st, subject_id)
+    except Exception:
+        db.session.rollback()
+        tags = {}
+    for t in topics:
+        r = tags.get(t.get('topic'))
+        t['revise'] = r['status'] if r else None
+        t['revise_due'] = r['due'] if r else None
+    return topics
+
+
 def jamb_only(subject_id):
     """Until JAMB is over a student studies only their JAMB subjects: refuse
     any other subject (a link from before, an old offline pack)."""
@@ -167,7 +236,7 @@ def study_subject(subject_id):
                           'total': study.usable(subject_id).count(),
                           'due': len(study.due_ids(st, subject_id)),
                           'mistakes': len(study.mistake_ids(st, subject_id)),
-                          'topics': study.topic_stats(st, subject_id),
+                          'topics': _with_revise(st, subject_id, study.topic_stats(st, subject_id)),
                           'filters': study.filter_options(subject_id),
                           'modes': list(study.MODES), 'picks': list(study.PICKS),
                           'sizes': list(study.SIZES),
@@ -258,7 +327,7 @@ def study_answer():
     raw = str(d.get('correct', '')).lower()
     ok = study.record(g.api_student, q, selected=d.get('selected'),
                       correct='partly' if raw == 'partly' else raw in ('1', 'true', 'yes'),
-                      mode=d.get('mode') if d.get('mode') in ('daily', 'drill') else 'practice',
+                      mode=d.get('mode') if d.get('mode') in ('daily', 'drill', 'review') else 'practice',
                       confident=d.get('sure'), seconds=d.get('seconds'))
     db.session.commit()
     return jsonify(ok=True, correct=ok, key=(q.correct_option or '').upper())

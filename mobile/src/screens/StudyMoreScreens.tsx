@@ -1,5 +1,5 @@
 // The rest of the study area: the JAMB novel, topic notes, repeated questions,
-// the weekly plan, the class leaderboard, the English sprint and offline sets.
+// due for revision, the weekly plan, the class leaderboard, the English sprint and offline sets.
 import React, { useCallback, useMemo, useRef, useState } from 'react';
 import { NOVEL_READER_CSS, NOVEL_READER_JS } from '../components/novelReader';
 import {
@@ -19,7 +19,7 @@ import { flushMarks, marksWithPending, removeMark, saveMark } from '../offline/n
 import { useLoad } from '../useLoad';
 import { isKept, keepAll, keptGet } from '../offline/kept';
 import { lessonFor, notesFromPack, subjectList } from '../offline/study';
-import { Button, C, Card, ErrorBox, Field, H1, H2, Icon, Loading, P, Pill, Row, Screen, Text } from '../ui';
+import { Button, C, Card, ErrorBox, Field, Group, H1, H2, Icon, Loading, P, Pill, Row, Screen, Section, Text } from '../ui';
 import { tbd, tbg, tfg } from '../theme';
 
 export function Chips({ items, value, onChange }: { items: [string, string][]; value: string; onChange: (v: string) => void }) {
@@ -782,6 +782,54 @@ export function RepeatsScreen({ route }: any) {
         </View>
       ) : null}
     </View>
+  );
+}
+
+// ---- due for revision + the weekend review -----------------------------------------
+const reviseWhen = (t: any) => t.status === 'due'
+  ? (t.days_left === 0 ? 'Due today' : `Due ${-t.days_left} day${t.days_left === -1 ? '' : 's'} ago`)
+  : t.status === 'soon' ? 'Tomorrow' : `In ${t.days_left} days`;
+
+/** Every topic the student has studied, when each is due for revision, and
+ *  this week's weekend review. Tapping a topic starts 10 questions on it. */
+export function ReviseScreen({ navigation }: any) {
+  const { data, error, loading, reload } = useLoad(() => api.get<any>('/study/revise'), []);
+  const first = useRef(true);
+  useFocusEffect(useCallback(() => { if (first.current) { first.current = false; return; } reload(); }, [reload]));
+  if (error) return <Screen><ErrorBox message={error} onRetry={reload} /></Screen>;
+  if (loading || !data) return <Loading page />;
+  const rv = data.review || {};
+  const due = data.topics.filter((t: any) => t.status === 'due');
+  const later = data.topics.filter((t: any) => t.status !== 'due');
+  const open = (t: any) => navigation.navigate('Practice', { subjectId: t.subject_id, title: t.topic, mode: 'practice',
+    query: `mode=practice&pick=all&n=10&topic=${encodeURIComponent(t.topic)}` });
+  const row = (t: any) => (
+    <Row key={t.subject_id + '|' + t.topic} icon="git-branch-outline"
+      tint={t.status === 'due' ? 'rose' : t.status === 'soon' ? 'amber' : 'green'} title={t.topic}
+      sub={`${t.subject} · last studied ${t.last}${t.accuracy != null ? ` · ${t.accuracy}% right` : ''} · memory ${t.memory}%`}
+      right={<Pill text={reviseWhen(t)} tint={t.status === 'due' ? 'rose' : t.status === 'soon' ? 'amber' : 'green'} />}
+      onPress={() => open(t)} />
+  );
+  return (
+    <Screen refreshing={loading} onRefresh={reload}>
+      <Card style={{ marginBottom: 12 }}>
+        {rv.open ? (rv.done ? <P>Weekend review done ✓ — {rv.correct ?? 0} of {rv.total} correct.</P> : (rv.topics || rv.due) ? (
+          <>
+            <P>Your weekend review is ready: {rv.topics} topic{rv.topics === 1 ? '' : 's'} from this week{rv.due ? ` and ${rv.due} older topic${rv.due === 1 ? '' : 's'} due` : ''}.</P>
+            <Button title="Start the weekend review" icon="refresh" style={{ marginTop: 10 }}
+              onPress={() => navigation.navigate('Practice', { source: '/study/review', doneUrl: '/study/review/done', title: 'Weekend review' })} />
+          </>
+        ) : <P muted>Nothing to review this weekend yet.</P>) : (
+          <P muted>Weekend review opens on Saturday.{rv.topics ? ` So far this week: ${rv.topics} topic${rv.topics === 1 ? '' : 's'}.` : ''} Every topic you practise this week goes into it, with the questions you missed.</P>
+        )}
+      </Card>
+      {!data.topics.length ? <Card><P muted>Practise a few topics first. Each topic you study shows here, with the day it's due for revision, so you don't forget what you've learnt before JAMB.</P></Card> : null}
+      {due.length ? <><Section title={`Revise now · ${due.length}`} /><Group>{due.map(row)}</Group></> : null}
+      {later.length ? <><Section title="Coming up" /><Group>{later.map(row)}</Group></> : null}
+      <P muted style={{ marginTop: 14, fontSize: 13 }}>
+        Each topic comes back after a gap. Revise it well (60% or more right) and the gap grows: {(data.gaps || []).join(', ')} days. Do poorly and it comes back sooner. When your school has set the JAMB date, every topic you studied earlier comes back once in the last two weeks.
+      </P>
+    </Screen>
   );
 }
 
