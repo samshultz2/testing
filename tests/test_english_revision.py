@@ -207,3 +207,33 @@ def test_daily_todo_reminders_come_at_their_own_times(app, eng):
         sn.set_enabled(st, False)
         assert sn.todos(st, eve) == []                                   # reminders off
         sn.set_enabled(st, True)
+
+
+def test_website_todo_pushes_once_and_not_to_app_users(app, eng, monkeypatch):
+    from models import StudyPrefs, StudentPushSubscription
+    from models.analytics_models import AnalyticsCache
+    from utils import study_remind as rm
+    stid = eng['stid']
+    sent = []
+    monkeypatch.setattr(rm, 'available', lambda app=None: True)
+    monkeypatch.setattr(rm, 'push_students', lambda ids, t, b='', url=None, app=None, wait=False: sent.append((t, url)) or 1)
+    with app.app_context():
+        p = rm.prefs_for(db.session.get(Student, stid), create=True)
+        p.remind, p.nudges = True, True
+        db.session.add(StudentPushSubscription(student_id=stid, endpoint='https://push.example/%s' % uuid.uuid4().hex,
+                                               p256dh='k', auth='a'))
+        db.session.commit()
+    try:
+        eve = datetime.datetime.combine(TODAY, datetime.time(18))
+        with app.app_context():
+            n = rm.run_todo_pushes(app, eve, force=True)
+        assert n == len(sent) and n >= 2
+        assert ('Quick English sprint ⚡', '/exam/mock-jamb/study/sprint') in sent
+        with app.app_context():
+            assert rm.run_todo_pushes(app, eve, force=True) == 0        # each to-do once a day
+    finally:
+        with app.app_context():
+            StudyPrefs.query.filter_by(student_id=stid).delete()
+            StudentPushSubscription.query.filter_by(student_id=stid).delete()
+            AnalyticsCache.query.filter(AnalyticsCache.cache_key.like('webtodo-%d-%%' % stid)).delete(synchronize_session=False)
+            db.session.commit()

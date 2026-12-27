@@ -8,6 +8,7 @@ them nothing is sent and the settings page says reminders aren't available.
 """
 import json
 import threading
+from datetime import datetime
 
 
 def available(app=None):
@@ -244,3 +245,92 @@ def notify_new_work(assignment, app=None):
                              '/exam/mock-jamb/study/work/%d' % assignment.id, app=app)
     except Exception:
         return 0
+
+
+# ---- the daily to-dos, on the website too -------------------------------------------
+# The same to-dos the student app shows (study_nudge.todos: weekend review 10:00,
+# novel chapters 14:00, Daily mix 16:00, English sprint 17:30, due for revision
+# 19:00), sent as browser notifications to students who turned website reminders
+# on. Students whose phone app already gets pushes are left to the app, so nobody
+# gets each one twice. Checked every 15 minutes; each to-do goes once a day.
+TODO_EVERY_MIN = 15
+TODO_URLS = {
+    'Study': '/exam/mock-jamb/study', 'Sprint': '/exam/mock-jamb/study/sprint',
+    'Revise': '/exam/mock-jamb/study/revise', 'Novel': '/exam/mock-jamb/study/novel',
+    'Practice': '/exam/mock-jamb/study/review',
+}
+
+
+def todo_url(item):
+    return TODO_URLS.get(item.get('screen'), '/exam/mock-jamb/study')
+
+
+def _app_push_students(ids):
+    """Of these students, the ones whose phone app is signed in with pushes on."""
+    from models import db
+    from models.models_api import ApiToken
+    try:
+        rows = (db.session.query(ApiToken.student_id)
+                .filter(ApiToken.student_id.in_(list(ids)), ApiToken.push_token.isnot(None),
+                        ApiToken.revoked_at.is_(None)).all())
+        return {r[0] for r in rows}
+    except Exception:
+        db.session.rollback()
+        return set()
+
+
+def _sent(student_id, day):
+    from models.analytics_models import AnalyticsCache
+    row = AnalyticsCache.query.filter_by(cache_key='webtodo-%d-%s' % (student_id, day.isoformat())).first()
+    try:
+        return row, set(json.loads(row.cache_value)) if row else set()
+    except Exception:
+        return row, set()
+
+
+def run_todo_pushes(app, now=None, force=False):
+    """Send the website's due to-dos. Returns how many notifications went out."""
+    from models import db, Student, StudyPrefs, StudentPushSubscription, SchoolSettings, local_now
+    from models.analytics_models import AnalyticsCache
+    from utils.study_nudge import todos
+    if not available(app):
+        return 0
+    now = now or local_now()
+    if not force:
+        last = SchoolSettings.get('last_web_todo_run', '') or ''
+        try:
+            if last and (now - datetime.fromisoformat(last)).total_seconds() < TODO_EVERY_MIN * 60 - 30:
+                return 0
+        except ValueError:
+            pass
+        SchoolSettings.set('last_web_todo_run', now.isoformat(timespec='minutes'), 'string', 'Website study to-dos: last check')
+        db.session.commit()
+    try:
+        ids = [r[0] for r in (db.session.query(StudyPrefs.student_id)
+                              .join(StudentPushSubscription, StudentPushSubscription.student_id == StudyPrefs.student_id)
+                              .filter(StudyPrefs.remind.is_(True), StudyPrefs.nudges.isnot(False)).distinct().all())]
+    except Exception:
+        db.session.rollback()
+        return 0
+    skip = _app_push_students(ids) if ids else set()
+    sent, today = 0, now.date()
+    for sid in ids:
+        if sid in skip:
+            continue
+        st = db.session.get(Student, sid)
+        if st is None or st.is_active is False:
+            continue
+        row, done = _sent(sid, today)
+        new = [t for t in todos(st, now) if t['key'] not in done]
+        if not new:
+            continue
+        for t in new:
+            sent += 1 if push_students([sid], t['title'], t['body'], todo_url(t), app=app) else 0
+            done.add(t['key'])
+        if row is None:
+            AnalyticsCache.query.filter(AnalyticsCache.cache_key.like('webtodo-%d-%%' % sid)).delete(synchronize_session=False)
+            db.session.add(AnalyticsCache(cache_key='webtodo-%d-%s' % (sid, today.isoformat()), cache_value=json.dumps(sorted(done))))
+        else:
+            row.cache_value = json.dumps(sorted(done))
+        db.session.commit()
+    return sent
