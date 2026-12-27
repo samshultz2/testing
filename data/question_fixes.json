@@ -282951,5 +282951,705 @@
 "new": "other",
 "note": "Bank check: |z| is printed as 41, which gives z = 5(sqrt 41)i - 4(sqrt 41)j. If the source has |z| = sqrt(41), as is likely, then z = 5i - 4j. Both are shown; please check the source.",
 "ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "a1d240b699c14be3",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "2ff918030f3d3abf",
+"new": "[b]Formula (AP of multiples of 7):[/b] \\(S_{n} = \\frac{n}{2}(a + l),\\quad l = a + (n - 1)d\\)[br][b]Given:[/b][ul][*]\\(a = 406 = 7 \\times 58\\)[*]\\(l = 602 = 7 \\times 86\\)[*]\\(d = 7\\)[/ul][b]Find:[/b] \\(S_{n}\\)[br][b]Solution:[/b][br]\\(n = 86 - 58 + 1 = 29\\)[br]\\(S_{29} = \\frac{29}{2}(406 + 602) = 29 \\times 504 = 14616\\)[br][b]Answer:[/b] 14 616[br][b]How to score full marks:[/b][ul][*]Find the first and last multiples of 7 in the range, then count them.[/ul][b]Common mistakes to avoid:[/b][ul][*]Starting at 403 or ending at 603: neither is a multiple of 7.[/ul][b]Examiner's tip:[/b] 403 ÷ 7 = 57.6, so the first multiple is 7 × 58.[br](Model answer written by AI. If anything looks wrong, tell your teacher.)",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "95fd7995e132b0e2",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "95fd7995e132b0e2",
+"new": "Using the trapezium rule with seven ordinates, evaluate, correct to three decimal places, \\(\\int_{2.4}^{3.6} \\frac{1}{\\sqrt{x^{2} - 2}}\\,dx\\).",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "95fd7995e132b0e2",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "93ff2d5ff9e43bf8",
+"new": "[b]Formula (Trapezium rule):[/b] \\(\\int_{a}^{b} y\\,dx \\approx \\frac{h}{2}\\left[y_{1} + y_{7} + 2(y_{2} + y_{3} + y_{4} + y_{5} + y_{6})\\right]\\)[br][b]Given:[/b][ul][*]\\(h = \\frac{3.6 - 2.4}{6} = 0.2\\)[/ul][b]Find:[/b] \\(\\text{the integral}\\)[br][b]Solution:[/b][br]\\begin{tabular}{|c|c|c|c|c|c|c|c|}\n\\hline\n\\(x\\) & 2.4 & 2.6 & 2.8 & 3.0 & 3.2 & 3.4 & 3.6 \\\\ \\hline\n\\(x^{2} - 2\\) & 3.76 & 4.76 & 5.84 & 7.00 & 8.24 & 9.56 & 10.96 \\\\ \\hline\n\\(y = \\frac{1}{\\sqrt{x^{2} - 2}}\\) & 0.5157 & 0.4583 & 0.4138 & 0.3780 & 0.3484 & 0.3234 & 0.3021 \\\\ \\hline\n\\end{tabular}[br]\\(y_{1} + y_{7} = 0.5157 + 0.3021 = 0.8178\\)[br]\\(2(0.4583 + 0.4138 + 0.3780 + 0.3484 + 0.3234) = 2(1.9219) = 3.8438\\)[br]\\(\\frac{0.2}{2}(0.8178 + 3.8438) = 0.1 \\times 4.6616 \\approx 0.466\\)[br][b]Answer:[/b] 0.466[br][b]How to score full marks:[/b][ul][*]Seven ordinates means six strips, so h = 0.2.[*]Keep 4 decimal places in the table.[/ul][b]Common mistakes to avoid:[/b][ul][*]Taking h = 1.2/7: seven ordinates give six strips.[/ul][b]Examiner's tip:[/b] Exact value ≈ 0.4659, so the rule is very close.[br](Model answer written by AI. If anything looks wrong, tell your teacher.)",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "ba7f7335b91b1579",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "ba7f7335b91b1579",
+"new": "Find the equation of the normal to the curve \\(y = 7x - 5x^{2}\\) at x = 2.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "ba7f7335b91b1579",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "12e8eb886c6f95be",
+"new": "[b]Formula (Normal to a curve):[/b] \\(m_{\\text{normal}} = -\\frac{1}{m_{\\text{tangent}}}\\)[br][b]Find:[/b] \\(\\text{the normal}\\)[br][b]Solution:[/b][br]\\(x = 2:\\ y = 14 - 20 = -6\\)[br]\\(\\frac{dy}{dx} = 7 - 10x = -13 \\Rightarrow m_{\\text{normal}} = \\frac{1}{13}\\)[br]\\(y + 6 = \\frac{1}{13}(x - 2)\\)[br]\\(x - 13y - 80 = 0\\)[br][b]Answer:[/b] \\(x - 13y - 80 = 0\\) (or \\(y = \\frac{x - 80}{13}\\))[br][b]How to score full marks:[/b][ul][*]Find the point, the tangent gradient, then the normal gradient.[/ul][b]Common mistakes to avoid:[/b][ul][*]Using −13 as the normal gradient.[/ul][b]Examiner's tip:[/b] Check: (2, −6) gives 2 + 78 − 80 = 0 ✓.[br](Model answer written by AI. If anything looks wrong, tell your teacher.)",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "713474ee876e4b5a",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "713474ee876e4b5a",
+"new": "Two events M and N are such that \\(P(M) = \\frac{1}{2}\\), \\(P(N) = \\frac{9}{20}\\) and \\(P(M \\cap N) = \\frac{11}{50}\\). Find: (a) \\(P(M \\cap N')\\); (b) \\(P(M' \\cap N)\\).",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "713474ee876e4b5a",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "4f42161150ebbb36",
+"new": "[img: /static/uploads/mock_jamb/a8a52f417e2070f3.png][br][b]Formula (Venn diagram regions):[/b] \\(P(M \\cap N') = P(M) - P(M \\cap N)\\)[br][b]Find:[/b] \\(\\text{the probabilities}\\)[br][b]Solution:[/b][br]\\(P(M \\cap N') = \\frac{1}{2} - \\frac{11}{50} = \\frac{25 - 11}{50} = \\frac{7}{25}\\)[br]\\(P(M' \\cap N) = \\frac{9}{20} - \\frac{11}{50} = \\frac{45 - 22}{100} = \\frac{23}{100}\\)[br][b]Answer:[/b] (a) \\(\\frac{7}{25}\\) (b) \\(\\frac{23}{100}\\)[br][b]How to score full marks:[/b][ul][*]\"M and not N\" is the part of M outside the overlap.[/ul][b]Common mistakes to avoid:[/b][ul][*]Multiplying P(M) by P(N'): the events are not stated to be independent.[/ul][b]Examiner's tip:[/b] Check: 7/25 + 11/50 = 1/2 ✓.[br](Model answer written by AI. If anything looks wrong, tell your teacher.)",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "ac4f4a3fa181fc34",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "db9efd932c7c71fc",
+"new": "The table shows the distribution of distance (in km) of 60 villages from a state capital.\n\\[\\begin{array}{|l|c|c|c|c|c|c|c|}\\hline \\text{Distance (km)} & 0 - 19 & 20 - 29 & 30 - 39 & 40 - 49 & 50 - 59 & 70 - 99 & 100 - 149 \\\\ \\hline \\text{Number of villages} & 12 & 7 & 6 & 8 & 5 & 9 & 10 \\\\ \\hline \\end{array}\\]\nDraw a histogram for the distribution.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "db9efd932c7c71fc",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "db9efd932c7c71fc",
+"new": "The table shows the distribution of distance (in km) of 60 villages from a state capital.\n\\[\\begin{array}{|l|c|c|c|c|c|c|c|}\\hline \\text{Distance (km)} & 0 - 19 & 20 - 29 & 30 - 39 & 40 - 49 & 50 - 59 & 70 - 99 & 100 - 149 \\\\ \\hline \\text{Number of villages} & 12 & 7 & 6 & 8 & 5 & 9 & 10 \\\\ \\hline \\end{array}\\]\nDraw a histogram for the distribution.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "ac4f4a3fa181fc34",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "bd0a5d90f4e0bb66",
+"new": "[img: /static/uploads/mock_jamb/6a765f02444bc78b.png][br][b]Formula (Histogram with unequal widths):[/b] \\(\\text{Frequency density} = \\frac{\\text{frequency}}{\\text{class width}}\\)[br][b]Find:[/b] \\(\\text{the bar heights}\\)[br][b]Solution:[/b][br]The class after 40 – 49 is taken as 50 – 69, as in the old answer, so the classes have no gap.[br]\\begin{tabular}{|c|c|c|c|c|}\n\\hline\nDistance & Boundaries & Width & \\(f\\) & Density \\\\ \\hline\n0 - 19 & -0.5 - 19.5 & 20 & 12 & 0.6 \\\\ \\hline\n20 - 29 & 19.5 - 29.5 & 10 & 7 & 0.7 \\\\ \\hline\n30 - 39 & 29.5 - 39.5 & 10 & 6 & 0.6 \\\\ \\hline\n40 - 49 & 39.5 - 49.5 & 10 & 8 & 0.8 \\\\ \\hline\n50 - 69 & 49.5 - 69.5 & 20 & 5 & 0.25 \\\\ \\hline\n70 - 99 & 69.5 - 99.5 & 30 & 9 & 0.3 \\\\ \\hline\n100 - 149 & 99.5 - 149.5 & 50 & 10 & 0.2 \\\\ \\hline\n\\end{tabular}[br]\\(\\text{Heights} = 0.6,\\ 0.7,\\ 0.6,\\ 0.8,\\ 0.25,\\ 0.3,\\ 0.2\\)[br][b]Answer:[/b] Plot each bar from its lower to its upper class boundary, with height equal to the frequency density (see the table and the diagram).[br][b]How to score full marks:[/b][ul][*]Find the widths, then the densities; label both axes.[/ul][b]Common mistakes to avoid:[/b][ul][*]Using the frequencies as heights: wide classes would look far too big.[/ul][b]Examiner's tip:[/b] Bar area (not height) shows the frequency when widths differ.[br](Model answer written by AI. If anything looks wrong, tell your teacher.)",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "db9efd932c7c71fc",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "bd0a5d90f4e0bb66",
+"new": "[img: /static/uploads/mock_jamb/6a765f02444bc78b.png][br][b]Formula (Histogram with unequal widths):[/b] \\(\\text{Frequency density} = \\frac{\\text{frequency}}{\\text{class width}}\\)[br][b]Find:[/b] \\(\\text{the bar heights}\\)[br][b]Solution:[/b][br]The class after 40 – 49 is taken as 50 – 69, as in the old answer, so the classes have no gap.[br]\\begin{tabular}{|c|c|c|c|c|}\n\\hline\nDistance & Boundaries & Width & \\(f\\) & Density \\\\ \\hline\n0 - 19 & -0.5 - 19.5 & 20 & 12 & 0.6 \\\\ \\hline\n20 - 29 & 19.5 - 29.5 & 10 & 7 & 0.7 \\\\ \\hline\n30 - 39 & 29.5 - 39.5 & 10 & 6 & 0.6 \\\\ \\hline\n40 - 49 & 39.5 - 49.5 & 10 & 8 & 0.8 \\\\ \\hline\n50 - 69 & 49.5 - 69.5 & 20 & 5 & 0.25 \\\\ \\hline\n70 - 99 & 69.5 - 99.5 & 30 & 9 & 0.3 \\\\ \\hline\n100 - 149 & 99.5 - 149.5 & 50 & 10 & 0.2 \\\\ \\hline\n\\end{tabular}[br]\\(\\text{Heights} = 0.6,\\ 0.7,\\ 0.6,\\ 0.8,\\ 0.25,\\ 0.3,\\ 0.2\\)[br][b]Answer:[/b] Plot each bar from its lower to its upper class boundary, with height equal to the frequency density (see the table and the diagram).[br][b]How to score full marks:[/b][ul][*]Find the widths, then the densities; label both axes.[/ul][b]Common mistakes to avoid:[/b][ul][*]Using the frequencies as heights: wide classes would look far too big.[/ul][b]Examiner's tip:[/b] Bar area (not height) shows the frequency when widths differ.[br](Model answer written by AI. If anything looks wrong, tell your teacher.)",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "42cde609de70a330",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "4da34cbd1c9ebccf",
+"new": "[img: /static/uploads/mock_jamb/76862d534afff278.png][br][b]Formula (Magnitude of a resultant):[/b] \\(|R|^{2} = |u|^{2} + |v|^{2} + 2|u||v|\\cos\\theta\\)[br][b]Given:[/b][ul][*]\\(|u|, |v| = 10, 12\\) (N)[*]\\(|R| = 15\\) (N)[/ul][b]Find:[/b] \\(\\theta\\)[br][b]Solution:[/b][br]\\(225 = 100 + 144 + 240\\cos\\theta\\)[br]\\(\\cos\\theta = -\\frac{19}{240} \\approx -0.0792\\)[br]\\(\\theta \\approx 94.54^{\\circ}\\)[br][b]Answer:[/b] \\(94.54^{\\circ}\\) (about \\(94.5^{\\circ}\\))[br][b]How to score full marks:[/b][ul][*]θ is the angle between the vectors, so the formula has +2|u||v|cos θ.[*]In the triangle of forces the angle is 180° − θ = 85.46°.[/ul][b]Common mistakes to avoid:[/b][ul][*]Stopping at 85.46°: that is the triangle angle, not the angle between the vectors.[/ul][b]Examiner's tip:[/b] A resultant smaller than √(10² + 12²) = 15.6 means the angle is more than 90°.[br](Model answer written by AI. If anything looks wrong, tell your teacher.)",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "e5e0f3c411815567",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "e81ec4dfecdec1b3",
+"new": "A body of mass 40 kg is placed on a rough inclined plane which makes an angle of 30° with the horizontal. If a force of 420 N is applied upwards parallel to the plane, find the: (a) maximum friction force that will keep the body in equilibrium; (b) coefficient of friction. [Take g = 10 m s\\(^{-2}\\)]",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "e81ec4dfecdec1b3",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "e81ec4dfecdec1b3",
+"new": "A body of mass 40 kg is placed on a rough inclined plane which makes an angle of 30° with the horizontal. If a force of 420 N is applied upwards parallel to the plane, find the: (a) maximum friction force that will keep the body in equilibrium; (b) coefficient of friction. [Take g = 10 m s\\(^{-2}\\)]",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "e5e0f3c411815567",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "aea4e6d62a0f5fdd",
+"new": "[img: /static/uploads/mock_jamb/b0cde0bc2bc1654e.png][br][b]Formula (Friction on a slope):[/b] \\(F = \\mu R,\\quad R = mg\\cos 30^{\\circ}\\)[br][b]Given:[/b][ul][*]\\(mg = 400\\) (N)[*]\\(P = 420\\) (N up the slope)[/ul][b]Find:[/b] \\(F,\\ \\mu\\)[br][b]Solution:[/b][br]420 N is more than the weight component down the slope, so the body tends to move up and friction acts down the slope.[br]\\(F + 400\\sin 30^{\\circ} = 420 \\Rightarrow F = 420 - 200 = 220\\ \\text{N}\\)[br]\\(R = 400\\cos 30^{\\circ} = 200\\sqrt{3} \\approx 346.4\\ \\text{N}\\)[br]\\(\\mu = \\frac{220}{346.4} \\approx 0.635\\)[br][b]Answer:[/b] (a) 220 N, acting down the plane (b) μ ≈ 0.635[br][b]How to score full marks:[/b][ul][*]Decide which way the body tends to move before choosing the direction of friction.[/ul][b]Common mistakes to avoid:[/b][ul][*]Putting friction up the slope: then F would be negative.[/ul][b]Examiner's tip:[/b] Exact form: μ = 220/(200√3) = 11/(10√3) ≈ 0.635.[br](Model answer written by AI. If anything looks wrong, tell your teacher.)",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "e81ec4dfecdec1b3",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "aea4e6d62a0f5fdd",
+"new": "[img: /static/uploads/mock_jamb/b0cde0bc2bc1654e.png][br][b]Formula (Friction on a slope):[/b] \\(F = \\mu R,\\quad R = mg\\cos 30^{\\circ}\\)[br][b]Given:[/b][ul][*]\\(mg = 400\\) (N)[*]\\(P = 420\\) (N up the slope)[/ul][b]Find:[/b] \\(F,\\ \\mu\\)[br][b]Solution:[/b][br]420 N is more than the weight component down the slope, so the body tends to move up and friction acts down the slope.[br]\\(F + 400\\sin 30^{\\circ} = 420 \\Rightarrow F = 420 - 200 = 220\\ \\text{N}\\)[br]\\(R = 400\\cos 30^{\\circ} = 200\\sqrt{3} \\approx 346.4\\ \\text{N}\\)[br]\\(\\mu = \\frac{220}{346.4} \\approx 0.635\\)[br][b]Answer:[/b] (a) 220 N, acting down the plane (b) μ ≈ 0.635[br][b]How to score full marks:[/b][ul][*]Decide which way the body tends to move before choosing the direction of friction.[/ul][b]Common mistakes to avoid:[/b][ul][*]Putting friction up the slope: then F would be negative.[/ul][b]Examiner's tip:[/b] Exact form: μ = 220/(200√3) = 11/(10√3) ≈ 0.635.[br](Model answer written by AI. If anything looks wrong, tell your teacher.)",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "562a508260a0d0d3",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "562a508260a0d0d3",
+"new": "A curve is given by \\(y = 8x + \\frac{27}{2x^{2}}\\). Find: (a) an expression for \\(\\frac{dy}{dx}\\); (b) the coordinates of the stationary point on the curve and the nature of the stationary point; (c) the equation of the normal to the curve at (2, 2).",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "562a508260a0d0d3",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "3ba2af1512091e89",
+"new": "[b](a), (b)[/b][br][b]Formula (Stationary point):[/b] \\(\\frac{dy}{dx} = 0;\\ \\frac{d^{2}y}{dx^{2}} > 0 \\Rightarrow \\text{minimum}\\)[br][b]Find:[/b] \\(\\frac{dy}{dx}; \\text{ the point}\\)[br][b]Solution:[/b][br]\\(y = 8x + \\frac{27}{2}x^{-2} \\Rightarrow \\frac{dy}{dx} = 8 - 27x^{-3} = 8 - \\frac{27}{x^{3}}\\)[br]\\(8 - \\frac{27}{x^{3}} = 0 \\Rightarrow x^{3} = \\frac{27}{8} \\Rightarrow x = \\frac{3}{2}\\)[br]\\(y = 12 + \\frac{27}{2} \\times \\frac{4}{9} = 12 + 6 = 18\\)[br]\\(\\frac{d^{2}y}{dx^{2}} = \\frac{81}{x^{4}} = \\frac{81}{81/16} = 16 > 0\\)[br][b]Answer:[/b] (a) \\(8 - \\frac{27}{x^{3}}\\) (b) \\(\\left(\\frac{3}{2}, 18\\right)\\), a minimum point[br][b](c)[/b][br][b]Formula (Normal):[/b] \\(y - y_{1} = -\\frac{1}{m}(x - x_{1})\\)[br][b]Find:[/b] \\(\\text{the normal}\\)[br][b]Solution:[/b][br]\\(x = 2:\\ \\frac{dy}{dx} = 8 - \\frac{27}{8} = \\frac{37}{8} \\Rightarrow m_{\\text{normal}} = -\\frac{8}{37}\\)[br]The point on the curve at x = 2 is \\((2, 19\\tfrac{3}{8})\\), since \\(16 + \\frac{27}{8} = \\frac{155}{8}\\).[br]\\(y - \\frac{155}{8} = -\\frac{8}{37}(x - 2) \\Rightarrow 64x + 296y - 5863 = 0\\)[br]If the point (2, 2) in the question is used as printed:[br]\\(y - 2 = -\\frac{8}{37}(x - 2) \\Rightarrow 8x + 37y - 90 = 0\\)[br][b]Answer:[/b] Normal at x = 2 on the curve: \\(64x + 296y - 5863 = 0\\). With the printed point (2, 2): \\(8x + 37y - 90 = 0\\).[br][b]How to score full marks:[/b][ul][*]Write 27/(2x²) as (27/2)x⁻² before differentiating.[*]Always show the second-derivative test for the nature.[/ul][b]Common mistakes to avoid:[/b][ul][*]Differentiating 27/(2x²) as 27/(4x).[/ul][b]Examiner's tip:[/b] Check that a given point is on the curve before using it.[br](Model answer written by AI. If anything looks wrong, tell your teacher.)",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "6fb4e8d1de382a37",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "56db0778059b46fd",
+"new": "[b](a)[/b][br][b]Formula (Matrices of transformations):[/b] \\((x, y) \\to (ax + by, cx + dy) \\Rightarrow \\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}\\)[br][b]Find:[/b] \\(P, Q, R\\)[br][b]Solution:[/b][br]\\(P = \\begin{pmatrix} -4 & -1 \\\\ 2 & 0 \\end{pmatrix},\\ Q = \\begin{pmatrix} 0 & 1 \\\\ 6 & -9 \\end{pmatrix},\\ R = \\begin{pmatrix} 1 & -2 \\\\ 3 & 5 \\end{pmatrix}\\)[br][b]Answer:[/b] See the matrices.[br][b](b)[/b][br][b]Formula (Matrix operations):[/b] \\(R^{-1} = \\frac{1}{\\det R}\\begin{pmatrix} d & -b \\\\ -c & a \\end{pmatrix}\\)[br][b]Find:[/b] \\(2P - 3R + Q;\\ QR;\\ R^{-1}\\)[br][b]Solution:[/b][br]\\(2P - 3R + Q = \\begin{pmatrix} -8 - 3 + 0 & -2 + 6 + 1 \\\\ 4 - 9 + 6 & 0 - 15 - 9 \\end{pmatrix} = \\begin{pmatrix} -11 & 5 \\\\ 1 & -24 \\end{pmatrix}\\)[br]\\(QR = \\begin{pmatrix} 0 + 3 & 0 + 5 \\\\ 6 - 27 & -12 - 45 \\end{pmatrix} = \\begin{pmatrix} 3 & 5 \\\\ -21 & -57 \\end{pmatrix}\\)[br]\\(\\det R = 5 + 6 = 11\\)[br]\\(R^{-1} = \\frac{1}{11}\\begin{pmatrix} 5 & 2 \\\\ -3 & 1 \\end{pmatrix}\\)[br][b]Answer:[/b] (i) \\(\\begin{pmatrix} -11 & 5 \\\\ 1 & -24 \\end{pmatrix}\\) (ii) \\(\\begin{pmatrix} 3 & 5 \\\\ -21 & -57 \\end{pmatrix}\\) (iii) \\(\\frac{1}{11}\\begin{pmatrix} 5 & 2 \\\\ -3 & 1 \\end{pmatrix}\\)[br][b]How to score full marks:[/b][ul][*]Read each matrix row by row from the images of x and y.[*]Show the determinant before the inverse.[/ul][b]Common mistakes to avoid:[/b][ul][*]Writing P with rows and columns swapped.[/ul][b]Examiner's tip:[/b] Check: R × R⁻¹ = (1/11)(5 + 6, 2 − 2; 15 − 15, 6 + 5) = I ✓.[br](Model answer written by AI. If anything looks wrong, tell your teacher.)",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "fee4d81a7a1fb3fe",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "fee4d81a7a1fb3fe",
+"new": "(a) Express \\(\\frac{9x}{(2x + 1)(x^{2} + 1)}\\) in partial fractions.\n(b) If \\({}^{2m}P_{2} - 10 = {}^{m}P_{2}\\), find the positive value of m.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "fee4d81a7a1fb3fe",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "ac2dd3139e6a610b",
+"new": "[b](a)[/b][br][b]Formula (Partial fractions (quadratic factor)):[/b] \\(\\frac{9x}{(2x + 1)(x^{2} + 1)} \\equiv \\frac{A}{2x + 1} + \\frac{Bx + C}{x^{2} + 1}\\)[br][b]Find:[/b] \\(A, B, C\\)[br][b]Solution:[/b][br]\\(9x \\equiv A(x^{2} + 1) + (Bx + C)(2x + 1)\\)[br]\\(x = -\\tfrac{1}{2}:\\ -\\tfrac{9}{2} = \\tfrac{5}{4}A \\Rightarrow A = -\\tfrac{18}{5}\\)[br]\\(x^{2}:\\ 0 = A + 2B \\Rightarrow B = \\tfrac{9}{5};\\quad \\text{constant}: 0 = A + C \\Rightarrow C = \\tfrac{18}{5}\\)[br][b]Answer:[/b] \\(-\\frac{18}{5(2x + 1)} + \\frac{9x + 18}{5(x^{2} + 1)}\\)[br][b](b)[/b][br][b]Formula (Permutations):[/b] \\({}^{n}P_{2} = n(n - 1)\\)[br][b]Find:[/b] \\(m\\)[br][b]Solution:[/b][br]\\(2m(2m - 1) - 10 = m(m - 1)\\)[br]\\(4m^{2} - 2m - 10 = m^{2} - m \\Rightarrow 3m^{2} - m - 10 = 0\\)[br]\\((3m + 5)(m - 2) = 0 \\Rightarrow m = 2\\)[br][b]Answer:[/b] m = 2[br][b]How to score full marks:[/b][ul][*]A quadratic factor needs (Bx + C) on top.[/ul][b]Common mistakes to avoid:[/b][ul][*]Using a constant over x² + 1.[/ul][b]Examiner's tip:[/b] Check (a): x coefficient B + 2C = 9/5 + 36/5 = 9 ✓. Check (b): ⁴P₂ − 10 = 2 = ²P₂ ✓.[br](Model answer written by AI. If anything looks wrong, tell your teacher.)",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "8f3f8724d90d85bc",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "8f3f8724d90d85bc",
+"new": "The data shows the ordered marks scored by students in a test: 11, 12, (2x + y), (x + 2y), 14 and \\((y^{2} - 2x)\\). Given that the median is \\(13\\frac{1}{2}\\) and y is greater than x by 1, find: (a) the values of x and y; (b) correct to three significant figures, the standard deviation of the distribution.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "8f3f8724d90d85bc",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "a178b56e9c52d17e",
+"new": "[b](a)[/b][br][b]Formula (Median of six values):[/b] \\(\\text{Median} = \\frac{3\\text{rd} + 4\\text{th}}{2}\\)[br][b]Find:[/b] \\(x, y\\)[br][b]Solution:[/b][br]\\(\\frac{(2x + y) + (x + 2y)}{2} = \\frac{27}{2} \\Rightarrow x + y = 9\\)[br]\\(y = x + 1 \\Rightarrow 2x + 1 = 9 \\Rightarrow x = 4,\\ y = 5\\)[br][b]Answer:[/b] x = 4, y = 5[br][b](b)[/b][br][b]Formula (Standard deviation):[/b] \\(\\sigma = \\sqrt{\\frac{\\sum (x - \\bar{x})^{2}}{n}}\\)[br][b]Find:[/b] \\(\\sigma\\)[br][b]Solution:[/b][br]\\(\\text{Marks: } 11, 12, 13, 14, 14, 17\\)[br]\\(\\bar{x} = \\frac{81}{6} = 13.5\\)[br]\\begin{tabular}{|c|c|c|}\n\\hline\n\\(x\\) & \\(x - \\bar{x}\\) & \\((x - \\bar{x})^{2}\\) \\\\ \\hline\n11 & -2.5 & 6.25 \\\\ \\hline\n12 & -1.5 & 2.25 \\\\ \\hline\n13 & -0.5 & 0.25 \\\\ \\hline\n14 & 0.5 & 0.25 \\\\ \\hline\n14 & 0.5 & 0.25 \\\\ \\hline\n17 & 3.5 & 12.25 \\\\ \\hline\nTotal & 0 & 21.5 \\\\ \\hline\n\\end{tabular}[br]\\(\\sigma = \\sqrt{\\frac{21.5}{6}} = \\sqrt{3.583} \\approx 1.89\\)[br][b]Answer:[/b] 1.89[br][b]How to score full marks:[/b][ul][*]With 6 values the median is the mean of the 3rd and 4th.[*]Work out every mark before finding the mean.[/ul][b]Common mistakes to avoid:[/b][ul][*]Squaring 3.5 as 12.5: it is 12.25.[/ul][b]Examiner's tip:[/b] The deviations add up to 0, a quick check on the mean.[br](Model answer written by AI. If anything looks wrong, tell your teacher.)",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "ba1c123c389dd10e",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "ba1c123c389dd10e",
+"new": "In an examination, 70% of the candidates passed. If 12 candidates are selected at random, find the probability that: (a) at least two of them failed; (b) exactly half of them passed; (c) not more than one-sixth of them failed.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "ba1c123c389dd10e",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "882c06dd73f69fc6",
+"new": "[b]Formula (Binomial):[/b] \\(P(Y = r) = {}^{12}C_{r}(0.3)^{r}(0.7)^{12 - r}\\)[br][b]Where:[/b][ul][*]\\(Y\\) = number who failed[/ul][b]Find:[/b] \\(\\text{the probabilities}\\)[br][b]Solution:[/b][br]\\(P(Y = 0) = (0.7)^{12} \\approx 0.01384\\)[br]\\(P(Y = 1) = 12(0.3)(0.7)^{11} \\approx 0.07118\\)[br]\\(\\text{(a) } P(Y \\geq 2) = 1 - 0.01384 - 0.07118 \\approx 0.9150\\)[br]\\(\\text{(b) } P(6 \\text{ passed}) = 924(0.7)^{6}(0.3)^{6} = 924 \\times 0.117649 \\times 0.000729 \\approx 0.0792\\)[br]\\(\\text{(c) } \\frac{1}{6} \\times 12 = 2:\\ P(Y = 2) = 66(0.3)^{2}(0.7)^{10} \\approx 0.16779\\)[br]\\(P(Y \\leq 2) = 0.01384 + 0.07118 + 0.16779 \\approx 0.2528\\)[br][b]Answer:[/b] (a) 0.915 (b) 0.0792 (c) 0.253[br][b]How to score full marks:[/b][ul][*]Define the variable (number failed) and its p = 0.3.[*]Use the complement for \"at least two\".[/ul][b]Common mistakes to avoid:[/b][ul][*]Mixing up p for pass and fail.[/ul][b]Examiner's tip:[/b] One-sixth of 12 is 2, so (c) is \"at most 2 failed\".[br](Model answer written by AI. If anything looks wrong, tell your teacher.)",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "ad9cada150625190",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "ddbcb0af07d230da",
+"new": "A particle of weight 12 N lying on a horizontal ground is acted on by forces \\(F_{1} = (10\\ \\text{N}, 090^{\\circ})\\), \\(F_{2} = (16\\ \\text{N}, 180^{\\circ})\\), \\(F_{3} = (7\\ \\text{N}, 300^{\\circ})\\) and \\(F_{4} = (12\\ \\text{N}, 030^{\\circ})\\).\n(a) Express all the forces acting on the particle as column vectors.\n(b) Find, correct to two decimal places, the magnitude of the: (i) resultant force; (ii) acceleration with which the particle starts to move. [Take g = 10 m s\\(^{-2}\\)]",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "ddbcb0af07d230da",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "ddbcb0af07d230da",
+"new": "A particle of weight 12 N lying on a horizontal ground is acted on by forces \\(F_{1} = (10\\ \\text{N}, 090^{\\circ})\\), \\(F_{2} = (16\\ \\text{N}, 180^{\\circ})\\), \\(F_{3} = (7\\ \\text{N}, 300^{\\circ})\\) and \\(F_{4} = (12\\ \\text{N}, 030^{\\circ})\\).\n(a) Express all the forces acting on the particle as column vectors.\n(b) Find, correct to two decimal places, the magnitude of the: (i) resultant force; (ii) acceleration with which the particle starts to move. [Take g = 10 m s\\(^{-2}\\)]",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "ad9cada150625190",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "61f8445e8b8fc25b",
+"new": "[img: /static/uploads/mock_jamb/44bbd4b337c6eb78.png][br][b](a)[/b][br][b]Formula (Resolving):[/b] \\((F, \\theta) = \\begin{pmatrix} F\\cos\\theta \\\\ F\\sin\\theta \\end{pmatrix}\\)[br][b]Find:[/b] \\(\\text{the column vectors}\\)[br][b]Solution:[/b][br]Angles measured from the positive x-axis (bearings give the same magnitudes):[br]\\(F_{1} = \\begin{pmatrix} 0 \\\\ 10 \\end{pmatrix},\\ F_{2} = \\begin{pmatrix} -16 \\\\ 0 \\end{pmatrix}\\)[br]\\(F_{3} = \\begin{pmatrix} 7\\cos 300^{\\circ} \\\\ 7\\sin 300^{\\circ} \\end{pmatrix} = \\begin{pmatrix} 3.5 \\\\ -6.062 \\end{pmatrix},\\ F_{4} = \\begin{pmatrix} 12\\cos 30^{\\circ} \\\\ 12\\sin 30^{\\circ} \\end{pmatrix} = \\begin{pmatrix} 10.392 \\\\ 6 \\end{pmatrix}\\)[br][b]Answer:[/b] See the column vectors.[br][b](b)[/b][br][b]Formula (Resultant and acceleration):[/b] \\(|R| = \\sqrt{R_{x}^{2} + R_{y}^{2}},\\quad a = \\frac{|R|}{m}\\)[br][b]Given:[/b][ul][*]\\(m = \\frac{12}{10} = 1.2\\) (kg)[/ul][b]Find:[/b] \\(|R|, a\\)[br][b]Solution:[/b][br]\\(R_{x} = 0 - 16 + 3.5 + 10.392 = -2.108\\)[br]\\(R_{y} = 10 + 0 - 6.062 + 6 = 9.938\\)[br]\\(|R| = \\sqrt{4.443 + 98.76} = \\sqrt{103.2} \\approx 10.16\\ \\text{N}\\)[br]\\(a = \\frac{10.16}{1.2} \\approx 8.47\\ \\text{m/s}^{2}\\)[br][b]Answer:[/b] (i) 10.16 N (ii) 8.47 m/s²[br][b]How to score full marks:[/b][ul][*]Resolve each force and show the totals.[*]Find the mass from the weight: m = W/g.[/ul][b]Common mistakes to avoid:[/b][ul][*]Swapping the angles of F₃ and F₄, as the old answer did (it got 5.02 N).[*]Using the weight 12 N as the mass.[/ul][b]Examiner's tip:[/b] The weight acts vertically and is balanced by the ground, so it is not part of the horizontal resultant.[br](Model answer written by AI. If anything looks wrong, tell your teacher.)",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "ddbcb0af07d230da",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "61f8445e8b8fc25b",
+"new": "[img: /static/uploads/mock_jamb/44bbd4b337c6eb78.png][br][b](a)[/b][br][b]Formula (Resolving):[/b] \\((F, \\theta) = \\begin{pmatrix} F\\cos\\theta \\\\ F\\sin\\theta \\end{pmatrix}\\)[br][b]Find:[/b] \\(\\text{the column vectors}\\)[br][b]Solution:[/b][br]Angles measured from the positive x-axis (bearings give the same magnitudes):[br]\\(F_{1} = \\begin{pmatrix} 0 \\\\ 10 \\end{pmatrix},\\ F_{2} = \\begin{pmatrix} -16 \\\\ 0 \\end{pmatrix}\\)[br]\\(F_{3} = \\begin{pmatrix} 7\\cos 300^{\\circ} \\\\ 7\\sin 300^{\\circ} \\end{pmatrix} = \\begin{pmatrix} 3.5 \\\\ -6.062 \\end{pmatrix},\\ F_{4} = \\begin{pmatrix} 12\\cos 30^{\\circ} \\\\ 12\\sin 30^{\\circ} \\end{pmatrix} = \\begin{pmatrix} 10.392 \\\\ 6 \\end{pmatrix}\\)[br][b]Answer:[/b] See the column vectors.[br][b](b)[/b][br][b]Formula (Resultant and acceleration):[/b] \\(|R| = \\sqrt{R_{x}^{2} + R_{y}^{2}},\\quad a = \\frac{|R|}{m}\\)[br][b]Given:[/b][ul][*]\\(m = \\frac{12}{10} = 1.2\\) (kg)[/ul][b]Find:[/b] \\(|R|, a\\)[br][b]Solution:[/b][br]\\(R_{x} = 0 - 16 + 3.5 + 10.392 = -2.108\\)[br]\\(R_{y} = 10 + 0 - 6.062 + 6 = 9.938\\)[br]\\(|R| = \\sqrt{4.443 + 98.76} = \\sqrt{103.2} \\approx 10.16\\ \\text{N}\\)[br]\\(a = \\frac{10.16}{1.2} \\approx 8.47\\ \\text{m/s}^{2}\\)[br][b]Answer:[/b] (i) 10.16 N (ii) 8.47 m/s²[br][b]How to score full marks:[/b][ul][*]Resolve each force and show the totals.[*]Find the mass from the weight: m = W/g.[/ul][b]Common mistakes to avoid:[/b][ul][*]Swapping the angles of F₃ and F₄, as the old answer did (it got 5.02 N).[*]Using the weight 12 N as the mass.[/ul][b]Examiner's tip:[/b] The weight acts vertically and is balanced by the ground, so it is not part of the horizontal resultant.[br](Model answer written by AI. If anything looks wrong, tell your teacher.)",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "f4f9c547c79c99e1",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "f4f9c547c79c99e1",
+"new": "(a) A boy runs in a line and his displacement at time t seconds after leaving the start point O is X metres, where \\(20X = 4t^{2} + t^{3}\\). Find the: (i) velocity of the boy when t = 15 seconds; (ii) value of t for which the acceleration of the boy is 8 times his initial acceleration.\n(b) A body of mass 6 kg moves with a velocity of 7 m s\\(^{-1}\\). It collides with a second body moving in the opposite direction with a velocity of 5 m s\\(^{-1}\\). After collision, the two bodies move together with a velocity of 4 m s\\(^{-1}\\). Find the mass of the second body.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "f4f9c547c79c99e1",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "d520a899e2541e31",
+"new": "[b](a)[/b][br][b]Formula (Differentiating displacement):[/b] \\(v = \\frac{dX}{dt},\\quad a = \\frac{dv}{dt}\\)[br][b]Find:[/b] \\(v(15); t\\)[br][b]Solution:[/b][br]\\(X = \\frac{4t^{2} + t^{3}}{20} \\Rightarrow v = \\frac{8t + 3t^{2}}{20}\\)[br]\\(v(15) = \\frac{120 + 675}{20} = 39.75\\ \\text{m/s}\\)[br]\\(a = \\frac{8 + 6t}{20};\\ a(0) = 0.4\\)[br]\\(\\frac{8 + 6t}{20} = 8(0.4) = 3.2 \\Rightarrow 8 + 6t = 64 \\Rightarrow t = \\frac{28}{3} = 9\\tfrac{1}{3}\\ \\text{s}\\)[br][b]Answer:[/b] (i) 39.75 m/s (ii) \\(t = 9\\frac{1}{3}\\) s[br][b](b)[/b][br][b]Formula (Conservation of momentum):[/b] \\(m_{1}u_{1} + m_{2}u_{2} = (m_{1} + m_{2})v\\)[br][b]Given:[/b][ul][*]\\(m_{1}, u_{1} = 6 kg, 7 m/s\\)[*]\\(u_{2} = −5\\) (m/s (opposite direction))[*]\\(v = 4\\) (m/s)[/ul][b]Find:[/b] \\(m_{2}\\)[br][b]Solution:[/b][br]\\(6(7) + m_{2}(-5) = (6 + m_{2})(4)\\)[br]\\(42 - 5m_{2} = 24 + 4m_{2} \\Rightarrow 9m_{2} = 18\\)[br]\\(m_{2} = 2\\ \\text{kg}\\)[br][b]Answer:[/b] 2 kg[br][b]How to score full marks:[/b][ul][*]Divide by 20 first to make differentiation easy.[*]Give the opposite velocity a minus sign.[/ul][b]Common mistakes to avoid:[/b][ul][*]Using +5 m/s for the second body.[/ul][b]Examiner's tip:[/b] Initial acceleration means t = 0.[br](Model answer written by AI. If anything looks wrong, tell your teacher.)",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "b983940297d1704c",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "b983940297d1704c",
+"new": "The sum of the 2nd and 5th terms of an arithmetic progression (A.P.) is 42. If the difference between the 6th and 3rd terms is 12, find: (a) the common difference; (b) the first term; (c) the 20th term.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "b983940297d1704c",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "614c9243edde2dd4",
+"new": "[b]Formula (Terms of an AP):[/b] \\(T_{n} = a + (n - 1)d\\)[br][b]Find:[/b] \\(d, a, T_{20}\\)[br][b]Solution:[/b][br]\\(T_{6} - T_{3} = 3d = 12 \\Rightarrow d = 4\\)[br]\\(T_{2} + T_{5} = 2a + 5d = 42 \\Rightarrow 2a = 22 \\Rightarrow a = 11\\)[br]\\(T_{20} = 11 + 19(4) = 87\\)[br][b]Answer:[/b] (a) 4 (b) 11 (c) 87[br][b]How to score full marks:[/b][ul][*]Write each term in a and d, then solve.[/ul][b]Common mistakes to avoid:[/b][ul][*]Writing Tₙ = a(n − 1)d.[/ul][b]Examiner's tip:[/b] Check: T₂ + T₅ = 15 + 27 = 42 ✓.[br](Model answer written by AI. If anything looks wrong, tell your teacher.)",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "06750a8320209f83",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "59087cca85d3dcb2",
+"new": "[b]Formula (Index and log equations):[/b] \\(\\log_{y} x = 2 \\iff x = y^{2}\\)[br][b]Find:[/b] \\(x, y\\)[br][b]Solution:[/b][br]\\(2^{2x - 3y} = 2^{5} \\Rightarrow 2x - 3y = 5\\)[br]\\(x = y^{2} \\Rightarrow 2y^{2} - 3y - 5 = 0\\)[br]\\((2y - 5)(y + 1) = 0 \\Rightarrow y = \\frac{5}{2} \\text{ or } y = -1\\)[br]A logarithm base must be positive and not 1, so y = −1 is rejected.[br]\\(y = \\frac{5}{2},\\ x = \\frac{25}{4}\\)[br][b]Answer:[/b] \\(x = \\frac{25}{4},\\ y = \\frac{5}{2}\\)[br][b]How to score full marks:[/b][ul][*]Change both equations to simple forms, substitute, and test the roots.[/ul][b]Common mistakes to avoid:[/b][ul][*]Keeping y = −1, x = 1: log₋₁ 1 is not defined.[/ul][b]Examiner's tip:[/b] Check: 2(6.25) − 3(2.5) = 5 ✓.[br](Model answer written by AI. If anything looks wrong, tell your teacher.)",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "7a3e4b8acbe126e8",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "7a3e4b8acbe126e8",
+"new": "If (x + 2) and (x − 1) are factors of \\(f(x) = 6x^{4} + mx^{3} - 13x^{2} + nx + 14\\), find the: (a) values of m and n; (b) remainder when f(x) is divided by (x + 1).",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "7a3e4b8acbe126e8",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "9221cc7f26b0282f",
+"new": "[b](a)[/b][br][b]Formula (Factor theorem):[/b] \\((x - a) \\text{ is a factor} \\iff f(a) = 0\\)[br][b]Find:[/b] \\(m, n\\)[br][b]Solution:[/b][br]\\(f(-2) = 96 - 8m - 52 - 2n + 14 = 0 \\Rightarrow 4m + n = 29 \\quad (1)\\)[br]\\(f(1) = 6 + m - 13 + n + 14 = 0 \\Rightarrow m + n = -7 \\quad (2)\\)[br]\\((1) - (2):\\ 3m = 36 \\Rightarrow m = 12\\)[br]\\(n = -7 - 12 = -19\\)[br][b]Answer:[/b] m = 12, n = −19[br][b](b)[/b][br][b]Formula (Remainder theorem):[/b] \\(\\text{Remainder} = f(-1)\\)[br][b]Find:[/b] \\(\\text{the remainder}\\)[br][b]Solution:[/b][br]\\(f(-1) = 6 - 12 - 13 + 19 + 14 = 14\\)[br][b]Answer:[/b] 14[br][b]How to score full marks:[/b][ul][*]Substitute both roots and solve the pair of equations.[/ul][b]Common mistakes to avoid:[/b][ul][*]Using f(2) for the factor (x + 2).[/ul][b]Examiner's tip:[/b] (−2)⁴ = 16, so 6(16) = 96; 13(−2)² = 52.[br](Model answer written by AI. If anything looks wrong, tell your teacher.)",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "fed85a347d8449bc",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "fed85a347d8449bc",
+"new": "Find the equation of the tangent to the curve \\(y = \\frac{x - 1}{2x + 1},\\ x \\neq -\\frac{1}{2}\\), at the point (1, 0).",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "fed85a347d8449bc",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "cdef4dca47545ef2",
+"new": "[b]Formula (Quotient rule):[/b] \\(\\frac{d}{dx}\\left(\\frac{u}{v}\\right) = \\frac{v\\,u' - u\\,v'}{v^{2}}\\)[br][b]Find:[/b] \\(\\text{the tangent}\\)[br][b]Solution:[/b][br]\\(\\frac{dy}{dx} = \\frac{(2x + 1)(1) - (x - 1)(2)}{(2x + 1)^{2}} = \\frac{3}{(2x + 1)^{2}}\\)[br]\\(x = 1:\\ m = \\frac{3}{9} = \\frac{1}{3}\\)[br]\\(y - 0 = \\frac{1}{3}(x - 1)\\)[br]\\(3y - x + 1 = 0\\)[br][b]Answer:[/b] \\(3y - x + 1 = 0\\)[br][b]How to score full marks:[/b][ul][*]Check the point is on the curve, then differentiate.[/ul][b]Common mistakes to avoid:[/b][ul][*]Writing u′v + uv′ on top (that is the product rule).[/ul][b]Examiner's tip:[/b] In the form ay − bx + c = 0: a = 3, b = 1, c = 1.[br](Model answer written by AI. If anything looks wrong, tell your teacher.)",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "0a15244fc5afcf4d",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "0a15244fc5afcf4d",
+"new": "(a) There are 6 points in a plane, no three of them in a straight line. How many triangles can be formed with the points?\n(b) A family of 6 is to be seated in a row. In how many ways can this be done if the father and mother are not to sit together?",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "0a15244fc5afcf4d",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "fc4397050952377e",
+"new": "[b]Formula (Combinations and arrangements):[/b] \\({}^{n}C_{r} = \\frac{n!}{r!(n - r)!}\\)[br][b]Find:[/b] \\(\\text{the numbers}\\)[br][b]Solution:[/b][br]\\(\\text{(a) } {}^{6}C_{3} = \\frac{6 \\times 5 \\times 4}{3 \\times 2 \\times 1} = 20\\)[br]\\(\\text{(b) All: } 6! = 720\\)[br]\\(\\text{Together (one unit, 2 orders): } 5! \\times 2 = 240\\)[br]\\(\\text{Not together} = 720 - 240 = 480\\)[br][b]Answer:[/b] (a) 20 (b) 480[br][b]How to score full marks:[/b][ul][*]A triangle is any choice of 3 points.[*]Use total − together.[/ul][b]Common mistakes to avoid:[/b][ul][*]Forgetting that the couple can swap places (× 2).[/ul][b]Examiner's tip:[/b] \"Not together\" problems are easiest by subtraction.[br](Model answer written by AI. If anything looks wrong, tell your teacher.)",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "2a7529102df2d571",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "c341274de86f83df",
+"new": "The table shows the distribution of the ages of a group of people in a village.\n\\[\\begin{array}{|l|c|c|c|c|c|c|}\\hline \\text{Age (years)} & 15 - 18 & 19 - 22 & 23 - 26 & 27 - 30 & 31 - 34 & 35 - 38 \\\\ \\hline \\text{Frequency} & 40 & 33 & 25 & 10 & 8 & 4 \\\\ \\hline \\end{array}\\]\nUsing an assumed mean of 24.5, calculate the mean of the distribution.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "c341274de86f83df",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "c341274de86f83df",
+"new": "The table shows the distribution of the ages of a group of people in a village.\n\\[\\begin{array}{|l|c|c|c|c|c|c|}\\hline \\text{Age (years)} & 15 - 18 & 19 - 22 & 23 - 26 & 27 - 30 & 31 - 34 & 35 - 38 \\\\ \\hline \\text{Frequency} & 40 & 33 & 25 & 10 & 8 & 4 \\\\ \\hline \\end{array}\\]\nUsing an assumed mean of 24.5, calculate the mean of the distribution.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "2a7529102df2d571",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "248e8db9462f5bcf",
+"new": "[b]Formula (Assumed mean):[/b] \\(\\bar{x} = A + \\frac{\\sum fd}{\\sum f},\\quad d = x - A\\)[br][b]Given:[/b][ul][*]\\(A = 24.5\\)[/ul][b]Find:[/b] \\(\\bar{x}\\)[br][b]Solution:[/b][br]\\begin{tabular}{|c|c|c|c|c|}\n\\hline\nAge & \\(f\\) & \\(x\\) & \\(d = x - 24.5\\) & \\(fd\\) \\\\ \\hline\n15 - 18 & 40 & 16.5 & -8 & -320 \\\\ \\hline\n19 - 22 & 33 & 20.5 & -4 & -132 \\\\ \\hline\n23 - 26 & 25 & 24.5 & 0 & 0 \\\\ \\hline\n27 - 30 & 10 & 28.5 & 4 & 40 \\\\ \\hline\n31 - 34 & 8 & 32.5 & 8 & 64 \\\\ \\hline\n35 - 38 & 4 & 36.5 & 12 & 48 \\\\ \\hline\nTotal & 120 & & & -300 \\\\ \\hline\n\\end{tabular}[br]\\(\\bar{x} = 24.5 + \\frac{-300}{120} = 24.5 - 2.5 = 22.0\\)[br][b]Answer:[/b] 22.0 years[br][b]How to score full marks:[/b][ul][*]Use class mid-points for x.[/ul][b]Common mistakes to avoid:[/b][ul][*]Forgetting the minus signs on fd.[/ul][b]Examiner's tip:[/b] A negative Σfd means the mean is below the assumed mean.[br](Model answer written by AI. If anything looks wrong, tell your teacher.)",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "c341274de86f83df",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "248e8db9462f5bcf",
+"new": "[b]Formula (Assumed mean):[/b] \\(\\bar{x} = A + \\frac{\\sum fd}{\\sum f},\\quad d = x - A\\)[br][b]Given:[/b][ul][*]\\(A = 24.5\\)[/ul][b]Find:[/b] \\(\\bar{x}\\)[br][b]Solution:[/b][br]\\begin{tabular}{|c|c|c|c|c|}\n\\hline\nAge & \\(f\\) & \\(x\\) & \\(d = x - 24.5\\) & \\(fd\\) \\\\ \\hline\n15 - 18 & 40 & 16.5 & -8 & -320 \\\\ \\hline\n19 - 22 & 33 & 20.5 & -4 & -132 \\\\ \\hline\n23 - 26 & 25 & 24.5 & 0 & 0 \\\\ \\hline\n27 - 30 & 10 & 28.5 & 4 & 40 \\\\ \\hline\n31 - 34 & 8 & 32.5 & 8 & 64 \\\\ \\hline\n35 - 38 & 4 & 36.5 & 12 & 48 \\\\ \\hline\nTotal & 120 & & & -300 \\\\ \\hline\n\\end{tabular}[br]\\(\\bar{x} = 24.5 + \\frac{-300}{120} = 24.5 - 2.5 = 22.0\\)[br][b]Answer:[/b] 22.0 years[br][b]How to score full marks:[/b][ul][*]Use class mid-points for x.[/ul][b]Common mistakes to avoid:[/b][ul][*]Forgetting the minus signs on fd.[/ul][b]Examiner's tip:[/b] A negative Σfd means the mean is below the assumed mean.[br](Model answer written by AI. If anything looks wrong, tell your teacher.)",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "613d1ea53c0dc120",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "613d1ea53c0dc120",
+"new": "A body of mass 5 kg resting on a smooth horizontal plane is acted upon by forces 6i + 2j, 5i + 4j and 4i − j. Calculate: (a) the velocity of the body after t seconds; (b) the magnitude of its velocity after 4 seconds.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "613d1ea53c0dc120",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "7e3574b4a9f98069",
+"new": "[b]Formula (Newton's second law):[/b] \\(\\mathbf{F} = m\\mathbf{a},\\quad \\mathbf{v} = \\mathbf{u} + \\mathbf{a}t\\)[br][b]Given:[/b][ul][*]\\(m = 5\\) (kg)[*]\\(u = 0\\) ((at rest))[/ul][b]Find:[/b] \\(v, |v(4)|\\)[br][b]Solution:[/b][br]\\(\\mathbf{F} = (6 + 5 + 4)\\mathbf{i} + (2 + 4 - 1)\\mathbf{j} = 15\\mathbf{i} + 5\\mathbf{j}\\)[br]\\(\\mathbf{a} = \\frac{\\mathbf{F}}{5} = 3\\mathbf{i} + \\mathbf{j}\\)[br]\\(\\mathbf{v} = t(3\\mathbf{i} + \\mathbf{j})\\ \\text{m/s}\\)[br]\\(\\mathbf{v}(4) = 12\\mathbf{i} + 4\\mathbf{j}\\)[br]\\(|\\mathbf{v}(4)| = \\sqrt{144 + 16} = \\sqrt{160} = 4\\sqrt{10} \\approx 12.65\\ \\text{m/s}\\)[br][b]Answer:[/b] (a) \\(t(3\\mathbf{i} + \\mathbf{j})\\) m/s (b) \\(4\\sqrt{10} \\approx 12.65\\) m/s[br][b]How to score full marks:[/b][ul][*]Add the forces, find a, then use v = u + at with u = 0.[/ul][b]Common mistakes to avoid:[/b][ul][*]Giving the vector 12i + 4j when the magnitude is asked.[/ul][b]Examiner's tip:[/b] \"Resting\" means the initial velocity is zero.[br](Model answer written by AI. If anything looks wrong, tell your teacher.)",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "344b5ec36c6a16fb",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "344b5ec36c6a16fb",
+"new": "An object is projected vertically upward with a velocity of 80 m s\\(^{-1}\\). Find the: (a) maximum height reached; (b) time taken to return to the point of projection. [g = 10 m/s\\(^{2}\\)]",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "344b5ec36c6a16fb",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "6f86955fb2a26af2",
+"new": "[img: /static/uploads/mock_jamb/cc4c3c1906266495.png][br][b]Formula (Vertical motion):[/b] \\(v^{2} = u^{2} - 2gh,\\quad v = u - gt\\)[br][b]Given:[/b][ul][*]\\(u = 80\\) (m/s)[*]\\(v = 0 at the top\\) (m/s)[/ul][b]Find:[/b] \\(h, total time\\)[br][b]Solution:[/b][br]\\(0 = 6400 - 20h \\Rightarrow h = 320\\ \\text{m}\\)[br]\\(0 = 80 - 10t \\Rightarrow t = 8\\ \\text{s (up)}\\)[br]\\(\\text{Total time} = 2 \\times 8 = 16\\ \\text{s}\\)[br][b]Answer:[/b] (a) 320 m (b) 16 s[br][b]How to score full marks:[/b][ul][*]At the top the velocity is zero.[*]Time up = time down (no air resistance).[/ul][b]Common mistakes to avoid:[/b][ul][*]Giving 8 s for (b): that is only the time up.[/ul][b]Examiner's tip:[/b] Check (b) with s = ut − ½gt²: 80t − 5t² = 0 gives t = 16 ✓.[br](Model answer written by AI. If anything looks wrong, tell your teacher.)",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "3cbf2d0659448ec7",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "3cbf2d0659448ec7",
+"new": "(a) Simplify \\(\\frac{\\sqrt{75} - 3}{\\sqrt{3} + 1}\\), leaving your answer in the form \\(a + b\\sqrt{c}\\), where a, b and c are rational numbers.\n(b) The points (7, 3), (2, 8) and (−3, 3) lie on a circle. Find: (i) the equation of the circle; (ii) the radius of the circle.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "3cbf2d0659448ec7",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "8b4bf5433bddc11e",
+"new": "[b](a)[/b][br][b]Formula (Rationalising):[/b] \\(\\frac{1}{\\sqrt{3} + 1} = \\frac{\\sqrt{3} - 1}{2}\\)[br][b]Find:[/b] \\(\\text{the simplified form}\\)[br][b]Solution:[/b][br]\\(\\sqrt{75} = 5\\sqrt{3}\\)[br]\\(\\frac{(5\\sqrt{3} - 3)(\\sqrt{3} - 1)}{3 - 1} = \\frac{15 - 5\\sqrt{3} - 3\\sqrt{3} + 3}{2} = \\frac{18 - 8\\sqrt{3}}{2}\\)[br]\\(= 9 - 4\\sqrt{3}\\)[br][b]Answer:[/b] \\(9 - 4\\sqrt{3}\\)[br][b](b)[/b][br][b]Formula (Circle through three points):[/b] \\((x - a)^{2} + (y - b)^{2} = r^{2}\\)[br][b]Find:[/b] \\(the equation; r\\)[br][b]Solution:[/b][br](7, 3) and (−3, 3) are level, so the centre lies on their perpendicular bisector x = 2.[br]\\(\\text{Centre } (2, b):\\ (8 - b)^{2} = 25 + (3 - b)^{2} \\Rightarrow 64 - 16b = 34 - 6b \\Rightarrow b = 3\\)[br]\\(r^{2} = (7 - 2)^{2} + 0 = 25 \\Rightarrow r = 5\\)[br]\\((x - 2)^{2} + (y - 3)^{2} = 25 \\Rightarrow x^{2} + y^{2} - 4x - 6y - 12 = 0\\)[br][b]Answer:[/b] (i) \\(x^{2} + y^{2} - 4x - 6y - 12 = 0\\) (ii) r = 5[br][b]How to score full marks:[/b][ul][*]Simplify √75 first.[*]Either solve three equations in g, f, c or use the perpendicular bisectors.[/ul][b]Common mistakes to avoid:[/b][ul][*]Rationalising with √3 + 1 instead of √3 − 1.[/ul][b]Examiner's tip:[/b] Check: (2, 8) is 5 units above the centre (2, 3) ✓.[br](Model answer written by AI. If anything looks wrong, tell your teacher.)",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "2ffc17eea682cc0b",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "7b648b564dccb19d",
+"new": "(a) The gradient of the tangent to the curve \\(y = 4x^{3}\\) at points P and Q is 108. Find the coordinates of P and Q.\n(b) (i) Given \\(A = 45^{\\circ}\\), \\(B = 30^{\\circ}\\), \\(\\sin(A - B) = \\sin A\\cos B - \\cos A\\sin B\\) and \\(\\cos(A - B) = \\cos A\\cos B + \\sin A\\sin B\\), show that \\(\\sin 15^{\\circ} = \\frac{\\sqrt{6} - \\sqrt{2}}{4}\\) and \\(\\cos 15^{\\circ} = \\frac{\\sqrt{6} + \\sqrt{2}}{4}\\). (ii) Hence, find \\(\\tan 15^{\\circ}\\).",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "7b648b564dccb19d",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "7b648b564dccb19d",
+"new": "(a) The gradient of the tangent to the curve \\(y = 4x^{3}\\) at points P and Q is 108. Find the coordinates of P and Q.\n(b) (i) Given \\(A = 45^{\\circ}\\), \\(B = 30^{\\circ}\\), \\(\\sin(A - B) = \\sin A\\cos B - \\cos A\\sin B\\) and \\(\\cos(A - B) = \\cos A\\cos B + \\sin A\\sin B\\), show that \\(\\sin 15^{\\circ} = \\frac{\\sqrt{6} - \\sqrt{2}}{4}\\) and \\(\\cos 15^{\\circ} = \\frac{\\sqrt{6} + \\sqrt{2}}{4}\\). (ii) Hence, find \\(\\tan 15^{\\circ}\\).",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "2ffc17eea682cc0b",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "7648649b0edbfc7d",
+"new": "[b](a)[/b][br][b]Formula (Gradient of a curve):[/b] \\(\\frac{dy}{dx} = 12x^{2}\\)[br][b]Find:[/b] \\(P, Q\\)[br][b]Solution:[/b][br]\\(12x^{2} = 108 \\Rightarrow x^{2} = 9 \\Rightarrow x = \\pm 3\\)[br]\\(x = 3:\\ y = 108;\\quad x = -3:\\ y = -108\\)[br][b]Answer:[/b] P(3, 108) and Q(−3, −108)[br][b](b)[/b][br][b]Formula (Compound angles):[/b] \\(15^{\\circ} = 45^{\\circ} - 30^{\\circ}\\)[br][b]Find:[/b] \\(\\sin 15^{\\circ}, \\cos 15^{\\circ}, \\tan 15^{\\circ}\\)[br][b]Solution:[/b][br]\\(\\sin 15^{\\circ} = \\frac{\\sqrt{2}}{2} \\cdot \\frac{\\sqrt{3}}{2} - \\frac{\\sqrt{2}}{2} \\cdot \\frac{1}{2} = \\frac{\\sqrt{6} - \\sqrt{2}}{4}\\)[br]\\(\\cos 15^{\\circ} = \\frac{\\sqrt{2}}{2} \\cdot \\frac{\\sqrt{3}}{2} + \\frac{\\sqrt{2}}{2} \\cdot \\frac{1}{2} = \\frac{\\sqrt{6} + \\sqrt{2}}{4}\\)[br]\\(\\tan 15^{\\circ} = \\frac{\\sqrt{6} - \\sqrt{2}}{\\sqrt{6} + \\sqrt{2}} = \\frac{(\\sqrt{6} - \\sqrt{2})^{2}}{6 - 2} = \\frac{8 - 2\\sqrt{12}}{4}\\)[br]\\(= \\frac{8 - 4\\sqrt{3}}{4} = 2 - \\sqrt{3}\\)[br][b]Answer:[/b] (ii) \\(\\tan 15^{\\circ} = 2 - \\sqrt{3}\\)[br][b]How to score full marks:[/b][ul][*]Give both points: x² = 9 has two roots.[*]In (b), show each substitution, then rationalise.[/ul][b]Common mistakes to avoid:[/b][ul][*]Using A + B (75°) instead of A − B.[/ul][b]Examiner's tip:[/b] Check: \\(2 - \\sqrt{3} \\approx 0.268 = \\tan 15^{\\circ}\\) ✓.[br](Model answer written by AI. If anything looks wrong, tell your teacher.)",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "7b648b564dccb19d",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "7648649b0edbfc7d",
+"new": "[b](a)[/b][br][b]Formula (Gradient of a curve):[/b] \\(\\frac{dy}{dx} = 12x^{2}\\)[br][b]Find:[/b] \\(P, Q\\)[br][b]Solution:[/b][br]\\(12x^{2} = 108 \\Rightarrow x^{2} = 9 \\Rightarrow x = \\pm 3\\)[br]\\(x = 3:\\ y = 108;\\quad x = -3:\\ y = -108\\)[br][b]Answer:[/b] P(3, 108) and Q(−3, −108)[br][b](b)[/b][br][b]Formula (Compound angles):[/b] \\(15^{\\circ} = 45^{\\circ} - 30^{\\circ}\\)[br][b]Find:[/b] \\(\\sin 15^{\\circ}, \\cos 15^{\\circ}, \\tan 15^{\\circ}\\)[br][b]Solution:[/b][br]\\(\\sin 15^{\\circ} = \\frac{\\sqrt{2}}{2} \\cdot \\frac{\\sqrt{3}}{2} - \\frac{\\sqrt{2}}{2} \\cdot \\frac{1}{2} = \\frac{\\sqrt{6} - \\sqrt{2}}{4}\\)[br]\\(\\cos 15^{\\circ} = \\frac{\\sqrt{2}}{2} \\cdot \\frac{\\sqrt{3}}{2} + \\frac{\\sqrt{2}}{2} \\cdot \\frac{1}{2} = \\frac{\\sqrt{6} + \\sqrt{2}}{4}\\)[br]\\(\\tan 15^{\\circ} = \\frac{\\sqrt{6} - \\sqrt{2}}{\\sqrt{6} + \\sqrt{2}} = \\frac{(\\sqrt{6} - \\sqrt{2})^{2}}{6 - 2} = \\frac{8 - 2\\sqrt{12}}{4}\\)[br]\\(= \\frac{8 - 4\\sqrt{3}}{4} = 2 - \\sqrt{3}\\)[br][b]Answer:[/b] (ii) \\(\\tan 15^{\\circ} = 2 - \\sqrt{3}\\)[br][b]How to score full marks:[/b][ul][*]Give both points: x² = 9 has two roots.[*]In (b), show each substitution, then rationalise.[/ul][b]Common mistakes to avoid:[/b][ul][*]Using A + B (75°) instead of A − B.[/ul][b]Examiner's tip:[/b] Check: \\(2 - \\sqrt{3} \\approx 0.268 = \\tan 15^{\\circ}\\) ✓.[br](Model answer written by AI. If anything looks wrong, tell your teacher.)",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "320376cf61185206",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "320376cf61185206",
+"new": "(a) Using the substitution \\(u = 5 - x^{2}\\), evaluate \\(\\int_{1}^{2} \\frac{x}{\\sqrt{5 - x^{2}}}\\,dx\\).\n(b) If \\(y = px^{2} + qx\\), \\(\\frac{dy}{dx} = 7\\) and \\(\\frac{d^{2}y}{dx^{2}} = 6\\), find the values of p and q.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "320376cf61185206",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "a804f9038978198b",
+"new": "[b](a)[/b][br][b]Formula (Integration by substitution):[/b] \\(u = 5 - x^{2},\\ du = -2x\\,dx\\)[br][b]Find:[/b] \\(\\text{the integral}\\)[br][b]Solution:[/b][br]\\(x = 1 \\Rightarrow u = 4;\\quad x = 2 \\Rightarrow u = 1\\)[br]\\(\\int_{1}^{2} \\frac{x\\,dx}{\\sqrt{5 - x^{2}}} = \\int_{4}^{1} \\frac{-\\frac{1}{2}du}{\\sqrt{u}} = \\frac{1}{2}\\int_{1}^{4} u^{-\\frac{1}{2}}du\\)[br]\\(= \\left[\\sqrt{u}\\right]_{1}^{4} = 2 - 1 = 1\\)[br][b]Answer:[/b] 1[br][b](b)[/b][br][b]Formula (Derivatives):[/b] \\(\\frac{dy}{dx} = 2px + q,\\quad \\frac{d^{2}y}{dx^{2}} = 2p\\)[br][b]Find:[/b] \\(p, q\\)[br][b]Solution:[/b][br]\\(2p = 6 \\Rightarrow p = 3\\)[br]\\(\\frac{dy}{dx} = 6x + q;\\ \\text{taking } \\frac{dy}{dx} = 7 \\text{ at } x = 0: q = 7\\)[br][b]Answer:[/b] p = 3, q = 7[br][b]How to score full marks:[/b][ul][*]Change the limits when you substitute.[/ul][b]Common mistakes to avoid:[/b][ul][*]Keeping the x-limits after changing to u.[/ul][b]Examiner's tip:[/b] Swapping the limits removes the minus sign.[br](Model answer written by AI. If anything looks wrong, tell your teacher.)",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "fc602e3338238394",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "6d0341b20824ec25",
+"new": "[img: /static/uploads/mock_jamb/130e9256e6c67f86.png][br][b](a)[/b][br][b]Formula (Cumulative frequency):[/b] \\(\\text{Plot cumulative frequency against upper class boundary}\\)[br][b]Find:[/b] \\(\\text{the table}\\)[br][b]Solution:[/b][br]\\begin{tabular}{|c|c|c|c|}\n\\hline\nTime (h) & Upper boundary & Frequency & Cumulative frequency \\\\ \\hline\n20 - 29 & 29.5 & 8 & 8 \\\\ \\hline\n30 - 39 & 39.5 & 11 & 19 \\\\ \\hline\n40 - 49 & 49.5 & 23 & 42 \\\\ \\hline\n50 - 59 & 59.5 & 25 & 67 \\\\ \\hline\n60 - 69 & 69.5 & 8 & 75 \\\\ \\hline\n70 - 79 & 79.5 & 5 & 80 \\\\ \\hline\n\\end{tabular}[br]\\(N = 80\\)[br][b]Answer:[/b] Plot the points from (19.5, 0) and join them with a smooth curve (see the old diagram).[br][b](b)[/b][br][b]Formula (Readings from the ogive):[/b] \\(\\text{Value} = L + \\frac{\\text{position} - F}{f} \\times c\\)[br][b]Find:[/b] \\(median, Q₁, P₄₀, number\\)[br][b]Solution:[/b][br]\\(\\text{Median (40th): } 39.5 + \\frac{40 - 19}{23} \\times 10 \\approx 48.6\\ \\text{h}\\)[br]\\(Q_{1}\\ (20\\text{th}): 39.5 + \\frac{1}{23} \\times 10 \\approx 39.9\\ \\text{h}\\)[br]\\(P_{40}\\ (32\\text{nd}): 39.5 + \\frac{13}{23} \\times 10 \\approx 45.2\\ \\text{h}\\)[br]\\(\\text{At 50.5 h: } 42 + \\frac{1}{10} \\times 25 = 44.5\\)[br]\\(\\text{At least 50.5 h} = 80 - 44.5 \\approx 35\\)[br][b]Answer:[/b] (i) about 48.6 hours (ii) about 40 hours (iii) about 45 hours (iv) about 35 employees[br][b]How to score full marks:[/b][ul][*]Show reading lines for every estimate.[*]\"At least\" means subtract the reading from the total.[/ul][b]Common mistakes to avoid:[/b][ul][*]Giving 44.5 (the number below 50.5 h) for (iv).[/ul][b]Examiner's tip:[/b] 50 hours 30 minutes = 50.5 hours. Readings from a hand-drawn curve may differ slightly.[br](Model answer written by AI. If anything looks wrong, tell your teacher.)",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "f9a88ef94ccf889a",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "6d0341b20824ec25",
+"new": "[img: /static/uploads/mock_jamb/130e9256e6c67f86.png][br][b](a)[/b][br][b]Formula (Cumulative frequency):[/b] \\(\\text{Plot cumulative frequency against upper class boundary}\\)[br][b]Find:[/b] \\(\\text{the table}\\)[br][b]Solution:[/b][br]\\begin{tabular}{|c|c|c|c|}\n\\hline\nTime (h) & Upper boundary & Frequency & Cumulative frequency \\\\ \\hline\n20 - 29 & 29.5 & 8 & 8 \\\\ \\hline\n30 - 39 & 39.5 & 11 & 19 \\\\ \\hline\n40 - 49 & 49.5 & 23 & 42 \\\\ \\hline\n50 - 59 & 59.5 & 25 & 67 \\\\ \\hline\n60 - 69 & 69.5 & 8 & 75 \\\\ \\hline\n70 - 79 & 79.5 & 5 & 80 \\\\ \\hline\n\\end{tabular}[br]\\(N = 80\\)[br][b]Answer:[/b] Plot the points from (19.5, 0) and join them with a smooth curve (see the old diagram).[br][b](b)[/b][br][b]Formula (Readings from the ogive):[/b] \\(\\text{Value} = L + \\frac{\\text{position} - F}{f} \\times c\\)[br][b]Find:[/b] \\(median, Q₁, P₄₀, number\\)[br][b]Solution:[/b][br]\\(\\text{Median (40th): } 39.5 + \\frac{40 - 19}{23} \\times 10 \\approx 48.6\\ \\text{h}\\)[br]\\(Q_{1}\\ (20\\text{th}): 39.5 + \\frac{1}{23} \\times 10 \\approx 39.9\\ \\text{h}\\)[br]\\(P_{40}\\ (32\\text{nd}): 39.5 + \\frac{13}{23} \\times 10 \\approx 45.2\\ \\text{h}\\)[br]\\(\\text{At 50.5 h: } 42 + \\frac{1}{10} \\times 25 = 44.5\\)[br]\\(\\text{At least 50.5 h} = 80 - 44.5 \\approx 35\\)[br][b]Answer:[/b] (i) about 48.6 hours (ii) about 40 hours (iii) about 45 hours (iv) about 35 employees[br][b]How to score full marks:[/b][ul][*]Show reading lines for every estimate.[*]\"At least\" means subtract the reading from the total.[/ul][b]Common mistakes to avoid:[/b][ul][*]Giving 44.5 (the number below 50.5 h) for (iv).[/ul][b]Examiner's tip:[/b] 50 hours 30 minutes = 50.5 hours. Readings from a hand-drawn curve may differ slightly.[br](Model answer written by AI. If anything looks wrong, tell your teacher.)",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "a2e98da7586f949e",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "a2e98da7586f949e",
+"new": "(a) Two pupils are chosen at random from a group of 4 boys and 5 girls. Find the probability that the two pupils chosen are boys.\n(b) Twenty percent of the transistors produced by a machine are below standard. If a random sample of six transistors produced by the machine is taken, what is the probability of getting: (i) exactly 2; (ii) exactly 1; (iii) at least 2; (iv) at most 2 standard transistors?",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "a2e98da7586f949e",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "165639ffaf45279d",
+"new": "[b](a)[/b][br][b]Formula (Combinations):[/b] \\(P = \\frac{{}^{4}C_{2}}{{}^{9}C_{2}}\\)[br][b]Find:[/b] \\(P(two boys)\\)[br][b]Solution:[/b][br]\\(\\frac{6}{36} = \\frac{1}{6}\\)[br][b]Answer:[/b] \\(\\frac{1}{6}\\)[br][b](b)[/b][br][b]Formula (Binomial):[/b] \\(P(Y = k) = {}^{6}C_{k}(0.8)^{k}(0.2)^{6 - k}\\)[br][b]Where:[/b][ul][*]\\(Y\\) = number of standard transistors[/ul][b]Find:[/b] \\(\\text{the probabilities}\\)[br][b]Solution:[/b][br]\\(P(Y = 0) = (0.2)^{6} = 0.000064\\)[br]\\(\\text{(i) } P(Y = 2) = 15(0.64)(0.0016) = 0.015360\\)[br]\\(\\text{(ii) } P(Y = 1) = 6(0.8)(0.00032) = 0.001536\\)[br]\\(\\text{(iii) } P(Y \\geq 2) = 1 - 0.000064 - 0.001536 = 0.99840\\)[br]\\(\\text{(iv) } P(Y \\leq 2) = 0.000064 + 0.001536 + 0.015360 = 0.016960\\)[br][b]Answer:[/b] (i) 0.015360 (ii) 0.001536 (iii) 0.99840 (iv) 0.016960[br][b]How to score full marks:[/b][ul][*]State what Y counts and its p.[/ul][b]Common mistakes to avoid:[/b][ul][*]Using p = 0.2 for standard transistors.[/ul][b]Examiner's tip:[/b] For below-standard transistors (p = 0.2) the values are 0.24576, 0.393216, 0.34464 and 0.90112.[br](Model answer written by AI. If anything looks wrong, tell your teacher.)",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "bc108f2b7a26a14a",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "b2947870ddc0e32d",
+"new": "(a) A body of mass 15 kg is suspended at a point P by two light inextensible strings XP and YP. The strings are inclined at 60° and 40° respectively to the downward vertical. Find, correct to two decimal places, the tension in each string. (Take g = 10 m/s\\(^{2}\\))\n(b) The height h metres of a ball thrown into the air is \\(h = 2 + 20t + kt^{2}\\) after t seconds. If it takes 2 seconds for the ball to reach its highest point, find: (i) the value of k; (ii) its highest point from the point of throw.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "b2947870ddc0e32d",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "b2947870ddc0e32d",
+"new": "(a) A body of mass 15 kg is suspended at a point P by two light inextensible strings XP and YP. The strings are inclined at 60° and 40° respectively to the downward vertical. Find, correct to two decimal places, the tension in each string. (Take g = 10 m/s\\(^{2}\\))\n(b) The height h metres of a ball thrown into the air is \\(h = 2 + 20t + kt^{2}\\) after t seconds. If it takes 2 seconds for the ball to reach its highest point, find: (i) the value of k; (ii) its highest point from the point of throw.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "bc108f2b7a26a14a",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "42a075b7b5a0485c",
+"new": "[img: /static/uploads/mock_jamb/274179068ce3e431.png][br][b](a)[/b][br][b]Formula (Lami's theorem):[/b] \\(\\frac{T_{1}}{\\sin\\alpha} = \\frac{T_{2}}{\\sin\\beta} = \\frac{W}{\\sin\\gamma}\\)[br][b]Given:[/b][ul][*]\\(W = 150\\) (N)[*]\\(\\gamma = 60° + 40° = 100° (between the strings)\\)[*]\\(\\alpha = 180° − 40° = 140° (opposite T₁)\\)[*]\\(\\beta = 180° − 60° = 120° (opposite T₂)\\)[/ul][b]Find:[/b] \\(T_{1},\\ T_{2}\\)[br][b]Solution:[/b][br]\\(T_{XP} = \\frac{150\\sin 140^{\\circ}}{\\sin 100^{\\circ}} = \\frac{150 \\times 0.6428}{0.9848} \\approx 97.91\\ \\text{N}\\)[br]\\(T_{YP} = \\frac{150\\sin 120^{\\circ}}{\\sin 100^{\\circ}} = \\frac{150 \\times 0.8660}{0.9848} \\approx 131.91\\ \\text{N}\\)[br][b]Answer:[/b] XP: 97.91 N, YP: 131.91 N[br][b](b)[/b][br][b]Formula (Maximum of a quadratic):[/b] \\(\\frac{dh}{dt} = 0 \\text{ at the highest point}\\)[br][b]Find:[/b] \\(k; the height above the point of throw\\)[br][b]Solution:[/b][br]\\(\\frac{dh}{dt} = 20 + 2kt = 0 \\text{ at } t = 2 \\Rightarrow k = -5\\)[br]\\(h(2) = 2 + 40 - 20 = 22\\ \\text{m};\\quad h(0) = 2\\ \\text{m}\\)[br]\\(\\text{Above the point of throw} = 22 - 2 = 20\\ \\text{m}\\)[br][b]Answer:[/b] (i) k = −5 (ii) 20 m above the point of throw (22 m on the h scale)[br][b]How to score full marks:[/b][ul][*]In Lami, each force goes with the sine of the angle between the OTHER two.[*]The throw starts at h = 2 m (t = 0).[/ul][b]Common mistakes to avoid:[/b][ul][*]Giving 22 m for (b)(ii): the ball starts at 2 m.[/ul][b]Examiner's tip:[/b] The string nearer the vertical (40°) carries more of the weight.[br](Model answer written by AI. If anything looks wrong, tell your teacher.)",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "b2947870ddc0e32d",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "42a075b7b5a0485c",
+"new": "[img: /static/uploads/mock_jamb/274179068ce3e431.png][br][b](a)[/b][br][b]Formula (Lami's theorem):[/b] \\(\\frac{T_{1}}{\\sin\\alpha} = \\frac{T_{2}}{\\sin\\beta} = \\frac{W}{\\sin\\gamma}\\)[br][b]Given:[/b][ul][*]\\(W = 150\\) (N)[*]\\(\\gamma = 60° + 40° = 100° (between the strings)\\)[*]\\(\\alpha = 180° − 40° = 140° (opposite T₁)\\)[*]\\(\\beta = 180° − 60° = 120° (opposite T₂)\\)[/ul][b]Find:[/b] \\(T_{1},\\ T_{2}\\)[br][b]Solution:[/b][br]\\(T_{XP} = \\frac{150\\sin 140^{\\circ}}{\\sin 100^{\\circ}} = \\frac{150 \\times 0.6428}{0.9848} \\approx 97.91\\ \\text{N}\\)[br]\\(T_{YP} = \\frac{150\\sin 120^{\\circ}}{\\sin 100^{\\circ}} = \\frac{150 \\times 0.8660}{0.9848} \\approx 131.91\\ \\text{N}\\)[br][b]Answer:[/b] XP: 97.91 N, YP: 131.91 N[br][b](b)[/b][br][b]Formula (Maximum of a quadratic):[/b] \\(\\frac{dh}{dt} = 0 \\text{ at the highest point}\\)[br][b]Find:[/b] \\(k; the height above the point of throw\\)[br][b]Solution:[/b][br]\\(\\frac{dh}{dt} = 20 + 2kt = 0 \\text{ at } t = 2 \\Rightarrow k = -5\\)[br]\\(h(2) = 2 + 40 - 20 = 22\\ \\text{m};\\quad h(0) = 2\\ \\text{m}\\)[br]\\(\\text{Above the point of throw} = 22 - 2 = 20\\ \\text{m}\\)[br][b]Answer:[/b] (i) k = −5 (ii) 20 m above the point of throw (22 m on the h scale)[br][b]How to score full marks:[/b][ul][*]In Lami, each force goes with the sine of the angle between the OTHER two.[*]The throw starts at h = 2 m (t = 0).[/ul][b]Common mistakes to avoid:[/b][ul][*]Giving 22 m for (b)(ii): the ball starts at 2 m.[/ul][b]Examiner's tip:[/b] The string nearer the vertical (40°) carries more of the weight.[br](Model answer written by AI. If anything looks wrong, tell your teacher.)",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "ea8b739a8e9e63c2",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "ea8b739a8e9e63c2",
+"new": "(a) A ball P moving with velocity 2u m/s collides with a ball Q of different mass, which is at rest. After the collision, Q moves with u m/s and P with velocity \\(\\frac{1}{2}u\\) m/s in the opposite direction. Find the ratio of the mass of P to the mass of Q.\n(b) Two forces of magnitude 3 N and 7 N have a resultant of magnitude 5 N. Calculate, correct to one decimal place, the angle between the two forces.\n(c) \\(\\overrightarrow{AB} = \\begin{pmatrix} -4 \\\\ 6 \\end{pmatrix}\\) and \\(\\overrightarrow{CB} = \\begin{pmatrix} 2 \\\\ 3 \\end{pmatrix}\\) are two vectors in the XY plane. If V is the mid-point of AB, find \\(\\overrightarrow{CV}\\).",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "ea8b739a8e9e63c2",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "1df79fceed7a26fe",
+"new": "[b](a)[/b][br][b]Formula (Conservation of momentum):[/b] \\(m_{P}u_{P} + m_{Q}u_{Q} = m_{P}v_{P} + m_{Q}v_{Q}\\)[br][b]Find:[/b] \\(m_{P} : m_{Q}\\)[br][b]Solution:[/b][br]\\(m_{P}(2u) + 0 = m_{P}\\left(-\\frac{1}{2}u\\right) + m_{Q}u\\)[br]\\(\\frac{5}{2}m_{P} = m_{Q}\\)[br]\\(m_{P} : m_{Q} = 2 : 5\\)[br][b]Answer:[/b] 2 : 5[br][b](b)[/b][br][b]Formula (Resultant of two forces):[/b] \\(R^{2} = P^{2} + Q^{2} + 2PQ\\cos\\theta\\)[br][b]Find:[/b] \\(\\theta\\)[br][b]Solution:[/b][br]\\(25 = 9 + 49 + 42\\cos\\theta\\)[br]\\(\\cos\\theta = -\\frac{33}{42} = -\\frac{11}{14}\\)[br]\\(\\theta \\approx 141.8^{\\circ}\\)[br][b]Answer:[/b] \\(141.8^{\\circ}\\)[br][b](c)[/b][br][b]Formula (Mid-point vector):[/b] \\(\\overrightarrow{CV} = \\overrightarrow{CB} + \\overrightarrow{BV} = \\overrightarrow{CB} - \\frac{1}{2}\\overrightarrow{AB}\\)[br][b]Find:[/b] \\(\\overrightarrow{CV}\\)[br][b]Solution:[/b][br]\\(\\overrightarrow{CV} = \\begin{pmatrix} 2 \\\\ 3 \\end{pmatrix} - \\begin{pmatrix} -2 \\\\ 3 \\end{pmatrix} = \\begin{pmatrix} 4 \\\\ 0 \\end{pmatrix}\\)[br][b]Answer:[/b] \\(\\begin{pmatrix} 4 \\\\ 0 \\end{pmatrix}\\)[br][b]How to score full marks:[/b][ul][*]Give P a negative velocity after the collision.[*]Go from C to B, then back half of AB.[/ul][b]Common mistakes to avoid:[/b][ul][*]Taking P's final velocity as +½u.[/ul][b]Examiner's tip:[/b] BV = −½AB because V is half-way back from B towards A.[br](Model answer written by AI. If anything looks wrong, tell your teacher.)",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "664f6988ca33843b",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "3a3487f758a986f6",
+"new": "(a) A body of mass 5 kg is placed on a smooth plane inclined at an angle of 30° to the horizontal. Find the magnitude of the force, acting parallel to the plane, that will keep it at rest.\n(b) A uniform plank PQ of length 10 m and mass m kg rests on two supports A and B, where |PA| = |BQ| = 1 m. A load of mass 8 kg is placed on the plank at a point C such that |AC| = 3.5 m. If the reaction at B is 100 N, calculate: (i) the value of m; (ii) the reaction at A. [Take g = 10 m/s\\(^{2}\\)]",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "3a3487f758a986f6",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "3a3487f758a986f6",
+"new": "(a) A body of mass 5 kg is placed on a smooth plane inclined at an angle of 30° to the horizontal. Find the magnitude of the force, acting parallel to the plane, that will keep it at rest.\n(b) A uniform plank PQ of length 10 m and mass m kg rests on two supports A and B, where |PA| = |BQ| = 1 m. A load of mass 8 kg is placed on the plank at a point C such that |AC| = 3.5 m. If the reaction at B is 100 N, calculate: (i) the value of m; (ii) the reaction at A. [Take g = 10 m/s\\(^{2}\\)]",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "664f6988ca33843b",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "239278dadc218202",
+"new": "[img: /static/uploads/mock_jamb/32ab22dff3b448ba.png][br][b](a)[/b][br][b]Formula (Smooth slope):[/b] \\(F = mg\\sin\\theta\\)[br][b]Given:[/b][ul][*]\\(m = 5\\) (kg)[*]\\(\\theta = 30°\\)[/ul][b]Find:[/b] \\(F\\)[br][b]Solution:[/b][br]\\(F = 5 \\times 10 \\times \\sin 30^{\\circ} = 25\\ \\text{N}\\)[br][b]Answer:[/b] 25 N[br][b](b)[/b][br][b]Formula (Moments about A):[/b] \\(\\sum \\text{clockwise} = \\sum \\text{anticlockwise};\\ \\sum \\text{up} = \\sum \\text{down}\\)[br][b]Given:[/b][ul][*]\\(AB = 8\\) (m)[*]\\(AG = 4\\) (m (centre of the plank))[*]\\(AC = 3.5\\) (m)[*]\\(R_{B} = 100\\) (N)[/ul][b]Find:[/b] \\(m,\\ R_{A}\\)[br][b]Solution:[/b][br]\\(10m(4) + 80(3.5) = 100(8)\\)[br]\\(40m = 520 \\Rightarrow m = 13\\ \\text{kg}\\)[br]\\(R_{A} = 130 + 80 - 100 = 110\\ \\text{N}\\)[br][b]Answer:[/b] (i) m = 13 kg (ii) 110 N[br][b]How to score full marks:[/b][ul][*]Take moments about A so R_A drops out.[/ul][b]Common mistakes to avoid:[/b][ul][*]Measuring distances from P instead of from A.[/ul][b]Examiner's tip:[/b] Check with moments about B: R_A × 8 = 130 × 4 + 80 × 4.5 = 880, so R_A = 110 ✓.[br](Model answer written by AI. If anything looks wrong, tell your teacher.)",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "3a3487f758a986f6",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "239278dadc218202",
+"new": "[img: /static/uploads/mock_jamb/32ab22dff3b448ba.png][br][b](a)[/b][br][b]Formula (Smooth slope):[/b] \\(F = mg\\sin\\theta\\)[br][b]Given:[/b][ul][*]\\(m = 5\\) (kg)[*]\\(\\theta = 30°\\)[/ul][b]Find:[/b] \\(F\\)[br][b]Solution:[/b][br]\\(F = 5 \\times 10 \\times \\sin 30^{\\circ} = 25\\ \\text{N}\\)[br][b]Answer:[/b] 25 N[br][b](b)[/b][br][b]Formula (Moments about A):[/b] \\(\\sum \\text{clockwise} = \\sum \\text{anticlockwise};\\ \\sum \\text{up} = \\sum \\text{down}\\)[br][b]Given:[/b][ul][*]\\(AB = 8\\) (m)[*]\\(AG = 4\\) (m (centre of the plank))[*]\\(AC = 3.5\\) (m)[*]\\(R_{B} = 100\\) (N)[/ul][b]Find:[/b] \\(m,\\ R_{A}\\)[br][b]Solution:[/b][br]\\(10m(4) + 80(3.5) = 100(8)\\)[br]\\(40m = 520 \\Rightarrow m = 13\\ \\text{kg}\\)[br]\\(R_{A} = 130 + 80 - 100 = 110\\ \\text{N}\\)[br][b]Answer:[/b] (i) m = 13 kg (ii) 110 N[br][b]How to score full marks:[/b][ul][*]Take moments about A so R_A drops out.[/ul][b]Common mistakes to avoid:[/b][ul][*]Measuring distances from P instead of from A.[/ul][b]Examiner's tip:[/b] Check with moments about B: R_A × 8 = 130 × 4 + 80 × 4.5 = 880, so R_A = 110 ✓.[br](Model answer written by AI. If anything looks wrong, tell your teacher.)",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "ac4f4a3fa181fc34",
+"field": "flag",
+"new": "other",
+"note": "Bank check: the question gives the table but not the task. The old answer draws a histogram, so the model answer does too. The class \"50 - 59\" should probably be \"50 - 69\", because the next class starts at 70.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "562a508260a0d0d3",
+"field": "flag",
+"new": "other",
+"note": "Bank check: part (c) says \"at (2, 2)\", but (2, 2) is not on the curve (y = 19.375 when x = 2). Both answers are shown: the normal at x = 2 on the curve, and the line through (2, 2) with the normal gradient.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "ad9cada150625190",
+"field": "flag",
+"new": "other",
+"note": "Bank check: the old answer swapped the angles of F3 and F4 (it used 7 N at 30° and 12 N at 300°) and got 5.02 N. The correct resultant is 10.16 N and the acceleration is 8.47 m/s².",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "06750a8320209f83",
+"field": "flag",
+"new": "other",
+"note": "Bank check: the line \"Leave your answer in this format + x,- y\" does not fit, because y = −1 cannot be the base of a logarithm. The only valid answer is x = 25/4, y = 5/2.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "613d1ea53c0dc120",
+"field": "flag",
+"new": "other",
+"note": "Bank check: part (b) asks for the magnitude of the velocity after 4 s. The old answer gave only the vector 12i + 4j. The magnitude is 4√10 ≈ 12.65 m/s.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "2ffc17eea682cc0b",
+"field": "flag",
+"new": "other",
+"note": "Bank check: the formulas printed in part (b) were wrong (\"sin(A + B) = sinA sinB + sinB sinA\"), and 15° is A − B, not A + B. The question now gives the correct formulas for sin(A − B) and cos(A − B).",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "320376cf61185206",
+"field": "flag",
+"new": "other",
+"note": "Bank check: part (b) does not say at which x dy/dx = 7. The answer takes dy/dx = 7 at x = 0 (that is, q = 7), as the old answer does.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "fc602e3338238394",
+"field": "flag",
+"new": "other",
+"note": "Bank check: the old answer to (iv) was 32. Reading the curve at 50.5 hours gives a cumulative frequency of about 44.5, so about 35 employees spent at least 50 hours 30 minutes.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "a2e98da7586f949e",
+"field": "flag",
+"new": "other",
+"note": "Bank check: only part (iv) says \"standard\". The answer treats every part as about standard transistors (p = 0.8), as the old answer does. The values for below-standard transistors are given in the tip.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "bc108f2b7a26a14a",
+"field": "flag",
+"new": "other",
+"note": "Bank check: the old answer to (b)(ii) was 22 m, but that is the height on the h scale. The ball is thrown from h = 2 m, so its highest point is 20 m above the point of throw.",
+"ofp": "da39a3ee5e6b4b0d"
 }
 ]
