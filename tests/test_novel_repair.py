@@ -217,3 +217,16 @@ def test_real_lekki_questions_found_in_antonyms(app, monkeypatch):
             assert q.section == 'novel' and 'Lekki' in q.topic, q.question_text
             db.session.delete(q)
         db.session.commit()
+
+
+def test_everyday_words_are_not_novel_titles_or_other_sections(app):
+    """"successor" in a sentence-completion item is not Jerry Agada's novel (a
+    one-word title needs its author), and "the blanket" in a real novel
+    question is not "the blank" of a gap-filling item."""
+    from utils.novel_repair import _title_in_text, _clearly_other
+    with app.app_context():
+        assert _title_in_text('Choose the word that best completes the sentence. He was the successor to the king') is None
+        assert _title_in_text("In Jerry Agada's The Successor, David thought Ifenne should be involved").startswith('The Successor')
+        assert _title_in_text("In Khadija Abubakar Jalli's The Life Changer, who is Boka?").startswith('The Life Changer')
+        assert not _clearly_other("What happened to the blanket on Mrs Deji's bed when Simi first brought Dr Ade home?")
+        assert _clearly_other('Fill the blank with the correct word') and _clearly_other('Choose the word that fills the gap')

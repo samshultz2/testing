@@ -30,12 +30,12 @@ import re
 
 # Wording that unmistakably marks a Use-of-English item from another section
 # (vocabulary, oral, sentence completion, comprehension) — never a novel one.
-_OTHER_SECTION = re.compile(
-    r"nearest in meaning|closest in meaning|opposite in meaning|same meaning|in italics|underlined|"
+_OTHER_SECTION = re.compile(    # whole words: "the blanket" is not "the blank"
+    r"\b(?:nearest in meaning|closest in meaning|opposite in meaning|same meaning|in italics|underlined|"
     r"vowel sound|consonant sound|same sound|rhymes? with|stress(?:ed)? (?:on|syllable)|primary stress|"
     r"emphatic(?:ally)? stress|syllable|phonetic|correctly spelt|wrongly spelt|best completes|"
     r"completes? the (?:sentence|gap)|fill(?:s)? the gap|the gap|the blank|according to the passage|"
-    r"in the passage|the writer of the passage|interpretation of the sentence|question tag", re.I)
+    r"in the passage|the writer of the passage|interpretation of the sentence|question tag)\b", re.I)
 
 
 def _clearly_other(text):
@@ -200,6 +200,12 @@ def _title_in_text(text):
         if t.startswith('the '):
             t = t[4:]
         if len(t) >= 6 and (' %s ' % t) in w:
+            # a one-word title ("The Successor") is an everyday word too: only
+            # with its author named ("…Jerry Agada's The Successor…")
+            if ' ' not in t:
+                last = (_words((c.get('author') or '').split(' ')[-1]).strip())
+                if not last or (' %s ' % last) not in w:
+                    continue
             return c['value']
     return None
 
