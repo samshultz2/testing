@@ -623,6 +623,19 @@ def create_app(config_class=None):
 
     app.jinja_env.globals['url_for'] = _template_url_for
 
+    # Compiled templates kept on disk: a new worker (they restart every ~1000
+    # requests) then loads each page's template in milliseconds instead of
+    # compiling it again (up to a second for the big ones). Jinja checks each
+    # template's source, so an edited template is simply compiled afresh.
+    if not app.config.get('TESTING'):
+        try:
+            from jinja2 import FileSystemBytecodeCache
+            _jc = os.path.join(app.instance_path, 'cache', 'jinja')
+            os.makedirs(_jc, exist_ok=True)
+            app.jinja_env.bytecode_cache = FileSystemBytecodeCache(_jc)
+        except Exception:
+            app.logger.warning('template cache unavailable', exc_info=True)
+
     _portal_fa = {}
 
     def portal_icon_font():

@@ -33,6 +33,8 @@ export type SitePage<T = any> = {
   setData: (d: T) => void;
   /** When the page shown is the copy kept on the phone (no connection), when it was saved. */
   keptAt: number;
+  /** The copy from last time is showing for a moment while the page loads. */
+  early: boolean;
 };
 
 /** Load a website page and keep it in step with its filters. */
@@ -42,23 +44,32 @@ export function useSite<T = any>(initialUrl: string): SitePage<T> {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(true);
   const [keptAt, setKeptAt] = useState(0);
+  const [early, setEarly] = useState(false);   // the saved copy is on screen while the page loads
   const seq = useRef(0);
   // Focus listeners keep the first refresh they were given, so refresh must
   // always reload the page as it is now (filters included), not as it was.
   const urlRef = useRef(initialUrl);
   urlRef.current = url;
+  const shown = useRef('');           // the url whose data is on screen
   const load = useCallback(async (u: string) => {
     const n = ++seq.current;
     setLoading(true); setError('');
+    // A page not on screen yet: its copy from last time at once (this exact
+    // page and filters), while the school's answer comes; that replaces it.
+    if (shown.current !== u) {
+      keptPage<T>(u, true).then((k) => {
+        if (k && n === seq.current && shown.current !== u) { setData(k.data); setKeptAt(0); setEarly(true); }
+      }).catch(() => {});
+    }
     try {
       const d = await api.site<T>(u);
-      if (n === seq.current) { setData(d); setKeptAt(0); }
+      if (n === seq.current) { setData(d); setKeptAt(0); setEarly(false); shown.current = u; }
       keepPage(u, d).catch(() => {});
     } catch (e: any) {
       // No connection: the copy kept the last time this page opened, to read.
       const k = isOfflineErr(e) ? await keptPage<T>(u).catch(() => null) : null;
       if (n === seq.current) {
-        if (k) { setData(k.data); setKeptAt(k.at); } else setError(e?.message || 'Something went wrong.');
+        if (k) { setData(k.data); setKeptAt(k.at); setEarly(false); shown.current = u; } else setError(e?.message || 'Something went wrong.');
       }
     } finally {
       if (n === seq.current) setLoading(false);
@@ -66,7 +77,7 @@ export function useSite<T = any>(initialUrl: string): SitePage<T> {
   }, []);
   useEffect(() => { load(url); }, [url, load]);
   return {
-    data, error, loading, url, setData, keptAt,
+    data, error, loading, url, setData, keptAt, early,
     go: (params) => setUrl((u) => withParams((data as any)?.self_url || u, { ...queryOf(u), ...params })),
     goUrl: (u) => setUrl(u),
     refresh: () => load(urlRef.current),

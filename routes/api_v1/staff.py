@@ -565,6 +565,27 @@ _HTML_ADDERS = {'cbt.exam_detail': _cbt_question_html, 'cbt.attempt_review': _cb
                 'mock_jamb.study_admin': _study_work_counts}
 
 
+def _data_only_install():
+    """Once per process: let a page run with its template chosen and its data
+    handed over (the same signals fire) but no HTML built, while
+    ``g._staff_data_only`` is set. Every other request renders as before."""
+    import flask.templating as ft
+    if getattr(ft._render, '_staff_data_only', False):
+        return
+    full = ft._render
+
+    def _render(app, template, context):
+        from flask import g as _g, has_app_context
+        if not (has_app_context() and _g.get('_staff_data_only')):
+            return full(app, template, context)
+        app.update_template_context(context)
+        ft.before_render_template.send(app, _async_wrapper=app.ensure_sync, template=template, context=context)
+        ft.template_rendered.send(app, _async_wrapper=app.ensure_sync, template=template, context=context)
+        return ''
+    _render._staff_data_only = True
+    ft._render = _render
+
+
 def _template_page(endpoint, view_args):
     """Run a template-only page and answer with its data as JSON."""
     from flask import session, template_rendered, message_flashed
@@ -585,8 +606,25 @@ def _template_page(endpoint, view_args):
     app_obj = current_app._get_current_object()
     template_rendered.connect(grab, app_obj)
     message_flashed.connect(note, app_obj)
+    view = current_app.view_functions[endpoint]
     try:
-        rv = current_app.make_response(current_app.view_functions[endpoint](**view_args))
+        if request.method == 'GET':
+            # Only the page's data is sent, so don't build its HTML (a fifth of
+            # the time); if the page fails that way, it runs again in full.
+            _data_only_install()
+            g._staff_data_only = True
+            try:
+                rv = current_app.make_response(view(**view_args))
+            except Exception:
+                from models import db
+                db.session.rollback()
+                g._staff_data_only = False
+                seen.clear(); flashed.clear()
+                rv = current_app.make_response(view(**view_args))
+            finally:
+                g._staff_data_only = False
+        else:
+            rv = current_app.make_response(view(**view_args))
     finally:
         template_rendered.disconnect(grab, app_obj)
         message_flashed.disconnect(note, app_obj)

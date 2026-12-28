@@ -27,11 +27,8 @@ def is_available():
         return False
     if not (os.environ.get('ANTHROPIC_API_KEY', '') or ''):
         return False
-    try:
-        import anthropic  # noqa: F401
-    except Exception:
-        return False
-    return True
+    from utils.waec_ocr import _anthropic_installed      # found without the slow import
+    return _anthropic_installed()
 
 
 def copy_fields(props):

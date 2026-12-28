@@ -42,11 +42,11 @@ export async function keepPage(url: string, data: unknown) {
 
 /** The kept copy of a page: exactly this one, else the same page with fewer
  *  filters that all match (e.g. a class picked with a term in the link). */
-export async function keptPage<T = any>(url: string): Promise<{ data: T; at: number } | null> {
+export async function keptPage<T = any>(url: string, exact = false): Promise<{ data: T; at: number } | null> {
   const k = norm(url);
   const i = await index();
   let pick = i[k] ? k : '';
-  if (!pick) {
+  if (!pick && !exact) {
     const [path, q = ''] = k.split('?');
     const want = new Set(q.split('&').filter(Boolean));
     const fits = Object.keys(i).filter((x) => {

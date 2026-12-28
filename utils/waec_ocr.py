@@ -547,6 +547,25 @@ def parse_jamb_result(text):
     }
 
 
+_INSTALLED = None
+
+
+def _anthropic_installed():
+    """Is the ``anthropic`` package there? Found without importing it: the
+    import itself takes seconds, and pages only ask in order to show status."""
+    global _INSTALLED
+    import sys
+    if sys.modules.get('anthropic') is not None:      # already loaded (or stood in for)
+        return True
+    if _INSTALLED is None:
+        try:
+            import importlib.util
+            _INSTALLED = importlib.util.find_spec('anthropic') is not None
+        except Exception:
+            _INSTALLED = False
+    return _INSTALLED
+
+
 def _vision_config():
     """Resolve the vision-OCR config from the Settings page (DB) first, then env /
     Config. Never returns the raw key to callers that only need status — it does
@@ -575,11 +594,7 @@ def _vision_config():
                 key, key_source = dec, 'settings'
     except Exception:
         pass
-    try:
-        import anthropic  # noqa: F401
-        installed = True
-    except Exception:
-        installed = False
+    installed = _anthropic_installed()
     masked = ''
     if key:
         masked = (key[:7] + '…' + key[-4:]) if len(key) > 14 else '••••••'

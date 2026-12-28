@@ -85,11 +85,8 @@ _PHOTO_PROMPT = (
 
 def _cfg():
     from config import Config
-    try:
-        import anthropic  # noqa: F401
-        installed = True
-    except Exception:
-        installed = False
+    from utils.waec_ocr import _anthropic_installed      # found without the slow import
+    installed = _anthropic_installed()
     return {
         'enabled': bool(getattr(Config, 'BOOK_AI_ENABLED', True)),
         'auto': bool(getattr(Config, 'BOOK_AI_AUTO', True)),
