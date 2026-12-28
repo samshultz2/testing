@@ -31,7 +31,7 @@ const DARK_CSS = `html,body{color:${C.ink};color-scheme:dark}
 .o.bad{color:${C.bad}}.o.bad .l{background:#dc2626;color:#fff}
 .k,.m{color:${C.muted}}.w{color:${C.warn}}
 .ab{background:transparent;color:${C.ink};border-color:${C.line}}.ab.p{background:#4f46e5;color:#fff;border-color:#4f46e5}
-td,th{border-color:#334155}a{color:#a5b4fc}`;
+td,th{border-color:#334155}th{background:#1e2447!important;color:#e2e8f0!important}a{color:#a5b4fc}`;
 
 function page(base: string) {
   return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
