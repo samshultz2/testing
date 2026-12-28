@@ -303,13 +303,39 @@ def time_spent(student_id, days=30, now=None):
             'app': round(sources.get('app', 0)), 'web': round(sources.get('web', 0))}
 
 
+def _sql_parts():
+    """(weekday Monday=0, hour, minutes of a stretch, at least one) as SQL
+    for this database, so the sums run there and not over every row here."""
+    from models import db, StudentActivityLog as L
+    end = db.func.coalesce(L.ended_at, L.started_at)
+    if db.session.get_bind().dialect.name == 'postgresql':
+        wd = db.cast(db.func.extract('isodow', L.started_at), db.Integer) - 1
+        hr = db.cast(db.func.extract('hour', L.started_at), db.Integer)
+        mins = db.func.extract('epoch', end - L.started_at) / 60.0
+    else:
+        wd = (db.cast(db.func.strftime('%w', L.started_at), db.Integer) + 6) % 7
+        hr = db.cast(db.func.strftime('%H', L.started_at), db.Integer)
+        mins = (db.func.julianday(end) - db.func.julianday(L.started_at)) * 1440.0
+    return wd, hr, db.case((mins > 1, mins), else_=1.0)
+
+
 def busy_hours(student_ids, days=30, now=None):
     """7 x 24 minutes on the portal (Monday first), for the busy-hours grid."""
-    from models import local_now
+    from models import db, local_now, StudentActivityLog as L
     now = now or local_now()
     grid = [[0.0] * 24 for _ in range(7)]
-    for _sid, start, end, *_x in _log_rows(student_ids, now - timedelta(days=days)):
-        grid[start.weekday()][start.hour] += _mins(start, end)
+    try:
+        from utils.student_presence import _ensure_log
+        _ensure_log()
+        wd, hr, mins = _sql_parts()
+        q = db.session.query(wd, hr, db.func.sum(mins)).filter(L.started_at >= now - timedelta(days=days))
+        if student_ids is not None:
+            q = q.filter(L.student_id.in_(list(student_ids) or [-1]))
+        for d, h, m in q.group_by(wd, hr).all():
+            if d is not None and h is not None and 0 <= int(d) < 7 and 0 <= int(h) < 24:
+                grid[int(d)][int(h)] += float(m or 0)
+    except Exception:
+        db.session.rollback()
     peak = max(max(r) for r in grid) or 1
     cells = [[{'m': round(v), 'lvl': (0 if v <= 0 else min(4, 1 + int(4 * v / peak - 1e-9)))} for v in r] for r in grid]
     best = max(((d, h) for d in range(7) for h in range(24)), key=lambda dh: grid[dh[0]][dh[1]])
@@ -320,21 +346,33 @@ def busy_hours(student_ids, days=30, now=None):
 
 def daily_active(student_ids, days=30, now=None):
     """Students active each day (activity history, website logins, app use), oldest first."""
-    from models import db, local_now, CBTLoginEvent as E
+    from datetime import date as _date
+    from models import db, local_now, CBTLoginEvent as E, StudentActivityLog as L
     now = now or local_now()
     since = (now - timedelta(days=days - 1)).replace(hour=0, minute=0, second=0, microsecond=0)
+    ids = None if student_ids is None else (list(student_ids) or [-1])
+    # one row per student per day (not one per stretch): the database does the grouping
+    q1 = db.session.query(db.func.date(L.started_at).label('d'), L.student_id.label('s')).filter(L.started_at >= since)
+    q2 = db.session.query(db.func.date(E.created_at).label('d'), E.student_id.label('s')).filter(
+        E.created_at >= since, E.event.in_(('login', 'app_login')), E.student_id.isnot(None))
+    if ids is not None:
+        q1 = q1.filter(L.student_id.in_(ids))
+        q2 = q2.filter(E.student_id.in_(ids))
+    from datetime import datetime as _dt
+    from utils.student_presence import _ensure_log
+    _ensure_log()
+    both = q1.union(q2).subquery()
     seen = {}
-    for sid, start, *_x in _log_rows(student_ids, since):
-        seen.setdefault(start.date(), set()).add(sid)
-    q = db.session.query(E.student_id, E.created_at).filter(E.created_at >= since, E.event.in_(('login', 'app_login')))
-    if student_ids is not None:
-        q = q.filter(E.student_id.in_(list(student_ids) or [-1]))
-    for sid, at in q.all():
-        seen.setdefault(at.date(), set()).add(sid)
+    for d, n in db.session.query(both.c.d, db.func.count(db.distinct(both.c.s))).group_by(both.c.d).all():
+        if isinstance(d, str):                 # SQLite gives the day as text
+            d = _date.fromisoformat(d[:10])
+        elif isinstance(d, _dt):
+            d = d.date()
+        seen[d] = int(n or 0)
     out = []
     for i in range(days):
         d = since.date() + timedelta(days=i)
-        out.append({'day': d, 'n': len(seen.get(d, ()))})
+        out.append({'day': d, 'n': seen.get(d, 0)})
     peak = max((x['n'] for x in out), default=0) or 1
     for x in out:
         x['pct'] = round(100 * x['n'] / peak)

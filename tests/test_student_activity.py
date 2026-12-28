@@ -221,3 +221,37 @@ def test_admins_see_the_projected_jamb_score(app, kid, auth_client):
     j = auth_client.get('/cbt/activity/%d' % stid, headers={'Accept': 'application/json', 'X-Requested-With': 'fetch'})
     if j.is_json and j.get_json() and 'jamb' in j.get_json():
         assert j.get_json()['jamb']['ready'] is True
+
+
+def test_busy_hours_and_daily_trend_add_up_in_the_database(app):
+    """The busy-hours grid and the 30-day trend are summed by the database:
+    a stretch counts its minutes (at least one) at the hour it started, and a
+    student counts once a day whether seen in the history or a login."""
+    from datetime import datetime
+    from models import StudentActivityLog as L
+    from utils import student_activity as sa
+    from utils.student_presence import _ensure_log
+    with app.app_context():
+        _ensure_log()
+        a = Student(student_id='BH' + uuid.uuid4().hex[:6], first_name='Busy', surname='A', gender='Male', is_active=True)
+        b = Student(student_id='BH' + uuid.uuid4().hex[:6], first_name='Busy', surname='B', gender='Male', is_active=True)
+        db.session.add_all([a, b]); db.session.flush()
+        now = datetime(2026, 3, 18, 20, 0)                 # a Wednesday
+        mon = datetime(2026, 3, 16, 9, 10)                 # Monday 09:10
+        db.session.add_all([
+            L(student_id=a.id, started_at=mon, ended_at=mon + timedelta(minutes=25), area='study', activity='x', source='app'),
+            L(student_id=a.id, started_at=mon + timedelta(minutes=30), ended_at=None, area='study', activity='y', source='app'),
+            L(student_id=b.id, started_at=mon + timedelta(minutes=5), ended_at=mon + timedelta(minutes=15), area='cbt', activity='z', source='web'),
+            L(student_id=a.id, started_at=now - timedelta(days=40), ended_at=now - timedelta(days=40), area='study', activity='old', source='web'),
+            CBTLoginEvent(student_id=b.id, event='login', created_at=datetime(2026, 3, 17, 8, 0)),
+            CBTLoginEvent(student_id=a.id, event='login', created_at=mon),
+        ])
+        db.session.commit()
+        ids = [a.id, b.id]
+        g = sa.busy_hours(ids, 30, now)
+        assert g['cells'][0][9]['m'] == 36                 # 25 + 1 (still open) + 10
+        assert sum(c['m'] for row in g['cells'] for c in row) == 36 and g['busiest'] == 'Mon 09:00'
+        d = {x['day']: x['n'] for x in sa.daily_active(ids, 30, now)['days']}
+        assert d[mon.date()] == 2 and d[datetime(2026, 3, 17).date()] == 1
+        assert sum(d.values()) == 3
+        assert sa.daily_active([a.id], 30, now)['peak'] == 1
