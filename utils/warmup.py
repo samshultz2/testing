@@ -63,9 +63,14 @@ def _schools(app, until):
         if time.monotonic() > until:
             break
         try:
+            eng = _engine_for(t.database_url)
             with app.test_request_context('/'):
-                g.tenant_engine = _engine_for(t.database_url)
+                g.tenant_engine = eng
                 _school(app)
+            # Hand the connection back: with many schools, every worker keeping
+            # one open to each could use up the database's connections. The
+            # figures worked out stay in memory; a request reconnects at once.
+            eng.dispose()
             done += 1
         except Exception:
             app.logger.warning('warm-up skipped a school', exc_info=True)
