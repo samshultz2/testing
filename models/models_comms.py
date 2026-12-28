@@ -50,11 +50,24 @@ class Announcement(db.Model):
     ends_on = db.Column(db.Date)
     created_by = db.Column(db.String(100))
     created_at = db.Column(db.DateTime, default=local_now)
+    # Advanced notices (see utils/announcements.py).
+    picture_ids = db.Column(db.Text)          # JSON list of CommAttachment ids shown as a gallery
+    file_ids = db.Column(db.Text)             # JSON list of further attached files
+    targets = db.Column(db.Text)              # JSON list: "c<class id>" or "c<class id>a<arm id>"; empty = everyone
+    jamb_only = db.Column(db.Boolean, default=False)   # only students who write JAMB
+    post_at = db.Column(db.DateTime)          # posts (and notifies) at this time; empty = at once
+    notified_at = db.Column(db.DateTime)      # when its notifications went out
+    reply_kind = db.Column(db.String(12))     # '' | 'yesno' | 'attend'
+
+    @property
+    def is_posted(self):
+        return not self.post_at or self.post_at <= local_now()
 
     @property
     def is_active(self):
-        from datetime import date
         today = local_now().date()
+        if not self.is_posted:
+            return False
         if self.starts_on and today < self.starts_on:
             return False
         if self.ends_on and today > self.ends_on:
@@ -63,6 +76,32 @@ class Announcement(db.Model):
 
     def __repr__(self):
         return f'<Announcement {self.title!r}>'
+
+
+class AnnouncementSeen(db.Model):
+    """A student opened a notice (app, student portal). Only that and when."""
+    __tablename__ = 'announcement_seen'
+
+    id = db.Column(db.Integer, primary_key=True)
+    announcement_id = db.Column(db.Integer, db.ForeignKey('announcements.id', ondelete='CASCADE'), nullable=False, index=True)
+    student_id = db.Column(db.Integer, db.ForeignKey('students.id', ondelete='CASCADE'), nullable=False, index=True)
+    seen_at = db.Column(db.DateTime, default=local_now)
+
+    __table_args__ = (db.UniqueConstraint('announcement_id', 'student_id', name='uq_ann_seen'),)
+
+
+class AnnouncementReply(db.Model):
+    """An answer to a notice that asks for one (Yes/No, I'll attend...).
+    who: 'student' or 'parent' (student_id set) or 'staff' (user_id set)."""
+    __tablename__ = 'announcement_replies'
+
+    id = db.Column(db.Integer, primary_key=True)
+    announcement_id = db.Column(db.Integer, db.ForeignKey('announcements.id', ondelete='CASCADE'), nullable=False, index=True)
+    who = db.Column(db.String(8), nullable=False, default='student')
+    student_id = db.Column(db.Integer, db.ForeignKey('students.id', ondelete='CASCADE'), index=True)
+    user_id = db.Column(db.Integer, db.ForeignKey('users.id', ondelete='CASCADE'), index=True)
+    answer = db.Column(db.String(12), nullable=False)
+    answered_at = db.Column(db.DateTime, default=local_now)
 
 
 class AnnouncementAck(db.Model):

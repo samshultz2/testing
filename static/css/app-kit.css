@@ -229,7 +229,7 @@ fieldset.cm-stack{border:0}
 .cm-composer .cm-ib{width:42px;height:42px;border-radius:50%}
 .cm-send-b{width:42px;height:42px;border-radius:50%;border:0;background:var(--primary);color:#fff;cursor:pointer;flex:none}
 .cm-send-b:disabled{opacity:.45;cursor:default}
-.cm-sheet{display:flex;flex-direction:column;gap:.85rem;padding:.2rem 1.1rem 1.1rem;min-width:min(560px,92vw)}
+.cm-sheet{display:flex;flex-direction:column;gap:.85rem;padding:.2rem 1.1rem 1.1rem;min-width:min(560px,100%)}
 .cm-sheet-f{display:flex;justify-content:flex-end;gap:.5rem;margin-top:.2rem}
 
 /* notices */

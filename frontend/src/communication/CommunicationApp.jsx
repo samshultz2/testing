@@ -13,6 +13,7 @@ import { confirm, promptDialog, SectionShell, Toast } from '../components/ui';
 import { canWrite } from '../lib/perms';
 import { Head, Tiles, Seg, Chips, Sheet, Menu, Blank, Bar, Meter, usePhone, initials } from '../subjects/results';
 import { copyText } from '../lib/clipboard';
+import NoticeContent, { NoticeTitle, MathHtml } from '../components/Notice';
 
 // ---- helpers -----------------------------------------------------------------
 const plural = (n, w, p) => `${n} ${n === 1 ? w : (p || w + 's')}`;
@@ -662,52 +663,233 @@ function Inbox({ d, notify }) {
 // Announcements (notices)
 // ============================================================================
 const CAT = { Important: ['fa-circle-exclamation', 'bad'], Event: ['fa-calendar-day', 'mid'], Info: ['fa-circle-info', 'info'] };
-function AnnForm({ d, notify, item, onDone, onCancel }) {
-  const blank = { title: '', body: '', category: 'Info', audience: 'All', starts_on: '', ends_on: '', is_pinned: false, needs_ack: false };
-  const [f, setF] = useState(item ? { title: item.title, body: item.body, category: item.category, audience: item.audience,
-    starts_on: item.starts_iso || '', ends_on: item.ends_iso || '', is_pinned: item.is_pinned, needs_ack: item.needs_ack } : blank);
-  const [att, setAtt] = useState(item ? item.attachment : null);
+// Formatting buttons above the notice text: [label, icon, before, after, placeholder]
+const FMT = [
+  ['Bold', 'fa-bold', '**', '**', 'bold words'],
+  ['Italic', 'fa-italic', '*', '*', 'slanted words'],
+  ['Heading', 'fa-heading', '\n## ', '\n', 'Heading'],
+  ['Bullet list', 'fa-list-ul', '\n- ', '', 'item'],
+  ['Numbered list', 'fa-list-ol', '\n1. ', '', 'item'],
+  ['Link', 'fa-link', '[', '](https://)', 'link words'],
+  ['Maths in a line', 'fa-square-root-variable', '\\( ', ' \\)', 'x^2 + 1'],
+  ['Maths on its own line', 'fa-calculator', '\n\\[ ', ' \\]\n', '\\frac{a}{b}'],
+  ['Table', 'fa-table', '\n\\begin{tabular}{|l|l|}\n\\hline\n', '\n\\hline\n\\end{tabular}\n', 'Day & Time \\\\\n\\hline\nMonday & 8:00'],
+];
+function FmtBar({ taRef, value, onChange }) {
+  const apply = ([, , before, after, ph]) => {
+    const ta = taRef.current;
+    const st = ta ? ta.selectionStart : value.length;
+    const en = ta ? ta.selectionEnd : value.length;
+    const sel = value.slice(st, en) || ph;
+    const next = value.slice(0, st) + before + sel + after + value.slice(en);
+    onChange(next);
+    setTimeout(() => { if (ta) { ta.focus(); ta.setSelectionRange(st + before.length, st + before.length + sel.length); } }, 0);
+  };
+  return (
+    <div className="cm-fmt" role="toolbar" aria-label="Formatting" style={{ display: 'flex', flexWrap: 'wrap', gap: '.25rem', marginBottom: '.35rem' }}>
+      {FMT.map((f) => (
+        <button key={f[0]} type="button" className="cm-ib" title={f[0]} aria-label={f[0]} onClick={() => apply(f)}><i className={'fas ' + f[1]} aria-hidden="true" /></button>
+      ))}
+    </div>
+  );
+}
+function Pictures({ d, value, onChange, notify }) {
+  const ref = useRef();
   const [busy, setBusy] = useState(false);
+  const max = d.max_pictures || 6;
+  const pick = async (e) => {
+    const files = Array.from(e.target.files || []).slice(0, Math.max(0, max - value.length));
+    if (!files.length) return;
+    setBusy(true);
+    let next = value.slice();
+    for (const f of files) {
+      const fd = new FormData();
+      fd.append('file', f); fd.append('kind', 'picture');
+      let r = {};
+      try {
+        const res = await fetch(d.upload_url, { method: 'POST', credentials: 'same-origin', headers: { 'X-Requested-With': 'fetch', 'X-CSRFToken': csrfToken() }, body: fd });
+        r = await res.json();
+      } catch (_) { r = { ok: false, error: 'Upload failed.' }; }
+      if (r.ok) next = next.concat([{ id: r.attachment.id, name: r.attachment.name, url: r.attachment.view_url }]);
+      else notify('error', r.error || 'Upload failed.');
+    }
+    onChange(next);
+    setBusy(false);
+    if (ref.current) ref.current.value = '';
+  };
+  return (
+    <div className="cm-f"><span>Pictures <small style={{ fontWeight: 400 }}>({value.length}/{max} · made smaller before saving)</small></span>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '.45rem', alignItems: 'center' }}>
+        {value.map((p) => (
+          <span key={p.id} style={{ position: 'relative' }}>
+            <img src={p.url} alt={p.name} style={{ width: 84, height: 64, objectFit: 'cover', borderRadius: 10, display: 'block' }} />
+            <button type="button" aria-label={'Remove ' + p.name} onClick={() => onChange(value.filter((x) => x.id !== p.id))}
+              style={{ position: 'absolute', top: -6, right: -6, width: 22, height: 22, borderRadius: 11, border: 0, background: '#0f172a', color: '#fff', cursor: 'pointer' }}><i className="fas fa-xmark" aria-hidden="true" /></button>
+          </span>
+        ))}
+        {value.length < max && (
+          <button type="button" className="rs-btn ghost sm" disabled={busy} onClick={() => ref.current && ref.current.click()}>
+            <i className={'fas ' + (busy ? 'fa-spinner fa-spin' : 'fa-image')} aria-hidden="true" /> {busy ? 'Uploading…' : 'Add pictures'}</button>)}
+      </div>
+      <input ref={ref} type="file" accept="image/*" multiple hidden onChange={pick} />
+    </div>
+  );
+}
+function FileListField({ d, value, onChange, notify }) {
+  const max = d.max_files || 5;
+  return (
+    <div className="cm-f"><span>Files <small style={{ fontWeight: 400 }}>(PDF, Word, Excel… up to {max})</small></span>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '.4rem', alignItems: 'center' }}>
+        {value.map((f) => (
+          <span key={f.id} className="cm-file"><i className="fas fa-paperclip" aria-hidden="true" /><span>{f.name}{f.size ? ` · ${f.size}` : ''}</span>
+            <button type="button" onClick={() => onChange(value.filter((x) => x.id !== f.id))} aria-label={'Remove ' + f.name}><i className="fas fa-xmark" aria-hidden="true" /></button></span>
+        ))}
+        {value.length < max && <AttachField url={d.upload_url} value={null} onChange={(a) => a && onChange(value.concat([a]))} notify={notify} />}
+      </div>
+    </div>
+  );
+}
+function ClassPick({ d, value, onChange }) {
+  const opts = d.class_options || [];
+  const on = (v) => value.includes(v);
+  const flip = (v) => onChange(on(v) ? value.filter((x) => x !== v) : value.concat([v]));
+  if (!opts.length) return null;
+  return (
+    <div className="cm-f"><span>Only these classes <small style={{ fontWeight: 400 }}>(none picked = every class)</small></span>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '.3rem' }}>
+        {opts.map((c) => (
+          <React.Fragment key={c.value}>
+            <button type="button" className={'rs-chip' + (on(c.value) ? ' on' : '')} aria-pressed={on(c.value)} onClick={() => flip(c.value)}>{c.label}</button>
+            {!on(c.value) && (c.arms || []).map((a) => (
+              <button key={a.value} type="button" className={'rs-chip' + (on(a.value) ? ' on' : '')} aria-pressed={on(a.value)} onClick={() => flip(a.value)} style={{ opacity: 0.9 }}>{a.label}</button>))}
+          </React.Fragment>
+        ))}
+      </div>
+    </div>
+  );
+}
+function Preview({ d, f, pictures, files }) {
+  const [p, setP] = useState(null);
+  useEffect(() => {
+    let live = true;
+    const t = setTimeout(async () => {
+      const r = await submitJson(d.preview_url, { title: f.title, body: f.body });
+      if (live && r.ok) setP(r);
+    }, 350);
+    return () => { live = false; clearTimeout(t); };
+  }, [f.title, f.body]);
+  const opts = (d.reply_kinds || []).length && f.reply_kind ? ({ yesno: [['yes', 'Yes'], ['no', 'No']], attend: [['attend', "I'll attend"], ['maybe', 'Maybe'], ['no', "Can't attend"]] }[f.reply_kind] || []) : [];
+  return (
+    <div className="rs-card" style={{ padding: '1rem', margin: '.4rem 0 .8rem', border: '1px dashed rgba(127,127,127,.45)' }} aria-live="polite">
+      <small style={{ textTransform: 'uppercase', letterSpacing: '.06em', opacity: 0.7, fontWeight: 700 }}>How it will look</small>
+      {!p ? <p className="text-muted">…</p> : (
+        <>
+          <h3 style={{ margin: '.35rem 0' }}><MathHtml html={p.title_html || '<i>No title yet</i>'} /></h3>
+          <NoticeContent n={{ html: p.html, pictures, files, reply_options: opts.map(([value, label]) => ({ value, label })) }} replyUrl={null} />
+          {opts.length > 0 && <div className="ann-reply">{opts.map(([v, l]) => <button key={v} type="button" disabled>{l}</button>)}</div>}
+          <p className="text-muted" style={{ fontSize: '.8rem', margin: '.6rem 0 0' }}><i className="fas fa-bell" aria-hidden="true" /> Phone notification: <b>{p.title_plain}</b> — {p.plain}</p>
+        </>)}
+    </div>
+  );
+}
+function AnnForm({ d, notify, item, onDone, onCancel }) {
+  const blank = { title: '', body: '', category: 'Info', audience: 'All', starts_on: '', ends_on: '', is_pinned: false, needs_ack: false,
+    targets: [], jamb_only: false, post_at: '', reply_kind: '' };
+  const [f, setF] = useState(item ? { title: item.title, body: item.body, category: item.category, audience: item.audience,
+    starts_on: item.starts_iso || '', ends_on: item.ends_iso || '', is_pinned: item.is_pinned, needs_ack: item.needs_ack,
+    targets: item.targets || [], jamb_only: !!item.jamb_only, post_at: item.post_at_iso || '', reply_kind: item.reply_kind || '' } : blank);
+  const [pics, setPics] = useState(item ? (item.pictures || []) : []);
+  const [files, setFiles] = useState(item ? (item.files || []) : []);
+  const [busy, setBusy] = useState(false);
+  const [preview, setPreview] = useState(false);
+  const ta = useRef();
   const set = (k, v) => setF((s) => ({ ...s, [k]: v }));
+  const forStudents = ['All', 'Students', 'Parents'].includes(f.audience);
   const submit = async (e) => {
     e.preventDefault();
     if (!f.title.trim()) { notify('error', 'Give the notice a title.'); return; }
     setBusy(true);
     const r = await submitJson(item ? item.edit_url : d.add_url, { ...f, is_pinned: f.is_pinned ? 'on' : '', needs_ack: f.needs_ack ? 'on' : '',
-      attachment_id: att ? att.id || item && item.attachment_id || '' : '' });
+      jamb_only: forStudents && f.jamb_only ? 'on' : '', targets: forStudents ? f.targets.join(',') : '',
+      picture_ids: pics.map((p) => p.id).join(','), file_ids: files.map((x) => x.id).join(','), attachment_id: '' });
     setBusy(false);
     if (r.ok) { notify('success', r.message || 'Saved.'); onDone(); } else notify('error', r.error || 'Could not save.');
   };
   return (
     <form className="cm-sheet" onSubmit={submit}>
-      <Field label="Title"><input value={f.title} onChange={(e) => set('title', e.target.value)} placeholder="e.g. Third term exam timetable" autoFocus /></Field>
-      <Field label="Message"><textarea rows={4} value={f.body} onChange={(e) => set('body', e.target.value)} placeholder="What do people need to know?" /></Field>
+      <Field label="Title" hint={<>Maths works here too: <code>{'\\( x^2 \\)'}</code></>}><input value={f.title} onChange={(e) => set('title', e.target.value)} placeholder="e.g. Third term exam timetable" autoFocus /></Field>
+      <div className="cm-f"><span>Message</span>
+        <FmtBar taRef={ta} value={f.body} onChange={(v) => set('body', v)} />
+        <textarea ref={ta} rows={7} value={f.body} onChange={(e) => set('body', e.target.value)} placeholder="What do people need to know?" />
+        <small style={{ overflowWrap: 'anywhere' }}><code style={{ whiteSpace: 'normal' }}>{'**bold**  *italic*  ## heading  - list  [words](https://…)  \\( maths \\)  \\[ maths \\]  \\begin{tabular}'}</code></small>
+      </div>
+      <button type="button" className="rs-btn ghost sm" onClick={() => setPreview((x) => !x)} aria-expanded={preview}>
+        <i className={'fas ' + (preview ? 'fa-eye-slash' : 'fa-eye')} aria-hidden="true" /> {preview ? 'Hide preview' : 'Preview'}</button>
+      {preview && <Preview d={d} f={f} pictures={pics} files={files} />}
+      <Pictures d={d} value={pics} onChange={setPics} notify={notify} />
+      <FileListField d={d} value={files} onChange={setFiles} notify={notify} />
       <div className="cm-f"><span>Type</span>
         <Seg label="Type" value={f.category} onChange={(v) => set('category', v)} options={[
           { value: 'Info', icon: 'fa-circle-info', label: 'Info' }, { value: 'Important', icon: 'fa-circle-exclamation', label: 'Important' },
           { value: 'Event', icon: 'fa-calendar', label: 'Event' }]} /></div>
       <div className="cm-f"><span>Who sees it</span>
         <Chips label="Audience" value={f.audience} onChange={(v) => set('audience', v)} items={['All', 'Staff', 'Students', 'Parents'].map((x) => ({ value: x, label: x }))} /></div>
+      {forStudents && <ClassPick d={d} value={f.targets} onChange={(v) => set('targets', v)} />}
+      {forStudents && <div className="cm-sched"><span><b>Only JAMB students</b><small>Students who have JAMB subjects</small></span><Switch on={f.jamb_only} onChange={(v) => set('jamb_only', v)} label="Only JAMB students" /></div>}
+      <Field label="Post later (optional)" hint="Leave empty to post now. Notifications go out at this time."><input type="datetime-local" value={f.post_at} onChange={(e) => set('post_at', e.target.value)} /></Field>
       <div className="cm-row2">
         <Field label="Show from" grow><input type="date" value={f.starts_on} onChange={(e) => set('starts_on', e.target.value)} /></Field>
         <Field label="Until" grow><input type="date" value={f.ends_on} onChange={(e) => set('ends_on', e.target.value)} /></Field>
       </div>
+      <div className="cm-f"><span>Ask staff for a reply <small style={{ fontWeight: 400 }}>(students and parents only read notices)</small></span>
+        <Chips label="Ask staff for a reply" value={f.reply_kind} onChange={(v) => set('reply_kind', v)} items={(d.reply_kinds || [{ value: '', label: 'No reply needed' }]).map((k) => ({ value: k.value, label: k.label }))} /></div>
       <div className="cm-toggles">
         <div className="cm-sched"><span><b>Pin to the top</b><small>Stays above newer notices</small></span><Switch on={f.is_pinned} onChange={(v) => set('is_pinned', v)} label="Pin to the top" /></div>
         <div className="cm-sched"><span><b>Ask staff to acknowledge</b><small>See who has read it</small></span><Switch on={f.needs_ack} onChange={(v) => set('needs_ack', v)} label="Ask staff to acknowledge" /></div>
       </div>
-      <AttachField url={d.upload_url} value={att} onChange={setAtt} notify={notify} />
       <div className="cm-sheet-f">
         <button type="button" className="rs-btn ghost" onClick={onCancel}>Cancel</button>
-        <button className="rs-btn primary" disabled={busy}><i className="fas fa-bullhorn" aria-hidden="true" /> {item ? 'Save changes' : 'Post notice'}</button>
+        <button className="rs-btn primary" disabled={busy}><i className={'fas ' + (f.post_at ? 'fa-clock' : 'fa-bullhorn')} aria-hidden="true" /> {item ? 'Save changes' : (f.post_at ? 'Schedule notice' : 'Post notice')}</button>
       </div>
     </form>
+  );
+}
+function SeenReport({ a, onClose }) {
+  const [r, setR] = useState(null);
+  const [tab, setTab] = useState('not');
+  useEffect(() => {
+    let live = true;
+    fetch(a.report_url, { credentials: 'same-origin', headers: { Accept: 'application/json', 'X-Requested-With': 'fetch' } })
+      .then((x) => x.json()).then((j) => { if (live) setR(j); }).catch(() => live && setR({ ok: false }));
+    return () => { live = false; };
+  }, [a.report_url]);
+  const list = !r ? [] : tab === 'not' ? r.not_seen : tab === 'seen' ? r.seen_list : r.answers;
+  return (
+    <Sheet title="Seen by and replies" onClose={onClose}>
+      {!r ? <p className="text-muted">Loading…</p> : r.ok === false ? <p>Could not load.</p> : (
+        <div className="cm-sheet">
+          <p style={{ margin: '0 0 .6rem' }}><b>{r.seen}</b> of <b>{r.total}</b> students it is for have opened it.</p>
+          {r.tally && r.tally.length > 0 && <p style={{ margin: '0 0 .6rem' }}>{r.tally.map((t) => `${t.label}: ${t.count}`).join(' · ')}</p>}
+          <Seg label="Show" value={tab} onChange={setTab} options={[
+            { value: 'not', label: 'Not seen', count: r.not_seen.length }, { value: 'seen', label: 'Seen', count: r.seen_list.length },
+            ...(r.reply_kind ? [{ value: 'ans', label: 'Replies', count: r.answers.length }] : [])]} />
+          <ul style={{ listStyle: 'none', padding: 0, margin: '.6rem 0 0', maxHeight: '55vh', overflow: 'auto' }}>
+            {list.map((x, i) => (
+              <li key={i} style={{ display: 'flex', justifyContent: 'space-between', gap: '.6rem', padding: '.45rem 0', borderBottom: '1px solid rgba(127,127,127,.15)' }}>
+                <span><b>{x.name}</b>{x.class ? <small className="text-muted"> · {x.class}</small> : null}</span>
+                <small className="text-muted">{tab === 'ans' ? `${x.answer} · ${x.at}` : x.seen || ''}</small>
+              </li>))}
+            {!list.length && <li className="text-muted">Nobody here.</li>}
+          </ul>
+        </div>)}
+    </Sheet>
   );
 }
 function Announcements({ d, notify }) {
   const nav = useNav();
   const [cat, setCat] = useState('');
   const [editing, setEditing] = useState(null);   // null | 'new' | item
+  const [report, setReport] = useState(null);
   const items = (d.items || []).filter((a) => !cat || a.category === cat);
   const count = (c) => (d.items || []).filter((a) => a.category === c).length;
   const del = async (a) => {
@@ -732,21 +914,25 @@ function Announcements({ d, notify }) {
             <article key={a.id} className={'rs-card cm-ann ' + t + (a.is_active ? '' : ' off')}>
               <div className="cm-ann-h">
                 <span className={'cm-ch ' + t} aria-hidden="true"><i className={'fas ' + ic} /></span>
-                <div className="cm-ann-t"><h3>{a.title}{a.is_pinned && <i className="fas fa-thumbtack cm-pin" title="Pinned" aria-label="Pinned" />}</h3>
+                <div className="cm-ann-t"><h3><NoticeTitle n={a} />{a.is_pinned && <i className="fas fa-thumbtack cm-pin" title="Pinned" aria-label="Pinned" />}</h3>
                   <small>{a.created_at}{a.created_by ? ` · ${a.created_by}` : ''}{(a.starts_on || a.ends_on) ? ` · ${a.starts_on || '…'} – ${a.ends_on || '…'}` : ''}</small></div>
                 {(canWrite(d, 'announcements_delete') || canWrite(d, 'announcements_create')) && (
                   <Menu label="Options" items={[
                     a.edit_url && canWrite(d, 'announcements_create') && { icon: 'fa-pen', label: 'Edit', onClick: () => setEditing(a) },
+                    a.counts_students && { icon: 'fa-eye', label: 'Seen by and replies', onClick: () => setReport(a) },
                     canWrite(d, 'announcements_delete') && { icon: 'fa-trash', label: 'Delete', danger: true, onClick: () => del(a) },
                   ]} />)}
               </div>
-              {a.body && <p className="cm-ann-b">{a.body}</p>}
+              <div className="cm-ann-b"><NoticeContent n={a} replyUrl={a.reply_url} notify={notify} /></div>
               <div className="cm-ann-f">
                 <span className="cm-pill">{a.audience === 'All' ? 'Everyone' : a.audience}</span>
+                {a.target_label && <span className="cm-pill">{a.target_label}</span>}
                 <span className={'cm-pill ' + t}>{a.category}</span>
+                {!a.is_posted && <span className="cm-pill mid"><i className="fas fa-clock" aria-hidden="true" /> Posts {a.post_at}</span>}
                 {a.needs_ack && <span className="cm-pill good"><i className="fas fa-circle-check" aria-hidden="true" /> {plural(a.ack_count, 'acknowledgement')}</span>}
-                {!a.is_active && <span className="cm-pill">Not showing</span>}
-                <FileLink a={a.attachment} />
+                {a.counts_students && a.is_posted && <button type="button" className="cm-pill" onClick={() => setReport(a)} style={{ cursor: 'pointer', border: 0 }}><i className="fas fa-eye" aria-hidden="true" /> Seen by {a.seen_count}</button>}
+                {(a.reply_counts || []).map((rc) => <span key={rc.label} className="cm-pill">{rc.label}: {rc.count}</span>)}
+                {a.is_posted && !a.is_active && <span className="cm-pill">Not showing</span>}
               </div>
             </article>);
         })}</div>
@@ -760,6 +946,7 @@ function Announcements({ d, notify }) {
           <AnnForm d={d} notify={notify} item={editing === 'new' ? null : editing} onCancel={() => setEditing(null)}
                    onDone={() => { setEditing(null); nav.refresh(); }} />
         </Sheet>)}
+      {report && <SeenReport a={report} onClose={() => setReport(null)} />}
     </Page>
   );
 }

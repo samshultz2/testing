@@ -243,7 +243,9 @@ _ADDED_COLUMNS = {
     'parent_contacts': {'email': 'VARCHAR(120)'},
     'message_recipients': {'email': 'VARCHAR(120)', 'read_at': 'TIMESTAMP'},
     'message_templates': {'is_favorite': 'BOOLEAN'},
-    'announcements': {'needs_ack': 'BOOLEAN', 'attachment_id': 'INTEGER'},
+    'announcements': {'needs_ack': 'BOOLEAN', 'attachment_id': 'INTEGER', 'picture_ids': 'TEXT', 'file_ids': 'TEXT',
+                      'targets': 'TEXT', 'jamb_only': 'BOOLEAN', 'post_at': 'TIMESTAMP', 'notified_at': 'TIMESTAMP',
+                      'reply_kind': 'VARCHAR(12)'},
     'messages': {'attachment_id': 'INTEGER'},
     'notifications': {'origin_recipient_id': 'INTEGER'},
     'library_books': {
@@ -429,6 +431,7 @@ def ensure_tables(bind=None):
     existing tenant databases predate them."""
     from models import (db, FinanceTransaction, AdditionalCharge, InstallmentPlan,
                         RecipientGroup, AnnouncementAck, CommAttachment,
+                        AnnouncementSeen, AnnouncementReply,
                         Conversation, ConversationMember, ChatMessage,
                         BookReservation, ReadingListItem, StaffEvent,
                         StaffDocument, TrainingRecord, PerformanceReview,
@@ -450,6 +453,7 @@ def ensure_tables(bind=None):
     tables = [NECOResult.__table__, FinanceTransaction.__table__, AdditionalCharge.__table__,
               InstallmentPlan.__table__, RecipientGroup.__table__,
               AnnouncementAck.__table__, CommAttachment.__table__,
+              AnnouncementSeen.__table__, AnnouncementReply.__table__,
               Conversation.__table__, ConversationMember.__table__,
               ChatMessage.__table__, BookReservation.__table__,
               ReadingListItem.__table__, StaffEvent.__table__,

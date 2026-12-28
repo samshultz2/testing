@@ -1,0 +1,47 @@
+{% extends "cbt/portal_base.html" %}
+{% block title %}School notices{% endblock %}
+{% block head_extra %}<style>
+.pn-back{display:inline-flex;align-items:center;gap:.4rem;color:#475569;text-decoration:none;font-weight:600;margin:0 .1rem .8rem}
+.pn h1{margin:0 .1rem 1rem;font-size:1.45rem;font-family:'Space Grotesk',sans-serif;color:#0f172a}
+.pn-card{background:#fff;border-radius:18px;padding:1.05rem 1.15rem;box-shadow:0 6px 20px rgba(15,23,42,.08);margin-bottom:.9rem;color:#1e293b}
+.pn-card.Important{border-left:5px solid #ef4444}.pn-card.Event{border-left:5px solid #f59e0b}
+.pn-h{display:flex;gap:.6rem;align-items:flex-start}
+.pn-h h2{flex:1;margin:0;font-size:1.08rem;line-height:1.35}
+.pn-meta{color:#64748b;font-size:.8rem;margin:.2rem 0 .5rem}
+.pn-pill{font-size:.7rem;font-weight:800;text-transform:uppercase;border-radius:999px;padding:.18rem .55rem;background:#f1f5f9;color:#475569;white-space:nowrap}
+.pn-pill.new{background:#fee2e2;color:#b91c1c}
+.ann-body{line-height:1.6;overflow-wrap:anywhere}.ann-body p{margin:.35rem 0}
+.ann-body h3,.ann-body h4,.ann-body h5{margin:.7rem 0 .3rem}.ann-body ul,.ann-body ol{margin:.35rem 0;padding-left:1.4rem}
+.ann-body a{color:var(--px)}.ann-body td,.ann-body th{border:1px solid #cbd5e1;padding:.3rem .55rem}.ann-body table{border-collapse:collapse}
+.ann-body mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden}
+.pn-gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:.45rem;margin:.6rem 0}
+.pn-gal.one{grid-template-columns:1fr}.pn-gal a{display:block}
+.pn-gal img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px}.pn-gal.one img{aspect-ratio:auto;max-height:360px;object-fit:contain;background:#f8fafc}
+.pn-files{display:flex;flex-wrap:wrap;gap:.4rem;margin:.5rem 0}
+.pn-files a{display:inline-flex;gap:.4rem;align-items:center;padding:.3rem .7rem;border-radius:999px;border:1px solid #e2e8f0;font-size:.85rem;text-decoration:none;color:#334155}
+.pn-empty{text-align:center;padding:2rem 1rem;color:#64748b}
+</style>{% endblock %}
+{% block content %}
+<div class="pn">
+<a class="pn-back" href="{{ url_for('cbt_portal.home') }}"><i class="fas fa-arrow-left"></i> Back</a>
+<h1>School notices</h1>
+{% for n in notices %}
+<article class="pn-card {{ n.category }}" id="n{{ n.id }}">
+  <div class="pn-h">
+    <h2>{{ n.title_html|safe }}</h2>
+    {% if n.pinned %}<span class="pn-pill"><i class="fas fa-thumbtack"></i> Pinned</span>{% endif %}
+    {% if not n.seen %}<span class="pn-pill new">New</span>{% endif %}
+  </div>
+  <div class="pn-meta">{{ n.when }}{% if n.category != 'Info' %} · {{ n.category }}{% endif %}</div>
+  {{ n.html|safe }}
+  {% if n.pictures %}<div class="pn-gal{% if n.pictures|length == 1 %} one{% endif %}">
+    {% for p in n.pictures %}<a href="{{ p.url }}" target="_blank" rel="noopener"><img src="{{ p.url }}" alt="{{ p.name }}" loading="lazy"></a>{% endfor %}
+  </div>{% endif %}
+  {% if n.files %}<div class="pn-files">{% for f in n.files %}<a href="{{ f.url }}"><i class="fas fa-paperclip"></i> {{ f.name }} <small>· {{ f.size }}</small></a>{% endfor %}</div>{% endif %}
+</article>
+{% else %}
+<div class="pn-card pn-empty"><i class="fas fa-bullhorn" style="font-size:1.6rem"></i><p>No notices right now.</p></div>
+{% endfor %}
+</div>
+<script src="{{ url_for('static', filename='js/mathjax-setup.js') }}"></script>
+{% endblock %}

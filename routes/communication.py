@@ -157,6 +157,7 @@ def dashboard():
 @comms_bp.route('/announcements')
 @login_required
 def announcements():
+    from utils import announcements as N
     items = Announcement.query.order_by(Announcement.is_pinned.desc(),
                                         Announcement.created_at.desc()).all()
     # Acknowledgement counts (only meaningful for needs_ack announcements).
@@ -168,24 +169,41 @@ def announcements():
                                            func.count(AnnouncementAck.id))
                           .filter(AnnouncementAck.announcement_id.in_(ack_ids))
                           .group_by(AnnouncementAck.announcement_id).all())
+    counts = N.counts(items)
+    from flask import session as _s
+    mine = N.my_replies([a.id for a in items if a.reply_kind], 'staff', user_id=_s.get('user_id'))
+    out = []
+    for a in items:
+        row = {'id': a.id, 'title': a.title, 'body': a.body or '',
+               'category': a.category or 'Info', 'audience': a.audience or 'All',
+               'is_pinned': bool(a.is_pinned), 'is_active': bool(a.is_active),
+               'needs_ack': bool(a.needs_ack), 'ack_count': ack_counts.get(a.id, 0),
+               'attachment': _attachment_dict(a.attachment_id),
+               'created_at': a.created_at.strftime('%d %b %Y') if a.created_at else '',
+               'created_by': a.created_by or '',
+               'starts_on': a.starts_on.strftime('%d %b') if a.starts_on else '',
+               'ends_on': a.ends_on.strftime('%d %b') if a.ends_on else '',
+               'starts_iso': a.starts_on.isoformat() if a.starts_on else '',
+               'ends_iso': a.ends_on.isoformat() if a.ends_on else '',
+               'attachment_id': a.attachment_id or '',
+               'edit_url': url_for('comms.edit_announcement', ann_id=a.id),
+               'delete_url': url_for('comms.delete_announcement', ann_id=a.id),
+               'report_url': url_for('comms.announcement_report', ann_id=a.id),
+               'reply_url': url_for('comms.announcement_reply', ann_id=a.id)}
+        pub = N.public(a, mine=mine, replies=True)
+        row.update({k: pub[k] for k in ('title_html', 'html', 'plain', 'pictures', 'files', 'reply_kind',
+                                        'reply_options', 'my_reply')})
+        row.update(N.staff_extra(a, counts.get(a.id)))
+        out.append(row)
     return _render({
         'page': 'announcements', 'nav': _nav_urls(),
-        'items': [{'id': a.id, 'title': a.title, 'body': a.body or '',
-                   'category': a.category or 'Info', 'audience': a.audience or 'All',
-                   'is_pinned': bool(a.is_pinned), 'is_active': bool(a.is_active),
-                   'needs_ack': bool(a.needs_ack), 'ack_count': ack_counts.get(a.id, 0),
-                   'attachment': _attachment_dict(a.attachment_id),
-                   'created_at': a.created_at.strftime('%d %b %Y') if a.created_at else '',
-                   'created_by': a.created_by or '',
-                   'starts_on': a.starts_on.strftime('%d %b') if a.starts_on else '',
-                   'ends_on': a.ends_on.strftime('%d %b') if a.ends_on else '',
-                   'starts_iso': a.starts_on.isoformat() if a.starts_on else '',
-                   'ends_iso': a.ends_on.isoformat() if a.ends_on else '',
-                   'attachment_id': a.attachment_id or '',
-                   'edit_url': url_for('comms.edit_announcement', ann_id=a.id),
-                   'delete_url': url_for('comms.delete_announcement', ann_id=a.id)} for a in items],
+        'items': out,
         'add_url': url_for('comms.add_announcement'),
         'upload_url': url_for('comms.upload_attachment'),
+        'preview_url': url_for('comms.preview_announcement'),
+        'class_options': N.class_options(),
+        'reply_kinds': [{'value': v, 'label': l} for v, l in N.REPLY_KINDS],
+        'max_pictures': N.MAX_PICTURES, 'max_files': N.MAX_FILES,
     })
 
 
@@ -208,9 +226,70 @@ def ack_announcement(ann_id):
     return _ok('Acknowledged.', url_for('main.dashboard'))
 
 
+@comms_bp.route('/announcements/<int:ann_id>/reply', methods=['POST'])
+@login_required
+def announcement_reply(ann_id):
+    """A staff member answers a notice that asks for a reply."""
+    from flask import session as _s
+    from utils import announcements as N
+    a = db.get_or_404(Announcement, ann_id)
+    try:
+        N.reply(a, (request.form.get('answer') or '').strip(), 'staff', user_id=_s.get('user_id'))
+    except ValueError as e:
+        return _err(str(e), url_for('comms.announcements'))
+    return _ok('Answer saved.', url_for('comms.announcements'))
+
+
+@comms_bp.route('/announcements/<int:ann_id>/report')
+@login_required
+def announcement_report(ann_id):
+    """Who has seen a notice (students it is for) and every reply."""
+    from utils import announcements as N
+    a = db.get_or_404(Announcement, ann_id)
+    return jsonify({'ok': True, 'title': N.plain(a.title), 'reply_kind': a.reply_kind or '', **N.report(a)})
+
+
+@comms_bp.route('/announcements/preview', methods=['POST'])
+@login_required
+def preview_announcement():
+    """The title and body as they will look (maths is drawn on the page)."""
+    from utils import announcements as N
+    title = strip_tags(request.form.get('title')) or ''
+    body = _clean_body(request.form.get('body'))
+    return jsonify({'ok': True, 'title_html': str(N.title_html(title)), 'html': str(N.body_html(body)),
+                    'plain': N.plain(body, 200), 'title_plain': N.plain(title)})
+
+
+@comms_bp.route('/f/<token>')
+def notice_file(token):
+    """A notice's picture or file by its signed link (phones' web views can't
+    send a sign-in). The link only names the file and expires."""
+    from flask import send_file
+    from utils import announcements as N, comm_attachments as CA
+    from models import CommAttachment
+    att_id = N.read_token(token)
+    att = db.session.get(CommAttachment, att_id) if att_id else None
+    path = CA.fs_path(att) if att else None
+    if not path:
+        return ('Not found.', 404)
+    resp = send_file(path, as_attachment=bool(request.args.get('dl')) or not N.is_picture(att),
+                     download_name=att.original_name,
+                     mimetype=att.content_type or 'application/octet-stream', max_age=86400)
+    resp.headers['X-Content-Type-Options'] = 'nosniff'
+    resp.headers['Content-Security-Policy'] = "default-src 'none'; img-src 'self'; style-src 'unsafe-inline'"
+    return resp
+
+
+def _clean_body(v):
+    """The body as typed, minus any HTML tags (kept as plain text marks)."""
+    v = (v or '').replace('\r\n', '\n')
+    return strip_tags(v) if '<' in v else v.strip()
+
+
 def _read_announcement(a):
+    from utils import announcements as N
     a.title = strip_tags(request.form.get('title'))
-    a.body = strip_tags(request.form.get('body')) or None
+    a.body = _clean_body(request.form.get('body')) or None
     a.audience = request.form.get('audience') or 'All'
     a.category = request.form.get('category') or 'Info'
     a.is_pinned = bool(request.form.get('is_pinned'))
@@ -220,6 +299,22 @@ def _read_announcement(a):
     att_id = request.form.get('attachment_id', type=int)
     if att_id is not None:               # empty = clear, a value = set
         a.attachment_id = att_id or None
+    elif 'attachment_id' in request.form:
+        a.attachment_id = None
+    if 'picture_ids' in request.form:
+        a.picture_ids = N.dump_ids((request.form.get('picture_ids') or '').split(','), N.MAX_PICTURES)
+    if 'file_ids' in request.form:
+        a.file_ids = N.dump_ids((request.form.get('file_ids') or '').split(','), N.MAX_FILES)
+    if 'targets' in request.form:
+        a.targets = N.clean_targets((request.form.get('targets') or '').split(','))
+    if a.audience not in ('All', 'Students', 'Parents'):
+        a.targets, a.jamb_only = None, False
+    else:
+        a.jamb_only = bool(request.form.get('jamb_only'))
+    if 'post_at' in request.form:
+        a.post_at = _datetime(request.form.get('post_at'))
+    kind = (request.form.get('reply_kind') or '').strip()
+    a.reply_kind = kind if kind in N.REPLY_OPTIONS else None
 
 
 def _date(v):
@@ -229,6 +324,16 @@ def _date(v):
         return None
 
 
+def _datetime(v):
+    v = (v or '').strip().replace(' ', 'T')
+    for f in ('%Y-%m-%dT%H:%M', '%Y-%m-%dT%H:%M:%S'):
+        try:
+            return datetime.strptime(v[:19] if f.endswith('%S') else v[:16], f)
+        except ValueError:
+            continue
+    return None
+
+
 @comms_bp.route('/announcements/add', methods=['POST'])
 @login_required
 def add_announcement():
@@ -236,8 +341,14 @@ def add_announcement():
         return _err('Title is required.', url_for('comms.announcements'))
     a = Announcement(created_by=_current_user())
     _read_announcement(a)
+    later = not a.is_posted
+    if not later:
+        a.notified_at = timeutil.now()
     db.session.add(a)
     db.session.commit()
+    if later:
+        return _ok('Notice saved. It posts on %s.' % a.post_at.strftime('%d %b at %H:%M'),
+                   url_for('comms.announcements'))
     _tell_staff(a)
     if (a.audience or 'All') in ('All', 'Students'):
         try:
@@ -253,26 +364,23 @@ def _tell_staff(a):
     """A notice for everyone or for staff rings each staff member's bell (and
     so reaches their phone), except the person who posted it. Students' phones
     get notices through the student app's own news."""
-    if (a.audience or 'All') not in ('All', 'Staff') or not a.is_active:
-        return
-    try:
-        from flask import session
-        from models import User
-        from utils.notify import notify
-        me = session.get('user_id')
-        ids = [u.id for u in User.query.filter(User.is_active.is_(True)).all() if u.id != me]
-        for uid in ids[:500]:
-            notify('📢 ' + (a.title or 'New notice'), (a.body or '')[:200],
-                   '/communication/announcements', user_id=uid, category='announcement')
-    except Exception:
-        db.session.rollback()
+    from flask import session
+    from utils.announcements import notify_staff
+    notify_staff(a, skip_user_id=session.get('user_id'))
 
 
 @comms_bp.route('/announcements/<int:ann_id>/edit', methods=['POST'])
 @login_required
 def edit_announcement(ann_id):
     a = db.get_or_404(Announcement, ann_id)
+    was_waiting = not a.is_posted
     _read_announcement(a)
+    if a.post_at and a.post_at > timeutil.now():
+        a.notified_at = None                 # moved later: notify when it posts
+    elif was_waiting and not a.notified_at:
+        a.notified_at = timeutil.now()       # posting it now
+        db.session.commit()
+        _tell_staff(a)
     db.session.commit()
     return _ok('Announcement updated.', url_for('comms.announcements'))
 
@@ -282,7 +390,10 @@ def edit_announcement(ann_id):
 def delete_announcement(ann_id):
     a = db.get_or_404(Announcement, ann_id)
     from utils.audit import log_action
+    from models import AnnouncementSeen, AnnouncementReply
     log_action('communication.announcement_delete', target=a)
+    AnnouncementSeen.query.filter_by(announcement_id=a.id).delete()
+    AnnouncementReply.query.filter_by(announcement_id=a.id).delete()
     db.session.delete(a)
     db.session.commit()
     return _ok('Announcement deleted.', url_for('comms.announcements'))
@@ -602,13 +713,18 @@ def upload_attachment():
     form to reference by id."""
     from utils import comm_attachments as CA
     try:
-        att = CA.save(request.files.get('file'), created_by=_current_user())
+        if request.form.get('kind') == 'picture':
+            att = CA.save_picture(request.files.get('file'), created_by=_current_user())
+        else:
+            att = CA.save(request.files.get('file'), created_by=_current_user())
     except ValueError as e:
         return _err(str(e), url_for('comms.compose'))
     from utils.audit import log_action
     log_action('communication.attachment_upload', target=att, detail=att.original_name)
-    return jsonify({'ok': True, 'attachment': CA.as_dict(
-        att, download_url=url_for('comms.download_attachment', att_id=att.id))})
+    from utils.announcements import file_url
+    d = CA.as_dict(att, download_url=url_for('comms.download_attachment', att_id=att.id))
+    d['view_url'] = file_url(att.id)
+    return jsonify({'ok': True, 'attachment': d})
 
 
 @comms_bp.route('/attachments/<int:att_id>')

@@ -304,6 +304,12 @@ def dashboard_payload():
         Student.created_at.desc()).limit(5).all()
     recent_activity = _dash_recent_activity()
     announcements = _dash_announcements()
+    _ann_mine = {}
+    try:
+        from utils.announcements import my_replies
+        _ann_mine = my_replies([a.id for a in announcements if a.reply_kind], 'staff', user_id=session.get('user_id'))
+    except Exception:
+        db.session.rollback()
     # Which of these the viewer has already acknowledged (for needs_ack notices).
     _acked_ann_ids = set()
     _ann_ack_ids = [a.id for a in announcements if a.needs_ack]
@@ -338,10 +344,11 @@ def dashboard_payload():
         widget_catalog=[{'key': k, 'label': label, 'group': cat,
                          'permitted': k in permitted_set, 'enabled': k in enabled_set}
                         for k, label, cat, _ in DASHBOARD_WIDGETS],
-        announcements=[{'id': a.id, 'title': a.title, 'body': a.body, 'category': a.category,
+        announcements=[{**_ann_public(a, _ann_mine), 'title': a.title, 'body': a.body, 'category': a.category,
                         'is_pinned': bool(a.is_pinned), 'needs_ack': bool(a.needs_ack),
                         'acked': a.id in _acked_ann_ids,
                         'ack_url': url_for('comms.ack_announcement', ann_id=a.id),
+                        'reply_url': url_for('comms.announcement_reply', ann_id=a.id),
                         'attachment': _ann_attachment(a.attachment_id)}
                        for a in announcements],
         recent_students=[_ser_student_brief(s) for s in recent_students],
@@ -1691,6 +1698,15 @@ def _ann_attachment(att_id):
         return None
     return {'name': att.original_name, 'size': att.human_size,
             'url': url_for('comms.download_attachment', att_id=att.id)}
+
+
+def _ann_public(a, mine):
+    """Drawn text, pictures, files and reply buttons for a dashboard notice."""
+    try:
+        from utils.announcements import public
+        return public(a, mine=mine, replies=True)
+    except Exception:
+        return {}
 
 
 def _dash_announcements():

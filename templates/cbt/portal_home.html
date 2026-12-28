@@ -96,6 +96,13 @@
 <div class="portal-card ph-empty"><i class="fas fa-mug-hot"></i><h3>No tests today</h3><p class="p-muted">There are no published tests for your class today. Check back on your exam day.</p></div>
 {% endif %}
 
+{% if notice_count %}
+<a href="{{ url_for('cbt_portal.notices') }}" class="ph-mock">
+    <span class="ph-ic" style="background:#f59e0b"><i class="fas fa-bullhorn"></i></span>
+    <span style="flex:1"><strong>School notices{% if new_notices %} <span style="background:#ef4444;color:#fff;border-radius:999px;padding:0 .5rem;font-size:.78rem">{{ new_notices }} new</span>{% endif %}</strong><div class="p-muted" style="font-size:.85rem">{{ notice_count }} notice{{ '' if notice_count == 1 else 's' }} from your school.</div></span>
+    <i class="fas fa-chevron-right p-muted"></i>
+</a>
+{% endif %}
 <a href="{{ url_for('mock_jamb_portal.study_home') }}" class="ph-mock ph-study">
     <span class="ph-ic"><i class="fas fa-book-open-reader"></i></span>
     <span style="flex:1"><strong>Study past questions</strong><div class="p-muted" style="font-size:.85rem">Your daily mix, plus practice by subject, year and topic — instant answers, timed quizzes, your weak topics.</div></span>

@@ -2344,8 +2344,32 @@ def home():
         att = CBTAttempt.query.filter_by(exam_id=e.id, student_id=student.id).first()
         state, msg = e.access_state()
         rows.append({'exam': e, 'attempt': att, 'state': state, 'msg': msg})
+    try:
+        from utils import announcements as N
+        _ns = N.for_student(student, 20)
+        _seen = N.seen_ids(student.id, [a.id for a in _ns])
+        new_notices = len([a for a in _ns if a.id not in _seen])
+        notice_count = len(_ns)
+    except Exception:
+        db.session.rollback()
+        new_notices = notice_count = 0
     return render_template('cbt/portal_home.html', student=student, rows=rows,
-                           has_class=bool(class_id))
+                           has_class=bool(class_id), new_notices=new_notices, notice_count=notice_count)
+
+
+@cbt_portal_bp.route('/notices')
+@cbt_login_required
+def notices():
+    """School notices for this student (their class, posted, not ended).
+    Opening the page counts as seeing them."""
+    from utils import announcements as N
+    student = _current_student()
+    if not student:
+        return redirect(url_for('cbt_portal.login'))
+    rows = N.for_student(student, 50)
+    N.mark_seen(student.id, [a.id for a in rows])
+    return render_template('cbt/portal_notices.html', student=student,
+                           notices=[N.public(a) for a in rows])
 
 
 def _student_can_access(student, exam):

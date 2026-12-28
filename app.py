@@ -121,6 +121,12 @@ def _tick_one(app):
             run_staff_alerts(app)
         except Exception:
             app.logger.exception('staff alerts failed')
+        # Notices with a posting time: notify staff when it comes.
+        try:
+            from utils.announcements import run_due
+            run_due(app)
+        except Exception:
+            app.logger.exception('scheduled notices failed')
         # School news to the student app (results out, new tests, notices...).
         try:
             from utils.app_push import run_student_push

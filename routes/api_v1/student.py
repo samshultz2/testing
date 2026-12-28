@@ -90,20 +90,20 @@ def _report_json(report):
     }
 
 
-def _notices(limit=20):
-    from models import Announcement
-    rows = (Announcement.query.filter(Announcement.audience.in_(['All', 'Students']))
-            .order_by(Announcement.is_pinned.desc(), Announcement.created_at.desc())
-            .limit(limit * 2).all())
+def _notices(limit=20, st=None):
+    """The notices this student sees now (their class, posted, not ended).
+    ``title``/``body`` stay plain text for older app versions; the app now
+    draws ``title_html``/``html`` (maths, formatting) and the pictures."""
+    from utils import announcements as N
+    st = st or g.api_student
+    rows = N.for_student(st, limit)
+    ids = [a.id for a in rows]
+    seen = N.seen_ids(st.id, ids)
     out = []
     for a in rows:
-        if not a.is_active:
-            continue
-        out.append({'id': a.id, 'title': a.title, 'body': a.body or '', 'category': a.category or 'Info',
-                    'pinned': bool(a.is_pinned),
-                    'date': a.created_at.strftime('%Y-%m-%d') if a.created_at else ''})
-        if len(out) >= limit:
-            break
+        d = N.public(a, seen=seen)
+        d['title'], d['body'] = d['title_plain'], d['plain']
+        out.append(d)
     return out
 
 
@@ -153,7 +153,7 @@ def home():
         today = tt['days'][wd]
     return jsonify(student=student_payload(st), school=school_payload(),
                    term=_term_dict(term) if term else None,
-                   notices=_notices(5), today=today, now=_right_now(st), admission=_admission_card(st))
+                   notices=_notices(5, st), today=today, now=_right_now(st), admission=_admission_card(st))
 
 
 def _admission_card(st):
@@ -234,6 +234,17 @@ def _right_now(st):
 @student_required
 def notices():
     return jsonify(notices=_notices(50))
+
+
+@api_v1_bp.route('/notices/seen', methods=['POST'])
+@student_required
+def notices_seen():
+    """The student opened these notices (the Notices screen)."""
+    from utils import announcements as N
+    st = g.api_student
+    allowed = {a.id for a in N.for_student(st, 100)}
+    want = [i for i in (body().get('ids') or []) if isinstance(i, int) and i in allowed]
+    return jsonify(ok=True, marked=N.mark_seen(st.id, want))
 
 
 @api_v1_bp.route('/timetable')

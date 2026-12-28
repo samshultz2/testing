@@ -224,10 +224,8 @@ def home():
         week_ids = [w.id for w in Week.query.filter_by(term_id=term_id).all()]
         attendance = _attendance_pct(student.id, term_id, week_ids)
 
-    announcements = [a for a in Announcement.query.filter(
-        Announcement.audience.in_(['All', 'Parents'])).order_by(
-        Announcement.is_pinned.desc(), Announcement.created_at.desc()).limit(10).all()
-        if a.is_active][:5]
+    from utils import announcements as N
+    announcements = N.for_student(student, 10, who='Parents')
 
     auth = db.session.get(Student, session.get(AUTHKEY)) or student
     siblings = _siblings(auth)
@@ -250,8 +248,7 @@ def home():
                    'logo_url': logo_url() or ''},
         'aspiration': _parent_aspiration(student),
         'study': _study_week(student),
-        'announcements': [{'title': a.title, 'body': a.body, 'is_pinned': bool(a.is_pinned)}
-                          for a in announcements],
+        'announcements': [{**N.public(a), 'is_pinned': bool(a.is_pinned)} for a in announcements],
         'siblings': [{'id': s.id, 'full_name': s.full_name,
                       'switch_url': url_for('parent.switch_child', student_id=s.id),
                       'is_current': s.id == student.id} for s in siblings],

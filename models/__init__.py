@@ -25,7 +25,7 @@ from .models import (
 from .models_contributions import ContributionSettings, ContributionPayment, ContributionExpense
 from .models_finance import (FeeItem, FeeStructure, FeePayment, FeePaymentItem, FeeDiscount,
                              ExpenseCategory, Expense, FinanceTransaction, AdditionalCharge, InstallmentPlan)
-from .models_comms import MessageTemplate, Message, MessageRecipient, Announcement, Notification, RecipientGroup, AnnouncementAck, CommAttachment, NotificationPreference, PushSubscription
+from .models_comms import MessageTemplate, Message, MessageRecipient, Announcement, Notification, RecipientGroup, AnnouncementAck, AnnouncementSeen, AnnouncementReply, CommAttachment, NotificationPreference, PushSubscription
 from .models_school_exams import SchoolExamConfig, SchoolExamResult, SchoolExamCandidate
 from .models_insights import AtRiskSnapshot, ExamYearSnapshot  # noqa: E402
 from .models_university import (University, Course, UniversityCourse, StudentScholarship, effective_cutoff,
@@ -104,7 +104,7 @@ __all__ = [
     'ContributionSettings', 'ContributionPayment', 'ContributionExpense',
     'FeeItem', 'FeeStructure', 'FeePayment', 'FeePaymentItem', 'FeeDiscount',
     'ExpenseCategory', 'Expense', 'FinanceTransaction', 'AdditionalCharge', 'InstallmentPlan',
-    'MessageTemplate', 'Message', 'MessageRecipient', 'Announcement', 'Notification', 'RecipientGroup', 'AnnouncementAck', 'CommAttachment',
+    'MessageTemplate', 'Message', 'MessageRecipient', 'Announcement', 'Notification', 'RecipientGroup', 'AnnouncementAck', 'AnnouncementSeen', 'AnnouncementReply', 'CommAttachment',
     'Conversation', 'ConversationMember', 'ChatMessage',
     'Department', 'StaffMember', 'StaffEvent', 'LeaveRecord', 'PayrollRun', 'Payslip',
     'SalaryHistory', 'StaffAttendance', 'PayrollDeductionType', 'PayslipDeduction',

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { csrfToken } from '../lib/api';
 import { NavCtx, useSection } from '../lib/section';
 import { ErrorBoundary } from '../components/ui';
+import NoticeContent, { NoticeTitle } from '../components/Notice';
 
 const money = (n) => '₦' + Math.round(Number(n) || 0).toLocaleString();
 const initials = (name) => (name || '?').split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
@@ -153,7 +154,7 @@ function Home({ d, setTab }) {
           <h2><i aria-hidden="true" className="fas fa-bullhorn" /> From the school</h2>
           <ul className="pp-ann">
             {d.announcements.slice(0, 3).map((a, i) => (
-              <li key={i}>{a.is_pinned && <span className="pp-pin">Pinned</span>}<b>{a.title}</b><p>{a.body}</p></li>
+              <li key={a.id || i}>{a.is_pinned && <span className="pp-pin">Pinned</span>}<b><NoticeTitle n={a} /></b><NoticeContent n={a} /></li>
             ))}
           </ul>
           {d.announcements.length > 3 && <button type="button" className="pp-link" onClick={() => setTab('more')}>See all {d.announcements.length}</button>}
@@ -281,7 +282,7 @@ function More({ d }) {
       {d.announcements.length > 0 && (
         <section className="pp-card">
           <h2><i aria-hidden="true" className="fas fa-bullhorn" /> Announcements</h2>
-          <ul className="pp-ann">{d.announcements.map((x, i) => <li key={i}>{x.is_pinned && <span className="pp-pin">Pinned</span>}<b>{x.title}</b><p>{x.body}</p></li>)}</ul>
+          <ul className="pp-ann">{d.announcements.map((x, i) => <li key={x.id || i}>{x.is_pinned && <span className="pp-pin">Pinned</span>}<b><NoticeTitle n={x} /></b><NoticeContent n={x} /></li>)}</ul>
         </section>
       )}
     </>

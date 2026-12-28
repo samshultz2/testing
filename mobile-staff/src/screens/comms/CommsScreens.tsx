@@ -1,15 +1,17 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Alert, KeyboardAvoidingView, Linking, Platform, Pressable, ScrollView, TextInput, View } from 'react-native';
+import { Alert, Image, KeyboardAvoidingView, Linking, Platform, Pressable, ScrollView, TextInput, View } from 'react-native';
+import * as ImagePicker from 'expo-image-picker';
+import { cameraAllowed } from '../../camera';
 import { afterTouch } from '../../touch';
 import * as DocumentPicker from 'expo-document-picker';
 import * as Clipboard from 'expo-clipboard';
 import { useFocusEffect } from '@react-navigation/native';
-import { api } from '../../api';
+import { api, getBaseUrl } from '../../api';
 import { act, download, openUrl, upload, useSite, withQuery } from '../../site';
 import { ActionMenu, Badge, Banner, Blank, Check, Head, PageView, SaveBar, Search, Seg, Select, Sheet, Tiles, useNotice, LIST_CARD } from '../../kit';
 import { Avatar, Button, C, F, Field, Icon, IconName, Pill, s, Text } from '../../ui';
 import { HBars, Panel, StackBar } from '../results/charts';
-import { AudienceChips, LIFT, NoticeCard } from './NoticeCard';
+import { AudienceChips, LIFT, NoticeBody, NoticeCard, NoticeFiles } from './NoticeCard';
 import { tbg, tfg, tbd } from '../../theme';
 import { useLeaveGuard } from '../../leaveGuard';
 
@@ -508,6 +510,57 @@ export function CommsComposeScreen({ navigation, route }: any) {
 const CATS = ['Info', 'Urgent', 'Event', 'Academic', 'Holiday'];
 const AUDS = ['All', 'Staff', 'Parents', 'Students'];
 
+const FMT: [string, IconName, string, string, string][] = [
+  ['Bold', 'text', '**', '**', 'bold words'],
+  ['Heading', 'reorder-four-outline', '\n## ', '\n', 'Heading'],
+  ['List', 'list', '\n- ', '', 'item'],
+  ['Numbers', 'list-circle-outline', '\n1. ', '', 'item'],
+  ['Link', 'link', '[', '](https://)', 'words'],
+  ['Maths', 'calculator-outline', '\\( ', ' \\)', 'x^2 + 1'],
+  ['Table', 'grid-outline', '\n\\begin{tabular}{|l|l|}\n\\hline\n', '\n\\hline\n\\end{tabular}\n', 'Day & Time \\\\\n\\hline\nMonday & 8:00'],
+];
+
+async function pickPicture(kind: 'camera' | 'library') {
+  if (kind === 'camera') { if (!(await cameraAllowed('photograph it'))) return null; } else {
+    const perm = await ImagePicker.requestMediaLibraryPermissionsAsync();
+    if (!perm.granted) { Alert.alert('Photos', 'Allow access to your photos to choose one.'); return null; }
+  }
+  const r = kind === 'camera'
+    ? await ImagePicker.launchCameraAsync({ mediaTypes: ['images'], quality: 0.8 })
+    : await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['images'], quality: 0.8 });
+  if (r.canceled || !r.assets?.[0]) return null;
+  const x: any = r.assets[0];
+  const res: any = await upload('/communication/attachments', { uri: x.uri, name: x.fileName || 'picture.jpg', mimeType: x.mimeType || 'image/jpeg', file: x.file }, { kind: 'picture' }, 'file');
+  if (!res.ok) { Alert.alert('Not added', res.error || 'That picture could not be added.'); return null; }
+  return { id: res.attachment.id, name: res.attachment.name, url: res.attachment.view_url };
+}
+
+function SeenSheet({ a, onClose }: { a: any; onClose: () => void }) {
+  const [r, setR] = useState<any>(null);
+  const [tab, setTab] = useState('not');
+  useEffect(() => { if (a) { setR(null); api.site(a.report_url).then(setR).catch(() => setR({ ok: false })); } }, [a]);
+  const list = !r || r.ok === false ? [] : tab === 'not' ? r.not_seen : tab === 'seen' ? r.seen_list : r.answers;
+  return (
+    <Sheet open={!!a} title="Seen by and replies" onClose={onClose}>
+      {!r ? <Text style={{ color: C.muted }}>Loading…</Text> : r.ok === false ? <Text>Could not load.</Text> : (
+        <>
+          <Text style={{ color: C.ink, marginBottom: 6 }}><Text style={{ fontFamily: F.bold }}>{r.seen}</Text> of <Text style={{ fontFamily: F.bold }}>{r.total}</Text> students it is for have opened it.</Text>
+          {r.tally?.length ? <Text style={{ color: C.muted, marginBottom: 8 }}>{r.tally.map((t: any) => `${t.label}: ${t.count}`).join(' · ')}</Text> : null}
+          <Seg value={tab} onChange={setTab} options={[{ value: 'not', label: 'Not seen', count: r.not_seen.length }, { value: 'seen', label: 'Seen', count: r.seen_list.length },
+            ...(r.reply_kind ? [{ value: 'ans', label: 'Replies', count: r.answers.length }] : [])]} />
+          {list.map((x: any, i: number) => (
+            <View key={i} style={{ flexDirection: 'row', paddingVertical: 9, borderBottomWidth: 1, borderBottomColor: C.line }}>
+              <Text style={{ flex: 1, color: C.ink }}><Text style={{ fontFamily: F.semi }}>{x.name}</Text>{x.class ? <Text style={{ color: C.muted }}> · {x.class}</Text> : null}</Text>
+              <Text style={{ color: C.muted, fontSize: 12.5 }}>{tab === 'ans' ? `${x.answer} · ${x.at}` : x.seen || ''}</Text>
+            </View>
+          ))}
+          {!list.length ? <Text style={{ color: C.muted, marginTop: 10 }}>Nobody here.</Text> : null}
+        </>
+      )}
+    </Sheet>
+  );
+}
+
 export function AnnouncementsScreen({ route }: any) {
   const p = useSite(route.params?.url || '/communication/announcements');
   const { notify, banner } = useNotice();
@@ -515,35 +568,64 @@ export function AnnouncementsScreen({ route }: any) {
   const [busy, setBusy] = useState(false);
   const [q, setQ] = useState('');
   const [aud, setAud] = useState('');
+  const [seen, setSeen] = useState<any>(null);
+  const [prev, setPrev] = useState<any>(null);
+  const [sel, setSel] = useState({ start: 0, end: 0 });
   const write = !p.data?.perms?.read_only;
+  const forStudents = (x: any) => ['All', 'Students', 'Parents'].includes(x?.audience);
   const save = async () => {
     if (!edit.title.trim()) return notify('error', 'Give it a title.');
     setBusy(true);
     const r = await act(edit.id ? edit.edit_url : p.data.add_url, {
       title: edit.title, body: edit.body, audience: edit.audience, category: edit.category, is_pinned: edit.is_pinned ? 1 : '', needs_ack: edit.needs_ack ? 1 : '',
-      starts_on: edit.starts_iso, ends_on: edit.ends_iso, attachment_id: edit.attachment ? edit.attachment.id : '' });
+      starts_on: edit.starts_iso, ends_on: edit.ends_iso, attachment_id: '',
+      picture_ids: (edit.pictures || []).map((x: any) => x.id).join(','), file_ids: (edit.files || []).map((x: any) => x.id).join(','),
+      targets: forStudents(edit) ? (edit.targets || []).join(',') : '', jamb_only: forStudents(edit) && edit.jamb_only ? 1 : '',
+      post_at: (edit.post_at_iso || '').trim().replace(' ', 'T'), reply_kind: edit.reply_kind || '' });
     setBusy(false);
     if (!r.ok) return notify('error', r.error || 'Not saved.');
-    setEdit(null); notify('success', r.message || 'Saved.'); p.refresh();
+    setEdit(null); setPrev(null); notify('success', r.message || 'Saved.'); p.refresh();
   };
-  const del = (a: any) => Alert.alert('Delete announcement?', a.title, [{ text: 'Cancel', style: 'cancel' }, { text: 'Delete', style: 'destructive', onPress: async () => {
+  const showPreview = async () => {
+    const r = await act(p.data.preview_url, { title: edit.title, body: edit.body });
+    if (r.ok) setPrev(r); else notify('error', r.error || 'No preview.');
+  };
+  const insert = ([, , before, after, ph]: [string, IconName, string, string, string]) => {
+    const v = edit.body || '';
+    const st = Math.min(sel.start, v.length), en = Math.min(sel.end, v.length);
+    const mid = v.slice(st, en) || ph;
+    setEdit({ ...edit, body: v.slice(0, st) + before + mid + after + v.slice(en) });
+  };
+  const del = (a: any) => Alert.alert('Delete announcement?', a.title_plain || a.title, [{ text: 'Cancel', style: 'cancel' }, { text: 'Delete', style: 'destructive', onPress: async () => {
     const r = await act(a.delete_url); if (!r.ok) return notify('error', r.error); notify('success', r.message || 'Deleted.'); p.refresh(); } }]);
-  const blank = { id: 0, title: '', body: '', audience: 'All', category: 'Info', is_pinned: false, needs_ack: false, starts_iso: '', ends_iso: '', attachment: null };
+  const blank = { id: 0, title: '', body: '', audience: 'All', category: 'Info', is_pinned: false, needs_ack: false, starts_iso: '', ends_iso: '',
+    pictures: [], files: [], targets: [], jamb_only: false, post_at_iso: '', reply_kind: '' };
+  const flip = (v: string) => setEdit((x: any) => ({ ...x, targets: (x.targets || []).includes(v) ? x.targets.filter((t: string) => t !== v) : [...(x.targets || []), v] }));
+  const chip = (v: string, label: string) => {
+    const on = (edit?.targets || []).includes(v);
+    return (
+      <Pressable key={v} onPress={() => flip(v)} accessibilityRole="button" accessibilityState={{ selected: on }}
+        style={{ paddingHorizontal: 12, paddingVertical: 7, borderRadius: 99, marginRight: 6, marginBottom: 6, borderWidth: 1.5, borderColor: on ? C.brand : C.line, backgroundColor: on ? C.brand : 'transparent' }}>
+        <Text style={{ color: on ? '#fff' : C.ink, fontSize: 13 }}>{label}</Text>
+      </Pressable>
+    );
+  };
   return (
     <PageView p={p}>{() => {
       const ql = q.trim().toLowerCase();
       const items = (p.data.items || []).filter((a: any) => (!aud || a.audience === aud) && (!ql || `${a.title} ${a.body}`.toLowerCase().includes(ql)));
       return (
         <>
-          <Head title="Announcements" sub={`${(p.data.items || []).length} posted`} right={write ? <Button title="Post" icon="add" onPress={() => setEdit({ ...blank })} /> : undefined} />
+          <Head title="Announcements" sub={`${(p.data.items || []).length} posted`} right={write ? <Button title="Post" icon="add" onPress={() => { setPrev(null); setEdit({ ...blank }); }} /> : undefined} />
           {banner}
           {(p.data.items || []).length > 5 ? <Search value={q} onChange={setQ} placeholder="Search announcements" /> : null}
           <AudienceChips items={p.data.items || []} value={aud} onChange={setAud} />
           {!items.length ? <Blank icon="megaphone" title="No announcements" text="Post a notice for staff, parents or students." /> : items.map((a: any) => (
             <NoticeCard key={a.id} a={a}
-              right={write ? <ActionMenu items={[{ icon: 'create', label: 'Edit', onPress: () => setEdit({ ...a }) }, { icon: 'trash', label: 'Delete', danger: true, onPress: () => del(a) }]} /> : undefined}>
-              <AttachChip att={a.attachment} />
-              {a.starts_on || a.ends_on || a.needs_ack ? (
+              right={write ? <ActionMenu items={[{ icon: 'create', label: 'Edit', onPress: () => { setPrev(null); setEdit({ ...a, pictures: a.pictures || [], files: a.files || [], targets: a.targets || [] }); } },
+                ...(a.counts_students ? [{ icon: 'eye' as IconName, label: 'Seen by and replies', onPress: () => setSeen(a) }] : []),
+                { icon: 'trash', label: 'Delete', danger: true, onPress: () => del(a) }]} /> : undefined}>
+              {a.starts_on || a.ends_on || a.needs_ack || (a.counts_students && a.is_posted) || a.reply_counts?.length ? (
                 <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', marginTop: 12, paddingTop: 10, borderTopWidth: 1, borderTopColor: tbd('#f1f5f9') }}>
                   {a.starts_on || a.ends_on ? (
                     <View style={{ flexDirection: 'row', alignItems: 'center', marginRight: 14 }}>
@@ -551,33 +633,82 @@ export function AnnouncementsScreen({ route }: any) {
                       <Text style={{ color: C.muted, fontSize: 12.5, marginLeft: 5 }}>{a.starts_on || 'Now'} – {a.ends_on || 'until removed'}</Text>
                     </View>) : null}
                   {a.needs_ack ? (
-                    <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                    <View style={{ flexDirection: 'row', alignItems: 'center', marginRight: 14 }}>
                       <Icon name="checkmark-done" size={15} color={tfg('#15803d')} />
                       <Text style={{ color: tfg('#15803d'), fontSize: 12.5, fontFamily: F.bold, marginLeft: 5 }}>{a.ack_count} read it</Text>
                     </View>) : null}
+                  {a.counts_students && a.is_posted ? (
+                    <Pressable onPress={() => setSeen(a)} style={{ flexDirection: 'row', alignItems: 'center', marginRight: 14 }} accessibilityRole="button">
+                      <Icon name="eye-outline" size={15} color={C.brand} />
+                      <Text style={{ color: C.brand, fontSize: 12.5, fontFamily: F.bold, marginLeft: 5 }}>Seen by {a.seen_count}</Text>
+                    </Pressable>) : null}
+                  {(a.reply_counts || []).map((rc: any) => <Text key={rc.label} style={{ color: C.muted, fontSize: 12.5, marginRight: 12 }}>{rc.label}: {rc.count}</Text>)}
                 </View>
               ) : null}
               {a.needs_ack ? <Button title="I've read this" kind="soft" icon="checkmark-done" onPress={async () => { const r = await act(`/communication/announcements/${a.id}/ack`); notify(r.ok ? 'success' : 'error', r.ok ? 'Acknowledged.' : r.error); p.refresh(); }} style={{ marginTop: 10 }} /> : null}
             </NoticeCard>
           ))}
-          <Sheet open={!!edit} title={edit?.id ? 'Edit announcement' : 'New announcement'} onClose={() => setEdit(null)}>
+          <SeenSheet a={seen} onClose={() => setSeen(null)} />
+          <Sheet open={!!edit} title={edit?.id ? 'Edit announcement' : 'New announcement'} onClose={() => { setEdit(null); setPrev(null); }}>
             {edit ? (
               <>
-                <Field label="Title" value={edit.title} onChangeText={(v) => setEdit({ ...edit, title: v })} />
+                <Field label="Title (maths as \( x^2 \) works)" value={edit.title} onChangeText={(v) => setEdit({ ...edit, title: v })} />
                 <Text style={s.label}>Message</Text>
+                <ScrollView horizontal showsHorizontalScrollIndicator={false} keyboardShouldPersistTaps="handled" style={{ marginBottom: 6 }}>
+                  {FMT.map((f) => (
+                    <Pressable key={f[0]} onPress={() => insert(f)} accessibilityLabel={f[0]} style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: 10, paddingVertical: 7, borderRadius: 10, backgroundColor: tbg('#f1f5f9'), marginRight: 6 }}>
+                      <Icon name={f[1]} size={15} color={C.slate} /><Text style={{ color: C.slate, fontSize: 12.5, marginLeft: 4 }}>{f[0]}</Text>
+                    </Pressable>))}
+                </ScrollView>
                 <TextInput value={edit.body} onChangeText={(v) => setEdit({ ...edit, body: v })} multiline accessibilityLabel="Announcement text" textAlignVertical="top"
-                  style={[s.inputWrap, { minHeight: 120, color: C.ink, fontSize: 15, paddingTop: 10, marginBottom: 12 }]} />
+                  onSelectionChange={(e) => setSel(e.nativeEvent.selection)}
+                  style={[s.inputWrap, { minHeight: 140, color: C.ink, fontSize: 15, paddingTop: 10, marginBottom: 6 }]} />
+                <Text style={{ color: C.faint, fontSize: 12, marginBottom: 10 }}>**bold** · ## heading · - list · [words](https://…) · \( maths \) · \[ maths \]</Text>
+                <Button title={prev ? 'Refresh preview' : 'Preview'} kind="ghost" icon="eye-outline" onPress={showPreview} />
+                {prev ? (
+                  <View style={{ borderWidth: 1, borderStyle: 'dashed', borderColor: C.line, borderRadius: 14, padding: 10, marginVertical: 8 }}>
+                    <Text style={{ color: C.muted, fontSize: 11.5, fontFamily: F.bold }}>HOW IT WILL LOOK</Text>
+                    <NoticeBody a={{ title_html: prev.title_html, html: prev.html, pictures: edit.pictures }} preview />
+                    <NoticeFiles files={edit.files} />
+                    <Text style={{ color: C.muted, fontSize: 12, marginTop: 6 }}>Phone notification: {prev.title_plain} — {prev.plain}</Text>
+                  </View>) : null}
+                <Text style={[s.label, { marginTop: 8 }]}>Pictures ({(edit.pictures || []).length}/{p.data.max_pictures || 6})</Text>
+                <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center' }}>
+                  {(edit.pictures || []).map((x: any) => (
+                    <View key={x.id} style={{ marginRight: 8, marginBottom: 8 }}>
+                      <Image source={{ uri: /^https?:|^data:/.test(x.url) ? x.url : getBaseUrl() + x.url }} style={{ width: 76, height: 58, borderRadius: 10 }} />
+                      <Pressable accessibilityLabel="Remove picture" onPress={() => setEdit((e: any) => ({ ...e, pictures: e.pictures.filter((y: any) => y.id !== x.id) }))} hitSlop={8}
+                        style={{ position: 'absolute', top: -6, right: -6 }}><Icon name="close-circle" size={20} color={C.ink} /></Pressable>
+                    </View>))}
+                </View>
+                {(edit.pictures || []).length < (p.data.max_pictures || 6) ? (
+                  <View style={{ flexDirection: 'row', gap: 8 }}>
+                    <Button title="Camera" kind="ghost" icon="camera" onPress={async () => { const x = await pickPicture('camera'); if (x) setEdit((e: any) => ({ ...e, pictures: [...(e.pictures || []), x] })); }} style={{ flex: 1 }} />
+                    <Button title="Gallery" kind="ghost" icon="images" onPress={async () => { const x = await pickPicture('library'); if (x) setEdit((e: any) => ({ ...e, pictures: [...(e.pictures || []), x] })); }} style={{ flex: 1 }} />
+                  </View>) : null}
+                <Text style={[s.label, { marginTop: 10 }]}>Files</Text>
+                {(edit.files || []).map((f: any) => <AttachChip key={f.id} att={f} onRemove={() => setEdit((e: any) => ({ ...e, files: e.files.filter((y: any) => y.id !== f.id) }))} />)}
+                {(edit.files || []).length < (p.data.max_files || 5) ? <Button title="Attach a file" kind="ghost" icon="attach" onPress={async () => { const x = await uploadAttachment(); if (x) setEdit((e: any) => ({ ...e, files: [...(e.files || []), x] })); }} style={{ marginTop: 6 }} /> : null}
+                <View style={{ height: 10 }} />
                 <Select label="Who sees it" value={edit.audience} options={AUDS.map((x) => ({ value: x, label: x }))} onChange={(v) => setEdit({ ...edit, audience: v })} />
+                {forStudents(edit) && (p.data.class_options || []).length ? (
+                  <>
+                    <Text style={s.label}>Only these classes (none = every class)</Text>
+                    <View style={{ flexDirection: 'row', flexWrap: 'wrap', marginBottom: 6 }}>
+                      {(p.data.class_options || []).map((c: any) => [chip(c.value, c.label), ...((edit.targets || []).includes(c.value) ? [] : (c.arms || []).map((x: any) => chip(x.value, x.label)))])}
+                    </View>
+                  </>) : null}
+                {forStudents(edit) ? <Check label="Only JAMB students" sub="Students who have JAMB subjects" value={!!edit.jamb_only} onChange={(v) => setEdit({ ...edit, jamb_only: v })} /> : null}
                 <Select label="Category" value={edit.category} options={Array.from(new Set([...CATS, edit.category])).map((x) => ({ value: x, label: x }))} onChange={(v) => setEdit({ ...edit, category: v })} />
+                <Field label="Post later (YYYY-MM-DD HH:MM, empty = now)" value={(edit.post_at_iso || '').replace('T', ' ')} onChangeText={(v) => setEdit({ ...edit, post_at_iso: v })} placeholder="Now" />
                 <View style={{ flexDirection: 'row', gap: 8 }}>
                   <View style={{ flex: 1 }}><Field label="Show from (YYYY-MM-DD)" value={edit.starts_iso} onChangeText={(v) => setEdit({ ...edit, starts_iso: v })} placeholder="Now" /></View>
                   <View style={{ flex: 1 }}><Field label="Until" value={edit.ends_iso} onChangeText={(v) => setEdit({ ...edit, ends_iso: v })} placeholder="No end" /></View>
                 </View>
+                <Select label="Ask staff for a reply (students and parents only read)" value={edit.reply_kind || ''} options={(p.data.reply_kinds || [{ value: '', label: 'No reply needed' }]).map((k: any) => ({ value: k.value, label: k.label }))} onChange={(v) => setEdit({ ...edit, reply_kind: v })} />
                 <Check label="Pin to the top" value={!!edit.is_pinned} onChange={(v) => setEdit({ ...edit, is_pinned: v })} />
                 <Check label="Ask people to acknowledge" sub="Shows who has read it" value={!!edit.needs_ack} onChange={(v) => setEdit({ ...edit, needs_ack: v })} />
-                {edit.attachment ? <AttachChip att={edit.attachment} onRemove={() => setEdit({ ...edit, attachment: null })} />
-                  : <Button title="Attach a file" kind="ghost" icon="attach" onPress={async () => { const a = await uploadAttachment(); if (a) setEdit((x: any) => ({ ...x, attachment: a })); }} />}
-                <Button title={edit.id ? 'Save changes' : 'Post announcement'} icon="megaphone" busy={busy} onPress={save} style={{ marginTop: 10 }} />
+                <Button title={edit.id ? 'Save changes' : (edit.post_at_iso ? 'Schedule announcement' : 'Post announcement')} icon="megaphone" busy={busy} onPress={save} style={{ marginTop: 10 }} />
               </>
             ) : null}
           </Sheet>

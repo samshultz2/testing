@@ -2,6 +2,59 @@ import React, { useState } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
 import { Avatar, C, F, Icon, IconName, Text } from '../../ui';
 import { DARK, tbg, tfg, tbd } from '../../theme';
+import MathList, { canDrawMaths } from '../../components/MathList';
+import { act, download } from '../../site';
+
+const escH = (t: any) => String(t == null ? '' : t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c] as string));
+
+/** A notice's title, text and pictures drawn as on the website (maths,
+ *  bold, lists, tables). Tap a picture to see it full size. */
+export function NoticeBody({ a, preview }: { a: any; preview?: boolean }) {
+  const pics = (a.pictures || []).map((p: any) => `<img class="fit" src="${escH(p.url)}" alt="${escH(p.name || 'Picture')}">`).join('');
+  const css = '<style>.ann-body p{margin:5px 0}.ann-body ul,.ann-body ol{margin:5px 0;padding-left:20px}.ann-body h3,.ann-body h4,.ann-body h5{margin:8px 0 3px}.ann-body table{border-collapse:collapse}.ann-body td,.ann-body th{border:1px solid #cbd5e1;padding:3px 7px}</style>';
+  const html = `${css}<div style="font-weight:700;font-size:17px;line-height:1.35;margin:${preview ? 0 : 6}px 0 4px">${a.title_html || escH(a.title)}</div>${a.html || ''}${pics}`;
+  return <View style={{ marginTop: 4 }}><MathList flat={C.card} items={[{ id: a.id || 0, num: '', html, options: [] }]} /></View>;
+}
+
+/** The files of a notice: tap to open. */
+export function NoticeFiles({ files }: { files?: any[] }) {
+  if (!files || !files.length) return null;
+  return (
+    <View style={{ flexDirection: 'row', flexWrap: 'wrap', marginTop: 4 }}>
+      {files.map((f: any) => (
+        <Pressable key={f.id} onPress={() => download(f.url, f.name)} accessibilityRole="button" accessibilityLabel={'Open ' + f.name}
+          style={{ flexDirection: 'row', alignItems: 'center', backgroundColor: tbg('#eef2ff'), borderRadius: 10, paddingHorizontal: 10, paddingVertical: 6, marginTop: 6, marginRight: 6 }}>
+          <Icon name="attach" size={16} color={C.brand} />
+          <Text style={{ color: C.brand, fontFamily: F.semi, marginLeft: 4, maxWidth: 200 }} numberOfLines={1}>{f.name}</Text>
+          {f.size ? <Text style={{ color: C.muted, fontSize: 12, marginLeft: 6 }}>{f.size}</Text> : null}
+        </Pressable>
+      ))}
+    </View>
+  );
+}
+
+/** Yes / No (or I'll attend…) for staff, when the notice asks for a reply. */
+export function NoticeReply({ a }: { a: any }) {
+  const [mine, setMine] = useState<string>(a.my_reply || '');
+  const [busy, setBusy] = useState(false);
+  if (!a.reply_options?.length || !a.reply_url) return null;
+  return (
+    <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', marginTop: 10 }}>
+      <Text style={{ color: C.muted, fontSize: 12.5, marginRight: 6 }}>{mine ? 'Your answer:' : 'Please answer:'}</Text>
+      {a.reply_options.map((o: any) => {
+        const on = mine === o.value;
+        return (
+          <Pressable key={o.value} disabled={busy} accessibilityRole="button" accessibilityState={{ selected: on }}
+            onPress={async () => { setBusy(true); const r = await act(a.reply_url, { answer: o.value }); setBusy(false); if (r.ok) setMine(o.value); }}
+            style={{ paddingHorizontal: 13, paddingVertical: 7, borderRadius: 99, marginRight: 6, marginTop: 4, borderWidth: 1.5,
+              borderColor: on ? C.brand : C.line, backgroundColor: on ? C.brand : 'transparent' }}>
+            <Text style={{ color: on ? '#fff' : C.ink, fontFamily: F.semi, fontSize: 13.5 }}>{o.label}</Text>
+          </Pressable>
+        );
+      })}
+    </View>
+  );
+}
 
 /** Who a notice is for: label, icon and colour. */
 export const AUD: Record<string, { label: string; icon: IconName; fg: string; bg: string }> = {
@@ -45,16 +98,21 @@ export function NoticeCard({ a, right, children }: { a: any; right?: React.React
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', marginTop: 6 }}>
         <Tag text={aud.label} icon={aud.icon} fg={aud.fg} bg={aud.bg} />
         {cat !== 'Info' ? <Tag text={cat} fg={CAT[cat] || '#475569'} bg={cat === 'Urgent' ? '#ffe4e6' : '#f1f5f9'} icon={cat === 'Urgent' ? 'alert-circle' : undefined} /> : null}
-        {a.is_active === false ? <Tag text="Hidden" icon="eye-off-outline" fg="#64748b" bg="#f1f5f9" /> : null}
+        {a.target_label ? <Tag text={a.target_label} icon="people-circle-outline" fg="#475569" bg="#f1f5f9" /> : null}
+        {a.is_posted === false ? <Tag text={'Posts ' + a.post_at} icon="time-outline" fg="#b45309" bg="#fef3c7" /> : null}
+        {a.is_active === false && a.is_posted !== false ? <Tag text="Hidden" icon="eye-off-outline" fg="#64748b" bg="#f1f5f9" /> : null}
       </View>
-      <Text style={{ fontFamily: F.headSemi, fontSize: 17.5, lineHeight: 23, color: C.ink, marginTop: 10 }}>{a.title}</Text>
+      {a.html !== undefined && canDrawMaths() ? <NoticeBody a={a} /> : <>
+      <Text style={{ fontFamily: F.headSemi, fontSize: 17.5, lineHeight: 23, color: C.ink, marginTop: 10 }}>{a.plain !== undefined ? (a.title_plain || a.title) : a.title}</Text>
       {a.body ? (
         <Pressable onPress={() => long && setOpen(!open)} disabled={!long} accessibilityRole={long ? 'button' : undefined}
           accessibilityLabel={long ? (open ? 'Show less' : 'Read more') : undefined}>
-          <Text style={{ color: C.slate, marginTop: 6, lineHeight: 21.5, fontSize: 14.5 }} numberOfLines={open || !long ? undefined : 4}>{a.body}</Text>
+          <Text style={{ color: C.slate, marginTop: 6, lineHeight: 21.5, fontSize: 14.5 }} numberOfLines={open || !long ? undefined : 4}>{a.plain !== undefined ? a.plain : a.body}</Text>
           {long ? <Text style={{ color: C.brand, fontFamily: F.bold, marginTop: 6, fontSize: 13.5 }}>{open ? 'Show less' : 'Read more'}</Text> : null}
         </Pressable>
-      ) : null}
+      ) : null}</>}
+      <NoticeFiles files={a.files} />
+      <NoticeReply a={a} />
       {children}
     </View>
   );

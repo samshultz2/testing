@@ -177,8 +177,8 @@ def items_for(st):
         pass
     # School notices.
     try:
-        for n in _notices(5):
-            _add(out, 'notice-%d' % n['id'], 'notice', n['title'] or 'New notice', n['body'][:200], 'Notices')
+        for n in _notices(5, st):
+            _add(out, 'notice-%d' % n['id'], 'notice', n['title_plain'] or 'New notice', n['plain'][:200], 'Notices')
     except Exception:
         pass
     # Questions the student reported that a teacher has now fixed.

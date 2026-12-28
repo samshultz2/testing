@@ -56,6 +56,36 @@ def save(file_storage, created_by=None):
     return att
 
 
+PICTURE_EXTS = {'png', 'jpg', 'jpeg', 'gif', 'webp', 'heic', 'heif'}
+
+
+def save_picture(file_storage, created_by=None):
+    """A picture for a notice: checked to be an image and made smaller
+    (longest side 1600, about 600 KB at most) before it is kept."""
+    from models import db, CommAttachment
+    from utils.uploads import open_image, encode_to_target
+    if not file_storage or not file_storage.filename:
+        raise ValueError('No picture was uploaded.')
+    original = secure_filename(file_storage.filename) or 'picture'
+    if ext_of(original) not in PICTURE_EXTS and not (file_storage.mimetype or '').startswith('image/'):
+        raise ValueError('That is not a picture. Use a JPG, PNG or WebP image.')
+    try:
+        im = open_image(file_storage.stream)
+        data, ctype = encode_to_target(im)
+    except Exception:
+        raise ValueError('That picture could not be opened. Try a JPG or PNG.')
+    ext = 'png' if ctype == 'image/png' else 'jpg'
+    stem = os.path.splitext(original)[0] or 'picture'
+    stored = f'{uuid.uuid4().hex}.{ext}'
+    with open(os.path.join(_folder(), stored), 'wb') as fh:
+        fh.write(data)
+    att = CommAttachment(stored_name=stored, original_name=f'{stem}.{ext}', content_type=ctype,
+                         size=len(data), created_by=created_by)
+    db.session.add(att)
+    db.session.commit()
+    return att
+
+
 def fs_path(att):
     """Absolute path of an attachment on disk (None if missing)."""
     if att is None:

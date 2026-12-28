@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import NoticeContent, { NoticeTitle } from '../components/Notice';
 import Chart, { chartTheme } from './charts';
 import { Kpi, KpiCard, Widget, Empty, ChartBox, naira, nairaShort } from './components';
 import Customize from './Customize';
@@ -628,8 +629,10 @@ export default function App({ data: initialData }) {
                     return (
                       <div key={i} className="dx-ann-item" style={{ borderLeftColor: color }}>
                         <i aria-hidden="true" className={'fas ' + icon} style={{ color }} />
-                        <div style={{ flex: 1, minWidth: 0 }}><strong>{a.title}</strong>{a.body && <div className="text-muted text-sm">{a.body}</div>}
-                          {a.attachment && <div style={{ marginTop: '.3rem' }}><a href={a.attachment.url} className="text-sm"><i aria-hidden="true" className="fas fa-paperclip" /> {a.attachment.name}</a></div>}
+                        <div style={{ flex: 1, minWidth: 0 }}><strong>{a.title_html ? <NoticeTitle n={a} /> : a.title}</strong>
+                          {a.html !== undefined ? <div className="text-sm"><NoticeContent n={a} /></div> : <>
+                            {a.body && <div className="text-muted text-sm">{a.body}</div>}
+                            {a.attachment && <div style={{ marginTop: '.3rem' }}><a href={a.attachment.url} className="text-sm"><i aria-hidden="true" className="fas fa-paperclip" /> {a.attachment.name}</a></div>}</>}
                           {a.needs_ack && ((a.acked || ackedIds.has(a.id))
                             ? <div className="text-sm" style={{ color: 'var(--success)', marginTop: '.35rem' }}><i aria-hidden="true" className="fas fa-circle-check" /> Acknowledged</div>
                             : <button type="button" className="btn btn-secondary btn-sm" style={{ marginTop: '.4rem' }} onClick={() => ackAnn(a)}><i aria-hidden="true" className="fas fa-check" /> Acknowledge</button>)}
