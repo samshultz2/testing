@@ -51,7 +51,7 @@ _ITAL = re.compile(r'(?<![\w_])_(?=\S)([^_\n]+?)(?<=\S)_(?![\w_])')
 _STRIKE = re.compile(r'~~(?=\S)(.+?)(?<=\S)~~|(?<![\w~])~(?=\S)([^~\n]+?)(?<=\S)~(?![\w~])')
 
 
-def _inline(s):
+def _inline(s, links=True):
     """One line of escaped text with its maths kept as typed and the inline
     marks (bold, italic, crossed out, links) made into HTML."""
     keep = []
@@ -61,8 +61,9 @@ def _inline(s):
         return '\x00%d\x00' % (len(keep) - 1)
     s = _MATH.sub(lambda m: hold(str(escape(m.group(0)))), s)
     s = str(escape(s))
-    s = _LINK.sub(lambda m: hold('<a href="%s" target="_blank" rel="noopener noreferrer nofollow">%s</a>'
-                                 % (m.group(2), m.group(1))), s)
+    if links:
+        s = _LINK.sub(lambda m: hold('<a href="%s" target="_blank" rel="noopener noreferrer nofollow">%s</a>'
+                                     % (m.group(2), m.group(1))), s)
     s = _BOLD.sub(lambda m: '<b>%s</b>' % (m.group(1) or m.group(2)), s)
     s = _ITAL.sub(r'<i>\1</i>', s)
     s = _STRIKE.sub(lambda m: '<s>%s</s>' % (m.group(1) or m.group(2)), s)
@@ -129,8 +130,11 @@ def body_html(text):
 
 
 def title_html(text):
-    """The title, escaped; MathJax draws its \\( \\) maths."""
-    return Markup(escape(text or ''))
+    """The title: the same bold, italic and crossed-out marks as the text
+    (WhatsApp or web style), maths left for MathJax, HTML shown as typed.
+    No links, headings or lists in a title."""
+    t = ' '.join(str(text or '').split())
+    return Markup(_inline(t, links=False)) if t else Markup('')
 
 
 def plain(text, limit=None):

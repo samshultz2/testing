@@ -653,7 +653,7 @@ export function AnnouncementsScreen({ route }: any) {
           <Sheet open={!!edit} title={edit?.id ? 'Edit announcement' : 'New announcement'} onClose={() => { setEdit(null); setPrev(null); }}>
             {edit ? (
               <>
-                <Field label="Title (maths as \( x^2 \) works)" value={edit.title} onChangeText={(v) => setEdit({ ...edit, title: v })} />
+                <Field label="Title (*bold*, _italic_, ~crossed out~ and \( x^2 \) work)" value={edit.title} onChangeText={(v) => setEdit({ ...edit, title: v })} />
                 <Text style={s.label}>Message</Text>
                 <ScrollView horizontal showsHorizontalScrollIndicator={false} keyboardShouldPersistTaps="handled" style={{ marginBottom: 6 }}>
                   {FMT.map((f) => (

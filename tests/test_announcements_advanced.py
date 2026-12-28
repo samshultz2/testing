@@ -43,6 +43,10 @@ def test_body_html_formats_safely_and_keeps_maths():
     t = str(body_html('Times:\n\\begin{tabular}{|l|l|}\\hline Day & Time \\\\ \\hline Mon & 8:00 \\\\ \\hline\\end{tabular}'))
     assert '<table' in t and 'Mon' in t
     assert str(title_html('<b>Area \\( \\pi r^2 \\)')) == '&lt;b&gt;Area \\( \\pi r^2 \\)'
+    # the title takes the same marks as the text, WhatsApp or web style
+    t = str(title_html('🚨 *JAMB 2027:* _60_ ENGLISH ~old~ **QUESTIONS** \\( a_1 * b_2 \\) [x](https://e.org)'))
+    assert t == ('🚨 <b>JAMB 2027:</b> <i>60</i> ENGLISH <s>old</s> <b>QUESTIONS</b> \\( a_1 * b_2 \\) [x](https://e.org)')
+    assert plain('🚨 *JAMB 2027:* _60_ ~old~') == '🚨 JAMB 2027: 60 old'
     p = plain('**Bring** \\( x^2 + 1 \\) and [form](https://a.b/c)')
     assert p == 'Bring x² + 1 and form'
 

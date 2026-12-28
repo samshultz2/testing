@@ -818,7 +818,7 @@ function AnnForm({ d, notify, item, onDone, onCancel }) {
   };
   return (
     <form className="cm-sheet" onSubmit={submit}>
-      <Field label="Title" hint={<>Maths works here too: <code>{'\\( x^2 \\)'}</code></>}><input value={f.title} onChange={(e) => set('title', e.target.value)} placeholder="e.g. Third term exam timetable" autoFocus /></Field>
+      <Field label="Title" hint={<>Works here too: <code>{'*bold*  _italic_  ~crossed out~  \\( x^2 \\)'}</code></>}><input value={f.title} onChange={(e) => set('title', e.target.value)} placeholder="e.g. Third term exam timetable" autoFocus /></Field>
       <div className="cm-f"><span>Message</span>
         <FmtBar taRef={ta} value={f.body} onChange={(v) => set('body', v)} />
         <textarea ref={ta} rows={7} value={f.body} onChange={(e) => set('body', e.target.value)} placeholder="What do people need to know?" />
