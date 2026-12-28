@@ -77,6 +77,63 @@ def running_use(question_id):
     return use
 
 
+def running_use_many(question_ids):
+    """``running_use`` for many questions at once, in three queries in all
+    (not three per question): {question id: use}."""
+    from sqlalchemy import or_
+    from models import MockJAMBAnswer, MockJAMBOfflinePackage, MockJAMBAttempt, MockJAMBExam
+    ids = [int(i) for i in dict.fromkeys(question_ids or [])]
+    out = {i: {'can_swap': 0, 'answered': 0, 'in_passage': 0, 'offline_papers': 0} for i in ids}
+    if not ids:
+        return out
+    want = set(ids)
+    rows = (MockJAMBAttempt.query.join(MockJAMBExam, MockJAMBAttempt.mock_exam_id == MockJAMBExam.id)
+            .filter(MockJAMBAttempt.status != 'Submitted', MockJAMBAttempt.submitted_at.is_(None),
+                    MockJAMBAttempt.paper.isnot(None), MockJAMBExam.is_completed.isnot(True),
+                    or_(*[MockJAMBAttempt.paper.like(f'%{i}%') for i in ids])).all())
+    hits = []                                    # (question id, attempt id, standalone)
+    for att in rows:
+        try:
+            paper = json.loads(att.paper or '{}')
+        except ValueError:
+            continue
+        for entries in paper.values():
+            for e in entries or []:
+                q = e.get('q')
+                if 'p' in e and isinstance(q, list):
+                    hits += [(x, att.id, False) for x in q if x in want]
+                elif q in want:
+                    hits.append((q, att.id, True))
+    answered = set()
+    if hits:
+        answered = set(db.session.query(MockJAMBAnswer.question_id, MockJAMBAnswer.attempt_id).filter(
+            MockJAMBAnswer.question_id.in_({h[0] for h in hits}),
+            MockJAMBAnswer.attempt_id.in_({h[1] for h in hits})).all())
+    for qid, aid, standalone in hits:
+        use = out[qid]
+        if (qid, aid) in answered:
+            use['answered'] += 1
+        elif not standalone:
+            use['in_passage'] += 1
+        else:
+            use['can_swap'] += 1
+    for pkg in MockJAMBOfflinePackage.query.filter(MockJAMBOfflinePackage.uploaded == 0, or_(
+            *[MockJAMBOfflinePackage.papers.like(f'%{i}%') for i in ids])).all():
+        try:
+            papers = json.loads(pkg.papers or '{}')
+        except ValueError:
+            continue
+        for paper in papers.values():
+            seen = set()
+            for entries in paper.values():
+                for e in entries:
+                    q = e.get('q')
+                    seen.update(x for x in (q if isinstance(q, list) else [q]) if x in want)
+            for qid in seen:
+                out[qid]['offline_papers'] += 1
+    return out
+
+
 def _replacement(exam, question, taken):
     """A clean stand-alone question from the mock's own pool (which already
     leaves out reported questions and ones waiting for a picture), closest in

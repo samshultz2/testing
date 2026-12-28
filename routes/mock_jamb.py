@@ -5608,6 +5608,11 @@ def bank_reports():
     pages = max(1, (len(all_groups) + per - 1) // per)
     page = min(max(1, request.args.get('page', 1, type=int)), pages)
     groups = all_groups[(page - 1) * per: page * per]
+    # the page's subjects and passages in two queries, not one per question
+    from sqlalchemy.orm import selectinload
+    if groups:
+        MockJAMBQuestion.query.filter(MockJAMBQuestion.id.in_([g['question'].id for g in groups])).options(
+            selectinload(MockJAMBQuestion.subject), selectinload(MockJAMBQuestion.passage)).all()
     pager = {'page': page, 'pages': pages, 'total': len(all_groups), 'per_page': per,
              'prev': page - 1 if page > 1 else None, 'next': page + 1 if page < pages else None}
     counts = dict(db.session.query(QuestionReport.status, func.count(func.distinct(QuestionReport.question_id)))
@@ -5619,8 +5624,8 @@ def bank_reports():
     students = {s.id: s for s in Student.query.filter(Student.id.in_(
         {r.student_id for g in groups for r in g['reports'] if r.student_id} or {-1})).all()}
     # Running mock sittings that still hold each question (so staff can swap it out).
-    from utils.mock_running import running_use
-    running = {g['question'].id: u for g in groups if (u := running_use(g['question'].id))['can_swap']}
+    from utils.mock_running import running_use_many
+    running = {qid: u for qid, u in running_use_many([g['question'].id for g in groups]).items() if u['can_swap']}
     return render_template('mock_jamb/bank_reports.html', groups=groups, status=status, counts=counts, running=running,
                            swap_urls={qid: url_for('mock_jamb.bank_swap_running', question_id=qid) for qid in running},
                            subject_id=subject_id, subject_counts=sorted(((k, names.get(k, ''), v) for k, v in subj.items()),

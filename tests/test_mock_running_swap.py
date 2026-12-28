@@ -72,3 +72,31 @@ def test_swap_running_and_remark(app):
         assert db.session.get(MockJAMBAttempt, aid).submitted_at == when
         # A submitted sitting is no longer "running".
         assert mock_running.running_use(q1)['can_swap'] == 0
+
+
+def test_running_use_many_matches_one_by_one(app):
+    """The Reported questions page asks about all its questions at once: the
+    answer must match asking about each one in turn (sitting, answered, in a
+    passage group, in an offline package not yet uploaded)."""
+    from models import MockJAMBOfflinePackage
+    from utils import mock_running
+    eid, aid, mth_id, (q0, q1, q2, q3) = _setup(app)
+    with app.app_context():
+        att = db.session.get(MockJAMBAttempt, aid)
+        att.paper = json.dumps({str(mth_id): [{'q': q0}, {'q': q1}, {'p': 1, 'q': [q2, q3]}]})
+        db.session.add(MockJAMBAnswer(attempt_id=aid, question_id=q1, selected_option='A', is_correct=False))
+        cols = MockJAMBOfflinePackage.__table__.columns
+        pkg = MockJAMBOfflinePackage(mock_exam_id=eid, papers=json.dumps({'1': {str(mth_id): [{'q': q0}, {'q': q3}]}}),
+                                     uploaded=0)
+        for c in cols:   # fill any other required column with something plain
+            if not c.nullable and c.default is None and c.server_default is None and not c.primary_key \
+                    and getattr(pkg, c.key) is None:
+                setattr(pkg, c.key, 'x' if str(c.type).startswith(('VARCHAR', 'TEXT')) else 0)
+        db.session.add(pkg)
+        db.session.commit()
+        ids = [q0, q1, q2, q3]
+        many = mock_running.running_use_many(ids)
+        assert many == {i: mock_running.running_use(i) for i in ids}
+        assert many[q0] == {'can_swap': 1, 'answered': 0, 'in_passage': 0, 'offline_papers': 1}
+        assert many[q1]['answered'] == 1 and many[q2]['in_passage'] == 1 and many[q3]['offline_papers'] == 1
+        assert mock_running.running_use_many([]) == {}
