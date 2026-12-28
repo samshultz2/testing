@@ -9,6 +9,14 @@
    weeks comes due again inside them, so nothing is left unrevised on the day.
    Worked out from the answers already saved; nothing new is stored.
 
+   Only topics the student has **studied on purpose** come up: at least
+   STUDIED_MIN answers (or all its questions, if it has fewer) on the topic from topic practice, quizzes, drills,
+   Learn in steps, teacher-set work or offline practice. A question or two met
+   in a practice paper, the Daily mix, a challenge or the weekend review
+   doesn't count as having learnt the topic (those topics are listed under
+   "Not learnt yet" instead); once a topic is studied, every answer on it,
+   papers included, moves its revision date.
+
 2. **Weekend review.** On Saturday and Sunday a fixed set (like the Daily
    mix) of up to 25 objective questions: for each topic practised Monday to
    Sunday, a question the student got wrong this week (asked again) and two
@@ -24,6 +32,9 @@ GOOD = 60                          # % right on a day that counts as "remembered
 BAD = 40                           # below this: back to the first gap
 SWEEP_DAYS = 14                    # the final weeks before JAMB: everything comes back once
 HOME_SHOWN = 5                     # topics listed on Study home
+STUDIED_MIN = 5                    # answers "on purpose" before a topic counts as studied
+MIXED_MODES = ('paper', 'daily', 'challenge', 'review')   # answers that don't make a topic studied
+NOT_LEARNT_SHOWN = 8
 
 REVIEW_MAX = 25                    # questions in a weekend review
 PER_WEEK_TOPIC = 3                 # one missed this week + two not seen this week
@@ -42,7 +53,7 @@ def _subject_rows(student):
 
 
 def _tries(student, subject_ids, since=None):
-    """[(subject_id, topic, question_id, is_correct, date)] oldest first,
+    """[(subject_id, topic, question_id, is_correct, date, mode)] oldest first,
     topics as students see them (coded syllabus names where coded).
 
     Read once per request (the study home asks for every try and for this
@@ -63,7 +74,7 @@ def _read_tries(student, subject_ids):
     if not subject_ids:
         return []
     q = (db.session.query(Q.subject_id, Q.syllabus_item_code, Q.topic, Q.subtopic, Q.section, Q.question_text,
-                          StudyAnswer.question_id, StudyAnswer.is_correct, StudyAnswer.created_at)
+                          StudyAnswer.question_id, StudyAnswer.is_correct, StudyAnswer.created_at, StudyAnswer.mode)
          .join(StudyAnswer, StudyAnswer.question_id == Q.id)
          .filter(StudyAnswer.student_id == student.id, Q.subject_id.in_(list(subject_ids))))
     rows = q.order_by(StudyAnswer.id).all()
@@ -72,15 +83,73 @@ def _read_tries(student, subject_ids):
     from utils import study
     old_novel = study._old_novel_ids() if any(er.is_english(s) for s in subject_ids) else set()
     out = []
-    for sid, code, topic, sub, sec, text, qid, ok, at in rows:
+    for sid, code, topic, sub, sec, text, qid, ok, at, mode in rows:
         if qid in old_novel:
             continue                        # a novel JAMB no longer sets
         t = er.label(sid, code, topic, sub, sec, text, maps, coded)
         t = (t or '').strip()
         if not t or t == NOT_CODED or at is None:
             continue
-        out.append((sid, t, qid, bool(ok), at.date()))
+        out.append((sid, t, qid, bool(ok), at.date(), mode or 'practice'))
     return out
+
+
+def _bank_size(subject_id, topic):
+    """Questions the study area has on a topic (memoised per request)."""
+    from utils import study
+
+    def count():
+        from models import MockJAMBQuestion as Q
+        from routes.mock_jamb import _bank_query_filter
+        try:
+            return _bank_query_filter(subject_id, topic=topic)(study.usable(subject_id)).with_entities(Q.id).count()
+        except Exception:
+            return STUDIED_MIN
+    return study._req_memo('review_bank', (subject_id, topic), count)
+
+
+def _studied(tries):
+    """{(subject_id, topic)} studied on purpose: STUDIED_MIN or more answers
+    outside papers, the Daily mix, challenges and the weekend review (or every
+    question the topic has, when it has fewer)."""
+    n = {}
+    for sid, t, _qid, _ok, _d, mode in tries:
+        if mode not in MIXED_MODES:
+            n[(sid, t)] = n.get((sid, t), 0) + 1
+    return {k for k, c in n.items() if c >= _need(k, c)}
+
+
+def _need(key, have):
+    if have >= STUDIED_MIN:
+        return STUDIED_MIN
+    return max(1, min(STUDIED_MIN, _bank_size(*key) or STUDIED_MIN))
+
+
+def studied_topics(student, subject_ids=None):
+    """The (subject_id, topic) pairs this student has studied on purpose."""
+    subs = set(subject_ids) if subject_ids is not None else {r['id'] for r in _subject_rows(student)}
+    return _studied(_tries(student, subs))
+
+
+def not_learnt(student, today=None, limit=NOT_LEARNT_SHOWN):
+    """Topics met only in papers, mixes and the like (or practised fewer than
+    STUDIED_MIN times): most missed first. {subject_id, subject, topic,
+    tried, wrong, on_purpose, need}."""
+    subs = {r['id']: r['name'] for r in _subject_rows(student)}
+    tries = _tries(student, subs.keys())
+    done = _studied(tries)
+    agg = {}
+    for sid, t, _qid, ok, _d, mode in tries:
+        if (sid, t) in done:
+            continue
+        a = agg.setdefault((sid, t), [0, 0, 0])
+        a[0] += 1
+        a[1] += 0 if ok else 1
+        a[2] += 0 if mode in MIXED_MODES else 1
+    rows = [{'subject_id': sid, 'subject': subs[sid], 'topic': t, 'tried': n, 'wrong': w, 'on_purpose': p,
+             'need': max(1, _need((sid, t), p) - p) if p else STUDIED_MIN} for (sid, t), (n, w, p) in agg.items()]
+    rows.sort(key=lambda r: (-r['wrong'], -r['tried'], r['subject'].lower(), r['topic'].lower()))
+    return rows[:limit] if limit else rows, len(rows)
 
 
 def _level_walk(days):
@@ -110,7 +179,7 @@ def _due_date(level, last, exam=None):
 
 
 def schedule(student, today=None, subject_id=None):
-    """Every topic the student has studied, most overdue first:
+    """Every topic the student has studied on purpose, most overdue first:
     {subject_id, subject, topic, level, gap, last, due, days_left, status
     ('due' | 'soon' | 'fresh'), memory (0-100), tried, accuracy, last_pct}.
     Only the subjects the study area shows them (JAMB subjects before JAMB)."""
@@ -123,7 +192,11 @@ def schedule(student, today=None, subject_id=None):
     if exam is not None and exam < today:
         exam = None
     per = {}
-    for sid, t, _qid, ok, d in _tries(student, subs.keys()):
+    tries = _tries(student, subs.keys())
+    done = _studied(tries)
+    for sid, t, _qid, ok, d, _mode in tries:
+        if (sid, t) not in done:
+            continue                     # met in a paper or mix, not learnt yet
         topic = per.setdefault((sid, t), {})
         a = topic.setdefault(d, [0, 0])
         a[0] += 1 if ok else 0
@@ -175,11 +248,14 @@ def is_open(today=None):
 
 def week_topics(student, today=None):
     """[(subject_id, subject, topic, asked, wrong)] practised this week,
-    most missed first."""
+    most missed first. Only topics studied on purpose."""
     today = _today(today)
     subs = {r['id']: r['name'] for r in _subject_rows(student)}
+    done = studied_topics(student, subs.keys())
     agg = {}
-    for sid, t, _qid, ok, _d in _tries(student, subs.keys(), since=week_start(today)):
+    for sid, t, _qid, ok, _d, _m in _tries(student, subs.keys(), since=week_start(today)):
+        if (sid, t) not in done:
+            continue
         a = agg.setdefault((sid, t), [0, 0])
         a[0] += 1
         a[1] += 0 if ok else 1
@@ -271,9 +347,9 @@ def _pick(student, today):
     rng = random.Random('review-%s-%s' % (student.id, week_start(today).isoformat()))
     subs = {r['id'] for r in _subject_rows(student)}
     this_week = _tries(student, subs, since=week_start(today))
-    seen = {qid for _s, _t, qid, _ok, _d in this_week}
+    seen = {qid for _s, _t, qid, _ok, _d, _m in this_week}
     last_try = {}
-    for sid, t, qid, ok, _d in this_week:
+    for sid, t, qid, ok, _d, _m in this_week:
         last_try[qid] = (sid, t, ok)
     missed = {}
     for qid, (sid, t, ok) in last_try.items():
@@ -311,7 +387,7 @@ def _pick(student, today):
         picks += [i for i in take if i not in picks]
         if len(picks) >= REVIEW_MAX:
             break
-    keys = {(s, t) for s, t, _q, _o, _d in this_week}
+    keys = {(s, t) for s, t, _q, _o, _d, _m in this_week}
     for r in schedule(student, today):
         if len(picks) >= REVIEW_MAX:
             break

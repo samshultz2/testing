@@ -36,7 +36,7 @@
 {% include "mock_jamb/_final_month.html" %}
 
 {% if not rows %}
-<section class="sa-card"><p class="sa-muted" style="margin:0">Practise a few topics first. Each topic you study shows here, with the day it's due for revision, so you never forget what you've learnt before JAMB.</p></section>
+<section class="sa-card"><p class="sa-muted" style="margin:0">Practise a few topics first ({{ studied_min }} questions or more on a topic). Each topic you study shows here, with the day it's due for revision, so you never forget what you've learnt before JAMB.</p></section>
 {% endif %}
 
 {% if due %}
@@ -49,8 +49,21 @@
 {% for r in later %}{% include "mock_jamb/_revise_row.html" %}{% endfor %}
 {% endif %}
 
+{% if not_learnt %}
+<h2 class="sa-h">Not learnt yet</h2>
+<p class="sa-muted" style="margin:.1rem 0 .2rem;font-size:.86rem">Topics you've only met in practice papers, the Daily mix or challenges, or practised just a little. They aren't revision yet: learn them first. Once you've answered {{ studied_min }} questions on a topic in practice, it moves up to revision.</p>
+{% for r in not_learnt %}
+<a class="rv-row" style="text-decoration:none" href="{{ url_for('mock_jamb_portal.study_session', subject_id=r.subject_id, mode='practice', topic=r.topic, n=10) }}">
+  <span class="tx"><b>{{ r.topic }}</b>
+    <small>{{ r.subject }} · {{ r.tried }} question{{ '' if r.tried == 1 else 's' }} met{% if r.wrong %}, {{ r.wrong }} missed{% endif %}{% if r.on_purpose %} · {{ r.need }} more to go{% endif %}</small></span>
+  <span class="rv-tag">Start this topic</span>
+</a>
+{% endfor %}
+{% if not_learnt_total > not_learnt|length %}<p class="sa-muted" style="font-size:.82rem;margin:.5rem 0 0">And {{ not_learnt_total - not_learnt|length }} more.</p>{% endif %}
+{% endif %}
+
 <section class="sa-card rv-how" style="margin-top:1rem">
-  <b>How this works.</b> Each topic comes back after a gap. Revise it well (60% or more right) and the gap grows:
+  <b>How this works.</b> A topic shows here once you've answered {{ studied_min }} questions on it in practice, quizzes, drills or Learn in steps; a question or two in a paper or the Daily mix doesn't count as learning it. Each topic then comes back after a gap. Revise it well (60% or more right) and the gap grows:
   {{ gaps|join(', ') }} days. Do poorly and it comes back sooner. That's the quickest way to remember a topic until JAMB: a short revision just as you're about to forget it.
   When your school has set the JAMB date, every topic you studied earlier comes back once in the last two weeks.
 </section>

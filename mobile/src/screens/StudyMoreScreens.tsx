@@ -906,11 +906,23 @@ export function ReviseScreen({ navigation }: any) {
         )}
       </Card>
       <FinalMonthCard fm={data.final_month} />
-      {!data.topics.length ? <Card><P muted>Practise a few topics first. Each topic you study shows here, with the day it's due for revision, so you don't forget what you've learnt before JAMB.</P></Card> : null}
+      {!data.topics.length ? <Card><P muted>Practise a few topics first ({data.studied_min || 5} questions or more on a topic). Each topic you study shows here, with the day it's due for revision, so you don't forget what you've learnt before JAMB.</P></Card> : null}
       {due.length ? <><Section title={`Revise now · ${due.length}`} /><Group>{due.map(row)}</Group></> : null}
       {later.length ? <><Section title="Coming up" /><Group>{later.map(row)}</Group></> : null}
+      {(data.not_learnt || []).length ? (
+        <>
+          <Section title="Not learnt yet" />
+          <P muted style={{ fontSize: 13, marginBottom: 8 }}>Topics you've only met in practice papers, the Daily mix or challenges, or practised just a little. Learn them first: after {data.studied_min || 5} questions on a topic in practice, it moves up to revision.</P>
+          <Group>{data.not_learnt.map((t: any) => (
+            <Row key={'n' + t.subject_id + '|' + t.topic} icon="book-outline" tint="slate" title={t.topic}
+              sub={`${t.subject} · ${t.tried} met${t.wrong ? `, ${t.wrong} missed` : ''}${t.on_purpose ? ` · ${t.need} more to go` : ''}`}
+              right={<Pill text="Start" tint="slate" />} onPress={() => open(t)} />
+          ))}</Group>
+          {data.not_learnt_total > data.not_learnt.length ? <P muted style={{ fontSize: 12.5, marginTop: 6 }}>And {data.not_learnt_total - data.not_learnt.length} more.</P> : null}
+        </>
+      ) : null}
       <P muted style={{ marginTop: 14, fontSize: 13 }}>
-        Each topic comes back after a gap. Revise it well (60% or more right) and the gap grows: {(data.gaps || []).join(', ')} days. Do poorly and it comes back sooner. When your school has set the JAMB date, every topic you studied earlier comes back once in the last two weeks.
+        A topic shows here once you've answered {data.studied_min || 5} questions on it in practice, quizzes, drills or Learn in steps; a question or two in a paper or the Daily mix doesn't count as learning it. Each topic then comes back after a gap. Revise it well (60% or more right) and the gap grows: {(data.gaps || []).join(', ')} days. Do poorly and it comes back sooner. When your school has set the JAMB date, every topic you studied earlier comes back once in the last two weeks.
       </P>
     </Screen>
   );

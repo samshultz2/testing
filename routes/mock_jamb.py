@@ -4997,7 +4997,9 @@ def study_revise():
         from utils import study_review as sr
         student = _study_student()
         rows = sr.schedule(student)
+        nl, nl_total = sr.not_learnt(student)
         return render_template('mock_jamb/study_revise.html', student=student, rows=rows,
+                               not_learnt=nl, not_learnt_total=nl_total, studied_min=sr.STUDIED_MIN,
                                due=[r for r in rows if r['status'] == 'due'],
                                later=[r for r in rows if r['status'] != 'due'],
                                review=sr.review_state(student, sched=rows), gaps=sr.GAPS,

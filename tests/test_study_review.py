@@ -3,6 +3,8 @@ grow with each good revision, the final sweep before JAMB) and the weekend
 review (this week's topics, missed questions, older topics due)."""
 import datetime
 
+import pytest
+
 from models import db, MockJAMBQuestion, SchoolSettings, Student, StudyAnswer, StudyWeekly
 from tests.test_api_v1_auth import _h
 from tests.test_api_v1_study_more import _tok
@@ -13,12 +15,20 @@ MON = datetime.date(2027, 3, 1)                 # a Monday
 SAT = MON + datetime.timedelta(days=5)
 
 
+@pytest.fixture(autouse=True)
+def _one_answer_is_studied(monkeypatch, request):
+    """These tests are about the gaps, with a few answers per topic; the
+    "studied on purpose" line has its own tests below (they set it back)."""
+    if 'real_line' not in request.keywords:
+        monkeypatch.setattr(sr, 'STUDIED_MIN', 1)
+
+
 def _no_exam(app):
     with app.app_context():
         SchoolSettings.set('study_exam_date', '', 'string', 'test')
 
 
-def _answer(app, stid, sid, topic, day, right, n=3, skip=0):
+def _answer(app, stid, sid, topic, day, right, n=3, skip=0, mode='practice'):
     """n answers on one topic, on one day (right=True/False or a count right)."""
     with app.app_context():
         qs = [q for q in MockJAMBQuestion.query.filter_by(subject_id=sid, mock_exam_id=None, topic=topic)
@@ -27,7 +37,7 @@ def _answer(app, stid, sid, topic, day, right, n=3, skip=0):
         for k, q in enumerate(qs):
             ok = k < good
             db.session.add(StudyAnswer(student_id=stid, question_id=q.id, subject_id=sid, selected='A' if ok else 'B',
-                                       is_correct=ok, mode='practice',
+                                       is_correct=ok, mode=mode,
                                        created_at=datetime.datetime.combine(day, datetime.time(17, 0))))
         db.session.commit()
         return [q.id for q in qs]
@@ -259,3 +269,50 @@ def test_finished_items_fold_into_done_today(app, four, monkeypatch):
     with app.app_context():
         StudyWeekly.query.filter_by(student_id=stid).delete()
         db.session.commit()
+
+
+# ---- only topics studied on purpose --------------------------------------------------
+
+@pytest.mark.real_line
+def test_papers_and_mixes_alone_dont_make_a_topic_due(app, four):
+    """A topic met only in a practice paper or the Daily mix is "not learnt
+    yet", never due for revision; 5 answers on purpose make it studied, and
+    from then on paper answers move its date too."""
+    c, sids, stid = four
+    _no_exam(app)
+    assert sr.STUDIED_MIN == 5
+    _answer(app, stid, sids[1], 'T1', MON, False, n=4, mode='paper')       # 4 wrong in a paper
+    _answer(app, stid, sids[1], 'T2', MON, 1, n=2, mode='daily')           # 2 in the Daily mix
+    _answer(app, stid, sids[2], 'T1', MON, True, n=4, mode='practice')     # 4 on purpose: not yet
+    with app.app_context():
+        st = db.session.get(Student, stid)
+        assert sr.schedule(st, MON + datetime.timedelta(days=3)) == []
+        rows, total = sr.not_learnt(st, MON)
+        assert total == 3
+        assert [(r['subject_id'], r['topic'], r['wrong']) for r in rows][0] == (sids[1], 'T1', 4)  # most missed first
+        p2 = next(r for r in rows if r['subject_id'] == sids[2])
+        assert p2['on_purpose'] == 4 and p2['need'] == 1
+        assert sr.week_topics(st, MON) == []                               # nor in the weekend review
+    _answer(app, stid, sids[2], 'T1', MON, True, n=1, skip=4, mode='drill')  # the 5th: studied
+    sched = _sched(app, stid, MON + datetime.timedelta(days=1))
+    assert list(sched) == [(sids[2], 'T1')] and sched[(sids[2], 'T1')]['status'] == 'due'
+    # once studied, a bad paper day brings it back sooner
+    _answer(app, stid, sids[2], 'T1', MON + datetime.timedelta(days=1), False, n=5, mode='paper')
+    assert _sched(app, stid, MON + datetime.timedelta(days=2))[(sids[2], 'T1')]['level'] == 0
+    with app.app_context():
+        st = db.session.get(Student, stid)
+        assert {(r['subject_id'], r['topic']) for r in sr.not_learnt(st, MON)[0]} == {(sids[1], 'T1'), (sids[1], 'T2')}
+
+
+@pytest.mark.real_line
+def test_not_learnt_on_the_revise_page_and_app(app, four):
+    c, sids, stid = four
+    _no_exam(app)
+    _answer(app, stid, sids[1], 'T1', MON, False, n=3, mode='paper')
+    html = c.get('/exam/mock-jamb/study/revise').get_data(as_text=True)
+    assert 'Not learnt yet' in html and 'Start this topic' in html and 'T1' in html
+    client = app.test_client()
+    tok = _tok(app, client, stid)
+    d = client.get('/api/v1/study/revise', headers=_h(tok)).get_json()
+    assert d['topics'] == [] and d['not_learnt_total'] == 1
+    assert d['not_learnt'][0]['topic'] == 'T1' and d['not_learnt'][0]['wrong'] == 3 and d['studied_min'] == 5

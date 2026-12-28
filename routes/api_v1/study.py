@@ -118,7 +118,9 @@ def study_revise():
     from utils import study_review as sr
     st = g.api_student
     rows = sr.schedule(st)
+    nl, nl_total = sr.not_learnt(st)
     return jsonify(plain({'topics': rows, 'due': sum(1 for r in rows if r['status'] == 'due'),
+                          'not_learnt': nl, 'not_learnt_total': nl_total, 'studied_min': sr.STUDIED_MIN,
                           'review': sr.review_state(st, sched=rows), 'gaps': list(sr.GAPS),
                           'final_month': __import__('utils.study_coach', fromlist=['x'])._final_safe(st, None)}))
 
