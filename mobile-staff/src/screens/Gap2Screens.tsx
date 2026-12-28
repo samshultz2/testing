@@ -1150,7 +1150,7 @@ export function StudyVariantFormulaScreen({ navigation, route }: any) {
         <View style={{ backgroundColor: tbg('#f1f5f9'), borderRadius: 10, padding: 10, marginBottom: 8 }}>
           <Text style={{ color: C.ink, fontWeight: '800', fontSize: 13 }}>Numbers in the question</Text>
           <Text selectable style={{ color: C.brand, fontWeight: '700', marginVertical: 3 }}>{printed.join('    ')}</Text>
-          <Text style={{ color: C.muted, fontSize: 12, lineHeight: 17 }}>Givens must use these as written (or 0 for "from rest", or a constant the question states). Never a value you worked out: put that working inside the formula.</Text>
+          <Text style={{ color: C.muted, fontSize: 12, lineHeight: 17 }}>Givens must use these as written (or 0 for "from rest", 60 for "equilateral", 90 for "right angle", or a constant the question states). Never a value you worked out: put that working inside the formula.</Text>
         </View>
       ) : null}
       <Text style={{ color: C.slate, fontSize: 12.5, lineHeight: 18, marginBottom: 6 }}>Or write it yourself: the formula, the given values (one per line) and what to find, in LaTeX without \( \), e.g. \frac{'{'}v - u{'}'}{'{'}t{'}'}. Preview first; nothing is saved until you tap Save.</Text>

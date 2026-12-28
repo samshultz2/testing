@@ -520,6 +520,19 @@ def printed(value, text):
     return any(nf.close(t['value'], value * k) for k in _UNIT_SCALES for t in toks)
 
 
+# Values a word in the question fixes, whatever the other numbers: they stay as
+# they are, like 0 for "from rest". (Equilateral: every angle 60 degrees.)
+IMPLIED = ((re.compile(r'equilateral', re.I), (60,)),
+           (re.compile(r'right[- ]angled?|perpendicular|at right angles', re.I), (90,)),
+           (re.compile(r'straight (?:line|angle)|semi-?circle|opposite direction', re.I), (180,)),
+           (re.compile(r'\b(?:a|one) full (?:turn|revolution|circle)|complete revolution', re.I), (360,)))
+
+
+def implied(value, text):
+    """True when a word in the question fixes this value (60 for equilateral, ...)."""
+    return any(abs(value - v) < 1e-9 for rx, vals in IMPLIED if rx.search(text or '') for v in vals)
+
+
 def unprinted(syms, text):
     """'' when every value that stays fixed is a constant or written in the
     question; else why not. A worked-out value the question doesn't print
@@ -530,9 +543,12 @@ def unprinted(syms, text):
             continue
         if s['value'] == 0:
             continue                             # "from rest", "dropped": zero whatever the other numbers
+        if implied(s['value'], text):
+            continue                             # "equilateral": 60 degrees whatever the other numbers
         if not printed(s['value'], text):
-            return '%s = %s is not in the question, so it would not change with the other numbers' % (
-                s['tex'], s.get('gtex') or fmt_num(s['value'], s['dec']))
+            return ('%s = %s is not in the question, so it would not change with the other numbers. '
+                    'If it never changes, write it inside the formula instead' % (
+                        s['tex'], s.get('gtex') or fmt_num(s['value'], s['dec'])))
     return ''
 
 

@@ -1078,3 +1078,28 @@ def test_find_letter_not_in_the_formula_uses_its_left_side():
     # a wrong formula is still refused, even with the left side taken as the answer
     bad, why = qv.build_from_parts(Q, 'M = \\frac{m(L - b)}{b - \\frac{L}{2}}', g, 'm_{2}')
     assert bad is None
+
+
+def test_value_a_word_implies_may_be_a_given():
+    """"equilateral" fixes the prism angle at 60 degrees though 60 isn't printed."""
+    from utils import question_variants as qv
+
+    class Q:
+        id, question_type, image_url, passage_id, correct_option = 1, 'objective', None, None, 'C'
+        question_text = ('A ray undergoes a minimum deviation at \\(40^{\\circ}\\) when it is incident on equilateral '
+                         'triangular glass prism. Calculate the refractive index of the prism')
+        options = [('A', '1.48'), ('B', '1.50'), ('C', '1.53'), ('D', '1.67')]
+    f = 'n = \\frac{\\sin(\\frac{A + D}{2})}{\\sin(\\frac{A}{2})}'
+    tpl, why = qv.build_from_parts(Q, f, 'A = 60^{\\circ}\nD = 40^{\\circ}', 'n')
+    assert tpl, why
+    import math
+    for s in qv.SAMPLE_SEEDS[:3]:
+        v = qv.make(tpl, s)
+        if v:
+            d = float(re.search(r'(\d+)\^', v['text']).group(1))
+            right = dict(v['options'])[v['correct']]
+            assert abs(float(right) - math.sin(math.radians((60 + d) / 2)) / 0.5) < 0.01
+    # without the word, 60 is still refused (it would stay while it should change)
+    Q.question_text = Q.question_text.replace('equilateral', 'a')
+    bad, why = qv.build_from_parts(Q, f, 'A = 60^{\\circ}\nD = 40^{\\circ}', 'n')
+    assert bad is None and 'inside the formula' in why

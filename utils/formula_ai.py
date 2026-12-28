@@ -35,7 +35,8 @@ Rules (the server checks every one, and refuses a suggestion that breaks one):
   writes it (same form: 7/8 as \\frac{{7}}{{8}} if the question shows a fraction,
   3 \\times 10^{{8}}, 1,200 ...). Units as \\text{{...}}, e.g. "u = 20\\ \\text{{m/s}}".
 - Only numbers printed in the question may be givens, plus 0 for words like
-  "from rest" / "dropped", and constants the question states (g = 10, ...).
+  "from rest" / "dropped", 60 for "equilateral", 90 for "right angle" /
+  "perpendicular", 180 for "straight line", and constants the question states (g = 10, ...).
   NEVER give a value you worked out (e.g. the mass left after decay, a time
   you calculated, a fraction you derived): write the equation in terms of the
   printed numbers instead, so the working-out happens inside the equation.
