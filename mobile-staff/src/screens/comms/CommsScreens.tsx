@@ -511,7 +511,8 @@ const CATS = ['Info', 'Urgent', 'Event', 'Academic', 'Holiday'];
 const AUDS = ['All', 'Staff', 'Parents', 'Students'];
 
 const FMT: [string, IconName, string, string, string][] = [
-  ['Bold', 'text', '**', '**', 'bold words'],
+  ['Bold', 'text', '*', '*', 'bold words'],
+  ['Italic', 'text-outline', '_', '_', 'slanted words'],
   ['Heading', 'reorder-four-outline', '\n## ', '\n', 'Heading'],
   ['List', 'list', '\n- ', '', 'item'],
   ['Numbers', 'list-circle-outline', '\n1. ', '', 'item'],
@@ -663,7 +664,7 @@ export function AnnouncementsScreen({ route }: any) {
                 <TextInput value={edit.body} onChangeText={(v) => setEdit({ ...edit, body: v })} multiline accessibilityLabel="Announcement text" textAlignVertical="top"
                   onSelectionChange={(e) => setSel(e.nativeEvent.selection)}
                   style={[s.inputWrap, { minHeight: 140, color: C.ink, fontSize: 15, paddingTop: 10, marginBottom: 6 }]} />
-                <Text style={{ color: C.faint, fontSize: 12, marginBottom: 10 }}>**bold** · ## heading · - list · [words](https://…) · \( maths \) · \[ maths \]</Text>
+                <Text style={{ color: C.faint, fontSize: 12, marginBottom: 10 }}>*bold* · _italic_ · ~crossed out~ · ## heading · - list · [words](https://…) · \( maths \) · \[ maths \]</Text>
                 <Button title={prev ? 'Refresh preview' : 'Preview'} kind="ghost" icon="eye-outline" onPress={showPreview} />
                 {prev ? (
                   <View style={{ borderWidth: 1, borderStyle: 'dashed', borderColor: C.line, borderRadius: 14, padding: 10, marginVertical: 8 }}>

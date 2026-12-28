@@ -18,13 +18,23 @@ def _fetch():
 
 def test_body_html_formats_safely_and_keeps_maths():
     from utils.announcements import body_html, plain, title_html
-    html = str(body_html('## Exams\nBring **pens** and *rulers*.\n- Maths \\( x^2 + 1 \\)\n- English\n\n'
+    html = str(body_html('## Exams\nBring **pens**, *rulers* and _ink_.\n- Maths \\( x^2 + 1 \\)\n- English\n\n'
                          '[Timetable](https://example.com/t) <script>alert(1)</script> 2 * 3 * 4'))
-    assert '<h4>Exams</h4>' in html and '<b>pens</b>' in html and '<i>rulers</i>' in html
+    assert '<h4>Exams</h4>' in html and '<b>pens</b>' in html and '<b>rulers</b>' in html and '<i>ink</i>' in html
     assert '<ul><li>Maths \\( x^2 + 1 \\)</li><li>English</li></ul>' in html
     assert '<a href="https://example.com/t" target="_blank" rel="noopener noreferrer nofollow">Timetable</a>' in html
     assert '<script>' not in html and '&lt;script&gt;' in html
-    assert '2 * 3 * 4' in html                         # lone stars are not italics
+    assert '2 * 3 * 4' in html                         # lone stars are not marks
+    # a message pasted from WhatsApp: *bold*, _italic_, ~struck~, • lists
+    wa = str(body_html('🚨 *JAMB 2027: 60 QUESTIONS* 🚨\n\n*SECTION A (25 questions)*\n'
+                       '• 1 reading text (*Wounds to Wings* by Samuel Adekoya) – 10 questions\n'
+                       '• Vowels – 2 questions\n\n_Note:_ ~old novel~ ~~The Lekki Headmaster~~'))
+    assert '<p>🚨 <b>JAMB 2027: 60 QUESTIONS</b> 🚨</p>' in wa and '<p><b>SECTION A (25 questions)</b></p>' in wa
+    assert '<li>1 reading text (<b>Wounds to Wings</b> by Samuel Adekoya) – 10 questions</li><li>Vowels – 2 questions</li>' in wa
+    assert '<i>Note:</i> <s>old novel</s> <s>The Lekki Headmaster</s>' in wa
+    assert plain('*Bold* _it_ ~gone~ **two** \\( a_1 \\)') == 'Bold it gone two a₁'
+    # underscores in a link are not italics
+    assert 'href="https://x.org/a_b_c"' in str(body_html('[see](https://x.org/a_b_c) and _this_'))
     # maths with * or _ inside is left exactly as typed
     assert '\\( a_1 * b_2 \\)' in str(body_html('Work out \\( a_1 * b_2 \\) now'))
     # javascript: links are never made

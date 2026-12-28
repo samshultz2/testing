@@ -665,8 +665,9 @@ function Inbox({ d, notify }) {
 const CAT = { Important: ['fa-circle-exclamation', 'bad'], Event: ['fa-calendar-day', 'mid'], Info: ['fa-circle-info', 'info'] };
 // Formatting buttons above the notice text: [label, icon, before, after, placeholder]
 const FMT = [
-  ['Bold', 'fa-bold', '**', '**', 'bold words'],
-  ['Italic', 'fa-italic', '*', '*', 'slanted words'],
+  ['Bold', 'fa-bold', '*', '*', 'bold words'],
+  ['Italic', 'fa-italic', '_', '_', 'slanted words'],
+  ['Cross out', 'fa-strikethrough', '~', '~', 'old words'],
   ['Heading', 'fa-heading', '\n## ', '\n', 'Heading'],
   ['Bullet list', 'fa-list-ul', '\n- ', '', 'item'],
   ['Numbered list', 'fa-list-ol', '\n1. ', '', 'item'],
@@ -821,7 +822,7 @@ function AnnForm({ d, notify, item, onDone, onCancel }) {
       <div className="cm-f"><span>Message</span>
         <FmtBar taRef={ta} value={f.body} onChange={(v) => set('body', v)} />
         <textarea ref={ta} rows={7} value={f.body} onChange={(e) => set('body', e.target.value)} placeholder="What do people need to know?" />
-        <small style={{ overflowWrap: 'anywhere' }}><code style={{ whiteSpace: 'normal' }}>{'**bold**  *italic*  ## heading  - list  [words](https://…)  \\( maths \\)  \\[ maths \\]  \\begin{tabular}'}</code></small>
+        <small style={{ overflowWrap: 'anywhere' }}><code style={{ whiteSpace: 'normal' }}>{'*bold* or **bold**  _italic_  ~crossed out~  ## heading  - list  [words](https://…)  \\( maths \\)  \\[ maths \\]  \\begin{tabular}'}</code></small>
       </div>
       <button type="button" className="rs-btn ghost sm" onClick={() => setPreview((x) => !x)} aria-expanded={preview}>
         <i className={'fas ' + (preview ? 'fa-eye-slash' : 'fa-eye')} aria-hidden="true" /> {preview ? 'Hide preview' : 'Preview'}</button>

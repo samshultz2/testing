@@ -43,25 +43,32 @@ REPLY_KINDS = [('', 'No reply needed'), ('yesno', 'Yes / No'), ('attend', "I'll 
 
 _MATH = re.compile(r'\\\((?:.|\n)*?\\\)|\\\[(?:.|\n)*?\\\]')
 _LINK = re.compile(r'\[([^\]\n]{1,200})\]\((https?://[^\s)<>"]{1,500})\)')
-_BOLD = re.compile(r'\*\*(?=\S)(.+?)(?<=\S)\*\*')
-_ITAL = re.compile(r'(?<![\w*])\*(?=\S)([^*\n]+?)(?<=\S)\*(?![\w*])|(?<![\w_])_(?=\S)([^_\n]+?)(?<=\S)_(?![\w_])')
+# Both ways of writing are understood: WhatsApp (*bold*, _italic_, ~struck~)
+# and web style (**bold**, ~~struck~~), so a message pasted from WhatsApp
+# looks the same here.
+_BOLD = re.compile(r'\*\*(?=\S)(.+?)(?<=\S)\*\*|(?<![\w*])\*(?=\S)([^*\n]+?)(?<=\S)\*(?![\w*])')
+_ITAL = re.compile(r'(?<![\w_])_(?=\S)([^_\n]+?)(?<=\S)_(?![\w_])')
+_STRIKE = re.compile(r'~~(?=\S)(.+?)(?<=\S)~~|(?<![\w~])~(?=\S)([^~\n]+?)(?<=\S)~(?![\w~])')
 
 
 def _inline(s):
     """One line of escaped text with its maths kept as typed and the inline
-    marks (bold, italic, links) made into HTML."""
+    marks (bold, italic, crossed out, links) made into HTML."""
     keep = []
 
-    def hold(m):
-        keep.append(m.group(0))
+    def hold(text):
+        keep.append(text)
         return '\x00%d\x00' % (len(keep) - 1)
-    s = _MATH.sub(hold, s)
+    s = _MATH.sub(lambda m: hold(str(escape(m.group(0)))), s)
     s = str(escape(s))
-    s = _LINK.sub(lambda m: '<a href="%s" target="_blank" rel="noopener noreferrer nofollow">%s</a>'
-                  % (m.group(2), m.group(1)), s)
-    s = _BOLD.sub(r'<b>\1</b>', s)
-    s = _ITAL.sub(lambda m: '<i>%s</i>' % (m.group(1) or m.group(2)), s)
-    return re.sub('\x00(\\d+)\x00', lambda m: str(escape(keep[int(m.group(1))])), s)
+    s = _LINK.sub(lambda m: hold('<a href="%s" target="_blank" rel="noopener noreferrer nofollow">%s</a>'
+                                 % (m.group(2), m.group(1))), s)
+    s = _BOLD.sub(lambda m: '<b>%s</b>' % (m.group(1) or m.group(2)), s)
+    s = _ITAL.sub(r'<i>\1</i>', s)
+    s = _STRIKE.sub(lambda m: '<s>%s</s>' % (m.group(1) or m.group(2)), s)
+    for _ in range(2):   # a link's text was held after its maths
+        s = re.sub('\x00(\\d+)\x00', lambda m: keep[int(m.group(1))], s)
+    return s
 
 
 def _blocks(text):
@@ -139,8 +146,12 @@ def plain(text, limit=None):
     s = _LINK.sub(r'\1', s)
     s = re.sub(r'^\s{0,3}#{1,3}\s+', '', s, flags=re.M)
     s = re.sub(r'^\s*[-*•]\s+', '• ', s, flags=re.M)
-    s = s.replace('**', '')
-    s = re.sub(r'(?<![\w*])\*(?=\S)([^*\n]+?)(?<=\S)\*(?![\w*])', r'\1', s)
+    keep = []
+    s = _MATH.sub(lambda m: keep.append(m.group(0)) or '\x00%d\x00' % (len(keep) - 1), s)
+    s = _BOLD.sub(lambda m: m.group(1) or m.group(2), s)
+    s = _ITAL.sub(r'\1', s)
+    s = _STRIKE.sub(lambda m: m.group(1) or m.group(2), s)
+    s = re.sub('\x00(\\d+)\x00', lambda m: keep[int(m.group(1))], s)
     from utils.mathtext import latex_to_text
     s = ' '.join((latex_to_text(s) or '').split())
     if limit and len(s) > limit:
