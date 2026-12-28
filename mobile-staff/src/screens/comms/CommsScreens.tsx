@@ -14,6 +14,9 @@ import { HBars, Panel, StackBar } from '../results/charts';
 import { AudienceChips, LIFT, NoticeBody, NoticeCard, NoticeFiles } from './NoticeCard';
 import { tbg, tfg, tbd } from '../../theme';
 import { useLeaveGuard } from '../../leaveGuard';
+import DateTimeField from '../../components/DateTimeField';
+
+const todayYmd = () => { const t = new Date(); return `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`; };
 
 /* Communication: the hub, the staff inbox (chats), the full message composer,
  * announcements, history, templates, parent contacts, reports and the
@@ -582,7 +585,7 @@ export function AnnouncementsScreen({ route }: any) {
       starts_on: edit.starts_iso, ends_on: edit.ends_iso, attachment_id: '',
       picture_ids: (edit.pictures || []).map((x: any) => x.id).join(','), file_ids: (edit.files || []).map((x: any) => x.id).join(','),
       targets: forStudents(edit) ? (edit.targets || []).join(',') : '', jamb_only: forStudents(edit) && edit.jamb_only ? 1 : '',
-      post_at: (edit.post_at_iso || '').trim().replace(' ', 'T'), reply_kind: edit.reply_kind || '' });
+      post_at: edit.post_at_iso || '', reply_kind: edit.reply_kind || '' });
     setBusy(false);
     if (!r.ok) return notify('error', r.error || 'Not saved.');
     setEdit(null); setPrev(null); notify('success', r.message || 'Saved.'); p.refresh();
@@ -701,10 +704,12 @@ export function AnnouncementsScreen({ route }: any) {
                   </>) : null}
                 {forStudents(edit) ? <Check label="Only JAMB students" sub="Students who have JAMB subjects" value={!!edit.jamb_only} onChange={(v) => setEdit({ ...edit, jamb_only: v })} /> : null}
                 <Select label="Category" value={edit.category} options={Array.from(new Set([...CATS, edit.category])).map((x) => ({ value: x, label: x }))} onChange={(v) => setEdit({ ...edit, category: v })} />
-                <Field label="Post later (YYYY-MM-DD HH:MM, empty = now)" value={(edit.post_at_iso || '').replace('T', ' ')} onChangeText={(v) => setEdit({ ...edit, post_at_iso: v })} placeholder="Now" />
-                <View style={{ flexDirection: 'row', gap: 8 }}>
-                  <View style={{ flex: 1 }}><Field label="Show from (YYYY-MM-DD)" value={edit.starts_iso} onChangeText={(v) => setEdit({ ...edit, starts_iso: v })} placeholder="Now" /></View>
-                  <View style={{ flex: 1 }}><Field label="Until" value={edit.ends_iso} onChangeText={(v) => setEdit({ ...edit, ends_iso: v })} placeholder="No end" /></View>
+                <DateTimeField label="Post later" time value={edit.post_at_iso || ''} onChange={(v) => setEdit((e: any) => ({ ...e, post_at_iso: v }))}
+                  placeholder="Now (tap to choose a time)" min={edit.id ? undefined : todayYmd()} />
+                <View style={{ flexDirection: 'row', gap: 8, alignItems: 'flex-start' }}>
+                  <DateTimeField label="Show from" value={edit.starts_iso || ''} onChange={(v) => setEdit((e: any) => ({ ...e, starts_iso: v }))} placeholder="Now" style={{ flex: 1 }} />
+                  <DateTimeField label="Until" value={edit.ends_iso || ''} onChange={(v) => setEdit((e: any) => ({ ...e, ends_iso: v }))} placeholder="No end"
+                    min={edit.starts_iso || undefined} style={{ flex: 1 }} />
                 </View>
                 <Select label="Ask staff for a reply (students and parents only read)" value={edit.reply_kind || ''} options={(p.data.reply_kinds || [{ value: '', label: 'No reply needed' }]).map((k: any) => ({ value: k.value, label: k.label }))} onChange={(v) => setEdit({ ...edit, reply_kind: v })} />
                 <Check label="Pin to the top" value={!!edit.is_pinned} onChange={(v) => setEdit({ ...edit, is_pinned: v })} />
