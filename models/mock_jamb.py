@@ -580,6 +580,11 @@ class StudyAnswer(db.Model):
     or a timed quiz). Every try is kept: the latest per question drives "my
     mistakes", and all of them drive per-topic accuracy."""
     __tablename__ = 'study_answers'
+    __table_args__ = (    # one student's answers by subject, by question, by date
+        db.Index('ix_study_answers_student_subject_time', 'student_id', 'subject_id', 'created_at'),
+        db.Index('ix_study_answers_student_question', 'student_id', 'question_id'),
+        db.Index('ix_study_answers_student_time', 'student_id', 'created_at'),
+    )
 
     id = db.Column(db.Integer, primary_key=True)
     student_id = db.Column(db.Integer, db.ForeignKey('students.id'), nullable=False, index=True)

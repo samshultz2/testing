@@ -182,7 +182,11 @@ function TodayList({ items, streak }: { items: TodayItem[]; streak?: number }) {
 }
 
 export default function StudyScreen({ navigation }: any) {
-  const { data, error, code, loading, saved, reload } = useSavedLoad<any>('/study');   // last copy at once, then fresh
+  // two parts at once: the page itself, then the slower cards (revision, English, badges)
+  const { data: main, error, code, loading, saved, reload: reloadMain } = useSavedLoad<any>('/study?part=1');   // last copy at once, then fresh
+  const { data: more, reload: reloadMore } = useSavedLoad<any>('/study/more');
+  const data = React.useMemo(() => (main ? { ...main, ...(more || {}) } : main), [main, more]);
+  const reload = React.useCallback(() => { reloadMain(); reloadMore(); }, [reloadMain, reloadMore]);
   // the student's own subjects are fetched quietly too, so tapping one opens at once
   useEffect(() => {
     if (data && !saved) (data.subjects || []).filter((s: any) => s.mine).slice(0, 6).forEach((s: any) => warm(`/study/subjects/${s.id}`));

@@ -61,9 +61,13 @@ def _abs_items(items):
 @api_v1_bp.route('/study')
 @student_required
 def study_home():
+    """The study home. ``?part=1`` leaves out the slower cards (revision,
+    English, badges) for the app to fetch from /study/more alongside."""
+    from flask import request
     from models import db
     from utils import study, study_coach as sc
     st = g.api_student
+    first = request.args.get('part') == '1'
     row = study.daily(st, create=False)
     dsubs = study.daily_subjects(st)
     proj = study.projection(st)
@@ -80,14 +84,8 @@ def study_home():
     except Exception:
         db.session.rollback()
         word = None
-    from utils import badges as _bd
-    try:
-        badge_sum = _bd.summary(st)
-    except Exception:
-        db.session.rollback()
-        badge_sum = None
-    return jsonify(plain({
-        **home_extras(st), 'word': word, 'badges': badge_sum,
+    out = {
+        **home_extras(st), 'word': word,
         'subjects': study.subjects_for(st), 'overview': study.overview(st),
         'daily': {'done': bool(row and row.completed_at), 'correct': row.correct if row else None,
                   'size': row.total if row else study.daily_per_subject() * len(dsubs),
@@ -95,9 +93,36 @@ def study_home():
         'cards': sc.deck_counts(st), 'projection': proj, 'countdown': study.countdown(st),
         'target': study.target_info(st), 'plan_today': plan_today,
         'jamb_focus': study.jamb_focus(st),
-        'week_goal': sc.week_goal(st), 'revise': _revise_summary(st), 'final_month': sc._final_safe(st, None),
-        'english': __import__('utils.english_revision', fromlist=['x']).card(st),
-    }))
+        'week_goal': sc.week_goal(st), 'final_month': sc._final_safe(st, None),
+    }
+    if first:
+        out['more'] = '/study/more'
+    else:
+        out.update(_home_more(st))
+    return jsonify(plain(out))
+
+
+@api_v1_bp.route('/study/more')
+@student_required
+def study_home_more():
+    """The study home's slower cards: due for revision, English, badges."""
+    return jsonify(plain(_home_more(g.api_student)))
+
+
+def _home_more(st):
+    from models import db
+    from utils import badges as _bd, english_revision as er
+    try:
+        badge_sum = _bd.summary(st)
+    except Exception:
+        db.session.rollback()
+        badge_sum = None
+    try:
+        english = er.card(st)
+    except Exception:
+        db.session.rollback()
+        english = None
+    return {'revise': _revise_summary(st), 'english': english, 'badges': badge_sum}
 
 
 def _revise_summary(st):

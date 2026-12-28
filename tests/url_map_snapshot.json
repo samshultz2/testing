@@ -1090,6 +1090,13 @@
 ]
 ],
 [
+"api_v1.study_home_more",
+"/api/v1/study/more",
+[
+"GET"
+]
+],
+[
 "api_v1.study_leaderboard",
 "/api/v1/study/leaderboard",
 [

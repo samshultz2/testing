@@ -48,7 +48,7 @@ export default function HomeScreen({ navigation }: any) {
   const { student, school } = useAuth();
   const { data, error, loading, reload } = useHome();
   // get the Study page ready while Home is open, so the Study tab opens at once
-  useEffect(() => { if (data && !data.offline) warm('/study'); }, [data]);
+  useEffect(() => { if (data && !data.offline) { warm('/study?part=1'); warm('/study/more'); } }, [data]);
   const online = useOnline();
   const ost = useStudyStatus();
   const [local, setLocal] = useState<{ streak: number; done: boolean; ahead: number }>({ streak: 0, done: false, ahead: 0 });

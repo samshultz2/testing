@@ -59,6 +59,7 @@ def _tick_dispatch_inner(app):
         for t in tenancy.list_tenants():
             if t.status != 'active' or not t.database_url:
                 continue
+            before = set(g.__dict__)
             try:
                 g.tenant_engine = _engine_for(t.database_url)
                 _tick_one(app)
@@ -66,6 +67,8 @@ def _tick_dispatch_inner(app):
                 app.logger.exception('scheduled-jobs tick failed for tenant %s', t.subdomain)
             finally:
                 g.pop('tenant_engine', None)
+                for k in set(g.__dict__) - before:      # nothing one school cached reaches the next
+                    g.pop(k, None)
     else:
         _tick_one(app)
 
@@ -145,6 +148,14 @@ def _tick_one(app):
             run_todo_pushes(app)
         except Exception:
             app.logger.exception('website study to-dos failed')
+        # Today's Daily mix, chosen overnight (1-6 am) for students
+        # who study, so the first open of the day is quick.
+        try:
+            from utils.study_prebuild import run as _prebuild_daily
+            _prebuild_daily(app)
+        except Exception:
+            db.session.rollback()
+            app.logger.exception('daily mix prebuild failed')
         # Weekly study summary to each student's phone (Sundays from 5 pm).
         try:
             from utils.study_work import run_weekly_student_summary
