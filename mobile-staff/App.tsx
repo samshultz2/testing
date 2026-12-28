@@ -76,7 +76,7 @@ import { AcArmsScreen, AcAssignmentScreen, AcAssignmentsScreen, AcClassesScreen,
 import { MockAdmissionTargetsScreen, MockBankAnalyticsScreen, MockBankScreen, MockBankSyllabusScreen, MockNeedsImagesScreen, MockNovelChapterScreen, MockNovelReadingScreen, MockNovelScreen, MockNovelsScreen, MockReportsScreen, MockUncodedScreen } from './src/screens/exams/MockBankScreens';
 import { BranchOverviewScreen, DashboardCustomizeScreen, ErrorLogScreen, GenTeacherImportScreen, ScanBatchScreen, ShareAppScreen, StudyAdminScreen, StudyNoteScreen, StudyNotesScreen, StudyVariantsScreen, StudyVariantEditScreen, StudyVariantFormulaScreen, StudyVersionsScreen, StudyWorkScreen, TasksScreen, TermAssessmentScreen, TermAssessmentsScreen } from './src/screens/Gap2Screens';
 import { AdmissionsDataScreen, CheckinQrScreen, CheckinScreen, DocTemplatesScreen, DuplicatesScreen, ExamSittingScreen, ExamSubjectsScreen, MoveRecordsScreen, PerformanceScreen, StudyGroupSetScreen, StudyGroupsScreen, SupportScreen, SupportThreadScreen, TimetableDesignerScreen, WaecNumbersScreen, WaecVerifyScreen } from './src/screens/GapScreens';
-import { CbtBankImportScreen, CbtBankScreen, CbtFillFromJambScreen, CbtLabSetupScreen, CbtSettingsScreen, CbtStudentActivityScreen, CbtSubjectTopicsScreen, CbtSyllabusScreen } from './src/screens/exams/CbtBankScreens';
+import { CbtBankImportScreen, CbtBankScreen, CbtFillFromJambScreen, CbtLabSetupScreen, CbtSettingsScreen, CbtStudentActivityScreen, CbtStudentTopicsScreen, CbtSubjectTopicsScreen, CbtSyllabusScreen } from './src/screens/exams/CbtBankScreens';
 import { CbtActivityScreen, CbtBankPickScreen, CbtDashboardScreen, CbtExamFormScreen, CbtExamScreen, CbtItemsScreen, CbtMonitorScreen, CbtPasswordsScreen, CbtResultsScreen, CbtReviewScreen } from './src/screens/exams/CbtScreens';
 import { ExamTimetablePasteScreen, ExamTimetableScreen, ExamTimetablesScreen } from './src/screens/exams/TimetableScreens';
 import { CbtQuestionEditorScreen } from './src/screens/exams/CbtQuestionEditor';
@@ -473,6 +473,7 @@ function Root() {
           <Stack.Screen name="CbtPasswords" component={CbtPasswordsScreen} options={{ title: 'Student passwords' }} />
           <Stack.Screen name="CbtActivity" component={CbtActivityScreen} options={{ title: 'Student activity' }} />
           <Stack.Screen name="CbtStudentActivity" component={CbtStudentActivityScreen} options={{ title: 'Student activity' }} />
+          <Stack.Screen name="CbtStudentTopics" component={CbtStudentTopicsScreen} options={{ title: 'Study history' }} />
           <Stack.Screen name="CbtBank" component={CbtBankScreen} options={{ title: 'Question bank' }} />
           <Stack.Screen name="CbtBankImport" component={CbtBankImportScreen} options={{ title: 'Import questions' }} />
           <Stack.Screen name="CbtSyllabus" component={CbtSyllabusScreen} options={{ title: 'Syllabus topics' }} />

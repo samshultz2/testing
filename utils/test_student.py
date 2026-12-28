@@ -362,4 +362,26 @@ def summary(st=None):
             'choices': {k: (getattr(st, k) or '') if st else '' for k in CHOICE_FIELDS},
             'jamb_target': (st.jamb_target if st else None),
             **choice_options(),
-            'class_name': opts.get(key, ''), 'classes': [{'key': k, 'name': n} for k, n in opts.items()]}
+            'class_name': opts.get(key, ''), 'classes': [{'key': k, 'name': n} for k, n in opts.items()],
+            'topics': [{'key': t['key'], 'subject': t['subject'], 'topic': t['topic'], 'answers': t['answers'],
+                        'questions': t['questions'], 'last': t['last'].strftime('%d %b %Y') if t['last'] else ''}
+                       for t in (studied_topics(st) if st is not None else [])]}
+
+
+
+# ---- clearing chosen topics from the test student's study history ---------------------------
+def studied_topics(st=None):
+    from utils import study_history
+    st = st or current()
+    return study_history.topics(st) if st is not None else []
+
+
+def clear_topics(keys, st=None):
+    from utils import study_history
+    st = st or current()
+    if st is None:
+        raise TestStudentError('There is no test student yet.')
+    try:
+        return study_history.clear(st, keys)
+    except study_history.NothingPicked as e:
+        raise TestStudentError(str(e))

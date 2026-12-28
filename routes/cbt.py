@@ -1840,7 +1840,40 @@ def student_activity_detail(student_id):
                            hours=hours, devices=sdev.for_student(st.id), failed=failed,
                            sessions=[{'kind': t.kind, 'device': t.device, 'created_at': t.created_at, 'last_used_at': t.last_used_at}
                                      for t in __import__('utils.student_remember', fromlist=['x']).signed_in(st.id)],
-                           can_sign_out=_can_manage_portal())
+                           can_sign_out=_can_manage_portal(), can_clear_topics=is_admin())
+
+
+@cbt_bp.route('/activity/<int:student_id>/topics', methods=['GET', 'POST'])
+@login_required
+def student_study_topics(student_id):
+    """Admins: one student's study history by topic, and removing chosen
+    topics from it (their questions stop coming back for review and stop
+    counting as seen; other topics, streaks and badges stay)."""
+    from utils import study_history
+    from utils.branch_scope import require_branch_access
+    from utils.test_student import everywhere
+    from utils.audit import log_action
+    if not is_admin():
+        abort(403)
+    st = everywhere(Student.query.filter(Student.id == student_id)).first_or_404()
+    require_branch_access(st.branch_id)
+    here = url_for('cbt.student_study_topics', student_id=st.id)
+    if request.method == 'POST':
+        try:
+            n = study_history.clear(st, request.form.getlist('topic'))
+        except study_history.NothingPicked as e:
+            return _err(str(e), here)
+        log_action('study_history.clear_topics', target_type='student', target_id=st.id, target_label=st.full_name)
+        return _ok('Removed %d answer%s from those topics: they no longer come back for review or count as seen. '
+                   'Other topics, streaks and badges stay.' % (n, '' if n == 1 else 's'), here)
+    topics = [{'key': t['key'], 'subject': t['subject'], 'topic': t['topic'], 'answers': t['answers'],
+               'questions': t['questions'], 'last': t['last'].strftime('%d %b %Y') if t['last'] else ''}
+              for t in study_history.topics(st)]
+    if _wants_json():      # the staff app
+        return jsonify({'st': {'id': st.id, 'name': st.full_name, 'student_id': st.student_id},
+                        'topics': topics, 'submit_url': here})
+    return render_template('cbt/student_topics.html', st=st, topics=topics, submit_url=here,
+                           back_url=url_for('cbt.student_activity_detail', student_id=st.id))
 
 
 @cbt_bp.route('/activity/<int:student_id>/sign-out', methods=['POST'])

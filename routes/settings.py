@@ -2478,6 +2478,11 @@ def test_student():
                 ts.start_fresh()
                 log_action('test_student.fresh', target_type='student', target_label='test student')
                 return _ok('Started fresh: the test student has no answers, streaks or papers now.', here)
+            if action == 'clear_topics':
+                n = ts.clear_topics(request.form.getlist('topic'))
+                log_action('test_student.clear_topics', target_type='student', target_label='test student')
+                return _ok('Removed %d answer%s from those topics: they no longer come back for review or count as '
+                           'seen. Streaks, badges and other topics stay.' % (n, '' if n == 1 else 's'), here)
             if action == 'remove':
                 ts.remove()
                 log_action('test_student.remove', target_type='student', target_label='test student')

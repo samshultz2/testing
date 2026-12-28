@@ -73,6 +73,12 @@
 
   {% if v.exists %}
   <div class="rs-card ts-card">
+    <h3>Topics in its study history</h3>
+    {% set topics = v.topics %}{% set who = "the test student's" %}{% set extra_fields = '<input type="hidden" name="action" value="clear_topics">' %}
+    {% include "_study_topics_form.html" %}
+  </div>
+
+  <div class="rs-card ts-card">
     <h3>Start again</h3>
     <div class="ts-act">
       <form method="post" onsubmit="return confirm('Start fresh? Its answers, streaks, badges and papers are cleared. The details and password stay.')">

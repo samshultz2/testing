@@ -1,0 +1,32 @@
+{# Ticked topics to remove from a student's study history. Needs: topics, who, extra_fields. #}
+    {% if topics %}
+    <p class="text-muted" style="margin:.2rem 0 .6rem">Tick topics to remove them from {{ who }} history: their questions stop coming back for review, stop counting as seen, and stop showing as due. Other topics, streaks and badges stay.</p>
+    <form method="post" id="tsTopics" data-confirm="Remove the ticked topics from {{ who }} study history?">
+      <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">{{ extra_fields|safe }}
+      <input type="search" id="tsTopicFind" class="form-control" placeholder="Find a topic or subject" style="max-width:320px;margin-bottom:.5rem" aria-label="Find a topic">
+      <div style="max-height:420px;overflow:auto;border:1px solid var(--border-color);border-radius:12px">
+        <table class="table table-sm" style="margin:0">
+          <thead><tr><th style="width:2rem"><input type="checkbox" id="tsAll" aria-label="Tick all shown"></th><th>Subject</th><th>Topic</th><th>Questions</th><th>Last</th></tr></thead>
+          <tbody>
+          {% for t in topics %}
+            <tr data-find="{{ (t.subject ~ ' ' ~ t.topic)|lower }}"><td><input type="checkbox" name="topic" value="{{ t.key }}" aria-label="{{ t.topic }}"></td>
+              <td>{{ t.subject }}</td><td>{{ t.topic }}</td><td>{{ t.questions }}{% if t.answers > t.questions %} <small class="text-muted">({{ t.answers }} tries)</small>{% endif %}</td><td><small>{{ t.last }}</small></td></tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <button class="btn btn-outline-danger" type="submit" style="margin-top:.6rem"><i class="fas fa-eraser"></i> Remove ticked topics</button>
+    </form>
+<script nonce="{{ csp_nonce }}">(function () {
+  var f = document.getElementById('tsTopics'), q = document.getElementById('tsTopicFind'), all = document.getElementById('tsAll');
+  var rows = [].slice.call(f.querySelectorAll('tbody tr'));
+  q.addEventListener('input', function () { var w = q.value.toLowerCase().trim();
+    rows.forEach(function (r) { r.style.display = !w || r.dataset.find.indexOf(w) >= 0 ? '' : 'none'; }); });
+  all.addEventListener('change', function () { rows.forEach(function (r) { if (r.style.display !== 'none') r.querySelector('input').checked = all.checked; }); });
+  f.addEventListener('submit', function (e) {
+    if (!f.querySelector('tbody input:checked')) { e.preventDefault(); alert('Tick the topics to remove.'); return; }
+    if (!confirm(f.dataset.confirm)) e.preventDefault(); });
+})();</script>
+    {% else %}
+    <p class="text-muted" style="margin:.2rem 0 0">It hasn't answered any study questions yet.</p>
+    {% endif %}

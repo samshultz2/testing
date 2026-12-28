@@ -286,6 +286,7 @@ registerRoutes([
   [/^\/cbt\/passwords\/?(\?|$)/, 'CbtPasswords'],
   [/^\/cbt\/activity\/?(\?|$)/, 'CbtActivity'],
   [/^\/cbt\/activity\/\d+\/?(\?|$)/, 'CbtStudentActivity'],
+  [/^\/cbt\/activity\/\d+\/topics\/?(\?|$)/, 'CbtStudentTopics'],
   [/^\/cbt\/bank\/import\/?(\?|$)/, 'CbtBankImport'],
   [/^\/cbt\/bank\/?(\?|$)/, 'CbtBank'],
   [/^\/cbt\/syllabus\/?(\?|$)/, 'CbtSyllabus'],

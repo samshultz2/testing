@@ -12,6 +12,7 @@ import { Button, C, F, Field, Icon, IconName, s, Text } from '../../ui';
 import { HBars, Panel } from '../results/charts';
 import { plain } from './CbtScreens';
 import { tbg, tfg, tbd } from '../../theme';
+import StudyTopics from '../../components/StudyTopics';
 
 /* The CBT question bank and everything around it: the bank itself (browse,
  * filter, write, import, remove), the WAEC/JAMB syllabus that feeds the topic
@@ -657,7 +658,22 @@ function ActUsage({ d, onSignOut, busy }: { d: any; onSignOut: () => void; busy:
   );
 }
 
-export function CbtStudentActivityScreen({ route }: any) {
+export function CbtStudentTopicsScreen({ route }: any) {
+  const p = useSite(route.params?.url);
+  const d = p.data;
+  const { notify, banner } = useNotice();
+  return (
+    <PageView p={p}>{() => (
+      <>
+        <Head title="Study history by topic" sub={[d.st?.name, d.st?.student_id].filter(Boolean).join(' · ')} />
+        {banner}
+        <StudyTopics topics={d.topics} url={d.submit_url} who="this student's" onDone={p.refresh} notify={notify} />
+      </>
+    )}</PageView>
+  );
+}
+
+export function CbtStudentActivityScreen({ route, navigation: nav }: any) {
   const p = useSite(route.params?.url);
   const d = p.data;
   const { notify, banner } = useNotice();
@@ -690,6 +706,8 @@ export function CbtStudentActivityScreen({ route }: any) {
         <Tiles items={[{ label: 'Minutes today', value: d.spent?.today ?? 0 }, { label: 'Per day used', value: `${d.spent?.average ?? 0} min` }, { label: 'Wrong passwords', value: d.failed ?? 0 }]} />
         <ActPerformance perf={d.perf} />
         <ActUsage d={d} onSignOut={signOut} busy={busy} />
+        {d.can_clear_topics ? <Button title="Study history by topic" icon="layers-outline" kind="ghost" style={{ marginBottom: 10 }}
+          onPress={() => nav.navigate('CbtStudentTopics', { url: `${B}/activity/${d.st?.id}/topics` })} /> : null}
         <Text style={{ color: C.ink, fontWeight: '800', fontSize: 15, marginTop: 6, marginBottom: 2 }}>What they did</Text>
         {(d.groups || []).map(([date, evs]: any) => (
           <View key={date} style={{ marginBottom: 6 }}>

@@ -256,3 +256,84 @@ def test_its_question_reports_reach_the_staff(app, made, client):
 def Student_hidden(sid):
     from models import Student
     return Student.query.filter_by(id=sid).first() is None      # still out of every student list
+
+
+def _two_topic_answers(app, st_id):
+    """Two questions in two topics answered by this student, plus a flashcard."""
+    from models import db, MockJAMBQuestion, Subject, StudyAnswer, StudyCard
+    with app.app_context():
+        subj = Subject.query.first()
+        if subj is None:
+            subj = Subject(name='Tess Subject'); db.session.add(subj); db.session.flush()
+        qs = []
+        for t in ('Tess Topic One', 'Tess Topic Two'):
+            q = MockJAMBQuestion(subject_id=subj.id, question_text='Tess %s?' % t, option_a='1', option_b='2',
+                                 option_c='3', option_d='4', correct_option='A', topic=t)
+            db.session.add(q); db.session.flush(); qs.append(q.id)
+            db.session.add(StudyAnswer(student_id=st_id, question_id=q.id, subject_id=subj.id, selected='B',
+                                       is_correct=False, mode='practice'))
+        db.session.add(StudyCard(student_id=st_id, subject_id=subj.id, kind='q', source='mistake', question_id=qs[0],
+                                 topic='Tess Topic One', front='f', back='b', box=0))
+        db.session.commit()
+        return subj.id, qs
+
+
+def _drop(app, qs):
+    from models import db, MockJAMBQuestion, StudyAnswer, StudyCard
+    from utils.test_student import everywhere
+    with app.app_context():
+        everywhere(StudyAnswer.query.filter(StudyAnswer.question_id.in_(qs))).delete(synchronize_session=False)
+        everywhere(StudyCard.query.filter(StudyCard.question_id.in_(qs))).delete(synchronize_session=False)
+        MockJAMBQuestion.query.filter(MockJAMBQuestion.id.in_(qs)).delete(synchronize_session=False)
+        db.session.commit()
+
+
+def test_admin_removes_chosen_topics_from_its_history(app, made, auth_client):
+    from tests.conftest import page_token
+    from models import StudyAnswer, StudyCard
+    from utils import test_student as ts
+    with app.app_context():
+        sid = ts.current().id
+    subj, qs = _two_topic_answers(app, sid)
+    try:
+        r = auth_client.get('/settings/test-student', headers=JSON).get_json()
+        mine = [t for t in r['topics'] if t['topic'].startswith('Tess Topic')]
+        assert len(mine) == 2 and 'ids' not in mine[0]
+        one = [t['key'] for t in mine if t['topic'] == 'Tess Topic One']
+        r = auth_client.post('/settings/test-student', data={'_csrf_token': page_token(auth_client),
+                                                              'action': 'clear_topics', 'topic': one}, headers=JSON)
+        assert r.get_json()['ok'], r.get_json()
+        with app.app_context():
+            left = ts.everywhere(StudyAnswer.query.filter(StudyAnswer.student_id == sid)).all()
+            assert [a.question_id for a in left] == [qs[1]]                 # the other topic stays
+            assert ts.everywhere(StudyCard.query.filter(StudyCard.student_id == sid)).count() == 0
+        r = auth_client.post('/settings/test-student', data={'_csrf_token': page_token(auth_client),
+                                                              'action': 'clear_topics'}, headers=JSON)
+        assert not r.get_json()['ok']                                       # nothing ticked
+    finally:
+        _drop(app, qs)
+
+
+def test_admin_removes_chosen_topics_for_any_student(app, school, auth_client):  # noqa: F811
+    from tests.conftest import page_token
+    from models import db, Student, StudyAnswer
+    with app.app_context():
+        st = Student.query.filter(Student.is_active.is_(True)).first()
+        sid = st.id
+    subj, qs = _two_topic_answers(app, sid)
+    try:
+        url = '/cbt/activity/%d/topics' % sid
+        r = auth_client.get(url, headers=JSON)
+        assert r.status_code == 200, r.data[:300]
+        d = r.get_json()
+        assert {'Tess Topic One', 'Tess Topic Two'} <= {t['topic'] for t in d['topics']}
+        key = [t['key'] for t in d['topics'] if t['topic'] == 'Tess Topic Two']
+        r = auth_client.post(url, data={'_csrf_token': page_token(auth_client), 'topic': key}, headers=JSON)
+        assert r.get_json()['ok'], r.get_json()
+        with app.app_context():
+            assert {a.question_id for a in StudyAnswer.query.filter(StudyAnswer.student_id == sid,
+                                                                     StudyAnswer.question_id.in_(qs))} == {qs[0]}
+        assert auth_client.get(url).status_code == 200                      # the website page
+        assert auth_client.get('/cbt/activity/%d' % sid).status_code == 200
+    finally:
+        _drop(app, qs)

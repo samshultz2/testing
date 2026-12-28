@@ -430,7 +430,7 @@ TEMPLATE_DATA = {
     'exam_halls.index', 'exam_halls.allocate', 'exam_halls.view_plan',
     # CBT pages without a JSON mode of their own
     'cbt.exam_detail', 'cbt.edit_question', 'cbt.monitor', 'cbt.attempt_review', 'cbt.student_activity',
-    'cbt.student_activity_detail', 'cbt.passwords', 'cbt.bank', 'cbt.import_from_bank',
+    'cbt.student_activity_detail', 'cbt.student_study_topics', 'cbt.passwords', 'cbt.bank', 'cbt.import_from_bank',
     'cbt.bank_import', 'cbt.syllabus', 'cbt.fill_from_jamb_bank',
     # results analytics (WAEC / NECO / JAMB, mocks, predictions)
     'results.analytics_hub', 'results.analytics_insights', 'results.analytics_by_class',

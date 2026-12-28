@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% from "results/_board_shell.html" import bx_head with context %}
+{% block title %}{{ st.full_name }} · Study history - {{ app_name }}{% endblock %}
+{% block breadcrumb %}<a href="{{ url_for('cbt.dashboard') }}">CBT</a> / <a href="{{ url_for('cbt.student_activity', show='all') }}">Student activity</a> / <a href="{{ back_url }}">{{ st.full_name }}</a> / <span>Study history</span>{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{{ bundle_url('css/results-kit.css') }}">{% endblock %}
+{% block content %}
+<div class="rs bx" style="max-width:860px">
+  {% call bx_head('fa-eraser', 'Study history by topic', st.full_name ~ ' · ' ~ st.student_id) %}
+    <a class="rs-btn ghost" href="{{ back_url }}"><i class="fas fa-arrow-left" aria-hidden="true"></i><span class="rs-hide-sm">Back</span></a>
+  {% endcall %}
+  <div class="rs-card" style="padding:1rem 1.1rem">
+    {% set who = "this student's" %}{% set extra_fields = '' %}
+    {% include "_study_topics_form.html" %}
+  </div>
+</div>
+{% endblock %}

@@ -12,6 +12,7 @@ import { F2 } from './AdmissionsScreens';
 import { Line, Pill, useRefocus, useRun } from './HrScreens';
 import { Check } from '../../kit';
 import { tbg, tfg, tbd } from '../../theme';
+import StudyTopics from '../../components/StudyTopics';
 
 /* Settings: the hub (health strip and every setting grouped by job, with
  * search), school info and logo, academic rules, grade scale, behaviour
@@ -1278,6 +1279,7 @@ export function SetTestStudentScreen({ route }: any) {
               <Text key={t} style={{ color: C.ink, fontSize: 13.5, lineHeight: 20, marginBottom: 4 }}>•  {t}</Text>
             ))}
           </Panel>
+          {d.exists ? <StudyTopics topics={d.topics} url={d.submit_url} extra={{ action: 'clear_topics' }} who="the test student's" onDone={p.refresh} notify={notify} /> : null}
           {d.exists ? (
             <Panel icon="refresh-outline" title="Start again">
               <Button title="Start fresh" icon="refresh-outline" kind="ghost" onPress={() => other('fresh')} disabled={busy} />
