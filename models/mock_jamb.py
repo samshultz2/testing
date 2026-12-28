@@ -1024,6 +1024,7 @@ class StudyRound(db.Model):
     correct = db.Column(db.Integer, nullable=False, default=0)
     answered = db.Column(db.Integer, nullable=False, default=0)
     asked = db.Column(db.Integer, nullable=False, default=0)
+    question_ids = db.Column(db.Text)                   # JSON list of the set's answered questions, for its review
     created_at = db.Column(db.DateTime, default=datetime.now, index=True)
 
 

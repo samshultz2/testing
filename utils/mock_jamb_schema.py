@@ -109,6 +109,10 @@ def ensure_mock_jamb_schema():
     if sp is not None and 'nudges' not in sp:
         stmts.append('ALTER TABLE study_prefs ADD COLUMN nudges BOOLEAN DEFAULT TRUE')
 
+    sr_ = _cols(insp, 'study_rounds')
+    if sr_ is not None and 'question_ids' not in sr_:
+        stmts.append('ALTER TABLE study_rounds ADD COLUMN question_ids TEXT')
+
     if stmts:
         try:
             with engine.begin() as conn:

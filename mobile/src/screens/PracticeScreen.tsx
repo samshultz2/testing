@@ -181,7 +181,8 @@ export default function PracticeScreen({ route, navigation }: any) {
     const sid = subjectId || data?.subject_id || local?.sid || items[0]?.subject_id;
     if (!sid) return;
     api.post('/study/round', { subject_id: sid, mode: data?.step ? 'steps' : mode, correct: score, answered: answeredN,
-      asked: items.length, topic: data?.topic || local?.topic || '', step: data?.step?.label || '' })
+      asked: items.length, topic: data?.topic || local?.topic || '', step: data?.step?.label || '',
+      qids: items.filter((x) => marks[x.id]).map((x) => x.id) })
       .then((r: any) => { if (r?.ok) setRoundMsg('Score saved to your recent scores.'); })
       .catch(() => setRoundMsg(''));
   }, [showRes]);

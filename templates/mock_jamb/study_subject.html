@@ -58,6 +58,9 @@
 .ss-rounds{display:grid;gap:.45rem}
 .ss-round{display:flex;align-items:center;gap:.7rem;padding:.55rem .7rem;border:1px solid #e5e7eb;border-radius:12px}
 .ss-round .pc{font-weight:800;min-width:3.2rem;text-align:center}
+.ss-round time{font-size:.76rem}
+.ss-round .ss-rvw{flex:none;display:inline-flex;gap:.35rem;align-items:center;font-weight:700;font-size:.84rem;color:#4338ca;background:#eef2ff;border-radius:999px;padding:.4rem .8rem;text-decoration:none}
+.ss-round .ss-rvw:hover{background:#e0e7ff}
 .ss-round .pc.good{color:#15803d}.ss-round .pc.mid{color:#b45309}.ss-round .pc.bad{color:#b91c1c}
 .ss-round .tx{flex:1;display:flex;flex-direction:column;min-width:0}
 .ss-round .tx small{color:#64748b;font-size:.8rem}
@@ -133,8 +136,9 @@
     <div class="ss-round">
       <span class="pc {{ 'good' if r.pct >= 70 else ('mid' if r.pct >= 50 else 'bad') }}">{{ r.pct }}%</span>
       <span class="tx"><b>{{ r.correct }} of {{ r.answered }} right</b>{% if r.answered < r.asked %} <small>({{ r.asked - r.answered }} skipped)</small>{% endif %}
-        <small>{{ r.label }}{% if r.topic %} · {{ r.topic }}{% endif %}{% if r.step %} · {{ r.step }}{% endif %}</small></span>
-      <time class="p-muted" datetime="{{ r.at }}">{{ r.at|replace('T', ' ') }}</time>
+        <small>{{ r.label }}{% if r.topic %} · {{ r.topic }}{% endif %}{% if r.step %} · {{ r.step }}{% endif %}</small>
+        <time class="p-muted" datetime="{{ r.at }}">{{ r.at|replace('T', ' ') }}</time></span>
+      <a class="ss-rvw" href="{{ url_for('mock_jamb_portal.study_round_review', round_id=r.id) }}" aria-label="Review this set: {{ r.correct }} of {{ r.answered }} right"><i class="fas fa-magnifying-glass" aria-hidden="true"></i> Review</a>
     </div>
     {% endfor %}
   </div>

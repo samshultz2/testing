@@ -5122,11 +5122,30 @@ def study_round():
         if sid and not study.subject_allowed(student, int(sid) if str(sid).isdigit() else 0):
             return jsonify({'error': 'subject'}), 403
         row = study.record_round(student, sid, d.get('mode'), d.get('correct'), d.get('answered'), d.get('asked'),
-                                 topic=d.get('topic'), step=d.get('step'))
+                                 topic=d.get('topic'), step=d.get('step'),
+                                 question_ids=d.get('qids') if isinstance(d.get('qids'), list) else None)
         if row is None:
             return jsonify({'ok': False})
         db.session.commit()
         return jsonify({'ok': True, 'id': row.id})
+    return _inner()
+
+
+@mock_jamb_portal_bp.route('/study/round/<int:round_id>')
+def study_round_review(round_id):
+    """One of "Your recent scores" again: the score, the questions got wrong
+    and their explanations. Only while the score is on the list (an hour)."""
+    from routes.cbt import cbt_login_required
+
+    @cbt_login_required
+    def _inner():
+        from utils import study
+        student = _study_student()
+        rv = study.round_review(student, round_id)
+        if rv is None:
+            flash('That set has left your recent scores (they show for an hour), so it can no longer be reviewed.', 'info')
+            return redirect(url_for('mock_jamb_portal.study_home'))
+        return render_template('mock_jamb/study_round_review.html', student=student, rv=rv)
     return _inner()
 
 

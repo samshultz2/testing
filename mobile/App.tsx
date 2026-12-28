@@ -39,7 +39,7 @@ import PracticeScreen from './src/screens/PracticeScreen';
 import CardsScreen from './src/screens/CardsScreen';
 import ProgressScreen from './src/screens/ProgressScreen';
 import CalculatorScreen from './src/screens/CalculatorScreen';
-import { PaperHomeScreen, PaperResultScreen, PaperSitScreen } from './src/screens/PaperScreens';
+import { PaperHomeScreen, PaperResultScreen, PaperSitScreen, RoundReviewScreen } from './src/screens/PaperScreens';
 import {
   LeaderboardScreen, MyReportsScreen, NovelChapterScreen, NovelMarksScreen, NovelPeopleScreen, NovelScreen, NovelWordsScreen, PlanScreen, RepeatsScreen, SprintScreen,
   TopicNotesScreen,
@@ -160,6 +160,7 @@ function Routes({ baseUrl, school, student }: { baseUrl: string; school: any; st
           <Stack.Screen name="PaperHome" component={PaperHomeScreen} options={{ title: 'Practice paper' }} />
           <Stack.Screen name="PaperSit" component={PaperSitScreen} options={{ title: 'Practice paper', gestureEnabled: false }} />
           <Stack.Screen name="PaperResult" component={PaperResultScreen} options={{ title: 'Paper result' }} />
+          <Stack.Screen name="RoundReview" component={RoundReviewScreen} options={{ title: 'Review' }} />
           <Stack.Screen name="Novel" component={NovelScreen} options={{ title: 'The JAMB novel' }} />
           <Stack.Screen name="NovelChapter" component={NovelChapterScreen} options={{ title: 'Chapter' }} />
           <Stack.Screen name="NovelMarks" component={NovelMarksScreen} options={{ title: 'My highlights' }} />

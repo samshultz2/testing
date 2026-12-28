@@ -382,7 +382,8 @@
       if (roundSent || !U.round || !done) return;
       roundSent = true;
       var row = {subject_id: cfg.subject_id, mode: cfg.step ? 'steps' : MODE, correct: ok, answered: done, asked: ITEMS.length,
-                 topic: cfg.topic || '', step: cfg.step ? (cfg.step.label || '') : ''};
+                 topic: cfg.topic || '', step: cfg.step ? (cfg.step.label || '') : '',
+                 qids: ITEMS.filter(function (q, k) { return state[k] && state[k].done; }).map(function (q) { return q.id; })};
       var note = function (t) { var el = app.querySelector('.sx-res'); if (el) { var p = document.createElement('p'); p.className = 'p-muted sx-saved'; p.style.fontSize = '.85rem'; p.innerHTML = t; el.appendChild(p); } };
       if (offline || !online()) {
         try { var l = JSON.parse(localStorage.getItem(RKEY) || '[]') || []; l.push(row); localStorage.setItem(RKEY, JSON.stringify(l.slice(-50))); } catch (e) { /* blocked */ }

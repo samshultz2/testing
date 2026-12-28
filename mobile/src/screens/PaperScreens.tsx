@@ -325,3 +325,82 @@ function TimeCard({ t }: { t: any }) {
     </Card>
   );
 }
+
+/** One of "Your recent scores" again: the score, what was got wrong and why.
+ *  Open while the score is on the list (an hour after the set). Options are
+ *  shown by their text, not a letter: the set showed them in a shuffled order. */
+export function RoundReviewScreen({ route, navigation }: any) {
+  const { baseUrl } = useAuth();
+  const id = route.params.id;
+  const { data, error, loading, reload } = useLoad(() => api.get<any>(`/study/round/${id}`), [id]);
+  const [onlyWrong, setOnlyWrong] = useState(true);
+  const doc = useRef<any>(null);
+  const askWhy = async (qid: number) => {
+    const put = (html: string) => doc.current?.run(`(function(){var b=document.querySelector('#rv${qid} .whyb');if(b){b.outerHTML=${JSON.stringify(html)};window.__typeset&&window.__typeset();}})()`);
+    try {
+      const r: any = await api.post('/study/explain', { qid });
+      if (r.html) {
+        (data.rows || []).forEach((x: any) => { if (x.id === qid) x.explain = r.html; });
+        put(`<div class="extra"><b>Why:</b> ${r.html}</div>`);
+      } else put(`<p class="extra">${r.error === 'disputed' ? 'The marked answer to this question may be wrong — your teachers have been asked to check it.'
+        : r.error === 'limit' ? "You've asked for a lot of explanations today — try again tomorrow, or ask your teacher."
+        : r.error === 'novel' || r.error === 'needs_text' ? "This one depends on the set text, so it can't be explained automatically — ask your teacher."
+        : "Couldn't get an explanation just now — try again later."}</p>`);
+    } catch { put(`<p class="extra">Explanations need a connection — try again when you're online.</p>${whyButton(qid)}`); }
+  };
+  if (loading && !data) return <Loading page />;
+  if (error) return <Screen><ErrorBox message={error} onRetry={reload} /></Screen>;
+  const all: any[] = data.rows || [];
+  const nBad = all.filter((r) => !r.ok).length;
+  const shown = onlyWrong && nBad ? all.filter((r) => !r.ok) : all;
+  const rows = shown.map((r: any) => ({
+    n: r.n,
+    html: (r.variant_note ? `<p style="color:#6366f1;font-size:12px;font-weight:700;margin:0 0 4px">${r.variant_note}</p>` : '') + r.html
+      + (r.theory ? `<p style="font-weight:700;color:${r.ok ? '#15803d' : '#b91c1c'}">${r.ok ? 'You marked it right.' : r.partly ? 'You marked it partly right.' : 'You marked it wrong.'}</p>`
+        + (r.answer ? `<div class="extra"><b>Model answer:</b> ${r.answer}</div>` : '') : ''),
+    image: r.image || null, passage: r.passage || null,
+    state: (r.ok ? 'correct' : r.mine || r.theory ? 'wrong' : 'skipped') as any,
+    options: r.theory ? [] : [
+      ...(r.mine && !r.ok ? [{ label: '✗', html: r.mine_text, pick: true, right: false }] : []),
+      { label: '✓', html: r.key_text, pick: r.ok, right: true },
+    ],
+    explanation: r.theory ? '' : r.explain,
+    why: !r.theory && !r.explain && !r.variant_note && !r.novel ? r.id : undefined,
+  }));
+  const chip = (label: string, on: boolean, press: () => void) => (
+    <Pressable key={label} onPress={press} accessibilityRole="button" accessibilityState={{ selected: on }}
+      style={{ paddingHorizontal: 14, paddingVertical: 8, borderRadius: 999, backgroundColor: on ? C.brand : C.soft }}>
+      <Text style={{ color: tfg(on ? '#fff' : C.brandDark), fontWeight: '700' }}>{label}</Text>
+    </Pressable>
+  );
+  const col = data.pct >= 70 ? C.good : data.pct >= 50 ? '#b45309' : C.bad;
+  return (
+    <View style={{ flex: 1, backgroundColor: tbg('#fff') }}>
+      <View style={{ padding: 12, paddingBottom: 6, flexDirection: 'row', alignItems: 'center' }}>
+        <Text style={{ fontSize: 30, fontWeight: '800', color: tfg(col), marginRight: 12 }}>{data.pct}%</Text>
+        <View style={{ flex: 1 }}>
+          <Text style={{ fontWeight: '700', color: C.ink }}>{data.correct} of {data.answered} right{data.answered < data.asked ? ` · ${data.asked - data.answered} skipped` : ''}</Text>
+          <Text style={{ color: C.slate, fontSize: 12.5 }} numberOfLines={2}>{[data.label, data.topic, data.step].filter(Boolean).join(' · ')} · {String(data.at || '').replace('T', ' ')}</Text>
+        </View>
+      </View>
+      {all.length ? (nBad ? (
+        <View style={{ flexDirection: 'row', gap: 6, paddingHorizontal: 12, paddingBottom: 8 }}>
+          {chip(`What I got wrong (${nBad})`, onlyWrong, () => setOnlyWrong(true))}
+          {chip(`All ${all.length}`, !onlyWrong, () => setOnlyWrong(false))}
+        </View>
+      ) : <Text style={{ paddingHorizontal: 14, paddingBottom: 8, color: C.good, fontWeight: '700' }}>Every answer right 🎉</Text>)
+        : <P muted style={{ paddingHorizontal: 14 }}>The questions of this set couldn't be found, but your score is saved.</P>}
+      {all.length ? (
+        <WebDoc ref={doc} key={String(onlyWrong)} base={baseUrl} body={reviewHtml(rows)}
+          onMessage={(m: any) => { if (m?.type === 'why' && m.qid) askWhy(Number(m.qid)); }} />
+      ) : null}
+      {nBad && data.subject_id ? (
+        <View style={{ padding: 10 }}>
+          <Button title={`Practise ${data.topic || 'this subject'} again`} icon="refresh"
+            onPress={() => navigation.navigate('Practice', { subjectId: data.subject_id, title: data.topic || data.subject, mode: 'practice',
+              query: `mode=practice&pick=all&n=10${data.topic ? `&topic=${encodeURIComponent(data.topic)}` : ''}` })} />
+        </View>
+      ) : null}
+    </View>
+  );
+}

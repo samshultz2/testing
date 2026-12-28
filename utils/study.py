@@ -6,6 +6,7 @@ which gives "my mistakes", per-topic accuracy and "weak topics"; bookmarks are
 StudyBookmark rows. Only bank questions that are ready to use are offered
 (questions waiting for a picture are held back, as in a mock).
 """
+import json
 import random
 from datetime import datetime, timedelta
 
@@ -1523,10 +1524,11 @@ def _count(v, top=200):
         return 0
 
 
-def record_round(student, subject_id, mode, correct, answered, asked, topic=None, step=None):
+def record_round(student, subject_id, mode, correct, answered, asked, topic=None, step=None, question_ids=None):
     """Save the score for one finished set, or None when it doesn't make sense
     (nothing answered, an unknown kind of set). The page or app sends it once
-    per set; numbers are kept within what's possible."""
+    per set; numbers are kept within what's possible. ``question_ids``: the
+    set's answered questions, so the set can be reviewed from the list."""
     from models import db, StudyRound
     if mode not in ROUND_MODES:
         return None
@@ -1543,6 +1545,18 @@ def record_round(student, subject_id, mode, correct, answered, asked, topic=None
                      topic=(str(topic).strip()[:200] or None) if topic else None,
                      step=(str(step).strip()[:120] or None) if step else None,
                      correct=correct, answered=answered, asked=max(asked, answered))
+    from utils.timeutil import now as _tnow
+    row.created_at = _tnow()        # the school's clock, as the hour on the list is counted
+    ids = []
+    for v in (question_ids or [])[:200]:
+        try:
+            v = int(v)
+        except (TypeError, ValueError):
+            continue
+        if v > 0 and v not in ids:
+            ids.append(v)
+    if ids:
+        row.question_ids = json.dumps(ids)
     db.session.add(row)
     return row
 
@@ -1571,3 +1585,123 @@ def recent_rounds(student, subject_id=None, limit=10, shown_for=ROUND_SHOWN_FOR)
                     'asked': r.asked, 'pct': round(100 * r.correct / r.answered) if r.answered else 0,
                     'at': r.created_at.isoformat(timespec='minutes') if r.created_at else None})
     return out
+
+
+ROUND_ANSWER_MODES = ('practice', 'quiz', 'drill', 'offline', 'theory')
+
+
+def _round_answers(round_row):
+    """[StudyAnswer] of one finished set, in the order answered: the saved
+    question list's latest answers before the score was saved, or (sets saved
+    before the list was kept) the answers given on the subject just before."""
+    from models import StudyAnswer, StudyRound
+    from utils.timeutil import now as _tnow
+    # answers carry the server's clock, the score the school's: line them up
+    skew = timedelta(minutes=round((datetime.now() - _tnow()).total_seconds() / 60))
+    at = round_row.created_at + skew
+    end = at + timedelta(minutes=2)
+    base = StudyAnswer.query.filter(StudyAnswer.student_id == round_row.student_id, StudyAnswer.created_at <= end)
+    try:
+        ids = [int(i) for i in json.loads(round_row.question_ids or '[]')]
+    except (TypeError, ValueError):
+        ids = []
+    if ids:
+        rows = (base.filter(StudyAnswer.question_id.in_(ids), StudyAnswer.created_at >= at - timedelta(days=2))
+                .order_by(StudyAnswer.created_at.desc(), StudyAnswer.id.desc()).all())
+        last = {}
+        for a in rows:
+            last.setdefault(a.question_id, a)
+        return [last[i] for i in ids if i in last]
+    prev = (StudyRound.query.filter(StudyRound.student_id == round_row.student_id, StudyRound.id < round_row.id,
+                                    StudyRound.subject_id == round_row.subject_id,
+                                    StudyRound.created_at <= round_row.created_at)
+            .order_by(StudyRound.id.desc()).first())
+    since = max(at - timedelta(hours=3), (prev.created_at + skew) if prev and prev.created_at else datetime.min)
+    q = base.filter(StudyAnswer.created_at > since, StudyAnswer.mode.in_(ROUND_ANSWER_MODES))
+    if round_row.subject_id:
+        q = q.filter(StudyAnswer.subject_id == round_row.subject_id)
+    rows = q.order_by(StudyAnswer.created_at.desc(), StudyAnswer.id.desc()).limit(max(1, round_row.answered or 0) * 2).all()
+    seen, out = set(), []
+    for a in rows:
+        if a.question_id in seen:
+            continue
+        seen.add(a.question_id)
+        out.append(a)
+        if len(out) >= (round_row.answered or 0):
+            break
+    return list(reversed(out))
+
+
+def round_review(student, round_id, shown_for=ROUND_SHOWN_FOR):
+    """One finished set from the recent scores, question by question: what
+    the student chose, the right answer and the explanation (as the student
+    saw it, new numbers included). None when it isn't theirs or has left the
+    recent scores list (an hour after it was finished)."""
+    from models import db, StudyRound, MockJAMBQuestion as Q, QuestionVariantAnswer, Subject
+    from utils.mathtext import question_html
+    from utils.timeutil import now as _tnow
+    r = db.session.get(StudyRound, int(round_id or 0))
+    if r is None or r.student_id != student.id or r.created_at is None:
+        return None
+    if shown_for is not None and r.created_at < _tnow() - shown_for:
+        return None
+    answers = _round_answers(r)
+    qs = {q.id: q for q in Q.query.filter(Q.id.in_([a.question_id for a in answers] or [-1])).all()}
+    seeds = {}
+    try:
+        seeds = {v.answer_id: v.seed for v in QuestionVariantAnswer.query.filter(
+            QuestionVariantAnswer.answer_id.in_([a.id for a in answers] or [-1])).all()}
+    except Exception:
+        db.session.rollback()
+    sub = db.session.get(Subject, r.subject_id) if r.subject_id else None
+    rows = []
+    for a in answers:
+        q = qs.get(a.question_id)
+        if q is None:
+            continue
+        theory = q.question_type == 'theory'
+        novel = (q.section or '') == 'novel'
+        text, opts, key = q.question_text, [(L, v) for L, v in q.options if v], (q.correct_option or '').upper()
+        explain = q.explanation if (q.explanation and not (novel and q.explanation_source == 'ai')) else ''
+        note = ''
+        seed = seeds.get(a.id)
+        if seed:
+            v = _variant_view(q, seed)
+            if v:
+                text, opts, key, explain = v['text'], v['options'], v['correct'], v.get('explain') or ''
+                note = 'New numbers, same method' if seed > 0 else 'Same point, new wording'
+        o = {L: str(question_html(t)) for L, t in opts}
+        mine = (a.selected or '').upper() if not theory else ''
+        p = q.passage
+        rows.append({'id': q.id, 'n': len(rows) + 1, 'theory': theory, 'html': str(question_html(text)),
+                     'image': q.image_url or (p.image_url if p is not None else '') or '',
+                     'passage': ({'title': p.title or p.kind_label, 'html': str(question_html(p.body))} if p is not None else None),
+                     'ok': bool(a.is_correct), 'mine': mine, 'mine_text': o.get(mine, ''),
+                     'key': '' if theory else key, 'key_text': '' if theory else o.get(key, ''),
+                     'answer': str(question_html(q.answer_text)) if (theory and q.answer_text) else '',
+                     'partly': theory and a.selected == 'P',
+                     'explain': str(question_html(explain)) if explain else '', 'novel': novel, 'variant_note': note})
+    right = sum(1 for x in rows if x['ok'])
+    return {'id': r.id, 'label': ROUND_LABEL.get(r.mode, r.mode), 'mode': r.mode, 'topic': r.topic or '', 'step': r.step or '',
+            'subject_id': r.subject_id, 'subject': sub.name if sub else '',
+            'correct': r.correct, 'answered': r.answered, 'asked': r.asked,
+            'pct': round(100 * r.correct / r.answered) if r.answered else 0,
+            'at': r.created_at.isoformat(timespec='minutes'),
+            'rows': rows, 'wrong': sum(1 for x in rows if not x['ok']), 'found': len(rows), 'found_right': right}
+
+
+def _variant_view(q, seed):
+    """{text, options, correct, explain} of the version (new numbers or AI
+    wording) a student was shown, or None."""
+    try:
+        seed = int(seed)
+        if seed < 0:
+            from utils import ai_versions
+            d = ai_versions.shown(q, seed)
+            return {'text': d['text'], 'options': d['options'], 'correct': d['correct'], 'explain': d.get('explain')} if d else None
+        from utils import question_variants as qv
+        tpl = qv.template_for(q.id)
+        v = qv.make(tpl, seed) if tpl else None
+        return {'text': v['text'], 'options': v['options'], 'correct': v['correct'], 'explain': v.get('explain')} if v else None
+    except Exception:
+        return None

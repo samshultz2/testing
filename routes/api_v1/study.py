@@ -359,11 +359,25 @@ def study_round():
         if _off is not None:
             return _off
     row = study.record_round(g.api_student, sid, d.get('mode'), d.get('correct'), d.get('answered'), d.get('asked'),
-                             topic=d.get('topic'), step=d.get('step'))
+                             topic=d.get('topic'), step=d.get('step'),
+                             question_ids=d.get('qids') if isinstance(d.get('qids'), list) else None)
     if row is None:
         return jsonify(ok=False)
     db.session.commit()
     return jsonify(ok=True, id=row.id, rounds=study.recent_rounds(g.api_student, row.subject_id, limit=8))
+
+
+@api_v1_bp.route('/study/round/<int:round_id>')
+@student_required
+def study_round_review(round_id):
+    """One of the recent scores again, question by question, while it is on
+    the list (an hour after the set)."""
+    from utils import study
+    rv = study.round_review(g.api_student, round_id)
+    if rv is None:
+        return api_error('That set has left your recent scores (they show for an hour), so it can no longer be reviewed.',
+                         404, 'gone')
+    return jsonify(plain(rv))
 
 
 @api_v1_bp.route('/study/submit', methods=['POST'])

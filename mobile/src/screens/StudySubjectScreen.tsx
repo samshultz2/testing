@@ -86,8 +86,13 @@ export default function StudySubjectScreen({ route, navigation }: any) {
                 <View style={{ flex: 1 }}>
                   <Text style={{ fontWeight: '700', color: C.ink }}>{r.correct} of {r.answered} right{r.answered < r.asked ? ` · ${r.asked - r.answered} skipped` : ''}</Text>
                   <Text style={{ color: C.slate, fontSize: 12.5 }}>{[r.label, r.topic, r.step].filter(Boolean).join(' · ')}</Text>
+                  <Text style={{ color: C.slate, fontSize: 12, marginTop: 2 }}>{String(r.at || '').replace('T', ' ')}</Text>
                 </View>
-                <Text style={{ color: C.slate, fontSize: 12 }}>{String(r.at || '').replace('T', ' ')}</Text>
+                <Pressable onPress={() => navigation.navigate('RoundReview', { id: r.id })} accessibilityRole="button"
+                  accessibilityLabel={`Review this set: ${r.correct} of ${r.answered} right`} hitSlop={6}
+                  style={{ paddingHorizontal: 14, paddingVertical: 8, borderRadius: 999, backgroundColor: C.soft, marginLeft: 8 }}>
+                  <Text style={{ color: tfg(C.brandDark), fontWeight: '700' }}>Review</Text>
+                </Pressable>
               </View>
             ))}
           </Card>
