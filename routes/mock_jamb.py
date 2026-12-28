@@ -6261,13 +6261,14 @@ def study_novel():
             row = novels.get(title)
             chapters = (row.chapters.filter_by(published=True).order_by(JambNovelChapter.number).all()
                         if row is not None else [])
-            from utils import novel_plan
+            from utils import novel_plan, novel_reading
             nplan = novel_plan.plan(student)
+            wpm = novel_reading.student_pace(student.id, row) if row is not None else novel_reading.DEFAULT_WPM
             return render_template('mock_jamb/study_novel_home.html', student=student, title=title, prog=prog,
                                    nplan=nplan, nplan_line=novel_plan.line(nplan),
                                    sizes=sizes, default=(study.NOVEL_SIZE if study.NOVEL_SIZE in sizes
                                                          else (sizes[-1] if sizes else 0)),
-                                   chapters=chapters, read_minutes=novels.read_minutes, nkey=novels.key_for(title),
+                                   chapters=chapters, read_minutes=lambda w: novels.read_minutes(w, wpm), nkey=novels.key_for(title),
                                    ch_counts=(study.novel_chapter_counts(eng.id, title) if eng is not None else {}),
                                    pdf=(row if row is not None and row.pdf_downloadable is not False
                                         and novels.pdf_path(row) else None),
@@ -7195,15 +7196,16 @@ def study_novel_read(number):
         from utils import novel_marks, novel_reading
         student = _study_student()
         reading = novel_reading.get(student.id, row.id)
-        return render_template('mock_jamb/study_novel_read.html', student=student, title=title,
+        wpm = novel_reading.student_pace(student.id, row)
+        return render_template('mock_jamb/study_novel_read.html', wpm=wpm, student=student, title=title,
                                spot=(reading['chapters'].get(str(ch.number)) if view == 'full' else None),
                                bookmarks=reading['bookmarks'], stats=reading['stats'],
                                marks=novel_marks.marks_for(student.id, row.id, ch.number), mark_colors=novel_marks.COLORS,
                                nq=nq, view=view, summary=novels.summary_html(ch.summary or ''),
-                               summary_minutes=novels.read_minutes(novels.word_count(ch.summary or '')),
+                               summary_minutes=novels.read_minutes(novels.word_count(ch.summary or ''), wpm),
                                ch=ch, body=novels.chapter_html(ch.body), chapters=chs,
                                prev=(chs[i - 1] if i else None), nxt=(chs[i + 1] if i + 1 < len(chs) else None),
-                               minutes=novels.read_minutes(ch.words), nkey=novels.key_for(title),
+                               minutes=novels.read_minutes(ch.words, wpm), nkey=novels.key_for(title),
                                has_pdf=bool(row.pdf_downloadable is not False and novels.pdf_path(row)))
     return _inner()
 

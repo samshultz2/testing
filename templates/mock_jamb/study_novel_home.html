@@ -72,6 +72,7 @@
       <div><b>{{ prog.tried }}</b><span>tried</span></div>
       <div><b class="{{ ('good' if prog.accuracy >= 70 else ('mid' if prog.accuracy >= 50 else 'bad')) if prog.accuracy is not none }}">{{ (prog.accuracy ~ '%') if prog.accuracy is not none else '—' }}</b><span>correct</span></div>
     </div>
+    {% if prog.locked %}<p class="sa-muted" style="margin:.5rem 0 0;font-size:.82rem"><i class="fas fa-lock" aria-hidden="true"></i> {{ prog.locked }} more question{{ '' if prog.locked == 1 else 's' }} unlock as you finish chapters: practice only asks about what you have read.</p>{% endif %}
     {% if chapters or pdf %}
     <div class="nv-acts">
       {% if chapters %}<a class="p-btn" id="nvRead" href="{{ url_for('mock_jamb_portal.study_novel_read', number=chapters[0].number) }}" data-first="{{ chapters[0].number }}"><i class="fas fa-book-open" aria-hidden="true"></i> <span>Start reading</span></a>{% endif %}
@@ -84,7 +85,7 @@
     {% set ns = namespace(d=0) %}{% for c in chapters %}{% if (rc.get(c.number|string) or {}).get('done') %}{% set ns.d = ns.d + 1 %}{% endif %}{% endfor %}{% set done_n = ns.d %}
     {% set lastc = (chapters|selectattr('number', 'equalto', last.chapter)|first) if last else none %}
     {% if lastc %}{% set ls = rc.get(lastc.number|string) %}
-      {% if ls and ls.pct < 0.97 %}
+      {% if ls and ls.pct < 0.99 %}
       <div class="nv-cont"><small>Continue reading</small><b>Chapter {{ lastc.number }}{% if lastc.title %} · {{ lastc.title }}{% endif %}</b>
         <span>{{ (ls.pct * 100)|round|int }}% read · about {{ [1, ((read_minutes(lastc.words) * (1 - ls.pct)) + 0.99)|int]|max }} min left</span></div>
       {% endif %}
@@ -174,7 +175,7 @@
     {% set sp = reading.chapters.get(c.number|string) %}
     <div class="row{{ ' done' if sp and sp.done }}" data-ch="{{ c.number }}">
       <a class="go" href="{{ url_for('mock_jamb_portal.study_novel_read', number=c.number) }}"><span class="n">{% if sp and sp.done %}<i class="fas fa-check" aria-label="Finished"></i>{% else %}{{ c.number }}{% endif %}</span>
-        <span class="t"><b>{{ c.title or ('Chapter ' ~ c.number) }}{% if reading['last'] and reading['last'].chapter == c.number and not (sp and sp.pct >= 0.97) %}<span class="here">You stopped here</span>{% endif %}</b><small>{% if sp and sp.done %}<span class="pc">Finished</span> · {% elif sp and sp.pct > 0.02 %}<span class="pc">{{ (sp.pct * 100)|round|int }}% read</span> · {% endif %}{{ read_minutes(c.words) }} min read{% if c.summary %} · summary{% endif %}{% if q %} · {{ q }} question{{ '' if q == 1 else 's' }}{% endif %}</small></span></a>
+        <span class="t"><b>{{ c.title or ('Chapter ' ~ c.number) }}{% if reading['last'] and reading['last'].chapter == c.number and not (sp and sp.pct >= 0.99) %}<span class="here">You stopped here</span>{% endif %}</b><small>{% if sp and sp.done %}<span class="pc">Finished</span> · {% elif sp and sp.pct > 0.02 %}<span class="pc">{{ (sp.pct * 100)|round|int }}% read</span> · {% endif %}{{ read_minutes(c.words) }} min read{% if c.summary %} · summary{% endif %}{% if q %} · {{ q }} question{{ '' if q == 1 else 's' }}{% endif %}</small></span></a>
       {% if q %}<a class="quiz" href="{{ url_for('mock_jamb_portal.study_novel', ch=c.number, n=[q, 60]|min) }}" aria-label="Answer the {{ q }} questions on chapter {{ c.number }}"><i class="fas fa-bolt" aria-hidden="true"></i> Quiz</a>
       {% else %}<i class="fas fa-chevron-right" aria-hidden="true"></i>{% endif %}
     </div>
@@ -214,7 +215,7 @@
   var reading={{ reading|tojson }}, nums={{ chapters|map(attribute='number')|list|tojson }}, b=document.getElementById('nvRead');
   var last=reading.last, go=null, label='';
   if(last&&nums.indexOf(last.chapter)>=0){var sp=reading.chapters[String(last.chapter)]||{};
-    if(!(sp.pct>=0.97)){go=last.chapter;label='Continue where I stopped';}
+    if(!(sp.pct>=0.99)){go=last.chapter;label='Continue where I stopped';}
     else{var i=nums.indexOf(last.chapter);if(i+1<nums.length){go=nums[i+1];label='Start chapter '+go;}}}
   if(b&&go){b.href=b.href.replace(/\/read\/\d+/,'/read/'+go);b.querySelector('span').textContent=label;}
   // Chapters marked read in this browser before progress was saved on the server: send them up once

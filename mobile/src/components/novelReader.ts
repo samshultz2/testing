@@ -24,19 +24,24 @@ export const NOVEL_READER_CSS = '<style>'
 
 export const NOVEL_READER_JS = `
 window.NovelRead=(function(){
- var root,blocks=[],t=null,cur=-1,lastSent='';
+ var root,blocks=[],t=null,cur=-1,lastSent='',cum=[],total=1,wpm=150,endAt=null,endT=null;
  function bl(){blocks=[].slice.call(root.querySelectorAll('p,li,h3,h4,blockquote')).filter(function(e){return !e.querySelector('p,li')});
-  blocks.forEach(function(b){b.classList.add('nr-b')})}
+  blocks.forEach(function(b){b.classList.add('nr-b')});
+  var n=0;cum=[];blocks.forEach(function(b){cum.push(n);n+=((b.textContent||'').match(/[A-Za-z0-9\\u2019']+/g)||[]).length});total=Math.max(1,n)}
  function max(){return Math.max(1,document.documentElement.scrollHeight-window.innerHeight)}
  function pct(){return Math.min(1,Math.max(0,window.scrollY/max()))}
  function at(y){for(var i=0;i<blocks.length;i++){var r=blocks[i].getBoundingClientRect();if(r.bottom>y)return i}return Math.max(0,blocks.length-1)}
  function bar(){var b=document.getElementById('nrBar');if(b)b.style.width=(pct()*100).toFixed(1)+'%'}
  function focus(){var i=at(window.innerHeight*0.33);if(i===cur)return;if(blocks[cur])blocks[cur].classList.remove('nr-now');cur=i;if(blocks[i])blocks[i].classList.add('nr-now')}
- // % read counts paragraphs (the website counts the same way, so both agree); the bottom is 100%
- function send(){var para=window.scrollY<40?0:at(70);var p=window.scrollY<40?0:(blocks.length>1?para/(blocks.length-1):1);
-  if(max()<=1||window.scrollY>=max()-4)p=1;var k=para+':'+p.toFixed(3);if(k===lastSent)return;lastSent=k;
+ // % read counts words above the screen (the website counts the same way, so both agree).
+ // The bottom isn't the end of reading: the last screen counts once there was time to read it.
+ function send(){var para=window.scrollY<40?0:at(70);var p=window.scrollY<40?0:cum[para]/total;
+  if(max()<=1||window.scrollY>=max()-4){var need=Math.max(4,(total-cum[para])*60/wpm*0.6)*1000;
+   if(endAt===null){endAt=Date.now();clearTimeout(endT);endT=setTimeout(send,need+50)}
+   if(Date.now()-endAt>=need)p=1}else{endAt=null;clearTimeout(endT)}
+  var k=para+':'+p.toFixed(3);if(k===lastSent)return;lastSent=k;
   post({type:'rd',para:para,pct:p});
-  var end=document.getElementById('nrEnd');if(end&&p>=0.97&&end.style.display!=='block'){end.style.display='block';post({type:'end'})}}
+  var end=document.getElementById('nrEnd');if(end&&p>=0.99&&end.style.display!=='block'){end.style.display='block';post({type:'end'})}}
  function toast(s){var e=document.getElementById('nrToast');if(!e)return;e.textContent=s;e.style.opacity='1';setTimeout(function(){e.style.opacity='0'},2600)}
  function go(i,mark){var b=blocks[i];if(!b)return;window.scrollTo(0,Math.max(0,b.getBoundingClientRect().top+window.scrollY-70));
   if(mark){b.classList.add('nr-here');setTimeout(function(){b.classList.remove('nr-here')},4000)}bar();focus()}
@@ -44,7 +49,7 @@ window.NovelRead=(function(){
  function prefs(p){var c=document.body.classList;c.remove('nr-sepia','nr-dark');if(p.theme==='sepia')c.add('nr-sepia');if(p.theme==='dark')c.add('nr-dark');
   c.toggle('nr-guide',!!p.guide);document.documentElement.style.background=p.theme==='sepia'?'#f6efe0':p.theme==='dark'?'#111827':'#fff';root.style.fontSize=(p.size||18)+'px'}
  return{
-  init:function(o){root=o.root;bl();
+  init:function(o){root=o.root;if(o.wpm)wpm=o.wpm;bl();
    document.body.insertAdjacentHTML('beforeend','<div id="nrBar"></div><div id="nrToast"></div>');
    root.insertAdjacentHTML('afterend','<div id="nrEnd">\\u2713 You have finished this chapter'+(o.check?'<button type="button" id="nrCheck">Chapter check: '+o.check+' quick question'+(o.check===1?'':'s')+'</button>':'')+'</div>');
    var ck=document.getElementById('nrCheck');if(ck)ck.addEventListener('click',function(){post({type:'check'})});

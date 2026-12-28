@@ -204,3 +204,82 @@ def test_without_ai_credits_meanings_come_from_the_dictionary_and_improve_later(
         assert nr.upgrade() == (1, 0)
     got = c.get('/exam/mock-jamb/study/novel/reading').get_json()['reading']['words']
     assert {w['word']: w['meaning'] for w in got}['groaned'] == 'made a long low sound, like an old engine'
+
+
+def test_practice_only_has_questions_on_chapters_read(app, client, novel):
+    """English practice leaves out novel questions on chapters the student
+    hasn't finished; an untagged question waits until every chapter is read."""
+    from models import db, Student, MockJAMBQuestion, JambNovelChapter, NovelReading
+    from utils import novel_reading as nr
+    nid = _chapter(app, novel)
+    with app.app_context():
+        db.session.add(JambNovelChapter(novel_id=nid, number=2, title='Two', published=True, words=9, body='More text here.'))
+        q1 = MockJAMBQuestion(subject_id=novel['eng'], section='novel', topic=novel['full'], subtopic='Chapter 1',
+                              question_text='On chapter one?', option_a='a', option_b='b', option_c='c', option_d='d',
+                              correct_option='A', source='practice')
+        q2 = MockJAMBQuestion(subject_id=novel['eng'], section='novel', topic=novel['full'], subtopic='Chapter 2',
+                              question_text='On chapter two?', option_a='a', option_b='b', option_c='c', option_d='d',
+                              correct_option='A', source='practice')
+        db.session.add_all([q1, q2]); db.session.commit()
+        ids = {'c1': q1.id, 'c2': q2.id, 'any': novel['real']}
+        sid = Student.query.filter_by(student_id=novel['student']).first().id
+        NovelReading.query.filter_by(novel_id=nid).delete(); db.session.commit()
+    tok = client.post('/api/v1/auth/login', json={'student_id': novel['student'], 'password': 'pass123'}).get_json()['token']
+    a = {'Authorization': 'Bearer ' + tok}
+
+    def got():
+        r = client.get('/api/v1/study/novel/questions?n=60', headers=a)
+        return set() if r.status_code == 404 else {i['id'] for i in r.get_json()['items']}
+
+    assert got() == set()                                           # nothing read yet
+    now = int(time.time() * 1000)
+    with app.app_context():
+        nr.merge(sid, nid, {'chapters': {'1': {'para': 3, 'pct': 1, 'at': now}}})
+    assert got() == {ids['c1']}                                     # chapter 1 only
+    # a chapter's own quiz still works before it is finished
+    r = client.get('/api/v1/study/novel/questions?ch=2&n=5', headers=a).get_json()
+    assert {i['id'] for i in r['items']} == {ids['c2']}
+    with app.app_context():
+        nr.merge(sid, nid, {'chapters': {'2': {'para': 1, 'pct': 1, 'at': now + 1}}})
+    assert got() == set(ids.values())                               # all read: everything, untagged too
+    with app.app_context():
+        NovelReading.query.filter_by(novel_id=nid).delete()
+        MockJAMBQuestion.query.filter(MockJAMBQuestion.id.in_([ids['c1'], ids['c2']])).delete(synchronize_session=False)
+        db.session.commit()
+
+
+def test_reading_time_uses_the_students_own_pace(app, client, novel):
+    from models import db, Student, JambNovelChapter, NovelReading
+    from utils import novel_reading as nr, novels
+    nid = _chapter(app, novel)
+    with app.app_context():
+        for n in (2, 3):
+            db.session.add(JambNovelChapter(novel_id=nid, number=n, title='Ch', published=True, words=3000, body='x'))
+        JambNovelChapter.query.filter_by(novel_id=nid, number=1).update({'words': 3000})
+        db.session.commit()
+        sid = Student.query.filter_by(student_id=novel['student']).first().id
+        NovelReading.query.filter_by(novel_id=nid).delete(); db.session.commit()
+        assert novels.read_minutes(3000) == 20                      # 150 words a minute before we know them
+        row = db.session.get(__import__('models').JambNovel, nid)
+        assert nr.student_pace(sid, row) == nr.DEFAULT_WPM
+        now = int(time.time() * 1000)
+        # two chapters of 3000 words, 30 minutes each: 100 words a minute
+        for ch in ('1', '2'):
+            nr.merge(sid, nid, {'add_chapter_seconds': {ch: 1800}, 'chapters': {ch: {'para': 9, 'pct': 0.5, 'at': now}}})
+            nr.merge(sid, nid, {'chapters': {ch: {'para': 30, 'pct': 1, 'at': now + 1}}})
+        # time on a chapter after it is finished (re-reading) doesn't count
+        nr.merge(sid, nid, {'add_chapter_seconds': {'1': 3000}})
+        assert nr.student_pace(sid, row) == 100
+        assert 'chsec' not in nr.get(sid, nid)
+    tok = client.post('/api/v1/auth/login', json={'student_id': novel['student'], 'password': 'pass123'}).get_json()['token']
+    a = {'Authorization': 'Bearer ' + tok}
+    d = client.get('/api/v1/study/novel', headers=a).get_json()
+    assert d['wpm'] == 100 and [c['minutes'] for c in d['chapters']] == [30, 30, 30]
+    c3 = client.get('/api/v1/study/novel/chapters/3', headers=a).get_json()
+    assert c3['minutes'] == 30 and c3['wpm'] == 100 and c3['words'] == 3000
+    c = app.test_client()
+    _portal_login(c, novel['student'])
+    page = c.get('/exam/mock-jamb/study/novel/read/3').get_data(as_text=True)
+    assert 'wpm=100' in page.replace(' ', '')
+    with app.app_context():
+        NovelReading.query.filter_by(novel_id=nid).delete(); db.session.commit()

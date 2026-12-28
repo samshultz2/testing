@@ -353,8 +353,11 @@ def word_count(text):
     return len(re.findall(r"[A-Za-z0-9’']+", text or ''))
 
 
-def read_minutes(words):
-    return max(1, round((words or 0) / 200))
+def read_minutes(words, wpm=None):
+    """Minutes to read ``words`` at the student's pace (utils.novel_reading.pace),
+    else the usual student pace."""
+    from utils.novel_reading import DEFAULT_WPM
+    return max(1, -(-(words or 0) // (wpm or DEFAULT_WPM)))
 
 
 _BREAK = re.compile(r'^\s*(?:\*\s*){3,}$|^\s*(?:-\s*){3,}$|^\s*#\s*$')

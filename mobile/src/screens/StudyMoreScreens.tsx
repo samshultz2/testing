@@ -134,6 +134,7 @@ export function NovelScreen({ navigation }: any) {
           <Button title="Start" onPress={() => navigation.navigate('Practice', { source: `/study/novel/questions?n=${size}&shuffle=1`, title: 'Novel' })} />
         </Card>
       ) : null}
+      {p.locked ? <P muted>🔒 {p.locked} more question{p.locked === 1 ? '' : 's'} unlock as you finish chapters: practice only asks about what you have read.</P> : null}
       {data._kept_at ? <P muted>You are offline — showing the copy saved on this phone.</P> : null}
       <NovelPlanCard plan={data.plan} line={data.plan_line} navigation={navigation} />
       {data.chapters.length ? (
@@ -150,7 +151,7 @@ export function NovelScreen({ navigation }: any) {
             const last = rd?.last ? chs.find((c: any) => c.number === rd.last!.chapter) : null;
             const lastSpot = last ? rd!.chapters[String(last.number)] : null;
             let goTo: any = null, line = '';
-            if (last && lastSpot && lastSpot.pct < 0.97) { goTo = last; line = `${Math.round(lastSpot.pct * 100)}% read · about ${Math.max(1, Math.ceil(last.minutes * (1 - lastSpot.pct)))} min left`; }
+            if (last && lastSpot && lastSpot.pct < 0.99) { goTo = last; line = `${Math.round(lastSpot.pct * 100)}% read · about ${Math.max(1, Math.ceil(last.minutes * (1 - lastSpot.pct)))} min left`; }
             else if (last) { goTo = chs[chs.indexOf(last) + 1] || null; line = goTo ? `You finished chapter ${last.number} · start the next one` : ''; }
             return (
               <Card>
@@ -196,7 +197,7 @@ export function NovelScreen({ navigation }: any) {
           <Card style={{ paddingVertical: 4 }}>
             {data.chapters.map((c: any) => {
               const sp = rd?.chapters[String(c.number)];
-              const here = rd?.last?.chapter === c.number && !(sp && sp.pct >= 0.97);
+              const here = rd?.last?.chapter === c.number && !(sp && sp.pct >= 0.99);
               const state = sp?.done ? '✓ Finished' : sp && sp.pct > 0.02 ? `${Math.round(sp.pct * 100)}% read` : '';
               return (
                 <Row key={c.number} title={`Chapter ${c.number}${c.title ? ' · ' + c.title : ''}`}
@@ -311,7 +312,7 @@ export function NovelChapterScreen({ route, navigation }: any) {
     const sub = AppState.addEventListener('change', (st) => { active = st === 'active'; if (!active) stopSay(); });
     const t = setInterval(() => {
       if (!active || (!say.current.on && Date.now() - lastAct.current > 90000)) return;
-      addSeconds(book, 15).then((r) => setMins(todayMinutes(r)));
+      addSeconds(book, 15, summary ? undefined : data.number).then((r) => setMins(todayMinutes(r)));
     }, 15000);
     return () => { clearInterval(t); sub.remove(); stopSay(); syncReading(book).catch(() => {}); };
   }, [data?.title, data?.number]));
@@ -337,7 +338,7 @@ export function NovelChapterScreen({ route, navigation }: any) {
   const body = useMemo(() => {
     if (!data || !ready) return '';
     const spot = !summary ? reading.current?.chapters[String(data.number)] : null;
-    const resume = spot && !(spot.pct >= 0.97) ? spot : null;   // a finished chapter opens at the top
+    const resume = spot && !(spot.pct >= 0.99) ? spot : null;   // a finished chapter opens at the top
     return READ_CSS + NOVEL_READER_CSS + `<h3 style="margin-top:0">${esc(data.chapter_title || 'Chapter ' + data.number)}</h3>`
       + `<p style="color:#64748b;font-size:14px">${summary ? data.summary_minutes : data.minutes} min read${summary ? ' · summary' : ''}</p>`
       + '<p class="nm-tipline">Press and hold to select text, then pick a colour to highlight it and add a note for the exam.</p>'
@@ -346,7 +347,7 @@ export function NovelChapterScreen({ route, navigation }: any) {
       + `\nNovelMarks.init({root:document.getElementById('nrText'),marks:${jsonInScript(marks.current)},chapter:${data.number},`
       + `view:${jsonInScript(view)},colors:${jsonInScript(MARK_COLORS)},bridge:true});`
       + NOVEL_READER_JS.replace(/<\/script/gi, '<\\/script')
-      + `\nNovelRead.init({root:document.getElementById('nrText'),prefs:${jsonInScript(reading.current?.prefs || DEFAULT_PREFS)},spot:${jsonInScript(resume)},`
+      + `\nNovelRead.init({root:document.getElementById('nrText'),wpm:${Number(data.wpm) || 150},prefs:${jsonInScript(reading.current?.prefs || DEFAULT_PREFS)},spot:${jsonInScript(resume)},`
       + `check:${summary ? 0 : Math.min(3, data.questions || 0)},jump:${summary ? 'null' : jsonInScript(jump.current)},`
       + `bookmarks:${jsonInScript(summary ? [] : (reading.current?.bookmarks || []).filter((b) => b.chapter === data.number).map((b) => b.para))}});</script>`;
   }, [data, summary, ready]);
@@ -482,7 +483,7 @@ export function NovelChapterScreen({ route, navigation }: any) {
       {!summary ? (
         <View style={{ paddingHorizontal: 12, paddingTop: 8, borderTopWidth: 1, borderTopColor: C.line }}>
           <Text style={{ color: C.muted, fontSize: 12.5, textAlign: 'center' }}>
-            {note || ((pct >= 0.97 ? '✓ Chapter finished' : `${Math.round(pct * 100)}% read · about ${Math.max(1, Math.ceil((data.minutes || 1) * (1 - pct)))} min left`)
+            {note || ((pct >= 0.99 ? '✓ Chapter finished' : `${Math.round(pct * 100)}% read · about ${Math.max(1, data.words && data.wpm ? Math.ceil(data.words * (1 - pct) / data.wpm) : Math.ceil((data.minutes || 1) * (1 - pct)))} min left`)
               + ` · today ${mins} of ${reading.current?.stats?.goal || reading.current?.goal || 10} min`)}
           </Text>
         </View>

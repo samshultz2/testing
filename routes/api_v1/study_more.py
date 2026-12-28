@@ -310,9 +310,11 @@ def study_novel():
             else {'questions': 0, 'tried': 0, 'accuracy': None})
     counts = study.novel_chapter_counts(eng.id, title) if eng is not None else {}
     chapters = []
+    from utils import novel_reading
+    wpm = novel_reading.student_pace(g.api_student.id, row) if row is not None else novel_reading.DEFAULT_WPM
     if row is not None:
         for c in row.chapters.filter_by(published=True).order_by(JambNovelChapter.number).all():
-            chapters.append({'number': c.number, 'title': c.title or '', 'minutes': novels.read_minutes(c.words),
+            chapters.append({'number': c.number, 'title': c.title or '', 'minutes': novels.read_minutes(c.words, wpm), 'words': c.words or 0,
                              'questions': counts.get(c.number, 0), 'has_summary': bool((c.summary or '').strip())})
     has_pdf = bool(row is not None and row.pdf_downloadable is not False and novels.pdf_path(row))
     sizes = study.novel_sizes(prog['questions'])
@@ -320,7 +322,7 @@ def study_novel():
     nplan = novel_plan.plan(g.api_student)
     return jsonify(title=title, short=title.split(' — ')[0], progress=prog, sizes=sizes,
                    default=(study.NOVEL_SIZE if study.NOVEL_SIZE in sizes else (sizes[-1] if sizes else 0)),
-                   chapters=chapters, pdf=has_pdf, plan=nplan, plan_line=novel_plan.line(nplan))
+                   chapters=chapters, wpm=wpm, pdf=has_pdf, plan=nplan, plan_line=novel_plan.line(nplan))
 
 
 @api_v1_bp.route('/study/novel/questions')
@@ -358,10 +360,12 @@ def study_novel_chapter(number):
     i = chs.index(ch)
     eng = study.english_subject()
     summary = (ch.summary or '').strip()
-    return jsonify(title=title, number=ch.number, chapter_title=ch.title or '',
-                   html=str(novels.chapter_html(ch.body)), minutes=novels.read_minutes(ch.words),
+    from utils import novel_reading
+    wpm = novel_reading.student_pace(g.api_student.id, row)
+    return jsonify(title=title, number=ch.number, chapter_title=ch.title or '', wpm=wpm, words=ch.words or 0,
+                   html=str(novels.chapter_html(ch.body)), minutes=novels.read_minutes(ch.words, wpm),
                    summary_html=str(novels.summary_html(summary)) if summary else '',
-                   summary_minutes=novels.read_minutes(novels.word_count(summary)) if summary else 0,
+                   summary_minutes=novels.read_minutes(novels.word_count(summary), wpm) if summary else 0,
                    prev=chs[i - 1].number if i else None, next=chs[i + 1].number if i + 1 < len(chs) else None,
                    questions=len(study.novel_ids(eng.id, title, ch.number)) if eng is not None else 0,
                    marks=novel_marks.marks_for(g.api_student.id, row.id, ch.number))

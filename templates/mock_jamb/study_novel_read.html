@@ -172,6 +172,25 @@
   var csrf=(document.querySelector('meta[name=csrf-token]')||{}).content||'';
   var blocks=[].slice.call(text.querySelectorAll('p,li,h3,h4,blockquote')).filter(function(e){return !e.querySelector('p,li');});
   blocks.forEach(function(b){b.classList.add('nr-b');});
+  // % read counts words (a long paragraph counts for more than a line of speech),
+  // and the time left is the words left at the student's own pace (wpm)
+  var wpm={{ wpm or 150 }}, cum=[], total=0;
+  blocks.forEach(function(b){cum.push(total);total+=((b.textContent||'').match(/[A-Za-z0-9\u2019']+/g)||[]).length;});
+  total=Math.max(1,total);
+  // the last screen: reaching the bottom isn't reading it, so it counts as read
+  // once there has been time to read what is on it
+  var endAt=null, endT=null;
+  function prog(){
+    var r=text.getBoundingClientRect();
+    if(r.top>60)return {para:0,p:0};
+    var para=at(70), p=cum[para]/total;
+    if(r.bottom<=window.innerHeight+40){
+      var need=Math.max(4,(total-cum[para])*60/wpm*0.6)*1000;
+      if(endAt===null){endAt=Date.now();clearTimeout(endT);endT=setTimeout(function(){show();save();},need+50);}
+      if(Date.now()-endAt>=need)p=1;
+    } else {endAt=null;clearTimeout(endT);}
+    return {para:para,p:p};
+  }
   var tick=false, t=null, cur=-1, sent='', done=!!(spot&&spot.done), bms={{ (bookmarks or [])|tojson }}, stats={{ (stats or {})|tojson }};
   // Reading time, for the daily goal and the streak: counted while the page is open and
   // you have scrolled, tapped or listened in the last 90 seconds.
@@ -194,13 +213,11 @@
   function save(){
     if(!full)return;
     // % read counts paragraphs (the app counts the same way, so both agree); the end of the text is 100%
-    var top=text.getBoundingClientRect().top>60, para=top?0:at(70);
-    var p=top?0:(blocks.length>1?para/(blocks.length-1):1);
-    if(text.getBoundingClientRect().bottom<=window.innerHeight+40)p=1;
+    var pr=prog(), para=pr.para, p=pr.p;
     var k=para+':'+p.toFixed(3); if(k===sent&&secs<60)return; sent=k;
     var now=Date.now(), c={}, body; c[String(me)]={para:para,pct:p,at:now};
     body={chapters:c,last:{chapter:me,para:para,pct:p,at:now}};
-    var give=secs; if(give){body.add_seconds={};body.add_seconds[day()]=give;stats._s=(stats._s||0)+give;secs=0;}
+    var give=secs; if(give){body.add_seconds={};body.add_seconds[day()]=give;body.add_chapter_seconds={};body.add_chapter_seconds[me]=give;stats._s=(stats._s||0)+give;secs=0;}
     send(body,function(ok){if(!ok&&give){secs+=give;stats._s-=give;}});
   }
   function send(body,done){
@@ -213,9 +230,8 @@
   function show(){
     tick=false;
     var p=pct(); bar.style.width=(p*100)+'%';
-    var tp=text.getBoundingClientRect().top>60?0:(text.getBoundingClientRect().bottom<=window.innerHeight+40?1:(blocks.length>1?at(70)/(blocks.length-1):1));
-    p=tp; if(p>=0.97)done=true;
-    if(left)left.textContent=done&&p>=0.97?'\u2713 Chapter finished':Math.round(p*100)+'% read \u00b7 about '+Math.max(1,Math.ceil(minutes*(1-p)))+' min left';
+    p=prog().p; if(p>=0.99)done=true;
+    if(left)left.textContent=done&&p>=0.99?'\u2713 Chapter finished':Math.round(p*100)+'% read \u00b7 about '+Math.max(1,Math.ceil(total*(1-p)/wpm))+' min left';
     var i=at(window.innerHeight*0.33); if(i!==cur){if(blocks[cur])blocks[cur].classList.remove('nr-now');cur=i;if(blocks[i])blocks[i].classList.add('nr-now');}
   }
   window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(show);}clearTimeout(t);t=setTimeout(save,700);},{passive:true});
@@ -270,7 +286,7 @@
   var jump=parseInt((location.search.match(/[?&]p=(\d+)/)||[])[1],10);
   if(full&&jump>=0&&blocks[jump]){setTimeout(function(){go(jump,true);show();},80);}
   // Back where you stopped (a finished chapter opens at the top)
-  else if(full&&spot&&spot.para>0&&!(spot.pct>=0.97)){
+  else if(full&&spot&&spot.para>0&&!(spot.pct>=0.99)){
     setTimeout(function(){go(spot.para,true);show();
       var toast=document.getElementById('nrToast');toast.style.display='flex';
       var hide=setTimeout(function(){toast.style.display='none';},6000);

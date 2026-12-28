@@ -57,10 +57,11 @@ def not_reported(model):
     return model.id.notin_(held)
 
 
-def usable(subject_id=None, all_novels=False):
+def usable(subject_id=None, all_novels=False, unread_ok=False):
     """Bank questions a student may study: not tied to one mock, not waiting
     for a missing picture, not under an open report, and (Use of English) not
-    on an older novel unless ``all_novels``."""
+    on an older novel unless ``all_novels``, nor on a chapter of the current
+    novel the asking student hasn't read yet unless ``unread_ok``."""
     from models import MockJAMBQuestion as Q
     q = Q.query.filter(Q.mock_exam_id.is_(None), Q.needs_image.isnot(True))
     held = not_reported(Q)
@@ -80,7 +81,69 @@ def usable(subject_id=None, all_novels=False):
     # Use of English: questions on JAMB's older texts stay out — only the
     # novel students are studying now (see current_novel)
     old = set() if all_novels else _old_novel_ids(subject_id)
+    # and, for the student asking, only chapters they have finished reading
+    if not all_novels and not unread_ok:
+        old = old | _unread_novel_ids(subject_id)
     return q.filter(~Q.id.in_(sorted(old))) if old else q
+
+
+def _asking_student_id():
+    """The student this request is for (app token or student portal), else None."""
+    from flask import g, has_request_context, session
+    if not has_request_context():
+        return None
+    st = g.get('api_student')
+    if st is not None:
+        return st.id
+    try:
+        return session.get('cbt_student_id')
+    except Exception:
+        return None
+
+
+def _unread_novel_ids(subject_id=None):
+    """Ids of the current novel's questions the asking student hasn't read
+    the chapter for: a question tagged "Chapter N" until they finish chapter N,
+    an untagged one (it can be on any part) until they finish every chapter.
+    Nothing is held back when the novel has no chapters to read here, or
+    outside a student's request."""
+    sid = _asking_student_id()
+    if not sid:
+        return set()
+    return set(_req_memo('unread_novel', (sid, subject_id), lambda: _unread(sid, subject_id)))
+
+
+def _unread(sid, subject_id):
+    from models import db, MockJAMBQuestion as Q
+    try:
+        eng = _req_memo('english_ids', None, _english_ids)
+        if subject_id and subject_id not in eng:
+            return set()
+        title = _req_memo('current_novel', None, current_novel)
+        if not title:
+            return set()
+        from utils import novels, novel_reading, myschool as ms
+        row = novels.get(title)
+        if row is None:
+            return set()
+        chapters = {c.number for c in row.chapters.filter_by(published=True)}
+        if not chapters:
+            return set()
+        spots = novel_reading._load(sid, row.id)['chapters']
+        done = {int(k) for k, v in spots.items() if v.get('done')}
+        whole = chapters <= done
+        out = set()
+        for i, topic, sub in Q.query.filter(Q.subject_id.in_([subject_id] if subject_id else eng),
+                                            Q.section == 'novel').with_entities(Q.id, Q.topic, Q.subtopic):
+            if not ms.same_novel(title, topic or ''):
+                continue
+            ch = novels.chapter_of(sub)
+            if (ch is None and not whole) or (ch is not None and ch not in done):
+                out.add(i)
+        return out
+    except Exception:
+        db.session.rollback()
+        return set()
 
 
 def _english_ids():
@@ -1240,7 +1303,7 @@ def english_subject():
     from models import Subject
     from utils.jamb_blueprint import norm_subject
     for s in Subject.query.filter(Subject.name.ilike('%english%')).all():
-        if norm_subject(s.name) == 'english language' and usable(s.id).first() is not None:
+        if norm_subject(s.name) == 'english language' and usable(s.id, unread_ok=True).first() is not None:
             return s
     return None
 
@@ -1350,7 +1413,7 @@ def novel_for_students():
     if not title:
         return None
     eng = english_subject()
-    if eng is not None and novel_ids(eng.id, title):
+    if eng is not None and novel_ids(eng.id, title, unread_ok=True):
         return title
     from utils import novels
     row = novels.get(title)
@@ -1372,7 +1435,7 @@ def novel_sizes(total):
     return sorted(set(out))
 
 
-def novel_ids(subject_id, title, chapter=None):
+def novel_ids(subject_id, title, chapter=None, unread_ok=None):
     """Question ids on a novel students may get — only one chapter's when
     ``chapter`` is given (questions tagged "Chapter N")."""
     from models import MockJAMBQuestion as Q
@@ -1380,7 +1443,7 @@ def novel_ids(subject_id, title, chapter=None):
     from utils.novels import chapter_of
     if not title:
         return []
-    return [i for i, topic, sub in usable(subject_id).filter(
+    return [i for i, topic, sub in usable(subject_id, unread_ok=(chapter is not None) if unread_ok is None else unread_ok).filter(
         Q.section == 'novel', (Q.question_type.is_(None)) | (Q.question_type != 'theory'))
         .with_entities(Q.id, Q.topic, Q.subtopic).all()
         if ms.same_novel(title, topic or '') and (chapter is None or chapter_of(sub) == chapter)]
@@ -1394,7 +1457,7 @@ def novel_chapter_counts(subject_id, title):
     out = {}
     if not title or not subject_id:
         return out
-    for topic, sub in usable(subject_id).filter(
+    for topic, sub in usable(subject_id, unread_ok=True).filter(
             Q.section == 'novel', (Q.question_type.is_(None)) | (Q.question_type != 'theory')) \
             .with_entities(Q.topic, Q.subtopic).all():
         n = chapter_of(sub)
@@ -1426,17 +1489,20 @@ def novel_set(student, subject_id, title, n=NOVEL_SIZE, rng=None, chapter=None):
 
 
 def novel_progress(student, subject_id, title, chapter=None):
-    """{'questions', 'tried', 'accuracy'} for one novel (or one chapter of it)."""
+    """{'questions', 'tried', 'accuracy', 'locked'} for one novel (or one chapter
+    of it); 'locked': questions that unlock as the student reads more chapters."""
     from models import db, StudyAnswer
     ids = novel_ids(subject_id, title, chapter)
+    # questions waiting for chapters the student hasn't finished reading
+    locked = 0 if chapter is not None else max(0, len(novel_ids(subject_id, title, unread_ok=True)) - len(ids))
     if not ids:
-        return {'questions': 0, 'tried': 0, 'accuracy': None}
+        return {'questions': 0, 'tried': 0, 'accuracy': None, 'locked': locked}
     rows = db.session.query(StudyAnswer.question_id, StudyAnswer.is_correct).filter(
         StudyAnswer.student_id == student.id, StudyAnswer.question_id.in_(ids)).all()
     n = len(rows)
     c = sum(1 for _q, ok in rows if ok)
     return {'questions': len(ids), 'tried': len({q for q, _ok in rows}),
-            'accuracy': round(100 * c / n) if n else None}
+            'accuracy': round(100 * c / n) if n else None, 'locked': locked}
 
 
 def subjects_for_staff():

@@ -20,10 +20,14 @@ from datetime import timedelta
 MAX_CHAPTERS = 500
 MAX_BOOKMARKS = 100
 MAX_WORDS = 1000
-DONE_AT = 0.97          # this far through a chapter counts as finished
+DONE_AT = 0.99          # this far through a chapter counts as finished
 DEFAULT_GOAL = 10       # minutes a day
 GOALS = (5, 10, 15, 20, 30)
-STREAK_SECONDS = 60     # a day counts towards the streak after a minute of reading
+STREAK_SECONDS = 60
+DEFAULT_WPM = 150       # words a minute until we know the student's own pace (students read
+                        # a novel on a phone slower than the usual 200-250 adult figure)
+MIN_WPM, MAX_WPM = 80, 350
+CHAPTER_SECONDS_MAX = 6 * 3600     # a day counts towards the streak after a minute of reading
 DEFINE_DAILY_LIMIT = 80
 
 
@@ -109,7 +113,9 @@ def _clean(d):
         if re.match(r'^\d{4}-\d{2}-\d{2}$', str(k)):
             days[str(k)] = _int(v, 0, 86400)
     goal = _int(d.get('goal'), 1, 120, DEFAULT_GOAL) if d.get('goal') not in (None, '') else DEFAULT_GOAL
-    return {'chapters': chapters, 'last': last, 'bookmarks': bookmarks, 'bookmarks_gone': gone('bookmarks_gone'),
+    chsec = {str(int(k)): _int(v, 0, CHAPTER_SECONDS_MAX) for k, v in list((d.get('chsec') or {}).items())[:MAX_CHAPTERS]
+             if str(k).isdigit()} if isinstance(d.get('chsec'), dict) else {}
+    return {'chapters': chapters, 'chsec': chsec, 'last': last, 'bookmarks': bookmarks, 'bookmarks_gone': gone('bookmarks_gone'),
             'words': words, 'words_gone': gone('words_gone'), 'days': days, 'goal': goal,
             'goal_at': _at(d.get('goal_at'))}
 
@@ -155,9 +161,29 @@ def stats(d):
             'week_minutes': sum(x['minutes'] for x in week)}
 
 
+def pace(d, words):
+    """The student's own reading speed in words a minute, from chapters they
+    finished here (``words``: {chapter number: words}); DEFAULT_WPM until there
+    is enough to go on (two finished chapters or 10 minutes of timed reading)."""
+    secs = n = 0
+    count = 0
+    for k, v in (d.get('chapters') or {}).items():
+        t = (d.get('chsec') or {}).get(k, 0)
+        w = (words or {}).get(int(k)) if str(k).isdigit() else None
+        if not v.get('done') or not w or t < 60:
+            continue
+        wpm = w * 60 / t
+        if wpm < MIN_WPM / 2 or wpm > MAX_WPM * 2:
+            continue                   # left open while away, or skimmed: not their pace
+        secs += t; n += w; count += 1
+    if not count or (count < 2 and secs < 600):
+        return DEFAULT_WPM
+    return int(max(MIN_WPM, min(MAX_WPM, round(n * 60 / secs))))
+
+
 def public(d):
     """What the website and app get: the record without tombstones, plus stats."""
-    out = {k: v for k, v in d.items() if k not in ('bookmarks_gone', 'words_gone', 'goal_at')}
+    out = {k: v for k, v in d.items() if k not in ('bookmarks_gone', 'words_gone', 'goal_at', 'chsec')}
     out['bookmarks'] = sorted(d['bookmarks'], key=lambda b: (b['chapter'], b['para']))
     out['words'] = sorted(d['words'], key=lambda w: -w['at'])
     out['days'] = {k: v for k, v in sorted(d['days'].items())[-14:]}
@@ -181,6 +207,14 @@ def merge(student_id, novel_id, incoming):
     incoming = incoming if isinstance(incoming, dict) else {}
     have = _load(student_id, novel_id)
     new = _clean(incoming)
+    # reading time per chapter, only until the chapter is finished (re-reading
+    # a finished chapter would make their pace look slower than it is)
+    was_done = {k for k, v in have['chapters'].items() if v.get('done')}
+    adds = incoming.get('add_chapter_seconds')
+    for k, v in (adds.items() if isinstance(adds, dict) else []):
+        if str(k).isdigit() and str(int(k)) not in was_done:
+            k = str(int(k))
+            have['chsec'][k] = min(CHAPTER_SECONDS_MAX, have['chsec'].get(k, 0) + _int(v, 0, 3600))
     for k, v in new['chapters'].items():
         old = have['chapters'].get(k)
         if old is None or v['at'] >= old['at']:
@@ -544,3 +578,16 @@ def _ms_day(ms):
     except Exception:
         pass
     return t.strftime('%Y-%m-%d')
+
+
+def student_pace(student_id, novel):
+    """pace() for this student and novel (a JambNovel row)."""
+    from models import JambNovelChapter
+    try:
+        words = dict(JambNovelChapter.query.filter_by(novel_id=novel.id)
+                     .with_entities(JambNovelChapter.number, JambNovelChapter.words).all())
+        return pace(_load(student_id, novel.id), words)
+    except Exception:
+        from models import db
+        db.session.rollback()
+        return DEFAULT_WPM

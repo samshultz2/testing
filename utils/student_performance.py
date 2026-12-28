@@ -150,7 +150,8 @@ def _cards(student):
     except Exception:
         db.session.rollback()
         return out
-    today = date.today()
+    from utils import timeutil
+    today = timeutil.today()
     for sid, box, due in rows:
         c = out.setdefault(sid, {'total': 0, 'mastered': 0, 'due': 0})
         c['total'] += 1

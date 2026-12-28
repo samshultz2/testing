@@ -26,6 +26,7 @@ export type Reading = {
   words: Word[];
   gone: { bookmarks: Record<string, number>; words: Record<string, number> };   // removed here, not sent yet
   pendingSecs: Record<string, number>;      // reading time not yet sent
+  pendingCh?: Record<string, number>;       // the same, per chapter (for their reading pace)
   goal: number;
   goalAt: number;
   stats: Stats | null;                       // from the school, as of the last sync
@@ -82,6 +83,7 @@ function payload(r: Reading, extra?: any) {
   const body: any = { chapters: r.chapters, last: r.last, bookmarks: r.bookmarks, words: r.words,
                       bookmarks_gone: r.gone.bookmarks, words_gone: r.gone.words, ...(extra || {}) };
   if (Object.keys(r.pendingSecs).length) body.add_seconds = r.pendingSecs;
+  if (r.pendingCh && Object.keys(r.pendingCh).length) body.add_chapter_seconds = r.pendingCh;
   if (r.goalAt) { body.goal = r.goal; body.goal_at = r.goalAt; }
   return body;
 }
@@ -94,6 +96,7 @@ export function syncReading(book: string): Promise<Reading> {
   busy = (async () => {
     const r = await getReading(book);
     const sent = { ...r.pendingSecs };
+    const sentCh = { ...(r.pendingCh || {}) };
     const started = Date.now();
     try {
       const res: any = await api.post('/study/novel/reading', payload(r));
@@ -103,6 +106,12 @@ export function syncReading(book: string): Promise<Reading> {
         const left = (now.pendingSecs[d] || 0) - s;
         if (left > 0) now.pendingSecs[d] = left; else delete now.pendingSecs[d];
       }
+      const ch = now.pendingCh || {};
+      for (const [c, s] of Object.entries(sentCh)) {
+        const left = (ch[c] || 0) - s;
+        if (left > 0) ch[c] = left; else delete ch[c];
+      }
+      now.pendingCh = ch;
       if (now.goalAt <= started) now.goalAt = 0;
       const newB = now.bookmarks.filter(b => b.at >= started), newW = now.words.filter(w => w.at >= started);
       const goneB = now.gone.bookmarks, goneW = now.gone.words;
@@ -130,7 +139,7 @@ function pushSoon(book: string, ms = 1500) {
 export async function saveSpot(book: string, chapter: number, para: number, pct: number) {
   const r = await getReading(book);
   const prev = r.chapters[String(chapter)];
-  const done = !!prev?.done || pct >= 0.97;
+  const done = !!prev?.done || pct >= 0.99;
   const at = Date.now();
   r.chapters[String(chapter)] = { para, pct: Math.max(0, Math.min(1, pct)), at, done };
   r.last = { chapter, para, pct, at };
@@ -139,10 +148,11 @@ export async function saveSpot(book: string, chapter: number, para: number, pct:
 }
 
 /** Add reading time (seconds) to today; sent with the next sync. */
-export async function addSeconds(book: string, secs: number) {
+export async function addSeconds(book: string, secs: number, chapter?: number) {
   const r = await getReading(book);
   const d = today();
   r.pendingSecs[d] = (r.pendingSecs[d] || 0) + secs;
+  if (chapter) { r.pendingCh = r.pendingCh || {}; r.pendingCh[String(chapter)] = (r.pendingCh[String(chapter)] || 0) + secs; }
   await vault.set(KEY, r);
   if (r.pendingSecs[d] % 120 < secs) pushSoon(book, 500);
   return r;

@@ -181,7 +181,13 @@ def test_novel_home_chapters_and_questions(app, client, novel):
     tok = r.get_json()['token']
     home = client.get('/api/v1/study/novel', headers=_h(tok)).get_json()
     assert home['short'] == novel['title'] and [c['number'] for c in home['chapters']] == [1]
-    assert home['progress']['questions'] == 1 and home['pdf'] is False
+    # its one question waits until the student has read the novel's chapters
+    assert home['progress']['questions'] == 0 and home['progress']['locked'] == 1 and home['pdf'] is False
+    import time
+    client.post('/api/v1/study/novel/reading', headers=_h(tok),
+                json={'chapters': {'1': {'para': 1, 'pct': 1, 'at': int(time.time() * 1000)}}})
+    home = client.get('/api/v1/study/novel', headers=_h(tok)).get_json()
+    assert home['progress']['questions'] == 1 and home['progress']['locked'] == 0
     ch = client.get('/api/v1/study/novel/chapters/1', headers=_h(tok)).get_json()
     assert '<p>Tola came' in ch['html'] and ch['next'] is None and ch['chapter_title'] == 'The Arrival'
     assert client.get('/api/v1/study/novel/chapters/2', headers=_h(tok)).status_code == 404
