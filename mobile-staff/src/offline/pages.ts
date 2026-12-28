@@ -5,7 +5,7 @@
 // Kept in the encrypted vault (wiped on sign-out); the oldest copies go first
 // once there are many. Money pages are never kept: payments are online only.
 import { AppState } from 'react-native';
-import { api } from '../api';
+import { api, etagOf, withParams } from '../api';
 import { vault } from './vault';
 
 const MAX = 300;
@@ -27,12 +27,12 @@ const name = (k: string) => 'sp_' + hash(k);
 let idx: Index | null = null;
 async function index() { if (!idx) idx = (await vault.get<Index>(IDX)) || {}; return idx; }
 
-export async function keepPage(url: string, data: unknown) {
+export async function keepPage(url: string, data: unknown, etag = '') {
   if (!url || SKIP.test(url) || data == null) return;
   const k = norm(url);
   const i = await index();
   i[k] = Date.now();
-  await vault.set(name(k), { url: k, data });
+  await vault.set(name(k), { url: k, data, e: etag || undefined });
   const keys = Object.keys(i);
   if (keys.length > MAX) {
     keys.sort((a, b) => i[a] - i[b]).slice(0, keys.length - MAX).forEach((old) => { delete i[old]; vault.del(name(old)).catch(() => {}); });
@@ -42,7 +42,7 @@ export async function keepPage(url: string, data: unknown) {
 
 /** The kept copy of a page: exactly this one, else the same page with fewer
  *  filters that all match (e.g. a class picked with a term in the link). */
-export async function keptPage<T = any>(url: string, exact = false): Promise<{ data: T; at: number } | null> {
+export async function keptPage<T = any>(url: string, exact = false): Promise<{ data: T; at: number; etag?: string } | null> {
   const k = norm(url);
   const i = await index();
   let pick = i[k] ? k : '';
@@ -56,8 +56,9 @@ export async function keptPage<T = any>(url: string, exact = false): Promise<{ d
     pick = fits[0] || '';
   }
   if (!pick) return null;
-  const v = await vault.get<{ url: string; data: T }>(name(pick)).catch(() => null);
-  return v ? { data: v.data, at: i[pick] } : null;
+  const v = await vault.get<{ url: string; data: T; e?: string }>(name(pick)).catch(() => null);
+  // the fingerprint only for this exact page (a page with fewer filters is a different one)
+  return v ? { data: v.data, at: i[pick], etag: pick === k ? v.e : undefined } : null;
 }
 
 export async function keptPageCount() { return Object.keys(await index()).length; }
@@ -74,7 +75,7 @@ async function fetchAhead() {
   if (running || Date.now() - last < 12 * 3600 * 1000) return;
   running = true;
   try {
-    const get = async (u: string) => { try { const d = await api.site(u); await keepPage(u, d); return d as any; } catch { return null; } };
+    const get = async (u: string) => { try { const d = await api.site(u); await keepPage(u, d, etagOf('/staff/site' + withParams(u, {}))); return d as any; } catch { return null; } };
     const tt = await get('/timetable/');
     for (const a of (tt?.assignments || []).slice(0, 120)) await get(`/timetable/?assignment_id=${a.id}`);
     await get('/events/');

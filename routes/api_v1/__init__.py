@@ -105,6 +105,24 @@ def body():
     return data if isinstance(data, dict) else {}
 
 
+def _not_changed(resp):
+    """"Nothing changed" replies. A data read answered in full carries a
+    fingerprint of what it sent (ETag). When the app asks again quoting the
+    fingerprint of the copy it already has, and the page it would get is the
+    same, it gets a short 304 with no body and keeps its copy. The page is
+    built afresh every time, so the copy the app keeps is never out of date;
+    only the download is saved. The phone still stores nothing by itself
+    (no-store): the apps keep their copies in their own encrypted store."""
+    if request.method != 'GET' or resp.status_code != 200 or resp.direct_passthrough \
+            or resp.mimetype != 'application/json':
+        return
+    try:
+        resp.add_etag()
+        resp.make_conditional(request)
+    except Exception:
+        pass
+
+
 @api_v1_bp.after_request
 def _api_headers(resp):
     # Personal data: never cache on a shared device or proxy (phone-sized
@@ -112,10 +130,12 @@ def _api_headers(resp):
     if request.endpoint != 'api_v1.phone_pic':
         resp.headers['Cache-Control'] = 'no-store'
     resp.headers['X-API-Version'] = str(API_VERSION)
+    _not_changed(resp)
     # Any origin may call: the API takes no cookies (Bearer token only), so a
     # page can only act for a student whose token it already holds.
     resp.headers['Access-Control-Allow-Origin'] = '*'
-    resp.headers['Access-Control-Allow-Headers'] = 'Authorization, Content-Type, X-App-Version, X-Requested-With, X-View-Branch, X-Study-Variants'
+    resp.headers['Access-Control-Allow-Headers'] = 'Authorization, Content-Type, X-App-Version, X-Requested-With, X-View-Branch, X-Study-Variants, If-None-Match'
+    resp.headers['Access-Control-Expose-Headers'] = 'ETag'
     resp.headers['Access-Control-Allow-Methods'] = 'GET, POST, OPTIONS'
     resp.headers['Access-Control-Max-Age'] = '600'
     return resp

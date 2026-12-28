@@ -4,18 +4,22 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { sha256 } from '@noble/hashes/sha2';
 import { bytesToHex, utf8ToBytes } from '@noble/hashes/utils';
-import { api } from './api';
+import { api, etagOf, seedCopy } from './api';
 import { vault } from './offline/vault';
 import { isOnline } from './offline/net';
 
 const name = (path: string) => 'sv_' + bytesToHex(sha256(utf8ToBytes(path))).slice(0, 24);
-const keep = (path: string, d: any) => vault.set(name(path), { d, at: Date.now() }).catch(() => {});
+const keep = (path: string, d: any) => vault.set(name(path), { d, at: Date.now(), e: etagOf(path) }).catch(() => {});
 
 const warming = new Map<string, number>();
 
 /** GET a page and keep a copy for next time (it also counts as warming it). */
 export async function getAndKeep<T = any>(path: string): Promise<T> {
   warming.set(path, Date.now());
+  if (!etagOf(path)) {                         // the saved copy's fingerprint, for a "no change" answer
+    const k = await vault.get<{ d: T; e?: string }>(name(path)).catch(() => null);
+    if (k) seedCopy(path, k.e, k.d);
+  }
   const d = await api.get<T>(path);
   keep(path, d);
   return d;
@@ -43,7 +47,8 @@ export function useSavedLoad<T = any>(path: string) {
   const run = useCallback(async () => {
     setLoading(true); setError(''); setCode('');
     if (!has.current) {
-      const k = await vault.get<{ d: T; at: number }>(name(path)).catch(() => null);
+      const k = await vault.get<{ d: T; at: number; e?: string }>(name(path)).catch(() => null);
+      if (k) seedCopy(path, k.e, k.d);          // so the school can answer "no change"
       if (k && alive.current && !has.current) { setData(k.d); setSaved(true); has.current = true; }
     }
     try {

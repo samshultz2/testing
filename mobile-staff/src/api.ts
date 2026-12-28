@@ -77,13 +77,38 @@ export async function saveSession(base: string, tok: string) {
   await store.set(K_TOKEN, tok);
 }
 
+// ---- "nothing changed" replies ---------------------------------------------
+// A page read in full comes with a fingerprint (ETag). Asking for it again,
+// the app quotes it; when the school's page is the same it answers 304 with no
+// body and the copy here is used. The school builds the page every time, so the
+// copy is never out of date; only the download is saved. In memory only (the
+// last 80 pages), tied to the sign-in and the branch being viewed, gone at
+// sign-out; kept pages on the phone keep their fingerprint in the vault.
+type Memo = { etag: string; text?: string; data?: unknown; tok: string };
+const memo = new Map<string, Memo>();
+const MEMO_MAX = 80;
+const memoKey = (path: string) => (viewBranch || '') + '|' + path;
+function remember(k: string, m: Memo) {
+  memo.delete(k);
+  memo.set(k, m);
+  if (memo.size > MEMO_MAX) memo.delete(memo.keys().next().value as string);
+}
+/** The fingerprint of the copy of ``path`` this app holds ('' if none). */
+export function etagOf(path: string) { const m = memo.get(memoKey(path)); return m && m.tok === token ? m.etag : ''; }
+/** A kept copy from the phone (with its fingerprint) for the next read of ``path``. */
+export function seedCopy(path: string, etag: string | undefined, data: unknown) {
+  const k = memoKey(path);
+  if (etag && data != null && !memo.has(k)) remember(k, { etag, data, tok: token });
+}
+
 export async function clearToken() {
   token = '';
+  memo.clear(); primed.clear();
   await store.del(K_TOKEN);
 }
 
 export async function forgetSchool() {
-  baseUrl = ''; token = ''; viewBranch = '';
+  baseUrl = ''; token = ''; viewBranch = ''; memo.clear(); primed.clear();
   prefs.set('view_branch', '');
   await store.del(K_BASE);
   await store.del(K_TOKEN);
@@ -170,7 +195,38 @@ async function fetchWithin(url: string, init: RequestInit, ms: number) {
   finally { clearTimeout(t); }
 }
 
+// ---- start-up pages asked for at once ----------------------------------------
+// When the app opens it asks for the pages its first screens need at the same
+// moment as the sign-in check, not one after another; the screen that asks
+// next (within 20 s) gets that answer. Memory only, used once.
+const primed = new Map<string, { at: number; p: Promise<any>; tok: string }>();
+const PRIMED_FOR = 20_000;
+/** Start these GETs now, for the screens about to open. */
+export function prime(paths: string[]) {
+  if (!token || netDown) return;
+  for (const path of paths) {
+    const k = memoKey(path);
+    const had = primed.get(k);
+    if (had && Date.now() - had.at < PRIMED_FOR) continue;
+    const p = send<any>('GET', path);
+    p.catch(() => {});
+    primed.set(k, { at: Date.now(), p, tok: token });
+  }
+}
+
 async function request<T>(method: string, path: string, body?: unknown, base?: string, within?: number): Promise<T> {
+  if (method === 'GET' && !base) {
+    const k = memoKey(path);
+    const had = primed.get(k);
+    if (had) {
+      primed.delete(k);
+      if (had.tok === token && Date.now() - had.at < PRIMED_FOR) return had.p.catch(() => send<T>(method, path, body, base, within));
+    }
+  }
+  return send<T>(method, path, body, base, within);
+}
+
+async function send<T>(method: string, path: string, body?: unknown, base?: string, within?: number): Promise<T> {
   const root = base || baseUrl;
   if (!root) throw new ApiError('Choose your school first.', 0, 'no_school');
   // X-Requested-With: the website's pages answer in JSON for their own app shell.
@@ -185,6 +241,9 @@ async function request<T>(method: string, path: string, body?: unknown, base?: s
     headers['Content-Type'] = 'application/json';
     payload = JSON.stringify(body);
   }
+  const mk = memoKey(path);
+  const mine = method === 'GET' && !base && token ? memo.get(mk) : undefined;
+  if (mine && mine.tok === token) headers['If-None-Match'] = mine.etag;
   let res: Response;
   const NO_NET = 'No connection. Check your internet and try again.';
   if (netDown && !base) { failedAt = Date.now(); throw new ApiError(NO_NET, 0, 'offline'); }
@@ -201,8 +260,17 @@ async function request<T>(method: string, path: string, body?: unknown, base?: s
     throw new ApiError(NO_NET, 0, 'offline');
   }
   failedAt = 0; netDoubt = false;
+  if (res.status === 304 && mine) {           // nothing changed: the copy here (a fresh object each time)
+    remember(mk, mine);
+    return (mine.text != null ? JSON.parse(mine.text) : JSON.parse(JSON.stringify(mine.data))) as T;
+  }
   let data: any = null;
-  try { data = await res.json(); } catch { data = null; }
+  let text = '';
+  try { text = await res.text(); data = text ? JSON.parse(text) : null; } catch { data = null; }
+  const tag = res.headers.get('ETag');
+  if (method === 'GET' && !base && token && res.ok && tag && text && !(data && data.ok === false)) {
+    remember(mk, { etag: tag, text, tok: token });
+  }
   if (!res.ok || (data && data.ok === false)) {
     const msg = (data && data.error) || (res.status === 402
       ? 'Your school’s subscription needs attention. Please tell your school.'

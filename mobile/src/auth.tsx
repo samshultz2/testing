@@ -1,6 +1,6 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { AppState, Linking } from 'react-native';
-import { api, clearToken, forgetSchool, loadSaved, saveSession, School, schoolUrlFrom, setSignedOutHandler, Student } from './api';
+import { api, clearToken, forgetSchool, loadSaved, prime, saveSession, School, schoolUrlFrom, setSignedOutHandler, Student } from './api';
 import { PLATFORM_DOMAIN } from './config';
 import { vault } from './offline/vault';
 import { wipeStudy } from './offline/study';
@@ -96,6 +96,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   // password takes effect).
   const openSaved = useCallback(async (base: string) => {
     try {
+      // Home and the Study page go out with the sign-in check, not after it
+      prime(['/home', '/study?part=1', '/study/more', '/study/rhythm']);
       const me = await api.get('/me');
       setSchoolState(me.school); setStudent(me.student); setStale(false);
       remember(base, me.school, me.student);

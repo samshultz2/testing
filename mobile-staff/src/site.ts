@@ -7,7 +7,7 @@ import * as FileSystem from 'expo-file-system';
 import * as Sharing from 'expo-sharing';
 import * as SecureStore from 'expo-secure-store';
 import * as Print from 'expo-print';
-import { api, getBaseUrl, getToken, toForm, withParams, authHeaders } from './api';
+import { api, getBaseUrl, getToken, toForm, withParams, authHeaders, etagOf, seedCopy } from './api';
 import { keepPage, keptPage } from './offline/pages';
 import { isOfflineErr } from './offline/students';
 
@@ -56,15 +56,19 @@ export function useSite<T = any>(initialUrl: string): SitePage<T> {
     setLoading(true); setError('');
     // A page not on screen yet: its copy from last time at once (this exact
     // page and filters), while the school's answer comes; that replaces it.
+    // Its fingerprint goes with the request, so an unchanged page comes back
+    // as a short "no change" instead of in full.
     if (shown.current !== u) {
-      keptPage<T>(u, true).then((k) => {
-        if (k && n === seq.current && shown.current !== u) { setData(k.data); setKeptAt(0); setEarly(true); }
-      }).catch(() => {});
+      const k = await keptPage<T>(u, true).catch(() => null);
+      if (k) {
+        seedCopy('/staff/site' + withParams(u, {}), k.etag, k.data);
+        if (n === seq.current && shown.current !== u) { setData(k.data); setKeptAt(0); setEarly(true); }
+      }
     }
     try {
       const d = await api.site<T>(u);
       if (n === seq.current) { setData(d); setKeptAt(0); setEarly(false); shown.current = u; }
-      keepPage(u, d).catch(() => {});
+      keepPage(u, d, etagOf('/staff/site' + withParams(u, {}))).catch(() => {});
     } catch (e: any) {
       // No connection: the copy kept the last time this page opened, to read.
       const k = isOfflineErr(e) ? await keptPage<T>(u).catch(() => null) : null;

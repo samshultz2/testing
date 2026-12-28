@@ -63,3 +63,20 @@ preload_app = False
 accesslog = os.environ.get('GUNICORN_ACCESS_LOG', '-')
 errorlog = os.environ.get('GUNICORN_ERROR_LOG', '-')
 loglevel = os.environ.get('GUNICORN_LOG_LEVEL', 'info')
+
+
+def post_worker_init(worker):
+    """A new worker gets ready (templates, database, question-bank figures)
+    before it takes requests, so nobody waits on a fresh one; see
+    utils/warmup.py. Set WARMUP=0 to skip."""
+    if os.environ.get('WARMUP', '1') == '0':
+        return
+    try:
+        app = worker.wsgi
+        if not hasattr(app, 'app_context'):
+            from wsgi import app
+        from utils.warmup import run
+        done = run(app)
+        worker.log.info('worker %s warmed up: %s', worker.pid, done)
+    except Exception:
+        worker.log.exception('warm-up failed (the worker starts as before)')

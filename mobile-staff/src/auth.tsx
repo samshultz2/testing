@@ -2,8 +2,21 @@ import React, { createContext, useCallback, useContext, useEffect, useMemo, useS
 import { forgetPush } from './push';
 import { clearOutbox } from './outbox';
 import { clearMenuPrefs } from './menuAreas';
-import { api, ApiError, clearToken, Features, forgetSchool, getToken, loadSaved, saveSession, School, setSignedOutHandler, StaffUser } from './api';
+import { api, ApiError, clearToken, Features, forgetSchool, getToken, loadSaved, prime, saveSession, School, setSignedOutHandler, StaffUser, withParams } from './api';
 import { forgetOffline, rememberOnline, savedSession } from './offline/session';
+
+/** The dashboard's figures, asked for together with the sign-in check (the
+ *  same requests Home makes, for what this person can see). */
+function primeHome(f: Features, user?: StaffUser) {
+  const ff = (f || {}) as any;
+  const u = (user || {}) as any;
+  const paths = ['/staff/home/pulse'];
+  if (ff.timetable) paths.push('/staff/w/timetable/mine');
+  if (ff.dashboard) paths.push('/staff/w/stats');
+  if (ff.dashboard && ff.fees && !(u.is_teacher && !u.is_admin)) paths.push('/staff/w/finance');
+  if (ff.students || ff.dashboard) paths.push('/staff/site' + withParams('/api/dashboard/widget/people', {}));
+  prime(paths);
+}
 
 type AuthState = {
   ready: boolean;
@@ -59,6 +72,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           // With a session saved on the phone, don't keep the person waiting on
           // a bad connection: after 5 s the app opens on what's saved.
           const kept = await savedSession().catch(() => null);
+          // the dashboard's figures go out with the sign-in check, not after it
+          if (kept && !kept.expired) primeHome(kept.features || {}, kept.user);
           online(await (kept ? api.getWithin('/staff/me', 5000) : api.get('/staff/me')));
         } catch (e: any) {
           const noNet = e instanceof ApiError && e.code === 'offline';

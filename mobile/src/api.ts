@@ -53,13 +53,36 @@ export async function saveSession(base: string, tok: string) {
   await store.set(K_TOKEN, tok);
 }
 
+// ---- "nothing changed" replies ---------------------------------------------
+// A page read in full comes with a fingerprint (ETag). Asking for it again,
+// the app quotes the fingerprint; when the school's page is the same it answers
+// 304 with no body and the copy here is used. The school builds the page every
+// time, so the copy is never out of date; only the download is saved. Kept in
+// memory (the last 80 pages), tied to the sign-in, gone at sign-out; saved
+// copies on the phone keep their fingerprint in the encrypted vault.
+type Memo = { etag: string; text?: string; data?: unknown; tok: string };
+const memo = new Map<string, Memo>();
+const MEMO_MAX = 80;
+function remember(path: string, m: Memo) {
+  memo.delete(path);
+  memo.set(path, m);
+  if (memo.size > MEMO_MAX) memo.delete(memo.keys().next().value as string);
+}
+/** The fingerprint of the copy of ``path`` this app holds ('' if none). */
+export function etagOf(path: string) { const m = memo.get(path); return m && m.tok === token ? m.etag : ''; }
+/** A saved copy from the phone (with its fingerprint) for the next read of ``path``. */
+export function seedCopy(path: string, etag: string | undefined, data: unknown) {
+  if (etag && data != null && !memo.has(path)) remember(path, { etag, data, tok: token });
+}
+
 export async function clearToken() {
   token = '';
+  memo.clear(); primed.clear();
   await store.del(K_TOKEN);
 }
 
 export async function forgetSchool() {
-  baseUrl = ''; token = '';
+  baseUrl = ''; token = ''; memo.clear(); primed.clear();
   await store.del(K_BASE);
   await store.del(K_TOKEN);
 }
@@ -81,12 +104,43 @@ export function schoolUrlFrom(input: string): string | null {
   return `${m[1]}://${m[2]}${m[3] || ''}`;
 }
 
+// ---- start-up pages asked for at once ----------------------------------------
+// When the app opens it asks for the pages its first screens need at the same
+// moment as the sign-in check, not one after another; the screen that asks
+// next (within 20 s) gets that answer. Memory only, used once.
+const primed = new Map<string, { at: number; p: Promise<any>; tok: string }>();
+const PRIMED_FOR = 20_000;
+/** Start these GETs now, for the screens about to open. */
+export function prime(paths: string[]) {
+  if (!token) return;
+  for (const path of paths) {
+    const had = primed.get(path);
+    if (had && Date.now() - had.at < PRIMED_FOR) continue;
+    const p = send<any>('GET', path);
+    p.catch(() => {});
+    primed.set(path, { at: Date.now(), p, tok: token });
+  }
+}
+
 async function request<T>(method: string, path: string, body?: unknown, base?: string): Promise<T> {
+  if (method === 'GET' && !base) {
+    const had = primed.get(path);
+    if (had) {
+      primed.delete(path);
+      if (had.tok === token && Date.now() - had.at < PRIMED_FOR) return had.p.catch(() => send<T>(method, path, body, base));
+    }
+  }
+  return send<T>(method, path, body, base);
+}
+
+async function send<T>(method: string, path: string, body?: unknown, base?: string): Promise<T> {
   const root = base || baseUrl;
   if (!root) throw new ApiError('Choose your school first.', 0, 'no_school');
   const headers: Record<string, string> = { Accept: 'application/json', 'X-App-Version': APP_VERSION, 'X-Study-Variants': '1' };
   if (token && !base) headers.Authorization = `Bearer ${token}`;
   if (body !== undefined) headers['Content-Type'] = 'application/json';
+  const mine = method === 'GET' && !base && token ? memo.get(path) : undefined;
+  if (mine && mine.tok === token) headers['If-None-Match'] = mine.etag;
   let res: Response;
   try {
     res = await fetch(root + '/api/v1' + path, {
@@ -98,8 +152,15 @@ async function request<T>(method: string, path: string, body?: unknown, base?: s
     throw new ApiError('No connection. Check your internet and try again.', 0, 'offline');
   }
   sawOnline();
+  if (res.status === 304 && mine) {           // nothing changed: the copy here (a fresh object each time)
+    remember(path, mine);
+    return (mine.text != null ? JSON.parse(mine.text) : JSON.parse(JSON.stringify(mine.data))) as T;
+  }
   let data: any = null;
-  try { data = await res.json(); } catch { data = null; }
+  let text = '';
+  try { text = await res.text(); data = text ? JSON.parse(text) : null; } catch { data = null; }
+  const tag = res.headers.get('ETag');
+  if (method === 'GET' && !base && token && res.ok && tag && text) remember(path, { etag: tag, text, tok: token });
   if (!res.ok) {
     const msg = (data && data.error) || (res.status === 402
       ? 'Your school’s subscription needs attention. Please tell your school.'
