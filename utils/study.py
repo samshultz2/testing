@@ -22,13 +22,20 @@ def _norm(name):
     return re.sub(r'[^a-z0-9]', '', (name or '').lower())
 
 
+def _req_store():
+    """This request's memo dict, or None outside a request."""
+    from flask import g, has_request_context
+    if not has_request_context():
+        return None
+    return g.__dict__.setdefault('_study_memo', {})
+
+
 def _req_memo(name, key, fn):
     """Compute once per request (the study home asks for the same subject /
     topic statistics several times). Outside a request: no caching."""
-    from flask import g, has_request_context
-    if not has_request_context():
+    store = _req_store()
+    if store is None:
         return fn()
-    store = g.__dict__.setdefault('_study_memo', {})
     k = (name, key)
     if k not in store:
         store[k] = fn()
@@ -299,12 +306,13 @@ def _topic_stats(student, subject_id):
     from utils.coded_topics import label_maps, label, NOT_CODED
     maps, coded = label_maps({subject_id})
     from utils import english_revision as er
-    eng = er.is_english(subject_id)
+    _store = _req_store()
+    eng = er.is_english(subject_id, _store)
     avail = {}
     if eng:                                    # English: by section, so each part JAMB sets is a topic
         for code, topic, sub, sec, text in usable(subject_id).with_entities(
                 Q.syllabus_item_code, Q.topic, Q.subtopic, Q.section, Q.question_text).all():
-            t = er.label(subject_id, code, topic, sub, sec, text, maps, coded)
+            t = er.label(subject_id, code, topic, sub, sec, text, maps, coded, _store)
             if t:
                 avail[t] = avail.get(t, 0) + 1
     else:
@@ -318,7 +326,13 @@ def _topic_stats(student, subject_id):
     from utils import study_fresh as sf
     extra = (StudyAnswer.question_id, StudyAnswer.is_correct, StudyAnswer.seconds, StudyAnswer.id)
     if eng:
-        rows = [(er.label(subject_id, code, topic, sub, sec, text, maps, coded), qid, ok, secs, aid)
+        store, seen = _req_store(), {}
+
+        def lab(qid, code, topic, sub, sec, text):
+            if qid not in seen:
+                seen[qid] = er.label(subject_id, code, topic, sub, sec, text, maps, coded, store)
+            return seen[qid]
+        rows = [(lab(qid, code, topic, sub, sec, text), qid, ok, secs, aid)
                 for code, topic, sub, sec, text, qid, ok, secs, aid in
                 db.session.query(Q.syllabus_item_code, Q.topic, Q.subtopic, Q.section, Q.question_text, *extra)
                 .join(StudyAnswer, StudyAnswer.question_id == Q.id)
@@ -1595,9 +1609,9 @@ def _round_answers(round_row):
     question list's latest answers before the score was saved, or (sets saved
     before the list was kept) the answers given on the subject just before."""
     from models import StudyAnswer, StudyRound
-    from utils.timeutil import now as _tnow
+    from utils.timeutil import now as _tnow, server_now
     # answers carry the server's clock, the score the school's: line them up
-    skew = timedelta(minutes=round((datetime.now() - _tnow()).total_seconds() / 60))
+    skew = timedelta(minutes=round((server_now() - _tnow()).total_seconds() / 60))
     at = round_row.created_at + skew
     end = at + timedelta(minutes=2)
     base = StudyAnswer.query.filter(StudyAnswer.student_id == round_row.student_id, StudyAnswer.created_at <= end)

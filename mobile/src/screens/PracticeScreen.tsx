@@ -13,6 +13,7 @@ import QuestionTools from '../components/QuestionTools';
 import QuestionView from '../components/QuestionView';
 import { useCountdown } from '../useAnswers';
 import { useLoad } from '../useLoad';
+import { takeAhead } from '../useSaved';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Button, C, CalcButton, Card, ErrorBox, Icon, Loading, P, Screen, fmtClock, Text } from '../ui';
 import { isCalcSubject } from '../calc';
@@ -69,7 +70,7 @@ export default function PracticeScreen({ route, navigation }: any) {
       try { return await api.get('/study/daily'); } catch (e: any) { if (e?.code === 'offline') return saved(); throw e; }
     }
     if (source) return api.get(source);
-    return api.get(`/study/subjects/${subjectId}/questions?${query}`);
+    return takeAhead(`/study/subjects/${subjectId}/questions?${query}`);   // fetched while choosing, if it was
   }, []);
   const legacy = !!data?.legacy;
   const offline = legacy || !!data?.local;

@@ -4,6 +4,32 @@ sibling models are referenced lazily inside methods as in the original."""
 from models.models import *  # noqa: F401,F403
 
 
+class _Row:
+    """A setting's value as read, kept for the request (not tied to the session)."""
+    __slots__ = ('value', 'value_type')
+
+    def __init__(self, value, value_type):
+        self.value, self.value_type = value, value_type
+
+
+def _settings_memo():
+    """This request's remembered settings, or None outside a request."""
+    try:
+        from flask import g, has_request_context
+        if not has_request_context():
+            return None
+        return g.__dict__.setdefault('_school_settings_memo', {})
+    except Exception:
+        return None
+
+
+def forget_settings():
+    """Drop the remembered settings (after changing rows directly)."""
+    memo = _settings_memo()
+    if memo is not None:
+        memo.clear()
+
+
 class SchoolSettings(db.Model):
     """Flexible key-value configuration for school settings"""
     __tablename__ = 'school_settings'
@@ -18,11 +44,18 @@ class SchoolSettings(db.Model):
     
     @staticmethod
     def get(key, default=None):
-        """Get a setting value by key"""
-        setting = SchoolSettings.query.filter_by(key=key).first()
+        """Get a setting value by key. Remembered for the rest of the request
+        (a page can ask for the same setting dozens of times); ``set`` forgets it."""
+        memo = _settings_memo()
+        if memo is not None and key in memo:
+            setting = memo[key]
+        else:
+            setting = SchoolSettings.query.filter_by(key=key).first()
+            if memo is not None:
+                memo[key] = _Row(setting.value, setting.value_type) if setting else None
         if not setting:
             return default
-        
+
         # Convert based on type
         if setting.value_type == 'int':
             return int(setting.value)
@@ -39,6 +72,9 @@ class SchoolSettings(db.Model):
     def set(key, value, value_type='string', description=None):
         """Set a setting value"""
         import json
+        memo = _settings_memo()
+        if memo is not None:
+            memo.pop(key, None)
         setting = SchoolSettings.query.filter_by(key=key).first()
         
         # Convert value to string for storage

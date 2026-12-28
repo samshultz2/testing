@@ -1,8 +1,7 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { View } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
-import { api } from '../api';
-import { useLoad } from '../useLoad';
+import { useSavedLoad, warm } from '../useSaved';
 import { FinalMonthCard, WeakSoundRow, openPlanBlock } from './StudyMoreScreens';
 import {
   Button, C, Card, Empty, ErrorBox, F, Grid, Group, Hero, HeroChips, HeroText, HeroTitle, IconButton, Loading, P, PageHead,
@@ -183,8 +182,13 @@ function TodayList({ items, streak }: { items: TodayItem[]; streak?: number }) {
 }
 
 export default function StudyScreen({ navigation }: any) {
-  const { data, error, code, loading, reload } = useLoad(() => api.get('/study'));
-  useFocusEffect(React.useCallback(() => { reload(); }, [reload]));
+  const { data, error, code, loading, saved, reload } = useSavedLoad<any>('/study');   // last copy at once, then fresh
+  // the student's own subjects are fetched quietly too, so tapping one opens at once
+  useEffect(() => {
+    if (data && !saved) (data.subjects || []).filter((s: any) => s.mine).slice(0, 6).forEach((s: any) => warm(`/study/subjects/${s.id}`));
+  }, [data, saved]);
+  const firstFocus = React.useRef(true);   // the first focus is the load itself
+  useFocusEffect(React.useCallback(() => { if (firstFocus.current) { firstFocus.current = false; return; } reload(); }, [reload]));
   if (loading && !data) return <Loading page />;
   if (error && !data) {
     const off = code === 'offline';

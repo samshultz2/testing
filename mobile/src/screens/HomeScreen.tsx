@@ -5,6 +5,7 @@ import { useFocusEffect } from '@react-navigation/native';
 import { api, getBaseUrl, getToken } from '../api';
 import { useAuth } from '../auth';
 import { useLoad } from '../useLoad';
+import { warm } from '../useSaved';
 import AppUpdateBar from '../components/AppUpdateBar';
 import { vault } from '../offline/vault';
 import { aheadDays, doneToday, streak } from '../offline/study';
@@ -46,6 +47,8 @@ function useHome() {
 export default function HomeScreen({ navigation }: any) {
   const { student, school } = useAuth();
   const { data, error, loading, reload } = useHome();
+  // get the Study page ready while Home is open, so the Study tab opens at once
+  useEffect(() => { if (data && !data.offline) warm('/study'); }, [data]);
   const online = useOnline();
   const ost = useStudyStatus();
   const [local, setLocal] = useState<{ streak: number; done: boolean; ahead: number }>({ streak: 0, done: false, ahead: 0 });

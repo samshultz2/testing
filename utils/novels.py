@@ -170,6 +170,17 @@ def other_novel_ids(subject_id, title):
     key = (subject_id, title)
     if key in cache:
         return cache[key]
+    import json
+    from utils import bank_cache
+    from utils.myschool import custom_novels
+    fp = (bank_cache.subject_fingerprint(subject_id), json.dumps(sorted(_modes().items())),
+          json.dumps(custom_novels(), sort_keys=True, default=str))
+    out = bank_cache.get('other_novel_ids', key, fp, lambda: frozenset(_other_novel_ids(subject_id, title)))
+    cache[key] = out
+    return out
+
+
+def _other_novel_ids(subject_id, title):
     from sqlalchemy import or_
     from models import MockJAMBQuestion as Q
     from utils.myschool import novel_catalogue
@@ -202,7 +213,6 @@ def other_novel_ids(subject_id, title):
                 .with_entities(Q.id, Q.section, Q.topic, Q.exam_year, Q.question_text, Q.source).all()):
         if not fits_novel(row, title):
             out.add(row.id)
-    cache[key] = out
     return out
 
 

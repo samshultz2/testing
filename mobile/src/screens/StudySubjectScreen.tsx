@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Pressable, View } from 'react-native';
-import { api } from '../api';
-import { useLoad } from '../useLoad';
+import { useSavedLoad, fetchAhead } from '../useSaved';
 import { Button, C, Card, ErrorBox, H1, H2, Loading, P, Row, Screen, Text } from '../ui';
 import { tfg } from '../theme';
 
@@ -22,7 +21,7 @@ function Chips({ items, value, onChange, label }: { items: [string, string][]; v
 
 export default function StudySubjectScreen({ route, navigation }: any) {
   const { subjectId, name } = route.params;
-  const { data, error, loading, reload } = useLoad(() => api.get(`/study/subjects/${subjectId}`), [subjectId]);
+  const { data, error, loading, reload } = useSavedLoad(`/study/subjects/${subjectId}`);   // last copy at once, then fresh
   const [mode, setMode] = useState('practice');
   const [pick, setPick] = useState('all');
   const [n, setN] = useState(20);
@@ -31,6 +30,13 @@ export default function StudySubjectScreen({ route, navigation }: any) {
   // back from a set: load again so its score shows under "Your recent scores"
   const first = useRef(true);
   useEffect(() => navigation.addListener('focus', () => { if (first.current) { first.current = false; return; } reload(); }), [navigation, reload]);
+  // the set for the options chosen is fetched while the student decides, so Start opens at once
+  const query = `mode=${mode}&pick=${pick}&n=${n}${topic ? '&topic=' + encodeURIComponent(topic) : ''}`;
+  useEffect(() => {
+    if (!data) return;
+    const t = setTimeout(() => fetchAhead(`/study/subjects/${subjectId}/questions?${query}`), 700);
+    return () => clearTimeout(t);
+  }, [data ? 1 : 0, subjectId, query]);  // eslint-disable-line react-hooks/exhaustive-deps
   if (loading && !data) return <Loading page />;
   if (error) return <Screen><ErrorBox message={error} onRetry={reload} /></Screen>;
   // every topic with questions to practise (not the "not coded yet" bucket), A–Z
@@ -61,8 +67,7 @@ export default function StudySubjectScreen({ route, navigation }: any) {
           </>
         ) : null}
         <Button title="Start" style={{ marginTop: 10 }} onPress={() => navigation.navigate('Practice', {
-          subjectId, title: name, mode, reasons: route.params.reasons,
-          query: `mode=${mode}&pick=${pick}&n=${n}${topic ? '&topic=' + encodeURIComponent(topic) : ''}`,
+          subjectId, title: name, mode, reasons: route.params.reasons, query,
         })} />
       </Card>
       {mem.length ? (

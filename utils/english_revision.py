@@ -43,15 +43,22 @@ def _memo(name, key, fn):
     return study._req_memo(name, key, fn)
 
 
-def english_ids():
+def english_ids(store=None):
     # one frozen set per request (this is asked once per answer row, thousands
     # of times on the study home: copying it each time was most of the cost)
     from utils import study
-    return _memo('english_ids_f', None, lambda: frozenset(study._english_ids()))
+    if store is None:
+        store = study._req_store()
+    if store is None:
+        return frozenset(study._english_ids())
+    v = store.get(('english_ids_f', None))
+    if v is None:
+        v = store[('english_ids_f', None)] = frozenset(study._english_ids())
+    return v
 
 
-def is_english(subject_id):
-    return bool(subject_id) and subject_id in english_ids()
+def is_english(subject_id, store=None):
+    return bool(subject_id) and subject_id in english_ids(store)
 
 
 def novel_topic(chapter):
@@ -78,13 +85,18 @@ def topic_for(section, text, subtopic):
     return SECTION_TOPIC.get(sec)
 
 
-def label(subject_id, code, topic, subtopic, section, text, maps, coded):
-    """As coded_topics.label (the topic only), with English put under its section."""
+def label(subject_id, code, topic, subtopic, section, text, maps, coded, store=None):
+    """As coded_topics.label (the topic only), with English put under its section.
+    ``store``: the request memo, when the caller already has it (saves a lookup
+    per row on pages that label thousands of answers)."""
     from utils.coded_topics import label as coded_label
-    if is_english(subject_id):
+    from utils import study
+    if store is None:
+        store = study._req_store()
+    if is_english(subject_id, store):
         # the same question is labelled many times a request (once per try):
         # reading its wording for the section is the slow part, so remember it
-        memo = _memo('en_labels', None, dict)
+        memo = store.setdefault(('en_labels', None), {}) if store is not None else {}
         k = (subject_id, code, topic, subtopic, section, text)
         if k not in memo:
             t = topic_for(section, text, subtopic)

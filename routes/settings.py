@@ -1396,6 +1396,8 @@ def remove_school_logo():
     if s:
         db.session.delete(s)
         db.session.commit()
+    from models.models.settings import forget_settings
+    forget_settings()
     from utils.audit import log_action
     log_action('settings.logo.remove')
     return _ok('School logo removed.', url_for('settings.school_settings'))

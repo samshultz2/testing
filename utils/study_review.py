@@ -82,12 +82,13 @@ def _read_tries(student, subject_ids):
     from utils import english_revision as er
     from utils import study
     old_novel = study._old_novel_ids() if any(er.is_english(s) for s in subject_ids) else set()
-    out = []
+    out, store, seen = [], study._req_store(), {}
     for sid, code, topic, sub, sec, text, qid, ok, at, mode in rows:
         if qid in old_novel:
             continue                        # a novel JAMB no longer sets
-        t = er.label(sid, code, topic, sub, sec, text, maps, coded)
-        t = (t or '').strip()
+        if qid not in seen:                 # each question labelled once, however often it was tried
+            seen[qid] = (er.label(sid, code, topic, sub, sec, text, maps, coded, store) or '').strip()
+        t = seen[qid]
         if not t or t == NOT_CODED or at is None:
             continue
         out.append((sid, t, qid, bool(ok), at.date(), mode or 'practice'))

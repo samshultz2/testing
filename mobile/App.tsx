@@ -34,6 +34,7 @@ import MockSitScreen from './src/screens/MockSitScreen';
 import MockResultScreen from './src/screens/MockResultScreen';
 import MockReviewScreen from './src/screens/MockReviewScreen';
 import StudyScreen from './src/screens/StudyScreen';
+import { getAndKeep } from './src/useSaved';
 import StudySubjectScreen from './src/screens/StudySubjectScreen';
 import PracticeScreen from './src/screens/PracticeScreen';
 import CardsScreen from './src/screens/CardsScreen';
@@ -109,7 +110,7 @@ function SignedIn({ id }: { id: number }) {
     loadLocalMath();
     const stop = startStudySync(id);
     api.get('/study/rhythm').then((r: any) => rememberRhythm({ chosen: r.chosen })).catch(() => {}).finally(() => { schedule(); });
-    api.get('/study').then((d: any) => rememberRhythm({ size: d?.daily?.size || 0 })).catch(() => {});
+    getAndKeep('/study').then((d: any) => rememberRhythm({ size: d?.daily?.size || 0 })).catch(() => {});   // also kept, so Study opens at once
     const stopUpdates = startUpdates();
     startProblemReports();
     return () => { stop(); stopUpdates(); };
