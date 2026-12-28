@@ -15,12 +15,13 @@ import WebDoc from '../components/WebDoc';
 import { reviewHtml, whyButton } from '../components/review';
 import { useAnswers, useCountdown } from '../useAnswers';
 import { useLoad } from '../useLoad';
+import { useSavedLoad } from '../useSaved';
 import { Button, C, CalcButton, Card, ErrorBox, H1, H2, Loading, P, Row, Screen, fmtClock, Text } from '../ui';
 import { isCalcSubject } from '../calc';
 import { tbg, tfg } from '../theme';
 
 export function PaperHomeScreen({ navigation }: any) {
-  const { data, error, loading, reload } = useLoad(() => api.get('/study/papers'));
+  const { data, error, loading, reload } = useSavedLoad<any>('/study/papers');
   useFocusEffect(React.useCallback(() => { reload(); }, [reload]));
   const [chosen, setChosen] = useState<number[] | null>(null);
   const [busy, setBusy] = useState(false);

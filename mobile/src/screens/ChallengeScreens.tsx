@@ -6,6 +6,7 @@ import { useAuth } from '../auth';
 import { confirm } from '../confirm';
 import QuestionView from '../components/QuestionView';
 import { useLoad } from '../useLoad';
+import { useSavedLoad } from '../useSaved';
 import { Chips } from './StudyMoreScreens';
 import { Button, C, Card, Empty, ErrorBox, Field, Hero, HeroChips, HeroText, HeroTitle, Loading, P, Pill, Row, Screen, Section, Text } from '../ui';
 import { tbg } from '../theme';
@@ -26,7 +27,7 @@ function line(c: any) {
 }
 
 export function ChallengesScreen({ navigation }: any) {
-  const { data, error, loading, reload } = useLoad(() => api.get('/study/challenges'));
+  const { data, error, loading, reload } = useSavedLoad<any>('/study/challenges');
   const [friend, setFriend] = useState<number | null>(null);
   const [subject, setSubject] = useState<number | null>(null);
   const [q, setQ] = useState('');

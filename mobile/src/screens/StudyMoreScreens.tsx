@@ -17,6 +17,7 @@ import WebDoc, { WebDocHandle } from '../components/WebDoc';
 import { NOVEL_MARKS_JS } from '../components/novelMarksJs';
 import { flushMarks, marksWithPending, removeMark, saveMark } from '../offline/novelMarks';
 import { useLoad } from '../useLoad';
+import { useSavedLoad } from '../useSaved';
 import { isKept, keepAll, keptGet } from '../offline/kept';
 import { lessonFor, notesFromPack, subjectList } from '../offline/study';
 import { Button, C, Card, ErrorBox, Field, Group, H1, H2, Icon, Loading, P, Pill, Row, Screen, Section, Text } from '../ui';
@@ -822,9 +823,9 @@ export function RepeatsScreen({ route }: any) {
   const { baseUrl } = useAuth();
   const { subjectId } = route.params;
   const [page, setPage] = useState(1);
-  const { data, error, loading, reload } = useLoad(() => api.get(`/study/subjects/${subjectId}/repeats?page=${page}`), [subjectId, page]);
+  const { data, error, loading, reload } = useSavedLoad<any>(`/study/subjects/${subjectId}/repeats?page=${page}`);
   if (error) return <Screen><ErrorBox message={error} onRetry={reload} /></Screen>;
-  if (loading || !data) return <Loading page />;
+  if (loading && !data) return <Loading page />;
   if (!data.groups.length) return <Screen><Card><P muted>No repeated questions found in {data.subject} yet.</P></Card></Screen>;
   const h = data.groups.map((g: any) => {
     const m = g.main;
@@ -875,11 +876,11 @@ const reviseWhen = (t: any) => t.status === 'due'
 /** Every topic the student has studied, when each is due for revision, and
  *  this week's weekend review. Tapping a topic starts 10 questions on it. */
 export function ReviseScreen({ navigation }: any) {
-  const { data, error, loading, reload } = useLoad(() => api.get<any>('/study/revise'), []);
+  const { data, error, loading, reload } = useSavedLoad<any>('/study/revise');
   const first = useRef(true);
   useFocusEffect(useCallback(() => { if (first.current) { first.current = false; return; } reload(); }, [reload]));
   if (error) return <Screen><ErrorBox message={error} onRetry={reload} /></Screen>;
-  if (loading || !data) return <Loading page />;
+  if (loading && !data) return <Loading page />;
   const rv = data.review || {};
   const due = data.topics.filter((t: any) => t.status === 'due');
   const later = data.topics.filter((t: any) => t.status !== 'due');
@@ -934,9 +935,9 @@ const REP_STATUS: Record<string, string> = { fixed: 'Fixed', open: 'Being checke
 export function MyReportsScreen({ navigation, route }: any) {
   const qid = Number(route?.params?.qid) || 0;     // from a "your question was fixed" notification
   const { baseUrl } = useAuth();
-  const { data, error, loading, reload } = useLoad(() => api.get<any>('/study/reports'), []);
+  const { data, error, loading, reload } = useSavedLoad<any>('/study/reports');
   if (error) return <Screen><ErrorBox message={error} onRetry={reload} /></Screen>;
-  if (loading || !data) return <Loading page />;
+  if (loading && !data) return <Loading page />;
   if (!data.items.length) return <Screen><Card><P muted>You haven't reported any questions lately. If a question looks wrong while you practise, tap Report on it.</P></Card></Screen>;
   const items = qid ? [...data.items].sort((a: any, b: any) => (b.question_id === qid ? 1 : 0) - (a.question_id === qid ? 1 : 0)) : data.items;
   const mine = qid ? items.find((x: any) => x.question_id === qid) : null;
@@ -977,7 +978,7 @@ export function MyReportsScreen({ navigation, route }: any) {
 const DAY = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
 export function PlanScreen({ navigation }: any) {
-  const { data, error, loading, reload, setData } = useLoad(() => api.get('/study/plan'));
+  const { data, error, loading, reload, setData } = useSavedLoad<any>('/study/plan');
   useFocusEffect(React.useCallback(() => { reload(); }, [reload]));
   const [busy, setBusy] = useState(false);
   if (loading && !data) return <Loading page />;
@@ -1044,7 +1045,7 @@ function fmtDay(iso: string) {
 
 // ---- class leaderboard -------------------------------------------------------------
 export function LeaderboardScreen({ navigation }: any) {
-  const { data, error, loading, reload } = useLoad(() => api.get('/study/leaderboard'));
+  const { data, error, loading, reload } = useSavedLoad<any>('/study/leaderboard');
   if (loading && !data) return <Loading page />;
   if (error) return <Screen><ErrorBox message={error} onRetry={reload} /></Screen>;
   return (
@@ -1112,7 +1113,7 @@ export function SheetScreen({ route }: any) {
 
 /** Badges and milestones, earned from studying. */
 export function BadgesScreen() {
-  const { data, error, loading, reload } = useLoad(() => api.get('/study/badges'), []);
+  const { data, error, loading, reload } = useSavedLoad<any>('/study/badges');
   if (loading && !data) return <Loading page />;
   if (error || !data) return <Screen><ErrorBox message={error || 'Could not load badges.'} onRetry={reload} /></Screen>;
   return (
@@ -1159,7 +1160,7 @@ export function BadgesScreen() {
 
 /** Study with a friend: classmates see each other's effort (never scores). */
 export function FriendsScreen() {
-  const { data, error, loading, reload } = useLoad(() => api.get('/study/friends'), []);
+  const { data, error, loading, reload } = useSavedLoad<any>('/study/friends');
   const [busy, setBusy] = useState<number | null>(null);
   const act = async (key: number, fn: () => Promise<any>) => {
     setBusy(key);

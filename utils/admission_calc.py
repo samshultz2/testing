@@ -121,11 +121,15 @@ def _apply(f, p):
     f.olevel_weight = round(_ol_top(d) * d['olevel_mult'] / sc * 100, 2)
 
 
-def ensure_presets():
+def ensure_presets(cached=False):
     """Load the starting formulas once, for institutions that have none, and
     move untouched old starting formulas to the current ones. Never changes a
     formula the admin edited or checked."""
     from models import db, University, AdmissionFormula
+    import time as _time
+    school = str(db.session.get_bind().url)
+    if cached and _time.monotonic() - _PRESETS_CHECKED.get(school, -1e9) < 600:
+        return 0                     # a student page: checked in the last 10 minutes
     try:
         rows = AdmissionFormula.query.all()
         have = {f.university_id for f in rows}
@@ -139,8 +143,11 @@ def ensure_presets():
             if w in [tuple(map(float, o)) for o in OLD_PRESETS.get(abbr, [])]:
                 _apply(f, PRESETS[abbr])
                 changed += 1
+        unis = {}
+        for u in University.query.filter(University.abbreviation.in_(list(PRESETS))).order_by(University.id).all():
+            unis.setdefault(u.abbreviation, u)        # one query, not one per institution
         for abbr, p in PRESETS.items():
-            u = University.query.filter_by(abbreviation=abbr).first()
+            u = unis.get(abbr)
             if u is None or u.id in have:
                 continue
             f = AdmissionFormula(university_id=u.id, confirmed=False)
@@ -149,10 +156,14 @@ def ensure_presets():
             changed += 1
         if changed:
             db.session.commit()
+        _PRESETS_CHECKED[school] = _time.monotonic()
         return changed
     except Exception:
         db.session.rollback()
         return 0
+
+
+_PRESETS_CHECKED = {}                # school database -> when ensure_presets last ran
 
 
 def points_of(f):
@@ -674,7 +685,7 @@ def choices(student):
 def page(student, args, session_id=None):
     """The student page: only the choices on the student's profile (1st and
     2nd), never other institutions or courses."""
-    ensure_presets()
+    ensure_presets(cached=True)
     scores = (jamb_score(student, session_id), olevel_grades(student, session_id))
 
     def num(k):
@@ -728,7 +739,7 @@ def class_rows(students, session_id=None):
 def student_view(student, args=None, session_id=None):
     """One student, for staff: each choice's target aggregate, the student's
     current aggregate and how far apart they are, with the working."""
-    ensure_presets()
+    ensure_presets(cached=True)
     args = args or {}
     scores = (jamb_score(student, session_id), olevel_grades(student, session_id))
     try:

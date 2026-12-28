@@ -339,7 +339,14 @@ def _topic_stats(student, subject_id):
                 .filter(StudyAnswer.student_id == student.id, Q.subject_id == subject_id)
                 .order_by(StudyAnswer.id).all()]
     else:
-        rows = [(label(subject_id, code, topic, sub, maps, coded)[0], qid, ok, secs, aid)
+        labs = {}                               # one label per (code, topic, subtopic), not per try
+
+        def lab2(code, topic, sub):
+            k = (code, topic, sub)
+            if k not in labs:
+                labs[k] = label(subject_id, code, topic, sub, maps, coded)[0]
+            return labs[k]
+        rows = [(lab2(code, topic, sub), qid, ok, secs, aid)
                 for code, topic, sub, qid, ok, secs, aid in
                 db.session.query(Q.syllabus_item_code, Q.topic, Q.subtopic, *extra)
                 .join(StudyAnswer, StudyAnswer.question_id == Q.id)
@@ -1111,12 +1118,15 @@ def projection(student, with_mock=True):
     rows, answered = [], 0
     mock = latest_mock(student) if with_mock else None
     mock_counts = _mock_answer_counts(student, [x["id"] for x in subs]) if with_mock else {}
+    counts = _req_memo('answer_counts', (student.id, tuple(x['id'] for x in subs)), lambda: {
+        sid: (n, c) for sid, n, c in db.session.query(
+            StudyAnswer.subject_id, func.count(StudyAnswer.id), func.sum(func.cast(StudyAnswer.is_correct, db.Integer)))
+        .filter(StudyAnswer.student_id == student.id, StudyAnswer.subject_id.in_([x['id'] for x in subs]))
+        .group_by(StudyAnswer.subject_id).all()})
     for sub in subs:
         stats = {r['topic']: r for r in topic_stats(student, sub['id'])}
         weights = _topic_weights(sub['id'])
-        n, c = (db.session.query(func.count(StudyAnswer.id),
-                                 func.sum(func.cast(StudyAnswer.is_correct, db.Integer)))
-                .filter(StudyAnswer.student_id == student.id, StudyAnswer.subject_id == sub['id']).one())
+        n, c = counts.get(sub['id'], (0, 0))
         n, c = n or 0, c or 0                                  # every answer, topic-tagged or not
         mn, mc = mock_counts.get(sub['id'], (0, 0))            # + answers in submitted online mocks
         n, c = n + mn, c + mc

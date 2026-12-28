@@ -4,8 +4,7 @@
 // student tries other JAMB and PUTME scores.
 import React, { useState } from 'react';
 import { Pressable, View } from 'react-native';
-import { api } from '../api';
-import { useLoad } from '../useLoad';
+import { useSavedLoad } from '../useSaved';
 import { C, Card, ErrorBox, H1, Loading, P, Screen, Text } from '../ui';
 import { tbg, tfg } from '../theme';
 
@@ -142,7 +141,7 @@ function ChoiceCard({ t, head, j, pct, margin }: { t: Target; head: string; j: n
 
 export function AdmissionTargetScreen() {
   // Only the 1st and 2nd choice on the student's profile: no other institutions or courses.
-  const { data, error, loading, reload } = useLoad(() => api.get<any>('/study/admission'), []);
+  const { data, error, loading, reload } = useSavedLoad<any>('/study/admission');
   const [j, setJ] = useState<number | null>(null);
   const [pct, setPct] = useState<number | null>(null);
   if (error && !data) return <Screen><ErrorBox message={error} onRetry={reload} /></Screen>;

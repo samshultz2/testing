@@ -1,7 +1,6 @@
 import React from 'react';
 import { View } from 'react-native';
-import { api } from '../api';
-import { useLoad } from '../useLoad';
+import { useSavedLoad } from '../useSaved';
 import { LinearGradient } from 'expo-linear-gradient';
 import {
   Button, C, Card, ErrorBox, F, H2, Hero, HeroChips, HeroText, HeroTitle, IconBox, Loading, P, Screen, Section, Stats, Text,
@@ -9,7 +8,7 @@ import {
 import { tfg } from '../theme';
 
 export default function ProgressScreen({ navigation }: any) {
-  const { data, error, loading, reload } = useLoad(() => api.get('/study/progress'));
+  const { data, error, loading, reload } = useSavedLoad<any>('/study/progress');
   if (loading && !data) return <Loading page />;
   if (error) return <Screen><ErrorBox message={error} onRetry={reload} /></Screen>;
   const p = data.projection || {};
