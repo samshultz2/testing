@@ -658,6 +658,31 @@ function ActUsage({ d, onSignOut, busy }: { d: any; onSignOut: () => void; busy:
   );
 }
 
+function ActJamb({ j }: { j: any }) {
+  if (!j) return null;
+  const sub = j.ready ? `${j.confidence ? j.confidence[0].toUpperCase() + j.confidence.slice(1) : ''} estimate from ${j.answered} answers${j.mock ? ` and the ${j.mock.name} mock` : ''}` : `${j.answered} answers so far`;
+  return (
+    <Panel icon="school-outline" title="Projected JAMB score" sub={sub}>
+      {j.ready ? (
+        <>
+          <View style={{ flexDirection: 'row', alignItems: 'flex-end', flexWrap: 'wrap' }}>
+            <Text style={{ fontSize: 30, fontWeight: '800', color: C.ink }}>{j.total}</Text>
+            <Text style={{ color: C.muted, marginLeft: 6, marginBottom: 5 }}>/ {j.out_of}{j.target ? `  ·  target ${j.target} (${j.total >= j.target ? 'reached' : `${j.target - j.total} to go`})` : ''}</Text>
+          </View>
+          {(j.subjects || []).map((r: any) => (
+            <View key={r.name} style={{ flexDirection: 'row', justifyContent: 'space-between', paddingVertical: 4 }}>
+              <Text style={{ color: C.ink, flex: 1 }}>{r.name} <Text style={{ color: C.muted, fontSize: 12 }}>· {r.answered} answers</Text></Text>
+              <Text style={{ color: C.ink, fontWeight: '700' }}>{r.score ?? '—'}<Text style={{ color: C.muted, fontWeight: '400' }}>/100</Text></Text>
+            </View>
+          ))}
+          {j.tip ? <Text style={{ color: C.muted, fontSize: 12.5, marginTop: 4 }}>Most points to gain: {j.tip.topic} in {j.tip.subject} (about +{j.tip.points}).</Text> : null}
+          {j.scaled ? <Text style={{ color: C.muted, fontSize: 12.5 }}>Fewer than four JAMB subjects practised: scaled to 400.</Text> : null}
+        </>
+      ) : <Text style={{ color: C.muted }}>Not enough yet: {j.need} more answers in their JAMB subjects before an estimate is shown.</Text>}
+    </Panel>
+  );
+}
+
 export function CbtStudentTopicsScreen({ route }: any) {
   const p = useSite(route.params?.url);
   const d = p.data;
@@ -704,6 +729,7 @@ export function CbtStudentActivityScreen({ route, navigation: nav }: any) {
         {banner}
         <Tiles hero items={[{ label: 'Days active', value: d.days_active }, { label: 'Sign-ins', value: d.n_logins }, { label: 'Practice answers', value: d.n_answers }]} />
         <Tiles items={[{ label: 'Minutes today', value: d.spent?.today ?? 0 }, { label: 'Per day used', value: `${d.spent?.average ?? 0} min` }, { label: 'Wrong passwords', value: d.failed ?? 0 }]} />
+        <ActJamb j={d.jamb} />
         <ActPerformance perf={d.perf} />
         <ActUsage d={d} onSignOut={signOut} busy={busy} />
         {d.can_clear_topics ? <Button title="Study history by topic" icon="layers-outline" kind="ghost" style={{ marginBottom: 10 }}

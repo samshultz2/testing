@@ -206,3 +206,18 @@ def test_student_week_summary_text_and_feed_window(app):
     assert t.startswith('You studied on 4 of the last 7 days: 40 questions, 65% correct.')
     assert 'Work on Physics next (48%)' in t and 'about 231' in t
     assert "didn't practise" in sw.student_week_text(dict(s, answered=0))
+
+
+def test_admins_see_the_projected_jamb_score(app, kid, auth_client):
+    c, sid, stid = kid
+    with app.app_context():
+        qids = [q.id for q in MockJAMBQuestion.query.filter_by(subject_id=sid)]
+        for i in range(20):
+            db.session.add(StudyAnswer(student_id=stid, question_id=qids[i % len(qids)], subject_id=sid,
+                                       selected='A', is_correct=i % 4 != 0, mode='practice'))
+        db.session.commit()
+    d = auth_client.get('/cbt/activity/%d' % stid).get_data(as_text=True)
+    assert 'Projected JAMB score' in d and '/ 400' in d
+    j = auth_client.get('/cbt/activity/%d' % stid, headers={'Accept': 'application/json', 'X-Requested-With': 'fetch'})
+    if j.is_json and j.get_json() and 'jamb' in j.get_json():
+        assert j.get_json()['jamb']['ready'] is True

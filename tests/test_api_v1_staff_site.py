@@ -1405,6 +1405,9 @@ def test_site_cbt_bank_syllabus_and_settings_through_the_app(client, school, app
     # one student's activity
     a = client.get('/api/v1/staff/site/cbt/activity/%d' % stid, headers=h).get_json()
     assert a['st']['name'] and a['days'] == 30 and a['groups'] == []
+    assert 'jamb' in a and 'can_clear_topics' in a
+    t = client.get('/api/v1/staff/site/cbt/activity/%d/topics' % stid, headers=h).get_json()
+    assert t['topics'] == [] and t['submit_url'].endswith('/topics')
     menu = client.get('/api/v1/staff/menu', headers=h).get_json()
     keys = {i['key'] for sec in menu['sections'] for i in sec['items']}
     assert {'cbt_bank', 'cbt_syllabus', 'cbt_mastery', 'cbt_lab'} <= keys

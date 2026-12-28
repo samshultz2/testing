@@ -1840,7 +1840,27 @@ def student_activity_detail(student_id):
                            hours=hours, devices=sdev.for_student(st.id), failed=failed,
                            sessions=[{'kind': t.kind, 'device': t.device, 'created_at': t.created_at, 'last_used_at': t.last_used_at}
                                      for t in __import__('utils.student_remember', fromlist=['x']).signed_in(st.id)],
-                           can_sign_out=_can_manage_portal(), can_clear_topics=is_admin())
+                           can_sign_out=_can_manage_portal(), can_clear_topics=is_admin(),
+                           jamb=_jamb_projection(st) if is_admin() else None)
+
+
+def _jamb_projection(st):
+    """The student's projected JAMB score, as their study page shows it (None
+    when they have no JAMB subjects)."""
+    from utils import study
+    try:
+        p = study.projection(st)
+    except Exception:
+        db.session.rollback()
+        return None
+    if not p:
+        return None
+    keep = ('ready', 'answered', 'need', 'total', 'out_of', 'confidence', 'tip', 'scaled', 'mock')
+    out = {k: p.get(k) for k in keep if k in p}
+    out['subjects'] = [{'name': r['name'], 'score': r.get('score'), 'answered': r.get('answered', 0),
+                        'coverage': r.get('coverage', 0)} for r in p.get('subjects') or []]
+    out['target'] = getattr(st, 'jamb_target', None)
+    return out
 
 
 @cbt_bp.route('/activity/<int:student_id>/topics', methods=['GET', 'POST'])

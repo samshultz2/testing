@@ -85,6 +85,26 @@
     <div class="rs-tile"><span class="l">Wrong passwords</span><span class="v">{{ failed }}</span><span class="s">last {{ days }} days</span></div>
   </div>
 
+  {% if jamb %}
+  <section class="as-card" style="margin-bottom:1rem" aria-label="Projected JAMB score">
+    <h2>Projected JAMB score
+      <small>{% if jamb.ready %}{{ jamb.confidence|capitalize }} estimate from {{ jamb.answered }} answers{% if jamb.mock %} and the {{ jamb.mock.name }} mock{% endif %}{% else %}{{ jamb.answered }} answers so far{% endif %}</small></h2>
+    {% if jamb.ready %}
+    <div style="display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap">
+      <b style="font-size:2rem;line-height:1">{{ jamb.total }}</b><span class="muted">/ {{ jamb.out_of }}</span>
+      {% if jamb.target %}<span class="muted">· target {{ jamb.target }} ({{ 'reached' if jamb.total >= jamb.target else (jamb.target - jamb.total) ~ ' to go' }})</span>{% endif %}
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;margin:.6rem 0 .3rem">
+      {% for r in jamb.subjects %}<span><b>{{ r.name }}</b> {{ r.score if r.score is not none else '—' }}<small class="muted">/100 · {{ r.answered }} answers</small></span>{% endfor %}
+    </div>
+    {% if jamb.tip %}<small class="muted">Most points to gain: {{ jamb.tip.topic }} in {{ jamb.tip.subject }} (about +{{ jamb.tip.points }}).</small>{% endif %}
+    {% if jamb.scaled %}<small class="muted"> Fewer than four JAMB subjects practised: scaled to 400.</small>{% endif %}
+    {% else %}
+    <p class="muted" style="margin:0">Not enough yet: {{ jamb.need }} more answers in their JAMB subjects before an estimate is shown.</p>
+    {% endif %}
+  </section>
+  {% endif %}
+
   {% if perf and perf.subjects %}
   <div class="as-grid">
     <section class="as-card" style="grid-column:1/-1">
