@@ -292,30 +292,30 @@ _Q['Consonants'] = [
 ]
 
 _Q['Rhymes'] = [
-    ('WAEC 2025', 'Choose the word that rhymes with "tie".',
-     'Tie ends in the glide /aɪ/.',
-     [('hay', False, '/eɪ/'),
-      ('high', True, '/aɪ/: the gh is silent'),
-      ('claim', False, '/eɪm/'),
-      ('dim', False, '/ɪm/')]),
-    ('WAEC 2025', 'Choose the word that rhymes with "tern".',
-     'Tern ends /ɜːn/: the vowel and the n must both match.',
-     [('born', False, '/ɔːn/: different vowel'),
-      ('earn', True, '/ɜːn/: same vowel and same last consonant'),
-      ('fan', False, '/æn/: different vowel'),
-      ('birth', False, '/ɜːθ/: same vowel but ends in th, not n')]),
-    ('WAEC 2025', 'Choose the word that rhymes with "fear".',
-     'Fear ends in the glide /ɪə/.',
-     [('wore', False, '/ɔː/'),
-      ('there', False, '/eə/'),
-      ('deer', True, '/ɪə/, like fear, near, here'),
-      ('care', False, '/eə/')]),
-    ('WAEC 2025', 'Choose the word that rhymes with "mother".',
-     'Cut at the strong vowel: MOTH-er → /ʌðə/.',
-     [('other', True, '/ʌðə/: same vowel and same tail'),
-      ('smoothen', False, '/uː/ and a different tail'),
-      ('smoulder', False, '/əʊ/ and a different tail'),
-      ('murder', False, '/ɜː/ and a different tail')]),
+    ('WAEC 2025', 'Choose the word that rhymes with **tie**.',
+     'Rhyming words sound the same at the end when you say them. Say **tie** and listen to its ending.',
+     [('hay', False, '**hay** does not sound like tie at the end'),
+      ('high', True, '**high** sounds the same as tie at the end (the gh is silent)'),
+      ('claim', False, '**claim** does not sound like tie at the end'),
+      ('dim', False, '**dim** does not sound like tie at the end')]),
+    ('WAEC 2025', 'Choose the word that rhymes with **tern**.',
+     'Rhyming words sound the same at the end when you say them. Say **tern** and listen to its ending.',
+     [('born', False, '**born** does not sound like tern at the end'),
+      ('earn', True, '**earn** sounds the same as tern at the end'),
+      ('fan', False, '**fan** does not sound like tern at the end'),
+      ('birth', False, '**birth** does not sound like tern at the end (it ends in th, not n)')]),
+    ('WAEC 2025', 'Choose the word that rhymes with **fear**.',
+     'Rhyming words sound the same at the end when you say them. Say **fear** and listen to its ending.',
+     [('wore', False, '**wore** does not sound like fear at the end'),
+      ('there', False, '**there** does not sound like fear at the end'),
+      ('deer', True, '**deer** sounds the same as fear at the end'),
+      ('care', False, '**care** does not sound like fear at the end')]),
+    ('WAEC 2025', 'Choose the word that rhymes with **mother**.',
+     'Rhyming words sound the same at the end when you say them. Say **mother** and listen to its ending.',
+     [('other', True, '**other** sounds the same as mother at the end'),
+      ('smoothen', False, '**smoothen** does not sound like mother at the end'),
+      ('smoulder', False, '**smoulder** does not sound like mother at the end'),
+      ('murder', False, '**murder** does not sound like mother at the end')]),
 ]
 
 _Q['Basic Grammar'] = [
@@ -982,11 +982,11 @@ def _sound_items(rows, title):
         if sec == 'Rhymes':
             if odd:
                 q = 'Choose the word that does not rhyme with the others.'
-                step = 'A rhyme is the same sound from the last strong vowel to the end. Three end in /%s/; find the one that does not.' % t
+                step = 'Rhyming words sound the same at the end when you say them. Find the one whose ending sounds different.'
             else:
                 q = 'Choose the word that rhymes with **%s**.' % given
-                step = ('A rhyme is the same sound from the last strong vowel to the end, whatever the spelling. '
-                        '**%s** ends in /%s/: listen for that ending.' % (given, t))
+                step = 'Rhyming words sound the same at the end when you say them. Say **%s** and listen to its ending.' % given
+            tip = (' Watch out: %s.' % note.rstrip('.')) if note else ''
         elif odd:
             q = 'Choose the word with a different %s sound from the others.' % kind
             step = 'Say all four aloud. Three share %s; find the one that does not. Ignore the spelling.' % _snd(t)
@@ -1003,15 +1003,15 @@ def _sound_items(rows, title):
             c = c.rstrip('*')
             if sec == 'Rhymes':
                 if c == '-':
-                    ok, why = False, 'not a word: never the answer'
+                    ok, why = False, 'is not a real word'
                 elif odd:
                     ok = c != t
-                    why = 'ends in /%s/%s' % (c, ': the odd one out' if ok else ', like the others')
+                    why = 'sounds different at the end' if ok else 'sounds like the others at the end'
                 elif star:
-                    ok, why = False, 'ends in /%s/ too, but see the tip in Step 1' % c
+                    ok, why = False, 'looks close, but see the Watch out in Step 1'
                 else:
                     ok = c == t
-                    why = ('ends in /%s/: it rhymes' % c) if ok else ('ends in /%s/, not /%s/: no rhyme' % (c, t))
+                    why = ('sounds the same as %s at the end' % given) if ok else ('does not sound like %s at the end' % given)
             else:
                 if odd:
                     ok = c != t

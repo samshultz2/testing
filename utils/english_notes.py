@@ -13,7 +13,7 @@ from __future__ import annotations
 
 import re
 
-VERSION = '17'
+VERSION = '18'
 SETTING = 'english_notes_installed'
 
 # note title -> the English sections whose questions it covers
@@ -195,6 +195,8 @@ for _t, _fp in (
         ('Synonyms', '76f15fc747d85e453a2c9c7803e7717f99d269a8'),
         ('Antonyms', '85bb0cb3d83fb637316904f75100ab48d428db69'),):
     OLD_BODIES[_t] = OLD_BODIES.get(_t, ()) + (_fp,)
+# version 17: Rhymes before the short "sounds the same at the end" wording
+OLD_BODIES['Rhymes'] = OLD_BODIES.get('Rhymes', ()) + ('92451ddfa95f2a182648d3e46a57c8d623c208af',)
 
 
 def _sha(text):
@@ -432,7 +434,7 @@ Two or three consonants together: **spl**ash, **str**ong, **scr**eam, a**sked** 
 
 FULL['Rhymes'] = r"""
 ## What a rhyme is
-Two words **rhyme** when they sound the same from their **last stressed vowel to the end**: c**ough** – **off**, s**ew** – g**o**, b**ough** – n**ow**. The sound before that vowel may differ. JAMB's rhymes also include **homophones**: words that sound exactly alike but differ in spelling and meaning (right – write).
+**The rule: words rhyme when they sound the same at the end when you say them.** Spelling does not matter: c**ough** – **off**, s**ew** – g**o**, b**ough** – n**ow** rhyme; c**ough** – r**ough** do not. Words that sound exactly alike (right – write) also count.
 
 ## The rules
 - **Sound, not spelling.** through – shoe – true rhyme; through – rough – though do not.
