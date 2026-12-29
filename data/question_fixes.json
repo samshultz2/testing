@@ -364872,5 +364872,47 @@
 "new": "wrong_answer",
 "note": "Bank check: a block mountain is formed by faulting, but \"faulting\" is not among the options (fissure and vulcanicity each appear twice) and the key gives vulcanicity. The options need replacing from the original paper.",
 "ofp": "0841cd0d6c890dd8"
+},
+{
+"fp": "e2121a72ac39e0d3",
+"field": "flag",
+"new": "other",
+"note": "Bank check: \"base (stock) method\" and \"standard (cost) method\" are both recognised stock valuation methods, so no single option is clearly \"not a method\". The options need checking against the original paper.",
+"ofp": "b98e0c84e657ecd2"
+},
+{
+"fp": "1c5c199f3345c38f",
+"field": "flag",
+"new": "wrong_answer",
+"note": "Table typo: opening raw materials shows 2,000, giving N20,000 available, but the key N38,000 needs 20,000 (as in the twin question). Check the original paper.",
+"ofp": "fa77ecd10c3ec93a"
+},
+{
+"fp": "abda6750bdba5522",
+"field": "flag",
+"new": "wrong_answer",
+"note": "Table typo suspected: the key N500,000 only works if opening raw materials is 80,000, not the 8,000 shown. Check the original paper.",
+"ofp": "2d42d92bbafda255"
+},
+{
+"fp": "32e09020b40190ac",
+"field": "flag",
+"new": "wrong_answer",
+"note": "Table typo suspected: the key N558,500 only works if opening raw materials is 80,000, not the 8,000 shown. Check the original paper.",
+"ofp": "ba1e37e652da61f9"
+},
+{
+"fp": "a765639165bfff3b",
+"field": "flag",
+"new": "wrong_answer",
+"note": "Purchases = payments 12,250 + closing creditors 830 - opening creditors 550 = N12,530, which is not among the options; the keyed N1,250 is wrong. Check the original paper.",
+"ofp": "64cdfe1251246d20"
+},
+{
+"fp": "f58ab85a191feb2c",
+"field": "flag",
+"new": "wrong_answer",
+"note": "Receipts and payments balance = 10,000 + 30,000 - 6,000 = N34,000 (amounts owing are not in a receipts and payments account), which is not among the options. Check the original paper.",
+"ofp": "2db51d0ece88870f"
 }
 ]

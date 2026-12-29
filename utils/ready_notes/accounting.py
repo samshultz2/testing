@@ -5,7 +5,7 @@ the question bank's real past questions."""
 from utils.ready_notes import acc_basics, acc_books, acc_final, acc_records, acc_special, acc_firms, acc_public
 from utils.ready_notes.compose import compose
 
-VERSION = '1'
+VERSION = '2'
 
 _PARTS = {}
 for _m in (acc_basics, acc_books, acc_final, acc_records, acc_special, acc_firms, acc_public):
@@ -21,6 +21,17 @@ _TOPICS = [
     'Public Sector Accounting', 'Information Technology in Accounting']
 
 PLAN = {t: [t] for t in _TOPICS}
+
+# memory lines (mnemonics, phrases) at the end of the section they help recall,
+# then real past questions worked step by step (in the notes) and answered in
+# seconds (in Shortcuts), from the question bank
+from utils.ready_notes import acc_mn as _mn, acc_pq as _pq  # noqa: E402
+from utils.ready_notes.compose import add_facts as _add_mn, add_past_questions as _add_pq, shortcuts_with as _with  # noqa: E402
+from utils.topic_notes import TRICKS as _TRICKS  # noqa: E402
+for _part, _adds in _mn.MN.items():
+    _PARTS[_part] = _add_mn(_PARTS[_part], _adds, _TRICKS)
+_add_pq(_PARTS, _pq.PQ, _TRICKS)
+SHORTCUTS = _with({}, _pq.FAST, _pq.NEW)
 
 # key words that send a bank topic name to one of the topics above (the
 # longest key word found as whole words wins)

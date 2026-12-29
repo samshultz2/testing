@@ -1116,8 +1116,8 @@ def test_biology_commerce_notes_have_worked_past_questions_and_quick_routes():
     step in its notes, and a Shortcuts entry ending with the same kind of
     questions answered in seconds."""
     import re
-    from utils.ready_notes import agricultural_science, biology, geography
-    mods = [agricultural_science, biology, geography]
+    from utils.ready_notes import accounting, agricultural_science, biology, geography
+    mods = [accounting, agricultural_science, biology, geography]
     try:
         from utils.ready_notes import com_pq  # noqa: F401
         from utils.ready_notes import commerce
@@ -1148,10 +1148,15 @@ def test_biology_commerce_notes_have_worked_past_questions_and_quick_routes():
     # Agric: plant population worked one step per line
     pp = agricultural_science._PARTS['Cropping Systems, Planting Patterns and Plant Densities']
     assert '7,200 ÷ 0.36 = 20,000' in pp
+    # Accounts: the disposal loss and the bank reconciliation, one step per line
+    fa = accounting._PARTS['Final Accounts of a Sole Trader/Proprietor']
+    assert '**N17,000 loss**' in fa and '60\\,000 - 27\\,000 = 33\\,000' in fa
+    assert '**₦20,461**' in accounting._PARTS['Bank Transactions and Reconciliation Statements']
     # memory lines sit inside the full notes, beside the list they help with
     for m, part, hook in ((biology, 'Excretion', 'Kids Use Big Umbrellas'),
                           (geography, 'The Earth as a Planet', 'My Very Educated Mother'),
-                          (agricultural_science, 'Anatomy and Physiology of Farm Animals', 'Real Rabbits Only Act')):
+                          (agricultural_science, 'Anatomy and Physiology of Farm Animals', 'Real Rabbits Only Act'),
+                          (accounting, 'Principles of Double Entry', 'DEAD CLIC')):
         full = m._PARTS[part].split('## Past questions, step by step')[0]
         assert hook in full, part
 
