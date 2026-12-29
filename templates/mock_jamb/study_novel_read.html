@@ -180,15 +180,31 @@
   // the last screen: reaching the bottom isn't reading it, so it counts as read
   // once there has been time to read what is on it
   var endAt=null, endT=null;
+  // Time spent on the chapter: seconds active in this visit, plus credit for what was
+  // read on earlier visits. Reaching the end after about half the chapter's reading
+  // time finishes it at once; a skip to the bottom still waits for the last page,
+  // and a button can finish it once some real time has been spent.
+  var ss=0, act2=Date.now(), startP=(spot&&spot.pct&&!spot.done)?Math.min(1,spot.pct):0, forced=false;
+  function expect(){return total*60/wpm;}
+  function credit(){return ss+startP*expect();}
+  ['scroll','keydown','pointerdown','touchstart'].forEach(function(e){window.addEventListener(e,function(){act2=Date.now();},{passive:true});});
+  setInterval(function(){if(document.visibilityState==='visible'&&Date.now()-act2<90000)ss++;},1000);
+  text.insertAdjacentHTML('afterend','<div id="nrFin" hidden style="margin:1rem 0;padding:.8rem 1rem;border-radius:12px;background:#eef2ff;color:#3730a3">'
+    +'<span id="nrFinMsg"></span> <button type="button" id="nrFinBtn" class="p-btn" hidden style="margin-top:.5rem"><i class="fas fa-check"></i> Mark chapter as finished</button></div>');
+  function fin(on,wait){var f=document.getElementById('nrFin');if(!f)return;f.hidden=!on;if(!on)return;
+    document.getElementById('nrFinMsg').textContent='Finishing the last page\u2026 keep it open for about '+Math.max(1,Math.ceil(wait/1000))+' seconds.';
+    document.getElementById('nrFinBtn').hidden=!(credit()>=0.3*expect());}
   function prog(){
     var r=text.getBoundingClientRect();
     if(r.top>60)return {para:0,p:0};
     var para=at(70), p=cum[para]/total;
     if(r.bottom<=window.innerHeight+40){
       var need=Math.max(4,(total-cum[para])*60/wpm*0.6)*1000;
-      if(endAt===null){endAt=Date.now();clearTimeout(endT);endT=setTimeout(function(){show();save();},need+50);}
+      if(forced||credit()>=0.5*expect())need=0;
+      if(endAt===null){endAt=Date.now();clearTimeout(endT);if(need)endT=setTimeout(function(){show();save();},need+50);}
       if(Date.now()-endAt>=need)p=1;
-    } else {endAt=null;clearTimeout(endT);}
+      fin(p<1&&full,need-(Date.now()-endAt));
+    } else {endAt=null;clearTimeout(endT);fin(false);}
     return {para:para,p:p};
   }
   var tick=false, t=null, cur=-1, sent='', done=!!(spot&&spot.done), bms={{ (bookmarks or [])|tojson }}, stats={{ (stats or {})|tojson }};
@@ -235,6 +251,7 @@
     var i=at(window.innerHeight*0.33); if(i!==cur){if(blocks[cur])blocks[cur].classList.remove('nr-now');cur=i;if(blocks[i])blocks[i].classList.add('nr-now');}
   }
   window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(show);}clearTimeout(t);t=setTimeout(save,700);},{passive:true});
+  document.getElementById('nrFinBtn').addEventListener('click',function(){forced=true;endAt=null;show();save();});
   window.addEventListener('pagehide',save);
   document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')save();});
   setInterval(function(){if(secs>=60)save();},60000);

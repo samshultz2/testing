@@ -25,6 +25,15 @@ export const NOVEL_READER_CSS = '<style>'
 export const NOVEL_READER_JS = `
 window.NovelRead=(function(){
  var root,blocks=[],t=null,cur=-1,lastSent='',cum=[],total=1,wpm=150,endAt=null,endT=null;
+ // Time spent on the chapter: seconds active in this visit, plus credit for what was
+ // read on earlier visits. Reaching the end after about half the chapter's reading
+ // time finishes it at once; a skip to the bottom still waits for the last page.
+ var ss=0,act=Date.now(),startP=0,forced=false;
+ function expect(){return total*60/wpm}
+ function credit(){return ss+startP*expect()}
+ function fin(show,wait){var f=document.getElementById('nrFin');if(!f)return;if(!show){f.style.display='none';return}
+  f.style.display='block';var m=document.getElementById('nrFinMsg');if(m)m.textContent='Finishing the last page\u2026 keep it open for about '+Math.max(1,Math.ceil(wait/1000))+' seconds.';
+  var b=document.getElementById('nrFinBtn');if(b)b.style.display=credit()>=0.3*expect()?'block':'none'}
  function bl(){blocks=[].slice.call(root.querySelectorAll('p,li,h3,h4,blockquote')).filter(function(e){return !e.querySelector('p,li')});
   blocks.forEach(function(b){b.classList.add('nr-b')});
   var n=0;cum=[];blocks.forEach(function(b){cum.push(n);n+=((b.textContent||'').match(/[A-Za-z0-9\\u2019']+/g)||[]).length});total=Math.max(1,n)}
@@ -36,11 +45,14 @@ window.NovelRead=(function(){
  // % read counts words above the screen (the website counts the same way, so both agree).
  // The bottom isn't the end of reading: the last screen counts once there was time to read it.
  function send(){var para=window.scrollY<40?0:at(70);var p=window.scrollY<40?0:cum[para]/total;
-  if(max()<=1||window.scrollY>=max()-4){var need=Math.max(4,(total-cum[para])*60/wpm*0.6)*1000;
-   if(endAt===null){endAt=Date.now();clearTimeout(endT);endT=setTimeout(send,need+50)}
-   if(Date.now()-endAt>=need)p=1}else{endAt=null;clearTimeout(endT)}
+  // at the end: the chapter text's last line is on screen (notes below it don't move the end)
+  if(max()<=1||window.scrollY>=max()-4||root.getBoundingClientRect().bottom<=window.innerHeight+40){var need=Math.max(4,(total-cum[para])*60/wpm*0.6)*1000;
+   if(forced||credit()>=0.5*expect())need=0;
+   if(endAt===null){endAt=Date.now();clearTimeout(endT);if(need)endT=setTimeout(send,need+50)}
+   if(Date.now()-endAt>=need)p=1;fin(p<1,need-(Date.now()-endAt))}else{endAt=null;clearTimeout(endT);fin(false)}
   var k=para+':'+p.toFixed(3);if(k===lastSent)return;lastSent=k;
   post({type:'rd',para:para,pct:p});
+  if(p>=0.99)fin(false);
   var end=document.getElementById('nrEnd');if(end&&p>=0.99&&end.style.display!=='block'){end.style.display='block';post({type:'end'})}}
  function toast(s){var e=document.getElementById('nrToast');if(!e)return;e.textContent=s;e.style.opacity='1';setTimeout(function(){e.style.opacity='0'},2600)}
  function go(i,mark){var b=blocks[i];if(!b)return;window.scrollTo(0,Math.max(0,b.getBoundingClientRect().top+window.scrollY-70));
@@ -51,6 +63,12 @@ window.NovelRead=(function(){
  return{
   init:function(o){root=o.root;if(o.wpm)wpm=o.wpm;bl();
    document.body.insertAdjacentHTML('beforeend','<div id="nrBar"></div><div id="nrToast"></div>');
+   startP=o.spot&&o.spot.pct?Math.min(1,o.spot.pct):0;
+   ['scroll','touchstart','keydown'].forEach(function(e){window.addEventListener(e,function(){act=Date.now()},{passive:true})});
+   setInterval(function(){if(document.visibilityState!=='hidden'&&Date.now()-act<90000)ss++},1000);
+   root.insertAdjacentHTML('afterend','<div id="nrFin" style="display:none;margin:18px 0 6px;padding:12px 14px;border-radius:12px;background:#eef2ff;color:#3730a3;font:14px/1.45 sans-serif">'
+    +'<span id="nrFinMsg"></span><button type="button" id="nrFinBtn" style="display:none;width:100%;margin-top:10px;min-height:44px;border:0;border-radius:10px;background:#4f46e5;color:#fff;font:700 15px sans-serif">\u2713 Mark chapter as finished</button></div>');
+   var fb=document.getElementById('nrFinBtn');if(fb)fb.addEventListener('click',function(){forced=true;endAt=null;send()});
    root.insertAdjacentHTML('afterend','<div id="nrEnd">\\u2713 You have finished this chapter'+(o.check?'<button type="button" id="nrCheck">Chapter check: '+o.check+' quick question'+(o.check===1?'':'s')+'</button>':'')+'</div>');
    var ck=document.getElementById('nrCheck');if(ck)ck.addEventListener('click',function(){post({type:'check'})});
    marks(o.bookmarks||[]);
