@@ -1053,3 +1053,33 @@ def test_geography_notes_install_for_a_geography_subject(app):
             db.session.delete(db.session.get(Subject, sid))
             db.session.commit()
             ready_notes.reset()
+
+
+def test_every_civic_education_note_is_well_formed():
+    import json as _j
+    from utils.ready_notes import civic_education as civ, match, shortcuts_for
+    from utils import ready_notes, topic_notes as tn, topic_steps as ts
+    coded = [t['name'] for s in _j.load(open('data/jamb_syllabi/civic_education.json'))['sections'] for t in s['topics']]
+    notes = civ.topics()
+    assert set(notes) == set(coded) == set(civ.KEYWORDS) == set(civ.SHORTCUTS)   # all 17 coded topics
+    for name, body in notes.items():
+        full, easy = tn.split(body)
+        assert full.startswith('## ') and easy, name
+        assert len(full.split()) > 600, name
+        for part in ('Past questions, step by step', 'Common traps', 'Quick revision'):
+            assert part in full, (name, part)
+        assert '**Answer:**' in full and '🧠' in easy, name
+        assert '$' not in body and '## ⚡' not in body, name
+        p = ts.parse(body)
+        assert len(p['steps']) >= 3, name
+        assert all(len(s['md'].split()) > 40 for s in p['steps']), name
+        assert '<script' not in str(tn.render(body)), name
+    for part, md in civ.SHORTCUTS.items():
+        assert md.strip().startswith('## ⚡') and len(md.split()) > 40, part
+        assert 'Real past questions in seconds' in md and '$' not in md, part
+    assert ready_notes.module_for_subject(Subject(name='Civic Education')).__name__.endswith('civic_education')
+    assert 'Pyrates, 1952' in shortcuts_for(Subject(name='Civic Education'), 'Cultism')
+    assert match('Civic Education', 'Cultism and its effects') == 'Cultism'
+    assert match('Civic Education', 'Rule of law') == 'Democracy, Rule of Law and National Development'
+    assert match('Civics', 'HIV/AIDS') == 'HIV/AIDS'
+    assert match('Civic Education', 'Football') is None

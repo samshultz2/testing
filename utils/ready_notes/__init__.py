@@ -38,7 +38,9 @@ SUBJECTS = {'biology': 'biology', 'chemistry': 'chemistry', 'physics': 'physics'
             'principles of accounting': 'accounting', 'further mathematics': 'further_mathematics',
             'further maths': 'further_mathematics', 'further math': 'further_mathematics',
             'mathematics elective': 'further_mathematics', 'elective mathematics': 'further_mathematics',
-            'additional mathematics': 'further_mathematics'}          # normalised subject name -> module
+            'additional mathematics': 'further_mathematics',
+            'civic education': 'civic_education', 'civics': 'civic_education', 'civic': 'civic_education',
+            'citizenship education': 'civic_education'}          # normalised subject name -> module
 # how a syllabus code/label must start to be the subject (default: its first 3
 # letters); 'COMP' (Computer Studies) is not 'COMM' (Commerce)
 _CODE = {'commerce': 'comm'}
