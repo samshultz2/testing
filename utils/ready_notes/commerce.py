@@ -5,7 +5,7 @@ real past questions."""
 from utils.ready_notes import com_basics, com_business
 from utils.ready_notes.compose import compose
 
-VERSION = '2'
+VERSION = '3'
 
 _PARTS = {}
 for _m in (com_basics, com_business):
@@ -24,6 +24,11 @@ for _part, _adds in _MORE.items():
 # (in Shortcuts), from the question bank
 from utils.ready_notes import com_pq as _pq  # noqa: E402
 from utils.ready_notes.compose import add_past_questions as _add_pq, shortcuts_with as _with  # noqa: E402
+# memory lines (mnemonics, phrases) at the end of the section they help recall
+from utils.ready_notes import com_mn as _mn  # noqa: E402
+from utils.ready_notes.compose import add_facts as _add_mn  # noqa: E402
+for _part, _adds in _mn.MN.items():
+    _PARTS[_part] = _add_mn(_PARTS[_part], _adds, _TRICKS)
 _add_pq(_PARTS, _pq.PQ, _TRICKS)
 SHORTCUTS = _with({}, _pq.FAST, _pq.NEW)
 
