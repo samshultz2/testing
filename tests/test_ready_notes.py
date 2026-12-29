@@ -1184,10 +1184,23 @@ def test_english_notes_have_strong_weak_syllables_past_questions_and_shortcuts()
     assert ws.index('## Strong and weak syllables') < ws.index('## Rule 1')
     eng = Subject(name='English Language')
     for t, body in en.NOTES.items():
-        assert body.index('## Past questions, step by step') < body.index('## Try these'), t
+        assert '## Past questions, step by step' in body, t
+        if '## Try these' in body:
+            assert body.index('## Past questions, step by step') < body.index('## Try these'), t
         pq = body.split('## Past questions, step by step')[1].split('\n## ')[0]
         assert re.search(r'^- (JAMB|WAEC) \d{4}', pq, re.M) and '**Answer:**' in pq and '**Step 1:**' in pq, t
         sc = shortcuts_for(eng, t)
         assert sc.startswith('## ⚡') and '## ⚡ Real past questions in seconds' in sc, t
-        assert en.fingerprint(body) not in en.OLD_BODIES[t], t     # the new text is not mistaken for an old one
+        assert en.fingerprint(body) not in en.OLD_BODIES.get(t, ()), t     # the new text is not mistaken for an old one
     assert shortcuts_for(eng, 'word stress') and shortcuts_for(eng, 'Comprehension') == ''
+    # how to recognise strong and weak syllables, and memory lines for the rules and their exceptions
+    for bit in ('SHUN – IC – IAL – IAN – IOUS – ITY', 'A weak tail can', 'Double letters guard a strong vowel',
+                'A heavy middle holds the stress', 'Lazy tails', 'LUnatic CAtholic', 'aRITHmetic'):
+        assert bit in ws, bit
+    assert 'ARithmetic' not in ws
+    for t, bit in (('Vowels', 'The SON of my MOTHER'), ('Consonants', 'CHef is French'), ('Rhymes', 'Eye rhymes lie'),
+                   ('Emphatic Stress', 'Find, Flip, Fix'), ('Concord', 'A number ARE, the number IS'),
+                   ('Basic Grammar', 'OSASCOMP'), ('Sentence Interpretation', 'Had means it didn'),
+                   ('Synonyms', 'Charge, Swap, Check'), ('Antonyms', 'The synonym is the bait')):
+        assert bit in en.NOTES[t], t
+    assert {'Sentence Interpretation', 'Synonyms', 'Antonyms'} <= set(en.NOTES) <= set(en.SECTIONS)

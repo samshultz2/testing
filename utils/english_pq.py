@@ -408,3 +408,477 @@ SHORTCUTS['Concord'] = r"""
 - ⚡ JAMB 2006: a number of stolen cars ___ recovered → **have been**.
 - ⚡ JAMB 1994: a range of options ___ available → **was made**.
 """
+
+
+# ---------------------------------------------------------------------------
+# "Never fail" sections: how to recognise each answer in seconds, with
+# memory lines for the rules and their exceptions. Put into each note just
+# before its past questions.
+EXTRA = {}
+
+EXTRA['Word Stress'] = r"""
+## How to spot the strong syllable in five seconds
+Work through **E-N-D**: check the **E**nding, then **N**oun or verb, then **D**oubles and heavy syllables. The first clue that fits wins.
+
+### E: the Ending decides first
+1. **Endings that pull the stress to the syllable just before them.** Chant it: **"SHUN – IC – IAL – IAN – IOUS – ITY – GRAPHY – LOGY: the stress sits right in front of me!"**
+   - -tion/-sion (SHUN): eduCAtion, deCIsion, exami**NA**tion
+   - -ic/-ical: ecoNOmic, sciENtific, poLItical
+   - -ial/-ual: esSENtial, ofFIcial, inDIvidual
+   - -ian: muSIcian, poliTIcian, liBRArian
+   - -ious/-eous: luxUrious, couRAgeous
+   - -ity: aBIlity, uniVERsity, electRIcity
+   - -graphy/-logy/-metry/-nomy: phoTOgraphy, biOlogy, geOmetry, eCOnomy
+   - 🧠 **Remember the -ic rule-breakers (stressed earlier):** "**At the ARabic POLitics class, a LUnatic CAtholic HEretic used RHEtoric and a-RITH-metic.**" (Arabic, politics, lunatic, Catholic, heretic, rhetoric: first syllable; the noun arithmetic: a-RITH-me-tic.)
+2. **Endings that take the stress themselves** (they came from French): -EE, -EER, -ESE, -ETTE, -IQUE, -OON, -ADE, -AIRE.
+   - 🧠 **Remember:** "**The employEE and the engiNEER, both ChiNESE, lit a cigaRETTE, watched a unIQUE carTOON and drank lemoNADE with a millionAIRE.**"
+   - Rule-breakers: "**COFfee in the comMITtee**" (coffee and committee do not stress -ee).
+3. **-ate, -ise/-ize, -ify in long words: count back THREE syllables (the ending is one of them).** CON-cen-trate, DE-mon-strate, com-MU-ni-cate, i-DEN-ti-fy, CRI-ti-cise, RE-cog-nise.
+   - 🧠 **Remember:** "**-ATE and -ISE take three steps back.**"
+4. **Endings that never move the stress** (add them and keep the stress where it was): -ment, -ness, -ful, -less, -ly, -er, -or, -ing, -ed, -able, -ible.
+   - 🧠 **Remember:** "**Polite endings don't push.**" deVELop → deVELopment; HAPpy → HAPpiness; COMfort → COMfortable.
+
+### N: Noun or verb? (two-syllable words)
+- 🧠 **Remember:** "**N comes before V: Nouns at the front, Verbs at the back.**" a REcord / to reCORD; a PREsent / to preSENT; REfuse (rubbish) / to reFUSE.
+- **Why some verbs stress the front (the easy test):** a verb can only stress its last syllable if that syllable is **strong**: a long vowel or diphthong (obTAIN, deCIDE, exTRUDE) or a vowel followed by **two consonants** (reLAX, corRECT, preVENT, conFESS). If the last syllable is **weak** (a short vowel with one consonant, or -en, -er, -el, -it, -ish, -ow, -ise said /ɪs/), the stress jumps to the front: **OP**en, **EN**ter, **VIS**it, **FIN**ish, **FOL**low, **HAP**pen, **LIS**ten, **OF**fer, **AN**swer, **TRA**vel, **PRO**mise, **ED**it.
+  - 🧠 **Remember:** "**A weak tail can't carry the stress: Open the door, Enter, Visit, Finish and Follow.**"
+- **Why some nouns stress the back:** French-looking nouns keep their stress at the end (hoTEL, poLICE, maCHINE, guiTAR, caNAL, balLOON, couTURE), and so do nouns whose first syllable is a weak prefix (misTAKE, deSIGN, adVICE, reGRET, conTROL, sucCESS).
+  - 🧠 **Remember:** "**The poLICE at the hoTEL found a maCHINE and a guiTAR**": French words keep the French stress.
+
+### D: Doubles and heavy syllables
+- **A double consonant usually comes right after a strong short vowel:** HAP-py, LET-ter, com-MIT-tee, oc-CUR-rence, be-GIN-ner, pre-FERRED.
+  - 🧠 **Remember:** "**Double letters guard a strong vowel.**"
+  - Except when the double letters belong to a **prefix** (ac-, ap-, at-, col-, cor-, ef-, op-, sup-): then the stress jumps to the next syllable: acCEPT, apPEAR, atTACK, colLECT, corRECT, efFECT, opPOSE, supPORT.
+- **Words of three or more syllables (nouns and adjectives): look at the second-last syllable.** If it is **heavy** (a long vowel, or its vowel is followed by **two consonants**), it takes the stress: a-GEN-da, ve-RAN-da, e-NIG-ma, ho-RI-zon, di-PLO-ma. If it is **light** (short vowel + one consonant), the stress goes one further back: CA-na-da, CI-ne-ma, CA-me-ra, E-le-phant, HAR-mo-ny.
+  - 🧠 **Remember:** "**A heavy middle holds the stress; a light middle passes it back.**" (This is why eNIGma differs from ELephant in WAEC 2025.)
+
+## How to spot a weak syllable (the easy signs)
+A syllable is almost always **weak** when it is:
+1. a **prefix**: a-, be-, de-, re-, con-, com-, ex-, dis-, mis-, sup-, per-, pro- in verbs (a-BOUT, be-LIEVE, con-CERN, dis-COV-er, per-HAPS);
+2. a **lazy ending**: -er, -or, -ar, -our, -ure, -ous, -ant, -ent, -ance, -ence, -able, -ible, -al, -en, -on, -age, -ace, -ate (in nouns and adjectives: private /ət/), -tion /ʃn/;
+3. a **small grammar word** in a sentence (and, to, of, for, can, was, the, a).
+- 🧠 **Remember:** "**Lazy tails: ER, OR, AR, OUR, OUS, ANT, ENT, ABLE, AL, TION are always weak.**"
+- Listen for the vowel: if you can only say it as a quick "uh" (/ə/) or "ih" (/ɪ/), the syllable is weak.
+
+## Never-fail checklist for any stress question
+1. Count the syllables and write O/o boxes under each word.
+2. Check the **E**nding (SHUN-IC-IAL-IAN-IOUS-ITY, French endings, -ATE three back).
+3. Two syllables? **N**oun front, verb back; weak verb tail → front.
+4. Still unsure? **D**oubles and heavy middles.
+5. Pick the odd box out (different pattern) or the one that matches (same pattern).
+"""
+
+EXTRA['Vowels'] = r"""
+## Never-fail tricks for vowel questions
+1. **Find the strong syllable first.** If the underlined letters are in a **weak** syllable, the sound is almost always /ə/ (the o in gorilla, the our in favour, the a in about). Pick an option whose letters are also in a weak syllable.
+2. **Say the word, not the spelling.** Ignore how it is written: money, son, love and cup share /ʌ/.
+3. **Learn the 12 pure vowels and 8 diphthongs with one key word each:**
+   - Long: /iː/ see, /ɑː/ car, /ɔː/ door, /uː/ food, /ɜː/ bird. Short: /ɪ/ sit, /e/ bed, /æ/ cat, /ʌ/ cup, /ɒ/ hot, /ʊ/ book, /ə/ about.
+   - Diphthongs: /eɪ/ day, /aɪ/ my, /ɔɪ/ boy, /əʊ/ go, /aʊ/ cow, /ɪə/ here, /eə/ there, /ʊə/ pure.
+   - 🧠 **Remember the diphthongs:** "**One DAY, MY BOY, GO NOW: stay HERE, THERE, or the TOUR is no more pure.**"
+
+## The spelling traps JAMB and WAEC love
+- **O that says /ʌ/ (as in cup):** son, money, mother, brother, love, come, done, some, oven, glove, among, front, month, Monday, nothing, wonder, colour.
+  - 🧠 **Remember:** "**The SON of my MOTHER and BROTHER LOVES to COME for MONEY every MONDAY.**"
+- **EA that says /e/ (as in bed):** bread, head, dead, breakfast, weather, heavy, meadow, measure, pleasure, feather, sweat, threat, ready, health, wealth.
+  - 🧠 **Remember:** "**Bread for breakfast in heavy weather: a pleasure.**"
+- **EA that says /eɪ/:** only three common words: **great, break, steak.** 🧠 "**A great steak break.**"
+- **Short OO /ʊ/:** good, wood, wool, foot, book, look, cook, stood, hood, and the U in put, push, pull, full, bull, sugar, woman, could, should, would.
+  - 🧠 **Remember:** "**A good woman should put the wool and sugar in a book by the wood.**" Everything else with oo is long /uː/: food, fool, school, moon (and move, prove, lose, shoe, do, who, cruise, fruit, juice).
+- **W changes A to /ɒ/:** was, want, what, watch, wash, swan, swallow, quality, quantity, squash.
+  - 🧠 **Remember:** "**After W, A goes round like an O.**"
+- **ER, IR, UR, EAR, OR (after w), OUR = /ɜː/:** her, fern, merge, bird, firm, turn, nurse, earn, learn, word, work, world, journey, scourge.
+  - 🧠 **Remember:** "**Her first word occurs early on the journey.**"
+- **/ɔː/ has many spellings:** door, pour, more, saw, caught, bought, warm, water, talk, all.
+  - 🧠 **Remember:** "**Four warm daughters bought more water.**"
+- **/eɪ/ spellings:** ai (tail, rain), ay (day), a-e (fate, lake), ei/eigh (eight, weight, vein), ey (they, grey).
+- **/ɪə/ vs /eə/:** here, deer, fear, ear, beer, pier = /ɪə/; there, their, hair, care, bear, wear = /eə/.
+  - 🧠 **Remember:** "**I hear (ɪə) with my EAR; I wear (eə) my hair there.**"
+"""
+
+EXTRA['Consonants'] = r"""
+## Never-fail tricks for consonant questions
+1. **Silent letters never match a sounded letter.** Learn them in short sentences:
+   - Silent **B** after M or before T: comb, tomb, thumb, climb, lamb, debt, doubt, subtle. 🧠 "**The lamb climbed the tomb in debt and doubt.**"
+   - Silent **L**: half, calf, talk, walk, could, would, should, yolk, folk, palm, calm, salmon. 🧠 "**Half the folk could walk and talk calmly.**"
+   - Silent **H**: honour, hour, honest, heir, exhibit, exhaust, vehicle. 🧠 "**An honest heir arrived an hour late.**"
+   - Silent **G** before N: sign, design, foreign, gnaw, reign. 🧠 "**Sign the foreign design.**"
+   - Silent **K** before N: knife, know, knee, knock, knowledge.
+   - Silent **T**: listen, castle, whistle, fasten, often, soften, Christmas, mortgage.
+   - Silent **W**: write, wrong, answer, sword, two, who, whole.
+   - Silent **N** after M: hymn, autumn, column, condemn, solemn (so the gn of sign and the mn of hymn are not the same sound: sign ends /n/, hymn ends /m/).
+2. **CH has three sounds:**
+   - /tʃ/ in ordinary English words: church, chair, rich, lurch, archbishop.
+   - /k/ in Greek words: chemist, chorus, character, orchestra, orchid, school, stomach, echo, archangel, architect, scheme, chaos, monarch.
+   - /ʃ/ in French words: chef, machine, chagrin, champagne, brochure, moustache, parachute, sachet, charade.
+   - 🧠 **Remember:** "**CHurch is English (tʃ), CHemist is Greek (k), CHef is French (ʃ).**"
+3. **TH: buzz or hiss?**
+   - Voiced /ð/ (buzz) in small grammar words and -ther: the, this, that, then, they, there, though, father, mother, weather, smooth, breathe.
+   - Voiceless /θ/ (hiss) in most other words: thin, think, thaw, wealth, health, breath, method, author, thousand.
+   - 🧠 **Remember:** "**Small words buzz; big words hiss.**" "**Breath (noun) hisses; breathe (verb, with E) buzzes.**"
+4. **-SION, -SURE, -SSURE:**
+   - a vowel before -sion → /ʒ/: vision, decision, occasion; a consonant or ss before → /ʃ/: tension, mansion, passion.
+   - measure, pleasure, treasure, leisure, seizure, usual, garage, beige → /ʒ/; pressure, fissure, sure, sugar, ocean, nation → /ʃ/.
+   - 🧠 **Remember:** "**A vowel before -SION buzzes (vision); a consonant or SS hisses (tension, passion).**"
+5. **-ED endings:** /ɪd/ after t or d (wanted, wounded, ended); /t/ after a quiet sound p, k, f, s, sh, ch, x (jumped, kicked, laughed, kissed, risked, fixed); /d/ after everything else (played, robbed, begged).
+   - 🧠 **Remember:** "**T and D say 'id'; quiet sounds say 't'; buzzing sounds say 'd'.**"
+6. **The hidden /j/ (Y sound):** a U that says "you" has /j/ in front: use, value, music, few, cure, pure, union, cute.
+   - 🧠 **Remember:** "**U that says YOU hides a Y.**"
+7. **S that says /z/:** visit, easy, rose, is, was, cousin, music, busy, these. **X** = /ks/ (text, fix) or /gz/ before a stressed vowel (exam, exist, exhibit).
+"""
+
+EXTRA['Rhymes'] = r"""
+## Never-fail tricks for rhymes
+1. **Cut the word at its strong vowel** and keep everything after it: MOTHer → /ʌðə/; FEAR → /ɪə/; TERN → /ɜːn/. The option with the same tail rhymes; the first consonant does not matter.
+2. **Eye rhymes lie.** Words that look alike often do not rhyme: love – move, cough – bough, word – sword, food – good, home – come, though – through.
+   - 🧠 **Remember:** "**Trust your ears, not your eyes.**"
+3. **Homophones rhyme fully**: right – write, sew – so, draughts – drafts, their – there.
+4. **Check the last consonant too:** tern rhymes with earn (/ɜːn/), not birth (/ɜːθ/).
+5. **For two-syllable words, both the strong syllable and the weak tail must match:** QUICKen – CHICKen, BATtle – CATtle, MOTHer – OTHer.
+"""
+
+EXTRA['Emphatic Stress'] = r"""
+## Never-fail method: Find, Flip, Fix
+1. **Find** the CAPITAL word. It is the only thing the speaker is correcting.
+2. **Flip** it: the right question puts a **different, wrong** value in that one slot (or asks "who/what/when" about it).
+3. **Fix** everything else: every other word in the question must match the sentence.
+- 🧠 **Remember:** "**Capitals Correct; everything else stays put.**"
+
+| Stressed word | The question it answers |
+|---|---|
+| the doer (A HAWKER showed him) | a different doer: "Did a trader show him …?" |
+| the action (She WORKS there) | a different action: "What does she do there?" |
+| the object (noted for PEACE) | a different object: "Was it noted for wealth?" |
+| the owner (YOUR sister) | a different owner: "Should my sister …?" |
+| a describing word (FIFA competition) | a different description: "the CAF competition?" |
+| an adverb (ENTIRELY, PRECISELY) | the opposite degree: partly, vaguely |
+| the time or place (SOON, at the HOSPITAL) | a different time or place: now, at the school |
+
+**Traps to throw away at once:**
+- an option that changes a word **other** than the CAPITAL one;
+- an option that changes **two** things;
+- an option with a word that **means the same** as the CAPITAL word (entirely = completely): it corrects nothing.
+"""
+
+EXTRA['Concord'] = r"""
+## Never-fail concord in eight memory lines
+1. 🧠 "**Cover the 'of' phrase.**" The box of pens **is**; a range of options **was**; the quality of the mangoes **is**.
+2. 🧠 "**A number ARE, the number IS.**" A number of cars **have** been recovered; the number of cars **has** risen.
+3. 🧠 "**Each, every, either, neither, everyone, nobody, anyone: all mean ONE.**" Neither of the boys **is** here; each of them **has** a book; many a man **has** tried; more than one student **has** failed.
+4. 🧠 "**Brackets for extras.**" as well as, together with, along with, in addition to, including, like: put them in brackets; the verb follows the first subject. The minister (together with his aides) **has** arrived.
+5. 🧠 "**Or and nor: the nearer noun wins.**" Neither the principal nor the teachers **were** present; either the boys or the girl **is** to blame. "There is/are" works the same way: There **is** a pen and two books.
+6. 🧠 "**One THE, one person; two THEs, two people.**" The secretary and treasurer **is** (one person); the secretary and the treasurer **are** (two). Bread and butter **is** my breakfast (one dish).
+7. 🧠 "**Money, time and distance in one lump are singular.**" Ten thousand naira **is** too much; five years **is** a long time; ten kilometres **is** far.
+8. 🧠 "**Who copies the noun before it.**" He is one of the boys who **have** won (who = the boys); he is the only one of the boys who **has** won (who = the only one).
+
+**Words to know by heart:**
+- Always plural: police, cattle, people, clergy, vermin, scissors, trousers, spectacles, pliers. 🧠 "**The police are chasing the cattle in their trousers.**"
+- Always singular though they end in -s: news, mathematics, physics, economics, measles, innings. 🧠 "**No news is good news.**"
+- Never take -s and are always singular: furniture, equipment, information, advice, luggage, baggage, machinery, scenery, stationery, luck. 🧠 "**My luggage, furniture and equipment came with information and advice: none of them takes an S.**"
+- Collective nouns (committee, team, jury, family, government): one unit → singular (The committee **has** made its decision); members acting separately → plural (The jury **were** arguing among themselves).
+"""
+
+EXTRA['Basic Grammar'] = r"""
+## Never-fail grammar in memory lines
+- **Pronouns:** after a preposition use the object form: between you and **me**, for **him**, no one but **me**. 🧠 "**Prepositions take objects.**" After "be" in formal English, the subject form: It is **I**; it was **he**.
+- **Tag questions:** positive statement → negative tag with the **same helper**; negative → positive. 🧠 "**Mirror the helper, flip the sign.**" He should go, **shouldn't he**? She isn't here, **is she**? Let's go, **shall we**? I am right, **aren't I**? Everybody came, **didn't they**?
+- **Conditionals:** 🧠 "**If + present, will; If + past, would; If + had done, would have done.**" If it rains, I **will** stay; if I were you, I **would** go; if he had studied, he **would have** passed.
+- **Wishes and "rather":** I wish I **were**; I'd rather you **went**; it's high time we **left**. 🧠 "**Wish, rather and high time go back in time (past tense).**"
+- **Earlier past:** had + past participle for the earlier of two past actions: They **had** not **had** a child when I entered college.
+- **Adjective order: OSASCOMP** (Opinion, Size, Age, Shape, Colour, Origin, Material, Purpose): a **beautiful big old round black Nigerian wooden dining** table.
+- **Adverb order: Manner, Place, Time.** 🧠 "**Men Play Tennis.**" She practised **hard in the stadium all morning**.
+- **Number + noun before a noun stays singular:** a fifty-**man** committee, a ten-**year**-old boy, a two-**week** holiday.
+- **Fixed prepositions:** charged **with**, accused **of**, convicted **of**, interested **in**, married **to**, different **from**, prefer A **to** B, comply **with**, abide **by**, insist **on**, congratulate **on**, independent **of**, superior **to**. 🧠 "**Charged WITH, Accused OF, Married TO.**"
+- **Used to / be used to:** I **used to** walk (past habit); I **am used to** walking (accustomed: + -ing).
+"""
+
+# ---------------------------------------------------------------------------
+# Three new notes: Sentence Interpretation, Synonyms, Antonyms.
+NEW_FULL = {}
+NEW_EASY = {}
+
+NEW_FULL['Sentence Interpretation'] = r"""
+## What the question tests
+You are given a sentence (often with an idiom or a tricky structure) and asked what it **means**. The right option says the same thing in plain words; the wrong ones add, exaggerate or reverse something.
+
+## Never-fail method: Read, Rephrase, Remove
+1. **Read** the whole sentence and spot the key part (an idiom, a condition, a negative word, a comparison).
+2. **Rephrase** it in your own plain words before you look at the options.
+3. **Remove** options that say more than the sentence (too strong), less, or the opposite.
+- 🧠 **Remember:** "**Same meaning, no extras.**"
+
+## Structures that hide the meaning
+- **Had / if … had done** = it did **not** happen. "Had I known, I would have come" → I did not know, so I did not come. 🧠 "**Had means it didn't.**"
+- **Could have / should have / would have done** = it did not happen. "He could have passed" → he failed.
+- **No sooner … than; hardly … when; scarcely … when** = one thing happened **immediately** after the other.
+- **Too … to** = cannot: "too tired to walk" → he cannot walk.
+- **Not until** = only then: "Not until he fell did he listen" → he listened only after falling.
+- **Anything but** = not at all: "He is anything but rich" → he is poor. **Nothing but** = only.
+- **Little did he know** = he did not know. **Few** (almost none) vs **a few** (some); **little** (almost none) vs **a little** (some).
+- **Hardly, scarcely, barely** = almost not.
+- 🧠 **Remember:** "**Few is a frown, a few is a smile.**"
+
+## Idioms that come up again and again
+- keep one's nose clean: stay out of trouble · jump the gun: start too soon · under a cloud: under suspicion · cut the ground from under someone's feet: ruin their plans · a good head on one's shoulders: sensible · cock one's ears: listen with rapt attention
+- bury the hatchet: make peace · let the cat out of the bag: reveal a secret · spill the beans: tell a secret · burn the candle at both ends: overwork · a wet blanket: a person who spoils fun · get cold feet: become afraid to act
+- take the bull by the horns: face a problem boldly · beat about the bush: avoid the point · a storm in a teacup: a big fuss over a small matter · bite the bullet: accept something painful · by the skin of one's teeth: only just
+- at sixes and sevens: confused, disorganised · a white elephant: costly and useless · the last straw: the final problem that makes one give up · face the music: accept punishment · kick the bucket: die
+- a red-letter day: a special, happy day · in the same boat: in the same difficulty · turn over a new leaf: change for the better · throw in the towel: give up · sit on the fence: refuse to take sides
+- hit the nail on the head: say exactly the right thing · a dark horse: a person with hidden ability · cry wolf: raise a false alarm · blow one's own trumpet: boast · the black sheep: the family member who brings shame
+- foot the bill: pay · call it a day: stop work · pass the buck: shift blame · on cloud nine: very happy · see eye to eye: agree · a bed of roses: an easy life · eat humble pie: admit one was wrong · bear the brunt: suffer the worst part
+- 🧠 **Remember:** idioms are **pictures**. See the picture, then ask what it means for people: a gun jumped before the shot → started **too soon**.
+
+## Traps
+- **The literal trap:** "cock their ears" is not about ears hurting; it means listening closely.
+- **The exaggeration trap:** "surpassed in numerical strength" means **fewer in number**, not "much weaker": number means count, not power.
+- **The half-meaning trap:** "a good head on her shoulders" means **sensible**, not just "thinks fast" or "well-behaved".
+"""
+
+NEW_EASY['Sentence Interpretation'] = r"""
+## In one minute
+- Say the sentence in your **own plain words** first, then find the option that says exactly that.
+- Throw away options that add something, go too far, or say the opposite.
+
+=== Step: Hidden meanings in the grammar ===
+
+## Grammar that hides a NO
+- "**Had I known …**", "**If he had studied …**", "**He could have passed**" → it did **not** happen.
+- "**Too tired to walk**" → cannot walk. "**Anything but rich**" → poor. "**Little did he know**" → he did not know.
+- "**No sooner … than**", "**hardly … when**" → straight after.
+
+### 🧠 Remember
+- "**Had means it didn't.**"
+- "**Few is a frown, a few is a smile.**"
+
+=== Step: Idioms are pictures ===
+
+## Picture the idiom
+- jump the gun → a runner goes before the shot → **too soon**.
+- under a cloud → in shadow → **under suspicion**.
+- keep your nose clean → don't get dirty → **stay out of trouble**.
+- a good head on her shoulders → **sensible**.
+- cock your ears → like a dog listening → **rapt attention**.
+
+### 🧠 Remember
+- "**See the picture, then say what it means for people.**"
+"""
+
+NEW_FULL['Synonyms'] = r"""
+## What the question tests
+Choose the option **nearest in meaning** to the underlined word **as it is used in the sentence**. The meaning in the sentence beats the dictionary's first meaning.
+
+## Never-fail method: Charge, Swap, Check
+1. **Charge:** is the underlined word **positive (+)** or **negative (−)** in this sentence? Cross out options with the wrong charge.
+2. **Swap:** put each remaining option into the sentence in place of the underlined word. The sentence must keep its meaning.
+3. **Check:** same part of speech and same form (a verb for a verb, past for past, plural for plural).
+- 🧠 **Remember:** "**Charge, Swap, Check.**"
+
+## Roots that unlock hard words
+- **bene-/ben-** good (benefit, benevolent) · **mal-** bad (malice, malnourished) · **mis-** wrong (misguided)
+- **ante-** before (antenatal) · **post-** after (postpone) · **pre-** before (predict) · **circum-** around (circumvent)
+- **contra-/anti-** against (contradict, antidote) · **omni-** all (omnipotent) · **magn-** great (magnify) · **-cide** kill (pesticide)
+- **phil-** love (philanthropist) · **mono-** one · **bi-** two · **poly-** many · **chron-** time (chronic) · **graph-** write
+- **aud-** hear (audible) · **vid-/vis-** see (visible) · **spec-** look (spectator) · **dict-** say (predict) · **loqu-** talk (eloquent)
+- **port-** carry · **ject-** throw (reject) · **rupt-** break (erupt) · **cred-** believe (credible) · **voc-** call (vocal)
+- **ver-** truth (verify) · **mort-** death (mortal) · **viv-/vit-** life (vivid, vital) · **ambi-** both (ambiguous) · **hyper-** over · **hypo-** under
+- 🧠 **Remember:** "**Break the word into its parts and the meaning falls out.**"
+
+## Look-alike words examiners use as traps
+- **ingenious** (clever) vs **ingenuous** (innocent, naive). 🧠 "**ingeNIOUS has a geNIUS; ingenUOUS is Unsuspecting.**"
+- **eminent** (famous) vs **imminent** (about to happen). 🧠 "**EMinent = Excellent; IMminent = IMmediate.**"
+- **complement** (completes) vs **compliment** (praise). 🧠 "**ComplEment complEtes; complIment: I like you.**"
+- **stationary** (not moving) vs **stationery** (paper, pens). 🧠 "**stationAry = At rest; stationEry = Envelopes.**"
+- **principal** (head, main) vs **principle** (rule). 🧠 "**The principAL is your PAL; a principLE is a ruLE.**"
+- **credible** (believable) vs **credulous** (believes too easily). **elicit** (draw out) vs **illicit** (illegal: 🧠 "**ILLicit is ILLegal**").
+- **continual** (again and again) vs **continuous** (without a break). **economic** (of the economy) vs **economical** (saving money).
+- **disinterested** (fair, unbiased) vs **uninterested** (bored). **prescribe** (order) vs **proscribe** (ban). **imply** (hint) vs **infer** (conclude).
+
+## Traps
+- An option that is related but **not the same** (escalated → "rose" is too narrow; the demonstration **developed** into a riot).
+- An option of the wrong **degree**: "dislike" is not "hate".
+- A look-alike word: ingenuous is not ingenious.
+"""
+
+NEW_EASY['Synonyms'] = r"""
+## In one minute
+- Find the word that means the **same as the underlined word in this sentence**.
+- Put each option into the sentence: the right one keeps the meaning.
+
+=== Step: Charge, Swap, Check ===
+
+## Three quick moves
+1. **Charge:** good word or bad word here? Cross out the wrong kind.
+2. **Swap:** read the sentence with each option.
+3. **Check:** same kind of word and same form.
+
+### 🧠 Remember
+- "**Charge, Swap, Check.**"
+
+=== Step: Look-alike traps ===
+
+## Words that look alike but are not
+- ingeNIOUS = clever (has a geNIUS); ingenUOUS = innocent.
+- EMinent = Excellent (famous); IMminent = IMmediate (about to happen).
+- stationAry = At rest; stationEry = Envelopes and paper.
+- principAL = your PAL (head); principLE = a ruLE.
+
+### 🧠 Remember
+- "**Break the word into parts: bene = good, mal = bad, pre = before, post = after.**"
+"""
+
+NEW_FULL['Antonyms'] = r"""
+## What the question tests
+Choose the option **most nearly opposite** in meaning to the underlined word **as used in the sentence**. Often the option must also **fit a gap** in the same sentence.
+
+## Never-fail method: Mean, Flip, Fit
+1. **Mean:** say what the underlined word means here.
+2. **Flip:** think of its opposite **before** you read the options.
+3. **Fit:** the opposite must fit the sentence and be the same kind of word.
+- 🧠 **Remember:** "**Mean, Flip, Fit.**"
+- 🧠 **Remember:** "**The synonym is the bait.**" There is almost always an option that means the **same** (indigenes for natives, naive for ingenuous). It is the trap, never the answer.
+
+## Opposites made with prefixes
+- un- (unhappy), dis- (dishonest), non- (non-violent), mis- (misuse)
+- in- (incomplete), and its spelling twins: **il-** before l (illegal, illogical), **ir-** before r (irregular, irrelevant), **im-** before b, m, p (imbalance, immature, impossible).
+- 🧠 **Remember:** "**L takes IL, R takes IR, and B, M, P take IM.**"
+- Swapping prefixes: ascend – descend, include – exclude, import – export, benevolent – malevolent, optimist – pessimist, increase – decrease.
+
+## Opposite pairs that keep coming back
+- acquitted / discharged – convicted / remanded · condone – condemn · commend – condemn · permit – forbid
+- frugal – extravagant · verbose – concise · timid – bold · transparent – opaque · obscure – prominent
+- ephemeral / transient – permanent · scarce – abundant · amateur / novice – professional / expert
+- deliberate – accidental · gregarious – reclusive · lethargic – energetic · meticulous – careless
+- augment – diminish · candid – evasive · docile – unruly · enthusiastic – apathetic · hostile – friendly
+- zenith – nadir · wax – wane · fundamental – advanced · natives – foreigners · ingenuous (naive) – artful, clever
+- 🧠 **Remember:** learn opposites in **pairs**, never one word alone.
+
+## Traps
+- **The synonym bait** (see above).
+- **Wrong kind of word:** an adjective cannot answer for a verb.
+- **A gap that must make sense:** "The driver was discharged while the car owner was ___ for fraud": the opposite of discharged that fits "for fraud" is **remanded**.
+"""
+
+NEW_EASY['Antonyms'] = r"""
+## In one minute
+- Find the word that means the **opposite** of the underlined word in this sentence.
+- Think of the opposite **before** reading the options.
+
+=== Step: Mean, Flip, Fit ===
+
+## Three quick moves
+1. **Mean:** what does the word mean here?
+2. **Flip:** what is its opposite?
+3. **Fit:** does that opposite fit the sentence?
+
+### 🧠 Remember
+- "**The synonym is the bait.**" One option always means the same: never pick it.
+
+=== Step: Opposites made with prefixes ===
+
+## Prefixes that make opposites
+- un-, dis-, non-, mis-, in-; **il-** before l (illegal), **ir-** before r (irregular), **im-** before b, m, p (impossible).
+- Swap prefixes: ascend – descend, include – exclude, benevolent – malevolent.
+
+### 🧠 Remember
+- "**L takes IL, R takes IR, and B, M, P take IM.**"
+- Learn opposites in pairs: condone – condemn, frugal – extravagant, zenith – nadir.
+"""
+
+PQ['Sentence Interpretation'] = r"""
+## Past questions, step by step
+- WAEC 2025: Mother always tells me to keep my nose clean.
+  - **Step 1:** picture it: a clean nose has not been poked into dirt.
+  - **Step 2:** for people: keep away from wrongdoing.
+  - **Answer:** **she tells me to stay out of trouble**.
+- WAEC 2025: One of the athletes was disqualified because she jumped the gun.
+  - **Step 1:** a runner who moves before the starting gun.
+  - **Step 2:** "without permission" and "hurriedly" are not the point; the timing is.
+  - **Answer:** **she started too soon**.
+- WAEC 2025: The accountant has been under a cloud since the fraud scandal.
+  - **Step 1:** a cloud brings shadow: people doubt him.
+  - **Answer:** **the accountant is under suspicion**.
+- WAEC 2025: You can see clearly that we are surpassed in numerical strength.
+  - **Step 1:** "numerical strength" is about **number**.
+  - **Step 2:** "surpassed" = the others have more.
+  - **Answer:** **we are fewer than they are** ("much weaker" goes beyond the sentence).
+- WAEC 2025: Revealing that information will cut the ground from under my feet.
+  - **Step 1:** take away the ground you stand on → you fall.
+  - **Answer:** **it will ruin my plans**.
+- WAEC 2025: She has a good head on her shoulders.
+  - **Answer:** **she is sensible**.
+- WAEC 2025: The students cocked their ears at the principal's speech.
+  - **Answer:** **they listened with rapt attention**.
+"""
+
+SHORTCUTS['Sentence Interpretation'] = r"""
+## ⚡ Interpretation in seconds
+- Rephrase in plain words first; pick the option that says **exactly that**, no more.
+- Had / if … had / could have → it did **not** happen. Too … to → cannot. Anything but → not at all.
+- Idioms are pictures: see it, then say what it means for people.
+- Numbers mean **count**, not power; "a good head" means **sensible**.
+
+## ⚡ Real past questions in seconds
+- ⚡ WAEC 2025: keep my nose clean → **stay out of trouble**.
+- ⚡ WAEC 2025: jumped the gun → **started too soon**.
+- ⚡ WAEC 2025: under a cloud → **under suspicion**.
+- ⚡ WAEC 2025: surpassed in numerical strength → **fewer than they are**.
+- ⚡ WAEC 2025: cut the ground from under my feet → **ruin my plans**.
+- ⚡ WAEC 2025: a good head on her shoulders → **sensible**; cocked their ears → **rapt attention**.
+"""
+
+PQ['Synonyms'] = r"""
+## Past questions, step by step
+- WAEC 2009: What was meant to be a peaceful demonstration escalated into a riot.
+  - **Step 1:** charge: negative (peaceful became violent).
+  - **Step 2:** swap: "developed into a riot" keeps the meaning; "rose into a riot" and "elevated into a riot" do not read well.
+  - **Answer:** **developed**.
+- WAEC 2018: He was such a brilliant footballer!
+  - **Step 1:** charge: positive, about a footballer's play.
+  - **Step 2:** "intelligent" is about the mind and "dazzling" about looks; for a footballer, brilliant means very good at the game.
+  - **Answer:** **a skilful** footballer.
+"""
+
+SHORTCUTS['Synonyms'] = r"""
+## ⚡ Synonyms in seconds
+- **Charge, Swap, Check**: right charge (+ or −), reads well in the sentence, same kind of word.
+- Meaning in the sentence beats the dictionary's first meaning.
+- Look-alikes: ingeNIOUS = clever, ingenUOUS = naive; EMinent = famous, IMminent = about to happen.
+
+## ⚡ Real past questions in seconds
+- ⚡ WAEC 2009: escalated into a riot → **developed**.
+- ⚡ WAEC 2018: a brilliant footballer → **a skilful** one.
+"""
+
+PQ['Antonyms'] = r"""
+## Past questions, step by step
+- JAMB 2025: The natives were allowed to stay.
+  - **Step 1:** mean: natives = people born in the place.
+  - **Step 2:** flip: people from another country.
+  - **Step 3:** "indigenes" means the same: the bait.
+  - **Answer:** **foreigners**.
+- JAMB 2018: The driver was discharged while the car owner was ___ for fraud.
+  - **Step 1:** discharged = set free.
+  - **Step 2:** the opposite that fits "for fraud": kept in custody.
+  - **Answer:** **remanded**.
+- WAEC 2018: After grasping the fundamental aspects of his job, Kwesi had to cope with more ___ procedures.
+  - **Step 1:** fundamental = basic.
+  - **Step 2:** the opposite of basic that fits "procedures".
+  - **Answer:** **advanced**.
+- JAMB 2010: Her ingenuous smile drew our attention.
+  - **Step 1:** ingenuous = innocent, naive (not ingenious!).
+  - **Step 2:** "naive" is the bait; the opposite is knowing, artful.
+  - **Answer:** **clever**.
+"""
+
+SHORTCUTS['Antonyms'] = r"""
+## ⚡ Antonyms in seconds
+- **Mean, Flip, Fit**: know the meaning, think of the opposite first, check it fits.
+- The option that means the **same** is the bait.
+- il- before l, ir- before r, im- before b/m/p.
+
+## ⚡ Real past questions in seconds
+- ⚡ JAMB 2025: natives → **foreigners** (indigenes is the bait).
+- ⚡ JAMB 2018: discharged … ___ for fraud → **remanded**.
+- ⚡ WAEC 2018: fundamental → **advanced**.
+- ⚡ JAMB 2010: ingenuous → **clever** (naive is the bait).
+"""

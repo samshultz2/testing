@@ -13,7 +13,7 @@ from __future__ import annotations
 
 import re
 
-VERSION = '10'
+VERSION = '11'
 SETTING = 'english_notes_installed'
 
 # note title -> the English sections whose questions it covers
@@ -25,11 +25,19 @@ SECTIONS = {
     'Emphatic Stress': ('emphatic_stress',),
     'Basic Grammar': ('basic_grammar', 'lexis_structure'),
     'Concord': ('basic_grammar', 'lexis_structure'),
+    'Sentence Interpretation': ('sentence_interpretation',),
+    'Synonyms': ('synonyms',),
+    'Antonyms': ('antonyms',),
 }
+# notes added after the first install, with the version that added them: a
+# school that installed an earlier version gets them once (a later deletion
+# by a teacher is then left alone)
+ADDED_IN = {'Sentence Interpretation': 11, 'Synonyms': 11, 'Antonyms': 11}
 # a question in one of these sections goes to this note (concord is picked out by its wording)
 SECTION_NOTE = {'vowels': 'Vowels', 'consonants': 'Consonants', 'rhymes': 'Rhymes',
                 'word_stress': 'Word Stress', 'emphatic_stress': 'Emphatic Stress',
-                'basic_grammar': 'Basic Grammar'}
+                'basic_grammar': 'Basic Grammar', 'sentence_interpretation': 'Sentence Interpretation',
+                'synonyms': 'Synonyms', 'antonyms': 'Antonyms'}
 _CONCORD = re.compile(r'concord|agree(s|ment)?\b|singular verb|plural verb|subject[- ]verb', re.I)
 
 
@@ -111,6 +119,15 @@ for _t, _fp in (('Vowels', '5637bc7a8386a9b3c3b3dc1e74daa3ece02ed5ca'),
                 ('Basic Grammar', '30643c022d5eb80d86e668e723f7e04ae7eeab6e'),
                 ('Concord', '075cf75b45a496e3c54d0c7a95b95c706d08d46d')):
     OLD_BODIES[_t] += (_fp,)
+# version 10: strong and weak syllables and past questions, before the never-fail tricks
+for _t, _fp in (('Vowels', '14e0f3e29d95c80be336b10a91f1cd2b0b13e685'),
+                ('Consonants', '84b26e850cc8cdb49a6460ac3ade537349bdfc16'),
+                ('Rhymes', '521a18b0614ab34c102cad0d103c7e6b9e2ec011'),
+                ('Word Stress', '11a0c0516fc2fb0460466b14ac4bd8db0b5c78d1'),
+                ('Emphatic Stress', '95571bd5a248cc075cb04720004bf7d008a71b7e'),
+                ('Basic Grammar', 'd5ad622a1873b5a0fcb5810476dffcf1f3307c1d'),
+                ('Concord', 'dbea5c1c9da0803a78b947920d9534c7db8176ce')):
+    OLD_BODIES[_t] += (_fp,)
 
 
 def _sha(text):
@@ -148,7 +165,10 @@ def ensure(subject_id):
         for title, body in NOTES.items():
             row = rows.get(title)
             if row is None:
-                if not had_old:            # missing after an earlier install = a teacher deleted it: leave it
+                had = [int(x.split(':')[0]) for x in before
+                       if x.endswith(':%s' % subject_id) and x.split(':')[0].isdigit()]
+                new_since = title in ADDED_IN and not any(v >= ADDED_IN[title] for v in had)
+                if not had_old or new_since:   # missing after an earlier install = a teacher deleted it: leave it
                     db.session.add(TopicNote(subject_id=subject_id, topic=title, body=body.strip() + '\n',
                                              status='published', source='staff', question_count=0))
             elif not had_old or row.source != 'staff':   # first install, or AI notes: ours replace them
@@ -449,7 +469,7 @@ Careful: comMITtee and COFfee are exceptions.
 ## Rule 5: suffixes that stress the syllable JUST BEFORE them
 - **-tion / -sion**: eduCAtion, inforMAtion, deCIsion, conCLUsion
 - **-ic / -ical**: ecoNOmic, sciENtific, eLECtric, poLItical, hisTORical
-  (exceptions: ARabic, POlitics, LUnatic, CAtholic, RHEtoric, ARithmetic as a noun)
+  (exceptions: ARabic, POlitics, LUnatic, CAtholic, RHEtoric, and the noun aRITHmetic)
 - **-ity**: aBIlity, curiOsity, electRIcity, uniVERsity
 - **-ian**: muSIcian, liBRArian, poliTIcian, electRIcian
 - **-ial / -ual**: esSENtial, ofFIcial, inDIvidual
@@ -1561,8 +1581,15 @@ from utils.topic_notes import TRICKS  # noqa: E402
 from utils import english_pq as _pq  # noqa: E402
 FULL['Word Stress'] = FULL['Word Stress'].replace('\n## Rule 1:', _pq.STRESS_EXTRA.rstrip() + '\n\n## Rule 1:', 1)
 EASY['Word Stress'] = EASY['Word Stress'].replace('\n\n=== Step:', '\n' + _pq.STRESS_EXTRA_EASY.rstrip() + '\n\n=== Step:', 1)
-for _t, _md in _pq.PQ.items():
+FULL.update(_pq.NEW_FULL)
+EASY.update(_pq.NEW_EASY)
+for _t, _md in _pq.EXTRA.items():
     FULL[_t] = FULL[_t].replace('\n## Try these', '\n' + _md.strip() + '\n\n## Try these', 1)
+for _t, _md in _pq.PQ.items():
+    if '\n## Try these' in FULL[_t]:
+        FULL[_t] = FULL[_t].replace('\n## Try these', '\n' + _md.strip() + '\n\n## Try these', 1)
+    else:
+        FULL[_t] = FULL[_t].rstrip() + '\n\n' + _md.strip() + '\n'
 SHORTCUTS = _pq.SHORTCUTS
 
 NOTES = {t: FULL[t].strip() + '\n\n' + TRICKS + '\n\n' + EASY[t].strip() for t in FULL}

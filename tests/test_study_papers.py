@@ -493,7 +493,7 @@ def test_english_notes_upgrade_keeps_teacher_edits(app, cleanup, monkeypatch):
             db.session.get(Subject, sid_).name = 'English Language (x)'
         TopicNote.query.filter_by(subject_id=eng.id).delete()
         for t in english_notes.NOTES:
-            if t != 'Concord':                       # Concord: deleted by a teacher
+            if t != 'Concord' and t not in english_notes.ADDED_IN:   # Concord: deleted by a teacher; the rest new since
                 db.session.add(TopicNote(subject_id=eng.id, topic=t, status='published', source='staff',
                                          body='old text\n' if t != 'Rhymes' else 'teacher edited\n'))
         SchoolSettings.set(english_notes.SETTING, '1:%d' % eng.id, 'string', '')
@@ -506,6 +506,9 @@ def test_english_notes_upgrade_keeps_teacher_edits(app, cleanup, monkeypatch):
             assert '🧠' in rows['Vowels'].body and 'Say, my boy, go now' in rows['Vowels'].body
             assert rows['Rhymes'].body == 'teacher edited\n'
             assert 'Concord' not in rows
+            # notes added in a later version reach a school that installed an earlier one
+            for t in english_notes.ADDED_IN:
+                assert t in rows and '## Past questions, step by step' in rows[t].body, t
         finally:
             TopicNote.query.filter_by(subject_id=eng.id).delete()
             SchoolSettings.set(english_notes.SETTING, '', 'string', '')
