@@ -962,6 +962,15 @@ _AS_IN = {'iː': 'see', 'ɪ': 'sit', 'i': 'happy', 'e': 'bed', 'æ': 'cat', 'ʌ'
           'w': 'wet', 'j': 'yes', 'x': 'Scottish loch'}
 
 
+def _like(c):
+    """A plain hint for a sound: "the oo in food" style, by an example word."""
+    if c == 'ph':
+        return 'p and h said separately (up-hill)'
+    if c == 's-k':
+        return 's and k in separate syllables'
+    return 'the sound in **%s**' % _AS_IN[c] if c in _AS_IN else '/%s/' % c
+
+
 def _snd(c):
     if c == 'ph':
         return '/p/ + /h/'
@@ -989,14 +998,14 @@ def _sound_items(rows, title):
             tip = (' Watch out: %s.' % note.rstrip('.')) if note else ''
         elif odd:
             q = 'Choose the word with a different %s sound from the others.' % kind
-            step = 'Say all four aloud. Three share %s; find the one that does not. Ignore the spelling.' % _snd(t)
+            step = 'Say all four words. Three share one sound; find the one that is different. Ignore the spelling.'
         elif given:
             q = 'Choose the word with the same %s sound as the underlined letter(s) in **%s**.' % (kind, given)
-            step = ('Say **%s** aloud: the underlined letters say %s. Now say each option and listen for that sound, '
-                    'not the spelling.' % (given, _snd(t)))
+            step = ('Say **%s**: the underlined part sounds like %s. Find the option with the same sound. '
+                    'Ignore the spelling.' % (given, _like(t)))
         else:
             q = 'Choose the word that contains the %s sound **/%s/**.' % (kind, t)
-            step = '/%s/ is the sound in "%s". Say each option aloud and listen for it, not the spelling.' % (t, _AS_IN.get(t, t))
+            step = '/%s/ is the sound in **%s**. Find the option with that sound. Ignore the spelling.' % (t, _AS_IN.get(t, t))
         items = []
         for o, c in zip(opts, cs):
             star = c.endswith('*')
@@ -1015,15 +1024,16 @@ def _sound_items(rows, title):
             else:
                 if odd:
                     ok = c != t
-                    why = ('has %s: the odd one out' % _snd(c)) if ok else ('has %s, like the others' % _snd(c))
+                    why = ('has a different sound (%s)' % _like(c)) if ok else 'has the same sound as the others'
                 else:
                     ok = c == t
                     if c == '0':
-                        why = 'the letter there is silent: no sound to match'
+                        why = 'the letter there is silent'
                     elif ok:
-                        why = 'has %s: the same sound' % _snd(c)
+                        why = 'has the same sound'
                     else:
-                        why = 'has %s, not %s' % (_snd(c), _snd(t).split(' (as in')[0])
+                        plain = re.sub(r'\[/?u\]', '', o).strip().lower()
+                        why = 'has a different sound' + ('' if _AS_IN.get(c) == plain else ' (%s)' % _like(c))
             items.append((o, ok, '**%s** %s' % (re.sub(r'\[/?u\]', '', o), why)))
         out.append((exam, q, step + tip, items))
     return out

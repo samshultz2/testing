@@ -13,7 +13,7 @@ from __future__ import annotations
 
 import re
 
-VERSION = '18'
+VERSION = '19'
 SETTING = 'english_notes_installed'
 
 # note title -> the English sections whose questions it covers
@@ -197,6 +197,9 @@ for _t, _fp in (
     OLD_BODIES[_t] = OLD_BODIES.get(_t, ()) + (_fp,)
 # version 17: Rhymes before the short "sounds the same at the end" wording
 OLD_BODIES['Rhymes'] = OLD_BODIES.get('Rhymes', ()) + ('92451ddfa95f2a182648d3e46a57c8d623c208af',)
+# version 18: Vowels and Consonants before the short "same sound / different sound" wording
+OLD_BODIES['Vowels'] = OLD_BODIES.get('Vowels', ()) + ('fa932cad89f3e69fe9a2795fe197df9e7e3ff92b',)
+OLD_BODIES['Consonants'] = OLD_BODIES.get('Consonants', ()) + ('b0d585a8897abbf55caba95eec2b7409d58f24c8',)
 
 
 def _sha(text):
