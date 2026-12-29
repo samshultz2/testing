@@ -351,6 +351,15 @@ N['Introductory electronics'] = r"""
 - Intrinsic and extrinsic (n-type, p-type) semiconductors.
 - The p–n diode and rectification.
 - The transistor; LDRs, thermistors and logic gates.
+
+## Quick revision: memory hooks
+- 🧠 **"N-type: Number 5 brings Negative electrons (P, As, Sb). P-type: 3 brings Positive holes (B, Al, Ga)."**
+- 🧠 **"Hot semiconductor, lower resistance."**
+- 🧠 **"Forward is Free, Reverse is Resistance":** the depletion layer narrows forward, widens reverse.
+- 🧠 **"Diode = one-way street = rectifier."**
+- 🧠 **"Zener holds the voltage steady."**
+- 🧠 **"Arrow Not Pointing iN" = NPN arrow points out.**
+- 🧠 **"No base current, no collector current"** (switched off).
 """
 
 N['Fibre optics and lasers'] = r"""

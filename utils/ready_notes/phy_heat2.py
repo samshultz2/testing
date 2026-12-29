@@ -116,6 +116,17 @@ N['Vapours'] = r"""
 - S.V.P. and boiling; barometer-tube method.
 - Dew, mist, fog, clouds, rain.
 - Relative humidity and hygrometers.
+
+## Quick revision: memory hooks
+- 🧠 **"Saturated = Swap rate equal"** (as many leave as return).
+- 🧠 **"S.V.P. cares only about temperature."**
+- 🧠 **"Boil when S.V.P. = outside pressure."**
+- 🧠 **"R.H. = dew-point S.V.P. over air S.V.P."**
+- 🧠 **"Big wet–dry gap = Dry day."**
+- 🧠 **"Cool below the dew point and the vapour condenses"** (dew, mist, clouds).
+
+## Quick revision: relationships
+- **R.H. = (S.V.P. at dew point ÷ S.V.P. at air temperature) × 100 %.**
 """
 
 N['Molecular nature of matter'] = r"""
@@ -473,4 +484,15 @@ N['Heat transfer'] = r"""
 - Convection and land and sea breezes.
 - Radiation and the effect of surfaces.
 - The vacuum flask and combustion engines.
+
+## Quick revision: memory hooks
+- 🧠 **"Conduction Contacts, Convection Carries, Radiation Rays."**
+- 🧠 **"Radiation needs nothing"** (it crosses a vacuum).
+- 🧠 **"Hot fluids rise."**
+- 🧠 **"Black is best"** at radiating and absorbing; **"shiny is shy."**
+- 🧠 **Flask: "Vacuum stops the Contact and the Current; Silver stops the Shine; Stopper stops the Steam."**
+- 🧠 **"Metal feels cold because it steals heat faster."**
+
+## Quick revision: relationships
+- **Q/t = kA(θ₁ − θ₂)/l; temperature gradient = (θ₁ − θ₂)/l.**
 """

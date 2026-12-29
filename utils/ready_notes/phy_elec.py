@@ -839,6 +839,16 @@ N['Conduction of electricity through liquids'] = r"""
 - Electrolysis and products at the electrodes.
 - Faraday's laws of electrolysis.
 - Electroplating, ammeter calibration and other uses.
+
+## Quick revision: memory hooks
+- 🧠 **"m = zIt — 'my zIt'."**
+- 🧠 **"Same charge, mass ∝ atomic mass ÷ valency."**
+- 🧠 **"Plate the Cathode with the Anode's metal"** (the object being plated is the cathode).
+- 🧠 **"Ions carry the current in liquids; electrons in metals."**
+- 🧠 **"Cations to the Cathode, Anions to the Anode."**
+
+## Quick revision: relationships
+- **m = zIt = zQ; m₁/m₂ = E₁/E₂ (chemical equivalents).**
 """
 
 N['Gases'] = r"""

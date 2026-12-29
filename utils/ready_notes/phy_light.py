@@ -886,6 +886,15 @@ N['Dispersion of light and colours'] = r"""
 - Additive and subtractive colour mixing.
 - Colours of objects; colour filters.
 - The rainbow.
+
+## Quick revision: memory hooks
+- 🧠 **"ROY G BIV"** in order of increasing deviation and frequency.
+- 🧠 **"Red Races, Violet Veers":** red is fastest in glass and bends least; violet bends most.
+- 🧠 **"RGB makes white"** (primary colours of light).
+- 🧠 **"Yellow is Red + Green; Magenta is Red + Blue; Cyan is Green + Blue."**
+- 🧠 **"Complements complete to white."**
+- 🧠 **"Objects keep their own colour (reflect it), eat the rest."**
+- 🧠 **"Rainbow = Refraction, Dispersion, Reflection inside the drop."**
 """
 
 N['Electromagnetic spectrum'] = r"""

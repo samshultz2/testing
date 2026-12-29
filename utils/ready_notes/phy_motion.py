@@ -470,6 +470,17 @@ N['Projectiles'] = r"""
 - Time of flight, maximum height, range; 45°.
 - Horizontal projection from a height.
 - Applications.
+
+## Quick revision: memory hooks
+- 🧠 **"Across steady, down accelerating"** (two separate motions).
+- 🧠 **"Top: still moving sideways, still pulled down."**
+- 🧠 **"Sine for the time and height, sine 2θ for the range."**
+- 🧠 **"45 for the most."**
+- 🧠 **"Complements share a range"** (30° & 60°).
+- 🧠 **"Sideways launch falls like a drop."** t = √(2h/g).
+
+## Quick revision: relationships
+- **T = 2u sin θ/g; H = u² sin² θ/2g; R = u² sin 2θ/g; R_max = u²/g.**
 """
 
 N['Motion in a circle'] = r"""
@@ -562,6 +573,17 @@ N['Motion in a circle'] = r"""
 - Angular displacement, velocity and acceleration; v = ωr.
 - Centripetal acceleration and force.
 - Centrifugal force; applications.
+
+## Quick revision: memory hooks
+- 🧠 **"v = ωr" — "very wide road."**
+- 🧠 **"Centripetal = Centre-seeking."**
+- 🧠 **"Double the speed, four times the pull."**
+- 🧠 **"Cut the string, off on the tangent."**
+- 🧠 **"Steady speed, changing velocity":** circular motion is accelerated motion.
+
+## Quick revision: relationships
+- **v = ωr; ω = 2π/T = 2πf.**
+- **a = v²/r = ω²r; F = mv²/r = mω²r.**
 """
 
 N['Simple harmonic motion (S.H.M)'] = r"""
@@ -815,4 +837,17 @@ N['Gravitational field'] = r"""
 - Variation of g; mass vs weight.
 - Potential, conservative fields, escape velocity.
 - Satellites, geostationary orbits, weightlessness.
+
+## Quick revision: memory hooks
+- 🧠 **"Double the distance, quarter the pull."**
+- 🧠 **"G is Global, g is local."**
+- 🧠 **"Mass stays, weight weighs":** mass is the same on the moon; weight is a sixth.
+- 🧠 **"Poles pull hardest."**
+- 🧠 **"Escape is root two g R" (≈ 11 km/s).**
+- 🧠 **"Orbiting = falling forever"** (weightlessness).
+
+## Quick revision: relationships
+- **F = Gm₁m₂/r²; g = GM/R²; W = mg.**
+- **g at height h: g' = g R²/(R + h)².**
+- **Escape v = √(2gR); orbital v = √(GM/r).**
 """

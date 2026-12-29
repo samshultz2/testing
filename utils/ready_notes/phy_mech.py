@@ -156,6 +156,17 @@ N['Principle of moments'] = r"""
 - Principle of moments and calculations.
 - Couples and torque.
 - Levers and their classes.
+
+## Quick revision: memory hooks
+- 🧠 **"Moment = Force × perpendicular Distance" (M = Fd).**
+- 🧠 **"Clockwise = Anticlockwise when it balances."**
+- 🧠 **"A uniform rule hangs its weight at 50."**
+- 🧠 **"A couple turns but never moves":** zero resultant force, non-zero torque.
+- 🧠 **"Longer spanner, smaller push."**
+
+## Quick revision: relationships
+- **Moment = F × d; equilibrium: Σ clockwise = Σ anticlockwise, Σ up = Σ down.**
+- **Couple: torque = F × (distance between the forces).**
 """
 
 N['Equilibrium of rigid bodies'] = r"""
@@ -417,6 +428,9 @@ N['Friction'] = r"""
 - 5 kg needs 20 N to start → μ = **0.4**.
 - Slope just slipping at θ → **μ = tan θ** (30° → 0.58).
 - 10 kg, μ = 0.3, pushed with 50 N → a = **2 m/s²**.
+- **Formula:** μ = F/R; on a slope at the point of slipping μ = tan θ.
+- ⚡ 40 kg crate, μ = 0.25 → **100 N** to start it. ⚡ 10 N pulls 10 kg at 0.2 m/s² → **μ = 0.08**.
+- **Watch out:** when the pull is at an angle, R is no longer just mg.
 
 === Step: Friction: good, bad and reduced ===
 ## Uses 🧠 "Walk, Write, Brake, Hold: friction helps; Wear, Waste, Warm: friction hurts"
@@ -436,6 +450,15 @@ N['Friction'] = r"""
 - Coefficient of friction and its measurement.
 - Advantages, disadvantages, reduction.
 - Viscosity, terminal velocity, Stokes' law.
+
+## Quick revision: memory hooks
+- 🧠 **"Mu is F over R."**
+- 🧠 **"Friction ignores the Area, cares about the Surfaces and the Squeeze (R)."**
+- 🧠 **"Static > Sliding > Rolling."**
+- 🧠 **"Slope just slipping: μ = tan θ."**
+- 🧠 **"Oil, Balls and Polish" reduce friction.**
+- 🧠 **"Terminal = Balanced = constant speed."**
+- 🧠 **"Warm honey runs":** viscosity falls with temperature.
 """
 
 N['Simple machines'] = r"""

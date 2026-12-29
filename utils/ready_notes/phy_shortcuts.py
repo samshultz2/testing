@@ -181,33 +181,43 @@ S['Linear motion'] = """
 """
 
 S['Projectiles'] = """
-## ⚡ The four formulas
-- Time of flight T = 2u sin θ/g · Max height H = u² sin²θ/2g · Range R = u² sin 2θ/g · Time to top = u sin θ/g.
-- ⚡ u = 20 m/s at 30°: T = **2 s**, H = **5 m**, R = 400 × 0.866 ÷ 10 ≈ **34.6 m**.
+## ⚡ Two separate motions
+- **Horizontal: steady speed u cos θ (no acceleration). Vertical: free fall with g downwards all the time.**
+- At the top the vertical velocity is **zero**, but the body still moves horizontally at **u cos θ** (its speed is **not** zero) and its acceleration is still **g**.
 
-## ⚡ Quick facts
-- Maximum range at **45°**: R = u²/g.
-- **Complementary angles** (θ and 90° − θ) give the same range.
-- At the top: vertical velocity 0, speed = u cos θ.
-- R = 4H cot θ; at 45°, R = 4H.
+## ⚡ Fired at θ to the horizontal (g = 10 unless told)
+- **Time to the top = u sin θ/g; time of flight T = 2u sin θ/g; maximum height H = u² sin² θ/2g; range R = u² sin 2θ/g.**
+- ⚡ 300 m/s at 30° → T = 2 × 300 × 0.5 ÷ 10 = **30 s**. ⚡ 80 m/s at 30° → H = 6400 × 0.25 ÷ 20 = **80 m**.
+- ⚡ 15 m/s at 45° → H = 225 × 0.5 ÷ 20 ≈ **5.6 m**, R = **22.5 m**.
+- ⚡ 75 m/s at 22° → R = 5625 × sin 44° ÷ 10 ≈ **391 m**.
+- **"θ to the vertical" → use 90° − θ to the horizontal.** ⚡ 100 m/s at 60° to the vertical (30° to the horizontal) → T = **10 s**, time to the top **5 s**.
+- **Greatest range at 45°: R_max = u²/g.** ⚡ R_max = 36 m, g = 9.8 → u = √(36 × 9.8) ≈ **18.8 m/s**.
+- **Complementary angles give the same range** (30° and 60°, 15° and 75°); the steeper one goes higher and stays up longer.
+- **R/H = 4 cot θ.** ⚡ R/H = 4 → cot θ = 1 → **θ = 45°**.
 
-## ⚡ Thrown horizontally from height h
-- Time = √(2h/g) (same as dropping). Range = u × time. ⚡ 45 m cliff, 10 m/s → 3 s → **30 m** away.
+## ⚡ Fired horizontally from a height h
+- **Time: t = √(2h/g)** (as if simply dropped); **range = u × t**.
+- ⚡ 15 m/s off a 20 m tower → t = **2 s**, lands **30 m** out. ⚡ 20 m/s, lands after 4 s → hill **80 m** high, range **80 m**.
+- ⚡ Cliff 45 m, lands 30 m out → t = 3 s → u = **10 m/s**. ⚡ 7 m/s for 0.3 s → **2.1 m**.
+- **Fired at an angle from a height:** solve −h = (u sin θ)t − ½gt². ⚡ 40 m/s at 30° from 80 m → −80 = 20t − 5t² → **t ≈ 6.5 s**.
 """
 
 S['Motion in a circle'] = """
-## ⚡ Formulas in one line
-- v = ωr · ω = 2π/T = 2πf · a = v²/r = ω²r · F = mv²/r = mω²r.
-- **rev/min to ω:** × 2π ÷ 60. ⚡ 300 rpm → 10π rad/s.
+## ⚡ Angular quantities
+- **v = ωr; ω = 2πf = 2π/T.** ⚡ r = 4 m, v = 10 m/s → **ω = 2.5 rad/s**. ⚡ 50 cycles/s → ω = 100π ≈ **314 rad/s**.
+- **Frequency from speed: f = v/(2πr).** ⚡ r = 0.02 m, v = 0.88 m/s → 0.88 ÷ 0.1257 ≈ **7 Hz**.
+- ⚡ Wheel 1.2 m across at 1 rev/s → v = π × 1.2 ≈ **3.8 m/s**. ⚡ Seconds hand 0.1 m long → v = 2π × 0.1 ÷ 60 ≈ **0.0105 m/s**.
 
-## ⚡ Ratio answers
-- F ∝ v²: double speed → **4×** force. Same v, double r → half the force. Same ω, double r → double the force.
+## ⚡ Centripetal force: F = mv²/r = mω²r
+- ⚡ 2 kg at 10 m/s, r = 4 m → **50 N**. ⚡ 1500 kg car at 40 m/s round r = 50 m → **48 000 N**. ⚡ 100 N body (10 kg) at 5 m/s, r = 5 m → **50 N**. ⚡ 5 kg at 7 m/s, r = 3.5 m → **70 N**.
+- **Acceleration a = v²/r = ω²r.** ⚡ r = 2.5 m, ω = 5 rad/s → **62.5 m/s²**. ⚡ 3.6 × 10⁻⁶ kg with a = 4.3 × 10⁷ m/s² → F ≈ **155 N**.
+- **Speed doubled → force (string tension) × 4.** Force doubled at the same radius → speed × √2.
+- The acceleration and the force point **towards the centre**; the velocity is along the **tangent**.
+- **Constant speed but accelerating = circular motion** (the direction keeps changing). The **momentum changes** (its direction does) even though its size is steady; the KE stays the same.
+- **String cut → the stone flies off along the tangent** at that point (no more centripetal force).
 
-## ⚡ Vertical circle and banking
-- Bottom: T = mg + mv²/r; top: T = mv²/r − mg. Minimum speed at the top: √(gr).
-- Car over a hump: R = mg − mv²/r; leaves the road when v = √(gr).
-- Banked road (no friction): tan θ = v²/rg.
-- Conical pendulum: tan θ = v²/rg.
+## ⚡ Centrifugal effects
+- Uses: cream separators, spin driers, centrifuges, banked roads and tracks (friction or banking supplies the centripetal force), the "wall of death".
 """
 
 S['Simple harmonic motion (S.H.M)'] = """
@@ -240,18 +250,25 @@ S['Simple harmonic motion (S.H.M)'] = """
 """
 
 S['Gravitational field'] = """
-## ⚡ Inverse square in one move
-- F and g ∝ 1/r² (r from the centre). At height R above the surface (r = 2R): g/4; at 3R above (r = 4R): g/16.
-- **g at depth** falls linearly to 0 at the centre.
+## ⚡ F = Gm₁m₂/r² (G = 6.67 × 10⁻¹¹ N m²/kg²)
+- **Distance halved → 4F; tripled → F/9.** ⚡ 10 N, distance halved → **40 N**. ⚡ 10⁻⁴ N at 0.18 m → at 0.06 m (⅓) → **9 × 10⁻⁴ N**.
+- ⚡ 10²⁴ kg and 10²⁷ kg, 10²⁰ m apart → 6.67 × 10⁻¹¹ × 10⁵¹ ÷ 10⁴⁰ = **6.67 N**.
+- ⚡ Earth 6.0 × 10²⁴ kg and moon 7.0 × 10²² kg, 4.0 × 10⁸ m apart → **≈ 1.75 × 10²⁰ N**.
+- **Ratios:** ⚡ a planet 10 × the mass at 2 × the distance → force × 10/4 = **2.5 ×**.
+- **G is the same everywhere** (a universal constant); g is not. F against r is a curve falling as 1/r².
 
-## ⚡ Planets — ratio answers
-- g = GM/R²: planet with twice the mass and twice the radius → g/2.
-- Weight on the Moon ≈ ⅙ of Earth weight; mass unchanged.
+## ⚡ g = GM/R²
+- ⚡ G = 6.7 × 10⁻¹¹, M = 6 × 10²⁴ kg, R = 6.4 × 10⁶ m → **g ≈ 9.8 N/kg**.
+- **Field strength = weight ÷ mass.** ⚡ 60.0 kg feels 100.2 N on the moon → **1.67 N/kg** (about g/6).
+- **Mass never changes; weight = mg changes.** ⚡ 8 kg taken where g is one-third → mass **8 kg**, weight ≈ **26.7 N**. ⚡ 6.0 N on the moon (g/6) → **36 N** on earth. ⚡ 2.5 × 10³ N on earth → **≈ 417 N** on the moon.
+- **Above the surface: g ∝ 1/r².** ⚡ Height = R (r = 2R) → g/4, so a 400 N missile weighs **100 N**. ⚡ Orbit radius 4R → **g/16**.
+- **g is greatest at the poles** and least at the equator (the earth bulges at the equator and spins). It does **not** depend on the mass of the falling body.
 
-## ⚡ Satellites and escape
-- Escape speed v = √(2gR) ≈ 11.2 km/s; orbital speed near the surface √(gR) ≈ 7.9 km/s → escape = √2 × orbital.
-- Kepler: T² ∝ r³. Geostationary orbit: T = 24 h, above the equator.
-- Gravitational potential V = −GM/r (zero at infinity).
+## ⚡ Escape and orbits
+- **Escape velocity v = √(2gR) = √(2GM/R).** ⚡ g = 10, R = 6.4 × 10⁶ m → √(1.28 × 10⁸) ≈ **1.1 × 10⁴ m/s (11.2 km/s)**. It does not depend on the body's mass.
+- **Orbital speed v = √(gR) = √(GM/r)** for a low orbit (≈ 8 km/s); the escape speed is **√2 ×** the orbital speed.
+- In orbit, gravity provides the **centripetal force**; astronauts feel **weightless** because they and the craft fall together.
+- **Geostationary satellite:** period 24 h, above the equator, moving the same way as the earth spins (communications).
 """
 
 S['Equilibrium of particles'] = """
@@ -270,13 +287,23 @@ S['Equilibrium of particles'] = """
 """
 
 S['Principle of moments'] = """
-## ⚡ Balance in one line
-- Take moments **about the unknown force** to remove it.
-- **Uniform rule:** its weight acts at the 50 cm mark.
-- ⚡ Rule pivoted at 40 cm balances with 0.5 N at 10 cm → W × (50 − 40) = 0.5 × 30 → W = **1.5 N**.
+## ⚡ Moments
+- **Moment = force × perpendicular distance from the pivot (N m).** ⚡ 5 N acting 2 m from X at right angles → **10 N m**.
+- **Principle of moments:** in equilibrium, **sum of clockwise moments = sum of anticlockwise moments** (and the upward forces = the downward forces). A **beam balance** works on it.
+- **Two forces on opposite sides:** the resultant moment is the difference. ⚡ 50 N at 3 m and 80 N at 4 m → 320 − 150 = **170 N m** (turning the 80 N way).
+
+## ⚡ The metre-rule questions
+- **A uniform rule's weight acts at its centre (50 cm).** Take moments about the pivot.
+- ⚡ 120 g at the 10 cm mark balances the rule on a pivot at 35 cm → 120 × 25 = M × 15 → rule's mass **M = 200 g**.
+- ⚡ Rule of 0.5 N pivoted at 30 cm: its weight acts 20 cm away (10 N cm) → a 2 N force must be 5 cm on the other side, at the **25 cm mark**.
+- ⚡ 22 g hanging 10 cm from A balances a uniform metre rule on a knife-edge 60 cm from B (40 cm from A) → 22 × 30 = M × 10 → **M = 66 g**.
+- ⚡ 90 cm uniform lever, pivot at its centre (45 cm), 30 N load 15 cm from one end (30 cm from the pivot) → effort at the other end = 30 × 30 ÷ 45 = **20 N**.
+- **A string or support holding a rule:** the upward force(s) = the total weight; take moments about one support to find the other.
 
 ## ⚡ Couples
-- Moment of a couple = one force × perpendicular distance between them. Steering wheel: F × diameter.
+- **A couple = two equal, opposite, parallel forces** not in line. Its **resultant force is zero**, but it turns: **moment of a couple (torque) = one force × the perpendicular distance between them**.
+- **Torque** means the **turning effect** of a force or couple (opening a tap, steering wheel, a screwdriver).
+- **Unit of moment: newton metre (N m).**
 """
 
 S['Equilibrium of rigid bodies'] = """
@@ -300,14 +327,27 @@ S['Centre of gravity and stability'] = """
 """
 
 S['Friction'] = """
-## ⚡ Coefficient of friction
-- μ = F ÷ R. On the level F = μmg. ⚡ 5 kg, μ = 0.4 → **20 N** to start it moving.
-- **On a slope at the point of slipping:** μ = tan θ.
-- **Constant velocity** → applied force = friction.
-- **Acceleration on a rough level:** a = (F − μmg) ÷ m. **Sliding to rest:** deceleration = μg.
+## ⚡ μ = F/R (R = normal reaction = mg on a level surface)
+- **Limiting (static) friction F = μR.** ⚡ 40 kg crate, μ = 0.25 → F = 0.25 × 400 = **100 N** to start it moving. ⚡ 80 kg just moved by 500 N → μ = 500 ÷ 800 = **0.625**.
+- **A body that doesn't move:** friction equals the applied force (up to the limit). ⚡ 8 N on a 5 kg block that stays put → friction = **8 N**.
+- **Moving with acceleration:** friction = applied force − ma. ⚡ 10 N drags 10 kg at 0.2 m/s² → friction = 10 − 2 = 8 N → **μ = 0.08**.
+- **Sliding to a stop:** a = u²/2s, friction = ma, μ = a/g. ⚡ 45 kg at 5 m/s stops in 3 m → a ≈ 4.17 m/s² → friction ≈ **188 N**, μ ≈ **0.42**.
+- **Force at an angle θ (steady speed):** friction = P cos θ; R = W ± P sin θ (+ when pushing down, − when pulling up). ⚡ 400 N box pushed at 30° by 100 N → friction ≈ **86.6 N**, R = 450 N → **μ ≈ 0.19**.
+- **Hanging mass just moving a block on a table:** μ = m₂/m₁.
+- **On a slope: μ = tan θ** when the body is just about to slide; θ is then the **angle of friction** (angle of repose).
 
-## ⚡ Facts
-- Static > kinetic > rolling friction. Friction doesn't depend on contact area.
+## ⚡ Laws of solid friction
+- Friction **opposes motion**; it depends on the **nature of the surfaces** and the **normal reaction**; it is **independent of the area of contact** (and, for sliding, roughly of the speed).
+- **Static (limiting) friction > dynamic (sliding) friction > rolling friction.**
+
+## ⚡ Good and bad
+- **Useful:** walking, car tyres and brakes, belts and conveyor belts (made rough so goods don't slip), striking a match, writing, nails holding.
+- **A nuisance:** wear and heat in engine parts, lost efficiency in machines.
+- **Reduce it:** lubricants (oil, grease), ball bearings and rollers, smooth polished surfaces, streamlining, air cushions (hovercraft). **Increase it:** treads, sand on roads, rough surfaces.
+
+## ⚡ Viscosity and terminal velocity
+- **Viscosity** = friction inside a fluid. It **falls as the temperature rises** (honey runs when warm) and rises with pressure; it depends on the fluid's nature, not on the container.
+- **A ball falling through a liquid** feels its **weight** (down), **upthrust** and **viscous drag** (up). **Terminal velocity:** weight = upthrust + drag → **no acceleration, constant speed**.
 """
 
 S['Simple machines'] = """
@@ -583,20 +623,43 @@ S['Change of state'] = """
 """
 
 S['Solids'] = """
-## ⚡ Expansion
-- ΔL = αLΔθ. ⚡ 10 m steel, α = 1.2 × 10⁻⁵ /K, 50 K → **6 mm**.
-- β = 2α, γ = 3α.
-- **Gap needed in rails** = αLΔθ.
-- Bimetallic strip curves with the higher-α metal on the outside.
+## ⚡ One rule: β = 2α, γ = 3α
+- **Linear: ΔL = αLΔθ. Area: ΔA = 2αAΔθ. Volume: ΔV = 3αVΔθ.** ⚡ γ = 6.3 × 10⁻⁶ K⁻¹ → β = ⅔γ = **4.2 × 10⁻⁶ K⁻¹**.
+- ⚡ 10 cm cube (1000 cm³), α = 1.2 × 10⁻⁵, heated 50 K → ΔV = 3 × 1.2 × 10⁻⁵ × 1000 × 50 = **1.8 cm³**.
+- ⚡ 40 cm³, α = 2.0 × 10⁻⁵, from 30 °C to 90 °C → ΔV = 3 × 2 × 10⁻⁵ × 40 × 60 = **0.144 cm³**.
+- ⚡ 10⁻⁶ m³ from 273 K to 573 K, α = 1.2 × 10⁻⁵ → ΔV = **1.08 × 10⁻⁸ m³**.
+- ⚡ Glass bottle 2 × 10⁴ cm³, α = 9 × 10⁻⁶, heated 30 K → ΔV = **16.2 cm³**.
+- **A hole (bore) expands like the solid around it.** Cooling uses a negative Δθ (it shrinks).
+- **Same temperature rise, same length:** expansions are in the ratio of the α's. ⚡ α_P : α_Q = 2 : 3 → expansions **2 : 3**.
+- **Temperature for a given change:** Δθ = ΔL ÷ (αL). ⚡ A 1 cm³ ball grows 0.0018 cm³ → 3αθ = 0.0018.
+- **Finding α from data:** α = ΔL ÷ (L × Δθ) (units K⁻¹).
+
+## ⚡ Problems and remedies
+- **Gaps** in railway lines, **rollers** under bridges, expansion joints in roads, loops in pipes, **sagging overhead wires** (left slack in hot weather so they don't snap when they contract in the cold).
+- **Thick glass cracks** with hot water: glass is a **poor conductor**, so the inside expands before the outside (**unequal expansion**). Thin glass or Pyrex (low α) survives.
+- Concrete is reinforced with steel because both have **nearly the same α**; platinum is sealed into glass for the same reason.
+
+## ⚡ Useful expansion
+- **Bimetallic strip** (two metals with different α, e.g. brass and iron): it bends towards the metal that expands **less**. Used in **thermostats** (irons, ovens, refrigerators), fire alarms, flashing indicators, bimetallic thermometers.
+- Shrink-fitting (iron tyres on wheels), riveting, opening a tight lid with hot water.
+- A **simple pendulum** does **not** need expansion (a long pendulum clock actually loses time when it expands).
 """
 
 S['Expansion of liquids'] = """
-## ⚡ Real and apparent
-- γ_real = γ_apparent + γ_container.
-- Water: densest at **4 °C**; contracts from 0 to 4 °C; ice floats; ponds freeze from the top.
-- **Apparent expansion** is what you see in a flask: the liquid's real expansion minus the flask's.
-- Volume rise: ΔV = γVΔθ. ⚡ 1000 cm³ of a liquid, γ = 5 × 10⁻⁴ /K, 20 K → **10 cm³**.
-- Pipes burst in frost because water expands by about 9% on freezing.
+## ⚡ Real and apparent expansion
+- A liquid is always held in a vessel that expands too, so **real expansivity = apparent expansivity + cubic expansivity of the vessel** (γ_r = γ_a + γ_v, with γ_v = 3α of the vessel).
+- **Apparent expansivity = mass expelled ÷ (mass left × temperature rise)** (density-bottle method; volumes can be used in the same way).
+- ⚡ 50 cm³ bottle, 30 °C → 80 °C, 0.7 cm³ overflows → γ_a ≈ 0.7 ÷ (49.3 × 50) ≈ **2.8 × 10⁻⁴ K⁻¹**.
+- ⚡ Empty bottle 30 g, full 40 g (10 g of liquid); if m g overflows on heating through Δθ → γ_a = m ÷ ((10 − m) × Δθ).
+- **Glass vessel of mercury:** the apparent expansion of the mercury = its real expansion − the expansion of the glass.
+
+## ⚡ Water's odd behaviour (anomalous expansion)
+- From **0 °C to 4 °C water contracts** as it warms; above 4 °C it expands. So **water has its smallest volume and greatest density at 4 °C**.
+- Heated from 0 °C to 30 °C, its density **first rises (up to 4 °C), then falls**.
+- **Ponds freeze from the top:** water at 4 °C (densest) sinks to the bottom, so fish survive under the ice. Water **expands on freezing**, which bursts pipes and breaks rocks.
+- Pure water freezes at **0 °C** at normal pressure.
+- **Water is a poor thermometric liquid:** it wets the glass, is colourless, expands unevenly (anomalously) and has a small range (0–100 °C).
+- **Floating wood:** as the water warms above 4 °C it gets less dense, so the wood **sinks a little deeper**.
 """
 
 S['Gas laws'] = """
@@ -634,13 +697,23 @@ S['Gas laws'] = """
 """
 
 S['Vapours'] = """
-## ⚡ Saturated vapour pressure
-- Depends only on temperature — **not** on volume (no Boyle's law).
-- Boiling when s.v.p. = external pressure.
+## ⚡ Saturated vapour
+- A vapour is **saturated** when it is in **dynamic equilibrium** with its liquid: as many molecules leave the liquid as return, so the space holds the **most vapour it can** at that temperature.
+- **S.V.P. depends only on the temperature (and the nature of the liquid)**, not on the volume or the amount of liquid. It **rises with temperature**. A saturated vapour **does not obey Boyle's law**; an unsaturated one roughly does.
+- **Boiling point** = the temperature at which the **S.V.P. equals the external (atmospheric) pressure**. ⚡ Vapour pressure equal to atmospheric pressure → the liquid is at its **boiling point**.
 
 ## ⚡ Humidity
-- Relative humidity = s.v.p. at dew point ÷ s.v.p. at air temperature × 100%.
-- Wet-and-dry bulb: big difference → dry air; no difference → saturated (100%).
+- **Relative humidity = S.V.P. at the dew point ÷ S.V.P. at the air temperature × 100 %.**
+- ⚡ S.V.P. 13.5 mmHg at 33 °C (air) and 7.3 mmHg at 7 °C (dew point) → 7.3 ÷ 13.5 ≈ **54 %**.
+- Measured with a **hygrometer**: the **wet-and-dry-bulb hygrometer** (or a hair hygrometer, or a dew-point hygrometer). A manometer or barometer does not measure humidity.
+- **A big difference between the wet and dry bulbs = dry air (low humidity)**, because water evaporates fast from the wet bulb and cools it.
+- **Low humidity → fast evaporation:** a pool dries quickly and sweat evaporates fast. **High humidity → sweat evaporates slowly** (you feel sticky).
+- Factors that do **not** speed evaporation: high humidity, still air, cold.
+
+## ⚡ Dew, mist, clouds
+- **Dew point** = the temperature at which the water vapour in the air **just saturates** it and starts to condense.
+- **Dew:** droplets on grass in the early morning, when the ground cools below the dew point. **Frost** forms if the dew point is below 0 °C.
+- **Clouds** form when rising air **cools** (expands) below its dew point and the vapour **condenses** on dust. **Mist/fog:** the same near the ground. **Rain:** droplets grow and fall.
 """
 
 S['Molecular nature of matter'] = """
@@ -679,13 +752,27 @@ S['Kinetic theory'] = """
 """
 
 S['Heat transfer'] = """
-## ⚡ Which method?
-- Solids → conduction; liquids and gases → convection; vacuum → radiation only.
-- Dull black: best absorber and emitter. Shiny white/silver: best reflector.
+## ⚡ Which mode?
+- **Conduction:** through solids, by **vibrating molecules** (and **free electrons** in metals); the medium itself doesn't move. It is like a wave in that energy passes along without the particles travelling.
+- **Convection:** in fluids, by the **movement of the fluid** (warm, less dense fluid rises). Land and sea breezes, a car radiator's cooling air, the hot-water tank, the air above a fire.
+- **Radiation:** **no medium needed** (crosses a vacuum), as **infrared** electromagnetic waves. Sunlight; a person standing **away from** a fire is warmed mainly by **radiation**.
+- **A hot ball hanging in air** cools by **convection and radiation**. A sweating athlete loses heat by **evaporation**.
+- **A hot object inside a closed box:** the thermometer **above** it gets hottest (convection carries heat up); those at the sides and below get heat by radiation only.
 
-## ⚡ Vacuum flask in one line
-- Vacuum: stops conduction and convection. Silvering: stops radiation. Cork: stops convection and evaporation.
-- Sea breeze by day (land hotter); land breeze at night.
+## ⚡ Conduction facts
+- **Good conductors:** metals (copper, aluminium, silver) → pots and pans. **Poor (insulators):** wood, plastic, cork, wool, **air** (very low conductivity), water.
+- **Metal feels colder than wood at the same temperature** because the metal **conducts heat away from your hand faster**.
+- **Temperature gradient = Δθ ÷ length.** ⚡ A 0.2 m lagged rod with 416 K/m and one end at 233 °C → the other end is 233 − 83.2 ≈ **150 °C**.
+- **Rate: Q/t = kA(Δθ/l).** A ÷ the gradient: A = (Q/t) ÷ (k × gradient).
+
+## ⚡ Radiation facts
+- **Dull black surfaces are the best absorbers and best emitters**; shiny white or silvered surfaces are the worst (they reflect).
+- What changes radiation: the **temperature** of the surface, its **colour and texture**, and its **area**.
+- Leslie's cube shows this; a greenhouse traps the long-wave infrared.
+
+## ⚡ The vacuum flask
+- **Vacuum** between the double walls → stops **conduction and convection**. **Silvered** walls → cut **radiation**. **Cork stopper / airtight cover** → stops **convection** (and evaporation). Felt pads/cork support → cut conduction.
+- The heat that still escapes leaks mainly by **conduction through the stopper and the glass at the neck**.
 """
 
 S['Production and propagation'] = """
@@ -1000,11 +1087,24 @@ S['Optical instruments'] = """
 """
 
 S['Dispersion of light and colours'] = """
-## ⚡ Colours in one look
-- ROYGBIV: red deviates least (longest λ), violet most.
-- Light adds: R + G = yellow, R + B = magenta, G + B = cyan, R + G + B = white.
-- **Object colour under coloured light:** shows its colour only if that colour is in the light; otherwise black. ⚡ Red rose under blue light → **black**; white shirt under green light → green.
-- Filters pass their own colour; red filter + green filter → black.
+## ⚡ Dispersion
+- **White light is a mixture of colours: ROYGBIV** (red, orange, yellow, green, blue, indigo, violet). A prism separates them (dispersion).
+- **Why:** each colour travels at a **different speed in glass**, so each has a different refractive index. **Red** is fastest in glass (lowest n) → deviated **least**; **violet** slowest (highest n) → deviated **most**. Deviation increases **red → violet**.
+- **Red has the lowest frequency (longest wavelength); violet the highest frequency (shortest wavelength).**
+- **Pure spectrum (no overlapping colours):** source → narrow **slit** → **converging lens** → **prism at minimum deviation** → **converging lens** → screen. (A spectrometer does this.)
+- **Rainbow:** sunlight in raindrops is **refracted, dispersed and totally internally reflected**. Primary bow: **one** reflection inside each drop (red outside); secondary bow: **two** reflections (colours reversed, fainter).
+- **Chromatic aberration** (coloured fringes from a lens) is cured by an **achromatic doublet**: a convex crown-glass lens with a concave flint-glass lens.
+
+## ⚡ Adding coloured lights
+- **Primary colours of light: red, green, blue.** Red + green = **yellow**; red + blue = **magenta**; green + blue = **cyan**; all three = **white**.
+- **Complementary colours** add together to give **white**: yellow + blue, magenta + green, cyan + red.
+
+## ⚡ Colours of objects and filters
+- An object **reflects its own colour and absorbs the rest**. A green leaf reflects green and absorbs the other colours.
+- **Magenta (red + blue) absorbs green.** Yellow (red + green) absorbs blue. Cyan absorbs red.
+- **A filter lets through only its own colour(s).**
+- ⚡ A yellow card seen through blue glass → **black** (the card reflects red and green; the blue glass passes only blue).
+- ⚡ A red object in green light → **black**; a white object in red light → **red**; a blue object in white light seen through a blue filter → **blue**.
 """
 
 S['Electromagnetic spectrum'] = """
@@ -1184,13 +1284,29 @@ S['Electrical energy and power'] = """
 """
 
 S['Conduction of electricity through liquids'] = """
-## ⚡ Faraday's law
-- m = zIt. ⚡ z = 3.3 × 10⁻⁷ kg/C, 2 A for 1000 s → **0.66 g**.
-- **Two cells in series** (same charge): masses ∝ molar mass ÷ charge on ion. Copper (63.5, 2+) vs silver (108, 1+).
-- Moles of electrons = It ÷ 96 500.
+## ⚡ Electrolytes
+- **Electrolytes** (conduct, and are decomposed): solutions of acids, bases and salts (salt water, dilute H₂SO₄, CuSO₄ solution), molten salts. **Non-electrolytes:** distilled water, paraffin, alcohol, sugar solution, oil.
+- In a liquid the current is carried by **ions**; in a metal, by electrons. Positive ions go to the **cathode** (−), negative ions to the **anode** (+).
+- **Electrolysis** is studied with a **voltameter** (two electrodes in an electrolyte).
 
-## ⚡ Electroplating
-- Object = cathode; plating metal = anode; electrolyte contains the plating metal's ions.
+## ⚡ Faraday's first law: m = zIt = zQ
+- ⚡ z = 1.3 × 10⁻⁷ kg/C, Q = 2.0 × 10⁴ C → **2.6 × 10⁻³ kg**.
+- ⚡ Platinum, z = 5.0 × 10⁻⁷ kg/C: 1.0 kg at 100 A → t = 1 ÷ (5 × 10⁻⁷ × 100) = **2 × 10⁴ s**.
+- ⚡ Silver (z ≈ 1.12 × 10⁻⁶ kg/C), 0.8 A for 25 min (1200 C) → **≈ 1.34 g**.
+- ⚡ Copper (z ≈ 3.3 × 10⁻⁷ kg/C), 4 A for 2 h (28 800 C) → **≈ 9.5 g**.
+- **z from an experiment:** z = m ÷ (It). ⚡ Cathode 5.00 g → 5.01 g with 5 A for 50 s → z = 0.01 g ÷ 250 C = **4 × 10⁻⁵ g/C** (4 × 10⁻⁸ kg/C). ⚡ 1.8 g in 3 h at 2.5 A → z = 1.8 ÷ 27 000 ≈ **6.7 × 10⁻⁵ g/C**.
+- **Current from the mass (calibrating an ammeter):** I = m ÷ (zt); compare with the meter reading.
+- **Mass ∝ It:** ⚡ 2.0 g with 0.5 A for 3 h → double the current for the same time gives **4.0 g**.
+- A graph of mass against time at steady current is a **straight line through the origin**.
+
+## ⚡ Faraday's second law
+- **The same charge deposits masses in proportion to the chemical equivalents** (relative atomic mass ÷ valency). Ag: 108/1 = 108; Cu: 63.5/2 = 31.75.
+- ⚡ Silver and copper voltameters in series: 34.28 g of silver → copper = 34.28 × 31.75/108 ≈ **10.1 g**.
+- ⚡ 0.2 g of copper and 1.2 g of silver in series → their chemical equivalents are in the ratio 1 : 6.
+
+## ⚡ Uses
+- **Electroplating metal X with metal Y:** X is the **cathode**, Y is the **anode**, and the electrolyte is a **salt of Y**.
+- Also: refining copper, extracting aluminium and sodium, anodising, making chlorine and hydrogen.
 """
 
 S['Gases'] = """
@@ -1402,14 +1518,28 @@ S['Elementary modern physics'] = """
 """
 
 S['Introductory electronics'] = """
-## ⚡ Diodes and rectifiers
-- Conducts when forward-biased (p to +, arrow in the direction of current).
-- Half-wave: 1 diode; full-wave: 4 diodes (bridge) or 2 with a centre tap; capacitor smooths.
+## ⚡ Conductors, insulators, semiconductors
+- **Band theory** explains all three: conductors have overlapping bands (free electrons); insulators a **wide** energy gap; semiconductors a **narrow** gap.
+- **Metals** conduct by **free mobile electrons**. Insulators: rubber, glass, plastic, dry wood, mica. Graphite **does** conduct.
+- **Semiconductors** (silicon, germanium) carry current by **electrons and holes**. Their atoms are joined by **covalent bonds**.
+- **Heating a semiconductor lowers its resistance** (more electrons freed) — the opposite of a metal.
 
-## ⚡ Semiconductors
-- n-type: pentavalent dopant (P, As) → electrons. p-type: trivalent dopant (B, Ga, In) → holes.
-- Resistance of a semiconductor falls when heated (metals rise).
-- Transistor current gain β = Ic/Ib; Ie = Ib + Ic.
+## ⚡ Doping
+- **Doping** = adding a tiny controlled amount of impurity → conductivity **rises**.
+- **n-type:** a **pentavalent** impurity (5 outer electrons: **phosphorus, arsenic, antimony**) → extra electrons; electrons are the majority carriers.
+- **p-type:** a **trivalent** impurity (3 outer electrons: **boron, aluminium, gallium, indium**) → holes are the majority carriers.
+- ⚡ Silicon + aluminium → **p-type**; germanium + arsenic → **n-type**.
+
+## ⚡ The p–n junction diode
+- **Forward bias** (p to +, n to −): the depletion layer **narrows** and a large current flows. **Reverse bias:** the depletion layer **widens**; only a tiny current of **minority carriers** flows.
+- A diode lets current flow **one way only** → used as a **rectifier** (a.c. to d.c.). Half-wave: one diode; full-wave: two diodes or a bridge of four.
+- **Ripple** is the left-over variation in rectified d.c.; a **smoothing capacitor** reduces it.
+- **Zener diode:** used in reverse bias to keep a **steady (regulated) voltage**.
+- **LED** gives light; **photodiode/LDR** respond to light; **thermistor** responds to heat.
+
+## ⚡ The transistor
+- Three parts: **emitter, base, collector**; n-p-n or p-n-p (the arrow on the emitter points **out** for n-p-n).
+- It works mainly as an **amplifier** or a **switch**. With **zero base current** it is **cut off** (switched off). A small base current controls a large collector current (current gain β = I_C/I_B).
 """
 
 S['Fibre optics and lasers'] = """

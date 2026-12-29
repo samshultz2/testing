@@ -483,6 +483,9 @@ N['Solids'] = r"""
 - Steel rail 20 m, α = 1.2 × 10⁻⁵, +25 °C → **6 mm** gap needed.
 - Copper 2 m grows 3.4 mm over 100 °C → α = **1.7 × 10⁻⁵ K⁻¹**.
 - Measure the tiny expansion with a **micrometer** (steam-jacketed rod).
+- **Formula:** α = ΔL/(LΔθ), in K⁻¹. A steel bridge 600 m long with α ≈ 1.2 × 10⁻⁵ grows 600 × 1.2 × 10⁻⁵ × Δθ metres.
+- ⚡ 2 m brass rod, α = 1.9 × 10⁻⁵, 100 K rise → **3.8 mm**.
+- **Watch out:** a rise in °C equals the same rise in K.
 
 === Step: Area and volume expansion ===
 ## 1-2-3 🧠 "Line 1, Area 2, Volume 3"
@@ -497,6 +500,8 @@ N['Solids'] = r"""
 - **Sagging cables** in hot weather; **loops** in steam pipes; pitch-filled gaps in concrete roads.
 - **Thick glass cracks** with hot water → use **Pyrex**.
 - Pendulums change with temperature → use **invar**.
+- **Key points:** leave gaps in rails and roads, rollers on bridges, slack in overhead wires; use metals with matching α in concrete and in glass seals.
+- **Watch out:** overhead wires sag more in **hot** weather (they have expanded).
 
 === Step: Useful expansion ===
 ## Uses 🧠 "Hot rivets grip, Bimetal strips switch"
@@ -510,6 +515,17 @@ N['Solids'] = r"""
 - Area and volume expansivities (β = 2α, γ = 3α).
 - Problems and remedies.
 - Applications, especially the bimetallic strip.
+
+## Quick revision: memory hooks
+- 🧠 **"1-2-3":** linear α, area 2α, volume 3α.
+- 🧠 **"ΔL = α L Δθ" — "a Little Delta."**
+- 🧠 **"The hole grows with the plate."**
+- 🧠 **"Bimetallic bends to the Brass outside":** the metal that expands more ends up on the outside of the curve.
+- 🧠 **"Thick glass cracks, thin glass lasts."**
+- 🧠 **"Gaps, rollers, slack wires"** allow for expansion.
+
+## Quick revision: relationships
+- **ΔL = αLΔθ; ΔA = βAΔθ (β = 2α); ΔV = γVΔθ (γ = 3α).**
 """
 
 N['Expansion of liquids'] = r"""
@@ -599,6 +615,12 @@ N['Expansion of liquids'] = r"""
 - Expansion of liquids: real and apparent.
 - γᵣ = γₐ + 3α; density bottle method.
 - Anomalous expansion of water and its consequences.
+
+## Quick revision: memory hooks
+- 🧠 **"Real = Apparent + Vessel."**
+- 🧠 **"Expelled over Left times rise"** for the apparent expansivity.
+- 🧠 **"Four is the Floor":** water's volume is least (density most) at 4 °C.
+- 🧠 **"Ice floats, ponds freeze from the top, fish live below."**
 """
 
 N['Gas laws'] = r"""
