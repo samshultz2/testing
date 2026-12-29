@@ -29,6 +29,7 @@
 .as-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin-bottom:1rem}
 .as-card{background:var(--bg-card);border:1px solid var(--border-color);border-radius:18px;padding:.9rem 1.1rem}
 .as-card h2{font-size:.98rem;margin:0 0 .6rem;display:flex;justify-content:space-between;gap:.5rem;align-items:baseline}
+.as-lines{display:block;margin-top:.15rem;color:var(--text-muted);font-size:.78rem;line-height:1.45}
 .as-card h2 small{font-weight:500;font-size:.78rem;color:var(--text-muted)}
 .as-sub{display:grid;grid-template-columns:minmax(0,1fr) 54px 92px 74px;gap:.5rem;align-items:center;padding:.5rem 0;border-top:1px solid var(--border-color);font-size:.86rem}
 .as-sub:first-of-type{border-top:0}
@@ -166,6 +167,18 @@
     </section>
   </div>
 
+  {% if studied_n %}
+  <section class="as-card" style="margin-bottom:1rem" aria-label="Topics still being struggled with">
+    <h2>Studied topics {{ st.first_name or 'they' }} still struggle{{ 's' if st.first_name }} with
+      <small>{{ weak|length }} of {{ studied_n }} studied topic{{ 's' if studied_n != 1 }} below 60% right</small></h2>
+    {% for r in weak %}
+    <div class="as-kv"><span>{{ r.topic }} <small class="muted">{{ r.subject }} · {{ r.tried }} answer{{ 's' if r.tried != 1 }} · last studied {{ r.last }}{% if r.status == 'due' %} · due for revision{% endif %}</small></span><b>{{ r.accuracy }}%</b></div>
+    {% else %}
+    <p class="muted" style="margin:0;font-size:.85rem">None: every studied topic is at 60% right or better.</p>
+    {% endfor %}
+  </section>
+  {% endif %}
+
   <div class="as-filter">
     <h2 class="rs-h" style="margin:0;font-size:1rem">What {{ st.first_name or 'they' }} did</h2>
     <span class="as-range" role="tablist" aria-label="Period">
@@ -179,7 +192,7 @@
     <div class="as-ev {{ e.kind }}">
       <time datetime="{{ e.at.isoformat() }}">{{ e.at.strftime('%H:%M') }}</time>
       <span class="ic" aria-hidden="true"><i class="fas {{ e.icon }}"></i></span>
-      <span><b>{{ e.title }}</b>{% if e.detail or e.ip %}<small>{{ e.detail }}{% if e.ip %}{{ ' · ' if e.detail }}IP {{ e.ip }}{% endif %}</small>{% endif %}</span>
+      <span><b>{{ e.title }}</b>{% if e.detail or e.ip %}<small>{{ e.detail }}{% if e.ip %}{{ ' · ' if e.detail }}IP {{ e.ip }}{% endif %}</small>{% endif %}{% if e.lines %}<small class="as-lines">{% for l in e.lines %}{{ l }}{{ '<br>'|safe if not loop.last }}{% endfor %}</small>{% endif %}</span>
     </div>
     {% endfor %}
     {% else %}

@@ -616,6 +616,22 @@ class StudyDaily(db.Model):
     __table_args__ = (db.UniqueConstraint('student_id', 'day', name='unique_study_daily'),)
 
 
+class StudyCardReview(db.Model):
+    """One flashcard answer (utils/study_coach.grade): knew it or not, so the
+    student activity page can say "flashcards: knew 12 of 20 (60%)". The card
+    itself keeps only its latest box."""
+    __tablename__ = 'study_card_reviews'
+    __table_args__ = (db.Index('ix_study_card_reviews_student_at', 'student_id', 'created_at'),)
+
+    id = db.Column(db.Integer, primary_key=True)
+    student_id = db.Column(db.Integer, db.ForeignKey('students.id', ondelete='CASCADE'), nullable=False)
+    card_id = db.Column(db.Integer)
+    subject_id = db.Column(db.Integer)
+    topic = db.Column(db.String(150))
+    knew = db.Column(db.Boolean, default=False)
+    created_at = db.Column(db.DateTime, default=datetime.now)
+
+
 class StudyWeekly(db.Model):
     """A student's weekend review for one week (utils/study_review.py): the
     questions chosen on first open (fixed for the week) and, once finished,

@@ -405,6 +405,26 @@ def deck_counts(student, today=None):
             'total': base.count(), 'mastered': base.filter(StudyCard.box >= MASTERED_BOX).count()}
 
 
+_REVIEW_READY = set()
+
+
+def _log_review(card, knew):
+    """Keep one row per flashcard answer (the student activity page shows how a
+    session went). Never stops the grading: a school whose database can't take
+    the row just loses the history."""
+    from models import db, StudyCardReview
+    try:
+        key = str(db.engine.url)
+        if key not in _REVIEW_READY:
+            StudyCardReview.__table__.create(bind=db.engine, checkfirst=True)
+            _REVIEW_READY.add(key)
+        db.session.add(StudyCardReview(student_id=card.student_id, card_id=card.id, subject_id=card.subject_id,
+                                       topic=(card.topic or '')[:150] or None, knew=bool(knew),
+                                       created_at=card.last_at))
+    except Exception:
+        pass
+
+
 def grade(card, knew, today=None):
     """Leitner step: knew it → next box (back in 1, 3, 7, 14 days; then
     mastered); didn't → box 1, back tomorrow."""
@@ -412,6 +432,7 @@ def grade(card, knew, today=None):
     today = today or _today()
     card.reps = (card.reps or 0) + 1
     card.last_at = local_now()
+    _log_review(card, knew)
     if knew:
         card.box = min((card.box or 0) + 1, MASTERED_BOX)
         card.due = None if card.box >= MASTERED_BOX else today + timedelta(days=LEITNER[card.box - 1])

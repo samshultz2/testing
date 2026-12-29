@@ -175,35 +175,8 @@ def timeline(student, days=30, now=None):
         if a.submitted_at:
             ev.append({'at': a.submitted_at, 'kind': 'mock', 'icon': 'fa-flag-checkered', 'title': 'Submitted ' + name,
                        'detail': 'Score %s / 400' % (a.total_score if a.total_score is not None else '—')})
-    # study answers grouped into sessions
-    names = {s.id: s.name for s in Subject.query.all()}
-    rows = (db.session.query(StudyAnswer.created_at, StudyAnswer.subject_id, StudyAnswer.mode, StudyAnswer.is_correct,
-                             StudyAnswer.seconds)
-            .filter(StudyAnswer.student_id == student.id, StudyAnswer.created_at >= since)
-            .order_by(StudyAnswer.created_at).all())
-    cur = None
-    sessions = []
-    for at, sid, mode, ok, secs in rows:
-        key = (sid, mode)
-        if cur and cur['key'] == key and (at - cur['end']).total_seconds() <= STUDY_GAP_MINUTES * 60:
-            cur['n'] += 1
-            cur['ok'] += 1 if ok else 0
-            cur['end'] = at
-            if secs:
-                cur['secs'].append(secs)
-        else:
-            cur = {'key': key, 'start': at, 'end': at, 'n': 1, 'ok': 1 if ok else 0, 'secs': [secs] if secs else []}
-            sessions.append(cur)
-    for s in sessions:
-        sid, mode = s['key']
-        mins = max(1, round((s['end'] - s['start']).total_seconds() / 60))
-        bits = ['%d question%s' % (s['n'], '' if s['n'] == 1 else 's'), '%d right' % s['ok']]
-        if s['secs']:
-            bits.append('about %ds each' % round(sum(s['secs']) / len(s['secs'])))
-        bits.append('%d min' % mins)
-        ev.append({'at': s['end'], 'kind': 'study', 'icon': 'fa-book-open-reader',
-                   'title': 'Studied %s (%s)' % (names.get(sid, 'a subject'), _MODE_LABEL.get(mode or '', mode or 'practice')),
-                   'detail': ' · '.join(bits)})
+    names = {sid: n for sid, n in db.session.query(Subject.id, Subject.name).all()}
+    ev.extend(_study_events(student, since, names))
     for p in StudyPaper.query.filter(StudyPaper.student_id == student.id, StudyPaper.started_at >= since).all():
         if p.submitted_at:
             n = len([x for x in (p.subject_ids or '').split(',') if x])
@@ -215,20 +188,196 @@ def timeline(student, days=30, now=None):
     for d in StudyDaily.query.filter(StudyDaily.student_id == student.id, StudyDaily.completed_at.isnot(None),
                                      StudyDaily.completed_at >= since).all():
         ev.append({'at': d.completed_at, 'kind': 'study', 'icon': 'fa-calendar-day', 'title': 'Finished the Daily mix',
-                   'detail': '%s of %s right' % (d.correct or 0, d.total or 0)})
-    cards = {}
-    for (at,) in (db.session.query(StudyCard.last_at).filter(StudyCard.student_id == student.id,
-                                                              StudyCard.last_at >= since).all()):
-        day = at.date()
-        c = cards.setdefault(day, [0, at])
-        c[0] += 1
-        c[1] = max(c[1], at)
-    for day, (n, last) in cards.items():
-        ev.append({'at': last, 'kind': 'study', 'icon': 'fa-layer-group', 'title': 'Flashcards',
-                   'detail': '%d card%s reviewed' % (n, '' if n == 1 else 's')})
+                   'detail': _score(d.correct or 0, d.total or 0)})
+    ev.extend(_card_events(student, since, names))
     ev = [e for e in ev if e['at']]
     ev.sort(key=lambda e: e['at'], reverse=True)
     return ev[:300]
+
+
+def _score(right, asked):
+    """'20 of 40 right (50%)'."""
+    if not asked:
+        return 'no answers'
+    return '%d of %d right (%d%%)' % (right, asked, round(100 * right / asked))
+
+
+def _topic_lines(per, limit=6, subject=None):
+    """['Motion: 8 of 10 (80%)', ...] weakest first, from {topic: [right, asked]}."""
+    rows = sorted(per.items(), key=lambda kv: (kv[1][0] / kv[1][1] if kv[1][1] else 0, -kv[1][1], kv[0].lower()))
+    out = ['%s%s: %s' % (t, (' (%s)' % subject) if subject else '', _score(r, n).replace(' right', ''))
+           for t, (r, n) in rows[:limit]]
+    if len(rows) > limit:
+        out.append('and %d more topic%s' % (len(rows) - limit, '' if len(rows) - limit == 1 else 's'))
+    return out
+
+
+def _study_events(student, since, names):
+    """Study answers grouped into sessions (one subject and mode, answers no
+    more than STUDY_GAP_MINUTES apart), each with its topics and score, plus
+    one "revised topics that were due" entry for each day the student revised
+    topics on or after their revision date. One query for the window's answers
+    (topics labelled as the student sees them) and the study area's own
+    revision walk (read once per request)."""
+    from sqlalchemy import func
+    from models import db, StudyAnswer, MockJAMBQuestion as Q
+    from utils.coded_topics import label_maps, NOT_CODED
+    from utils import english_revision as er
+    rows = (db.session.query(StudyAnswer.created_at, StudyAnswer.subject_id, StudyAnswer.mode, StudyAnswer.is_correct,
+                             StudyAnswer.seconds, StudyAnswer.question_id, Q.syllabus_item_code, Q.topic, Q.subtopic,
+                             Q.section, func.substr(Q.question_text, 1, 400))
+            .outerjoin(Q, Q.id == StudyAnswer.question_id)
+            .filter(StudyAnswer.student_id == student.id, StudyAnswer.created_at >= since)
+            .order_by(StudyAnswer.created_at).limit(8000).all())
+    maps, coded = label_maps({r[1] for r in rows if r[1]})
+    labels, cur, sessions, last_at = {}, None, [], {}
+    for at, sid, mode, ok, secs, qid, code, topic, sub, sec, text in rows:
+        if qid not in labels:
+            try:
+                t = (er.label(sid, code, topic, sub, sec, text or '', maps, coded) or '').strip()
+            except Exception:
+                t = (topic or '').strip()
+            labels[qid] = '' if t == NOT_CODED else t
+        t = labels[qid] or 'Other questions'
+        key = (sid, mode)
+        if cur and cur['key'] == key and (at - cur['end']).total_seconds() <= STUDY_GAP_MINUTES * 60:
+            cur['end'] = at
+        else:
+            cur = {'key': key, 'start': at, 'end': at, 'ok': 0, 'n': 0, 'secs': [], 'topics': {}}
+            sessions.append(cur)
+        cur['n'] += 1
+        cur['ok'] += 1 if ok else 0
+        if secs:
+            cur['secs'].append(secs)
+        tp = cur['topics'].setdefault(t, [0, 0])
+        tp[0] += 1 if ok else 0
+        tp[1] += 1
+        d = at.date()
+        last_at[d] = max(last_at.get(d, at), at)
+    ev = []
+    for s in sessions:
+        sid, mode = s['key']
+        topics = [t for t, _ in sorted(s['topics'].items(), key=lambda kv: -kv[1][1])]
+        shown = ', '.join(topics[:2]) + (' and %d more' % (len(topics) - 2) if len(topics) > 2 else '')
+        bits = [_score(s['ok'], s['n'])]
+        if s['secs']:
+            bits.append('about %ds a question' % round(sum(s['secs']) / len(s['secs'])))
+        bits.append('%d min' % max(1, round((s['end'] - s['start']).total_seconds() / 60)))
+        ev.append({'at': s['end'], 'kind': 'study', 'icon': 'fa-book-open-reader',
+                   'title': 'Practised %s: %s (%s)' % (names.get(sid, 'a subject'), shown,
+                                                      _MODE_LABEL.get(mode or '', mode or 'practice')),
+                   'detail': ' · '.join(bits),
+                   'lines': _topic_lines(s['topics']) if len(s['topics']) > 1 else []})
+    ev.extend(_revision_events(student, since, last_at))
+    return ev
+
+
+def _revision_events(student, since, last_at):
+    """Days the student answered questions on topics that were due for
+    revision (the study area's own rule: on or after the topic's date)."""
+    from datetime import datetime, time
+    from utils import study_review as sr, study
+    try:
+        subs = {r['id']: r['name'] for r in sr._subject_rows(student)}
+        tries = sr._tries(student, subs.keys())
+        done = sr._studied(tries)
+        exam = study.exam_date()
+    except Exception:
+        from models import db
+        db.session.rollback()
+        return []
+    per = {}
+    for sid, t, _qid, ok, d, _mode in tries:
+        if (sid, t) in done:
+            a = per.setdefault((sid, t), {}).setdefault(d, [0, 0])
+            a[0] += 1 if ok else 0
+            a[1] += 1
+    first = since.date()
+    by_day = {}
+    for (sid, t), days in per.items():
+        level, last = 0, None              # the same walk as study_review._level_walk, one pass
+        for d, (r, n) in sorted(days.items()):
+            if last is not None:
+                if d >= sr._due_date(level, last, exam if exam and exam >= d else None) and d >= first:
+                    by_day.setdefault(d, {})['%s (%s)' % (t, subs[sid])] = [r, n]
+                pct = round(100 * r / n) if n else 0
+                if pct < sr.BAD:
+                    level = 0
+                elif pct < sr.GOOD:
+                    level = max(0, level - 1)
+                elif d >= last + timedelta(days=sr.GAPS[level]):
+                    level = min(level + 1, len(sr.GAPS) - 1)
+            last = d
+    ev = []
+    for d, topics in by_day.items():
+        right = sum(r for r, _n in topics.values())
+        asked = sum(n for _r, n in topics.values())
+        ev.append({'at': last_at.get(d) or datetime.combine(d, time(12, 0)), 'kind': 'study', 'icon': 'fa-rotate',
+                   'title': 'Due for revision: revised %d topic%s' % (len(topics), '' if len(topics) == 1 else 's'),
+                   'detail': _score(right, asked), 'lines': _topic_lines(topics, limit=8)})
+    return ev
+
+
+def _card_events(student, since, names):
+    """Flashcard sessions with how many cards the student knew (from the
+    review log), by topic; days before the log existed show cards reviewed."""
+    from models import db, StudyCard, StudyCardReview
+    try:
+        rows = (db.session.query(StudyCardReview.created_at, StudyCardReview.knew, StudyCardReview.topic,
+                                 StudyCardReview.subject_id)
+                .filter(StudyCardReview.student_id == student.id, StudyCardReview.created_at >= since)
+                .order_by(StudyCardReview.created_at).all())
+    except Exception:
+        db.session.rollback()
+        rows = []
+    ev, cur, logged = [], None, set()
+    for at, knew, topic, sid in rows:
+        if not at:
+            continue
+        logged.add(at.date())
+        if not (cur and (at - cur['end']).total_seconds() <= STUDY_GAP_MINUTES * 60):
+            cur = {'start': at, 'end': at, 'ok': 0, 'n': 0, 'topics': {}, 'subs': set()}
+            ev.append(cur)
+        cur['end'] = at
+        cur['n'] += 1
+        cur['ok'] += 1 if knew else 0
+        cur['subs'].add(names.get(sid, ''))
+        tp = cur['topics'].setdefault(topic or 'Other cards', [0, 0])
+        tp[0] += 1 if knew else 0
+        tp[1] += 1
+    out = [{'at': c['end'], 'kind': 'study', 'icon': 'fa-layer-group',
+            'title': 'Flashcards%s' % ((': ' + ', '.join(sorted(x for x in c['subs'] if x))) if any(c['subs']) else ''),
+            'detail': 'knew %d of %d (%d%%) · %d min' % (c['ok'], c['n'], round(100 * c['ok'] / c['n']),
+                                                        max(1, round((c['end'] - c['start']).total_seconds() / 60))),
+            'lines': _topic_lines(c['topics']) if len(c['topics']) > 1 else []} for c in ev]
+    cards = {}
+    for (at,) in (db.session.query(StudyCard.last_at).filter(StudyCard.student_id == student.id,
+                                                              StudyCard.last_at >= since).all()):
+        if at.date() in logged:
+            continue
+        c = cards.setdefault(at.date(), [0, at])
+        c[0] += 1
+        c[1] = max(c[1], at)
+    for day, (n, last) in cards.items():
+        out.append({'at': last, 'kind': 'study', 'icon': 'fa-layer-group', 'title': 'Flashcards',
+                    'detail': '%d card%s reviewed' % (n, '' if n == 1 else 's')})
+    return out
+
+
+def struggling(student, limit=15):
+    """Topics the student has studied on purpose but still gets wrong: overall
+    accuracy below the study area's "remembered" mark (60%), weakest first.
+    {subject, topic, accuracy, tried, last_pct, last, status}."""
+    from utils import study_review as sr
+    try:
+        rows = sr.schedule(student)
+    except Exception:
+        from models import db
+        db.session.rollback()
+        return [], 0
+    weak = [r for r in rows if r['accuracy'] is not None and r['accuracy'] < sr.GOOD]
+    weak.sort(key=lambda r: (r['accuracy'], -r['tried'], r['subject'].lower(), r['topic'].lower()))
+    return weak[:limit], len(rows)
 
 
 # --------------------------------------------------------------------------

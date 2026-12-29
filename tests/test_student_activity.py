@@ -94,7 +94,44 @@ def test_staff_activity_page_with_names_and_timeline(app, kid, auth_client):
     x = auth_client.get('/cbt/activity?show=all&format=xlsx')
     assert x.status_code == 200 and x.data[:2] == b'PK'
     d = auth_client.get('/cbt/activity/%d' % stid).get_data(as_text=True)
-    assert 'Online now' in d and 'Logged in' in d and 'Studied Chemistry' in d and '3 questions' in d
+    assert 'Online now' in d and 'Logged in' in d and 'Practised Chemistry' in d and 'Gases' in d
+    assert '3 of 3 right (100%)' in d
+
+
+def test_student_page_shows_topic_scores_revision_flashcards_and_struggling_topics(app, kid, auth_client):
+    """One student's page: each practice session with its topics and score,
+    a day spent revising topics that were due (and which), flashcards with how
+    many were known, and the studied topics still below 60% right."""
+    from models import StudyCard, StudyCardReview
+    from utils import study_coach as sc
+    c, sid, stid = kid
+    now = local_now().replace(microsecond=0)
+    with app.app_context():
+        qids = [q.id for q in MockJAMBQuestion.query.filter_by(subject_id=sid).order_by(MockJAMBQuestion.id)]
+        first, later = now - timedelta(days=10), now - timedelta(days=2)
+        for i, q in enumerate(qids[:5]):            # studied on purpose: 2 of 5 right
+            db.session.add(StudyAnswer(student_id=stid, question_id=q, subject_id=sid, selected='A', mode='practice',
+                                       is_correct=i < 2, created_at=first + timedelta(minutes=i)))
+        for i, q in enumerate(qids[:5]):            # came back after it was due: 1 of 5 right
+            db.session.add(StudyAnswer(student_id=stid, question_id=q, subject_id=sid, selected='A', mode='practice',
+                                       is_correct=i < 1, created_at=later + timedelta(minutes=i)))
+        card = StudyCard(student_id=stid, subject_id=sid, kind='q', source='mistake', question_id=qids[0],
+                         topic='Gases', box=0)
+        db.session.add(card); db.session.flush()
+        for knew in (True, True, False):
+            sc.grade(card, knew)
+        db.session.commit()
+    try:
+        d = auth_client.get('/cbt/activity/%d' % stid).get_data(as_text=True)
+        assert 'Practised Chemistry' in d and '2 of 5 right (40%)' in d and '1 of 5 right (20%)' in d
+        assert 'Due for revision: revised 1 topic' in d and 'Gases (Chemistry' in d
+        assert 'Flashcards' in d and 'knew 2 of 3 (67%)' in d
+        assert 'still struggle' in d and '30%' in d
+    finally:
+        with app.app_context():
+            StudyCardReview.query.filter_by(student_id=stid).delete()
+            StudyCard.query.filter_by(student_id=stid).delete()
+            db.session.commit()
 
 
 def test_repeated_questions_grouped_for_students(app, kid, auth_client):

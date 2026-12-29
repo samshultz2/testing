@@ -1833,10 +1833,11 @@ def student_activity_detail(student_id):
     spent = sa.time_spent(st.id, days=days)
     hours = sa.busy_hours([st.id], days=days)
     failed = sa.failed_logins([st.id], days).get(st.id, 0)
+    weak, studied_n = sa.struggling(st)
     idle = bool(online and pres.last_seen < now - timedelta(minutes=sa.IDLE_MINUTES))
     return render_template('cbt/activity_student.html', st=st, where=where, pres=pres, online=online, idle=idle,
                            last_login=logins, groups=groups, days=days, n_logins=n_logins, n_answers=n_answers,
-                           days_active=days_active, ago=sa.ago, today=now.date(), perf=perf, spent=spent,
+                           days_active=days_active, ago=sa.ago, today=now.date(), perf=perf, spent=spent, weak=weak, studied_n=studied_n,
                            hours=hours, devices=sdev.for_student(st.id), failed=failed,
                            sessions=[{'kind': t.kind, 'device': t.device, 'created_at': t.created_at, 'last_used_at': t.last_used_at}
                                      for t in __import__('utils.student_remember', fromlist=['x']).signed_in(st.id)],
