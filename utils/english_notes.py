@@ -13,7 +13,7 @@ from __future__ import annotations
 
 import re
 
-VERSION = '13'
+VERSION = '14'
 SETTING = 'english_notes_installed'
 
 # note title -> the English sections whose questions it covers
@@ -153,6 +153,10 @@ for _t, _fp in (
         ('Sentence Interpretation', '423019fbc5b9a6010dd716e63d7369757ff40c57'),
         ('Synonyms', '47dba2a007c0025be79e23f2671298e10f39305a'),
         ('Antonyms', '4482a64b755df0a498ce1260c9ebeb270d6afd9a'),):
+    OLD_BODIES[_t] = OLD_BODIES.get(_t, ()) + (_fp,)
+# version 13: before the word stress quick method and all its past questions
+for _t, _fp in (
+        ('Word Stress', '3dd91f02a6789623df541daeab9e1499e0403aac'),):
     OLD_BODIES[_t] = OLD_BODIES.get(_t, ()) + (_fp,)
 
 
@@ -1613,6 +1617,7 @@ from utils import english_explain as _ex  # noqa: E402
 _f = FULL['Emphatic Stress']                 # the short version: Rule 1 (no CAPITAL word), Rule 2, Rule 3
 FULL['Emphatic Stress'] = _ex.EMPHATIC_FULL.strip() + '\n\n' + _f[_f.index('## Try these'):]
 EASY['Emphatic Stress'] = _ex.EMPHATIC_EASY
+FULL['Word Stress'] = FULL['Word Stress'].replace('\n## Strong and weak syllables', '\n' + _ex.WORD_STRESS_QUICK.strip() + '\n\n## Strong and weak syllables', 1)
 for _t, _md in _ex.EXTRA.items():        # every rule explained: before the practice (or the traps) section
     _at = next(h for h in ('\n## Try these', '\n## Traps') if h in FULL[_t])
     FULL[_t] = FULL[_t].replace(_at, '\n' + _md.strip() + '\n' + _at, 1)

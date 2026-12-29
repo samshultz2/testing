@@ -11,6 +11,7 @@ is cut short (a tidied text replaces the old one whole).
     python scripts/export_bank_questions.py --subject "physics, chemistry"
     python scripts/export_bank_questions.py --all --skip "maths, physics, chemistry"
     python scripts/export_bank_questions.py --subject biology --part 2      # big subjects come in parts
+    python scripts/export_bank_questions.py --subject english --exam "WAEC, JAMB" --objective
 
 The file is written to static/bq-<random>.json.gz so it can be downloaded
 from the site; delete it once it has been downloaded.
@@ -41,9 +42,11 @@ def _row(q, subject):
             'passage': ({'title': p.title or '', 'body': p.body or ''} if p is not None else None)}
 
 
-def export(subject, part=1, size=PART_SIZE, skip=None):
+def export(subject, part=1, size=PART_SIZE, skip=None, exams=None, objective=False):
     """(rows of this part, how many there are in all). ``subject``: one name,
-    several separated by commas, or None for every subject."""
+    several separated by commas, or None for every subject. ``exams``: exam
+    bodies to keep (e.g. ['WAEC', 'JAMB'], any case); ``objective``: leave out
+    theory questions."""
     from models import Subject, MockJAMBQuestion as Q
     from scripts.export_unexplained_questions import _named
     found = Subject.query.all() if subject is None else _named(subject)
@@ -51,7 +54,17 @@ def export(subject, part=1, size=PART_SIZE, skip=None):
         out = {s.id for s in _named(skip)}
         found = [s for s in found if s.id not in out]
     subs = {s.id: s.name for s in found}
-    q = Q.query.filter(Q.subject_id.in_(list(subs) or [-1]), Q.mock_exam_id.is_(None)).order_by(Q.subject_id, Q.id)
+    q = Q.query.filter(Q.subject_id.in_(list(subs) or [-1]), Q.mock_exam_id.is_(None))
+    if exams:
+        from sqlalchemy import func
+        want = {e.strip().upper() for e in exams if e.strip()}
+        if want & {'WAEC', 'JAMB'}:
+            want.add('BOTH')                       # questions set for both exams
+        q = q.filter(func.upper(func.trim(Q.exam_body)).in_(sorted(want)))
+    if objective:
+        from sqlalchemy import or_
+        q = q.filter(or_(Q.question_type.is_(None), Q.question_type == '', Q.question_type == 'objective'))
+    q = q.order_by(Q.subject_id, Q.id)
     rows = [_row(x, subs[x.subject_id]) for x in q.offset((part - 1) * size).limit(size).all()]
     return rows, q.count()
 
@@ -64,6 +77,8 @@ def main(argv=None):
     ap.add_argument('--skip', nargs='+', help='Subjects to leave out, e.g. --skip "maths, physics".')
     ap.add_argument('--part', type=int, default=1, help='Which part to export (1, 2, 3...).')
     ap.add_argument('--size', type=int, default=PART_SIZE, help='Questions per part (default %d).' % PART_SIZE)
+    ap.add_argument('--exam', nargs='+', help='Only these exam bodies, e.g. --exam "WAEC, JAMB".')
+    ap.add_argument('--objective', action='store_true', help='Only objective (multiple-choice) questions.')
     ap.add_argument('--out', help='File to write (default: static/bq-<random>.json.gz).')
     args = ap.parse_args(argv)
     if not args.subject and not args.all:
@@ -84,7 +99,9 @@ def main(argv=None):
         subject = None if args.all else ' '.join(args.subject)
         size = max(1, args.size)
         data, total = export(subject, part=max(1, args.part), size=size,
-                             skip=' '.join(args.skip) if args.skip else None)
+                             skip=' '.join(args.skip) if args.skip else None,
+                             exams=' '.join(args.exam).replace(',', ' ').split() if args.exam else None,
+                             objective=args.objective)
     if not data:
         print('Nothing to export (part %d).' % args.part)
         return 0
@@ -95,6 +112,7 @@ def main(argv=None):
     each = ', '.join('%s %d' % kv for kv in sorted(Counter(r['subject'] for r in data).items()))
     print('%d questions (part %d of %d, %d in all) → %s' % (len(data), args.part, -(-total // size), total, os.path.abspath(out)))
     print('In this part: %s' % each)
+    print('By exam: %s' % ', '.join('%s %d' % kv for kv in sorted(Counter(r['exam'] or '?' for r in data).items())))
     if not args.out:
         print('Download link: https://<your site>/static/%s  (delete the file afterwards)' % os.path.basename(out))
     return 0

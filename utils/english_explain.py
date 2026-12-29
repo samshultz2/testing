@@ -728,3 +728,19 @@ EMPHATIC_EASY = r"""
 - An option that changes **two** things.
 - An option with a word that **means the same** as the CAPITAL word.
 """
+
+
+# Word Stress: a short method first; every full rule is kept below it.
+WORD_STRESS_QUICK = r"""
+## The quick method (try this first)
+Almost every stress question asks for the **odd one out** or the word **stressed on the first syllable**. Four checks, in this order, answer nearly all of them. The full rules below explain each check and its exceptions.
+1. **Boxes:** clap each option and write **O** under the strong syllable and **o** under each weak one. The word with the odd boxes is the answer; for "stress on the first syllable", pick the one that starts with **O**.
+2. **Job (two-syllable words):** a **noun or adjective** stresses the **front** (TA-ble, RA-dar, PUR-pose, BA-sic); a **verb** stresses the **back** (re-LAX, re-GAIN, de-CLARE, ex-TRUDE). In past questions the odd one out is very often the only noun among verbs, or the only verb among nouns.
+3. **Ending:**
+   - -tion, -sion, -ic, -ial, -ian, -ious, -ity, -graphy, -logy **pull** the stress to the syllable just before them (ed-u-CA-tion, ec-o-NOM-ic);
+   - -ee, -eer, -ese, -ette, -ique, -oon, -ade **take** the stress (car-TOON, ca-REER, phy-SIQUE);
+   - -ate, -ise, -ize, -ify **count back three** (DEV-as-tate, AM-pli-fy);
+   - -age, -ment, -ness, -less, -ful, -er, -ing **never** take it (COUR-age, MO-tion-less).
+4. **Prefix:** a-, be-, con-, de-, dis-, en-, ex-, in-, re-, suc-, sup- are **weak in verbs and most other words**, so the stress goes after them (a-GO, suc-CESS, con-FUSE). Nouns that have a verb twin are the exception: CON-cept, EX-it, IN-crease.
+- 🧠 **Remember:** "**Boxes, Job, Ending, Prefix.**"
+"""

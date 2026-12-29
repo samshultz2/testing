@@ -88,6 +88,7 @@ SHORTCUTS = {}
 
 SHORTCUTS['Word Stress'] = r"""
 ## ⚡ Stress in seconds
+- **Boxes, Job, Ending, Prefix:** draw O/o boxes; two syllables → noun front, verb back; check the ending; weak prefixes are never stressed.
 - **Draw the boxes**: O = strong, o = weak. The word whose boxes differ is the "different pattern" answer.
 - Two syllables: **noun or adjective → Oo** (TAble, RAdar); **verb → oO** (reLAX, deCLARE).
 - Same spelling, two jobs: **REfuse** (noun) / **reFUSE** (verb); **PROject** / **proJECT**.

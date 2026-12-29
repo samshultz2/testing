@@ -605,3 +605,23 @@ def test_bundled_question_codes_are_in_their_syllabus():
         assert all(c in items for c in e.get('sec') or ()), e
         for fp in e['fp']:
             assert seen.setdefault(fp, e['code']) == e['code'], fp
+
+
+def test_bank_export_keeps_only_the_exams_and_objective_questions_asked_for(app):
+    from models import db, Subject, MockJAMBQuestion
+    from scripts.export_bank_questions import export
+    with app.app_context():
+        s = Subject(name='Englishx ' + uuid.uuid4().hex[:4], is_active=True)
+        db.session.add(s); db.session.commit()
+        for body, kind in (('WAEC', 'objective'), ('JAMB', None), ('Both', 'objective'), ('NECO', 'objective'),
+                           ('WAEC', 'theory'), ('jamb ', 'objective')):
+            db.session.add(MockJAMBQuestion(subject_id=s.id, question_text='EX %s %s' % (body, kind), option_a='a',
+                                            correct_option='A', exam_body=body, question_type=kind))
+        db.session.commit()
+        try:
+            rows, total = export(s.name, exams=['WAEC', 'JAMB'], objective=True)
+            assert sorted(r['q'] for r in rows) == ['EX Both objective', 'EX JAMB None', 'EX WAEC objective',
+                                                     'EX jamb  objective'] and total == 4
+            assert len(export(s.name)[0]) == 6                      # no filters: everything, as before
+        finally:
+            MockJAMBQuestion.query.filter_by(subject_id=s.id).delete(); db.session.delete(s); db.session.commit()

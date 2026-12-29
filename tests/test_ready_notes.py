@@ -1203,6 +1203,8 @@ def test_english_notes_have_strong_weak_syllables_past_questions_and_shortcuts()
         pq = en.NOTES[t].split('## Past questions, step by step', 1)[1]
         assert '**The options:**' in pq and '✓ **' in pq and '✗ **' in pq, t
         assert not re.search(r'\(([A-D])\)|option [A-D]\b', pq.split('## Try these')[0]), t
+    assert ws.count('\n- JAMB ') + ws.count('\n- WAEC ') >= 80 and 'Boxes, Job, Ending, Prefix' in ws
+    assert ws.index('## The quick method') < ws.index('## Strong and weak syllables') < ws.index('## Rule 1')
     emph = en.NOTES['Emphatic Stress']
     assert emph.count('\n- JAMB ') + emph.count('\n- WAEC ') >= 18 and 'Find, Flip, Fix' not in emph
     # every rule explained (what it means, then examples), and the words used to trick candidates
