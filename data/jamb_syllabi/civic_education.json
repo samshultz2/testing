@@ -1,0 +1,537 @@
+{
+  "subject": "Civic Education",
+  "code": "WAEC-CIVE",
+  "prefix": "CIVE",
+  "version": "WAEC",
+  "total": 50,
+  "blueprint": [
+    {
+      "section": "ethics",
+      "label": "National Ethics, Discipline, Rights and Obligations",
+      "count": 20
+    },
+    {
+      "section": "issues",
+      "label": "Emerging Issues in the Society",
+      "count": 15
+    },
+    {
+      "section": "government",
+      "label": "Governmental System and Processes",
+      "count": 15
+    }
+  ],
+  "sections": [
+    {
+      "code": "ETH",
+      "name": "National Ethics, Discipline, Rights and Obligations",
+      "blueprint_section": "ethics",
+      "topics": [
+        {
+          "code": "ETH.1",
+          "name": "Values",
+          "items": [
+            {
+              "code": "ETH.1.A",
+              "name": "Definition of values"
+            },
+            {
+              "code": "ETH.1.B",
+              "name": "Types of values"
+            },
+            {
+              "code": "ETH.1.C",
+              "name": "Importance of values to the society"
+            }
+          ]
+        },
+        {
+          "code": "ETH.2",
+          "name": "Citizenship and Nationalism",
+          "items": [
+            {
+              "code": "ETH.2.A",
+              "name": "Meaning of citizenship"
+            },
+            {
+              "code": "ETH.2.B",
+              "name": "Meaning of citizenship education"
+            },
+            {
+              "code": "ETH.2.C",
+              "name": "Goals of citizenship education"
+            },
+            {
+              "code": "ETH.2.D",
+              "name": "Duties and obligations of citizens"
+            },
+            {
+              "code": "ETH.2.E",
+              "name": "Meaning of nationalism"
+            },
+            {
+              "code": "ETH.2.F",
+              "name": "Ways of promoting national consciousness, integrity and unity in the society"
+            },
+            {
+              "code": "ETH.2.G",
+              "name": "The nationalistic roles of individuals and groups"
+            },
+            {
+              "code": "ETH.2.H",
+              "name": "Identification of local and world civic problems"
+            }
+          ]
+        },
+        {
+          "code": "ETH.3",
+          "name": "Human Rights",
+          "items": [
+            {
+              "code": "ETH.3.A",
+              "name": "Meaning of human rights"
+            },
+            {
+              "code": "ETH.3.B",
+              "name": "Categories of human rights"
+            },
+            {
+              "code": "ETH.3.C",
+              "name": "Characteristics of human rights"
+            },
+            {
+              "code": "ETH.3.D",
+              "name": "Meaning and historical background of the Universal Declaration of Human Rights (UDHR)"
+            },
+            {
+              "code": "ETH.3.E",
+              "name": "Meaning and identification of the seven core freedoms of the UDHR"
+            },
+            {
+              "code": "ETH.3.F",
+              "name": "Importance of the UDHR"
+            },
+            {
+              "code": "ETH.3.G",
+              "name": "Roles of individuals, groups and government in the UDHR"
+            },
+            {
+              "code": "ETH.3.H",
+              "name": "Limitations to the exercise of human rights"
+            }
+          ]
+        },
+        {
+          "code": "ETH.4",
+          "name": "Law and Order",
+          "items": [
+            {
+              "code": "ETH.4.A",
+              "name": "Definition of law and order"
+            },
+            {
+              "code": "ETH.4.B",
+              "name": "Features of law and order"
+            },
+            {
+              "code": "ETH.4.C",
+              "name": "Importance of law and order in the society"
+            },
+            {
+              "code": "ETH.4.D",
+              "name": "Meaning of constituted authority"
+            },
+            {
+              "code": "ETH.4.E",
+              "name": "Types of constituted authority"
+            },
+            {
+              "code": "ETH.4.F",
+              "name": "Importance and roles of constituted authority"
+            }
+          ]
+        },
+        {
+          "code": "ETH.5",
+          "name": "Responsible Parenthood",
+          "items": [
+            {
+              "code": "ETH.5.A",
+              "name": "Meaning of responsible parenthood"
+            },
+            {
+              "code": "ETH.5.B",
+              "name": "Roles of responsible parents"
+            },
+            {
+              "code": "ETH.5.C",
+              "name": "Importance of responsible parenthood in national development"
+            }
+          ]
+        },
+        {
+          "code": "ETH.6",
+          "name": "Traffic Regulations",
+          "items": [
+            {
+              "code": "ETH.6.A",
+              "name": "Meaning of traffic regulations"
+            },
+            {
+              "code": "ETH.6.B",
+              "name": "Traffic regulations and their importance in the society"
+            },
+            {
+              "code": "ETH.6.C",
+              "name": "Roles of the individual and government in maintaining traffic regulations"
+            }
+          ]
+        },
+        {
+          "code": "ETH.7",
+          "name": "Inter-Personal Relationships",
+          "items": [
+            {
+              "code": "ETH.7.A",
+              "name": "Meaning of inter-personal relationships"
+            },
+            {
+              "code": "ETH.7.B",
+              "name": "Types of inter-personal relationships"
+            },
+            {
+              "code": "ETH.7.C",
+              "name": "Skills that promote inter-personal relationships"
+            },
+            {
+              "code": "ETH.7.D",
+              "name": "Meaning of inter-communal relationships"
+            },
+            {
+              "code": "ETH.7.E",
+              "name": "Importance of inter-communal relationships"
+            },
+            {
+              "code": "ETH.7.F",
+              "name": "Meaning of inter-communal conflicts"
+            },
+            {
+              "code": "ETH.7.G",
+              "name": "Skills for resolving inter-communal conflicts"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "ISS",
+      "name": "Emerging Issues in the Society",
+      "blueprint_section": "issues",
+      "topics": [
+        {
+          "code": "ISS.1",
+          "name": "Cultism",
+          "items": [
+            {
+              "code": "ISS.1.A",
+              "name": "Meaning and origin of cultism"
+            },
+            {
+              "code": "ISS.1.B",
+              "name": "Different cult groups in Nigeria and their symbols"
+            },
+            {
+              "code": "ISS.1.C",
+              "name": "Reasons for cultism"
+            },
+            {
+              "code": "ISS.1.D",
+              "name": "Consequences of cultism"
+            },
+            {
+              "code": "ISS.1.E",
+              "name": "Ways of preventing cultism in the society"
+            }
+          ]
+        },
+        {
+          "code": "ISS.2",
+          "name": "Drugs and Drug Abuse",
+          "items": [
+            {
+              "code": "ISS.2.A",
+              "name": "Meaning of drug abuse"
+            },
+            {
+              "code": "ISS.2.B",
+              "name": "Drugs that can be abused"
+            },
+            {
+              "code": "ISS.2.C",
+              "name": "How drugs are abused"
+            },
+            {
+              "code": "ISS.2.D",
+              "name": "Symptoms of drug abuse"
+            },
+            {
+              "code": "ISS.2.E",
+              "name": "Behaviours of drug addicts"
+            },
+            {
+              "code": "ISS.2.F",
+              "name": "Ways of preventing drug abuse"
+            },
+            {
+              "code": "ISS.2.G",
+              "name": "Government agencies working to prevent drug abuse and trafficking, and their activities"
+            },
+            {
+              "code": "ISS.2.H",
+              "name": "Laws against drug abuse"
+            }
+          ]
+        },
+        {
+          "code": "ISS.3",
+          "name": "Human Trafficking",
+          "items": [
+            {
+              "code": "ISS.3.A",
+              "name": "Meaning of human trafficking"
+            },
+            {
+              "code": "ISS.3.B",
+              "name": "Causes of human trafficking"
+            },
+            {
+              "code": "ISS.3.C",
+              "name": "Effects and consequences of human trafficking"
+            },
+            {
+              "code": "ISS.3.D",
+              "name": "Efforts of government and individuals in stopping human trafficking"
+            }
+          ]
+        },
+        {
+          "code": "ISS.4",
+          "name": "HIV/AIDS",
+          "items": [
+            {
+              "code": "ISS.4.A",
+              "name": "Meaning of HIV/AIDS"
+            },
+            {
+              "code": "ISS.4.B",
+              "name": "Causes of HIV/AIDS"
+            },
+            {
+              "code": "ISS.4.C",
+              "name": "Symptoms and effects of HIV/AIDS"
+            },
+            {
+              "code": "ISS.4.D",
+              "name": "Prevention of HIV/AIDS"
+            },
+            {
+              "code": "ISS.4.E",
+              "name": "Stigmatisation of people living with HIV/AIDS"
+            }
+          ]
+        },
+        {
+          "code": "ISS.5",
+          "name": "Youth Empowerment",
+          "items": [
+            {
+              "code": "ISS.5.A",
+              "name": "Meaning of youth empowerment"
+            },
+            {
+              "code": "ISS.5.B",
+              "name": "Youth empowerment skills"
+            },
+            {
+              "code": "ISS.5.C",
+              "name": "Importance and benefits of youth empowerment skills"
+            },
+            {
+              "code": "ISS.5.D",
+              "name": "Efforts of government towards youth empowerment"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "GOV",
+      "name": "Governmental System and Processes",
+      "blueprint_section": "government",
+      "topics": [
+        {
+          "code": "GOV.1",
+          "name": "Structure and Functions of Government",
+          "items": [
+            {
+              "code": "GOV.1.A",
+              "name": "Meaning of government"
+            },
+            {
+              "code": "GOV.1.B",
+              "name": "Structure and tiers of government"
+            },
+            {
+              "code": "GOV.1.C",
+              "name": "Functions of government"
+            }
+          ]
+        },
+        {
+          "code": "GOV.2",
+          "name": "Democracy, Rule of Law and National Development",
+          "items": [
+            {
+              "code": "GOV.2.A",
+              "name": "Meaning, types and features of democracy"
+            },
+            {
+              "code": "GOV.2.B",
+              "name": "Importance of democracy"
+            },
+            {
+              "code": "GOV.2.C",
+              "name": "Pillars of democracy"
+            },
+            {
+              "code": "GOV.2.D",
+              "name": "Problems of democracy"
+            },
+            {
+              "code": "GOV.2.E",
+              "name": "Meaning of rule of law"
+            },
+            {
+              "code": "GOV.2.F",
+              "name": "Features of rule of law"
+            },
+            {
+              "code": "GOV.2.G",
+              "name": "Importance of rule of law"
+            },
+            {
+              "code": "GOV.2.H",
+              "name": "Problems of rule of law"
+            },
+            {
+              "code": "GOV.2.I",
+              "name": "Meaning of national development"
+            },
+            {
+              "code": "GOV.2.J",
+              "name": "How democracy and rule of law promote national development: good governance, employment creation and poverty alleviation"
+            }
+          ]
+        },
+        {
+          "code": "GOV.3",
+          "name": "Political Apathy",
+          "items": [
+            {
+              "code": "GOV.3.A",
+              "name": "Meaning of political apathy"
+            },
+            {
+              "code": "GOV.3.B",
+              "name": "Causes of political apathy"
+            },
+            {
+              "code": "GOV.3.C",
+              "name": "Consequences of political apathy"
+            },
+            {
+              "code": "GOV.3.D",
+              "name": "Why leaders fail to protect the interests of their followers"
+            },
+            {
+              "code": "GOV.3.E",
+              "name": "How leaders can protect the interests of their followers"
+            },
+            {
+              "code": "GOV.3.F",
+              "name": "Ways of discouraging political apathy"
+            }
+          ]
+        },
+        {
+          "code": "GOV.4",
+          "name": "Civil Society and Popular Participation",
+          "items": [
+            {
+              "code": "GOV.4.A",
+              "name": "Meaning of popular participation"
+            },
+            {
+              "code": "GOV.4.B",
+              "name": "Types of popular participation"
+            },
+            {
+              "code": "GOV.4.C",
+              "name": "The need for popular participation in the society"
+            },
+            {
+              "code": "GOV.4.D",
+              "name": "Traditional and modern modes of popular participation"
+            },
+            {
+              "code": "GOV.4.E",
+              "name": "Achieving popular participation in politics"
+            },
+            {
+              "code": "GOV.4.F",
+              "name": "Meaning of civil society"
+            },
+            {
+              "code": "GOV.4.G",
+              "name": "Functions of and need for civil society"
+            },
+            {
+              "code": "GOV.4.H",
+              "name": "Qualities and characteristics of civil society: accountability, fairness, justice and equity"
+            },
+            {
+              "code": "GOV.4.I",
+              "name": "Problems of civil society: bribery and corruption, inadequate funding and the overbearing influence of foreign donors"
+            }
+          ]
+        },
+        {
+          "code": "GOV.5",
+          "name": "Public Service in Democracy",
+          "items": [
+            {
+              "code": "GOV.5.A",
+              "name": "Meaning of public service"
+            },
+            {
+              "code": "GOV.5.B",
+              "name": "Functions of public service"
+            },
+            {
+              "code": "GOV.5.C",
+              "name": "Problems of public service"
+            },
+            {
+              "code": "GOV.5.D",
+              "name": "Reasons for the shortcomings in the public service"
+            },
+            {
+              "code": "GOV.5.E",
+              "name": "Ways of improving the public service"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
