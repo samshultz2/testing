@@ -66,14 +66,14 @@ N['Magnets and magnetic fields'] = r"""
 - **Magnetic meridian:** the **vertical plane containing the axis of a freely suspended magnet** (the direction a compass points: magnetic north–south). **Geographic meridian:** the vertical plane containing the true (geographic) north–south line through the earth's axis.
 - **Angle of declination (variation):** the **angle between the magnetic meridian and the geographic meridian** at a place (the angle between magnetic north and true north). It varies from place to place and slowly with time; it must be allowed for in navigation with compasses.
 - **Angle of dip (inclination):** the **angle between the direction of the earth's magnetic field (resultant) and the horizontal** at a place (the angle a freely pivoted magnetic needle makes with the horizontal); measured with a **dip circle (dip needle)**. It is **0° at the magnetic equator** (the needle is horizontal) and **90° at the magnetic poles** (the needle is vertical); in Nigeria it is small (a few degrees).
-- **Components of the earth's field:** **horizontal component H = B cos θ**; **vertical component V = B sin θ** (θ = angle of dip); **tan θ = V ÷ H**; **B = √(H² + V²)**.
+- **Components of the earth's field:** **horizontal component H = B cos θ**; **vertical component V = B sin θ** (θ = angle of dip); **\(\tan \theta = V \div H\)**; **\(B = \sqrt{H^{2} + V^{2}}\)**.
   - Example: at a place where B = 5 × 10⁻⁵ T and the dip is 60°: H = 5 × 10⁻⁵ × 0.5 = **2.5 × 10⁻⁵ T**; V = 5 × 10⁻⁵ × 0.866 = **4.3 × 10⁻⁵ T**.
   - At the equator, the field is horizontal (V = 0); at the poles, vertical (H = 0). The total field is **strongest near the poles**.
 
 ## Magnetic flux and flux density
-- **Magnetic flux density (B)** (the magnetic field strength/induction) is the **force on a conductor of unit length carrying unit current at right angles to the field**: **B = F ÷ (IL)**; unit the **tesla (T)** = 1 N A⁻¹ m⁻¹. It is a vector. (The earth's field ≈ 5 × 10⁻⁵ T; a strong lab magnet ≈ 1 T.)
-- **Magnetic flux (Φ)** through an area A is the **product of the flux density and the area perpendicular to the field**: **Φ = BA** (or BA cos θ if the area's normal makes an angle θ with the field); unit the **weber (Wb)** = 1 T m². **B = Φ/A** is the **flux per unit area** (Wb/m² = T). Flux linkage for N turns = NΦ.
-  - Example: a coil of area 0.02 m² in a field of 0.5 T, perpendicular to it: Φ = 0.5 × 0.02 = **0.01 Wb**; with 100 turns, the flux linkage = **1 Wb-turn**. Tilted so its normal is at 60° to the field: Φ = 0.01 × cos 60° = 0.005 Wb.
+- **Magnetic flux density (B)** (the magnetic field strength/induction) is the **force on a conductor of unit length carrying unit current at right angles to the field**: **\(B = F \div (IL)\)**; unit the **tesla (T)** = 1 N A⁻¹ m⁻¹. It is a vector. (The earth's field ≈ 5 × 10⁻⁵ T; a strong lab magnet ≈ 1 T.)
+- **Magnetic flux (Φ)** through an area A is the **product of the flux density and the area perpendicular to the field**: **\(\Phi = BA\)** (or BA cos θ if the area's normal makes an angle θ with the field); unit the **weber (Wb)** = 1 T m². **\(B = \Phi /A\)** is the **flux per unit area** (Wb/m² = T). Flux linkage for N turns = NΦ.
+  - Example: a coil of area 0.02 m² in a field of 0.5 T, perpendicular to it: Φ = 0.5 × 0.02 = **0.01 Wb**; with 100 turns, the flux linkage = **1 Wb-turn**. Tilted so its normal is at 60° to the field: \(\Phi = 0.01 \times \cos 60^\circ = 0.005 Wb\).
 - **Variation of the magnetic field over the earth's surface:** B is **largest near the magnetic poles** (about 6–7 × 10⁻⁵ T) and smallest near the magnetic equator (about 3 × 10⁻⁵ T); the dip increases from 0° at the magnetic equator to 90° at the poles; the declination varies from place to place (charts of **isogonals** (lines of equal declination), **isoclinals** (equal dip) and isodynamic lines are used by navigators). The magnetic poles **drift slowly**, and the field has reversed many times in the earth's history (recorded in rocks).
 
 ## Applications of the earth's magnetic field
@@ -132,7 +132,7 @@ N['Magnets and magnetic fields'] = r"""
 ## Earth's magnetism 🧠 "Declination = Direction difference; Dip = Downward angle"
 - Earth's **S-pole is near geographic north** (so a compass N-pole points north).
 - **Declination:** magnetic vs geographic meridian; **dip:** field vs horizontal, **0° at the equator, 90° at the poles**.
-- **H = B cos θ, V = B sin θ**; **Φ = BA** (weber), B in **tesla**.
+- **\(H = B \cos \theta\), \(V = B \sin \theta\)**; **\(\Phi = BA\)** (weber), B in **tesla**.
 - Uses: **compass navigation** (correct for declination), **magnetometer mineral prospecting**.
 
 ## Quick summary
@@ -160,7 +160,7 @@ N['Magnets and magnetic fields'] = r"""
 N['Force on a current-carrying conductor'] = r"""
 ## The force on a conductor in a magnetic field (the motor effect)
 - A **current-carrying conductor placed in a magnetic field** (not parallel to it) **experiences a force**: the **motor effect**. It happens because the magnetic field of the current interacts with the external field (the "catapult field": the field is strengthened on one side of the wire and weakened on the other, pushing the wire towards the weaker side).
-- **Magnitude: F = BIL sin θ** (B = flux density in T, I = current in A, L = length of conductor in the field in m, θ = angle between the conductor and the field).
+- **Magnitude: \(F = BIL \sin \theta\)** (B = flux density in T, I = current in A, L = length of conductor in the field in m, θ = angle between the conductor and the field).
   - **Maximum force F = BIL** when the conductor is **perpendicular** to the field (θ = 90°); **zero force** when it is **parallel** to the field (θ = 0°).
   - Example: a wire 0.2 m long carrying 5 A at right angles to a field of 0.3 T: F = 0.3 × 5 × 0.2 = **0.3 N**; at 30° to the field: **0.15 N**.
 - **The force increases with:** a **stronger field**, a **larger current**, a **longer conductor** in the field.
@@ -169,15 +169,15 @@ N['Force on a current-carrying conductor'] = r"""
 
 ## Force between two parallel current-carrying conductors
 - Two **parallel wires** carrying currents **in the same direction attract** each other; currents in **opposite directions repel** each other. (Each wire lies in the magnetic field of the other.)
-- **Magnitude** (force per unit length): **F/L = μ₀I₁I₂ ÷ (2πr)** (μ₀ = 4π × 10⁻⁷ H/m; r = separation).
+- **Magnitude** (force per unit length): **\(F/L = \mu_{0}I_{1}I_{2} \div (2\pi r)\)** (μ₀ = 4π × 10⁻⁷ H/m; r = separation).
   - Example: two wires 0.1 m apart carrying 10 A and 5 A: F/L = 4π × 10⁻⁷ × 10 × 5 ÷ (2π × 0.1) = **1 × 10⁻⁴ N/m**.
 - **Definition of the ampere (from this effect):** 1 ampere is the constant current which, flowing in two straight parallel conductors of infinite length and negligible cross-section placed 1 m apart in a vacuum, produces a force of **2 × 10⁻⁷ N per metre** of length between them.
 
 ## Force on a charge moving in a magnetic field
-- A **charged particle moving across a magnetic field** experiences a force: **F = qvB sin θ** (q = charge, v = velocity, θ = the angle between v and B); maximum **F = qvB** when moving perpendicular to the field; **zero** when moving parallel to the field or at rest.
+- A **charged particle moving across a magnetic field** experiences a force: **\(F = qvB \sin \theta\)** (q = charge, v = velocity, θ = the angle between v and B); maximum **\(F = qvB\)** when moving perpendicular to the field; **zero** when moving parallel to the field or at rest.
   - Direction by Fleming's left-hand rule (the current direction is the direction of motion of **positive** charges; for **electrons**, the current is **opposite** to their motion).
   - Example: an electron (1.6 × 10⁻¹⁹ C) moving at 2 × 10⁶ m/s perpendicular to a field of 0.5 T: F = 1.6 × 10⁻¹⁹ × 2 × 10⁶ × 0.5 = **1.6 × 10⁻¹³ N**.
-- Because the force is **always perpendicular to the velocity**, it does **no work**: the speed stays constant, but the particle moves in a **circle**: **qvB = mv²/r → r = mv ÷ (qB)**.
+- Because the force is **always perpendicular to the velocity**, it does **no work**: the speed stays constant, but the particle moves in a **circle**: **\(qvB = mv^{2}/r\) → \(r = mv \div (qB)\)**.
 - **Applications:** deflection of **electron beams** in **cathode-ray tubes** (TV and oscilloscopes, using deflecting coils); **mass spectrometers**; **cyclotrons** (particle accelerators); the **aurora** (charged particles spiralling in the earth's field towards the poles); Hall-effect sensors.
 
 ## The d.c. motor
@@ -219,10 +219,10 @@ N['Force on a current-carrying conductor'] = r"""
 - A **multimeter (AVO meter)** combines shunts and multipliers with a switch to measure current, voltage and resistance on several ranges.
 
 ## Common traps
-- **F = BIL sin θ**: maximum when the wire is perpendicular to the field; zero when parallel.
+- **\(F = BIL \sin \theta\)**: maximum when the wire is perpendicular to the field; zero when parallel.
 - **Fleming's LEFT-hand rule for motors: First finger = Field, seCond finger = Current, thuMb = Motion.** (The right-hand rule is for generators.)
 - **Parallel currents: same direction attract, opposite directions repel.**
-- **Moving charge: F = qvB**; it moves in a circle, r = mv/(qB); no work done.
+- **Moving charge: \(F = qvB\)**; it moves in a circle, r = mv/(qB); no work done.
 - **The split-ring commutator reverses the current every half turn** so a d.c. motor keeps turning one way.
 - **Moving-coil meter: radial field → linear scale; d.c. only; aluminium frame damps it.**
 - **Moving-iron: a.c. and d.c., non-linear scale.**
@@ -230,9 +230,9 @@ N['Force on a current-carrying conductor'] = r"""
 - **Carbon microphone: sound changes the resistance of carbon granules.**
 
 ## Quick revision
-- The motor effect: F = BIL sin θ; Fleming's left-hand rule; factors.
-- Parallel conductors: attraction and repulsion; F/L = μ₀I₁I₂/2πr; the ampere.
-- Moving charges: F = qvB; circular paths; CRTs, mass spectrometers, aurora.
+- The motor effect: \(F = BIL \sin \theta\); Fleming's left-hand rule; factors.
+- Parallel conductors: attraction and repulsion; \(F/L = \mu_{0}I_{1}I_{2}/2\pi r\); the ampere.
+- Moving charges: \(F = qvB\); circular paths; CRTs, mass spectrometers, aurora.
 - The d.c. motor: structure (coil, magnet, split ring, brushes), action, improvements, back e.m.f., uses.
 - Electromagnets, electric bell, relay, carbon microphone.
 - Moving-coil galvanometer (radial field, damping, sensitivity) and moving-iron meters.
@@ -240,28 +240,28 @@ N['Force on a current-carrying conductor'] = r"""
 
 === Easy ways to remember ===
 ## In one minute
-- **Current + field = force: F = BIL.**
+- **Current + field = force: \(F = BIL\).**
 - **Left hand for motors: Field, Current, Motion (FBI: thuMb, First, seCond).**
 - **Shunt in parallel → ammeter; multiplier in series → voltmeter.**
 
 === Step: The motor effect ===
 ## F = BIL 🧠 "Left hand: Father (Field), Current (Centre finger), Motion (thuMb)"
-- **F = BIL sin θ**: 0.2 m, 5 A, 0.3 T, perpendicular → **0.3 N**; parallel → **0**.
+- **\(F = BIL \sin \theta\)**: 0.2 m, 5 A, 0.3 T, perpendicular → **0.3 N**; parallel → **0**.
 - **Fleming's left-hand rule**: first finger = field, second = current, thumb = force.
 - Reverse the current **or** the field → the force reverses.
 - **Parallel wires:** same direction **attract**, opposite **repel**.
-- **Formula:** F = BIL sin θ; direction by Fleming's left-hand rule.
+- **Formula:** \(F = BIL \sin \theta\); direction by Fleming's left-hand rule.
 - ⚡ 0.5 T, 4 A, 0.2 m at 90° → **0.4 N**; at 30° → **0.2 N**; parallel → **0**.
 - Parallel wires: same direction attract, opposite repel; the forces on them are equal.
 - **Watch out:** change cm to m before using BIL.
 
 === Step: Moving charges ===
 ## Charges in fields 🧠 "Force ⟂ velocity → circle"
-- **F = qvB**: electron at 2 × 10⁶ m/s in 0.5 T → **1.6 × 10⁻¹³ N**.
+- **\(F = qvB\)**: electron at 2 × 10⁶ m/s in 0.5 T → **1.6 × 10⁻¹³ N**.
 - Zero force if moving **parallel** to the field.
 - Moves in a **circle**, r = mv/(qB); speed unchanged.
 - Uses: **TV tubes**, mass spectrometers, cyclotrons, the aurora.
-- **Formula:** F = Bqv sin θ; in a circle r = mv/(qB); straight through crossed fields when v = E/B.
+- **Formula:** \(F = Bqv \sin \theta\); in a circle r = mv/(qB); straight through crossed fields when v = E/B.
 - ⚡ Alpha (2e) at 2 × 10⁵ m/s in 5 T → **3.2 × 10⁻¹³ N**.
 - **Watch out:** an alpha particle carries **2e**; the magnetic force does no work on the charge.
 
@@ -301,8 +301,8 @@ N['Force on a current-carrying conductor'] = r"""
 - 🧠 **"Magnetic force turns, never speeds":** it changes direction, not speed.
 
 ## Quick revision: relationships
-- **F = BIL sin θ; F = Bqv sin θ; r = mv/(qB).**
-- **Velocity selector: v = E/B.**
+- **\(F = BIL \sin \theta\); \(F = Bqv \sin \theta\); r = mv/(qB).**
+- **Velocity selector: \(v = E/B\).**
 - **Shunt S = I_g R_g/(I − I_g); multiplier R = V/I_g − R_g.**
 """
 
@@ -317,10 +317,10 @@ N['Electromagnetic induction'] = r"""
 
 ## Faraday's laws and Lenz's law
 - **Faraday's first law:** **an e.m.f. is induced in a conductor whenever the magnetic flux linking it changes** (or whenever it cuts magnetic field lines).
-- **Faraday's second law:** **the magnitude of the induced e.m.f. is directly proportional to the rate of change of magnetic flux linkage** (or the rate at which the conductor cuts the field lines): **E = −N ΔΦ ÷ Δt** (N = number of turns).
+- **Faraday's second law:** **the magnitude of the induced e.m.f. is directly proportional to the rate of change of magnetic flux linkage** (or the rate at which the conductor cuts the field lines): **\(E = -N \Delta \Phi \div \Delta t\)** (N = number of turns).
   - **Worked example:** a coil of 200 turns; the flux through it changes from 0.05 Wb to 0.01 Wb in 0.1 s: E = 200 × 0.04 ÷ 0.1 = **80 V**.
-  - Example: a coil of 500 turns and area 4 × 10⁻³ m² is placed perpendicular to a field that falls uniformly from 0.6 T to zero in 0.2 s: ΔΦ = 0.6 × 4 × 10⁻³ = 2.4 × 10⁻³ Wb; E = 500 × 2.4 × 10⁻³ ÷ 0.2 = **6 V**.
-- **Straight conductor moving across a field:** **E = BLv** (B = flux density, L = length, v = velocity perpendicular to the field). E.g. a rod 0.5 m long moving at 4 m/s perpendicular to a 0.2 T field: E = 0.2 × 0.5 × 4 = **0.4 V**. (An aeroplane's wings cutting the earth's vertical field component have a small e.m.f. across their tips.)
+  - Example: a coil of 500 turns and area 4 × 10⁻³ m² is placed perpendicular to a field that falls uniformly from 0.6 T to zero in 0.2 s: \(\Delta \Phi = 0.6 \times 4 \times 10^{-3} = 2.4 \times 10^{-3} Wb\); E = 500 × 2.4 × 10⁻³ ÷ 0.2 = **6 V**.
+- **Straight conductor moving across a field:** **\(E = BLv\)** (B = flux density, L = length, v = velocity perpendicular to the field). E.g. a rod 0.5 m long moving at 4 m/s perpendicular to a 0.2 T field: E = 0.2 × 0.5 × 4 = **0.4 V**. (An aeroplane's wings cutting the earth's vertical field component have a small e.m.f. across their tips.)
 - **Lenz's law:** **the direction of the induced current is such that it opposes the change (motion) producing it.**
   - E.g. when the **N-pole of a magnet is pushed into a coil**, the induced current makes the near end of the coil a **N-pole** (repelling the magnet); when the magnet is **pulled out**, the near end becomes a **S-pole** (attracting it back).
   - **Lenz's law is a consequence of the conservation of energy:** **work must be done** against the opposing force to move the magnet; this mechanical work is converted into the electrical energy of the induced current. If the induced current helped the motion, energy would be created from nothing (impossible).
@@ -337,7 +337,7 @@ N['Electromagnetic induction'] = r"""
 ## The a.c. generator (alternator/dynamo)
 - A **generator** converts **mechanical energy into electrical energy** by electromagnetic induction.
 - **Simple a.c. generator:** a **rectangular coil (armature)** rotated (by a turbine, an engine, or by hand) between the poles of a **magnet**; its ends are connected to **two separate slip rings** (complete copper rings) that rotate with the coil, with **carbon brushes** pressing on them to lead the current to the external circuit.
-- **Action:** as the coil rotates, its sides cut the field lines, and the flux linking it changes continuously, inducing an e.m.f. that **reverses direction every half turn**: an **alternating e.m.f.** (sinusoidal): **E = E₀ sin ωt**, where the **peak e.m.f. E₀ = NABω** (ω = 2πf).
+- **Action:** as the coil rotates, its sides cut the field lines, and the flux linking it changes continuously, inducing an e.m.f. that **reverses direction every half turn**: an **alternating e.m.f.** (sinusoidal): **\(E = E_{0} \sin \omega t\)**, where the **peak e.m.f. E₀ = NABω** (\(\omega = 2\pi f\)).
   - The e.m.f. is **maximum when the plane of the coil is parallel to the field** (the sides cut the lines fastest) and **zero when the plane is perpendicular to the field** (the sides move along the lines; flux linkage is maximum but changing slowest).
   - Example: a coil of 100 turns, area 0.01 m², rotating at 50 revolutions per second in a field of 0.2 T: E₀ = 100 × 0.01 × 0.2 × 2π × 50 = **62.8 V**.
   - The **frequency** of the a.c. = the number of revolutions per second; Nigerian mains: **50 Hz**.
@@ -352,10 +352,10 @@ N['Electromagnetic induction'] = r"""
 - A **transformer** **changes (steps up or steps down) an alternating voltage**, using **mutual induction**. It consists of **two coils**, the **primary** (input) and the **secondary** (output), wound on a **laminated soft-iron core**.
 - **Action:** an **alternating current** in the primary produces a **changing magnetic flux** in the core, which links the secondary and **induces an alternating e.m.f.** in it (of the same frequency).
 - **A transformer does not work with steady d.c.** (no changing flux → no induced e.m.f.).
-- **Turns ratio:** **Vₛ ÷ Vₚ = Nₛ ÷ Nₚ** (secondary voltage ÷ primary voltage = secondary turns ÷ primary turns).
+- **Turns ratio:** **\(V_{s} \div V_{p} = N_{s} \div N_{p}\)** (secondary voltage ÷ primary voltage = secondary turns ÷ primary turns).
   - **Step-up transformer:** **Nₛ > Nₚ**: increases the voltage (decreases the current); used at **power stations** for transmission, in TV sets and X-ray machines (high voltages).
   - **Step-down transformer:** **Nₛ < Nₚ**: decreases the voltage (increases the current); used in **phone chargers, radios, doorbells, laptop adapters, welding**, and at substations.
-- **For an ideal (100% efficient) transformer:** power in = power out: **VₚIₚ = VₛIₛ** → **Iₛ/Iₚ = Nₚ/Nₛ** (the current is transformed in the inverse ratio).
+- **For an ideal (100% efficient) transformer:** power in = power out: **\(V_{p}I_{p} = V_{s}I_{s}\)** → **\(I_{s}/I_{p} = N_{p}/N_{s}\)** (the current is transformed in the inverse ratio).
 - **Efficiency** = (output power ÷ input power) × 100% = (VₛIₛ ÷ VₚIₚ) × 100%. Large transformers can be **over 95%** efficient.
 - **Worked examples:**
   - a transformer has 500 turns on the primary and 25 turns on the secondary; the primary is connected to 240 V a.c.: Vₛ = 240 × 25 ÷ 500 = **12 V** (step-down);
@@ -377,13 +377,13 @@ N['Electromagnetic induction'] = r"""
 
 ## Common traps
 - **An e.m.f. is induced only while the flux is changing** (no deflection with a stationary magnet).
-- **E = −NΔΦ/Δt** (Faraday); **E = BLv** for a moving rod.
+- **\(E = -N\Delta \Phi /\Delta t\)** (Faraday); **\(E = BLv\)** for a moving rod.
 - **Lenz: the induced current opposes the change**; it follows from **conservation of energy**.
 - **Right-hand rule for generators (induced current); left-hand rule for motors.**
 - **Faster, stronger, more turns, bigger area → bigger e.m.f.**
 - **A.c. generator: slip rings; d.c. generator: split-ring commutator.**
-- **Generator e.m.f. is maximum when the coil's plane is parallel to the field, zero when perpendicular; E₀ = NABω.**
-- **Transformers: Vₛ/Vₚ = Nₛ/Nₚ; ideal: VₚIₚ = VₛIₛ; they need a.c.**
+- **Generator e.m.f. is maximum when the coil's plane is parallel to the field, zero when perpendicular; \(E_{0} = NAB\omega\).**
+- **Transformers: \(V_{s}/V_{p} = N_{s}/N_{p}\); ideal: \(V_{p}I_{p} = V_{s}I_{s}\); they need a.c.**
 - **Laminated core reduces eddy currents; soft iron reduces hysteresis; thick copper reduces I²R loss.**
 - **Induction coil: high voltage from d.c. by make-and-break; car ignition.**
 
@@ -397,28 +397,28 @@ N['Electromagnetic induction'] = r"""
 
 === Easy ways to remember ===
 ## In one minute
-- **Change the flux → get an e.m.f.: E = −N ΔΦ/Δt.**
+- **Change the flux → get an e.m.f.: \(E = -N \Delta \Phi /\Delta t\).**
 - **Lenz: nature resists change** (energy conservation).
-- **Generators use the RIGHT hand; transformers need a.c.: Vₛ/Vₚ = Nₛ/Nₚ.**
+- **Generators use the RIGHT hand; transformers need a.c.: \(V_{s}/V_{p} = N_{s}/N_{p}\).**
 
 === Step: Faraday's and Lenz's laws ===
 ## Induction 🧠 "No change, no charge"
 - E.m.f. only while the **flux changes**: magnet moving in/out of a coil.
-- **E = NΔΦ/Δt**: 200 turns, 0.04 Wb in 0.1 s → **80 V**.
-- **Moving rod: E = BLv**: 0.2 T, 0.5 m, 4 m/s → **0.4 V**.
+- **\(E = N\Delta \Phi /\Delta t\)**: 200 turns, 0.04 Wb in 0.1 s → **80 V**.
+- **Moving rod: \(E = BLv\)**: 0.2 T, 0.5 m, 4 m/s → **0.4 V**.
 - **Lenz:** the induced current **opposes** the change (N-pole pushed in → N-pole made) → **conservation of energy**.
 
 === Step: Generators ===
 ## Generators 🧠 "Slip rings Supply a.c.; Split ring gives d.c."
 - **Fleming's right-hand rule:** thuMb = Motion, First = Field, seCond = Current.
-- **A.c. generator:** coil + magnet + **slip rings** + brushes; **E₀ = NABω**: 100 turns, 0.01 m², 0.2 T, 50 rev/s → **62.8 V**.
+- **A.c. generator:** coil + magnet + **slip rings** + brushes; **\(E_{0} = NAB\omega\)**: 100 turns, 0.01 m², 0.2 T, 50 rev/s → **62.8 V**.
 - Max e.m.f. when the coil plane is **parallel** to the field; zero when perpendicular.
 - **D.c. generator:** **split-ring commutator** → one-way pulsating output.
 
 === Step: Transformers ===
 ## Transformers 🧠 "Volts follow the Turns; current goes the other way"
-- **Vₛ/Vₚ = Nₛ/Nₚ**: 500 : 25 on 240 V → **12 V**.
-- **Ideal: VₚIₚ = VₛIₛ**: 24 W at 12 V → primary **0.1 A**.
+- **\(V_{s}/V_{p} = N_{s}/N_{p}\)**: 500 : 25 on 240 V → **12 V**.
+- **Ideal: \(V_{p}I_{p} = V_{s}I_{s}\)**: 24 W at 12 V → primary **0.1 A**.
 - **Step-up** at power stations; **step-down** in chargers. **Need a.c.**
 - Losses: **copper (thick wire), eddy currents (laminate), hysteresis (soft iron), leakage (wind together)**.
 - **Formula:** Vs/Vp = Ns/Np = Ip/Is.
@@ -448,14 +448,14 @@ N['Electromagnetic induction'] = r"""
 - 🧠 **"Capacitor Calms the sparks"** on an induction coil.
 
 ## Quick revision: relationships
-- **E = NΔΦ/Δt; E = BLv.**
+- **\(E = N\Delta \Phi /\Delta t\); \(E = BLv\).**
 - **Vs/Vp = Ns/Np = Ip/Is; efficiency = VsIs/VpIp × 100 %.**
 """
 
 N['Inductance'] = r"""
 ## Self-induction and inductance
 - **Self-induction** is the **production of an induced e.m.f. in a coil due to a change of current in the same coil**. When the current in a coil changes, its own magnetic flux changes, and this induces a **back e.m.f.** which (by **Lenz's law**) **opposes the change of current** that produces it: it opposes the **growth** of current when the circuit is switched on and opposes the **decay** when it is switched off.
-- **Self-inductance (L)** (the inductance) of a coil is the **ratio of the induced (back) e.m.f. to the rate of change of current** in it: **E = −L (ΔI ÷ Δt)** → **L = E ÷ (ΔI/Δt)**. Also, L = NΦ ÷ I (the flux linkage per unit current).
+- **Self-inductance (L)** (the inductance) of a coil is the **ratio of the induced (back) e.m.f. to the rate of change of current** in it: **\(E = -L (\Delta I \div \Delta t)\)** → **\(L = E \div (\Delta I/\Delta t)\)**. Also, L = NΦ ÷ I (the flux linkage per unit current).
 - **The unit of inductance is the henry (H):** a coil has an inductance of **1 henry** if an **e.m.f. of 1 volt** is induced in it when the current through it changes at the rate of **1 ampere per second**. (1 H = 1 V s A⁻¹ = 1 Wb/A.) Smaller units: millihenry (mH), microhenry (μH).
 - **Worked examples:**
   - a coil of inductance 0.5 H has its current changed from 4 A to 0 in 0.1 s: back e.m.f. E = 0.5 × 4 ÷ 0.1 = **20 V**;
@@ -469,7 +469,7 @@ N['Inductance'] = r"""
 - **Mutual induction** is the production of an induced e.m.f. in one coil due to a change of current in a **nearby** coil; the **mutual inductance M** is defined by E₂ = −M ΔI₁/Δt (in henries). It is the principle of the **transformer** and the **induction coil**.
 
 ## Energy stored in an inductor
-- **Work is done** against the back e.m.f. to establish a current in an inductor; this energy is stored in the **magnetic field** of the inductor: **W = ½LI²** (joules).
+- **Work is done** against the back e.m.f. to establish a current in an inductor; this energy is stored in the **magnetic field** of the inductor: **\(W = \tfrac{1}{2}LI^{2}\)** (joules).
   - Example: a coil of inductance 2 H carrying a current of 3 A stores W = ½ × 2 × 9 = **9 J**; doubling the current stores **four times** the energy.
   - Example: an inductor of 0.05 H carrying 4 A: W = ½ × 0.05 × 16 = **0.4 J**.
 - When the current is switched off, this stored energy is released (e.g. as a spark at the switch, or as heat in a resistor).
@@ -482,13 +482,13 @@ N['Inductance'] = r"""
 
 ## Applications of inductors
 - **Chokes (choke coils):** an inductor used to **limit (control) alternating current with very little loss of energy** (unlike a resistor, which wastes power as heat): e.g. the **choke (ballast) in fluorescent lamps** (which also produces the high voltage pulse to start the lamp), in motor speed controls, and **smoothing chokes** in power supplies (blocking the a.c. ripple while passing d.c.).
-- **Tuned (resonant) circuits:** an inductor and a capacitor together (an **LC circuit**) in **radio and TV receivers and transmitters** select (tune to) a particular frequency: **f₀ = 1 ÷ (2π√(LC))**; oscillators.
+- **Tuned (resonant) circuits:** an inductor and a capacitor together (an **LC circuit**) in **radio and TV receivers and transmitters** select (tune to) a particular frequency: **\(f_{0} = 1 \div (2\pi \sqrt{LC})\)**; oscillators.
 - **Transformers** and **induction coils** (mutual induction); **ignition coils** in cars (the large back e.m.f. on breaking produces the spark).
 - **Filters** in audio systems (loudspeaker crossovers separate high and low frequencies), electronic circuits; **induction heating and cooking**; **metal detectors** (a coil's inductance changes near metal); **traffic-light sensors** (loops in roads); **relays and electromagnets**; **wireless charging** (coupled coils).
 
 ## Common traps
 - **Self-induction: a changing current in a coil induces a back e.m.f. in the same coil, opposing the change (Lenz).**
-- **E = −L ΔI/Δt**; unit of L = **henry**: 1 V when the current changes at 1 A/s.
+- **\(E = -L \Delta I/\Delta t\)**; unit of L = **henry**: 1 V when the current changes at 1 A/s.
 - **L increases with more turns (∝ N²), bigger area and an iron core.**
 - **Energy stored W = ½LI²** (not LI²).
 - **Switching off an inductor gives a big back e.m.f. (spark).**
@@ -513,13 +513,13 @@ N['Inductance'] = r"""
 === Step: Self-inductance ===
 ## Self-induction 🧠 "The coil argues with itself"
 - Changing current → changing flux → **back e.m.f.** in the **same coil**, opposing the change.
-- **E = L ΔI/Δt**: 0.5 H, 4 A → 0 in 0.1 s → **20 V**.
+- **\(E = L \Delta I/\Delta t\)**: 0.5 H, 4 A → 0 in 0.1 s → **20 V**.
 - **Henry:** 1 V induced by 1 A/s; 12 V at 30 A/s → L = **0.4 H**.
 - Bigger L with **more turns (N²), larger area, iron core**.
 
 === Step: Energy and switching ===
 ## Energy 🧠 "Half L I squared, stored in the magnetic field"
-- **W = ½LI²**: 2 H at 3 A → **9 J**; double I → 4× energy.
+- **\(W = \tfrac{1}{2}LI^{2}\)**: 2 H at 3 A → **9 J**; double I → 4× energy.
 - Switch on: current **grows slowly**; switch off: **large back e.m.f. → spark**.
 - **Non-inductive coils:** wire doubled back (fields cancel).
 - **Mutual induction:** change in one coil induces e.m.f. in another (transformers).
@@ -637,8 +637,8 @@ N['Eddy current'] = r"""
 N['Simple a.c. circuits'] = r"""
 ## Alternating current and voltage
 - **Direct current (d.c.)** flows in **one direction** only (from cells and batteries). **Alternating current (a.c.)** **reverses its direction periodically** (many times a second), varying **sinusoidally** with time; it is produced by **a.c. generators** (power stations). Nigerian mains: **220–240 V, 50 Hz**.
-- **Equations:** **V = V₀ sin ωt** and **I = I₀ sin ωt**, where V₀ and I₀ are the **peak (maximum) values**, **ω = 2πf** (angular frequency), f = frequency, T = 1/f = period.
-  - Example: V = 311 sin(100πt): V₀ = 311 V; ω = 100π → **f = 50 Hz**; T = **0.02 s**.
+- **Equations:** **\(V = V_{0} \sin \omega t\)** and **\(I = I_{0} \sin \omega t\)**, where V₀ and I₀ are the **peak (maximum) values**, **\(\omega = 2\pi f\)** (angular frequency), f = frequency, T = 1/f = period.
+  - Example: V = 311 sin(100πt): V₀ = 311 V; \(\omega = 100\pi\) → **f = 50 Hz**; T = **0.02 s**.
 
 ## Peak and r.m.s. values
 - **Peak value (V₀, I₀):** the **maximum** value of the alternating voltage or current. **Peak-to-peak value** = 2V₀.
@@ -649,7 +649,7 @@ N['Simple a.c. circuits'] = r"""
 - **Worked examples:**
   - an a.c. supply has a peak voltage of 100 V: V_rms = 100 ÷ 1.414 = **70.7 V**;
   - an r.m.s. current of 5 A has a peak of 5 × 1.414 = **7.07 A**;
-  - **power in a resistor: P = I_rms² R = V_rms I_rms** (= ½I₀²R = ½V₀I₀): a 240 V (r.m.s.) supply across a 48 Ω resistor: I_rms = **5 A**, P = **1200 W**.
+  - **power in a resistor: P = I_rms² R = V_rms I_rms** (\(= \tfrac{1}{2}I_{0}^{2}R = \tfrac{1}{2}V_{0}I_{0}\)): a 240 V (r.m.s.) supply across a 48 Ω resistor: I_rms = **5 A**, P = **1200 W**.
 
 ## A.c. through a resistor
 - In a **pure resistor**, the **current and voltage are in phase** (they reach their peaks and zeros at the same time): phase angle **0°**.
@@ -675,10 +675,10 @@ N['Simple a.c. circuits'] = r"""
   - **V = √(V_R² + (V_L − V_C)²)** (not simply V_R + V_L + V_C).
 - **Impedance (Z):** the **total opposition** of the circuit to a.c. (combining resistance and reactance): **Z = √(R² + (X_L − X_C)²)** (unit: **ohm**); **I_rms = V_rms ÷ Z**.
   - R–L only: Z = √(R² + X_L²); R–C only: Z = √(R² + X_C²).
-- **Phase angle (φ)** between the current and the supply voltage: **tan φ = (X_L − X_C) ÷ R** (or (V_L − V_C)/V_R); **cos φ = R ÷ Z**.
+- **Phase angle (φ)** between the current and the supply voltage: **tan φ = (X_L − X_C) ÷ R** (or (V_L − V_C)/V_R); **\(\cos \phi = R \div Z\)**.
   - If X_L > X_C, the circuit is **inductive** (the voltage leads the current); if X_C > X_L, it is **capacitive** (the current leads).
 - **Worked examples:**
-  - R = 30 Ω, X_L = 80 Ω, X_C = 40 Ω in series on a 100 V (r.m.s.) supply: Z = √(30² + 40²) = **50 Ω**; I = 100 ÷ 50 = **2 A**; tan φ = 40/30 → **φ = 53°** (voltage leads); V_R = 60 V, V_L = 160 V, V_C = 80 V (V_L and V_C can exceed the supply voltage!); check: √(60² + 80²) = 100 V ✓;
+  - R = 30 Ω, X_L = 80 Ω, X_C = 40 Ω in series on a 100 V (r.m.s.) supply: Z = √(30² + 40²) = **50 Ω**; I = 100 ÷ 50 = **2 A**; \(\tan \phi = 40/30\) → **φ = 53°** (voltage leads); V_R = 60 V, V_L = 160 V, V_C = 80 V (V_L and V_C can exceed the supply voltage!); check: √(60² + 80²) = 100 V ✓;
   - a coil of resistance 6 Ω and inductive reactance 8 Ω on 240 V: Z = **10 Ω**; I = **24 A**;
   - R = 40 Ω with C (X_C = 30 Ω): Z = **50 Ω**.
 
@@ -693,13 +693,13 @@ N['Simple a.c. circuits'] = r"""
 
 ## Resonance in R–L–C circuits
 - **Resonance** occurs when **X_L = X_C**: the reactances cancel, so:
-  - the **impedance is minimum and equal to R** (Z = R);
-  - the **current is maximum** (I = V/R);
+  - the **impedance is minimum and equal to R** (\(Z = R\));
+  - the **current is maximum** (\(I = V/R\));
   - the **current is in phase with the voltage** (φ = 0°, power factor = 1);
   - the voltages across L and C are equal and opposite (and can be much larger than the supply voltage).
-- **Resonant frequency:** ωL = 1/(ωC) → **f₀ = 1 ÷ (2π√(LC))**.
+- **Resonant frequency:** \(\omega L = 1/(\omega C)\) → **\(f_{0} = 1 \div (2\pi \sqrt{LC})\)**.
   - Example: L = 0.1 H and C = 10 μF: f₀ = 1 ÷ (2π√(0.1 × 10⁻⁵)) = 1 ÷ (2π × 10⁻³) ≈ **159 Hz**.
-  - Example: L = 2 mH and C = 50 nF: √(LC) = √(10⁻¹⁰) = 10⁻⁵; f₀ = 1/(2π × 10⁻⁵) ≈ **15.9 kHz**.
+  - Example: L = 2 mH and C = 50 nF: \(\sqrt{LC} = \sqrt{10^{-10}} = 10^{-5}\); f₀ = 1/(2π × 10⁻⁵) ≈ **15.9 kHz**.
 - **Application:** **tuning circuits** in **radio and TV receivers**: a **variable capacitor** (or inductor) in an LC circuit is adjusted until the circuit's resonant frequency equals that of the desired station, which then produces a large current (selected), while other frequencies are rejected; also oscillators in transmitters, filters, and metal detectors.
 
 ## Common traps
@@ -709,10 +709,10 @@ N['Simple a.c. circuits'] = r"""
 - **Z = √(R² + (X_L − X_C)²)**; voltages add as vectors, not arithmetically.
 - **tan φ = (X_L − X_C)/R; power factor cos φ = R/Z.**
 - **True power = V_rms I_rms cos φ = I²R**; pure L or C circuits consume no power.
-- **Resonance: X_L = X_C, Z = R (minimum), current maximum, φ = 0; f₀ = 1/(2π√(LC)).**
+- **Resonance: X_L = X_C, Z = R (minimum), current maximum, φ = 0; \(f_{0} = 1/(2\pi \sqrt{LC})\).**
 
 ## Quick revision
-- A.c. vs d.c.; V = V₀ sin ωt; frequency and period.
+- A.c. vs d.c.; \(V = V_{0} \sin \omega t\); frequency and period.
 - Peak, peak-to-peak and r.m.s. values; mains values; power P = I_rms²R.
 - Resistor (in phase), capacitor (X_C = 1/2πfC, I leads), inductor (X_L = 2πfL, I lags).
 - R–L–C series: vector diagrams, impedance Z, phase angle; worked example.
@@ -727,12 +727,12 @@ N['Simple a.c. circuits'] = r"""
 
 === Step: A.c. values ===
 ## Peak and r.m.s. 🧠 "Root two divides the peak"
-- **V = V₀ sin ωt**, ω = 2πf: 311 sin(100πt) → **50 Hz**, peak **311 V**.
+- **\(V = V_{0} \sin \omega t\)**, ω = 2πf: 311 sin(100πt) → **50 Hz**, peak **311 V**.
 - **V_rms = V₀/√2 ≈ 0.707V₀**: peak 100 V → **70.7 V**.
 - r.m.s. = the d.c. that gives the **same heating**; meters read r.m.s.
 - **P = I_rms²R**: 240 V on 48 Ω → 5 A, **1200 W**.
-- **Key points:** r.m.s. = peak ÷ √2 = the d.c. that gives the same heating; T = 1/f.
-- ⚡ 240 V mains → peak **339 V**. ⚡ I = 10 sin ωt → **7.07 A** d.c. equivalent.
+- **Key points:** r.m.s. = peak ÷ √2 = the d.c. that gives the same heating; \(T = 1/f\).
+- ⚡ 240 V mains → peak **339 V**. ⚡ \(I = 10 \sin \omega t\) → **7.07 A** d.c. equivalent.
 - ⚡ Peak 5 A in 10 Ω → **125 W** (use r.m.s.).
 - **Watch out:** "d.c. equivalent" means the r.m.s. value, not the peak.
 
@@ -749,18 +749,18 @@ N['Simple a.c. circuits'] = r"""
 === Step: Impedance and power factor ===
 ## R–L–C 🧠 "Pythagoras for volts and ohms"
 - **Z = √(R² + (X_L − X_C)²)**: 30, 80, 40 Ω → **50 Ω**; on 100 V → **2 A**.
-- **tan φ = (X_L − X_C)/R** → 53°; **cos φ = R/Z = 0.6**.
+- **tan φ = (X_L − X_C)/R** → 53°; **\(\cos \phi = R/Z = 0.6\)**.
 - **True power = VI cos φ = I²R** → **120 W**.
 - V_L and V_C can each **exceed** the supply voltage.
-- **Formula:** Z = √(R² + (X_L − X_C)²); P = V I cos φ.
+- **Formula:** Z = √(R² + (X_L − X_C)²); \(P = V I \cos \phi\).
 - ⚡ 12 Ω with 16 Ω reactance on 100 V → Z = 20 Ω → **5 A**.
-- ⚡ 240 V, 5 A, power factor 0.8 → **960 W**.
+- ⚡ JAMB 2026: 240 V, 5 A, power factor 0.8 → **960 W**.
 - **Watch out:** subtract V_C from V_L before squaring; never add all three voltages.
 
 === Step: Resonance ===
 ## Resonance 🧠 "X_L = X_C: Z smallest, I biggest"
-- At resonance **X_L = X_C**, **Z = R**, current **maximum**, **in phase** (power factor 1).
-- **f₀ = 1/(2π√(LC))**: 0.1 H and 10 μF → **≈ 159 Hz**.
+- At resonance **X_L = X_C**, **\(Z = R\)**, current **maximum**, **in phase** (power factor 1).
+- **\(f_{0} = 1/(2\pi \sqrt{LC})\)**: 0.1 H and 10 μF → **≈ 159 Hz**.
 - **Radio tuning:** adjust a variable capacitor until f₀ = the station's frequency.
 - **Key points:** X_L = X_C, Z = R (minimum), current maximum, phase angle 0. f₀ = 1/(2π√(LC)).
 - ⚡ L and C both halved → f₀ doubles (1000 kHz → **2000 kHz**).
@@ -783,8 +783,8 @@ N['Simple a.c. circuits'] = r"""
 - 🧠 **"Over π? Cancel it":** f = 50/π makes 2πf = 100.
 
 ## Quick revision: relationships
-- **I_rms = I₀/√2; T = 1/f.**
+- **I_rms = I₀/√2; \(T = 1/f\).**
 - **X_L = 2πfL; X_C = 1/(2πfC).**
-- **Z = √(R² + (X_L − X_C)²); P = VI cos φ, cos φ = R/Z.**
-- **f₀ = 1/(2π√(LC)).**
+- **Z = √(R² + (X_L − X_C)²); \(P = VI \cos \phi\), \(\cos \phi = R/Z\).**
+- **\(f_{0} = 1/(2\pi \sqrt{LC})\).**
 """

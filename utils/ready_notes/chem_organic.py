@@ -13,7 +13,7 @@ N['Aliphatic hydrocarbons'] = r"""
   - successive members differing by **–CH₂–** (a mass of **14**);
   - a **gradual change in physical properties** (melting and boiling points, density rise with molecular mass);
   - similar methods of preparation.
-- **Functional group:** the atom or group of atoms that gives a homologous series its characteristic reactions: **C=C** (alkenes), **C≡C** (alkynes), **–OH** (alkanols), **–CHO** (alkanals), **>C=O** (alkanones), **–COOH** (alkanoic acids), **–COO–** (esters), **–NH₂** (amines), **–X** (haloalkanes).
+- **Functional group:** the atom or group of atoms that gives a homologous series its characteristic reactions: **\(C=C\)** (alkenes), **C≡C** (alkynes), **–OH** (alkanols), **–CHO** (alkanals), **>\(C=O\)** (alkanones), **–COOH** (alkanoic acids), **–COO–** (esters), **–NH₂** (amines), **–X** (haloalkanes).
 - **Formulas:** **molecular formula** (C₂H₆), **structural formula** (showing every bond), **condensed structural formula** (CH₃CH₃), **empirical formula** (CH₃).
 - **Testing for carbon and hydrogen** in an organic compound: heat it with **copper(II) oxide**: CO₂ (turns lime water milky) shows carbon; water (turns anhydrous CuSO₄ blue) shows hydrogen. **Lassaigne's (sodium fusion) test** detects N, S and halogens.
 - **Purification of organic compounds:** distillation, fractional distillation, crystallisation, sublimation, chromatography; purity checked by **sharp melting or boiling point**.
@@ -34,10 +34,10 @@ N['Aliphatic hydrocarbons'] = r"""
 - **Members:** **methane CH₄, ethane C₂H₆, propane C₃H₈, butane C₄H₁₀, pentane C₅H₁₂, hexane C₆H₁₄, heptane C₇H₁₆, octane C₈H₁₈**.
 - **Physical properties:** C₁–C₄ are **gases**, C₅–C₁₇ **liquids**, C₁₈ upwards **solids (waxes)** at room temperature; boiling points rise with chain length (more van der Waals forces); **branched isomers have lower boiling points** than straight-chain isomers; **insoluble in water**, soluble in organic solvents; less dense than water; non-polar.
 - **Sources:** **natural gas** (mainly methane), **petroleum**, biogas (marsh gas, from decaying vegetation in swamps and sewage; anaerobic), coal gas.
-- **Laboratory preparation of methane:** heating **sodium ethanoate with soda lime** (NaOH + CaO): **CH₃COONa + NaOH → CH₄ + Na₂CO₃** (decarboxylation); collected over water. (Ethane from sodium propanoate.) Also hydrolysis of aluminium carbide: Al₄C₃ + 12H₂O → 4Al(OH)₃ + 3CH₄.
+- **Laboratory preparation of methane:** heating **sodium ethanoate with soda lime** (NaOH + CaO): **\(\mathrm{CH_{3}COONa + NaOH}\) \(\longrightarrow \mathrm{CH_{4} + Na_{2}CO_{3}}\)** (decarboxylation); collected over water. (Ethane from sodium propanoate.) Also hydrolysis of aluminium carbide: \(\mathrm{Al_{4}C_{3} + 12H_{2}O}\) \(\longrightarrow \mathrm{4Al(OH)_{3} + 3CH_{4}}\).
 - **Chemical properties:** alkanes are **fairly unreactive** (strong, non-polar C–C and C–H bonds), hence "paraffins" (little affinity). Their main reactions:
-  - **combustion:** burn in excess air with a **non-luminous (blue), non-smoky flame** to give CO₂ and water, releasing much heat (good fuels): **CH₄ + 2O₂ → CO₂ + 2H₂O**; 2C₂H₆ + 7O₂ → 4CO₂ + 6H₂O; in limited air, CO and soot form;
-  - **substitution reactions with halogens** (in **sunlight/UV light**): hydrogen atoms are replaced one at a time: **CH₄ + Cl₂ → CH₃Cl + HCl** (chloromethane), then CH₂Cl₂ (dichloromethane), CHCl₃ (**trichloromethane, chloroform**), CCl₄ (**tetrachloromethane**). In the dark, no reaction; in bright sunlight, the mixture may explode. The reaction is a **free-radical** chain reaction;
+  - **combustion:** burn in excess air with a **non-luminous (blue), non-smoky flame** to give CO₂ and water, releasing much heat (good fuels): **\(\mathrm{CH_{4} + 2O_{2} \longrightarrow CO_{2} + 2H_{2}O}\)**; \(\mathrm{2C_{2}H_{6} + 7O_{2} \longrightarrow 4CO_{2} + 6H_{2}O}\); in limited air, CO and soot form;
+  - **substitution reactions with halogens** (in **sunlight/UV light**): hydrogen atoms are replaced one at a time: **\(\mathrm{CH_{4} + Cl_{2} \longrightarrow CH_{3}Cl + HCl}\)** (chloromethane), then CH₂Cl₂ (dichloromethane), CHCl₃ (**trichloromethane, chloroform**), CCl₄ (**tetrachloromethane**). In the dark, no reaction; in bright sunlight, the mixture may explode. The reaction is a **free-radical** chain reaction;
   - **cracking** (thermal or catalytic decomposition) of large alkanes into smaller alkanes and alkenes (see below);
   - do **not** decolourise bromine water or acidified KMnO₄ (test to distinguish from alkenes).
 - **Uses:** **fuels** (natural gas/methane for cooking and power, **liquefied petroleum gas (LPG, cooking gas)** = propane + butane, petrol, kerosene, diesel); raw materials for **hydrogen** (steam reforming), **carbon black**, haloalkanes (solvents, refrigerants), and petrochemicals.
@@ -65,25 +65,25 @@ N['Aliphatic hydrocarbons'] = r"""
 | **Fuel oil** | C₃₀–C₄₀ | Above 400 °C | Fuel for **ships**, power stations, heating |
 | **Bitumen (residue)** | C₄₀ and above | Residue | **Tarring roads**, roofing, waterproofing |
 
-- **Cracking:** breaking down **large, less useful hydrocarbon molecules** (heavy fractions such as diesel/fuel oil) into **smaller, more useful molecules** (petrol and alkenes such as ethene and propene for plastics, and hydrogen). **Thermal cracking** uses **high temperature (about 500–800 °C)** and pressure; **catalytic cracking** uses a **catalyst (aluminium oxide/silica, zeolites)** at a lower temperature (about 500 °C). E.g. **C₁₀H₂₂ → C₈H₁₈ + C₂H₄**; C₁₄H₃₀ → C₇H₁₆ + C₃H₆ + 2C₂H₄. (Cracking always gives at least one alkene, because there are not enough hydrogens for all products to be alkanes.)
+- **Cracking:** breaking down **large, less useful hydrocarbon molecules** (heavy fractions such as diesel/fuel oil) into **smaller, more useful molecules** (petrol and alkenes such as ethene and propene for plastics, and hydrogen). **Thermal cracking** uses **high temperature (about 500–800 °C)** and pressure; **catalytic cracking** uses a **catalyst (aluminium oxide/silica, zeolites)** at a lower temperature (about 500 °C). E.g. **\(\mathrm{C_{10}H_{22} \longrightarrow C_{8}H_{18} + C_{2}H_{4}}\)**; \(\mathrm{C_{14}H_{30}}\) \(\longrightarrow \mathrm{C_{7}H_{16}} +\) \(\mathrm{C_{3}H_{6}} +\) \(\mathrm{2C_{2}H_{4}}\). (Cracking always gives at least one alkene, because there are not enough hydrogens for all products to be alkanes.)
 - **Reforming:** converting straight-chain alkanes into **branched-chain alkanes, cycloalkanes and aromatic compounds** (e.g. hexane → benzene + 4H₂) to improve petrol quality (higher octane number), using platinum catalysts; **isomerisation** and **alkylation** also give branched chains.
 - **Octane number (rating):** a measure of the **anti-knock quality** of petrol (its resistance to premature ignition, "knocking", in the engine). Based on **2,2,4-trimethylpentane (iso-octane) = 100** and **heptane = 0**. Petrol with **more branched-chain alkanes, cycloalkanes and aromatics** has a **higher octane number**. Formerly **tetraethyl lead (TEL)** was added to raise the octane number (now banned because lead is poisonous); **MTBE** and ethanol are used instead. (Cetane number does the same for diesel.)
 - **Petrochemicals:** chemicals made from petroleum and natural gas: **plastics** (polythene, PVC, polystyrene), **synthetic rubber**, **synthetic fibres** (nylon, terylene), **detergents**, solvents, **drugs**, insecticides, fertilisers (ammonia from natural gas), dyes, explosives, cosmetics (Eleme Petrochemicals, Port Harcourt; Indorama).
 
 ## Alkenes (olefins)
-- **General formula CₙH₂ₙ**; unsaturated; functional group **C=C**; each double-bonded carbon is **trigonal planar (sp², 120°)**.
+- **General formula CₙH₂ₙ**; unsaturated; functional group **\(C=C\)**; each double-bonded carbon is **trigonal planar (sp², 120°)**.
 - **Members:** **ethene C₂H₄ (CH₂=CH₂)**, **propene C₃H₆ (CH₃CH=CH₂)**, **butene C₄H₈** (but-1-ene, but-2-ene, 2-methylpropene).
 - **Preparation of ethene:**
-  - **laboratory:** **dehydration of ethanol** with **excess concentrated H₂SO₄ at about 170 °C**: **C₂H₅OH → C₂H₄ + H₂O** (or passing ethanol vapour over heated **aluminium oxide** at about 350 °C); the gas is passed through **NaOH solution** to remove SO₂ and CO₂ impurities and collected **over water**;
+  - **laboratory:** **dehydration of ethanol** with **excess concentrated H₂SO₄ at about 170 °C**: **\(\mathrm{C_{2}H_{5}OH \longrightarrow C_{2}H_{4} + H_{2}O}\)** (or passing ethanol vapour over heated **aluminium oxide** at about 350 °C); the gas is passed through **NaOH solution** to remove SO₂ and CO₂ impurities and collected **over water**;
   - **industrial:** **cracking** of petroleum fractions (ethane, naphtha).
 - **Physical properties:** ethene is a colourless gas with a faint sweet smell; slightly lighter than air; insoluble in water.
 - **Chemical properties:** alkenes are **much more reactive** than alkanes because of the C=C double bond (one weaker π bond); they undergo **addition reactions** (the double bond opens and atoms add to each carbon):
-  - **hydrogenation:** **C₂H₄ + H₂ → C₂H₆** (**nickel catalyst**, about 150–200 °C): used to make **margarine** from vegetable oils;
-  - **halogenation (test for unsaturation):** **C₂H₄ + Br₂ → C₂H₄Br₂** (1,2-dibromoethane): **bromine water (orange/red-brown) is decolourised rapidly** in the cold, without light; chlorine gives 1,2-dichloroethane;
-  - **hydrohalogenation:** C₂H₄ + HBr → C₂H₅Br (bromoethane); with propene, the H goes to the carbon that already has more hydrogens (**Markovnikov's rule**): CH₃CH=CH₂ + HBr → CH₃CHBrCH₃ (2-bromopropane);
-  - **hydration:** **C₂H₄ + H₂O → C₂H₅OH** (**steam**, phosphoric(V) acid catalyst, about 300 °C and 60–70 atm): **industrial ethanol**; or via conc. H₂SO₄ then water;
+  - **hydrogenation:** **\(\mathrm{C_{2}H_{4} + H_{2} \longrightarrow C_{2}H_{6}}\)** (**nickel catalyst**, about 150–200 °C): used to make **margarine** from vegetable oils;
+  - **halogenation (test for unsaturation):** **\(\mathrm{C_{2}H_{4} + Br_{2} \longrightarrow C_{2}H_{4}Br_{2}}\)** (1,2-dibromoethane): **bromine water (orange/red-brown) is decolourised rapidly** in the cold, without light; chlorine gives 1,2-dichloroethane;
+  - **hydrohalogenation:** \(\mathrm{C_{2}H_{4} + HBr \longrightarrow C_{2}H_{5}Br}\) (bromoethane); with propene, the H goes to the carbon that already has more hydrogens (**Markovnikov's rule**): CH₃CH=\(\mathrm{CH_{2} + HBr \longrightarrow CH_{3}CHBrCH_{3}}\) (2-bromopropane);
+  - **hydration:** **\(\mathrm{C_{2}H_{4} + H_{2}O \longrightarrow C_{2}H_{5}OH}\)** (**steam**, phosphoric(V) acid catalyst, about 300 °C and 60–70 atm): **industrial ethanol**; or via conc. H₂SO₄ then water;
   - **oxidation by acidified KMnO₄:** the **purple solution is decolourised** (another test for unsaturation; with cold dilute alkaline KMnO₄ (Baeyer's reagent), a diol forms: **ethane-1,2-diol** (antifreeze)); oxidation with oxygen over a silver catalyst gives epoxyethane;
-  - **combustion:** burns with a **luminous, sooty (smoky) flame** (higher % of carbon than alkanes): C₂H₄ + 3O₂ → 2CO₂ + 2H₂O;
+  - **combustion:** burns with a **luminous, sooty (smoky) flame** (higher % of carbon than alkanes): \(\mathrm{C_{2}H_{4} + 3O_{2} \longrightarrow 2CO_{2} + 2H_{2}O}\);
   - **polymerisation:** many ethene molecules (monomers) join to form **poly(ethene) (polythene)**: **n CH₂=CH₂ → –(CH₂–CH₂)ₙ–** (high pressure and temperature, or Ziegler–Natta catalyst).
 - **Uses of ethene and alkenes:** making **plastics** (polythene, PVC from chloroethene, polypropene, polystyrene), **ethanol**, **ethane-1,2-diol (antifreeze, polyester)**, detergents, solvents; **ripening fruits** artificially (ethene is a plant hormone).
 
@@ -110,16 +110,16 @@ N['Aliphatic hydrocarbons'] = r"""
 ## Alkynes
 - **General formula CₙH₂ₙ₋₂**; functional group **C≡C** (triple bond); each carbon of the triple bond is **linear (sp, 180°)**.
 - **Ethyne (acetylene) C₂H₂, HC≡CH**; propyne CH₃C≡CH.
-- **Preparation of ethyne:** action of **water on calcium carbide** (no heating): **CaC₂ + 2H₂O → Ca(OH)₂ + C₂H₂**; collected over water; impurities (PH₃, H₂S, NH₃) removed by acidified CuSO₄ solution. Industrially also from cracking methane at very high temperatures.
+- **Preparation of ethyne:** action of **water on calcium carbide** (no heating): **\(\mathrm{CaC_{2} + 2H_{2}O}\) \(\longrightarrow \mathrm{Ca(OH)_{2} + C_{2}H_{2}}\)**; collected over water; impurities (PH₃, H₂S, NH₃) removed by acidified CuSO₄ solution. Industrially also from cracking methane at very high temperatures.
 - **Properties:** colourless gas; pure ethyne has a faint sweet smell (impure ethyne smells of garlic); slightly lighter than air; sparingly soluble in water.
 - **Chemical properties:** **more unsaturated** than alkenes; undergoes **addition** reactions in **two stages**:
-  - **hydrogenation:** C₂H₂ + H₂ → C₂H₄ → (+ H₂) C₂H₆ (Ni or Pt catalyst);
-  - **halogenation:** **decolourises bromine water**: C₂H₂ + Br₂ → CHBr=CHBr (1,2-dibromoethene) → (+ Br₂) **CHBr₂CHBr₂ (1,1,2,2-tetrabromoethane)**;
+  - **hydrogenation:** \(\mathrm{C_{2}H_{2} + H_{2} \longrightarrow C_{2}H_{4}}\) → (+ H₂) C₂H₆ (Ni or Pt catalyst);
+  - **halogenation:** **decolourises bromine water**: \(\mathrm{C_{2}H_{2} + Br_{2} \longrightarrow CHBr}\)=CHBr (1,2-dibromoethene) → (+ Br₂) **CHBr₂CHBr₂ (1,1,2,2-tetrabromoethane)**;
   - with **HCl**: C₂H₂ + HCl → **CH₂=CHCl (chloroethene, vinyl chloride, for PVC)**;
-  - **hydration** with water, dilute H₂SO₄ and **mercury(II) sulphate catalyst**: **C₂H₂ + H₂O → CH₃CHO (ethanal)**;
-  - **polymerisation**: three ethyne molecules passed through a hot iron or copper tube form **benzene**: 3C₂H₂ → C₆H₆;
+  - **hydration** with water, dilute H₂SO₄ and **mercury(II) sulphate catalyst**: **\(\mathrm{C_{2}H_{2} + H_{2}O \longrightarrow CH_{3}CHO}\) (ethanal)**;
+  - **polymerisation**: three ethyne molecules passed through a hot iron or copper tube form **benzene**: \(\mathrm{3C_{2}H_{2} \longrightarrow C_{6}H_{6}}\);
   - decolourises acidified KMnO₄;
-  - **combustion:** burns in air with a **very smoky, luminous flame**; burns in **oxygen** with a very hot flame: **2C₂H₂ + 5O₂ → 4CO₂ + 2H₂O**: the **oxy-acetylene flame (about 3000 °C)** is used for **welding and cutting metals**;
+  - **combustion:** burns in air with a **very smoky, luminous flame**; burns in **oxygen** with a very hot flame: **\(\mathrm{2C_{2}H_{2} + 5O_{2} \longrightarrow 4CO_{2} + 2H_{2}O}\)**: the **oxy-acetylene flame (about 3000 °C)** is used for **welding and cutting metals**;
   - **acidic hydrogen (test for terminal alkynes):** ethyne forms **metal acetylides**: with **ammoniacal silver nitrate** a **white precipitate of silver acetylide (Ag₂C₂)**, and with **ammoniacal copper(I) chloride** a **red/reddish-brown precipitate of copper(I) acetylide (Cu₂C₂)** (alkenes do not do this; this distinguishes ethyne from ethene). Dry acetylides are explosive.
 - **Uses of ethyne:** **oxy-acetylene welding and cutting**; making **PVC** (via chloroethene), **ethanal**, ethanoic acid, synthetic rubber (neoprene), and solvents (trichloroethene); in carbide lamps (miners' lamps, formerly); **artificial ripening of fruits** (calcium carbide is used, though it is unsafe for food).
 
@@ -172,8 +172,8 @@ N['Aliphatic hydrocarbons'] = r"""
 
 === Step: Alkanes and isomers ===
 ## Alkanes 🧠 "Alkanes Are Apathetic: they only Burn or Swap"
-- **Burn:** CH₄ + 2O₂ → CO₂ + 2H₂O (clean blue flame, good fuel).
-- **Swap (substitution) in sunlight:** CH₄ + Cl₂ → CH₃Cl + HCl → … → CCl₄.
+- **Burn:** \(\mathrm{CH_{4} + 2O_{2} \longrightarrow CO_{2} + 2H_{2}O}\) (clean blue flame, good fuel).
+- **Swap (substitution) in sunlight:** \(\mathrm{CH_{4} + Cl_{2} \longrightarrow CH_{3}Cl + HCl}\) → … → CCl₄.
 - **Lab methane:** sodium ethanoate + soda lime.
 - **Isomers:** same molecular formula, different structure: **C₄H₁₀ → 2**, **C₅H₁₂ → 3**; ethanol vs methoxymethane; cis/trans but-2-ene.
 
@@ -181,7 +181,7 @@ N['Aliphatic hydrocarbons'] = r"""
 ## Petroleum 🧠 "Gas, Petrol, Kerosene, Diesel, Lube, Bitumen: lightest on top"
 - Formed from **marine organisms** under heat and pressure; Niger Delta (**Oloibiri 1956**).
 - **Fractional distillation:** small molecules rise highest: **refinery gas (LPG)** → **petrol** → naphtha → **kerosene (jet fuel)** → **diesel** → **lubricating oil/wax** → fuel oil → **bitumen (roads)**.
-- **Cracking:** big → small + alkenes (C₁₀H₂₂ → C₈H₁₈ + C₂H₄), heat or Al₂O₃/SiO₂.
+- **Cracking:** big → small + alkenes (\(\mathrm{C_{10}H_{22} \longrightarrow C_{8}H_{18} + C_{2}H_{4}}\)), heat or Al₂O₃/SiO₂.
 - **Octane number:** iso-octane 100, heptane 0; **branched chains** → higher rating.
 
 === Step: Alkenes and polymers ===
@@ -194,8 +194,8 @@ N['Aliphatic hydrocarbons'] = r"""
 
 === Step: Alkynes and telling them apart ===
 ## Ethyne 🧠 "Carbide + water = acetylene; Silver and copper give it away"
-- **CaC₂ + 2H₂O → Ca(OH)₂ + C₂H₂.**
-- Adds in two steps: C₂H₂ + 2Br₂ → CHBr₂CHBr₂; + HCl → chloroethene (PVC); + H₂O (HgSO₄) → ethanal; 3C₂H₂ → benzene.
+- **\(\mathrm{CaC_{2} + 2H_{2}O}\) \(\longrightarrow \mathrm{Ca(OH)_{2} + C_{2}H_{2}}\).**
+- Adds in two steps: \(\mathrm{C_{2}H_{2} + 2Br_{2}}\) \(\longrightarrow \mathrm{CHBr_{2}CHBr_{2}}\); + HCl → chloroethene (PVC); + H₂O (HgSO₄) → ethanal; 3C₂H₂ → benzene.
 - **Oxy-acetylene flame ~3000 °C** → welding.
 - **Ammoniacal AgNO₃ → white; ammoniacal Cu₂Cl₂ → red precipitate** (ethene gives none).
 - **Bromine water/KMnO₄:** alkane no change; alkene and alkyne decolourise.
@@ -231,22 +231,22 @@ N['Aromatic hydrocarbons'] = r"""
 - **Aromaticity:** a planar ring with **(4n + 2) delocalised π electrons** (Hückel's rule; n = 1 for benzene: 6 electrons) is especially stable.
 
 ## Sources and properties of benzene
-- **Sources:** **coal tar** (from the destructive distillation of coal: **fractional distillation of coal tar** gives benzene, toluene, phenol, naphthalene, anthracene); **petroleum** (catalytic **reforming** of naphtha: hexane → benzene + 4H₂, platinum catalyst); laboratory: heating **sodium benzoate with soda lime** (C₆H₅COONa + NaOH → C₆H₆ + Na₂CO₃); passing **ethyne through a hot tube** (3C₂H₂ → C₆H₆); reducing phenol with zinc dust.
+- **Sources:** **coal tar** (from the destructive distillation of coal: **fractional distillation of coal tar** gives benzene, toluene, phenol, naphthalene, anthracene); **petroleum** (catalytic **reforming** of naphtha: hexane → benzene + 4H₂, platinum catalyst); laboratory: heating **sodium benzoate with soda lime** (\(\mathrm{C_{6}H_{5}COONa + NaOH}\) \(\longrightarrow \mathrm{C_{6}H_{6} + Na_{2}CO_{3}}\)); passing **ethyne through a hot tube** (\(\mathrm{3C_{2}H_{2} \longrightarrow C_{6}H_{6}}\)); reducing phenol with zinc dust.
 - **Physical properties:** a **colourless liquid** with a **characteristic (aromatic) sweet smell**; **boiling point 80 °C**, **freezes at 5.5 °C**; **less dense than water** (0.88 g/cm³) and **insoluble in water** (floats); a good **solvent** for fats, oils, rubber, iodine, sulphur and resins; **highly flammable**; **toxic and carcinogenic** (causes leukaemia; harmful by inhalation and skin contact): methylbenzene is used instead as a solvent where possible.
 
 ## Chemical properties of benzene
 - Because the delocalised ring is very stable, benzene usually undergoes **electrophilic substitution** (a hydrogen is replaced, the ring is kept) rather than addition. Addition happens only under drastic conditions.
-- **Combustion:** burns in air with a **very smoky, luminous (sooty) flame** (high carbon content, 92.3%): **2C₆H₆ + 15O₂ → 12CO₂ + 6H₂O**.
+- **Combustion:** burns in air with a **very smoky, luminous (sooty) flame** (high carbon content, 92.3%): **\(\mathrm{2C_{6}H_{6} + 15O_{2}}\) \(\longrightarrow \mathrm{12CO_{2} + 6H_{2}O}\)**.
 - **Substitution reactions:**
-  - **halogenation (with a catalyst, in the dark):** with **chlorine or bromine** in the presence of a **halogen carrier/Lewis acid catalyst (iron filings, FeCl₃, FeBr₃ or AlCl₃)** at room temperature: **C₆H₆ + Cl₂ → C₆H₅Cl + HCl** (**chlorobenzene**); C₆H₆ + Br₂ → C₆H₅Br + HBr (bromobenzene). Further substitution gives dichlorobenzenes (1,4-dichlorobenzene is used in mothballs and deodorants);
-  - **nitration:** with a **nitrating mixture of concentrated HNO₃ and concentrated H₂SO₄** at about **50–55 °C** (below 60 °C to avoid more than one nitro group): **C₆H₆ + HNO₃ → C₆H₅NO₂ + H₂O** (**nitrobenzene**, a pale yellow oily liquid with an almond smell; used to make **phenylamine (aniline)** for dyes and drugs). Nitration of methylbenzene gives **TNT (2,4,6-trinitrotoluene)**, an explosive;
-  - **sulphonation:** with **fuming (or hot concentrated) H₂SO₄**: **C₆H₆ + H₂SO₄ → C₆H₅SO₃H + H₂O** (**benzenesulphonic acid**, used to make **detergents** and phenol);
-  - **alkylation (Friedel–Crafts):** with a haloalkane and anhydrous **AlCl₃** catalyst: C₆H₆ + CH₃Cl → C₆H₅CH₃ + HCl (methylbenzene); with ethene and acid catalyst → ethylbenzene (for styrene and **polystyrene**); acylation gives ketones.
+  - **halogenation (with a catalyst, in the dark):** with **chlorine or bromine** in the presence of a **halogen carrier/Lewis acid catalyst (iron filings, FeCl₃, FeBr₃ or AlCl₃)** at room temperature: **\(\mathrm{C_{6}H_{6} + Cl_{2} \longrightarrow C_{6}H_{5}Cl + HCl}\)** (**chlorobenzene**); \(\mathrm{C_{6}H_{6} + Br_{2} \longrightarrow C_{6}H_{5}Br + HBr}\) (bromobenzene). Further substitution gives dichlorobenzenes (1,4-dichlorobenzene is used in mothballs and deodorants);
+  - **nitration:** with a **nitrating mixture of concentrated HNO₃ and concentrated H₂SO₄** at about **50–55 °C** (below 60 °C to avoid more than one nitro group): **\(\mathrm{C_{6}H_{6} + HNO_{3}}\) \(\longrightarrow \mathrm{C_{6}H_{5}NO_{2} + H_{2}O}\)** (**nitrobenzene**, a pale yellow oily liquid with an almond smell; used to make **phenylamine (aniline)** for dyes and drugs). Nitration of methylbenzene gives **TNT (2,4,6-trinitrotoluene)**, an explosive;
+  - **sulphonation:** with **fuming (or hot concentrated) H₂SO₄**: **\(\mathrm{C_{6}H_{6} + H_{2}SO_{4}}\) \(\longrightarrow \mathrm{C_{6}H_{5}SO_{3}H + H_{2}O}\)** (**benzenesulphonic acid**, used to make **detergents** and phenol);
+  - **alkylation (Friedel–Crafts):** with a haloalkane and anhydrous **AlCl₃** catalyst: \(\mathrm{C_{6}H_{6} + CH_{3}Cl}\) \(\longrightarrow \mathrm{C_{6}H_{5}CH_{3} + HCl}\) (methylbenzene); with ethene and acid catalyst → ethylbenzene (for styrene and **polystyrene**); acylation gives ketones.
 - **Addition reactions (difficult; need drastic conditions):**
-  - **hydrogenation:** with **hydrogen** over a **nickel (or platinum) catalyst** at about **200 °C** and high pressure: **C₆H₆ + 3H₂ → C₆H₁₂** (**cyclohexane**, used to make nylon);
-  - **chlorination in sunlight/UV light** (no catalyst, or with boiling benzene): **C₆H₆ + 3Cl₂ → C₆H₆Cl₆** (**1,2,3,4,5,6-hexachlorocyclohexane**, **benzene hexachloride (BHC), gammexane/lindane**: an **insecticide**);
+  - **hydrogenation:** with **hydrogen** over a **nickel (or platinum) catalyst** at about **200 °C** and high pressure: **\(\mathrm{C_{6}H_{6} + 3H_{2} \longrightarrow C_{6}H_{12}}\)** (**cyclohexane**, used to make nylon);
+  - **chlorination in sunlight/UV light** (no catalyst, or with boiling benzene): **\(\mathrm{C_{6}H_{6} + 3Cl_{2} \longrightarrow C_{6}H_{6}Cl_{6}}\)** (**1,2,3,4,5,6-hexachlorocyclohexane**, **benzene hexachloride (BHC), gammexane/lindane**: an **insecticide**);
   - with ozone (ozonolysis).
-- **Benzene is not oxidised** by acidified KMnO₄ (the ring is stable), but the **side chain of methylbenzene is oxidised to benzoic acid** (C₆H₅CH₃ → C₆H₅COOH).
+- **Benzene is not oxidised** by acidified KMnO₄ (the ring is stable), but the **side chain of methylbenzene is oxidised to benzoic acid** (\(\mathrm{C_{6}H_{5}CH_{3} \longrightarrow C_{6}H_{5}COOH}\)).
 - **Condition matters (common exam point):** **Cl₂ + benzene with FeCl₃/AlCl₃ in the dark → substitution (chlorobenzene)**; **Cl₂ + benzene in sunlight/UV → addition (C₆H₆Cl₆)**. (With methylbenzene in sunlight, chlorine substitutes on the **side chain** instead, forming C₆H₅CH₂Cl.)
 
 ## Uses of benzene and its derivatives
@@ -290,7 +290,7 @@ N['Aromatic hydrocarbons'] = r"""
 === Step: Getting benzene and its properties ===
 ## Sources 🧠 "Coal tar or Crude oil reforming"
 - From **coal tar** (destructive distillation of coal) and **reforming** naphtha (hexane → benzene + 4H₂).
-- Lab: **sodium benzoate + soda lime**; also 3C₂H₂ → C₆H₆ in a hot tube.
+- Lab: **sodium benzoate + soda lime**; also \(\mathrm{3C_{2}H_{2} \longrightarrow C_{6}H_{6}}\) in a hot tube.
 - Colourless, **sweet smell**, b.p. **80 °C**, insoluble, floats on water, good solvent, **toxic and carcinogenic**.
 - Burns with a **very sooty flame**.
 
@@ -329,22 +329,22 @@ N['Oxygen-containing organic compounds'] = r"""
 - **Physical properties:** lower alkanols are **colourless liquids**, **soluble in water** (they form **hydrogen bonds** with water); solubility decreases as the chain grows; they have **higher boiling points** than alkanes of similar mass (hydrogen bonding: ethanol boils at 78 °C, propane at −42 °C); **neutral** to litmus.
 
 ## Ethanol: production
-- **Fermentation (from carbohydrates):** **starch** (cassava, maize, rice, potatoes, yam) is first broken down by **diastase** (in malt, at about 50–60 °C) into **maltose**: 2(C₆H₁₀O₅)ₙ + nH₂O → nC₁₂H₂₂O₁₁; **maltase** (in yeast) converts maltose to **glucose**: C₁₂H₂₂O₁₁ + H₂O → 2C₆H₁₂O₆; (sucrose from sugar cane/molasses is split by **invertase/sucrase** into glucose and fructose); then **zymase** (in **yeast**) ferments glucose to ethanol and CO₂ **anaerobically** at about **25–35 °C (warm)**: **C₆H₁₂O₆ → 2C₂H₅OH + 2CO₂**. Fermentation stops at about **14–15% ethanol** (the alcohol kills the yeast). The ethanol is concentrated by **fractional distillation** (up to **95.6%**, an azeotrope with water: "**rectified spirit**"); **absolute (100%) ethanol** is made by removing the remaining water with **quicklime (CaO)** or by azeotropic distillation.
+- **Fermentation (from carbohydrates):** **starch** (cassava, maize, rice, potatoes, yam) is first broken down by **diastase** (in malt, at about 50–60 °C) into **maltose**: 2(C₆H₁₀O₅)ₙ + nH₂O → nC₁₂H₂₂O₁₁; **maltase** (in yeast) converts maltose to **glucose**: \(\mathrm{C_{12}H_{22}O_{11} + H_{2}O}\) \(\longrightarrow \mathrm{2C_{6}H_{12}O_{6}}\); (sucrose from sugar cane/molasses is split by **invertase/sucrase** into glucose and fructose); then **zymase** (in **yeast**) ferments glucose to ethanol and CO₂ **anaerobically** at about **25–35 °C (warm)**: **\(\mathrm{C_{6}H_{12}O_{6}}\) \(\longrightarrow \mathrm{2C_{2}H_{5}OH + 2CO_{2}}\)**. Fermentation stops at about **14–15% ethanol** (the alcohol kills the yeast). The ethanol is concentrated by **fractional distillation** (up to **95.6%**, an azeotrope with water: "**rectified spirit**"); **absolute (100%) ethanol** is made by removing the remaining water with **quicklime (CaO)** or by azeotropic distillation.
   - Local examples: **palm wine** (from palm sap), **burukutu and pito** (from guinea corn/millet), **ogogoro/kai-kai/akpeteshie** (distilled from palm wine), beer (from barley malt), wine (from grapes).
-- **Hydration of ethene (industrial):** **C₂H₄ + H₂O → C₂H₅OH** (steam, **phosphoric(V) acid catalyst**, about **300 °C** and **60–70 atm**).
-- **Methanol** is made from **synthesis gas**: CO + 2H₂ → CH₃OH (ZnO/Cr₂O₃ or Cu catalyst, about 250–400 °C, high pressure). It is **very poisonous** (causes **blindness and death**). **Methylated spirit** is ethanol with methanol (about 5–10%), pyridine and a purple dye added to make it undrinkable (denatured).
+- **Hydration of ethene (industrial):** **\(\mathrm{C_{2}H_{4} + H_{2}O \longrightarrow C_{2}H_{5}OH}\)** (steam, **phosphoric(V) acid catalyst**, about **300 °C** and **60–70 atm**).
+- **Methanol** is made from **synthesis gas**: \(\mathrm{CO + 2H_{2} \longrightarrow CH_{3}OH}\) (ZnO/Cr₂O₃ or Cu catalyst, about 250–400 °C, high pressure). It is **very poisonous** (causes **blindness and death**). **Methylated spirit** is ethanol with methanol (about 5–10%), pyridine and a purple dye added to make it undrinkable (denatured).
 
 ## Reactions of alkanols (ethanol)
-- **Combustion:** burns with a **clean, pale blue, non-smoky flame**: **C₂H₅OH + 3O₂ → 2CO₂ + 3H₂O** (fuel).
-- **With sodium (test for –OH):** **effervescence of hydrogen**: **2C₂H₅OH + 2Na → 2C₂H₅ONa + H₂** (**sodium ethoxide**). (Reaction is slower than with water.)
+- **Combustion:** burns with a **clean, pale blue, non-smoky flame**: **\(\mathrm{C_{2}H_{5}OH + 3O_{2}}\) \(\longrightarrow \mathrm{2CO_{2} + 3H_{2}O}\)** (fuel).
+- **With sodium (test for –OH):** **effervescence of hydrogen**: **\(\mathrm{2C_{2}H_{5}OH + 2Na}\) \(\longrightarrow \mathrm{2C_{2}H_{5}ONa + H_{2}}\)** (**sodium ethoxide**). (Reaction is slower than with water.)
 - **Oxidation:**
   - **primary alkanols** are oxidised **first to alkanals (aldehydes), then to alkanoic acids**, by **acidified K₂Cr₂O₇** (orange → **green**) or **acidified KMnO₄** (purple → colourless): **C₂H₅OH + [O] → CH₃CHO + H₂O** (ethanal; distil it off as it forms), then **CH₃CHO + [O] → CH₃COOH** (ethanoic acid; reflux with excess oxidant). Also atmospheric oxidation by **bacteria (Acetobacter)** turns wine and palm wine **sour** (vinegar);
   - **secondary alkanols** are oxidised to **alkanones (ketones)**: CH₃CH(OH)CH₃ + [O] → **CH₃COCH₃ (propanone)** + H₂O; no further oxidation;
   - **tertiary alkanols** are **not oxidised** easily (no hydrogen on the –OH carbon): K₂Cr₂O₇ stays orange;
   - the **breathalyser** test uses acidified K₂Cr₂O₇ (orange → green) to detect ethanol in a driver's breath.
-- **Dehydration:** with **excess conc. H₂SO₄ at 170 °C** (or Al₂O₃ at 350 °C) → **ethene**: C₂H₅OH → C₂H₄ + H₂O; with **excess ethanol at about 140 °C** → **ethoxyethane (diethyl ether)**: 2C₂H₅OH → C₂H₅OC₂H₅ + H₂O.
-- **Esterification:** with **alkanoic acids** in the presence of **concentrated H₂SO₄** (catalyst and dehydrating agent), on warming: **alkanol + alkanoic acid ⇌ ester + water**: **C₂H₅OH + CH₃COOH ⇌ CH₃COOC₂H₅ + H₂O** (**ethyl ethanoate**, with a **fruity/sweet smell**). This is reversible and slow.
-- **With halogen compounds:** PCl₅ → C₂H₅Cl + POCl₃ + HCl (steamy HCl fumes: test for –OH); with HBr → bromoethane.
+- **Dehydration:** with **excess conc. H₂SO₄ at 170 °C** (or Al₂O₃ at 350 °C) → **ethene**: \(\mathrm{C_{2}H_{5}OH \longrightarrow C_{2}H_{4} + H_{2}O}\); with **excess ethanol at about 140 °C** → **ethoxyethane (diethyl ether)**: \(\mathrm{2C_{2}H_{5}OH}\) \(\longrightarrow \mathrm{C_{2}H_{5}OC_{2}H_{5} + H_{2}O}\).
+- **Esterification:** with **alkanoic acids** in the presence of **concentrated H₂SO₄** (catalyst and dehydrating agent), on warming: **alkanol + alkanoic acid ⇌ ester + water**: **\(\mathrm{C_{2}H_{5}OH + CH_{3}COOH}\) \(\rightleftharpoons \mathrm{CH_{3}COOC_{2}H_{5} + H_{2}O}\)** (**ethyl ethanoate**, with a **fruity/sweet smell**). This is reversible and slow.
+- **With halogen compounds:** \(\mathrm{PCl_{5}}\) \(\longrightarrow \mathrm{C_{2}H_{5}Cl} +\) \(\mathrm{POCl_{3}} +\) \(\mathrm{HCl}\) (steamy HCl fumes: test for –OH); with HBr → bromoethane.
 - **Lucas test (distinguishing 1°, 2° and 3° alkanols):** **Lucas reagent = concentrated HCl + anhydrous zinc chloride (ZnCl₂)**. The alkanol is converted to an insoluble chloroalkane, which makes the solution **cloudy (turbid)**:
   - **tertiary: cloudiness appears immediately** at room temperature;
   - **secondary: cloudiness within about 5 minutes**;
@@ -360,7 +360,7 @@ N['Oxygen-containing organic compounds'] = r"""
 ## Alkanals (aldehydes) and alkanones (ketones)
 - **Carbonyl group (>C=O)** in both.
   - **Alkanals: –CHO** at the **end** of the chain; general formula **CₙH₂ₙ₊₁CHO** (CₙH₂ₙO); names end in **-al**: **methanal HCHO (formaldehyde)**, **ethanal CH₃CHO (acetaldehyde)**, propanal C₂H₅CHO.
-  - **Alkanones: >C=O** within the chain (bonded to two carbons); general formula **CₙH₂ₙO** (n ≥ 3); names end in **-one**: **propanone CH₃COCH₃ (acetone, dimethyl ketone)**, butanone CH₃COC₂H₅.
+  - **Alkanones: >\(C=O\)** within the chain (bonded to two carbons); general formula **CₙH₂ₙO** (n ≥ 3); names end in **-one**: **propanone CH₃COCH₃ (acetone, dimethyl ketone)**, butanone CH₃COC₂H₅.
   - Alkanals and alkanones with the same number of carbons are **functional group isomers** (propanal and propanone, C₃H₆O).
 - **Preparation:** **oxidation of primary alkanols → alkanals** (distil off the alkanal as it forms to stop further oxidation to the acid); **oxidation of secondary alkanols → alkanones**: acidified K₂Cr₂O₇; also ethyne + water (HgSO₄) → ethanal; dehydrogenation of alkanols over hot copper.
 - **Properties:** methanal is a gas (its 40% solution in water is **formalin**); ethanal and propanone are volatile liquids with characteristic smells; lower members are soluble in water; both undergo **addition reactions** at the C=O bond (e.g. with **hydrogen cyanide → cyanohydrins**, with **sodium hydrogensulphite → crystalline addition compounds**) and **condensation reactions** with **2,4-dinitrophenylhydrazine (Brady's reagent)**, giving a **yellow/orange precipitate** with **both** (test for the carbonyl group). Both are reduced to alkanols (alkanals → primary, alkanones → secondary) by H₂/Ni or LiAlH₄/NaBH₄.
@@ -379,23 +379,23 @@ N['Oxygen-containing organic compounds'] = r"""
 
 ## Alkanoic acids (carboxylic acids)
 - **General formula CₙH₂ₙ₊₁COOH** (CₙH₂ₙO₂); functional group **–COOH (carboxyl)**. Names end in **-oic acid**: **methanoic acid HCOOH** (formic acid: in **ant and bee stings, nettles**), **ethanoic acid CH₃COOH** (acetic acid: **vinegar** is about 4–6% ethanoic acid), propanoic acid C₂H₅COOH, butanoic acid (rancid butter). **Long-chain acids** (**fatty acids**): **palmitic acid** (C₁₅H₃₁COOH), **stearic acid** (C₁₇H₃₅COOH, octadecanoic acid), **oleic acid** (C₁₇H₃₃COOH, unsaturated). Others: **benzoic acid** C₆H₅COOH (food preservative), **ethanedioic acid (oxalic acid)** (COOH)₂, citric acid, lactic acid.
-- **Preparation:** **oxidation of primary alkanols or alkanals** with excess **acidified K₂Cr₂O₇ or KMnO₄** (reflux): C₂H₅OH → CH₃CHO → CH₃COOH; **bacterial oxidation** of dilute ethanol (wine/palm wine) by **Acetobacter** in air → **vinegar**; industrially: methanol + CO (Monsanto process); hydrolysis of esters and nitriles.
+- **Preparation:** **oxidation of primary alkanols or alkanals** with excess **acidified K₂Cr₂O₇ or KMnO₄** (reflux): \(\mathrm{C_{2}H_{5}OH \longrightarrow CH_{3}CHO}\) → CH₃COOH; **bacterial oxidation** of dilute ethanol (wine/palm wine) by **Acetobacter** in air → **vinegar**; industrially: methanol + CO (Monsanto process); hydrolysis of esters and nitriles.
 - **Properties:**
   - lower members are colourless liquids with **sharp (pungent) smells** (vinegar), soluble in water; **higher boiling points** than alkanols of similar mass (they form **hydrogen-bonded dimers**); pure ethanoic acid freezes at 17 °C (**glacial ethanoic acid**);
-  - **weak acids** (partially ionised): CH₃COOH ⇌ CH₃COO⁻ + H⁺; turn **blue litmus red**;
-  - react with **reactive metals** → salt + **hydrogen**: 2CH₃COOH + Mg → (CH₃COO)₂Mg + H₂;
-  - react with **bases/alkalis** → salt + water: CH₃COOH + NaOH → CH₃COONa + H₂O (sodium ethanoate);
-  - react with **trioxocarbonates(IV) and hydrogentrioxocarbonates(IV)** → **effervescence of CO₂** (turns lime water milky): **2CH₃COOH + Na₂CO₃ → 2CH₃COONa + H₂O + CO₂**; CH₃COOH + NaHCO₃ → CH₃COONa + H₂O + CO₂ (**test for –COOH**, which distinguishes acids from alkanols);
+  - **weak acids** (partially ionised): \(\mathrm{CH_{3}COOH}\) \(\rightleftharpoons \mathrm{CH_{3}COO^{-}} +\) \(\mathrm{H^{} +\) \(\mathrm{}}\); turn **blue litmus red**;
+  - react with **reactive metals** → salt + **hydrogen**: \(\mathrm{2CH_{3}COOH + Mg}\) \(\longrightarrow \mathrm{(CH_{3}COO)_{2}Mg + H_{2}}\);
+  - react with **bases/alkalis** → salt + water: \(\mathrm{CH_{3}COOH + NaOH}\) \(\longrightarrow \mathrm{CH_{3}COONa + H_{2}O}\) (sodium ethanoate);
+  - react with **trioxocarbonates(IV) and hydrogentrioxocarbonates(IV)** → **effervescence of CO₂** (turns lime water milky): **\(\mathrm{2CH_{3}COOH + Na_{2}CO_{3}}\) \(\longrightarrow \mathrm{2CH_{3}COONa} +\) \(\mathrm{H_{2}O} +\) \(\mathrm{CO_{2}}\)**; \(\mathrm{CH_{3}COOH + NaHCO_{3}}\) \(\longrightarrow \mathrm{CH_{3}COONa} +\) \(\mathrm{H_{2}O} +\) \(\mathrm{CO_{2}}\) (**test for –COOH**, which distinguishes acids from alkanols);
   - **esterification** with alkanols (conc. H₂SO₄ catalyst) → esters;
   - with PCl₅ → acid chlorides; reduced (LiAlH₄) to primary alkanols;
   - **methanoic acid** is also a **reducing agent** (gives a silver mirror with Tollens', and decolourises KMnO₄) and is dehydrated by conc. H₂SO₄ to CO.
 - **Uses:** **ethanoic acid (vinegar)**: **flavouring and preserving food** (pickles), making **esters**, **cellulose ethanoate** (rayon, photographic film, plastics), **vinyl acetate (PVA glue)**, drugs (**aspirin**), dyes; **methanoic acid**: **coagulating rubber latex**, dyeing, tanning leather; **benzoic acid/sodium benzoate**: **food preservative**; **fatty acids**: making soaps, candles (stearic acid), cosmetics; citric acid in drinks.
 
 ## Esters
-- **Esters** (alkyl alkanoates, **RCOOR′**) are formed by the reaction of an **alkanoic acid with an alkanol** (**esterification**), with **concentrated H₂SO₄** as catalyst (and to remove water), on warming: **CH₃COOH + C₂H₅OH ⇌ CH₃COOC₂H₅ + H₂O**. The reaction is **slow and reversible**; the yield is increased by using excess alcohol/acid or removing water (Le Chatelier).
+- **Esters** (alkyl alkanoates, **RCOOR′**) are formed by the reaction of an **alkanoic acid with an alkanol** (**esterification**), with **concentrated H₂SO₄** as catalyst (and to remove water), on warming: **\(\mathrm{CH_{3}COOH + C_{2}H_{5}OH}\) \(\rightleftharpoons \mathrm{CH_{3}COOC_{2}H_{5} + H_{2}O}\)**. The reaction is **slow and reversible**; the yield is increased by using excess alcohol/acid or removing water (Le Chatelier).
 - **Naming:** the **alkyl part from the alcohol comes first**, then the **acid part (-oate)**: **ethyl ethanoate CH₃COOC₂H₅** (ethanoic acid + ethanol); **methyl ethanoate CH₃COOCH₃**; **ethyl methanoate HCOOC₂H₅**; propyl ethanoate; **methyl butanoate**; **pentyl ethanoate** (banana/pear smell); octyl ethanoate (orange).
 - **Properties:** **sweet, fruity smells** (responsible for the **flavours and smells of fruits and flowers**); colourless, volatile liquids; **insoluble or slightly soluble in water** (no –OH hydrogen bonds), lower boiling points than the acids; neutral.
-- **Hydrolysis:** esters are hydrolysed back to the acid and alcohol by heating with **dilute acid** (reversible) or with **alkali** (irreversible, giving the salt of the acid: **saponification**): CH₃COOC₂H₅ + NaOH → CH₃COONa + C₂H₅OH.
+- **Hydrolysis:** esters are hydrolysed back to the acid and alcohol by heating with **dilute acid** (reversible) or with **alkali** (irreversible, giving the salt of the acid: **saponification**): \(\mathrm{CH_{3}COOC_{2}H_{5} + NaOH}\) \(\longrightarrow \mathrm{CH_{3}COONa + C_{2}H_{5}OH}\).
 - **Uses:** **artificial flavourings** (sweets, drinks, ice cream) and **perfumes**; **solvents** (ethyl ethanoate in **nail varnish**, glues, paints, lacquers); **plasticisers**; **polyesters (terylene)** for clothing and bottles; **fats and oils** are natural esters; **aspirin** is an ester.
 
 ## Fats and oils
@@ -406,7 +406,7 @@ N['Oxygen-containing organic compounds'] = r"""
 - **Uses:** food (energy, vitamins A, D, E, K), **soap and margarine making**, cosmetics, candles, lubricants, paints (drying oils), biodiesel.
 
 ## Soaps and detergents
-- **Soap making (saponification):** **boiling fats or oils with concentrated sodium hydroxide (caustic soda)** (or potassium hydroxide) hydrolyses the ester to **glycerol** and the **sodium salts of the fatty acids (soap)**: **fat/oil + 3NaOH → 3RCOONa (soap) + propane-1,2,3-triol (glycerol)**. E.g. glyceryl tristearate + 3NaOH → 3C₁₇H₃₅COONa (sodium stearate) + C₃H₅(OH)₃. **Common salt (NaCl) is added to "salt out" (precipitate) the soap**, which floats and is skimmed off; glycerol remains in the solution (recovered). Perfumes, colours and fillers are added. **Potassium soaps** are softer (liquid soaps, shaving cream). Local soap (**black soap/ose dudu**) is made from **palm kernel oil or shea butter** and **potash from burnt plant ash** (cocoa pods, plantain peels).
+- **Soap making (saponification):** **boiling fats or oils with concentrated sodium hydroxide (caustic soda)** (or potassium hydroxide) hydrolyses the ester to **glycerol** and the **sodium salts of the fatty acids (soap)**: **fat/oil + 3NaOH → 3RCOONa (soap) + propane-1,2,3-triol (glycerol)**. E.g. glyceryl tristearate + \(\mathrm{3NaOH \longrightarrow 3C_{17}H_{35}COONa}\) (sodium stearate) + C₃H₅(OH)₃. **Common salt (NaCl) is added to "salt out" (precipitate) the soap**, which floats and is skimmed off; glycerol remains in the solution (recovered). Perfumes, colours and fillers are added. **Potassium soaps** are softer (liquid soaps, shaving cream). Local soap (**black soap/ose dudu**) is made from **palm kernel oil or shea butter** and **potash from burnt plant ash** (cocoa pods, plantain peels).
 - **How soap cleans:** a soap molecule has a **long hydrocarbon "tail"** that is **hydrophobic (water-repelling, oil-loving)** and an **ionic "head" (–COO⁻Na⁺)** that is **hydrophilic (water-loving)**. The tails dissolve in grease and oil, the heads stay in water; agitation breaks the grease into small droplets surrounded by soap molecules (**micelles**), which are **emulsified** and washed away. Soap also lowers the surface tension of water so it wets cloth better.
 - **Soap and hard water:** soap forms an insoluble **scum** (calcium/magnesium stearate) with Ca²⁺ and Mg²⁺ in hard water, wasting soap. (See Oxygen and Sulphur.)
 - **Soapless (synthetic) detergents:** made from **petroleum** (e.g. **sodium alkylbenzenesulphonates**, made by sulphonating alkylbenzenes with conc. H₂SO₄ and neutralising with NaOH; sodium alkyl sulphates). Like soap they have a hydrophobic tail and hydrophilic head (–SO₃⁻Na⁺).
@@ -417,9 +417,9 @@ N['Oxygen-containing organic compounds'] = r"""
 ## Carbohydrates
 - **Carbohydrates** are compounds of **carbon, hydrogen and oxygen** with the general formula **Cₓ(H₂O)ᵧ** (hydrogen and oxygen in the ratio **2 : 1**, as in water).
 - **Monosaccharides (simple sugars):** **glucose** (grape sugar, dextrose) and **fructose** (fruit sugar), both **C₆H₁₂O₆** (isomers); galactose. Sweet, crystalline, soluble in water; **reducing sugars** (give a **brick-red precipitate with Fehling's/Benedict's solution** and a silver mirror with Tollens').
-- **Disaccharides:** **sucrose** (cane sugar, table sugar), **maltose** (malt sugar), **lactose** (milk sugar): **C₁₂H₂₂O₁₁**; formed from two monosaccharides by **condensation** (loss of water) and **hydrolysed** back by dilute acid or enzymes: **C₁₂H₂₂O₁₁ + H₂O → C₆H₁₂O₆ + C₆H₁₂O₆** (sucrose → glucose + fructose: **invert sugar**). **Maltose and lactose are reducing sugars**; **sucrose is a non-reducing sugar** (it gives Fehling's/Benedict's only after hydrolysis by boiling with dilute HCl and neutralising).
+- **Disaccharides:** **sucrose** (cane sugar, table sugar), **maltose** (malt sugar), **lactose** (milk sugar): **C₁₂H₂₂O₁₁**; formed from two monosaccharides by **condensation** (loss of water) and **hydrolysed** back by dilute acid or enzymes: **\(\mathrm{C_{12}H_{22}O_{11} + H_{2}O}\) \(\longrightarrow \mathrm{C_{6}H_{12}O_{6} + C_{6}H_{12}O_{6}}\)** (sucrose → glucose + fructose: **invert sugar**). **Maltose and lactose are reducing sugars**; **sucrose is a non-reducing sugar** (it gives Fehling's/Benedict's only after hydrolysis by boiling with dilute HCl and neutralising).
 - **Polysaccharides:** **starch** (in cassava, yam, maize, rice, potatoes; the plant energy store), **cellulose** (plant cell walls: cotton, wood, paper), **glycogen** (animal starch, in liver and muscles): **(C₆H₁₀O₅)ₙ**, condensation polymers of glucose. Not sweet, insoluble (or colloidal), non-reducing. **Test for starch: iodine solution turns blue-black.** Starch is **hydrolysed** by **boiling with dilute acid** → glucose, or by **enzymes** (**amylase/ptyalin** in saliva, **diastase** in malt) → maltose → glucose.
-- **Uses of carbohydrates:** **food and energy** (respiration: C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + energy); **fermentation to ethanol**; **starch**: laundry (stiffening cloth), adhesives (glue), paper, textiles; **cellulose**: **paper**, **cotton** textiles, **rayon** (artificial silk) and cellulose ethanoate, explosives (gun cotton, cellulose nitrate), building (wood); glucose: drips for patients, sweets; sucrose: sweetener, preservative (jams).
+- **Uses of carbohydrates:** **food and energy** (respiration: \(\mathrm{C_{6}H_{12}O_{6} + 6O_{2}}\) \(\longrightarrow \mathrm{6CO_{2} + 6H_{2}O}\) + energy); **fermentation to ethanol**; **starch**: laundry (stiffening cloth), adhesives (glue), paper, textiles; **cellulose**: **paper**, **cotton** textiles, **rayon** (artificial silk) and cellulose ethanoate, explosives (gun cotton, cellulose nitrate), building (wood); glucose: drips for patients, sweets; sucrose: sweetener, preservative (jams).
 - **Molisch test** (α-naphthol + conc. H₂SO₄ → violet ring) detects all carbohydrates.
 
 ## Proteins
@@ -442,7 +442,7 @@ N['Oxygen-containing organic compounds'] = r"""
 
 ## Common traps
 - **Alkanols: –OH; 1° (–CH₂OH), 2° (>CHOH), 3° (≡COH).** **Lucas test (conc. HCl + ZnCl₂): 3° cloudy at once, 2° in ~5 min, 1° no cloudiness.**
-- **Fermentation: zymase (yeast), anaerobic, ~30 °C: C₆H₁₂O₆ → 2C₂H₅OH + 2CO₂**; diastase (starch → maltose), maltase (maltose → glucose), invertase (sucrose → glucose + fructose). Stops at ~15% ethanol; fractional distillation gives 95.6%.
+- **Fermentation: zymase (yeast), anaerobic, ~30 °C: \(\mathrm{C_{6}H_{12}O_{6}}\) \(\longrightarrow \mathrm{2C_{2}H_{5}OH + 2CO_{2}}\)**; diastase (starch → maltose), maltase (maltose → glucose), invertase (sucrose → glucose + fructose). Stops at ~15% ethanol; fractional distillation gives 95.6%.
 - **Industrial ethanol: ethene + steam (H₃PO₄ catalyst, 300 °C, 60–70 atm).** **Methanol from CO + 2H₂; methanol causes blindness.**
 - **Oxidation with acidified K₂Cr₂O₇ (orange → green): 1° → alkanal → alkanoic acid; 2° → alkanone; 3° → no reaction.**
 - **Ethanol + conc. H₂SO₄: 170 °C (excess acid) → ethene; 140 °C (excess ethanol) → ethoxyethane.**
@@ -477,7 +477,7 @@ N['Oxygen-containing organic compounds'] = r"""
 ## Alcohols 🧠 "One, Two, Three: Primary, Secondary, Tertiary by the carbon's neighbours"
 - **–OH** group; CₙH₂ₙ₊₁OH; methanol, **ethanol**, propan-1-ol (1°), **propan-2-ol (2°)**, 2-methylpropan-2-ol (3°).
 - **Fermentation:** starch →(diastase) maltose →(maltase) glucose →(**zymase**, yeast, no air, ~30 °C) **2C₂H₅OH + 2CO₂**. Industry: **ethene + steam** (H₃PO₄).
-- Reactions: burns cleanly; **+ Na → H₂**; **+ conc. H₂SO₄, 170 °C → ethene**; + acid → **ester**.
+- Reactions: burns cleanly; **+ \(\mathrm{Na \longrightarrow H_{2}}\)**; **+ conc. H₂SO₄, 170 °C → ethene**; + acid → **ester**.
 - **Lucas test** (conc. HCl + ZnCl₂): **3° cloudy at once, 2° in 5 minutes, 1° stays clear**.
 - **Methanol** is poisonous (blindness); methylated spirit = ethanol + methanol.
 
@@ -493,7 +493,7 @@ N['Oxygen-containing organic compounds'] = r"""
 === Step: Acids and esters ===
 ## Acids and esters 🧠 "Acid + Alcohol = sweet-smelling Ester + water"
 - **–COOH**; methanoic (ant stings, coagulates latex), **ethanoic (vinegar)**, stearic (fatty acid).
-- Weak acids: + Mg → H₂; + NaOH → salt + water; **+ NaHCO₃/Na₂CO₃ → CO₂** (test).
+- Weak acids: + \(\mathrm{Mg \longrightarrow H_{2}}\); + NaOH → salt + water; **+ NaHCO₃/\(\mathrm{Na_{2}CO_{3} \longrightarrow CO_{2}}\)** (test).
 - **Esterification** (conc. H₂SO₄, warm, reversible): CH₃COOH + C₂H₅OH ⇌ **CH₃COOC₂H₅ (ethyl ethanoate)** + H₂O.
 - Name: **alcohol part first** (ethyl), **acid part -oate** (ethanoate).
 - Esters: **fruity smells** → flavourings, perfumes, solvents; hydrolysed by acid or alkali.

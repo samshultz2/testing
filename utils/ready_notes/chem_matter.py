@@ -44,7 +44,7 @@ N['Separation and purification'] = r"""
 - **Separating funnel:** separates **immiscible liquids** (oil and water, kerosene and water); the **denser** liquid forms the lower layer and is run off first.
 - **Sublimation:** separates a solid that **sublimes** (changes directly from solid to vapour on heating) from one that does not. Substances that sublime: **iodine, ammonium chloride (NH₄Cl), naphthalene, solid carbon(IV) oxide (dry ice), anhydrous iron(III) chloride, anhydrous aluminium chloride, benzoic acid**. E.g. NH₄Cl from NaCl; iodine from sand.
 - **Chromatography:** separates components of a mixture by their different rates of movement through a medium (**paper, column, thin layer**), carried by a **solvent** (mobile phase) over the **stationary phase**. Used for **dyes, inks, pigments (chlorophyll), amino acids, sugars**, testing purity and identifying substances (forensics, food colours).
-  - **Formula:** **Rf (retardation factor) = distance moved by the spot ÷ distance moved by the solvent front** (always less than 1). E.g. spot 3 cm, solvent 6 cm → Rf = 0.5.
+  - **Formula:** **Rf (retardation factor) = distance moved by the spot ÷ distance moved by the solvent front** (always less than 1). E.g. spot 3 cm, solvent 6 cm → \(Rf = 0.5\).
   - The component **most soluble in the solvent** (least attracted to the paper) moves **farthest**.
 - **Magnetic separation:** iron filings from sulphur or sand.
 - **Sieving:** different particle sizes (garri, sand).
@@ -127,14 +127,14 @@ N['Chemical combination'] = r"""
 
 ## Symbols, formulae and equations
 - A **chemical symbol** represents one atom of an element (H, O, Na from *natrium*, K from *kalium*, Fe from *ferrum*, Cu from *cuprum*, Ag from *argentum*, Pb from *plumbum*, Sn from *stannum*, Hg from *hydrargyrum*, Au from *aurum*).
-- **Valency:** the combining power of an element (the number of hydrogen atoms it combines with or displaces, or electrons lost/gained/shared). Common valencies: H, Na, K, Ag, Cl, Br, I = 1; O, Mg, Ca, Zn, Ba, Cu (in copper(II)), Fe (in iron(II)) = 2; Al, N (in ammonia), Fe (in iron(III)) = 3; C, Si = 4.
+- **Valency:** the combining power of an element (the number of hydrogen atoms it combines with or displaces, or electrons lost/gained/shared). Common valencies: \(H, Na, K, Ag, Cl, Br, I = 1\); O, Mg, Ca, Zn, Ba, Cu (in copper(II)), Fe (in iron(II)) = 2; Al, N (in ammonia), Fe (in iron(III)) = 3; \(C, Si = 4\).
 - **Radicals (groups):** OH⁻ (hydroxide, 1), NO₃⁻ (trioxonitrate(V), 1), HCO₃⁻ (hydrogentrioxocarbonate(IV), 1), NH₄⁺ (ammonium, 1), SO₄²⁻ (tetraoxosulphate(VI), 2), CO₃²⁻ (trioxocarbonate(IV), 2), SO₃²⁻ (trioxosulphate(IV), 2), PO₄³⁻ (tetraoxophosphate(V), 3).
 - **Writing formulae** by exchanging valencies: aluminium (3) and oxygen (2) → **Al₂O₃**; calcium (2) and hydroxide (1) → **Ca(OH)₂**; ammonium (1) and sulphate (2) → **(NH₄)₂SO₄**.
 - **Empirical formula:** the **simplest whole-number ratio** of atoms in a compound (CH₂O for glucose). **Molecular formula:** the **actual number** of atoms of each element in one molecule (C₆H₁₂O₆). **Molecular formula = (empirical formula)ₙ**, where **n = relative molecular mass ÷ empirical formula mass**.
 - **Finding an empirical formula:** divide each element's % (or mass) by its relative atomic mass, then divide by the smallest answer.
   - Example: a compound has C 40%, H 6.7%, O 53.3%. C: 40 ÷ 12 = 3.33; H: 6.7 ÷ 1 = 6.7; O: 53.3 ÷ 16 = 3.33. Divide by 3.33 → 1 : 2 : 1 → **CH₂O**. If Mr = 180: 180 ÷ 30 = 6 → **C₆H₁₂O₆**.
 - **Percentage composition:** **% of element = (number of atoms × Ar ÷ Mr) × 100**. E.g. % N in NH₄NO₃ (Mr 80) = (28 ÷ 80) × 100 = **35%**. % water in CuSO₄·5H₂O (Mr 250) = (90 ÷ 250) × 100 = **36%**.
-- A **chemical equation** shows reactants and products with state symbols (s), (l), (g), (aq), and must be **balanced** (same number of each kind of atom on both sides, obeying conservation of mass). E.g. 2H₂(g) + O₂(g) → 2H₂O(l).
+- A **chemical equation** shows reactants and products with state symbols (s), (l), (g), (aq), and must be **balanced** (same number of each kind of atom on both sides, obeying conservation of mass). E.g. \(\mathrm{2H_{2}(g) + O_{2}(g)}\) \(\longrightarrow \mathrm{2H_{2}O(l)}\).
 
 ## Relative atomic mass and the mole
 - **Relative atomic mass (Ar):** the average mass of one atom of an element compared with **one-twelfth (1/12) the mass of one atom of carbon-12**. (H = 1, C = 12, N = 14, O = 16, Na = 23, Mg = 24, Al = 27, S = 32, Cl = 35.5, K = 39, Ca = 40, Fe = 56, Cu = 63.5 or 64, Zn = 65, Ag = 108, Pb = 207.)
@@ -142,7 +142,7 @@ N['Chemical combination'] = r"""
 - **The mole:** the amount of substance that contains as many particles (atoms, molecules, ions, electrons) as there are atoms in **exactly 12 g of carbon-12**, i.e. **6.02 × 10²³** particles (**Avogadro's constant, L or Nₐ**).
 - **Molar mass (M):** the mass of one mole, in g/mol (numerically equal to Ar or Mr).
 - **Key formulas:**
-  - **number of moles (n) = mass ÷ molar mass** (n = m ÷ M);
+  - **number of moles (n) = mass ÷ molar mass** (\(n = m \div M\));
   - **number of particles = n × 6.02 × 10²³**;
   - **for gases: n = volume ÷ molar volume** (**22.4 dm³ at s.t.p.**, 24 dm³ at room temperature);
   - **for solutions: n = concentration (mol/dm³) × volume (dm³)**; volume in cm³ ÷ 1000 = dm³;
@@ -157,8 +157,8 @@ N['Chemical combination'] = r"""
 ## Stoichiometry (calculations from equations)
 - The coefficients of a balanced equation give the **mole ratio** of reactants and products.
 - **Steps:** write the balanced equation → convert the given quantity to moles → use the mole ratio → convert to the required unit.
-- **Example 1:** What mass of CaO is obtained by heating 50 g CaCO₃? CaCO₃ → CaO + CO₂. 50 ÷ 100 = 0.5 mol CaCO₃ → 0.5 mol CaO → 0.5 × 56 = **28 g**. Volume of CO₂ at s.t.p. = 0.5 × 22.4 = **11.2 dm³**.
-- **Example 2:** Mass of magnesium needed to produce 2.24 dm³ of H₂ at s.t.p.: Mg + 2HCl → MgCl₂ + H₂. 2.24 ÷ 22.4 = 0.1 mol H₂ → 0.1 mol Mg → **2.4 g**.
+- **Example 1:** What mass of CaO is obtained by heating 50 g CaCO₃? \(\mathrm{CaCO_{3} \longrightarrow CaO + CO_{2}}\). 50 ÷ 100 = 0.5 mol CaCO₃ → 0.5 mol CaO → 0.5 × 56 = **28 g**. Volume of CO₂ at s.t.p. = 0.5 × 22.4 = **11.2 dm³**.
+- **Example 2:** Mass of magnesium needed to produce 2.24 dm³ of H₂ at s.t.p.: \(\mathrm{Mg + 2HCl \longrightarrow MgCl_{2} + H_{2}}\). 2.24 ÷ 22.4 = 0.1 mol H₂ → 0.1 mol Mg → **2.4 g**.
 - **Limiting reagent:** the reactant that is completely used up and so decides how much product forms; the other is **in excess**.
 - **Percentage yield = (actual yield ÷ theoretical yield) × 100.**
 
@@ -174,7 +174,7 @@ N['Chemical combination'] = r"""
 - Laws: conservation of mass, definite proportions, multiple proportions, reciprocal proportions.
 - Symbols, valencies, radicals; formulae by exchanging valencies; empirical vs molecular formula; % composition.
 - Ar (1/12 of C-12); Mr; mole = 6.02 × 10²³ particles.
-- n = m ÷ M; n = V ÷ 22.4 (gas at s.t.p.); n = C × V (solution).
+- \(n = m \div M\); \(n = V \div 22.4 (gas at s.t.p.)\); n = C × V (solution).
 - Stoichiometry: moles → ratio → answer; limiting reagent; % yield.
 
 === Easy ways to remember ===
@@ -187,7 +187,7 @@ N['Chemical combination'] = r"""
 ## Four laws 🧠 "Conserve, Define, Multiply, Reciprocate"
 - **Conservation of mass:** mass before = mass after.
 - **Definite proportions:** one compound, always the same ratio (water H : O = 1 : 8 by mass).
-- **Multiple proportions:** two elements, several compounds → simple ratio (O in CO : CO₂ = 1 : 2).
+- **Multiple proportions:** two elements, several compounds → simple ratio (O in CO : \(CO_{2} = 1\) : 2).
 - **Reciprocal proportions:** C and O each combine with H; the same C : O ratio appears in CO₂.
 
 === Step: Formulae ===
@@ -199,29 +199,29 @@ N['Chemical combination'] = r"""
 
 === Step: The mole ===
 ## Moles 🧠 "Mass over Molar mass; Volume over 22.4; Concentration times Volume"
-- **n = m ÷ M** (4.9 g H₂SO₄ = 0.05 mol).
-- **n = V ÷ 22.4** (gas at s.t.p., dm³).
-- **n = C × V** (solution; V in dm³ = cm³ ÷ 1000).
+- **\(n = m \div M\)** (4.9 g H₂SO₄ = 0.05 mol).
+- **\(n = V \div 22.4\)** (gas at s.t.p., dm³).
+- **\(n = C \times V\)** (solution; V in dm³ = cm³ ÷ 1000).
 - **Particles = n × 6.02 × 10²³.**
 - **g/dm³ = mol/dm³ × M.**
 
 === Step: Calculating from equations ===
 ## Stoichiometry 🧠 "Moles, Ratio, Back again"
-- CaCO₃ → CaO + CO₂: 50 g CaCO₃ = 0.5 mol → 0.5 mol CaO = **28 g**, and 0.5 mol CO₂ = **11.2 dm³**.
-- Mg + 2HCl → MgCl₂ + H₂: 0.1 mol H₂ needs 0.1 mol Mg = **2.4 g**.
+- \(\mathrm{CaCO_{3} \longrightarrow CaO + CO_{2}}\): 50 g CaCO₃ = 0.5 mol → 0.5 mol CaO = **28 g**, and 0.5 mol CO₂ = **11.2 dm³**.
+- \(\mathrm{Mg + 2HCl \longrightarrow MgCl_{2} + H_{2}}\): 0.1 mol H₂ needs 0.1 mol Mg = **2.4 g**.
 - **Limiting reagent** runs out first. **% yield = actual ÷ theoretical × 100.**
 
 ## Quick summary
 - Conservation, definite, multiple, reciprocal proportions.
 - Formulae from valencies; empirical and molecular formulae; % composition.
-- Mole = 6.02 × 10²³; n = m/M, V/22.4, C × V.
+- Mole = 6.02 × 10²³; \(n = m/M, V/22.4, C \times V\).
 - Stoichiometry, limiting reagent, % yield.
 
 ## Quick revision: memory hooks
-- 🧠 **"Moles = Mass over Molar mass" — "n = m/M".**
+- 🧠 **"Moles = Mass over Molar mass" — "\(n = m/M\)".**
 - 🧠 **"Gas: 22.4 per mole at s.t.p."**; **"Solution: moles = C × V (in dm³)"** — divide cm³ by 1000.
 - 🧠 **"Percent → divide by mass → divide by smallest"** for empirical formulae.
-- 🧠 **"Dilute: C₁V₁ = C₂V₂."**
+- 🧠 **"Dilute: \(C_{1}V_{1} = C_{2}V_{2}\)."**
 - 🧠 **Laws: "Conserve, Constant, Multiple, Reciprocal" — CCMR.**
 """
 
@@ -325,22 +325,22 @@ N['Gas laws'] = r"""
 
 ## Boyle's law
 - **At constant temperature, the volume of a fixed mass of gas is inversely proportional to its pressure.**
-- **Formula: P₁V₁ = P₂V₂** (PV = constant). Graph of P against V is a curve (hyperbola); P against 1/V is a straight line through the origin.
+- **Formula: \(P_{1}V_{1} = P_{2}V_{2}\)** (PV = constant). Graph of P against V is a curve (hyperbola); P against 1/V is a straight line through the origin.
 - Kinetic explanation: halving the volume doubles the number of collisions per second on each unit area of wall → pressure doubles.
 - **Example:** 200 cm³ of gas at 750 mmHg is compressed to 150 cm³ at constant temperature. P₂ = 750 × 200 ÷ 150 = **1000 mmHg**.
 
 ## Charles' law
 - **At constant pressure, the volume of a fixed mass of gas is directly proportional to its absolute temperature.**
-- **Formula: V₁/T₁ = V₂/T₂** (V/T = constant). Graph of V against T (K) is a straight line through the origin; extrapolated to zero volume it meets **−273 °C (absolute zero, 0 K)**.
+- **Formula: \(V_{1}/T_{1} = V_{2}/T_{2}\)** (V/T = constant). Graph of V against T (K) is a straight line through the origin; extrapolated to zero volume it meets **−273 °C (absolute zero, 0 K)**.
 - **Example:** 300 cm³ at 27 °C heated to 127 °C at constant pressure: V₂ = 300 × 400 ÷ 300 = **400 cm³**.
-- **Pressure law (Gay-Lussac's/Amontons' temperature law):** at constant volume, **P₁/T₁ = P₂/T₂** (pressure ∝ absolute temperature): why aerosol cans burst when heated.
+- **Pressure law (Gay-Lussac's/Amontons' temperature law):** at constant volume, **\(P_{1}/T_{1} = P_{2}/T_{2}\)** (pressure ∝ absolute temperature): why aerosol cans burst when heated.
 
 ## The general gas equation
-- **Combined gas law: P₁V₁/T₁ = P₂V₂/T₂.**
+- **Combined gas law: \(P_{1}V_{1}/T_{1} = P_{2}V_{2}/T_{2}\).**
 - **Example:** 380 cm³ of gas at 27 °C and 800 mmHg; volume at s.t.p.: V₂ = (800 × 380 × 273) ÷ (300 × 760) = **364 cm³** (approximately).
-- **Ideal gas equation: PV = nRT**, where n = number of moles, **R = molar gas constant = 8.314 J/(mol·K)** (= 0.082 atm dm³ mol⁻¹ K⁻¹).
-  - Example: volume of 2 mol of gas at 300 K and 1.0 × 10⁵ Pa: V = nRT ÷ P = 2 × 8.314 × 300 ÷ 100 000 = **0.0499 m³ ≈ 49.9 dm³**.
-  - Also: **n = m ÷ M**, so **PV = (m/M)RT**, and **density ρ = PM ÷ RT**.
+- **Ideal gas equation: \(PV = nRT\)**, where n = number of moles, **R = molar gas constant = 8.314 J/(mol·K)** (= 0.082 atm dm³ mol⁻¹ K⁻¹).
+  - Example: volume of 2 mol of gas at 300 K and 1.0 × 10⁵ Pa: V = nRT ÷ P = 2 × 8.314 × 300 ÷ 100 000 = **\(0.0499 m^{3} \approx 49.9 dm^{3}\)**.
+  - Also: **\(n = m \div M\)**, so **PV = (m/M)RT**, and **density ρ = PM ÷ RT**.
 
 ## Avogadro's law
 - **Equal volumes of all gases at the same temperature and pressure contain the same number of molecules.**
@@ -349,17 +349,17 @@ N['Gas laws'] = r"""
 ## Gay-Lussac's law of combining volumes
 - **When gases react, they do so in volumes which bear a simple ratio to one another and to the volume of the products if gaseous, at the same temperature and pressure.**
 - The ratio is the same as the mole ratio in the equation:
-  - H₂(g) + Cl₂(g) → 2HCl(g): 1 : 1 : 2.
-  - 2H₂(g) + O₂(g) → 2H₂O(g): 2 : 1 : 2.
-  - N₂(g) + 3H₂(g) → 2NH₃(g): 1 : 3 : 2.
-- **Example:** 20 cm³ of methane burns in 50 cm³ of oxygen: CH₄ + 2O₂ → CO₂ + 2H₂O(l). 20 cm³ CH₄ uses 40 cm³ O₂, giving 20 cm³ CO₂; 10 cm³ O₂ remains. Final gas volume (water condensed) = 20 + 10 = **30 cm³**.
+  - \(\mathrm{H_{2}(g) + Cl_{2}(g)}\) \(\longrightarrow \mathrm{2HCl(g)}\): 1 : 1 : 2.
+  - \(\mathrm{2H_{2}(g) + O_{2}(g)}\) \(\longrightarrow \mathrm{2H_{2}O(g)}\): 2 : 1 : 2.
+  - \(\mathrm{N_{2}(g) + 3H_{2}(g)}\) \(\longrightarrow \mathrm{2NH_{3}(g)}\): 1 : 3 : 2.
+- **Example:** 20 cm³ of methane burns in 50 cm³ of oxygen: \(\mathrm{CH_{4} + 2O_{2} \longrightarrow CO_{2} + 2H_{2}O(l)}\). 20 cm³ CH₄ uses 40 cm³ O₂, giving 20 cm³ CO₂; 10 cm³ O₂ remains. Final gas volume (water condensed) = 20 + 10 = **30 cm³**.
 
 ## Graham's law of diffusion
 - **At constant temperature and pressure, the rate of diffusion of a gas is inversely proportional to the square root of its density** (or relative molecular mass, or vapour density).
-- **Formula: R₁/R₂ = √(M₂/M₁) = √(D₂/D₁)**; and since rate ∝ 1/time, **t₁/t₂ = √(M₁/M₂)**.
+- **Formula: \(R_{1}/R_{2} = \sqrt{M_{2}/M_{1}} = \sqrt{D_{2}/D_{1}}\)**; and since rate ∝ 1/time, **\(t_{1}/t_{2} = \sqrt{M_{1}/M_{2}}\)**.
 - Lighter gases diffuse faster: **hydrogen diffuses fastest**.
 - **Example:** compare the rates of diffusion of hydrogen (M = 2) and oxygen (M = 32): R(H₂)/R(O₂) = √(32/2) = √16 = **4**: hydrogen diffuses 4 times faster.
-- **Example 2:** a gas X takes 20 s to diffuse; the same volume of oxygen takes 40 s. M(X)/32 = (20/40)² = 1/4 → **M(X) = 8**.
+- **Example 2:** a gas X takes 20 s to diffuse; the same volume of oxygen takes 40 s. M(X)/32 = (20/40)² = 1/4 → **\(M(X) = 8\)**.
 
 ## Dalton's law of partial pressures
 - **The total pressure of a mixture of gases (that do not react) is equal to the sum of the partial pressures of the individual gases.** **P(total) = P₁ + P₂ + P₃ + …**
@@ -380,7 +380,7 @@ N['Gas laws'] = r"""
 
 ## Common traps
 - **Always convert °C to K (add 273).**
-- **Boyle: P₁V₁ = P₂V₂ (constant T). Charles: V₁/T₁ = V₂/T₂ (constant P). General: P₁V₁/T₁ = P₂V₂/T₂.**
+- **Boyle: P₁V₁ = P₂V₂ (constant T). Charles: V₁/T₁ = V₂/T₂ (constant P). General: \(P_{1}V_{1}/T_{1} = P_{2}V_{2}/T_{2}\).**
 - **Graham: rate ∝ 1/√M**; hydrogen is fastest; **time ∝ √M**.
 - **Mr = 2 × vapour density.**
 - **Absolute zero = −273 °C = 0 K.**
@@ -389,7 +389,7 @@ N['Gas laws'] = r"""
 
 ## Quick revision
 - s.t.p. = 273 K, 760 mmHg; molar volume 22.4 dm³; K = °C + 273.
-- Boyle P₁V₁ = P₂V₂; Charles V₁/T₁ = V₂/T₂; pressure law P₁/T₁ = P₂/T₂; general P₁V₁/T₁ = P₂V₂/T₂; PV = nRT (R = 8.314).
+- Boyle P₁V₁ = P₂V₂; Charles V₁/T₁ = V₂/T₂; pressure law P₁/T₁ = P₂/T₂; general P₁V₁/T₁ = P₂V₂/T₂; \(PV = nRT (R = 8.314)\).
 - Avogadro: equal volumes, equal molecules; atomicity.
 - Gay-Lussac: simple ratio of reacting volumes.
 - Graham: R₁/R₂ = √(M₂/M₁). Dalton: P(total) = sum of partial pressures; dry gas = total − s.v.p. of water.
@@ -397,26 +397,26 @@ N['Gas laws'] = r"""
 
 === Easy ways to remember ===
 ## In one minute
-- **Squeeze a gas, pressure goes up** (Boyle). **Heat a gas, it expands** (Charles). Put them together: **P₁V₁/T₁ = P₂V₂/T₂**, with T in **kelvin**.
+- **Squeeze a gas, pressure goes up** (Boyle). **Heat a gas, it expands** (Charles). Put them together: **\(P_{1}V_{1}/T_{1} = P_{2}V_{2}/T_{2}\)**, with T in **kelvin**.
 - **Light gases run fast** (Graham): rate ∝ 1/√M.
 - **Mr = 2 × vapour density**; **1 mole of gas = 22.4 dm³ at s.t.p.**
 
 === Step: Boyle and Charles ===
 ## Boyle and Charles 🧠 "Boyle Pushes, Charles Cooks"
-- **Boyle (push, constant T):** **P₁V₁ = P₂V₂**: double the pressure, halve the volume.
-- **Charles (cook, constant P):** **V₁/T₁ = V₂/T₂**, T in kelvin (°C + 273): 27 °C → 127 °C takes 300 cm³ to 400 cm³.
-- **Pressure law (constant V):** P₁/T₁ = P₂/T₂.
+- **Boyle (push, constant T):** **\(P_{1}V_{1} = P_{2}V_{2}\)**: double the pressure, halve the volume.
+- **Charles (cook, constant P):** **\(V_{1}/T_{1} = V_{2}/T_{2}\)**, T in kelvin (°C + 273): 27 °C → 127 °C takes 300 cm³ to 400 cm³.
+- **Pressure law (constant V):** \(P_{1}/T_{1} = P_{2}/T_{2}\).
 - **Combined:** P₁V₁/T₁ = P₂V₂/T₂. s.t.p. = **273 K, 760 mmHg**.
 
 === Step: PV = nRT and Avogadro ===
 ## Ideal gas 🧠 "PV = nRT, R = 8.314"
-- **PV = nRT**: n = moles, R = 8.314 J/(mol K), T in K, P in Pa, V in m³.
+- **\(PV = nRT\)**: n = moles, R = 8.314 J/(mol K), T in K, P in Pa, V in m³.
 - **Avogadro:** equal volumes of gases (same T, P) hold equal numbers of molecules → 1 mol = **22.4 dm³ at s.t.p.**
-- **Gay-Lussac:** gases react in simple volume ratios = mole ratios: N₂ + 3H₂ → 2NH₃ is 1 : 3 : 2.
+- **Gay-Lussac:** gases react in simple volume ratios = mole ratios: \(\mathrm{N_{2} + 3H_{2} \longrightarrow 2NH_{3}}\) is 1 : 3 : 2.
 
 === Step: Graham and Dalton ===
 ## Diffusion and mixtures 🧠 "Graham: Gentle giants are slow"
-- **Graham:** rate ∝ 1/√M: **R₁/R₂ = √(M₂/M₁)**. H₂ vs O₂: √(32/2) = 4 times faster. Times go the other way: **t ∝ √M**.
+- **Graham:** rate ∝ 1/√M: **\(R_{1}/R_{2} = \sqrt{M_{2}/M_{1}}\)**. H₂ vs O₂: √(32/2) = 4 times faster. Times go the other way: **\(t \propto \sqrt{M}\)**.
 - **Dalton:** total pressure = sum of partial pressures.
 - **Gas over water:** dry-gas pressure = atmospheric pressure − water's vapour pressure (760 − 17 = 743 mmHg).
 
@@ -431,7 +431,7 @@ N['Gas laws'] = r"""
 - K = °C + 273; s.t.p. 273 K, 760 mmHg; 22.4 dm³.
 - Boyle, Charles, pressure law, general equation, PV = nRT.
 - Avogadro, Gay-Lussac, Graham (1/√M), Dalton (partial pressures).
-- Mr = 2 VD; ideal vs real gases.
+- \(Mr = 2 VD\); ideal vs real gases.
 
 ## Quick revision: memory hooks
 - 🧠 **"Boyle: Pressure up, Volume down (PV fixed)."** **"Charles: Volume follows the kelvin."**
@@ -442,5 +442,5 @@ N['Gas laws'] = r"""
 - 🧠 **"Ideal when Hot and thin"** (high T, low P).
 
 ## Quick revision: relationships
-- **P₁V₁/T₁ = P₂V₂/T₂; PV = nRT; r₁/r₂ = √(M₂/M₁) = t₂/t₁; M = 2 × VD; 1 mol = 22.4 dm³ at s.t.p.**
+- **\(P_{1}V_{1}/T_{1} = P_{2}V_{2}/T_{2}\); \(PV = nRT\); \(r_{1}/r_{2} = \sqrt{M_{2}/M_{1}} = t_{2}/t_{1}\); \(M = 2 \times VD\); 1 mol = 22.4 dm³ at s.t.p.**
 """

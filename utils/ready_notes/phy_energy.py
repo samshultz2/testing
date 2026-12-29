@@ -4,9 +4,9 @@ N = {}
 
 N['Work, energy and power'] = r"""
 ## Work
-- **Work is done when a force moves its point of application in the direction of the force**: **work = force × distance moved in the direction of the force**: **W = F × s**; a **scalar**; unit the **joule (J)**.
+- **Work is done when a force moves its point of application in the direction of the force**: **work = force × distance moved in the direction of the force**: **\(W = F \times s\)**; a **scalar**; unit the **joule (J)**.
 - **1 joule** is the work done when a force of **1 N** moves its point of application **1 m** in the direction of the force (1 J = 1 N m).
-- **Force at an angle θ** to the direction of motion: **W = Fs cos θ** (only the component along the motion does work).
+- **Force at an angle θ** to the direction of motion: **\(W = Fs \cos \theta\)** (only the component along the motion does work).
   - Example: pulling a box 10 m along the floor with a rope at 60° to the ground with a 50 N force: W = 50 × 10 × cos 60° = **250 J**.
 - **No work is done** when:
   - there is **no movement** (pushing a wall, holding a heavy load still: you get tired, but no work is done on the load);
@@ -21,7 +21,7 @@ N['Work, energy and power'] = r"""
 - **Forms of energy:**
   - **mechanical energy** (kinetic and potential);
   - **heat (thermal) energy**; **chemical energy** (in food, fuels, batteries); **electrical energy**; **light (radiant) energy**; **sound energy**; **nuclear energy** (in atomic nuclei); **solar energy**; **magnetic energy**; **elastic (strain) energy**.
-- **Kinetic energy (KE):** the energy a body has **because of its motion**: **KE = ½mv²**.
+- **Kinetic energy (KE):** the energy a body has **because of its motion**: **\(\text{KE} = \tfrac{1}{2}mv^{2}\)**.
   - Example: a 1000 kg car moving at 20 m/s: KE = ½ × 1000 × 400 = **200 000 J (200 kJ)**.
   - **Doubling the speed quadruples the KE**; doubling the mass doubles it.
   - **Relation with momentum:** KE = p² ÷ 2m.
@@ -34,7 +34,7 @@ N['Work, energy and power'] = r"""
 ## Conservation of energy
 - **Principle of conservation of energy:** **energy can neither be created nor destroyed, but can be changed from one form to another**: the **total energy of an isolated system remains constant**.
 - **Conservation of mechanical energy** (no friction or air resistance): **PE + KE = constant**.
-  - **Falling body:** PE is changed into KE: **mgh = ½mv² → v = √(2gh)**. Example: a stone dropped from 20 m: v = √(2 × 10 × 20) = **20 m/s**. Halfway down, PE = KE.
+  - **Falling body:** PE is changed into KE: **\(mgh = \tfrac{1}{2}mv^{2}\) → \(v = \sqrt{2gh}\)**. Example: a stone dropped from 20 m: v = √(2 × 10 × 20) = **20 m/s**. Halfway down, PE = KE.
   - **Simple pendulum:** PE maximum at the ends of the swing, KE maximum at the lowest point; the speed at the bottom = √(2gh), where h = the height of release above the lowest point.
   - **Ball thrown up:** KE → PE; at the top all KE has become PE: h = u² ÷ 2g.
   - **Roller coaster, ski jump**: the same exchange.
@@ -59,7 +59,7 @@ N['Work, energy and power'] = r"""
 
 ## Power
 - **Power** is the **rate of doing work** (or the rate of transferring energy): **P = work done ÷ time = W ÷ t = E ÷ t**; a scalar; unit the **watt (W)**: **1 W = 1 J/s**. 1 kW = 1000 W; 1 MW = 10⁶ W; 1 **horsepower (hp) ≈ 746 W**.
-- **P = Fv** (force × velocity) for a body moving at constant velocity against a resisting force.
+- **\(P = Fv\)** (force × velocity) for a body moving at constant velocity against a resisting force.
 - **Worked examples:**
   - a 60 kg girl runs up a staircase 5 m high in 6 s (g = 10): work = 60 × 10 × 5 = 3000 J; power = 3000 ÷ 6 = **500 W**;
   - a pump lifts 200 kg of water through 15 m in 1 minute: P = 200 × 10 × 15 ÷ 60 = **500 W**;
@@ -69,51 +69,51 @@ N['Work, energy and power'] = r"""
 
 ## Common traps
 - **Work = F × s in the direction of the force**; no movement or a perpendicular force → **no work**.
-- **At an angle: W = Fs cos θ.**
+- **At an angle: \(W = Fs \cos \theta\).**
 - **Area under an F–s graph = work done.**
-- **KE = ½mv² (doubling v → 4× KE); PE = mgh.**
+- **KE = ½mv² (doubling v → 4× KE); \(\text{PE} = mgh\).**
 - **Energy is conserved; mechanical energy is conserved only without friction.**
-- **v = √(2gh)** for a body falling from rest (mass cancels).
-- **Power = work ÷ time (W = J/s); P = Fv.**
+- **\(v = \sqrt{2gh}\)** for a body falling from rest (mass cancels).
+- **Power = work ÷ time (W = J/s); \(P = Fv\).**
 - **Work, energy and power are scalars.**
 - Convert minutes to seconds and kW to W.
 
 ## Quick revision
 - Work = Fs (cos θ); the joule; no-work cases; work against gravity mgh; area under F–s graph.
 - Energy and its forms; KE = ½mv², PE = mgh, elastic PE = ½ke².
-- Conservation of energy; PE ↔ KE; v = √(2gh); energy lost to friction.
+- Conservation of energy; PE ↔ KE; \(v = \sqrt{2gh}\); energy lost to friction.
 - Energy transformations in devices.
 - Power = W/t = Fv; the watt; horsepower; efficiency.
 
 === Easy ways to remember ===
 ## In one minute
 - **Work = Force × distance (in the force's direction).**
-- **KE = ½mv², PE = mgh; energy only changes form.**
+- **\(\text{KE} = \tfrac{1}{2}mv^{2}\), \(\text{PE} = mgh\); energy only changes form.**
 - **Power = work ÷ time.**
 
 === Step: Work ===
 ## Work 🧠 "No move, no work"
-- **W = F × s** (joules); at an angle **Fs cos θ**: 50 N at 60° over 10 m → **250 J**.
+- **\(W = F \times s\)** (joules); at an angle **Fs cos θ**: 50 N at 60° over 10 m → **250 J**.
 - Holding a load still or carrying it along level ground: **no work** (on the load).
-- Lifting: **W = mgh**: 50 kg up 4 m → **2000 J**.
+- Lifting: **\(W = mgh\)**: 50 kg up 4 m → **2000 J**.
 - **Area under the F–s graph = work.**
-- **Formula:** W = Fs cos θ; 1 J = 1 N × 1 m.
+- **Formula:** \(W = Fs \cos \theta\); 1 J = 1 N × 1 m.
 - ⚡ 80 N at 60° over 5 m → **200 J**. ⚡ Gas: 2 × 10⁵ Pa × 10⁻⁵ m³ → **2 J**.
 - **Watch out:** a force at right angles to the motion does **no** work.
 
 === Step: Kinetic and potential energy ===
 ## Two energies 🧠 "Kinetic = Keeps moving, Potential = Position"
-- **KE = ½mv²**: 1000 kg at 20 m/s → **200 kJ**; double v → **4× KE**.
-- **PE = mgh**: 2 kg, 10 m → **200 J**. Elastic PE = ½ke².
+- **\(\text{KE} = \tfrac{1}{2}mv^{2}\)**: 1000 kg at 20 m/s → **200 kJ**; double v → **4× KE**.
+- **\(\text{PE} = mgh\)**: 2 kg, 10 m → **200 J**. Elastic PE = ½ke².
 - Forms: heat, chemical, electrical, light, sound, nuclear, solar.
-- **Formula:** KE = ½mv²; PE = mgh.
+- **Formula:** \(\text{KE} = \tfrac{1}{2}mv^{2}\); \(\text{PE} = mgh\).
 - ⚡ 4 kg at 40 m → **1600 J**. ⚡ 300 g dropped 100 m → **300 J** of KE at the bottom.
 - **Watch out:** change grams to kg; doubling the speed makes KE **four** times as big.
 
 === Step: Conservation and changes of energy ===
 ## Conservation 🧠 "Energy changes its clothes, never disappears"
 - Energy can't be created or destroyed; it changes form.
-- Falling: **mgh = ½mv² → v = √(2gh)**: 20 m → **20 m/s**.
+- Falling: **\(mgh = \tfrac{1}{2}mv^{2}\) → \(v = \sqrt{2gh}\)**: 20 m → **20 m/s**.
 - With friction: lost energy → heat: 100 J PE, 64 J KE → **36 J** lost.
 - Motor elec → mech; generator mech → elec; cell chem → elec; bulb elec → light + heat.
 - **Key points:** energy is never created or destroyed, only changed from one form to another (some always ends as heat).
@@ -123,11 +123,11 @@ N['Work, energy and power'] = r"""
 
 === Step: Power ===
 ## Power 🧠 "Power = how Fast you do the work"
-- **P = W ÷ t** (watts = J/s); 1 hp ≈ 746 W.
+- **\(P = W \div t\)** (watts = J/s); 1 hp ≈ 746 W.
 - 60 kg up 5 m in 6 s → **500 W**.
-- **P = Fv**: 2000 N at 30 m/s → **60 kW**.
+- **\(P = Fv\)**: 2000 N at 30 m/s → **60 kW**.
 - Efficiency = useful output ÷ input × 100%.
-- **Formula:** P = W/t = Fv; 1 W = 1 J/s; 1 hp ≈ 746 W.
+- **Formula:** \(P = W/t = Fv\); 1 W = 1 J/s; 1 hp ≈ 746 W.
 - ⚡ Pump: 200 kg through 6 m in 10 s → **1200 W**. ⚡ Train: 500 kJ of KE in 20 s → **25 kW**.
 - **Watch out:** efficiency = output ÷ input; the input is always the bigger number.
 
@@ -135,21 +135,21 @@ N['Work, energy and power'] = r"""
 - Work and its unit; work at an angle; F–s graphs.
 - Kinetic and potential energy; forms of energy.
 - Conservation of energy and energy conversions.
-- Power; P = Fv; efficiency.
+- Power; \(P = Fv\); efficiency.
 
 ## Quick revision: memory hooks
 - 🧠 **"No move, no work"; "Sideways force, no work."**
 - 🧠 **"Work is the area under F–s."**
 - 🧠 **"Kinetic = Keep moving (½mv²); Potential = Put up high (mgh)."**
 - 🧠 **"Falling swaps PE for KE; the total stays put."**
-- 🧠 **"Power = how Fast you do the work" (P = W/t = Fv).**
+- 🧠 **"Power = how Fast you do the work" (\(P = W/t = Fv\)).**
 - 🧠 **"Halfway up, half and half":** PE = KE at half the maximum height.
 - 🧠 **"Efficiency is never over 100 %."**
 
 ## Quick revision: relationships
-- **W = Fs cos θ; W = PΔV; W = ΔKE.**
-- **KE = ½mv²; PE = mgh; spring: ½Fe = ½ke².**
-- **P = W/t = Fv; efficiency = output/input × 100 %.**
+- **\(W = Fs \cos \theta\); \(W = P\Delta V\); \(W = \Delta \text{KE}\).**
+- **\(\text{KE} = \tfrac{1}{2}mv^{2}\); \(\text{PE} = mgh\); spring: \(\tfrac{1}{2}Fe = \tfrac{1}{2}ke^{2}\).**
+- **\(P = W/t = Fv\); efficiency = output/input × 100 %.**
 """
 
 N['Energy and society'] = r"""
@@ -307,7 +307,7 @@ N['Energy production'] = r"""
 - **Kainji and Jebba (Niger), Shiroro (Kaduna)** are Nigeria's main hydro dams.
 - **Fission splits heavy nuclei (U-235) and powers reactors; fusion joins light nuclei and powers the sun.**
 - **Moderator slows neutrons (graphite/heavy water); control rods absorb neutrons (boron/cadmium).**
-- **E = mc²**: energy comes from the mass defect.
+- **\(E = mc^{2}\)**: energy comes from the mass defect.
 - **Solar collector: black plate + glass cover**; solar panels use semiconductor cells and give **d.c.**
 - **Photoelectric effect: light knocks electrons out of a metal.**
 
@@ -319,7 +319,7 @@ N['Energy production'] = r"""
 === Easy ways to remember ===
 ## In one minute
 - **Dam: falling water → turbine → generator.**
-- **Fission splits (reactors), fusion fuses (the sun); E = mc².**
+- **Fission splits (reactors), fusion fuses (the sun); \(E = mc^{2}\).**
 - **Solar collector heats water; solar panel makes electricity.**
 
 === Step: Hydroelectric dams ===
@@ -331,7 +331,7 @@ N['Energy production'] = r"""
 
 === Step: Nuclear energy ===
 ## Nuclear 🧠 "Fission = Split the big; Fusion = Fuse the small"
-- **E = mc²**: 1 g of mass → **9 × 10¹³ J**.
+- **\(E = mc^{2}\)**: 1 g of mass → **9 × 10¹³ J**.
 - **Fission:** U-235 + slow neutron → two nuclei + 2–3 neutrons → **chain reaction**.
 - Reactor: **fuel rods, moderator (slows neutrons), control rods (absorb neutrons), coolant, shield** → steam → turbine.
 - **Fusion:** hydrogen → helium, millions of degrees; powers the **sun**. Waste and accidents are the dangers.
@@ -345,7 +345,7 @@ N['Energy production'] = r"""
 
 ## Quick summary
 - Hydroelectric dams: energy changes, siting, pros and cons.
-- Nuclear fission, reactors and fusion; E = mc².
+- Nuclear fission, reactors and fusion; \(E = mc^{2}\).
 - Solar energy: photoelectric effect, collectors, panels.
 
 ## Quick revision: memory hooks

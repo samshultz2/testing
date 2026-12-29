@@ -27,13 +27,13 @@ N['Production and propagation'] = r"""
 - **Wavelength (λ, lambda):** the **distance between two successive particles in the same phase** (e.g. two neighbouring **crests** or two neighbouring **troughs**, or two compressions); unit **m**.
 - **Crest:** the highest point of a transverse wave; **trough:** the lowest point.
 - **Period (T):** the **time for one complete oscillation** of a particle (or for the wave to travel one wavelength); unit s.
-- **Frequency (f):** the **number of complete oscillations (waves) per second**; unit the **hertz (Hz)**; **f = 1/T**.
+- **Frequency (f):** the **number of complete oscillations (waves) per second**; unit the **hertz (Hz)**; **\(f = 1/T\)**.
 - **Wave speed (velocity, v):** the **distance travelled by the wave per second**.
 - **Phase:** the stage of an oscillation that a particle has reached; particles one wavelength apart are **in phase**; particles half a wavelength apart are **out of phase** (antiphase: phase difference **π rad (180°)**).
 - **Wavefront:** a line (or surface) joining points of the wave in the same phase (e.g. along a crest); a **ray** shows the direction of travel and is perpendicular to the wavefronts.
 
 ## The wave equation: v = fλ
-- **v = fλ** (wave speed = frequency × wavelength), because in one period T the wave travels one wavelength: v = λ/T = fλ.
+- **\(v = f\lambda\)** (wave speed = frequency × wavelength), because in one period T the wave travels one wavelength: \(v = \lambda /T = f\lambda\).
 - **Worked examples:**
   - a wave of frequency 50 Hz has a wavelength of 4 m: v = 50 × 4 = **200 m/s**;
   - **radio waves** (speed 3 × 10⁸ m/s) of frequency 100 MHz (1 × 10⁸ Hz): λ = 3 × 10⁸ ÷ 10⁸ = **3 m**;
@@ -46,29 +46,29 @@ N['Production and propagation'] = r"""
 
 ## Reading wave graphs and counting waves
 - **Displacement–distance graph** (a snapshot): count complete cycles across the marked distance; **λ = distance ÷ cycles**, then f = v/λ (or in one step, **f = v × cycles ÷ distance**). The height of a crest above the centre line is the amplitude.
-- **Displacement–time graph** (one particle): the time for one cycle is the **period T**; f = 1/T = cycles ÷ time; λ = vT.
+- **Displacement–time graph** (one particle): the time for one cycle is the **period T**; f = 1/T = cycles ÷ time; \(\lambda = vT\).
 - **n successive crests or troughs span (n − 1)λ**; crest to the next trough is λ/2.
-- **n waves pass a point in t seconds → f = n/t.** A boat: a crest arrives every T = λ/v seconds; it receives f = v/λ waves per second.
+- **n waves pass a point in t seconds → \(f = n/t\).** A boat: a crest arrives every T = λ/v seconds; it receives f = v/λ waves per second.
 - Two waves drawn on the same time axis: the one with more cycles across the same width has the higher frequency, in proportion.
 
 ## Phase difference, wave number, wave vector and the progressive wave equation
-- **Phase difference** between two points a distance x apart on the same wave: **φ = 2πx ÷ λ** (radians). E.g. points λ/4 apart differ in phase by **π/2 (90°)**; λ/2 apart, by **π (180°)**; λ apart, by **2π (in phase)**.
+- **Phase difference** between two points a distance x apart on the same wave: **\(\phi = 2\pi x \div \lambda\)** (radians). E.g. points λ/4 apart differ in phase by **π/2 (90°)**; λ/2 apart, by **π (180°)**; λ apart, by **2π (in phase)**.
   - Example: on a wave of wavelength 2 m, two points 0.5 m apart have φ = 2π × 0.5 ÷ 2 = **π/2 rad**.
-  - Phase difference in time: φ = 2πt/T.
+  - Phase difference in time: \(\phi = 2\pi t/T\).
 - **Wave number (k)** (propagation constant) = **2π ÷ λ** (rad/m) (also used: the number of waves per metre = 1/λ). **Wave vector** k: a vector of magnitude 2π/λ pointing in the **direction of propagation** of the wave.
-- **Angular frequency ω = 2πf = 2π/T**; so **v = ω ÷ k**.
+- **Angular frequency ω = 2πf = 2π/T**; so **\(v = \omega \div k\)**.
 - **The progressive (travelling) wave equation:** the displacement y of a particle at distance x from the origin at time t, for a wave moving in the **+x direction**:
   - **y = A sin(ωt − kx) = A sin 2π(ft − x/λ) = A sin (2π/λ)(vt − x)**;
   - for a wave moving in the −x direction: y = A sin(ωt + kx).
-- **Worked example:** a wave is described by **y = 0.05 sin(200πt − 0.5πx)** (SI units): amplitude A = **0.05 m**; ω = 200π → f = ω/2π = **100 Hz**; k = 0.5π → λ = 2π/k = **4 m**; speed v = fλ = ω/k = **400 m/s**; moving in the **+x** direction.
+- **Worked example:** a wave is described by **y = 0.05 sin(200πt − 0.5πx)** (SI units): amplitude A = **0.05 m**; \(\omega = 200\pi\) → f = ω/2π = **100 Hz**; \(k = 0.5\pi\) → λ = 2π/k = **4 m**; speed v = fλ = ω/k = **400 m/s**; moving in the **+x** direction.
 - Another: y = 4 sin(2πt − πx/10) cm: A = 4 cm; f = 1 Hz; λ = 20 cm; v = 20 cm/s.
 
 ## Common traps
 - **Waves transfer energy, not matter**; the medium only vibrates.
-- **v = fλ**; **f = 1/T**; frequency doesn't change when a wave enters a new medium.
+- **\(v = f\lambda\)**; **\(f = 1/T\)**; frequency doesn't change when a wave enters a new medium.
 - **Wavelength = crest to crest**; **crest to trough = λ/2**.
 - **Phase difference = 2πx/λ**: λ/2 apart → π (antiphase); λ apart → in phase.
-- **k = 2π/λ, ω = 2πf, v = ω/k.**
+- **\(k = 2\pi /\lambda\), \(\omega = 2\pi f\), \(v = \omega /k\).**
 - **y = A sin(ωt − kx)**: read A, ω (→ f), k (→ λ) straight from the equation.
 - **Energy ∝ amplitude²** (double A → 4× energy).
 - Convert MHz → Hz (×10⁶) and cm → m.
@@ -77,16 +77,16 @@ N['Production and propagation'] = r"""
 - Wave motion; vibrating sources; energy transfer.
 - Particle motion vs wave motion.
 - Amplitude, wavelength, crest, trough, period, frequency, speed, phase, wavefront.
-- v = fλ; worked examples (radio, sound, ripples).
+- \(v = f\lambda\); worked examples (radio, sound, ripples).
 - Phase difference, wave number, wave vector, angular frequency; progressive wave equation y = A sin(ωt − kx).
 - Waves carry energy; intensity ∝ A².
 
 === Easy ways to remember ===
 ## In one minute
 - **A wave moves energy, not stuff:** the cork bobs up and down, the wave goes on.
-- **v = fλ** and **T = 1/f**. Entering a new medium, **f stays**; v and λ change together.
+- **\(v = f\lambda\)** and **\(T = 1/f\)**. Entering a new medium, **f stays**; v and λ change together.
 - **Distance on the axis → wavelength; time on the axis → period.**
-- **y = A sin(ωt − kx): f = ω/2π, λ = 2π/k, v = ω/k.**
+- **y = A sin(ωt − kx): \(f = \omega /2\pi\), \(\lambda = 2\pi /k\), \(v = \omega /k\).**
 
 === Step: What a wave is ===
 ## Waves 🧠 "The cork bobs, the wave goes"
@@ -103,21 +103,21 @@ N['Production and propagation'] = r"""
 - **Wavelength (λ):** distance between two neighbouring particles **in the same phase**: crest to crest, trough to trough, compression to compression.
 - **Crest** = highest point; **trough** = lowest point. Crest to the next trough = **λ/2**.
 - 🧠 **Fence posts:** n successive crests (or troughs) span **(n − 1)λ**. ⚡ 3 successive troughs 15 m apart → λ = 7.5 m.
-- 🧠 **f and T are opposites:** f = 1/T. ⚡ T = 0.02 s → f = 50 Hz.
+- 🧠 **f and T are opposites:** \(f = 1/T\). ⚡ T = 0.02 s → f = 50 Hz.
 - 🧠 **Whole wave = in step, half wave = opposite:** λ apart → in phase; λ/2 apart → antiphase (180°).
 - 🧠 **Fronts across, rays along:** wavefronts join points in step; rays point the way the wave travels, at 90° to the fronts.
 - **Watch out:** "maximum displacement" → amplitude; "inverse of the time for one cycle" → frequency; "distance between two successive troughs" → one wavelength.
 
 === Step: v = fλ ===
 ## The wave equation 🧠 Triangle: v on top, f × λ below
-- **v = fλ**, because a wave moves one wavelength in one period: v = λ/T.
-- Rearranged: **f = v/λ, λ = v/f, T = 1/f = λ/v**. ⚡ v = 360 m/s, λ = 60 m → T = 60 ÷ 360 = **0.17 s**.
+- **\(v = f\lambda\)**, because a wave moves one wavelength in one period: \(v = \lambda /T\).
+- Rearranged: **\(f = v/\lambda\), \(\lambda = v/f\), \(T = 1/f = \lambda /v\)**. ⚡ v = 360 m/s, λ = 60 m → T = 60 ÷ 360 = **0.17 s**.
 - **Units first:** cm → m, kHz × 10³, MHz × 10⁶. ⚡ crests 25 cm apart at 20 m/s → f = 20 ÷ 0.25 = **80 Hz**.
-- **Radio and light:** λ = 3 × 10⁸ ÷ f. ⚡ 800 kHz → **375 m**. Same speed: **λ ∝ 1/f**; ⚡ 1500 m at 200 kHz → at 1000 kHz, **300 m**.
-- **Counting waves:** n waves pass in t seconds → **f = n/t**. ⚡ 60 waves in 4 s → 15 Hz; λ = 7.5 m → v = **112.5 m/s**.
+- **Radio and light:** \(\lambda = 3 \times 10^{8} \div f\). ⚡ 800 kHz → **375 m**. Same speed: **\(\lambda \propto 1/f\)**; ⚡ 1500 m at 200 kHz → at 1000 kHz, **300 m**.
+- **Counting waves:** n waves pass in t seconds → **\(f = n/t\)**. ⚡ 60 waves in 4 s → 15 Hz; λ = 7.5 m → v = **112.5 m/s**.
 - A cork making n complete up-and-down movements a second → that is f. ⚡ 4 a second, crests 0.25 m apart → v = **1 m/s**.
 - Wave travels d in t → v = d/t, then f = v/λ. ⚡ 50 cm in 2 s, crests 5 cm apart → f = **5 Hz**.
-- **Boat questions:** "how often does a crest arrive?" = **T = λ/v**; "at what rate are waves received?" = **f = v/λ**. ⚡ Crests 100 m apart at 25 m/s → every **4 s**.
+- **Boat questions:** "how often does a crest arrive?" = **\(T = \lambda /v\)**; "at what rate are waves received?" = **\(f = v/\lambda\)**. ⚡ Crests 100 m apart at 25 m/s → every **4 s**.
 - 🧠 **The Source Sets f, the Medium Moves v and λ:** entering a slower medium, f stays the same while v and λ both fall.
 - **Octave:** one octave higher = 2f, lower = f/2. ⚡ An octave below 256 Hz is 128 Hz; at 352 m/s, λ = **2.75 m**.
 
@@ -125,9 +125,9 @@ N['Production and propagation'] = r"""
 ## Wave graphs 🧠 "Distance on the axis → λ; time on the axis → T"
 - **First look at the horizontal axis.** Distance (m, cm) → the graph is a snapshot and shows **λ and A**. Time (s) → it follows one particle and shows **T and A**.
 - **Count complete cycles** (one crest + one trough = 1 cycle; or crest to the next crest).
-- **Distance axis:** **λ = distance ÷ cycles**, then **f = v/λ**. Fast way: **f = (v × cycles) ÷ distance**. ⚡ 3 cycles across 3.6 m, v = 300 m/s → f = 300 × 3 ÷ 3.6 = **250 Hz**.
+- **Distance axis:** **λ = distance ÷ cycles**, then **\(f = v/\lambda\)**. Fast way: **f = (v × cycles) ÷ distance**. ⚡ 3 cycles across 3.6 m, v = 300 m/s → f = 300 × 3 ÷ 3.6 = **250 Hz**.
 - **Time axis:** **T = time ÷ cycles, f = cycles ÷ time**, then λ = v × T. ⚡ 5 cycles in 2.5 × 10⁻³ s → f = **2000 Hz**.
-- "Distance between two particles in phase" on a time graph = **λ = v × T**. ⚡ T = 0.02 s, v = 250 m/s → **5 m**.
+- "Distance between two particles in phase" on a time graph = **\(\lambda = v \times T\)**. ⚡ T = 0.02 s, v = 250 m/s → **5 m**.
 - **Two waves on the same axes:** compare the cycles over the same width; f_Y = f_X × (cycles of Y ÷ cycles of X). ⚡ X has 2 cycles, Y has 5, f_X = 30 Hz → f_Y = **75 Hz**.
 - **Amplitude** = centre line to crest (read the scale!). Crest-to-trough height is 2A.
 - **Points in phase:** same height **and** moving the same way, a whole λ apart (crest and next crest). **180° out of phase:** λ/2 apart (crest and trough).
@@ -136,38 +136,38 @@ N['Production and propagation'] = r"""
 === Step: Phase and the progressive wave equation ===
 ## y = A sin(ωt − kx) 🧠 "v is OK" (v = ω/k)
 - **Read off:** A = number in front; ω = number with t; k = number with x.
-- **f = ω/2π, λ = 2π/k, v = ω/k.** ⚡ y = 4 sin(100πt − 50πx) → f = **50 Hz**, λ = **0.04 m**, v = **2 m/s**.
+- **\(f = \omega /2\pi\), \(\lambda = 2\pi /k\), \(v = \omega /k\).** ⚡ y = 4 sin(100πt − 50πx) → f = **50 Hz**, λ = **0.04 m**, v = **2 m/s**.
 - ⚡ y = 0.05 sin(200πt − 0.5πx) → A = 0.05 m, f = 100 Hz, λ = 4 m, v = 400 m/s.
-- **Other forms:** 🧠 "Under t sits T, under x sits λ": y = 2 sin 2π(t/0.01 − x/30) → T = **0.01 s**, λ = 30 cm. In y = 15 sin (2π/5)(60t − x), λ = **5 m** and v = 60 m/s.
+- **Other forms:** 🧠 "Under t sits T, under x sits λ": \(y = 2 \sin 2\pi (t/0.01 - x/30)\) → T = **0.01 s**, λ = 30 cm. In y = 15 sin (2π/5)(60t − x), λ = **5 m** and v = 60 m/s.
 - **Wave number k = 2π/λ**; angular frequency ω = 2πf = 2π/T.
 - **Direction:** (ωt − kx) moves in **+x**; (ωt + kx) moves in **−x**.
-- **Phase difference φ = 2πx/λ** (= 360° × x/λ). 🧠 Phase follows the fraction. ⚡ λ = 50 cm, x = 20 cm → φ = **4π/5**.
-- From an equation, **φ = kx**, then remove whole 2π's. ⚡ k = π/34 per cm, x = 153 cm → 4.5π → same as **π/2 (90°)**.
-- **Writing an equation:** y = A sin 2π(ft − x/λ). ⚡ A = 0.15 m, f = 550 Hz, λ = 0.01 m → y = 0.15 sin 2π(550t − 100x).
+- **Phase difference φ = 2πx/λ** (\(= 360^\circ \times x/\lambda\)). 🧠 Phase follows the fraction. ⚡ λ = 50 cm, x = 20 cm → φ = **4π/5**.
+- From an equation, **\(\phi = kx\)**, then remove whole 2π's. ⚡ k = π/34 per cm, x = 153 cm → 4.5π → same as **π/2 (90°)**.
+- **Writing an equation:** \(y = A \sin 2\pi (ft - x/\lambda )\). ⚡ A = 0.15 m, f = 550 Hz, λ = 0.01 m → \(y = 0.15 \sin 2\pi (550t - 100x)\).
 
 ## Quick summary
 - A wave carries energy, not matter; particles vibrate in place.
 - Amplitude, wavelength, period, frequency, phase, wavefront; n crests span (n − 1)λ.
-- v = fλ, T = 1/f; frequency is fixed by the source.
+- \(v = f\lambda\), \(T = 1/f\); frequency is fixed by the source.
 - Distance graph → λ; time graph → T; count cycles.
-- y = A sin(ωt − kx): f = ω/2π, λ = 2π/k, v = ω/k; φ = 2πx/λ.
+- y = A sin(ωt − kx): \(f = \omega /2\pi\), \(\lambda = 2\pi /k\), \(v = \omega /k\); \(\phi = 2\pi x/\lambda\).
 
 ## Quick revision: memory hooks
 - 🧠 **"The cork bobs, the wave goes"**: particles vibrate in place; only the energy travels.
 - 🧠 **"The Source Sets f, the Medium Moves v and λ"**: a new medium never changes the frequency.
-- 🧠 **Triangle:** v on top, f × λ underneath. Cover the one you want: v = fλ, f = v/λ, λ = v/f.
+- 🧠 **Triangle:** v on top, f × λ underneath. Cover the one you want: \(v = f\lambda\), \(f = v/\lambda\), \(\lambda = v/f\).
 - 🧠 **"Fence posts"**: 5 crests are like 5 posts with **4 gaps**, so n crests span **(n − 1)λ**.
 - 🧠 **"Half-way, half a wave"**: crest to the next trough is **λ/2**; crest to crest is λ.
 - 🧠 **"A is measured from the Axis"**: amplitude is centre line to crest. Crest-to-trough is 2A.
 - 🧠 **"Double the shake, four times the energy"**: energy ∝ A².
-- 🧠 **"v is OK"**: v = **O**mega ÷ **K** (v = ω/k).
+- 🧠 **"v is OK"**: v = **O**mega ÷ **K** (\(v = \omega /k\)).
 - 🧠 **"Under t sits T, under x sits λ"**: in y = A sin 2π(t/T − x/λ), read T and λ straight off.
 - 🧠 **"Phase follows the fraction"**: φ = (x/λ) × 360°. A quarter wave → 90°, half → 180°, whole → 360° (in phase).
 
 ## Quick revision: relationships
-- f and T: **f = 1/T** (bigger f, shorter T).
-- Same speed: **λ ∝ 1/f** (double f → half λ). Same frequency: **λ ∝ v**.
-- ω = 2πf, k = 2π/λ, v = fλ = ω/k.
+- f and T: **\(f = 1/T\)** (bigger f, shorter T).
+- Same speed: **\(\lambda \propto 1/f\)** (double f → half λ). Same frequency: **\(\lambda \propto v\)**.
+- \(\omega = 2\pi f\), \(k = 2\pi /\lambda\), \(v = f\lambda = \omega /k\).
 - Radio and light: λ × f = **3 × 10⁸ m/s**.
 """
 
@@ -218,7 +218,7 @@ N['Classification'] = r"""
 - **Slinky spring:** moved **side to side** → transverse waves; pushed and pulled **along its length** → longitudinal waves (compressions and rarefactions).
 - **Ropes and strings:** a rope fixed at one end and shaken at the other produces progressive transverse waves, which **reflect** at the fixed end (with a **phase change of 180°**: a crest returns as a trough). At certain frequencies, the incident and reflected waves form **stationary waves** with nodes at the fixed ends (as in **guitar and violin strings**; see "Characteristics of sound waves").
   - **Melde's experiment:** a string attached to a vibrating tuning fork or vibrator forms stationary-wave loops whose number depends on the tension.
-  - The speed of a wave on a string: **v = √(T ÷ μ)** (T = tension, μ = mass per unit length).
+  - The speed of a wave on a string: **\(v = \sqrt{T \div \mu }\)** (T = tension, μ = mass per unit length).
 - **Ripple tank:** a shallow glass-bottomed tray of water with a **vibrating dipper (motor-driven bar or ball)** making **plane** (straight bar) or **circular** (ball) **ripples**; a **lamp above** projects the wave pattern onto a screen or paper below (crests act as converging lenses and appear as **bright lines**); a **stroboscope** "freezes" the waves for study. It demonstrates **reflection** (at a barrier), **refraction** (over a glass plate: shallow water slows the waves and shortens their wavelength), **diffraction** (through a gap or around an obstacle) and **interference** (two dippers).
 - **Air columns** in pipes (stationary sound waves); **Kundt's tube** (stationary sound waves in a tube make lycopodium powder collect at the nodes).
 
@@ -235,7 +235,7 @@ N['Classification'] = r"""
 - Mechanical vs electromagnetic waves (table).
 - Transverse vs longitudinal (table); compressions and rarefactions; polarisation.
 - Progressive vs stationary waves (table); nodes and antinodes; node spacing λ/2.
-- Springs, ropes and strings; Melde's experiment; v = √(T/μ); the ripple tank and what it shows.
+- Springs, ropes and strings; Melde's experiment; \(v = \sqrt{T/\mu }\); the ripple tank and what it shows.
 
 === Easy ways to remember ===
 ## In one minute
@@ -267,7 +267,7 @@ N['Classification'] = r"""
 ## Demonstrations 🧠 "Slinky shows both; Ripple tank shows Reflection, Refraction, Diffraction, Interference"
 - **Slinky:** sideways → transverse; push–pull → longitudinal.
 - **Rope fixed at one end:** reflected with a **180° phase change** → standing waves (guitar strings).
-- **Wave on a string: v = √(T/μ)**; Melde's experiment.
+- **Wave on a string: \(v = \sqrt{T/\mu }\)**; Melde's experiment.
 - **Ripple tank:** dipper, lamp, screen, stroboscope; shallow water slows the waves.
 
 ## Quick summary
@@ -298,7 +298,7 @@ N['Characteristics/properties'] = r"""
 ## Refraction
 - **Refraction** is the **change in the direction of a wave when it passes from one medium into another** (or into a region where its speed is different), caused by a **change in its speed**.
 - When a wave enters a medium where it **travels slower**, it **bends towards the normal**; faster → bends away from the normal.
-- **During refraction, the frequency stays the same; the speed and wavelength change** (v = fλ, so λ ∝ v).
+- **During refraction, the frequency stays the same; the speed and wavelength change** (\(v = f\lambda , so \lambda \propto v\)).
   - In a ripple tank, **water waves slow down in shallow water** (over a glass plate), so the **wavelength becomes shorter** (wavefronts closer together) and the waves bend towards the normal.
   - Sound waves refract in air layers of different temperatures (sound is heard farther at night, when the air near the ground is cooler).
 - **Snell's law:** sin i ÷ sin r = v₁ ÷ v₂ = λ₁ ÷ λ₂ = constant (the refractive index).
@@ -345,7 +345,7 @@ N['Characteristics/properties'] = r"""
 - **Applications:** **police radar speed traps** (measuring vehicle speeds from the change in frequency of reflected radio waves/microwaves); **Doppler ultrasound** (blood-flow measurement, foetal heartbeat); **weather radar**; **astronomy** (the **red shift** of light from distant galaxies shows they are **moving away**: evidence for the expanding universe); satellite tracking and navigation.
 
 ## Common traps
-- **Reflection: i = r; speed, f and λ unchanged.**
+- **Reflection: \(i = r\); speed, f and λ unchanged.**
 - **Refraction: change of speed → change of direction; frequency unchanged, λ changes.** Shallow water → slower, shorter λ.
 - **Diffraction is greatest when the gap ≈ the wavelength**; sound bends round corners, light (tiny λ) hardly does.
 - **Constructive: path difference nλ; destructive: (n + ½)λ.** Coherent sources are needed.
@@ -370,7 +370,7 @@ N['Characteristics/properties'] = r"""
 
 === Step: Reflection and refraction ===
 ## Bounce and bend 🧠 "Reflect = Rebound; Refract = Re-speed"
-- **Reflection:** i = r; nothing changes but the direction.
+- **Reflection:** \(i = r\); nothing changes but the direction.
 - **Refraction:** speed changes → direction changes; **f constant, λ changes**.
 - Slower → bends **towards** the normal; shallow water slows ripples.
 - 20 → 15 cm/s at 10 Hz → λ from 2 cm to **1.5 cm**.
@@ -434,14 +434,14 @@ N['Propagation of sound waves'] = r"""
 - Sound travels faster in solids because the particles are closer and more strongly bound (more elastic); the speed in a medium depends on its **elasticity and density**: v = √(E/ρ) for solids; v = √(γP/ρ) for gases.
 - Hence a person with an ear against a railway line hears an approaching train **through the rail before** hearing it through the air.
 - **Factors affecting the speed of sound in air:**
-  - **temperature**: the speed **increases with temperature**: **v ∝ √T** (T in kelvin); it rises by about **0.6 m/s per °C**; e.g. if v = 330 m/s at 0 °C (273 K), at 91 °C (364 K): v = 330 × √(364/273) ≈ **381 m/s**;
+  - **temperature**: the speed **increases with temperature**: **\(v \propto \sqrt{T}\)** (T in kelvin); it rises by about **0.6 m/s per °C**; e.g. if v = 330 m/s at 0 °C (273 K), at 91 °C (364 K): v = 330 × √(364/273) ≈ **381 m/s**;
   - **humidity**: sound travels **faster in damp (humid) air** (moist air is less dense);
   - **wind**: sound travels faster (and is heard farther) **downwind**;
   - **pressure does not affect** the speed of sound in air (at constant temperature, P/ρ stays constant);
   - the speed does **not** depend on frequency, wavelength or loudness.
 
 ## Measuring the speed of sound
-- **Direct (open-air) method:** two observers stand a measured distance d apart (e.g. 1 km); one fires a gun (or bangs two pieces of wood); the other starts a stop watch on **seeing the flash/smoke** (light arrives almost instantly) and stops it on **hearing the bang**: **v = d ÷ t**. Repeat in the reverse direction and average to cancel the effect of wind.
+- **Direct (open-air) method:** two observers stand a measured distance d apart (e.g. 1 km); one fires a gun (or bangs two pieces of wood); the other starts a stop watch on **seeing the flash/smoke** (light arrives almost instantly) and stops it on **hearing the bang**: **\(v = d \div t\)**. Repeat in the reverse direction and average to cancel the effect of wind.
   - Example: the bang is heard 3 s after the flash at a distance of 1020 m: v = 1020 ÷ 3 = **340 m/s**.
 - **Lightning and thunder:** thunder is heard after the lightning is seen; distance = speed of sound × time delay. E.g. thunder heard 5 s after lightning: d = 340 × 5 = **1700 m**.
 - **Echo method** (see below) and the **resonance tube** method (see "Characteristics of sound waves").
@@ -449,7 +449,7 @@ N['Propagation of sound waves'] = r"""
 ## Reflection of sound: echoes
 - **Sound obeys the laws of reflection** (angle of incidence = angle of reflection). Hard, smooth surfaces (walls, cliffs, buildings) reflect sound well; soft, porous materials (curtains, carpets, cork, foam, egg trays) absorb it.
 - An **echo** is a **reflected sound heard distinctly after the original sound**. For an echo to be heard separately, the reflected sound must reach the ear at least **0.1 s** after the original sound (the persistence of hearing); in air (v = 340 m/s) the reflecting surface must be at least **17 m** away (total path 34 m).
-- **Echo calculation:** the sound travels to the reflector and back, so **2d = vt → d = vt ÷ 2**.
+- **Echo calculation:** the sound travels to the reflector and back, so **\(2d = vt\) → \(d = vt \div 2\)**.
   - **Worked examples:**
     - a boy claps and hears the echo from a cliff 2 s later (v = 340 m/s): d = 340 × 2 ÷ 2 = **340 m**;
     - **speed of sound by echo:** a student stands 165 m from a wall and claps; the echo returns after 1 s: v = 2 × 165 ÷ 1 = **330 m/s**;
@@ -516,11 +516,11 @@ N['Propagation of sound waves'] = r"""
 
 === Step: Echoes ===
 ## Echo 🧠 "There and back: divide by two"
-- **d = vt ÷ 2**: echo after 2 s → cliff **340 m** away.
+- **\(d = vt \div 2\)**: echo after 2 s → cliff **340 m** away.
 - Needs ≥ **0.1 s** delay → wall at least **17 m** away.
 - Between two cliffs: echoes at 2 s and 3 s → cliffs **825 m** apart.
 - **SONAR:** 0.8 s in water at 1500 m/s → depth **600 m**.
-- **Formula:** 2d = vt.
+- **Formula:** \(2d = vt\).
 - ⚡ Echo from the sea bed after 4 s at 1500 m/s → **3000 m**. ⚡ Echo from a cliff after 2 s at 330 m/s → **330 m**.
 - **Watch out:** never forget to halve the time (or double the distance).
 
@@ -540,13 +540,13 @@ N['Propagation of sound waves'] = r"""
 ## Quick revision: memory hooks
 - 🧠 **"In space no one can hear you scream":** sound needs a medium.
 - 🧠 **"Steel 5000, Water 1500, Air 330."**
-- 🧠 **"Heat speeds it, pressure doesn't."** v ∝ √T.
+- 🧠 **"Heat speeds it, pressure doesn't."** \(v \propto \sqrt{T}\).
 - 🧠 **"There and back: divide by two"** for echoes (2d = vt).
 - 🧠 **"Echo is One clear repeat; Reverberation Rolls on."**
 - 🧠 **"Pads on the walls kill the reverb."**
 
 ## Quick revision: relationships
-- **v = d/t; echo 2d = vt; v = fλ.**
+- **\(v = d/t\); echo 2d = vt; \(v = f\lambda\).**
 - **v₂/v₁ = √(T₂/T₁) (kelvin); in a solid v = √(E/ρ).**
 """
 
@@ -575,13 +575,13 @@ N['Characteristics of sound waves'] = r"""
 
 ## Vibrating strings: harmonics and overtones
 - A string fixed at both ends (length l) vibrates with **nodes at both ends** and antinodes between them; the stationary waves have wavelengths λ = 2l/n.
-- **Fundamental frequency (first harmonic):** the lowest frequency, with **one loop**: **λ = 2l** → **f₀ = v ÷ 2l**.
+- **Fundamental frequency (first harmonic):** the lowest frequency, with **one loop**: **\(\lambda = 2l\)** → **\(f_{0} = v \div 2l\)**.
 - **Overtones:** higher frequencies produced along with the fundamental. For strings, **all harmonics are present**: f₀, 2f₀, 3f₀, 4f₀, … (the **1st overtone = 2nd harmonic = 2f₀**, the 2nd overtone = 3rd harmonic = 3f₀, and so on).
-- **The speed of the wave on the string: v = √(T ÷ μ)** (T = tension in N; μ = mass per unit length in kg/m). So **f₀ = (1 ÷ 2l)√(T ÷ μ)**.
+- **The speed of the wave on the string: \(v = \sqrt{T \div \mu }\)** (T = tension in N; μ = mass per unit length in kg/m). So **\(f_{0} = (1 \div 2l)\sqrt{T \div \mu }\)**.
 - **Laws of vibrating strings (Mersenne's laws):** the fundamental frequency of a stretched string is:
   1. **inversely proportional to its length** (f ∝ 1/l) when the tension and mass per unit length are constant: a **shorter string gives a higher note** (pressing a guitar string on the frets);
-  2. **directly proportional to the square root of the tension** (f ∝ √T): a **tighter string gives a higher note** (tuning by turning the pegs); quadrupling the tension doubles the frequency;
-  3. **inversely proportional to the square root of the mass per unit length** (f ∝ 1/√μ): **thicker, heavier strings give lower notes** (the bass strings of a guitar).
+  2. **directly proportional to the square root of the tension** (\(f \propto \sqrt{T}\)): a **tighter string gives a higher note** (tuning by turning the pegs); quadrupling the tension doubles the frequency;
+  3. **inversely proportional to the square root of the mass per unit length** (\(f \propto 1/\sqrt{\mu }\)): **thicker, heavier strings give lower notes** (the bass strings of a guitar).
   - These laws are verified with a **sonometer** (a hollow wooden box with a wire stretched over two bridges, the tension provided by weights; the length is adjusted until the wire resonates with a tuning fork, shown by a paper rider jumping off).
 - **Worked examples:**
   - a string 0.5 m long vibrates at its fundamental; the wave speed is 200 m/s: f₀ = 200 ÷ (2 × 0.5) = **200 Hz**; the 1st overtone = **400 Hz**;
@@ -590,13 +590,13 @@ N['Characteristics of sound waves'] = r"""
 
 ## Vibrating air columns: closed and open pipes
 - **Closed pipe** (closed at one end, open at the other): a **node at the closed end** and an **antinode at the open end**.
-  - **Fundamental (1st harmonic):** the pipe length is **a quarter of a wavelength**: **l = λ/4** → λ = 4l → **f₀ = v ÷ 4l**.
+  - **Fundamental (1st harmonic):** the pipe length is **a quarter of a wavelength**: **\(l = \lambda /4\)** → \(\lambda = 4l\) → **\(f_{0} = v \div 4l\)**.
   - **Overtones:** only **odd harmonics** are present: **f₀, 3f₀, 5f₀, 7f₀, …** (l = λ/4, 3λ/4, 5λ/4, …). The 1st overtone = 3f₀ (3rd harmonic).
 - **Open pipe** (open at both ends): **antinodes at both ends**.
-  - **Fundamental:** **l = λ/2** → **f₀ = v ÷ 2l**.
+  - **Fundamental:** **\(l = \lambda /2\)** → **\(f_{0} = v \div 2l\)**.
   - **Overtones:** **all harmonics**: **f₀, 2f₀, 3f₀, …** The 1st overtone = 2f₀.
   - An open pipe has a fundamental frequency **twice** that of a closed pipe of the same length, and a **richer quality** (all harmonics).
-- **End correction:** the antinode forms slightly **beyond** the open end, at a distance **c ≈ 0.3d** (d = diameter of the pipe; 0.6r). So for a closed pipe, **λ/4 = l + c**; for an open pipe, λ/2 = l + 2c.
+- **End correction:** the antinode forms slightly **beyond** the open end, at a distance **\(c \approx 0.3d\)** (d = diameter of the pipe; 0.6r). So for a closed pipe, **\(\lambda /4 = l + c\)**; for an open pipe, λ/2 = l + 2c.
 - **Worked examples (v = 340 m/s):**
   - a closed pipe 0.25 m long: f₀ = 340 ÷ (4 × 0.25) = **340 Hz**; overtones 1020 Hz, 1700 Hz;
   - an open pipe 0.5 m long: f₀ = 340 ÷ (2 × 0.5) = **340 Hz**; overtones 680 Hz, 1020 Hz;
@@ -605,20 +605,20 @@ N['Characteristics of sound waves'] = r"""
 ## Acoustic resonance and the resonance tube
 - **Resonance** occurs when a body is made to vibrate at its **natural frequency** by another vibrating body, giving a **large amplitude** (a loud sound). E.g. an air column resonating with a tuning fork held above it; a sonometer wire resonating; sympathetic vibration of strings; a glass shattered by a singer.
 - **Resonance tube experiment (to find the speed of sound):** a vibrating **tuning fork** of known frequency f is held over the open end of a tube dipped in water (a **closed pipe** whose length can be varied by raising or lowering it). The tube is adjusted until a **loud sound (resonance)** is heard:
-  - **first resonance:** l₁ + c = λ/4;
-  - **second resonance:** l₂ + c = 3λ/4;
-  - subtracting: **l₂ − l₁ = λ/2 → v = 2f(l₂ − l₁)** (the end correction cancels); **end correction c = (l₂ − 3l₁) ÷ 2**.
+  - **first resonance:** \(l_{1} + c = \lambda /4\);
+  - **second resonance:** \(l_{2} + c = 3\lambda /4\);
+  - subtracting: **\(l_{2} - l_{1} = \lambda /2\) → \(v = 2f(l_{2} - l_{1})\)** (the end correction cancels); **end correction c = (l₂ − 3l₁) ÷ 2**.
   - **Worked example:** with a 512 Hz fork, the first and second resonances occur at 16.0 cm and 49.5 cm: λ/2 = 33.5 cm → λ = 0.67 m; **v = 512 × 0.67 ≈ 343 m/s**; c = (49.5 − 48) ÷ 2 = **0.75 cm**.
-  - If only the first resonance is used (ignoring the end correction): v = 4fl₁.
+  - If only the first resonance is used (ignoring the end correction): \(v = 4fl_{1}\).
   - **Different forks:** plotting **l against 1/f** gives a straight line of slope v/4, with an intercept of −c on the l-axis.
 
 ## Common traps
 - **Pitch ↔ frequency; loudness ↔ amplitude; quality ↔ overtones (harmonics).**
 - **Musical note = regular vibrations; noise = irregular.**
-- **String: f₀ = v/2l = (1/2l)√(T/μ)**; all harmonics. Shorter, tighter or thinner → higher.
-- **f ∝ √T**: ×4 tension → ×2 frequency.
+- **String: \(f_{0} = v/2l = (1/2l)\sqrt{T/\mu }\)**; all harmonics. Shorter, tighter or thinner → higher.
+- **\(f \propto \sqrt{T}\)**: ×4 tension → ×2 frequency.
 - **Closed pipe: f₀ = v/4l, odd harmonics only (f₀, 3f₀, 5f₀). Open pipe: f₀ = v/2l, all harmonics.**
-- **Resonance tube: v = 2f(l₂ − l₁)**; first resonance λ/4 = l₁ + c.
+- **Resonance tube: \(v = 2f(l_{2} - l_{1})\)**; first resonance λ/4 = l₁ + c.
 - **End correction ≈ 0.3 × diameter.**
 - **1st overtone ≠ 1st harmonic**: for a string/open pipe the 1st overtone is 2f₀; for a closed pipe, 3f₀.
 
@@ -634,7 +634,7 @@ N['Characteristics of sound waves'] = r"""
 ## In one minute
 - **Pitch = Frequency; Loudness = Amplitude; Quality = Overtones ("PF, LA, QO").**
 - **String and open pipe: v/2l, all harmonics. Closed pipe: v/4l, odd harmonics only.**
-- **Resonance tube: v = 2f(l₂ − l₁).**
+- **Resonance tube: \(v = 2f(l_{2} - l_{1})\).**
 
 === Step: Pitch, loudness and quality ===
 ## Three characteristics 🧠 "Pitch = Frequency, Loud = Large amplitude, Quality = overtone Quantity"
@@ -643,13 +643,13 @@ N['Characteristics of sound waves'] = r"""
 - **Quality (timbre)** depends on the **overtones**: why piano and violin differ on the same note.
 - **Musical note:** regular vibrations; **noise:** irregular.
 - **Key points:** pitch depends on frequency, loudness on amplitude, quality on the overtones. A noise is irregular; a musical note is regular.
-- ⚡ A siren disc with 32 holes at 25 rev/s → **800 Hz**. An octave above 256 Hz → **512 Hz**.
+- ⚡ JAMB 1992: A siren disc with 32 holes at 25 rev/s → **800 Hz**. An octave above 256 Hz → **512 Hz**.
 - **Watch out:** the same note on a guitar and a flute differs in quality, not pitch.
 
 === Step: Vibrating strings ===
 ## Strings 🧠 "Short, Tight, Thin = high pitch"
-- **f₀ = v/2l**, **v = √(T/μ)**; all harmonics f₀, 2f₀, 3f₀.
-- **f ∝ 1/l, f ∝ √T, f ∝ 1/√μ** (Mersenne's laws; sonometer).
+- **\(f_{0} = v/2l\)**, **\(v = \sqrt{T/\mu }\)**; all harmonics f₀, 2f₀, 3f₀.
+- **\(f \propto 1/l\), \(f \propto \sqrt{T}\), \(f \propto 1/\sqrt{\mu }\)** (Mersenne's laws; sonometer).
 - 0.5 m string, v = 200 m/s → **200 Hz**; halve the length → double the frequency.
 - ×4 tension → ×2 frequency.
 - **Formula:** f₀ = (1/2L)√(T/μ). Overtone n = harmonic n + 1.
@@ -659,8 +659,8 @@ N['Characteristics of sound waves'] = r"""
 
 === Step: Pipes ===
 ## Pipes 🧠 "Closed: quarter wave, Odd only; Open: half wave, All harmonics"
-- **Closed pipe:** node at the closed end → **f₀ = v/4l**; overtones **3f₀, 5f₀**.
-- **Open pipe:** antinodes at both ends → **f₀ = v/2l**; all harmonics.
+- **Closed pipe:** node at the closed end → **\(f_{0} = v/4l\)**; overtones **3f₀, 5f₀**.
+- **Open pipe:** antinodes at both ends → **\(f_{0} = v/2l\)**; all harmonics.
 - Closed 0.25 m → **340 Hz**; open 0.5 m → **340 Hz**.
 - **End correction c ≈ 0.3d**.
 - **Key points:** closed pipe λ = 4L and odd harmonics only; open pipe λ = 2L and all harmonics.
@@ -670,10 +670,10 @@ N['Characteristics of sound waves'] = r"""
 === Step: Resonance tube ===
 ## Resonance 🧠 "Two resonances, half a wavelength apart"
 - Resonance: forced at the **natural frequency** → loud.
-- 1st: l₁ + c = λ/4; 2nd: l₂ + c = 3λ/4.
-- **v = 2f(l₂ − l₁)**: 512 Hz, 16.0 and 49.5 cm → **≈ 343 m/s**.
-- **c = (l₂ − 3l₁)/2**; one resonance only: v ≈ 4fl₁.
-- **Formula:** L₁ + e = λ/4; L₂ + e = 3λ/4; v = 2f(L₂ − L₁).
+- 1st: \(l_{1} + c = \lambda /4\); 2nd: \(l_{2} + c = 3\lambda /4\).
+- **\(v = 2f(l_{2} - l_{1})\)**: 512 Hz, 16.0 and 49.5 cm → **≈ 343 m/s**.
+- **\(c = (l_{2} - 3l_{1})/2\)**; one resonance only: \(v \approx 4fl_{1}\).
+- **Formula:** \(L_{1} + e = \lambda /4\); \(L_{2} + e = 3\lambda /4\); \(v = 2f(L_{2} - L_{1})\).
 - ⚡ 340 Hz fork, v = 340 m/s → first resonance near **25 cm**, second near **75 cm**.
 - **Watch out:** without the end correction e, the first length alone gives a slightly wrong speed.
 
@@ -692,11 +692,11 @@ N['Characteristics of sound waves'] = r"""
 - 🧠 **"Open pipe is All and a Half":** λ = 2L, every harmonic.
 - 🧠 **"Overtone + 1 = harmonic"** (strings and open pipes); closed pipe: 2n + 1.
 - 🧠 **"Node to node is half a wave."**
-- 🧠 **"Two resonances, subtract and double":** λ = 2(L₂ − L₁).
+- 🧠 **"Two resonances, subtract and double":** \(\lambda = 2(L_{2} - L_{1})\).
 
 ## Quick revision: relationships
-- **String: f = (n/2L)√(T/μ), v = √(T/μ).**
-- **Closed pipe: f = (2n − 1)v/4L; open pipe: f = nv/2L.**
-- **Resonance tube: v = 4f(L₁ + e) = 2f(L₂ − L₁).**
+- **String: \(f = (n/2L)\sqrt{T/\mu }\), \(v = \sqrt{T/\mu }\).**
+- **Closed pipe: \(f = (2n - 1)v/4L\); open pipe: \(f = nv/2L\).**
+- **Resonance tube: \(v = 4f(L_{1} + e) = 2f(L_{2} - L_{1})\).**
 - **Siren: f = holes × rev/s.**
 """

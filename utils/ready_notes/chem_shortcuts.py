@@ -4,7 +4,7 @@ way to the answer, with a flash example."""
 
 S = {}
 
-S['Separation and purification'] = """
+S['Separation and purification'] = r"""
 ## ⚡ Pick the method from the property
 - **Sublimes** (iodine, ammonium chloride, naphthalene, camphor, solid CO₂) → **sublimation**. ⚡ Iodine from calcium chloride, ammonium chloride from common salt → **sublimation**.
 - **Insoluble solid in a liquid** → **filtration** (or decanting); suspended impurities in water → filtration (after coagulation with alum).
@@ -24,13 +24,13 @@ S['Separation and purification'] = """
 - Crystallise **without** water of crystallisation: NaCl, KNO₃, KCl, NH₄Cl (CuSO₄·5H₂O, Na₂CO₃·10H₂O and FeSO₄·7H₂O have it).
 """
 
-S['Chemical combination'] = """
+S['Chemical combination'] = r"""
 ## ⚡ Moles
 - **n = mass ÷ molar mass = volume of gas ÷ 22.4 dm³ (s.t.p.) = particles ÷ 6.02 × 10²³ = concentration × volume (dm³).**
 - ⚡ 0.045 mol in 1.5 M KOH → V = 0.045 ÷ 1.5 = 0.03 dm³ = **30 cm³**.
 - ⚡ 200 cm³ of 5.6 g/dm³ KOH → 0.1 mol/dm³ × 0.2 dm³ = **0.02 mol**.
 - ⚡ 100.0 cm³ of 0.20 M NaOH → 0.02 mol × 40 = **0.80 g**. ⚡ 5.0 g of NaOH (0.125 mol) from 0.20 M → **625 cm³**.
-- **Dilution: C₁V₁ = C₂V₂.** ⚡ 5.0 cm³ of 0.200 M made up to 250 cm³ → **0.004 mol/dm³**.
+- **Dilution: \(C_{1}V_{1} = C_{2}V_{2}\).** ⚡ 5.0 cm³ of 0.200 M made up to 250 cm³ → **0.004 mol/dm³**.
 - **The Avogadro number (6.02 × 10²³)** = the number of particles in one mole.
 
 ## ⚡ Formulae
@@ -42,8 +42,8 @@ S['Chemical combination'] = """
 - **Relative atomic mass from isotopes:** weighted mean. ⚡ Masses 6 and 7 in the ratio 1 : 12.5 → (6 + 87.5) ÷ 13.5 ≈ **6.93**.
 
 ## ⚡ Reacting masses
-- Use the mole ratio from the equation. ⚡ Mg + 2HCl → MgCl₂ + H₂: 12.0 g Mg (0.5 mol) → 0.5 mol H₂ = **1.0 g**.
-- ⚡ 2NaHCO₃ → Na₂CO₃ + CO₂ + H₂O: 168 g gives 106 g of residue and 22.4 dm³ of CO₂.
+- Use the mole ratio from the equation. ⚡ \(\mathrm{Mg + 2HCl \longrightarrow MgCl_{2} + H_{2}}\): 12.0 g Mg (0.5 mol) → 0.5 mol H₂ = **1.0 g**.
+- ⚡ \(\mathrm{2NaHCO_{3}}\) \(\longrightarrow \mathrm{Na_{2}CO_{3}} +\) \(\mathrm{CO_{2}} +\) \(\mathrm{H_{2}O}\): 168 g gives 106 g of residue and 22.4 dm³ of CO₂.
 
 ## ⚡ The laws
 - **Conservation of mass:** total mass of products = total mass of reactants.
@@ -52,7 +52,7 @@ S['Chemical combination'] = """
 - **Reciprocal proportions** and **Gay-Lussac's law of combining volumes** (gases react in simple whole-number volume ratios).
 """
 
-S['Kinetic theory of matter'] = """
+S['Kinetic theory of matter'] = r"""
 ## ⚡ The states
 - **Solids:** particles close, strong forces, **vibrate about fixed positions** → definite shape and volume (from the **strong forces of attraction**).
 - **Liquids:** close but can move about → definite volume, take the container's shape.
@@ -72,10 +72,10 @@ S['Kinetic theory of matter'] = """
 - **Boiling:** vapour pressure = external pressure. **Sublimation:** solid ↔ gas directly (gas → solid is also called deposition or sublimation).
 """
 
-S['Gas laws'] = """
+S['Gas laws'] = r"""
 ## ⚡ Boyle, Charles, the general gas law
-- **Boyle (constant T): P₁V₁ = P₂V₂.** ⚡ 300 cm³ at 800 mmHg → at 650 mmHg: 300 × 800 ÷ 650 ≈ **369 cm³**.
-- **Charles (constant P): V₁/T₁ = V₂/T₂**, T in **kelvin**. ⚡ 500 cm³ at 27 °C heated to 127 °C → 500 × 400 ÷ 300 = **667 cm³**.
+- **Boyle (constant T): \(P_{1}V_{1} = P_{2}V_{2}\).** ⚡ 300 cm³ at 800 mmHg → at 650 mmHg: 300 × 800 ÷ 650 ≈ **369 cm³**.
+- **Charles (constant P): \(V_{1}/T_{1} = V_{2}/T_{2}\)**, T in **kelvin**. ⚡ 500 cm³ at 27 °C heated to 127 °C → 500 × 400 ÷ 300 = **667 cm³**.
 - **General gas law PV/T = constant** is Boyle's and Charles's laws combined. **Ideal gas equation PV = nRT** (always kelvin).
 - ⚡ Halve the amount of gas in the same container at the same T → **pressure halves** (0.825 atm → 0.4125 atm).
 - Compressing a gas to half its volume: its **volume falls, its density and pressure rise**; the mass and the number of molecules stay the same.
@@ -89,21 +89,21 @@ S['Gas laws'] = """
 
 ## ⚡ Avogadro and Gay-Lussac
 - **Avogadro:** equal volumes of all gases at the same T and P contain the **same number of molecules**. ⚡ Equal volumes of CO₂ and CO at s.t.p. have the **same number of molecules** (and moles), not the same mass.
-- **Combining volumes:** use the equation's coefficients as volumes. ⚡ C₂H₄ + 3O₂ → 2CO₂ + 2H₂O: 1 volume of ethene gives **2 volumes of CO₂**.
+- **Combining volumes:** use the equation's coefficients as volumes. ⚡ \(\mathrm{C_{2}H_{4} + 3O_{2} \longrightarrow 2CO_{2} + 2H_{2}O}\): 1 volume of ethene gives **2 volumes of CO₂**.
 - ⚡ 100 cm³ H₂ + 200 cm³ O₂ exploded → 2H₂ + O₂ uses 50 cm³ O₂ → **150 cm³ O₂ left**.
-- ⚡ 2NH₃ → N₂ + 3H₂: 100 cm³ NH₃ gives **150 cm³ H₂**.
+- ⚡ \(\mathrm{2NH_{3} \longrightarrow N_{2} + 3H_{2}}\): 100 cm³ NH₃ gives **150 cm³ H₂**.
 
 ## ⚡ Vapour density and molar volume
 - **Vapour density = M ÷ 2.** ⚡ CH with VD 39 → M = 78 → **C₆H₆**.
-- ⚡ 560 cm³ weighs 0.4 g at s.t.p. → M = 0.4 × 22 400 ÷ 560 = 16 → **VD = 8**.
+- ⚡ 560 cm³ weighs 0.4 g at s.t.p. → M = 0.4 × 22 400 ÷ 560 = 16 → **\(VD = 8\)**.
 - Same M: CO, N₂ and C₂H₄ all have **28**; CO₂ and C₃H₈ (and N₂O) have **44**.
 - **Ozone O₃ has atomicity 3.**
 """
 
-S['Atomic structure'] = """
+S['Atomic structure'] = r"""
 ## ⚡ Counting particles in ᴬ_Z X
 - **Protons = Z (atomic number); neutrons = A − Z; electrons = Z in a neutral atom** (+ for each negative charge, − for each positive).
-- ⚡ A = 37, Z = 17 → **20 neutrons**. ⚡ 10 p, 10 e, 12 n → A = **22**. ⚡ Z = 15, A = 31 → **15 protons**.
+- ⚡ \(A = 37, Z = 17\) → **20 neutrons**. ⚡ 10 p, 10 e, 12 n → A = **22**. ⚡ \(Z = 15, A = 31\) → **15 protons**.
 - ⚡ ⁶⁴₂₉Cu and ⁶⁵₃₀Zn: neutrons 35 and 35 → the **same number of neutrons**.
 - **Chemical properties depend on Z** (the number of electrons, especially the **valence electrons**), not on A.
 - **Na and Na⁺ have the same number of protons (and neutrons, and the same nucleus)**, but different electrons and size.
@@ -128,7 +128,7 @@ S['Atomic structure'] = """
 - **Aluminium: Z = 13.**
 """
 
-S['Periodicity'] = """
+S['Periodicity'] = r"""
 ## ⚡ The periodic law
 - Elements are arranged in order of **increasing atomic number**; an element's position is fixed by its **electron configuration** (number of shells → period; valence electrons → group).
 - ⚡ 1s² 2s² 2p⁶ 3s² 3p⁵ → **period 3, group VII** (chlorine): a non-metal that gains 1 electron. ⚡ …3s² 3p¹ → **group III** (aluminium). ⚡ …3s² 3p⁴ → **period 3**.
@@ -151,13 +151,13 @@ S['Periodicity'] = """
 - **Boron, silicon, germanium, arsenic, antimony** — properties between metals and non-metals (semiconductors).
 """
 
-S['Chemical bonding'] = """
+S['Chemical bonding'] = r"""
 ## ⚡ Which bond?
 - **Ionic (electrovalent):** metal + non-metal (s-block + p-block), by **transfer of electrons**: high melting point, conduct when molten or dissolved. ⚡ Ca loses 2 electrons (Ca → Ca²⁺); ₂₀A + ₈Y → **A²⁺Y²⁻, ionic AY**.
 - **Highest ionic character:** the biggest difference in electronegativity (e.g. **CsF, KF, NaCl**, rather than AlCl₃).
 - Calcium chloride is ionic because calcium has **low ionisation energy** and chlorine **high electron affinity**.
 - **Covalent:** non-metal + non-metal, by **sharing** electrons. Single (H₂, Cl₂, CH₄), double (O₂, CO₂, C₂H₄), **triple (N₂, C₂H₂ ethyne, HCN, CO)**.
-- **Dative (coordinate):** both shared electrons come from one atom. ⚡ NH₃ → H⁺ in **NH₄⁺**; also H₃O⁺ and CO.
+- **Dative (coordinate):** both shared electrons come from one atom. ⚡ \(\mathrm{NH_{3} \longrightarrow H^{ + }}\) in **NH₄⁺**; also H₃O⁺ and CO.
 - **Metallic:** positive ions in a sea of delocalised electrons.
 - **Giant covalent:** diamond, graphite, **SiO₂ (silica)**. CO₂ is simple molecular.
 
@@ -173,20 +173,20 @@ S['Chemical bonding'] = """
 - **Resonance:** two equivalent structures of the same compound (benzene, CO₃²⁻). **Tautomerism:** two forms of a compound in equilibrium.
 """
 
-S['Radioactivity'] = """
+S['Radioactivity'] = r"""
 ## ⚡ Balancing nuclear equations
 - **Mass numbers balance on top, atomic numbers at the bottom.**
 - **Alpha (⁴₂He): A − 4, Z − 2. Beta (⁰₋₁e): A same, Z + 1. Gamma: no change.**
-- ⚡ ²³⁴₉₀Th → Pa + β⁻ → **y = 234, x = 91**. ⚡ ²²⁶₈₈Ra → Rn + α → **x = 222**.
+- ⚡ ²³⁴₉₀Th → Pa + β⁻ → **\(y = 234, x = 91\)**. ⚡ ²²⁶₈₈Ra → Rn + α → **x = 222**.
 - ⚡ Two β⁻ from ³²₁₅P → ³²₁₇**Cl**.
 - ⚡ ¹⁴₇N + X → ¹⁴₆C + ¹₁p → X = **¹₀n (a neutron)**.
 - ⚡ ²³₁₁Na + ¹₀n → ²⁴₁₁Na → **neutron capture (artificial transmutation)**.
 - ⚡ ²₁D + ³₁T → ⁴₂He + ¹₀n + energy → **nuclear fusion**. **Fission** = a heavy nucleus (U-235) splitting into two lighter ones.
 
 ## ⚡ Half-life
-- **Fraction left = (½)ⁿ, n = time ÷ half-life.** ⚡ 5 g, half-life 50 days, after 200 days (4 half-lives) → **0.3125 g**.
+- **Fraction left = (½)ⁿ, n = time ÷ half-life.** ⚡ JAMB 2024: 5 g, half-life 50 days, after 200 days (4 half-lives) → **0.3125 g**.
 - ⚡ Half-life 2 min, after 6 min (3 half-lives) → ⅛ left, so **⅞ has disintegrated**.
-- **First-order: t½ = 0.693 ÷ k.**
+- **First-order: \(t\tfrac{1}{2} = 0.693 \div k\).**
 - **Shorter half-life = decays faster.** ⚡ Q (10 h) decays **faster** than S (20 h).
 - Radioactive decay is **spontaneous**, continuous and **not affected** by temperature, pressure or chemical combination.
 
@@ -197,10 +197,10 @@ S['Radioactivity'] = """
 - **Einstein (E = mc²)** stated that matter can be converted into energy.
 """
 
-S['Solubility'] = """
+S['Solubility'] = r"""
 ## ⚡ Solubility sums
 - **Solubility (mol/dm³) = moles of solute ÷ volume of solution (dm³)**; in g/dm³ = mass ÷ volume in dm³.
-- ⚡ 0.4 g from 200 cm³ of saturated solution → **2 g/dm³**.
+- ⚡ WAEC 2018: 0.4 g from 200 cm³ of saturated solution → **2 g/dm³**.
 - ⚡ 5.05 g KNO₃ in 50 cm³ → 101 g/dm³ ÷ 101 g/mol = **1.0 mol/dm³**.
 - ⚡ 40 g CuSO₄ (M = 160) in 100 g water → 0.25 mol per 100 g → **2.5 mol per 1000 g** (≈ 2.5 mol/dm³ of water).
 - **Mass deposited on cooling = (solubility at the high T − solubility at the low T) × volume.** ⚡ KClO₃: 1.5 mol/dm³ at 45 °C, lower at 20 °C → deposit = difference × volume (in dm³) × 122.5 g/mol.
@@ -211,7 +211,7 @@ S['Solubility'] = """
 - **Saturated:** holds as much solute as it can at that temperature; undissolved solute is in **equilibrium with the dissolved solute**. Changing the temperature disturbs this equilibrium.
 - **Unsaturated:** can dissolve more. **Supersaturated:** contains **more solute than it should** at that temperature (unstable; a seed crystal makes it crystallise).
 - **Gases are less soluble at higher temperature** (and more soluble at higher pressure); most solids are **more** soluble when hot.
-- **Ksp (solubility product)** predicts whether a **precipitate** will form: if the ionic product > Ksp, it precipitates. ⚡ AgNO₃ + NaCl → AgCl↓; BaCl₂ + Na₂SO₄ → BaSO₄↓.
+- **Ksp (solubility product)** predicts whether a **precipitate** will form: if the ionic product > Ksp, it precipitates. ⚡ \(\mathrm{AgNO_{3} + NaCl \longrightarrow AgCl\downarrow}\); \(\mathrm{BaCl_{2} + Na_{2}SO_{4} \longrightarrow BaSO_{4}\downarrow}\).
 
 ## ⚡ Solvents
 - **Water is the "universal solvent"** because it is **polar** and dissolves so many substances.
@@ -223,7 +223,7 @@ S['Solubility'] = """
 - **Dust and sand particles in the air** = solid in gas → **aerosol (smoke-type)**. A solid–gas mixture: smoke.
 """
 
-S['Air'] = """
+S['Air'] = r"""
 ## ⚡ Composition (by volume)
 - **Nitrogen ≈ 78 %, oxygen ≈ 21 %, noble gases ≈ 0.9 % (mostly argon), carbon dioxide ≈ 0.03 %, water vapour varies.**
 - **Argon is the most abundant noble gas** in the air.
@@ -243,7 +243,7 @@ S['Air'] = """
 - **Greenhouse effect** trace gas: **carbon dioxide** (with methane and water vapour).
 """
 
-S['Pollution'] = """
+S['Pollution'] = r"""
 ## ⚡ Air pollutants and their effects
 - **Sulphur(IV) oxide (SO₂) and nitrogen oxides (NO, NO₂)** → **acid rain** (from burning coal and fuel, and car engines). A city whose electricity comes from coal has **SO₂** pollution.
 - **Car exhaust:** **carbon(II) oxide (CO)**, nitrogen oxides, unburnt hydrocarbons, lead compounds (from leaded petrol). **CO** combines with haemoglobin and stops it carrying oxygen.
@@ -262,7 +262,7 @@ S['Pollution'] = """
 - **Not a water pollutant: oxygen gas** (fish need dissolved oxygen).
 """
 
-S['Acids, bases and salts'] = """
+S['Acids, bases and salts'] = r"""
 ## ⚡ Titration sums
 - **C_A V_A / C_B V_B = n_A / n_B** (mole ratio from the equation). ⚡ H₂SO₄ + 2NaOH: 20 cm³ of 0.1 M NaOH = 0.002 mol → 0.001 mol acid → V = 0.001 ÷ 0.5 = **2 cm³** of 0.5 M H₂SO₄.
 - **Apparatus:** burette, pipette, conical flask, volumetric flask, retort stand; **not** a measuring cylinder for accurate work (nor a condenser, test tube).
@@ -288,22 +288,22 @@ S['Acids, bases and salts'] = """
 - **Rust remover:** **phosphoric acid** (or oxalic acid). **Calcium chloride** is a drying agent because it is **hygroscopic/deliquescent**.
 """
 
-S['Redox'] = """
+S['Redox'] = r"""
 ## ⚡ Oxidation numbers — the rules
 - **Free elements = 0** (Fe, O₂, Cl₂). **Sum in a neutral compound = 0; in an ion = its charge.**
 - **O = −2** (except peroxides −1, e.g. Na₂O₂; and OF₂ +2). **H = +1** (except metal hydrides −1). Group I = +1, Group II = +2, F = −1.
 - ⚡ X in XO₄³⁻: x − 8 = −3 → **+5**. ⚡ O in H₂SO₄ → **−2** (S is +6).
 - ⚡ N = +3 in **HNO₂, NaNO₂, N₂O₃, NO₂⁻** (+5 in HNO₃, +4 in NO₂, +2 in NO, −3 in NH₃).
 - ⚡ Element with Z = 16 (sulphur, 2,8,6) → most likely **−2** in binary compounds.
-- ⚡ Cu₂S + O₂ → 2Cu + SO₂: Cu goes **+1 → 0** (reduced).
+- ⚡ \(\mathrm{Cu_{2}S + O_{2} \longrightarrow 2Cu + SO_{2}}\): Cu goes **+1 → 0** (reduced).
 
 ## ⚡ Oxidised or reduced?
 - **Oxidation = loss of electrons = increase in oxidation number** (also gain of O, loss of H). **Reduction = gain of electrons = decrease in oxidation number.**
 - **The reducing agent is oxidised; the oxidising agent is reduced.**
-- ⚡ 3Cu + 8HNO₃ → 3Cu(NO₃)₂ + 2NO + 4H₂O → **copper is oxidised** (0 → +2), HNO₃ reduced (N +5 → +2).
+- ⚡ \(\mathrm{3Cu + 8HNO_{3}}\) \(\longrightarrow \mathrm{3Cu(NO_{3})_{2}} +\) \(\mathrm{2NO} +\) \(\mathrm{4H_{2}O}\) → **copper is oxidised** (0 → +2), HNO₃ reduced (N +5 → +2).
 - ⚡ 5Fe²⁺ + MnO₄⁻ + 8H⁺ → 5Fe³⁺ + Mn²⁺ + 4H₂O → Fe²⁺ is oxidised (reducing agent); Mn goes +7 → +2 (MnO₄⁻ is the oxidising agent).
-- ⚡ 2NH₃ + 3Cl₂ → N₂ + 6HCl → N goes −3 → 0, so **NH₃ is a reducing agent**.
-- ⚡ 2Na₂O₂ + 2H₂O → 4NaOH + O₂ → O in the peroxide goes −1 → 0 (oxidised) and −1 → −2 (reduced): Na₂O₂ is **both oxidised and reduced** (disproportionation).
+- ⚡ \(\mathrm{2NH_{3} + 3Cl_{2} \longrightarrow N_{2} + 6HCl}\) → N goes −3 → 0, so **NH₃ is a reducing agent**.
+- ⚡ \(\mathrm{2Na_{2}O_{2} + 2H_{2}O}\) \(\longrightarrow \mathrm{4NaOH + O_{2}}\) → O in the peroxide goes −1 → 0 (oxidised) and −1 → −2 (reduced): Na₂O₂ is **both oxidised and reduced** (disproportionation).
 - **Counting electrons in a half-equation:** balance the charge. Add electrons to the more positive side.
 
 ## ⚡ Tests and uses
@@ -317,9 +317,9 @@ S['Redox'] = """
 - **CCl₄ = tetrachloromethane.**
 """
 
-S['Electrolysis'] = """
+S['Electrolysis'] = r"""
 ## ⚡ Faraday's laws
-- **1 faraday = 96 500 C = 1 mole of electrons.** Moles of metal = Q ÷ (96 500 × charge on the ion). **Q = It.**
+- **1 faraday = 96 500 C = 1 mole of electrons.** Moles of metal = Q ÷ (96 500 × charge on the ion). **\(Q = It\).**
 - ⚡ Univalent ion (Na⁺, Ag⁺): 1 mole needs **96 500 C (1 F)**. Cu²⁺ needs 2 F; Al³⁺ needs 3 F per mole.
 - ⚡ 24 125 C through a silver salt → 0.25 F → 0.25 mol Ag = **27 g**.
 - ⚡ 9 g of aluminium (⅓ mol) needs 1 F = 96 500 C; at 18 A → t = 96 500 ÷ 18 ≈ **5361 s (≈ 89 min)**.
@@ -345,32 +345,32 @@ S['Electrolysis'] = """
 - Prevent by painting, oiling, galvanising (zinc), tin-plating, **sacrificial protection** (Mg or Zn blocks).
 """
 
-S['Energy changes'] = """
+S['Energy changes'] = r"""
 ## ⚡ Exothermic or endothermic
 - **Exothermic (ΔH negative):** heat given out — burning, neutralisation, respiration, rusting, dissolving **conc. H₂SO₄ or NaOH** in water. Happens when **more energy is released making bonds than is used breaking them**.
-- **Endothermic (ΔH positive):** heat taken in — photosynthesis, thermal decomposition (CaCO₃ → CaO + CO₂, 2SO₃ → 2SO₂ + O₂), melting, evaporation, **dissolving NH₄Cl, KNO₃ or NH₄NO₃** (the tube feels **cold**).
+- **Endothermic (ΔH positive):** heat taken in — photosynthesis, thermal decomposition (\(\mathrm{CaCO_{3} \longrightarrow CaO + CO_{2}}\), \(\mathrm{2SO_{3} \longrightarrow 2SO_{2} + O_{2}}\)), melting, evaporation, **dissolving NH₄Cl, KNO₃ or NH₄NO₃** (the tube feels **cold**).
 - **Dissolving is exothermic when the hydration energy > the lattice energy.**
 - **Burning magnesium** releases energy as **heat and light**.
-- **H₂O(l) → H₂O(g)** is the **heat of vaporisation**.
+- **\(\mathrm{H_{2}O(l) \longrightarrow H_{2}O(g)}\)** is the **heat of vaporisation**.
 
 ## ⚡ Heats of reaction
-- **Neutralisation (strong acid + strong base) ≈ −57 kJ/mol of water**, the same for any strong pair (it is H⁺ + OH⁻ → H₂O). Weak acids/bases give **less** (energy used to ionise them).
+- **Neutralisation (strong acid + strong base) ≈ −57 kJ/mol of water**, the same for any strong pair (it is \(\mathrm{H^{ + } + OH^{-} \longrightarrow H_{2}O}\)). Weak acids/bases give **less** (energy used to ionise them).
 - ⚡ ΔH = −54 kJ/mol: 0.5 mol of water formed → **27 kJ** released.
 - **Hess's law: ΔH(reaction) = ΣΔH_f(products) − ΣΔH_f(reactants)**; elements have ΔH_f = 0.
-- ⚡ CO + H₂O → CO₂ + H₂: ΔH = ΔH_f(CO₂) − [ΔH_f(CO) + ΔH_f(H₂O)].
+- ⚡ \(\mathrm{CO + H_{2}O \longrightarrow CO_{2} + H_{2}}\): ΔH = ΔH_f(CO₂) − [ΔH_f(CO) + ΔH_f(H₂O)].
 - ΔH for the reverse reaction has the **opposite sign**; doubling the equation doubles ΔH.
 
 ## ⚡ Entropy and free energy
-- **Entropy (S) = disorder.** ΔS is **negative** when gases become fewer, or gas → liquid/solid (NH₃(g) + HCl(g) → NH₄Cl(s) — **entropy decreases**), or a solid forms from solution. ΔS is positive when a solid dissolves or melts, or more gas forms.
-- **Gibbs free energy: ΔG = ΔH − TΔS**; it is the energy available to do **useful work**. **ΔG negative = spontaneous.**
+- **Entropy (S) = disorder.** ΔS is **negative** when gases become fewer, or gas → liquid/solid (\(\mathrm{NH_{3}(g) + HCl(g)}\) \(\longrightarrow \mathrm{NH_{4}Cl(s)}\) — **entropy decreases**), or a solid forms from solution. ΔS is positive when a solid dissolves or melts, or more gas forms.
+- **Gibbs free energy: \(\Delta G = \Delta H - T\Delta S\)**; it is the energy available to do **useful work**. **ΔG negative = spontaneous.**
 - **Spontaneous at all temperatures: ΔH negative and ΔS positive.** Never: ΔH positive and ΔS negative.
-- ⚡ X(g) + 3Y(g) → 2Z(g) with ΔH +ve: gas moles fall (ΔS −ve) → **ΔG positive** (not spontaneous).
+- ⚡ \(\mathrm{X(g) + 3Y(g) \longrightarrow 2Z(g)}\) with ΔH +ve: gas moles fall (ΔS −ve) → **ΔG positive** (not spontaneous).
 """
 
-S['Rates of reaction'] = """
+S['Rates of reaction'] = r"""
 ## ⚡ What changes the rate
 - **Concentration (pressure for gases), temperature, surface area (particle size), catalysts, light** (for photochemical reactions).
-- ⚡ CH₄ + Cl₂ → CH₃Cl + HCl: the major factor is **light** (a photochemical reaction).
+- ⚡ \(\mathrm{CH_{4} + Cl_{2} \longrightarrow CH_{3}Cl + HCl}\): the major factor is **light** (a photochemical reaction).
 - ⚡ CaCO₃ + HCl: rate rises with acid concentration, temperature and **powdered** chalk. The fastest CO₂: **powdered CaCO₃ in concentrated acid at a higher temperature**. Pressure does not affect it much (no gaseous reactants).
 - **Lower concentration → slower**, because there are **fewer collisions per second**.
 - **Temperature rise of 10 °C roughly doubles the rate** (more particles have the activation energy). Arrhenius: rate constant rises exponentially with temperature.
@@ -390,29 +390,29 @@ S['Rates of reaction'] = """
 - On an energy profile, the hump is the **activation energy**; the top is the **activated complex (transition state)**.
 """
 
-S['Chemical equilibria'] = """
+S['Chemical equilibria'] = r"""
 ## ⚡ Dynamic equilibrium
 - **Forward rate = backward rate**; concentrations stay **constant** (not equal); both reactions keep going. Only reached in a **closed system**.
 
 ## ⚡ Le Chatelier: the system opposes the change
-- **Pressure:** increase → shifts to the side with **fewer gas moles**. ⚡ 2SO₂ + O₂ ⇌ 2SO₃: high pressure → more SO₃; **decrease in pressure → shifts left** (less SO₃). ⚡ PCl₅ ⇌ PCl₃ + Cl₂: decreasing pressure → **more PCl₅ dissociates** (shifts right).
-- **Equal gas moles on both sides → pressure has no effect.** ⚡ CuO(s) + H₂(g) ⇌ Cu(s) + H₂O(g): 1 gas mol each side → **no effect**. (Ignore solids; count only gases.)
-- ⚡ A(s) + 2B(g) ⇌ 2C(aq) + D(g): 2 gas → 1 gas, so a **decrease in pressure shifts it left**.
-- **Temperature:** raising it favours the **endothermic** direction. ⚡ N₂ + 3H₂ ⇌ 2NH₃ (ΔH −92): **heating shifts it left** (less ammonia). ⚡ N₂O₄ ⇌ 2NO₂ (ΔH +57): **heat and low pressure** give more NO₂. ⚡ Exothermic reaction cooled → shifts **right** (forward).
+- **Pressure:** increase → shifts to the side with **fewer gas moles**. ⚡ \(\mathrm{2SO_{2} + O_{2} \rightleftharpoons 2SO_{3}}\): high pressure → more SO₃; **decrease in pressure → shifts left** (less SO₃). ⚡ \(\mathrm{PCl_{5} \rightleftharpoons PCl_{3} + Cl_{2}}\): decreasing pressure → **more PCl₅ dissociates** (shifts right).
+- **Equal gas moles on both sides → pressure has no effect.** ⚡ \(\mathrm{CuO(s) + H_{2}(g)}\) \(\rightleftharpoons \mathrm{Cu(s) + H_{2}O(g)}\): 1 gas mol each side → **no effect**. (Ignore solids; count only gases.)
+- ⚡ \(\mathrm{A(s) + 2B(g)}\) \(\rightleftharpoons \mathrm{2C(aq) + D(g)}\): 2 gas → 1 gas, so a **decrease in pressure shifts it left**.
+- **Temperature:** raising it favours the **endothermic** direction. ⚡ \(\mathrm{N_{2} + 3H_{2} \rightleftharpoons 2NH_{3}}\) (ΔH −92): **heating shifts it left** (less ammonia). ⚡ \(\mathrm{N_{2}O_{4} \rightleftharpoons 2NO_{2}}\) (ΔH +57): **heat and low pressure** give more NO₂. ⚡ Exothermic reaction cooled → shifts **right** (forward).
 - **Concentration:** adding a reactant (more O₂) shifts it **right**; removing a product also shifts it right. ⚡ Removing Cu²⁺ by precipitation → [Cu(NH₃)₄]²⁺ **breaks down** (shifts left).
 - **A catalyst does not move the equilibrium**; it only gets there faster.
 
 ## ⚡ The equilibrium constant
 - **For xP + yQ ⇌ mR + nS: K = [R]ᵐ[S]ⁿ ÷ [P]ˣ[Q]ʸ** (products over reactants, powers = coefficients).
-- **Leave out pure solids and liquids.** ⚡ 3Fe(s) + 4H₂O(g) ⇌ Fe₃O₄(s) + 4H₂(g) → **K = [H₂]⁴ ÷ [H₂O]⁴**.
+- **Leave out pure solids and liquids.** ⚡ \(\mathrm{3Fe(s) + 4H_{2}O(g)}\) \(\rightleftharpoons \mathrm{Fe_{3}O_{4}(s) + 4H_{2}(g)}\) → **K = [H₂]⁴ ÷ [H₂O]⁴**.
 - **Only temperature changes the value of K.** For an exothermic reaction, heating lowers K; for endothermic, heating raises K.
 """
 
-S['Hydrogen'] = """
+S['Hydrogen'] = r"""
 ## ⚡ Preparation
 - **Laboratory:** **zinc + dilute HCl or dilute H₂SO₄** → ZnSO₄ + H₂ (in a Kipp's apparatus); collected over water.
 - **Not suitable:** copper (below hydrogen, no reaction), and **dilute HNO₃** with most metals, because it is an **oxidising agent** (it gives oxides of nitrogen, oxidising the hydrogen to water). Only **magnesium (and manganese)** liberate H₂ from **very dilute HNO₃**. Na and K react too violently.
-- **Industrial:** from **water gas** (CO + H₂) by passing steam over hot coke, then the **Bosch process** (CO + H₂O → CO₂ + H₂ over an iron oxide catalyst). From natural gas: steam reforming of methane.
+- **Industrial:** from **water gas** (CO + H₂) by passing steam over hot coke, then the **Bosch process** (\(\mathrm{CO + H_{2}O \longrightarrow CO_{2} + H_{2}}\) over an iron oxide catalyst). From natural gas: steam reforming of methane.
 - The CO₂ formed with it is removed by **dissolving it in water under pressure** (or absorbing in alkali / potassium carbonate).
 
 ## ⚡ Properties and uses
@@ -422,29 +422,29 @@ S['Hydrogen'] = """
 - **Not a use:** extinguishing fires, or bleaching.
 """
 
-S['Halogens'] = """
+S['Halogens'] = r"""
 ## ⚡ Chlorine: preparation and test
 - **Laboratory:** conc. HCl oxidised by **MnO₂ (heated) or KMnO₄**. Wash in **water** (removes HCl), then dry with **conc. H₂SO₄**; collect by downward delivery (it is denser than air).
 - **Test:** a **greenish-yellow** gas that turns **moist blue litmus red, then bleaches it**, and turns starch-iodide paper blue-black. It is poisonous and **damages the lining of the lungs**.
 
 ## ⚡ Reactions of chlorine
-- **With water:** Cl₂ + H₂O ⇌ HCl + **HOCl**. **In sunlight, chlorine water gives HCl and oxygen** (2HOCl → 2HCl + O₂).
+- **With water:** \(\mathrm{Cl_{2} + H_{2}O \rightleftharpoons HCl}\) + **HOCl**. **In sunlight, chlorine water gives HCl and oxygen** (\(\mathrm{2HOCl \longrightarrow 2HCl + O_{2}}\)).
 - **Bleaching** is by **oxidation**: the **oxochlorate(I) acid (HOCl)** gives up oxygen to the dye. It needs **moisture**. HOCl bleaches because it is an **oxidising agent** (unstable, releasing oxygen).
-- **Cold dilute NaOH:** Cl₂ + 2NaOH → NaCl + NaOCl + H₂O. **Hot concentrated NaOH:** 3Cl₂ + 6NaOH → 5NaCl + **NaClO₃** + 3H₂O.
+- **Cold dilute NaOH:** \(\mathrm{Cl_{2} + 2NaOH}\) \(\longrightarrow \mathrm{NaCl} +\) \(\mathrm{NaOCl} +\) \(\mathrm{H_{2}O}\). **Hot concentrated NaOH:** \(\mathrm{3Cl_{2} + 6NaOH \longrightarrow 5NaCl}\) + **NaClO₃** + 3H₂O.
 - **With slaked lime:** **bleaching powder** CaOCl₂.
 - **Uses:** **water treatment (kills germs)**, bleaching, making **PVC**, HCl, chloroform, DDT and other pesticides, disinfectants.
 - **Restoring air polluted by chlorine:** spray with **ammonia** solution (forms NH₄Cl).
 
 ## ⚡ The group
 - **Fluorine and chlorine are gases, bromine is a red-brown liquid (the only liquid non-metal at room temperature), iodine is a black solid** that sublimes to a violet vapour.
-- **Reactivity and oxidising power fall down the group**; a halogen **displaces** the ones below it from their salts (Cl₂ + 2KBr → 2KCl + Br₂).
+- **Reactivity and oxidising power fall down the group**; a halogen **displaces** the ones below it from their salts (\(\mathrm{Cl_{2} + 2KBr \longrightarrow 2KCl + Br_{2}}\)).
 - **Fluorine is never found free** because it is **too reactive** (the most electronegative element).
 - **Halide tests (with AgNO₃ + dilute HNO₃):** **Cl⁻ white** precipitate, **soluble in excess dilute ammonia**; Br⁻ cream; I⁻ yellow (insoluble).
 - ⚡ A colourless liquid that **fizzes with Na₂CO₃** (an acid) and gives a **white precipitate with AgNO₃** → **hydrochloric acid**.
 - **Conc. H₂SO₄ + NaCl (solid)** → **HCl gas**, which fumes in moist air and forms dense white fumes with ammonia.
 """
 
-S['Oxygen and Sulphur'] = """
+S['Oxygen and Sulphur'] = r"""
 ## ⚡ Oxygen
 - **Oxygen is the most abundant element in the earth's crust.**
 - **Laboratory:** heat **KClO₃ with MnO₂ (catalyst)**, or decompose **H₂O₂** with MnO₂. KMnO₄ is usually not recommended (it gives little oxygen and spatters).
@@ -462,18 +462,18 @@ S['Oxygen and Sulphur'] = """
 - **Gases with HCl:** carbonates (CO₂), sulphites (SO₂), sulphides (H₂S). Sulphates and chlorides give none.
 
 ## ⚡ Sulphuric acid — the contact process
-- 2SO₂ + O₂ ⇌ 2SO₃ with a **vanadium(V) oxide** catalyst at about 450 °C.
+- \(\mathrm{2SO_{2} + O_{2} \rightleftharpoons 2SO_{3}}\) with a **vanadium(V) oxide** catalyst at about 450 °C.
 - **SO₃ is not dissolved directly in water** because the reaction is very exothermic and forms a **fog (mist) of acid** that is hard to collect. Instead it is dissolved in **conc. H₂SO₄ to give oleum** (H₂S₂O₇), then diluted.
 - It is a **"heavy chemical"** because it is made in **very large quantities** (and used in so many industries).
 - **Conc. H₂SO₄ is a drying agent** for neutral and acidic gases (O₂, Cl₂, SO₂, HCl, CO₂) — **not for NH₃** (it reacts) or H₂S.
 
 ## ⚡ Hard water
 - **Caused by Ca²⁺ and Mg²⁺ ions.** **Temporary hardness:** Ca(HCO₃)₂ / Mg(HCO₃)₂ — **removed by boiling** (or adding slaked lime). ⚡ Water that lathers better after boiling had **temporary hardness**.
-- **Permanent hardness:** CaSO₄ / MgSO₄ — removed by **washing soda (Na₂CO₃)**, ion exchange or distillation: CaSO₄ + Na₂CO₃ → CaCO₃↓ + Na₂SO₄.
+- **Permanent hardness:** CaSO₄ / MgSO₄ — removed by **washing soda (Na₂CO₃)**, ion exchange or distillation: \(\mathrm{CaSO_{4} + Na_{2}CO_{3}}\) \(\longrightarrow \mathrm{CaCO_{3}\downarrow + Na_{2}SO_{4}}\).
 - **Scale (fur) in kettles and boilers = CaCO₃ (and MgCO₃).**
 """
 
-S['Nitrogen'] = """
+S['Nitrogen'] = r"""
 ## ⚡ Nitrogen gas
 - **Separated from oxygen by fractional distillation of liquid air** because they have **different boiling points** (N₂ −196 °C boils off first).
 - From air: remove CO₂ (alkali), water (conc. H₂SO₄) and O₂ (**heated copper**) → nitrogen (with ~1 % noble gases).
@@ -494,13 +494,13 @@ S['Nitrogen'] = """
 - **Brown-ring test** (FeSO₄ + conc. H₂SO₄) shows a **nitrate (NO₃⁻)**.
 
 ## ⚡ Heating nitrates
-- **Na and K nitrates → nitrite + oxygen** (2NaNO₃ → 2NaNO₂ + O₂).
-- **Ca to Cu nitrates → metal oxide + NO₂ + O₂** (2Pb(NO₃)₂ → 2PbO + 4NO₂ + O₂).
+- **Na and K nitrates → nitrite + oxygen** (\(\mathrm{2NaNO_{3} \longrightarrow 2NaNO_{2} + O_{2}}\)).
+- **Ca to Cu nitrates → metal oxide + NO₂ + O₂** (\(\mathrm{2Pb(NO_{3})_{2}}\) \(\longrightarrow \mathrm{2PbO + 4NO_{2} + O_{2}}\)).
 - **Hg and Ag nitrates → the free metal + NO₂ + O₂.**
-- **NH₄NO₃ → N₂O + water.**
+- **\(\mathrm{NH_{4}NO_{3} \longrightarrow N_{2}O}\) + water.**
 """
 
-S['Carbon'] = """
+S['Carbon'] = r"""
 ## ⚡ Allotropy
 - **Allotropy** = an element existing in two or more forms in the **same physical state**: diamond, graphite, fullerenes (and amorphous forms: charcoal, coke, soot, lampblack).
 - Diamond: hard, non-conductor (each C bonded to 4 others). Graphite: soft, slippery, **conducts** (free electrons between layers).
@@ -510,8 +510,8 @@ S['Carbon'] = """
 - **CO₂:** colourless, odourless, **turns lime water milky** (CaCO₃); excess CO₂ makes it **clear again** (soluble Ca(HCO₃)₂). Absorbed by **KOH/NaOH**. From a carbonate + acid.
 - ⚡ A salt that fizzes with HCl, giving a colourless, odourless gas that turns lime water milky → a **carbonate (CO₃²⁻) or hydrogencarbonate**.
 - **CO:** a **neutral oxide**, poisonous, burns with a blue flame; reducing agent. **Pure CO from a CO/CO₂ mixture:** pass it through **KOH (or NaOH) solution** to remove the CO₂.
-- ⚡ 2C + O₂ → 2CO: 10 dm³ of O₂ → **20 dm³ of CO**.
-- ⚡ 2NaHCO₃ → Na₂CO₃ + H₂O + CO₂: 16.8 g (0.2 mol) → 0.1 mol CO₂ = **2.24 dm³** at s.t.p.
+- ⚡ \(\mathrm{2C + O_{2} \longrightarrow 2CO}\): 10 dm³ of O₂ → **20 dm³ of CO**.
+- ⚡ \(\mathrm{2NaHCO_{3}}\) \(\longrightarrow \mathrm{Na_{2}CO_{3}} +\) \(\mathrm{H_{2}O} +\) \(\mathrm{CO_{2}}\): 16.8 g (0.2 mol) → 0.1 mol CO₂ = **2.24 dm³** at s.t.p.
 - **Carbonates that don't decompose on heating: Na₂CO₃ and K₂CO₃** (Group I, except Li).
 - **BaCO₃ (white precipitate from BaCl₂) dissolves in dilute acid** with fizzing → the salt was a carbonate.
 
@@ -520,7 +520,7 @@ S['Carbon'] = """
 - **Destructive distillation of coal** (heating without air) → **coke, coal tar (the liquid), ammoniacal liquor, coal gas**.
 """
 
-S['General and alkali metals'] = """
+S['General and alkali metals'] = r"""
 ## ⚡ General properties of metals
 - **Lustre, conductivity and malleability come from the free (delocalised) electrons** and layers of ions that can slide over each other. Metals are malleable because they **can be hammered into sheets without breaking**.
 - **Metallic test:** forms **basic oxides**, loses electrons to form positive ions, conducts, displaces hydrogen from acids (if above H). (An acidic oxide points to a non-metal.)
@@ -533,7 +533,7 @@ S['General and alkali metals'] = """
 - **Cold water:** K, Na, Ca. **Steam:** Mg, Al, Zn, Fe (Zn and Fe readily). **Neither water nor steam:** Pb, Cu, Hg, Ag, Au.
 - **No hydrogen with dilute HCl:** copper, mercury, silver, gold.
 - ⚡ V > W > X > Y > Z: a higher metal **displaces** a lower one from its salt solution, and its oxide is harder to reduce.
-- ⚡ 2X + 2HCl → 2XCl + H₂ → X has valency 1, a **Group I metal (e.g. Na, K)**.
+- ⚡ \(\mathrm{2X + 2HCl \longrightarrow 2XCl + H_{2}}\) → X has valency 1, a **Group I metal (e.g. Na, K)**.
 
 ## ⚡ The alkali metals (Group I)
 - **Soft, silvery, react violently with water** (more so down the group) → Group I. **Never found free** because they are **very reactive** (they lose their one valence electron easily).
@@ -546,7 +546,7 @@ S['General and alkali metals'] = """
 - **Wood-ash soap is soft** because wood ash contains a lot of **potassium (potash, K₂CO₃/KOH)**; NaOH gives hard soap.
 """
 
-S['Alkaline-earth metals and aluminium'] = """
+S['Alkaline-earth metals and aluminium'] = r"""
 ## ⚡ Flame tests
 - **Calcium: brick-red. Sodium: golden yellow. Potassium: lilac. Copper: blue-green. Barium: apple green. Lithium/strontium: crimson.**
 - A compound giving a **brick-red flame contains calcium**.
@@ -559,7 +559,7 @@ S['Alkaline-earth metals and aluminium'] = """
 
 ## ⚡ Calcium compounds
 - **Forms of CaCO₃: limestone, marble, chalk, egg-shells, sea shells, calcite** — all of them.
-- **CaO (quicklime) from shells or limestone:** **heat strongly** (CaCO₃ → CaO + CO₂).
+- **CaO (quicklime) from shells or limestone:** **heat strongly** (\(\mathrm{CaCO_{3} \longrightarrow CaO + CO_{2}}\)).
 - **CaO heated with carbon** at very high temperature → **calcium carbide (CaC₂)** + CO (it is not reduced to calcium).
 - **Magnesium burning in air** → **MgO and Mg₃N₂** (it also reacts with the nitrogen).
 
@@ -573,7 +573,7 @@ S['Alkaline-earth metals and aluminium'] = """
 - **Al(OH)₃ is a mordant** in dyeing (it fixes the dye to the cloth). Alum purifies water.
 """
 
-S['Tin and transition metals'] = """
+S['Tin and transition metals'] = r"""
 ## ⚡ Transition elements
 - They have a **partly filled d sub-shell**; valence electrons are **(n−1)d + ns**.
 - Properties: **variable oxidation states**, **coloured ions** (because of the partly filled **d orbitals**), **catalytic activity**, complex-ion formation, high melting points and densities, magnetic (Fe, Co, Ni). **Not** a property: **fixed oxidation states**.
@@ -598,7 +598,7 @@ S['Tin and transition metals'] = """
 - Ore: **cassiterite (SnO₂)**, reduced with carbon. **Tin-plating** protects iron (food cans). Tin shows +2 and +4 oxidation states.
 """
 
-S['Aliphatic hydrocarbons'] = """
+S['Aliphatic hydrocarbons'] = r"""
 ## ⚡ Homologous series
 - **Alkanes CₙH₂ₙ₊₂** (single bonds, substitution), **alkenes CₙH₂ₙ** (C=C, **addition**), **alkynes CₙH₂ₙ₋₂** (C≡C, addition). **Alkyl group CₙH₂ₙ₊₁.**
 - **Consecutive members differ by CH₂** (14 mass units).
@@ -611,7 +611,7 @@ S['Aliphatic hydrocarbons'] = """
 - **Alkenes:** **addition** — with H₂ (Ni catalyst → alkane; **hardening vegetable oils into margarine**), with Br₂ (decolourises bromine water), Cl₂ (→ 1,2-dichloroethane, an **addition reaction**), HBr, water (→ alcohols); **polymerisation** (ethene → **polyethene / polythene**). **Ethene ripens fruit.**
 - **Gases that decolourise bromine water:** alkenes and alkynes; **not alkanes** (methane, ethane).
 - **Alkynes:** ethyne from **calcium carbide + water** → burns with a very hot, sooty flame (**oxy-acetylene welding**; miners' / carbide lamps). **Terminal alkynes give a red precipitate with ammoniacal copper(I) chloride** (and white with ammoniacal AgNO₃) — **that distinguishes ethyne from ethene**. General formula **CₙH₂ₙ₋₂**.
-- **Cracking:** breaking big molecules into smaller ones (heat or catalyst). ⚡ C₁₂H₂₆ → 5C₂H₄ + C₂H₆ is **cracking**.
+- **Cracking:** breaking big molecules into smaller ones (heat or catalyst). ⚡ \(\mathrm{C_{12}H_{26} \longrightarrow 5C_{2}H_{4} + C_{2}H_{6}}\) is **cracking**.
 
 ## ⚡ Petroleum
 - **Fractions in order of rising boiling point:** refinery gas → petrol → naphtha → **kerosene (domestic cooking fuel, jet fuel)** → diesel → lubricating oil → **bitumen** (the residue, used for **road surfacing / tarring**).
@@ -621,7 +621,7 @@ S['Aliphatic hydrocarbons'] = """
 - **Anaesthetics:** chloroform (trichloromethane), ether (ethoxyethane), halothane.
 """
 
-S['Aromatic hydrocarbons'] = """
+S['Aromatic hydrocarbons'] = r"""
 ## ⚡ Benzene
 - **C₆H₆, six carbon atoms in a ring** with delocalised electrons; it shows **resonance** (Kekulé structures).
 - **Colourless, sweet-smelling** liquid; burns with a **very sooty flame** because it has a **high carbon-to-hydrogen ratio** (more soot than ethene).
@@ -630,14 +630,14 @@ S['Aromatic hydrocarbons'] = """
 - **Hydrogenation:** benzene + H₂ over **nickel at 180–200 °C → cyclohexane** (addition).
 - **Alkylation (Friedel–Crafts):** benzene + CH₃Cl with **anhydrous AlCl₃** → **toluene (methylbenzene)** — a **substitution**.
 - **Halogenation** with FeBr₃ or AlCl₃ catalyst; with Cl₂ in sunlight → addition (C₆H₆Cl₆).
-- **Ethyne passed through a hot (iron or nickel) tube polymerises to benzene** (3C₂H₂ → C₆H₆).
+- **Ethyne passed through a hot (iron or nickel) tube polymerises to benzene** (\(\mathrm{3C_{2}H_{2} \longrightarrow C_{6}H_{6}}\)).
 
 ## ⚡ Sources and uses
 - From **coal tar** and petroleum. **Trinitrotoluene (TNT)** — made from toluene — is an **explosive**. Benzene derivatives give dyes, drugs (phenol, aspirin), detergents, plastics.
 - **Benzene vs hexane:** both colourless liquids and non-polar solvents; benzene burns sootier and is unsaturated (aromatic), hexane is saturated.
 """
 
-S['Oxygen-containing organic compounds'] = """
+S['Oxygen-containing organic compounds'] = r"""
 ## ⚡ Alkanols (alcohols) CₙH₂ₙ₊₁OH
 - **Primary** (–CH₂OH, e.g. propan-1-ol), **secondary** (–CH(OH)–, e.g. butan-2-ol CH₃CH₂CH(OH)CH₃), **tertiary** (C with three alkyl groups, e.g. **2-methylpropan-2-ol**).
 - **C₂H₆O = ethanol or methoxymethane** (isomers).

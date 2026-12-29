@@ -31,7 +31,7 @@ N['Atomic structure'] = r"""
 
 ## Atomic number, mass number and isotopes
 - **Atomic number (Z):** number of **protons** in the nucleus (= number of electrons in a neutral atom). It identifies the element.
-- **Mass number (A):** number of **protons + neutrons** (nucleons). **Number of neutrons = A − Z.** Written as a superscript before the symbol: ²³₁₁Na (A = 23, Z = 11, so 11 p, 12 n, 11 e).
+- **Mass number (A):** number of **protons + neutrons** (nucleons). **Number of neutrons = A − Z.** Written as a superscript before the symbol: \(^{23}_{11}Na (A = 23, Z = 11, so 11 p, 12 n, 11 e)\).
 - For ions: **electrons = protons − charge** (Na⁺ has 10 electrons; Cl⁻ has 18; Al³⁺ has 10; O²⁻ has 10). Species with the same number of electrons are **isoelectronic** (Na⁺, Mg²⁺, Al³⁺, F⁻, O²⁻, Ne).
 - **Isotopes:** atoms of the same element with the **same atomic number but different mass numbers** (different numbers of neutrons). They have the **same chemical properties** (same electron arrangement) but different physical properties (mass, density, radioactivity).
   - Hydrogen: protium ¹H (0 n), deuterium ²H (1 n), tritium ³H (2 n). Carbon: ¹²C, ¹³C, ¹⁴C (radioactive). Chlorine: ³⁵Cl (75%) and ³⁷Cl (25%). Oxygen: ¹⁶O, ¹⁷O, ¹⁸O. Uranium: ²³⁵U, ²³⁸U.
@@ -39,7 +39,7 @@ N['Atomic structure'] = r"""
 - **Formula: relative atomic mass = Σ(isotopic mass × % abundance) ÷ 100.**
   - Chlorine: (35 × 75 + 37 × 25) ÷ 100 = **35.5**.
   - Example: element with isotopes ²⁴X (79%), ²⁵X (10%), ²⁶X (11%): (24 × 79 + 25 × 10 + 26 × 11) ÷ 100 = **24.32**.
-  - Two isotopes, ⁶³Cu and ⁶⁵Cu, Ar = 63.5: let x% be ⁶³Cu: 63x + 65(100 − x) = 6350 → x = **75%**.
+  - Two isotopes, ⁶³Cu and ⁶⁵Cu, Ar = 63.5: let x% be ⁶³Cu: \(63x + 65(100 - x) = 6350\) → x = **75%**.
 - The **mass spectrometer** separates isotopes and measures their masses and abundances.
 
 ## Energy levels, orbitals and electron configuration
@@ -56,7 +56,7 @@ N['Atomic structure'] = r"""
   - **Hund's rule (of maximum multiplicity):** electrons fill orbitals of the same energy (degenerate orbitals, e.g. the three p orbitals) **singly first, with parallel spins**, before pairing (nitrogen 2p³ has three unpaired electrons).
 - **Examples:**
   - ₆C: 1s² 2s² 2p² (2, 4); ₇N: 1s² 2s² 2p³; ₈O: 1s² 2s² 2p⁴; ₁₁Na: 1s² 2s² 2p⁶ 3s¹ (2, 8, 1); ₁₇Cl: 1s² 2s² 2p⁶ 3s² 3p⁵ (2, 8, 7); ₁₉K: 1s² 2s² 2p⁶ 3s² 3p⁶ 4s¹ (2, 8, 8, 1); ₂₀Ca: …3p⁶ 4s²; ₂₆Fe: …3p⁶ 3d⁶ 4s² (often written [Ar] 3d⁶ 4s²).
-  - Exceptions: **₂₄Cr = [Ar] 3d⁵ 4s¹** and **₂₉Cu = [Ar] 3d¹⁰ 4s¹** (half-filled and completely filled d sub-levels are extra stable).
+  - Exceptions: **\(_{24}Cr = [Ar] 3d^{5} 4s^{1}\)** and **\(_{29}Cu = [Ar] 3d^{10} 4s^{1}\)** (half-filled and completely filled d sub-levels are extra stable).
 - The **outermost (valence) electrons** decide the chemical properties; the number of valence electrons gives the **group**, and the number of shells gives the **period**.
 
 ## Shapes of s and p orbitals
@@ -108,7 +108,7 @@ N['Atomic structure'] = r"""
 - **Aufbau:** lowest energy first: 1s 2s 2p 3s 3p **4s 3d** 4p.
 - **Pauli:** max **2 electrons per orbital**, opposite spins.
 - **Hund:** like people in hotel rooms: one each before sharing (N has 3 unpaired p electrons).
-- Na = 1s² 2s² 2p⁶ 3s¹; Cl = …3s² 3p⁵; exceptions **Cr 3d⁵4s¹, Cu 3d¹⁰4s¹**.
+- \(Na = 1s^{2} 2s^{2} 2p^{6} 3s^{1}\); Cl = …3s² 3p⁵; exceptions **Cr 3d⁵4s¹, Cu 3d¹⁰4s¹**.
 
 === Step: Quantum numbers and orbital shapes ===
 ## Quantum numbers 🧠 "n-l-m-s: Name, Look, Map, Spin"
@@ -147,12 +147,12 @@ N['Periodicity'] = r"""
   - **decreases across a period** (left to right), because the **nuclear charge increases** while electrons enter the **same shell**, so they are pulled closer (Na is larger than Cl);
   - **increases down a group**, because a **new shell** is added each time (K is larger than Na).
   - Cations are **smaller** than their atoms (Na⁺ < Na); anions are **larger** than their atoms (Cl⁻ > Cl).
-- **Ionisation energy (first):** the energy needed to **remove one mole of electrons from one mole of gaseous atoms** to form gaseous ions: X(g) → X⁺(g) + e⁻.
+- **Ionisation energy (first):** the energy needed to **remove one mole of electrons from one mole of gaseous atoms** to form gaseous ions: \(\mathrm{X(g) \longrightarrow X^{ + }(g) + e^{-}}\).
   - **increases across a period** (greater nuclear charge, smaller atom) and **decreases down a group** (larger atom, outer electron farther and shielded);
   - **noble gases have the highest** in each period; **alkali metals the lowest**;
   - small dips: group III below group II (p electron is easier to remove), group VI below group V (paired p electron repels);
   - **successive ionisation energies** always increase; a **big jump** shows that a new (inner) shell has been reached and tells the group (e.g. a big jump after the 2nd electron → group II).
-- **Electron affinity:** the energy released when one mole of gaseous atoms **gains** one mole of electrons: X(g) + e⁻ → X⁻(g). Generally **increases across a period**; halogens have the highest (chlorine's is higher than fluorine's because fluorine is very small and crowded).
+- **Electron affinity:** the energy released when one mole of gaseous atoms **gains** one mole of electrons: \(\mathrm{X(g) + e^{-} \longrightarrow X^{-}(g)}\). Generally **increases across a period**; halogens have the highest (chlorine's is higher than fluorine's because fluorine is very small and crowded).
 - **Electronegativity:** the tendency of an atom **in a molecule to attract the shared pair of electrons** towards itself. **Increases across a period, decreases down a group.** **Fluorine is the most electronegative element** (4.0 on the Pauling scale), then oxygen, nitrogen and chlorine; caesium and francium are the least.
 - **Metallic character** (tendency to lose electrons, electropositivity) **decreases across a period and increases down a group**. **Non-metallic character** increases across and decreases down.
 - **Reactivity:** **metals become more reactive down a group** (K more than Na, which is more than Li) because the outer electron is lost more easily; **non-metals (halogens) become less reactive down a group** (F > Cl > Br > I) because it is harder to gain an electron.
@@ -162,9 +162,9 @@ N['Periodicity'] = r"""
 - **Valency** across a period: 1, 2, 3, 4, 3, 2, 1, 0 (by electrons lost, gained or shared).
 
 ## Properties of some groups
-- **Group I (alkali metals):** one valence electron; soft metals cut with a knife; low densities (Li, Na, K float on water) and low melting points; very reactive, stored under **kerosene/paraffin oil**; react with water to form alkalis and hydrogen (2Na + 2H₂O → 2NaOH + H₂); form ions M⁺; reactivity increases down the group.
+- **Group I (alkali metals):** one valence electron; soft metals cut with a knife; low densities (Li, Na, K float on water) and low melting points; very reactive, stored under **kerosene/paraffin oil**; react with water to form alkalis and hydrogen (\(\mathrm{2Na + 2H_{2}O \longrightarrow 2NaOH + H_{2}}\)); form ions M⁺; reactivity increases down the group.
 - **Group II (alkaline-earth metals):** two valence electrons; harder, denser, higher melting points than group I; less reactive than group I; form M²⁺ ions.
-- **Group VII (halogens):** seven valence electrons; diatomic molecules (F₂, Cl₂, Br₂, I₂); **fluorine is a pale yellow gas, chlorine a greenish-yellow gas, bromine a red-brown liquid, iodine a grey-black solid** (sublimes to violet vapour): melting and boiling points increase down the group; oxidising agents, reactivity decreases down; a **more reactive halogen displaces a less reactive one** from its salts (Cl₂ + 2KBr → 2KCl + Br₂).
+- **Group VII (halogens):** seven valence electrons; diatomic molecules (F₂, Cl₂, Br₂, I₂); **fluorine is a pale yellow gas, chlorine a greenish-yellow gas, bromine a red-brown liquid, iodine a grey-black solid** (sublimes to violet vapour): melting and boiling points increase down the group; oxidising agents, reactivity decreases down; a **more reactive halogen displaces a less reactive one** from its salts (\(\mathrm{Cl_{2} + 2KBr \longrightarrow 2KCl + Br_{2}}\)).
 - **Group VIII/0 (noble gases):** full outer shells (duplet for helium, octet for the rest), so they are **unreactive (inert)** and **monatomic**; used in balloons (He), advertising lights (Ne), electric bulbs (Ar), lasers and photography (Kr, Xe).
 - **Transition metals:** variable oxidation states, coloured compounds, catalysts, form complex ions (see Tin and transition metals).
 
@@ -233,7 +233,7 @@ N['Chemical bonding'] = r"""
 
 ## Electrovalent (ionic) bonding
 - Formed by the **transfer of electrons** from a **metal** (which loses electrons to form a **cation**) to a **non-metal** (which gains electrons to form an **anion**); the oppositely charged ions are held by strong **electrostatic attraction**.
-- Example: **Na (2, 8, 1) + Cl (2, 8, 7) → Na⁺ (2, 8) + Cl⁻ (2, 8, 8)** → NaCl. Mg (2, 8, 2) gives two electrons to O (2, 6) → Mg²⁺O²⁻. Ca + 2Cl → CaCl₂.
+- Example: **Na (2, 8, 1) + Cl (2, 8, 7) → Na⁺ (2, 8) + Cl⁻ (2, 8, 8)** → NaCl. Mg (2, 8, 2) gives two electrons to O (2, 6) → Mg²⁺O²⁻. \(\mathrm{Ca + 2Cl \longrightarrow CaCl_{2}}\).
 - Favoured by: a metal with **low ionisation energy** and a non-metal with **high electron affinity** (large electronegativity difference, usually above about 1.7–2.0).
 - **Properties of ionic compounds:** crystalline solids with a **giant ionic lattice** (NaCl: each Na⁺ surrounded by 6 Cl⁻); **high melting and boiling points**; usually **soluble in water** (polar solvents) but **insoluble in organic solvents** (benzene, kerosene); **conduct electricity when molten or in solution** (ions are free to move) but **not when solid**; hard and brittle.
 
@@ -249,7 +249,7 @@ N['Chemical bonding'] = r"""
 
 ## Dative (coordinate) bonding
 - A covalent bond in which **both shared electrons come from one atom** (the donor, which has a **lone pair**) to an atom or ion that needs a pair (the acceptor). Shown by an arrow (→) from donor to acceptor.
-- Examples: **ammonium ion**: NH₃ + H⁺ → NH₄⁺ (N donates its lone pair to H⁺); **hydroxonium (oxonium) ion**: H₂O + H⁺ → H₃O⁺; **carbon(II) oxide** (C≡O, one bond dative); **complex ions** such as [Cu(NH₃)₄]²⁺ and [Fe(CN)₆]³⁻; ammonia with boron trifluoride (H₃N→BF₃); Al₂Cl₆.
+- Examples: **ammonium ion**: \(\mathrm{NH_{3} + H^{ + } \longrightarrow NH_{4}^{ + }}\) (N donates its lone pair to H⁺); **hydroxonium (oxonium) ion**: \(\mathrm{H_{2}O + H^{ + } \longrightarrow H_{3}O^{ + }}\); **carbon(II) oxide** (C≡O, one bond dative); **complex ions** such as [Cu(NH₃)₄]²⁺ and [Fe(CN)₆]³⁻; ammonia with boron trifluoride (\(\mathrm{H_{3}N \longrightarrow BF_{3}}\)); Al₂Cl₆.
 - Once formed, a dative bond is identical to an ordinary covalent bond (all four N–H bonds in NH₄⁺ are the same).
 
 ## Metallic bonding
@@ -381,7 +381,7 @@ N['Radioactivity'] = r"""
   - 64 g of an isotope with t½ = 5 days; after 20 days (4 half-lives): 64 → 32 → 16 → 8 → **4 g** remains; 60 g has decayed.
   - A sample falls from 80 counts/min to 10 counts/min in 15 hours: 80 → 40 → 20 → 10 is 3 half-lives → **t½ = 5 hours**.
   - Fraction left after 3 half-lives = 1/8; decayed = **7/8**.
-- **Decay constant (λ):** **t½ = 0.693 ÷ λ** (= ln 2 ÷ λ); decay is first-order.
+- **Decay constant (λ):** **\(t\tfrac{1}{2} = 0.693 \div \lambda\)** (\(= \ln 2 \div \lambda\)); decay is first-order.
 
 ## Natural and artificial radioactivity
 - **Natural radioactivity:** spontaneous decay of naturally occurring unstable nuclei (uranium, thorium, radium, polonium, radon, potassium-40, carbon-14).
@@ -421,7 +421,7 @@ N['Radioactivity'] = r"""
 - **Beta:** electron, −1, stopped by aluminium; **A unchanged, Z + 1**.
 - **Gamma:** EM wave, no charge, most penetrating (lead); no change in A or Z.
 - **Half-life is not affected** by temperature, pressure or amount.
-- **N = N₀ (½)ⁿ**, n = time ÷ half-life.
+- **\(N = N_{0} (\tfrac{1}{2})^{n}\)**, n = time ÷ half-life.
 - **Fission splits heavy nuclei (U-235, chain reaction); fusion joins light nuclei (sun, H-bomb).**
 - **Control rods (boron/cadmium) absorb neutrons; moderator (graphite/heavy water) slows them.**
 - **Co-60** for cancer; **I-131** for thyroid; **C-14** for dating.
@@ -431,9 +431,9 @@ N['Radioactivity'] = r"""
 - α (He nucleus), β (electron), γ (EM wave): charges, penetration, ionisation, deflection.
 - Detectors: G–M counter, cloud chamber, photographic film, scintillation counter.
 - Nuclear equations balanced; α: A − 4, Z − 2; β: Z + 1.
-- Half-life; N = N₀(½)ⁿ; t½ = 0.693/λ.
+- Half-life; \(N = N_{0}(\tfrac{1}{2})^{n}\); \(t\tfrac{1}{2} = 0.693/\lambda\).
 - Natural vs artificial radioactivity; transmutation equations.
-- Fission (U-235, chain reaction, reactors) vs fusion (sun); E = mc².
+- Fission (U-235, chain reaction, reactors) vs fusion (sun); \(E = mc^{2}\).
 - Uses (medicine, dating, industry, agriculture) and dangers.
 
 === Easy ways to remember ===
@@ -461,7 +461,7 @@ N['Radioactivity'] = r"""
 === Step: Half-life ===
 ## Half-life 🧠 "Halve it, and halve it again"
 - **Half-life:** time for half the nuclei to decay; never changes with heat or pressure.
-- **N = N₀ × (½)ⁿ**, n = time ÷ half-life.
+- **\(N = N_{0} \times (\tfrac{1}{2})^{n}\)**, n = time ÷ half-life.
 - 64 g, t½ 5 days, after 20 days (4 half-lives) → **4 g** left.
 - 80 → 10 counts in 15 h = 3 half-lives → t½ = **5 h**.
 - **C-14 (t½ 5730 years)** dates old wood and bones.
@@ -470,14 +470,14 @@ N['Radioactivity'] = r"""
 ## Splitting and joining 🧠 "Fission = Fracture, Fusion = Fuse"
 - **Fission:** slow neutron splits **U-235** → two smaller nuclei + 2–3 neutrons + energy → **chain reaction**; reactors use **boron/cadmium control rods** and a **graphite/heavy water moderator**.
 - **Fusion:** light nuclei (hydrogen isotopes) join → helium + energy; needs millions of degrees; powers the **sun** and H-bomb.
-- Energy from lost mass: **E = mc²**.
+- Energy from lost mass: **\(E = mc^{2}\)**.
 - **Uses:** Co-60 (cancer), I-131 (thyroid), C-14 (dating), tracers, gauges, sterilising food. **Dangers:** cancer, mutations, burns: shield with lead.
 
 ## Quick summary
 - α, β, γ properties and detection.
 - Nuclear equations: α (A − 4, Z − 2), β (Z + 1).
-- Half-life: N = N₀(½)ⁿ.
-- Artificial transmutation; fission vs fusion; E = mc²; uses and dangers.
+- Half-life: \(N = N_{0}(\tfrac{1}{2})^{n}\).
+- Artificial transmutation; fission vs fusion; \(E = mc^{2}\); uses and dangers.
 
 ## Quick revision: memory hooks
 - 🧠 **"Alpha Away 4 and 2; Beta Bumps Z by 1; Gamma Gives nothing."**

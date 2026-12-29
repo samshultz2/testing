@@ -168,7 +168,7 @@ N['Molecular nature of matter'] = r"""
 
 ## Surface tension
 - **Surface tension** is the property of the surface of a liquid that makes it behave like a **stretched elastic skin (membrane)**. It is due to the **cohesive forces** between surface molecules: molecules inside the liquid are pulled equally in all directions, but **surface molecules are pulled inward and sideways only**, so the surface tends to **contract to the smallest possible area**.
-- **Surface tension (γ)** = **force per unit length** acting in the surface, perpendicular to a line drawn in it: **γ = F ÷ l**; unit **N/m** (N m⁻¹). Water: about 0.072 N/m at 20 °C.
+- **Surface tension (γ)** = **force per unit length** acting in the surface, perpendicular to a line drawn in it: **\(\gamma = F \div l\)**; unit **N/m** (N m⁻¹). Water: about 0.072 N/m at 20 °C.
 - **Evidence and effects:**
   - a **steel needle or razor blade** placed carefully on water **floats** (supported by the surface "skin"), though steel is denser than water; it sinks when a drop of soap or detergent is added;
   - **insects (pond skaters, mosquitoes) walk on water**; mosquito larvae hang from the surface;
@@ -241,7 +241,7 @@ N['Molecular nature of matter'] = r"""
 === Step: Capillarity ===
 ## Capillarity 🧠 "Thin tube, tall rise"
 - Water **rises**, mercury is **depressed**, in narrow tubes.
-- **Narrower tube → higher rise** (h = 2γ cos θ ÷ rρg).
+- **Narrower tube → higher rise** (\(h = 2\gamma \cos \theta \div r\rho g\)).
 - Uses: **blotting paper, lamp wicks, towels**, water in soil and plants.
 - **Tilling breaks soil capillaries** (keeps moisture); **damp-proof course** stops wet walls.
 
@@ -272,7 +272,7 @@ N['Kinetic theory'] = r"""
   5. the **duration (time) of a collision is negligible** compared with the time between collisions;
   6. between collisions, the molecules move in **straight lines** with **uniform velocity** (gravity is negligible);
   7. the **average kinetic energy of the molecules is directly proportional to the absolute (kelvin) temperature** of the gas.
-- **Results:** **P = ⅓ρc̄²** (ρ = density, c̄² = mean square speed) or **PV = ⅓Nmc̄²**; mean KE of a molecule = ½mc̄² = (3/2)kT (k = Boltzmann constant). So **the root-mean-square speed ∝ √T** and ∝ 1/√M.
+- **Results:** **\(P = \tfrac{1}{3}\rho c\)̄²** (ρ = density, c̄² = mean square speed) or **\(PV = \tfrac{1}{3}Nmc\)̄²**; mean KE of a molecule = ½mc̄² = (3/2)kT (k = Boltzmann constant). So **the root-mean-square speed ∝ √T** and ∝ 1/√M.
   - Example: if the absolute temperature of a gas is **quadrupled**, the r.m.s. speed of its molecules **doubles**.
   - At **absolute zero (0 K)**, the molecules would have **minimum (zero) kinetic energy**.
 
@@ -284,9 +284,9 @@ N['Kinetic theory'] = r"""
   - the **temperature increases** (molecules move faster: more frequent and harder collisions).
 
 ## Explaining the gas laws
-- **Boyle's law (constant temperature):** if the volume of a gas is **reduced** (say halved), the same number of molecules is crowded into a smaller space; since the temperature (average speed) is unchanged, the molecules **hit the walls more frequently** (twice as often per unit area), so the **pressure increases** (doubles): **P ∝ 1/V**.
-- **Charles' law (constant pressure):** when a gas is **heated**, its molecules **move faster** and hit the walls harder and more often; for the **pressure to remain constant**, the gas must **expand** (the volume increases) so that the molecules hit each unit area of wall less often: **V ∝ T**.
-- **Pressure law (constant volume):** when a gas is **heated in a closed container**, its molecules move faster and **collide with the walls more frequently and with greater force** (greater change in momentum), so the **pressure increases**: **P ∝ T**.
+- **Boyle's law (constant temperature):** if the volume of a gas is **reduced** (say halved), the same number of molecules is crowded into a smaller space; since the temperature (average speed) is unchanged, the molecules **hit the walls more frequently** (twice as often per unit area), so the **pressure increases** (doubles): **\(P \propto 1/V\)**.
+- **Charles' law (constant pressure):** when a gas is **heated**, its molecules **move faster** and hit the walls harder and more often; for the **pressure to remain constant**, the gas must **expand** (the volume increases) so that the molecules hit each unit area of wall less often: **\(V \propto T\)**.
+- **Pressure law (constant volume):** when a gas is **heated in a closed container**, its molecules move faster and **collide with the walls more frequently and with greater force** (greater change in momentum), so the **pressure increases**: **\(P \propto T\)**.
 - **Diffusion of gases** is explained by the random motion of fast-moving molecules; **lighter molecules move faster** (at the same temperature, all molecules have the same average KE, so ½m₁c₁² = ½m₂c₂²), so they diffuse faster.
 
 ## Explaining melting, boiling and evaporation
@@ -310,7 +310,7 @@ N['Kinetic theory'] = r"""
 - **r.m.s. speed ∝ √T**: ×4 absolute temperature → ×2 speed.
 
 ## Quick revision
-- Assumptions of the kinetic theory; P = ⅓ρc̄²; KE ∝ T; speed ∝ √T.
+- Assumptions of the kinetic theory; \(P = \tfrac{1}{3}\rho c\)̄²; \(\text{KE} \propto T\); speed ∝ √T.
 - Gas pressure from molecular collisions; factors that increase it.
 - Kinetic explanations of Boyle's law, Charles' law, the pressure law, and diffusion.
 - Kinetic explanations of heating solids, melting, evaporation (cooling), boiling, condensation, sublimation.
@@ -375,8 +375,8 @@ N['Heat transfer'] = r"""
 
 ## Temperature gradient, thermal conductivity and heat flux
 - **Temperature gradient** = the **change in temperature per unit length** along the direction of heat flow: **(θ₁ − θ₂) ÷ l**; unit K/m (K m⁻¹).
-- **The rate of heat flow (Q/t) by conduction through a slab (or rod) is directly proportional to the cross-sectional area A and to the temperature gradient**: **Q/t = kA(θ₁ − θ₂) ÷ l**.
-- **Thermal conductivity (k)** is the **rate of heat flow per unit area per unit temperature gradient**: **k = (Q/t) × l ÷ (A(θ₁ − θ₂))**; unit **W m⁻¹ K⁻¹**. Values: copper ≈ 390; aluminium ≈ 210; iron ≈ 80; glass ≈ 1; water ≈ 0.6; wood ≈ 0.15; air ≈ 0.025 W m⁻¹ K⁻¹.
+- **The rate of heat flow (Q/t) by conduction through a slab (or rod) is directly proportional to the cross-sectional area A and to the temperature gradient**: **\(Q/t = kA(\theta_{1} - \theta_{2}) \div l\)**.
+- **Thermal conductivity (k)** is the **rate of heat flow per unit area per unit temperature gradient**: **\(k = (Q/t) \times l \div (A(\theta_{1} - \theta_{2}))\)**; unit **W m⁻¹ K⁻¹**. Values: copper ≈ 390; aluminium ≈ 210; iron ≈ 80; glass ≈ 1; water ≈ 0.6; wood ≈ 0.15; air ≈ 0.025 W m⁻¹ K⁻¹.
 - **Heat flux** = the **rate of heat flow per unit area**: (Q/t) ÷ A, in W/m².
 - **Worked examples:**
   - a glass window 2 m² in area and 5 mm (0.005 m) thick, with inside and outside surfaces at 20 °C and 10 °C (k = 1 W m⁻¹ K⁻¹): Q/t = 1 × 2 × 10 ÷ 0.005 = **4000 W**;
@@ -439,7 +439,7 @@ N['Heat transfer'] = r"""
 - **Sea breeze by day (sea → land); land breeze at night (land → sea).**
 - **Dull black = best absorber and emitter; shiny white/silver = best reflector, poorest emitter.**
 - **Vacuum flask: vacuum stops conduction and convection; silvering stops radiation; stopper stops convection/conduction.**
-- **Q/t = kAΔθ/l**; thermal conductivity unit W m⁻¹ K⁻¹; temperature gradient in K/m.
+- **\(Q/t = kA\Delta \theta /l\)**; thermal conductivity unit W m⁻¹ K⁻¹; temperature gradient in K/m.
 - **Metals feel colder than wood at the same temperature** (they conduct heat away faster).
 - **Air is a poor conductor** (trapped air in wool and feathers insulates).
 - Only the **power stroke** of a four-stroke engine does work; **diesel engines have no spark plug**.
@@ -463,7 +463,7 @@ N['Heat transfer'] = r"""
 - Through **solids**; vibrating molecules + **free electrons in metals**.
 - **Best: silver, copper, aluminium. Poor: wood, plastic, cloth, air, water.**
 - Pots of metal, handles of wood; **wool and feathers trap air**; lagging; double glazing.
-- **Q/t = kAΔθ/l**: window 2 m², 5 mm, 10 °C difference → **4000 W**.
+- **\(Q/t = kA\Delta \theta /l\)**: window 2 m², 5 mm, 10 °C difference → **4000 W**.
 
 === Step: Convection ===
 ## Convection 🧠 "Hot air rises, cold air sinks"
@@ -501,5 +501,5 @@ N['Heat transfer'] = r"""
 - 🧠 **"Metal feels cold because it steals heat faster."**
 
 ## Quick revision: relationships
-- **Q/t = kA(θ₁ − θ₂)/l; temperature gradient = (θ₁ − θ₂)/l.**
+- **\(Q/t = kA(\theta_{1} - \theta_{2})/l\); temperature gradient = (θ₁ − θ₂)/l.**
 """

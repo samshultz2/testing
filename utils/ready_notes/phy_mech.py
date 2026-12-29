@@ -15,19 +15,19 @@ N['Equilibrium of particles'] = r"""
 - For **three forces in equilibrium**, **each force is the equilibrant of the other two**.
 
 ## Parallelogram, triangle and polygon of forces
-- **Parallelogram law:** if two forces acting at a point are represented in magnitude and direction by the **adjacent sides of a parallelogram**, their resultant is represented by the **diagonal through that point**: **R² = P² + Q² + 2PQ cos θ**.
+- **Parallelogram law:** if two forces acting at a point are represented in magnitude and direction by the **adjacent sides of a parallelogram**, their resultant is represented by the **diagonal through that point**: **\(R^{2} = P^{2} + Q^{2} + 2PQ \cos \theta\)**.
 - **Triangle of forces:** **if three forces acting at a point are in equilibrium, they can be represented in magnitude and direction by the three sides of a triangle taken in order** (head to tail, forming a closed triangle). Conversely, if three forces can be so represented, they are in equilibrium.
   - **Three forces in equilibrium must be coplanar and concurrent** (their lines of action meet at a point) or parallel.
 - **Polygon of forces:** for **more than three** forces in equilibrium, the force vectors drawn head to tail form a **closed polygon**. If the polygon does not close, the closing side (from the tail of the first to the head of the last) gives the **resultant**.
 
 ## Lami's theorem
 - **Lami's theorem:** **if three forces acting at a point are in equilibrium, each force is proportional to the sine of the angle between the other two**:
-  - **P ÷ sin α = Q ÷ sin β = R ÷ sin γ**, where α is the angle between Q and R, β the angle between P and R, γ the angle between P and Q.
+  - **\(P \div \sin \alpha = Q \div \sin \beta = R \div \sin \gamma\)**, where α is the angle between Q and R, β the angle between P and R, γ the angle between P and Q.
 - **Worked example:** a 20 N weight hangs from two strings making angles of 30° and 60° with the horizontal (the strings are at 90° to each other). The angle between T₁ (at 30° to the horizontal) and the weight is 120°; between T₂ (at 60°) and the weight is 150°; between T₁ and T₂ is 90°.
-  - T₁ ÷ sin 150° = T₂ ÷ sin 120° = 20 ÷ sin 90° → **T₁ = 20 × 0.5 = 10 N**; **T₂ = 20 × 0.866 = 17.3 N**.
+  - \(T_{1} \div \sin 150^\circ = T_{2} \div \sin 120^\circ = 20 \div \sin 90^\circ\) → **T₁ = 20 × 0.5 = 10 N**; **T₂ = 20 × 0.866 = 17.3 N**.
   - Check by resolving: horizontally T₁ cos 30° = T₂ cos 60° (8.66 = 8.66 ✓); vertically T₁ sin 30° + T₂ sin 60° = 5 + 15 = 20 N ✓.
 - **Resolution method (always works):** resolve every force horizontally and vertically; set ΣFₓ = 0 and ΣF_y = 0; solve the equations.
-  - Example: a 10 kg mass hangs by two strings each making **60° with the vertical** (symmetrical): 2T cos 60° = 100 N → **T = 100 N** (each string's tension equals the weight here!). For strings at 30° to the vertical: 2T cos 30° = 100 → T = **57.7 N**. The **wider the angle** between the strings, the **greater the tension** (a washing line pulled tight can never be perfectly horizontal).
+  - Example: a 10 kg mass hangs by two strings each making **60° with the vertical** (symmetrical): 2T cos 60° = 100 N → **T = 100 N** (each string's tension equals the weight here!). For strings at 30° to the vertical: \(2T \cos 30^\circ = 100\) → T = **57.7 N**. The **wider the angle** between the strings, the **greater the tension** (a washing line pulled tight can never be perfectly horizontal).
 - **Body on a smooth inclined plane** held by a force parallel to the plane: the force = **W sin θ**; the normal reaction = **W cos θ**.
   - Example: a 50 N box held on a smooth 30° slope: force needed = 50 sin 30° = **25 N**; reaction = 50 cos 30° = **43.3 N**.
 
@@ -86,12 +86,12 @@ N['Equilibrium of particles'] = r"""
 - 🧠 **Lami: "each force over sine of the angle facing it."**
 
 ## Quick revision: relationships
-- **R² = A² + B² + 2AB cos θ; Lami: F₁/sin α = F₂/sin β = F₃/sin γ.**
+- **\(R^{2} = A^{2} + B^{2} + 2AB \cos \theta\); Lami: F₁/sin α = F₂/sin β = F₃/sin γ.**
 """
 
 N['Principle of moments'] = r"""
 ## Moment of a force
-- The **moment of a force** about a point (pivot/fulcrum) is the **turning effect** of the force: **moment = force × perpendicular distance from the pivot to the line of action of the force**: **M = F × d**; unit **newton metre (N m)**; a vector (clockwise or anticlockwise).
+- The **moment of a force** about a point (pivot/fulcrum) is the **turning effect** of the force: **moment = force × perpendicular distance from the pivot to the line of action of the force**: **\(M = F \times d\)**; unit **newton metre (N m)**; a vector (clockwise or anticlockwise).
 - The moment is **largest when the force is perpendicular** to the lever; if the force acts at an angle θ to the lever, **moment = F × d sin θ** (only the perpendicular component turns it). A force whose line of action passes **through the pivot** has **zero moment**.
 - **Examples:** a door handle is placed **far from the hinges** (large d → large moment for a small force); a long spanner loosens a tight nut more easily; a see-saw; a wheelbarrow; opening a bottle with an opener.
   - Example: a force of 20 N applied perpendicularly 0.5 m from the hinge: moment = **10 N m**. Applied at 30° to the door: 20 × 0.5 × sin 30° = **5 N m**.
@@ -106,7 +106,7 @@ N['Principle of moments'] = r"""
 
 ## The moment of a couple (torque)
 - A **couple** is a pair of **equal, parallel, opposite forces whose lines of action do not coincide**. It produces **rotation only** (no translation, because the resultant force is zero).
-- **Moment of a couple (torque) = one of the forces × the perpendicular distance between them**: **τ = F × d**.
+- **Moment of a couple (torque) = one of the forces × the perpendicular distance between them**: **\(\tau = F \times d\)**.
   - Example: two forces of 10 N act on opposite ends of a steering wheel of diameter 0.4 m: torque = 10 × 0.4 = **4 N m**.
 - **Examples of couples:** turning a **steering wheel**, turning a **tap** or a key, winding a clock, opening a bottle top, a screwdriver, the **coil of an electric motor** in a magnetic field, a compass needle in the earth's field.
 - The moment of a couple is the **same about any point**.
@@ -168,7 +168,7 @@ N['Principle of moments'] = r"""
 - Levers and their classes.
 
 ## Quick revision: memory hooks
-- 🧠 **"Moment = Force × perpendicular Distance" (M = Fd).**
+- 🧠 **"Moment = Force × perpendicular Distance" (\(M = Fd\)).**
 - 🧠 **"Clockwise = Anticlockwise when it balances."**
 - 🧠 **"A uniform rule hangs its weight at 50."**
 - 🧠 **"A couple turns but never moves":** zero resultant force, non-zero torque.
@@ -188,8 +188,8 @@ N['Equilibrium of rigid bodies'] = r"""
   1. **the sum of the forces in one direction equals the sum of the forces in the opposite direction** (upward forces = downward forces): the **resultant force is zero**, so no translation;
   2. **the sum of the clockwise moments about any point equals the sum of the anticlockwise moments about that point** (principle of moments): the **resultant moment is zero**, so no rotation.
 - **Under non-parallel (coplanar) forces:**
-  1. **the vector sum of the forces is zero**: **ΣFₓ = 0** and **ΣF_y = 0** (resolve forces horizontally and vertically);
-  2. **the algebraic sum of the moments about any point is zero**: ΣM = 0.
+  1. **the vector sum of the forces is zero**: **\(\Sigma F_{x} = 0\)** and **ΣF_y = 0** (resolve forces horizontally and vertically);
+  2. **the algebraic sum of the moments about any point is zero**: \(\Sigma M = 0\).
   3. For **three non-parallel forces**, their **lines of action must meet at a point** (be concurrent).
 - **Tip:** take moments about a point through which an **unknown force passes** (that force then has zero moment), to reduce the number of unknowns.
 
@@ -198,7 +198,7 @@ N['Equilibrium of rigid bodies'] = r"""
   - Upward = downward: R_A + R_B = 400 N.
   - Moments about A: R_B × 4 = 100 × 2 + 300 × 1 = 500 → **R_B = 125 N**; **R_A = 275 N**.
 - **Uniform metre rule with weights:** a uniform metre rule of weight 1 N is pivoted at 30 cm, and a weight W hangs at the 10 cm mark to keep it horizontal. Moments about 30 cm: W × 20 = 1 × 20 → **W = 1 N**; the reaction at the pivot = 1 + 1 = **2 N**.
-- **Ladder against a smooth wall** (non-parallel forces): a uniform ladder of weight W leans against a smooth wall (reaction S horizontal from the wall) with its foot on rough ground (normal reaction R up, friction F horizontal towards the wall). Then **R = W**, **F = S**, and taking moments about the foot: S × (height of the top) = W × (half the horizontal distance of the foot from the wall). A heavier man climbing higher needs **more friction** at the foot, so a ladder is more likely to **slip** when someone climbs near the top.
+- **Ladder against a smooth wall** (non-parallel forces): a uniform ladder of weight W leans against a smooth wall (reaction S horizontal from the wall) with its foot on rough ground (normal reaction R up, friction F horizontal towards the wall). Then **\(R = W\)**, **\(F = S\)**, and taking moments about the foot: S × (height of the top) = W × (half the horizontal distance of the foot from the wall). A heavier man climbing higher needs **more friction** at the foot, so a ladder is more likely to **slip** when someone climbs near the top.
 - **A sign hung from a hinged rod held by a cable:** resolve the cable tension into horizontal and vertical parts, take moments about the hinge to find the tension, then use ΣFₓ = 0 and ΣF_y = 0 for the hinge force.
 - **Body hung from a string and a hinge (three forces):** the weight, the tension and the hinge reaction must **meet at one point**.
 
@@ -370,17 +370,17 @@ N['Friction'] = r"""
 1. Friction **opposes relative motion** between surfaces in contact.
 2. Friction **depends on the nature of the surfaces** (rough or smooth; the materials).
 3. Friction is **independent of the area of contact** (for the same normal reaction).
-4. **Limiting friction is directly proportional to the normal reaction** between the surfaces: **F ∝ R**.
+4. **Limiting friction is directly proportional to the normal reaction** between the surfaces: **\(F \propto R\)**.
 5. **Dynamic friction is (almost) independent of the speed** of sliding (for moderate speeds), and is less than limiting friction.
 
 ## Coefficient of friction
-- The **coefficient of limiting (static) friction μ = limiting friction ÷ normal reaction**: **μ = F ÷ R**; it has **no unit** and is usually less than 1. The **coefficient of dynamic (kinetic) friction** μₖ = dynamic friction ÷ normal reaction (slightly less than μ).
-- On a horizontal surface, **R = mg** (weight), so **F = μmg**.
+- The **coefficient of limiting (static) friction μ = limiting friction ÷ normal reaction**: **\(\mu = F \div R\)**; it has **no unit** and is usually less than 1. The **coefficient of dynamic (kinetic) friction** μₖ = dynamic friction ÷ normal reaction (slightly less than μ).
+- On a horizontal surface, **\(R = mg\)** (weight), so **\(F = \mu mg\)**.
 - **Worked examples:**
   - a 5 kg block needs a horizontal force of 20 N to just start moving (g = 10): μ = 20 ÷ 50 = **0.4**;
   - a 10 kg box on a floor with μ = 0.3 is pushed with 50 N: friction = 0.3 × 100 = 30 N; resultant = 20 N; a = 20 ÷ 10 = **2 m s⁻²**;
   - a 2000 kg car brakes on a road with μ = 0.5: maximum deceleration = μg = **5 m s⁻²**.
-- **Inclined plane method:** place a block on a plane and **raise the plane slowly until the block just begins to slide**; at that angle θ (the **angle of friction/repose**), **μ = tan θ**.
+- **Inclined plane method:** place a block on a plane and **raise the plane slowly until the block just begins to slide**; at that angle θ (the **angle of friction/repose**), **\(\mu = \tan \theta\)**.
   - Proof: down the plane, mg sin θ = F; perpendicular, R = mg cos θ → μ = F/R = **tan θ**.
   - Example: a block just slides when the plane is at 30°: μ = tan 30° = **0.58**.
 - **Horizontal-plane method:** pull a block with a spring balance (or by a string over a pulley with weights) and read the force at which it just starts moving; plot F against R for different loads: the slope = μ.
@@ -411,8 +411,8 @@ N['Friction'] = r"""
 - **Viscosity** is the **internal friction in a fluid (liquid or gas)**: the friction between its layers that opposes their relative motion. **Thick liquids** (honey, glycerine, engine oil, tar) are **very viscous**; water and petrol have low viscosity. Viscosity of liquids **decreases as temperature rises** (warm honey flows faster); that of gases increases.
 - **A body falling through a fluid** experiences: its **weight (down)**, **upthrust (up)** and **viscous drag (up)**. Initially it accelerates; as its speed increases, the viscous drag increases, until **weight = upthrust + viscous drag**: the resultant force is zero and the body then falls at a **constant maximum velocity** called the **terminal velocity**.
   - Examples: a steel ball falling through glycerine; **raindrops** (which is why rain doesn't hurt); a **parachutist** (opening the parachute increases the drag and gives a lower terminal velocity, about 5 m/s, for a safe landing); dust particles settling.
-- **Stokes' law:** the **viscous force on a small sphere** of radius r moving with velocity v through a fluid of viscosity η is **F = 6πηrv**.
-  - At terminal velocity: weight − upthrust = 6πηrv → **v = 2r²(ρ − σ)g ÷ 9η** (ρ = density of the sphere, σ = density of the fluid). Terminal velocity **∝ r²**: bigger drops fall faster.
+- **Stokes' law:** the **viscous force on a small sphere** of radius r moving with velocity v through a fluid of viscosity η is **\(F = 6\pi \eta rv\)**.
+  - At terminal velocity: weight − upthrust = 6πηrv → **\(v = 2r^{2}(\rho - \sigma )g \div 9\eta\)** (ρ = density of the sphere, σ = density of the fluid). Terminal velocity **∝ r²**: bigger drops fall faster.
 - **Velocity–time graph** of a falling ball in a liquid: the velocity rises steeply at first, then levels off at the terminal velocity (the curve flattens; acceleration falls to zero).
 
 ## Common traps
@@ -428,14 +428,14 @@ N['Friction'] = r"""
 ## Quick revision
 - Definition and cause of friction.
 - Static, limiting, dynamic and rolling friction; laws of friction.
-- μ = F/R; F = μmg; inclined-plane method (μ = tan θ); worked examples.
+- \(\mu = F/R\); \(F = \mu mg\); inclined-plane method (μ = tan θ); worked examples.
 - Advantages, disadvantages and reduction of friction.
 - Viscosity; terminal velocity; Stokes' law; parachutes and raindrops.
 
 === Easy ways to remember ===
 ## In one minute
 - **Friction always fights the motion.**
-- **μ = F ÷ R**; on a slope that just slips, **μ = tan θ**.
+- **\(\mu = F \div R\)**; on a slope that just slips, **\(\mu = \tan \theta\)**.
 - **Falling through a fluid: speed up until drag + upthrust = weight → terminal velocity.**
 
 === Step: Kinds of friction and the laws ===
@@ -447,11 +447,11 @@ N['Friction'] = r"""
 
 === Step: Coefficient of friction ===
 ## μ 🧠 "Mu = Friction over Reaction"
-- **μ = F ÷ R** (no unit); level ground: F = **μmg**.
+- **\(\mu = F \div R\)** (no unit); level ground: F = **μmg**.
 - 5 kg needs 20 N to start → μ = **0.4**.
-- Slope just slipping at θ → **μ = tan θ** (30° → 0.58).
+- Slope just slipping at θ → **\(\mu = \tan \theta\)** (30° → 0.58).
 - 10 kg, μ = 0.3, pushed with 50 N → a = **2 m/s²**.
-- **Formula:** μ = F/R; on a slope at the point of slipping μ = tan θ.
+- **Formula:** \(\mu = F/R\); on a slope at the point of slipping μ = tan θ.
 - ⚡ 40 kg crate, μ = 0.25 → **100 N** to start it. ⚡ 10 N pulls 10 kg at 0.2 m/s² → **μ = 0.08**.
 - **Watch out:** when the pull is at an angle, R is no longer just mg.
 
@@ -465,7 +465,7 @@ N['Friction'] = r"""
 ## Fluids 🧠 "Weight = Upthrust + Drag → steady fall"
 - **Viscosity** = fluid friction (honey high, water low); falls when liquids are warmed.
 - Falling ball: speeds up, drag grows, then **terminal velocity** (a = 0).
-- **Stokes: F = 6πηrv**; v ∝ r².
+- **Stokes: \(F = 6\pi \eta rv\)**; \(v \propto r^{2}\).
 - **Parachute** → big drag → low, safe terminal velocity; raindrops reach terminal velocity.
 
 ## Quick summary
@@ -478,7 +478,7 @@ N['Friction'] = r"""
 - 🧠 **"Mu is F over R."**
 - 🧠 **"Friction ignores the Area, cares about the Surfaces and the Squeeze (R)."**
 - 🧠 **"Static > Sliding > Rolling."**
-- 🧠 **"Slope just slipping: μ = tan θ."**
+- 🧠 **"Slope just slipping: \(\mu = \tan \theta\)."**
 - 🧠 **"Oil, Balls and Polish" reduce friction.**
 - 🧠 **"Terminal = Balanced = constant speed."**
 - 🧠 **"Warm honey runs":** viscosity falls with temperature.
@@ -495,7 +495,7 @@ N['Simple machines'] = r"""
 - **Velocity ratio (V.R.)** = **distance moved by the effort ÷ distance moved by the load** (in the same time). No unit. It depends **only on the design (geometry)** of the machine, not on friction.
 - **Efficiency (η)** = **(work output ÷ work input) × 100%** = (load × load distance ÷ effort × effort distance) × 100% = **(M.A. ÷ V.R.) × 100%**.
   - **Efficiency is always less than 100%** in practice because of **friction** and the **weight of moving parts** (e.g. the lower pulley block, the rope); energy is wasted as heat.
-  - For an **ideal (perfect, frictionless) machine**: efficiency = 100% and **M.A. = V.R.**
+  - For an **ideal (perfect, frictionless) machine**: efficiency = 100% and **\(\text{M.A.} = V.R\).**
   - Efficiency increases with the load (the losses become a smaller fraction).
 - **Work input = effort × distance moved by effort; work output = load × distance moved by load; wasted work = input − output.**
 - **Worked example:** a machine raises a load of 600 N through 2 m when an effort of 200 N moves 8 m:
@@ -519,9 +519,9 @@ N['Simple machines'] = r"""
 
 - **Pulleys:**
   - a **single fixed pulley** (V.R. = 1) is used to raise flags, buckets from wells; it only changes the direction of the effort (pulling down is easier);
-  - a **block and tackle** with **n pulleys** has **V.R. = n**; e.g. a system of **4 pulleys** (2 in each block) has V.R. = 4; if its efficiency is 80%, M.A. = 0.8 × 4 = 3.2, so a 640 N load needs an effort of **200 N**.
+  - a **block and tackle** with **n pulleys** has **\(\text{V.R.} = n\)**; e.g. a system of **4 pulleys** (2 in each block) has V.R. = 4; if its efficiency is 80%, M.A. = 0.8 × 4 = 3.2, so a 640 N load needs an effort of **200 N**.
   - The efficiency of pulleys is lowered by friction in the pulleys and the **weight of the lower (movable) block**.
-- **Inclined plane:** e.g. a plank 5 m long used to raise a load to a lorry 1 m high: V.R. = 5 ÷ 1 = **5**; pushing a 500 N drum up it with 125 N: M.A. = 4; efficiency = **80%**. Examples: ramps, staircases, winding mountain roads.
+- **Inclined plane:** e.g. a plank 5 m long used to raise a load to a lorry 1 m high: V.R. = 5 ÷ 1 = **5**; pushing a 500 N drum up it with 125 N: \(\text{M.A.} = 4\); efficiency = **80%**. Examples: ramps, staircases, winding mountain roads.
 - **Screw jack:** e.g. a tommy bar of length 0.35 m and pitch 0.5 cm (0.005 m): V.R. = 2π × 0.35 ÷ 0.005 ≈ **440**: a very large V.R. lets a person lift a car. The **pitch** is the distance between adjacent threads (= the distance the screw advances in one turn).
 - **Wheel and axle:** e.g. a windlass with a wheel (handle) of radius 40 cm and an axle of radius 8 cm: V.R. = 40 ÷ 8 = **5**. Examples: windlass for wells, steering wheel, screwdriver, door knob, spanner, bicycle pedal and crank.
 - **Gears:** a small gear driving a large gear increases the force (and reduces speed): e.g. a driving gear of 20 teeth turning a driven gear of 60 teeth: V.R. = **3**. Bicycles use gears to change the V.R.
@@ -531,7 +531,7 @@ N['Simple machines'] = r"""
 ## Common traps
 - **M.A. = load ÷ effort; V.R. = effort distance ÷ load distance; efficiency = M.A. ÷ V.R. × 100%.**
 - **Machines save effort, never work**: work output ≤ work input.
-- **Efficiency < 100%** because of **friction and the weight of moving parts**; ideal machine: M.A. = V.R.
+- **Efficiency < 100%** because of **friction and the weight of moving parts**; ideal machine: \(\text{M.A.} = V.R\).
 - **V.R. depends only on the design**; M.A. depends on friction and the load.
 - **Pulley V.R. = number of pulleys (supporting rope sections)**; a single fixed pulley has V.R. 1.
 - **Inclined plane V.R. = length ÷ height = 1/sin θ.**
@@ -552,7 +552,7 @@ N['Simple machines'] = r"""
 
 === Step: MA, VR and efficiency ===
 ## The three numbers 🧠 "MA = Load/Effort, VR = Distances, Eff = MA/VR"
-- **M.A. = L ÷ E**; **V.R. = d(effort) ÷ d(load)**; **η = M.A./V.R. × 100%**.
+- **\(\text{M.A.} = L \div E\)**; **V.R. = d(effort) ÷ d(load)**; **η = M.A./V.R. × 100%**.
 - 600 N raised 2 m by 200 N moving 8 m → M.A. **3**, V.R. **4**, η **75%**, 400 J wasted.
 - **Ideal:** η = 100%, M.A. = V.R.
 - Losses: **friction** and **weight of moving parts**.
@@ -588,7 +588,7 @@ N['Simple machines'] = r"""
 - 🧠 **"Friction lowers MA, never VR."**
 
 ## Quick revision: relationships
-- **MA = L/E; VR = d_E/d_L; efficiency = MA/VR × 100 %.**
+- **\(\text{MA} = L/E\); VR = d_E/d_L; efficiency = MA/VR × 100 %.**
 - **Incline VR = l/h = 1/sin θ; wheel and axle VR = R/r; screw VR = 2πL/p.**
 """
 
@@ -597,14 +597,14 @@ N['Elasticity'] = r"""
 - **Elasticity** is the property of a material that enables it to **return to its original shape and size after the deforming force (load) is removed**. Examples of elastic materials: rubber, steel springs, catapults. **Plastic** materials (clay, putty, plasticine, dough) stay deformed.
 
 ## Hooke's law
-- **Hooke's law:** **provided the elastic limit is not exceeded, the extension of an elastic material (spring or wire) is directly proportional to the applied force (load)**: **F = ke** (F ∝ e).
+- **Hooke's law:** **provided the elastic limit is not exceeded, the extension of an elastic material (spring or wire) is directly proportional to the applied force (load)**: **\(F = ke\)** (\(F \propto e\)).
   - **k = the spring constant (force constant/stiffness)**: the force per unit extension; unit **N/m** (N m⁻¹). A **stiffer** spring has a **larger k**.
 - **Worked examples:**
   - a spring stretches 4 cm under a load of 2 N: k = 2 ÷ 0.04 = **50 N/m**; under 5 N it stretches 5 ÷ 50 = 0.1 m = **10 cm** (if within the elastic limit);
   - a spring of natural length 20 cm is 24 cm long under 6 N: extension = 4 cm; the length under 9 N = 20 + 6 = **26 cm** (extension 6 cm). (Always work with the **extension**, not the total length.)
 - **Springs in series and parallel:**
   - **series:** each spring carries the full load; total extension = e₁ + e₂; effective constant 1/k = 1/k₁ + 1/k₂ (two identical springs: **k/2**, twice the extension);
-  - **parallel:** the load is shared; extensions are equal; **k = k₁ + k₂** (two identical springs: **2k**, half the extension).
+  - **parallel:** the load is shared; extensions are equal; **\(k = k_{1} + k_{2}\)** (two identical springs: **2k**, half the extension).
 
 ## The load–extension graph
 - When a wire is loaded gradually until it breaks:
@@ -617,9 +617,9 @@ N['Elasticity'] = r"""
 - **The slope of the force–extension graph = k** (in the Hooke's law region).
 
 ## Stress, strain and Young's modulus
-- **Tensile stress** = **force ÷ cross-sectional area**: **σ = F ÷ A**; unit **N/m² (Pa)**.
-- **Tensile strain** = **extension ÷ original length**: **ε = e ÷ l**; **no unit** (a ratio).
-- **Young's modulus (E)** = **stress ÷ strain** = **(F ÷ A) ÷ (e ÷ l) = Fl ÷ Ae**; unit **N/m² (Pa)**. It is a property of the **material** (not of the shape): steel ≈ 2 × 10¹¹ Pa; copper ≈ 1.2 × 10¹¹ Pa; rubber ≈ 10⁶ Pa. A larger E means a **stiffer** material.
+- **Tensile stress** = **force ÷ cross-sectional area**: **\(\sigma = F \div A\)**; unit **N/m² (Pa)**.
+- **Tensile strain** = **extension ÷ original length**: **\(\varepsilon = e \div l\)**; **no unit** (a ratio).
+- **Young's modulus (E)** = **stress ÷ strain** = **\((F \div A) \div (e \div l) = Fl \div Ae\)**; unit **N/m² (Pa)**. It is a property of the **material** (not of the shape): steel ≈ 2 × 10¹¹ Pa; copper ≈ 1.2 × 10¹¹ Pa; rubber ≈ 10⁶ Pa. A larger E means a **stiffer** material.
 - **Worked example:** a steel wire 2 m long with a cross-sectional area of 1 × 10⁻⁶ m² stretches by 1 mm under a load of 100 N:
   - stress = 100 ÷ 10⁻⁶ = **1 × 10⁸ N/m²**;
   - strain = 0.001 ÷ 2 = **5 × 10⁻⁴**;
@@ -633,7 +633,7 @@ N['Elasticity'] = r"""
 - Other applications of elasticity: spring mattresses, car suspensions and shock absorbers, catapults, the springs in watches and toys, bows, trampolines, the design of bridges and buildings (materials kept within their elastic limit).
 
 ## Work done in stretching (elastic potential energy)
-- The **work done in stretching** a spring or wire (stored as **elastic potential energy**) = **area under the force–extension graph** = **½Fe = ½ke²** (within Hooke's law).
+- The **work done in stretching** a spring or wire (stored as **elastic potential energy**) = **area under the force–extension graph** = **\(\tfrac{1}{2}Fe = \tfrac{1}{2}ke^{2}\)** (within Hooke's law).
   - Example: a spring with k = 200 N/m stretched by 0.1 m stores ½ × 200 × 0.01 = **1 J**; a load of 20 N stretching a wire by 2 mm: work = ½ × 20 × 0.002 = **0.02 J**.
 - **Work done per unit volume (energy density) = ½ × stress × strain** (J/m³): since volume = A × l, work ÷ volume = ½Fe ÷ (Al) = ½(F/A)(e/l).
   - Example: stress 1 × 10⁸ Pa and strain 5 × 10⁻⁴ → energy per unit volume = ½ × 10⁸ × 5 × 10⁻⁴ = **2.5 × 10⁴ J/m³**.
@@ -663,11 +663,11 @@ N['Elasticity'] = r"""
 
 === Step: Hooke's law ===
 ## Hooke 🧠 "F equals K E: Force = stiffness × extension"
-- **F = ke** (within the elastic limit); k in **N/m**.
+- **\(F = ke\)** (within the elastic limit); k in **N/m**.
 - 2 N stretches 4 cm → k = **50 N/m**; 5 N → **10 cm**.
 - Always use **extension = new length − natural length**: 20 cm → 24 cm under 6 N, so 9 N → **26 cm**.
 - **Series:** k/2 (stretch more). **Parallel:** 2k (stretch less).
-- **Formula:** F = ke; k = F/e (N/m).
+- **Formula:** \(F = ke\); \(k = F/e (N/m)\).
 - ⚡ 10 g → 5 cm, so 15 g → **7.5 cm**. ⚡ 20 g → 14 cm, 30 g → 16 cm → natural length **10 cm**.
 - **Watch out:** e is the **extension** (new length − natural length), not the total length.
 
@@ -713,6 +713,6 @@ N['Elasticity'] = r"""
 - 🧠 **"Double the force, four times the energy."**
 
 ## Quick revision: relationships
-- **F = ke; stress = F/A; strain = e/L; E = (F/A)/(e/L) = FL/(Ae).**
+- **\(F = ke\); stress = F/A; strain = e/L; E = (F/A)/(e/L) = FL/(Ae).**
 - **Energy = ½Fe = ½ke².**
 """

@@ -4,7 +4,7 @@ N = {}
 
 N['Atmospheric pressure'] = r"""
 ## Pressure: definition and units
-- **Pressure** is the **force acting normally (perpendicularly) per unit area**: **P = F ÷ A**; a **scalar**; unit the **pascal (Pa)**: **1 Pa = 1 N/m²** (N m⁻²).
+- **Pressure** is the **force acting normally (perpendicularly) per unit area**: **\(P = F \div A\)**; a **scalar**; unit the **pascal (Pa)**: **1 Pa = 1 N/m²** (N m⁻²).
 - Other units: **1 atmosphere (atm) ≈ 1.01 × 10⁵ Pa = 760 mmHg = 76 cmHg**; **1 bar = 10⁵ Pa**; 1 millibar (mb) = 100 Pa (used in weather reports); 1 kPa = 1000 Pa.
 - **For the same force, a smaller area gives a greater pressure:**
   - a sharp knife cuts easily (small area of the blade); nails and drawing pins have sharp points;
@@ -26,7 +26,7 @@ N['Atmospheric pressure'] = r"""
   - **sucking pads/suction cups** stick to smooth walls; filling a **syringe or a fountain pen** (atmospheric pressure pushes the liquid in when the pressure inside is reduced); the **lift pump**, the **siphon**, the rubber sucker, the **air (vacuum) brakes** of trains, and milk tins that need two holes to pour.
 
 ## Measuring pressure: barometers and manometers
-- **Simple mercury barometer** (Torricelli): a thick-walled glass tube about **1 m long**, closed at one end, filled with **mercury** and inverted into a dish of mercury. The mercury falls until its column is about **76 cm** above the level in the dish; the space above it is a near vacuum, the **Torricellian vacuum**. Atmospheric pressure = the pressure of the mercury column: **P = hρg**.
+- **Simple mercury barometer** (Torricelli): a thick-walled glass tube about **1 m long**, closed at one end, filled with **mercury** and inverted into a dish of mercury. The mercury falls until its column is about **76 cm** above the level in the dish; the space above it is a near vacuum, the **Torricellian vacuum**. Atmospheric pressure = the pressure of the mercury column: **\(P = h\rho g\)**.
   - **P = 0.76 × 13 600 × 9.8 ≈ 1.01 × 10⁵ Pa.**
   - The **vertical height** of the column does not depend on the **width** of the tube or on whether it is **tilted** (a tilted tube has a longer length of mercury, but the same vertical height). It changes only with the **atmospheric pressure**.
   - **Mercury** is used because it is very **dense** (13 600 kg/m³: the column is short and manageable), it **does not wet glass**, it has a **low vapour pressure** (the vacuum stays nearly empty), and it is **opaque** (easy to read). A **water barometer** would need a tube over **10 m** long, and water vapour would spoil the vacuum.
@@ -47,7 +47,7 @@ N['Atmospheric pressure'] = r"""
 - **Weather forecasting:** a **falling** barometer reading suggests **rain/storms** (low pressure, moist air); a **rising** or steady high reading suggests **fair, dry weather**.
 
 ## Common traps
-- **P = F/A**; unit **Pa = N/m²**; smaller area → greater pressure.
+- **\(P = F/A\)**; unit **\(Pa = N/m^{2}\)**; smaller area → greater pressure.
 - **Maximum pressure: the smallest face; minimum pressure: the largest face.**
 - **Standard atmospheric pressure ≈ 1.01 × 10⁵ Pa = 76 cmHg = 760 mmHg ≈ 10 m of water.**
 - **The barometer height doesn't change with the width or tilt of the tube**, only with the air pressure.
@@ -59,7 +59,7 @@ N['Atmospheric pressure'] = r"""
 ## Quick revision
 - Pressure P = F/A; units (Pa, atm, mmHg, bar, mb); examples and calculations.
 - Atmospheric pressure: value; experiments (collapsing can, Magdeburg hemispheres, straw, syringe).
-- Mercury barometer: P = hρg; Torricellian vacuum; why mercury.
+- Mercury barometer: \(P = h\rho g\); Torricellian vacuum; why mercury.
 - Aneroid barometer; manometer; Bourdon gauge.
 - Variation with height; altimeter; weather.
 
@@ -71,7 +71,7 @@ N['Atmospheric pressure'] = r"""
 
 === Step: What pressure is ===
 ## Pressure 🧠 "Sharp Small area = Stronger pressure"
-- **P = F ÷ A** (Pa = N/m²).
+- **\(P = F \div A\)** (\(Pa = N/m^{2}\)).
 - 600 N on 0.2 m² → **3000 Pa**.
 - Block: biggest pressure on its **smallest face**.
 - Sharp knives and nails (small area); tractor tyres, skis, wide foundations (big area, less pressure).
@@ -84,7 +84,7 @@ N['Atmospheric pressure'] = r"""
 
 === Step: Barometers and manometers ===
 ## Instruments 🧠 "Mercury Measures air; Aneroid has no liquid; Manometer measures gas"
-- **Mercury barometer:** P = hρg; **Torricellian vacuum**; height unchanged by tilting or tube width.
+- **Mercury barometer:** \(P = h\rho g\); **Torricellian vacuum**; height unchanged by tilting or tube width.
 - Mercury: **dense, doesn't wet glass, low vapour pressure**.
 - **Aneroid:** vacuum box + spring + levers; portable; becomes an **altimeter**.
 - **Manometer:** P(gas) = P(atm) + hρg: 20 cm of water → **2000 Pa** extra.
@@ -121,7 +121,7 @@ N['Pressure in liquids'] = r"""
   6. a liquid **finds its own level** (in connected vessels the surfaces are at the same height).
 
 ## P = ρgh
-- **Pressure in a liquid at depth h: P = hρg** (h = depth in m, ρ = density in kg/m³, g = 9.8 or 10 m s⁻²).
+- **Pressure in a liquid at depth h: \(P = h\rho g\)** (h = depth in m, ρ = density in kg/m³, g = 9.8 or 10 m s⁻²).
   - **Derivation:** consider a column of liquid of height h and base area A: volume = Ah; mass = ρAh; weight = ρAhg; pressure = weight ÷ area = **ρgh**.
 - **Total (absolute) pressure** at depth h below an open surface = **atmospheric pressure + hρg**.
 - **Worked examples:**
@@ -129,7 +129,7 @@ N['Pressure in liquids'] = r"""
   - a diver at a depth of 20 m in sea water (ρ = 1030 kg/m³): extra pressure = 20 × 1030 × 10 = **2.06 × 10⁵ Pa**; total ≈ **3.1 × 10⁵ Pa** (about 3 atmospheres);
   - **every 10 m of water adds about 1 atmosphere** (10 × 1000 × 10 = 10⁵ Pa);
   - the force on a dam gate of area 2 m² at an average depth of 15 m: P = 15 × 1000 × 10 = 1.5 × 10⁵ Pa; F = PA = **3 × 10⁵ N**.
-- **Comparing liquids in a U-tube:** two immiscible liquids balance when **h₁ρ₁ = h₂ρ₂** (pressures equal at the level of the interface). E.g. a 10 cm column of oil balances 8 cm of water: ρ(oil) = 8 × 1000 ÷ 10 = **800 kg/m³** (relative density 0.8). The **Hare's apparatus** (an inverted U-tube with two arms dipping into different liquids, with air sucked out) uses the same idea: h₁ρ₁ = h₂ρ₂.
+- **Comparing liquids in a U-tube:** two immiscible liquids balance when **\(h_{1}\rho_{1} = h_{2}\rho_{2}\)** (pressures equal at the level of the interface). E.g. a 10 cm column of oil balances 8 cm of water: ρ(oil) = 8 × 1000 ÷ 10 = **800 kg/m³** (relative density 0.8). The **Hare's apparatus** (an inverted U-tube with two arms dipping into different liquids, with air sucked out) uses the same idea: \(h_{1}\rho_{1} = h_{2}\rho_{2}\).
 
 ## Applications of liquid pressure
 - **Dams are built thicker at the bottom** than at the top, because the water pressure increases with depth.
@@ -142,21 +142,21 @@ N['Pressure in liquids'] = r"""
 ## Transmission of pressure: Pascal's principle
 - **Pascal's principle:** **pressure applied to an enclosed liquid (fluid) is transmitted equally (undiminished) to every part of the liquid and to the walls of the container**.
 - This works because **liquids are (almost) incompressible**. (Gases are compressible, so air in hydraulic brakes makes them "spongy" and ineffective.)
-- **The hydraulic press** (Bramah press): a small force F₁ on a **small piston** (area A₁) produces a pressure P = F₁ ÷ A₁, which is transmitted through the liquid to a **large piston** (area A₂), producing a large force **F₂ = P × A₂**:
-  - **F₁ ÷ A₁ = F₂ ÷ A₂** → **F₂ = F₁ × (A₂ ÷ A₁)** (force multiplied by the ratio of areas);
-  - for circular pistons: **F₂ ÷ F₁ = (R ÷ r)² = (D ÷ d)²**;
+- **The hydraulic press** (Bramah press): a small force F₁ on a **small piston** (area A₁) produces a pressure P = F₁ ÷ A₁, which is transmitted through the liquid to a **large piston** (area A₂), producing a large force **\(F_{2} = P \times A_{2}\)**:
+  - **\(F_{1} \div A_{1} = F_{2} \div A_{2}\)** → **\(F_{2} = F_{1} \times (A_{2} \div A_{1})\)** (force multiplied by the ratio of areas);
+  - for circular pistons: **\(F_{2} \div F_{1} = (R \div r)^{2} = (D \div d)^{2}\)**;
   - but the small piston must move a **much greater distance**: d₁A₁ = d₂A₂ (the volume of liquid moved is the same), so **work output ≤ work input** (no gain in work).
   - **Worked example:** a force of 50 N is applied to a small piston of area 0.01 m²; the large piston has an area of 0.5 m²: F₂ = 50 × 0.5 ÷ 0.01 = **2500 N**. If the small piston moves 10 cm, the large one moves 10 × 0.01 ÷ 0.5 = **0.2 cm**.
   - Example with diameters: small piston 2 cm, large piston 20 cm in diameter: ratio of areas = (20/2)² = **100**, so 100 N lifts **10 000 N**.
 - **Applications of Pascal's principle:** **hydraulic press** (pressing cotton bales, shaping metal, extracting oil from seeds), **hydraulic jack** (lifting cars), **hydraulic brakes** of cars (pressing the brake pedal pushes a small master piston; the pressure is transmitted through brake fluid to larger pistons at all four wheels, so the brakes act **equally** on all the wheels), **hydraulic lifts** in garages, **excavators, bulldozers and tipper lorries**, barber's and dentist's chairs, aircraft landing gear and control surfaces.
 
 ## Common traps
-- **P = hρg** uses the **depth below the surface**, in metres, and density in kg/m³.
+- **\(P = h\rho g\)** uses the **depth below the surface**, in metres, and density in kg/m³.
 - **Total pressure = atmospheric + hρg.**
 - **Pressure doesn't depend on the shape or area of the container**, only on the depth and density.
 - **Same horizontal level, same pressure** (in one continuous liquid at rest).
-- **U-tube with two liquids: h₁ρ₁ = h₂ρ₂.**
-- **Pascal: pressure is transmitted equally** in an enclosed liquid; **F₁/A₁ = F₂/A₂**; for diameters, square the ratio.
+- **U-tube with two liquids: \(h_{1}\rho_{1} = h_{2}\rho_{2}\).**
+- **Pascal: pressure is transmitted equally** in an enclosed liquid; **\(F_{1}/A_{1} = F_{2}/A_{2}\)**; for diameters, square the ratio.
 - **A hydraulic press multiplies force, not work** (the small piston moves farther).
 - **Air in brake fluid spoils hydraulic brakes** (gases are compressible).
 - **Dams are thicker at the base**, because pressure increases with depth.
@@ -164,15 +164,15 @@ N['Pressure in liquids'] = r"""
 ## Quick revision
 - Properties of liquid pressure; the hydrostatic paradox.
 - P = hρg (derivation); total pressure; examples (tank, diver, dam).
-- Comparing densities in a U-tube or Hare's apparatus: h₁ρ₁ = h₂ρ₂.
+- Comparing densities in a U-tube or Hare's apparatus: \(h_{1}\rho_{1} = h_{2}\rho_{2}\).
 - Applications: dams, water towers, divers, submarines, siphons.
 - Pascal's principle; hydraulic press F₁/A₁ = F₂/A₂; jacks, brakes, lifts.
 
 === Easy ways to remember ===
 ## In one minute
-- **Deeper and denser = more pressure: P = hρg.**
+- **Deeper and denser = more pressure: \(P = h\rho g\).**
 - **Shape of the container doesn't matter**, only depth.
-- **Pascal: squeeze an enclosed liquid and the pressure spreads everywhere equally** → hydraulic press: F₁/A₁ = F₂/A₂.
+- **Pascal: squeeze an enclosed liquid and the pressure spreads everywhere equally** → hydraulic press: \(F_{1}/A_{1} = F_{2}/A_{2}\).
 
 === Step: Pressure in liquids ===
 ## Liquid pressure 🧠 "Deeper, Denser, Downward-heavier: same in all directions"
@@ -183,15 +183,15 @@ N['Pressure in liquids'] = r"""
 
 === Step: Using P = ρgh ===
 ## P = ρgh 🧠 "Every 10 m of water adds one atmosphere"
-- **P = hρg**: 5 m of water → **5 × 10⁴ Pa**.
+- **\(P = h\rho g\)**: 5 m of water → **5 × 10⁴ Pa**.
 - **Total = atmospheric + hρg**: 1.5 × 10⁵ Pa.
 - Diver at 20 m in sea water → about **3 atm** total.
-- **U-tube:** h₁ρ₁ = h₂ρ₂: 10 cm oil vs 8 cm water → oil **800 kg/m³**.
+- **U-tube:** \(h_{1}\rho_{1} = h_{2}\rho_{2}\): 10 cm oil vs 8 cm water → oil **800 kg/m³**.
 
 === Step: Pascal's principle ===
 ## Hydraulics 🧠 "Small piston, Small force; Big piston, Big force"
 - Pressure on an enclosed liquid is passed on **equally everywhere** (liquids don't compress).
-- **F₁/A₁ = F₂/A₂**: 50 N on 0.01 m² → **2500 N** on 0.5 m².
+- **\(F_{1}/A_{1} = F_{2}/A_{2}\)**: 50 N on 0.01 m² → **2500 N** on 0.5 m².
 - Diameters 2 cm and 20 cm → **100 ×** the force (square the ratio).
 - Uses: **hydraulic press, jack, car brakes, lifts, excavators**; air in the fluid spoils brakes.
 
@@ -210,12 +210,12 @@ N['Pressure in liquids'] = r"""
 - 🧠 **"Ten metres of water ≈ one atmosphere."**
 
 ## Quick revision: relationships
-- **P = F/A; P = hρg; total P = P_atm + hρg; ρ₁h₁ = ρ₂h₂; F₁/A₁ = F₂/A₂.**
+- **\(P = F/A\); \(P = h\rho g\); total P = P_atm + hρg; \(\rho_{1}h_{1} = \rho_{2}h_{2}\); \(F_{1}/A_{1} = F_{2}/A_{2}\).**
 """
 
 N['Liquids at rest'] = r"""
 ## Density and relative density
-- **Density (ρ)** = **mass ÷ volume**: **ρ = m ÷ V**; unit **kg/m³** (or g/cm³; **1 g/cm³ = 1000 kg/m³**). Water: **1000 kg/m³ (1 g/cm³)**; mercury: 13 600 kg/m³; ice: about 920 kg/m³; aluminium 2700; iron 7900; cork 250.
+- **Density (ρ)** = **mass ÷ volume**: **\(\rho = m \div V\)**; unit **kg/m³** (or g/cm³; **1 g/cm³ = 1000 kg/m³**). Water: **1000 kg/m³ (1 g/cm³)**; mercury: 13 600 kg/m³; ice: about 920 kg/m³; aluminium 2700; iron 7900; cork 250.
 - **Determining density:**
   - **regular solid:** find its mass with a balance; calculate its volume from its dimensions (cube l³, cuboid l × b × h, cylinder πr²h, sphere ⁴⁄₃πr³);
   - **irregular solid** (e.g. a stone): mass by a balance; volume by **displacement** in a measuring cylinder (final reading − initial reading) or with a **eureka (displacement/overflow) can**;
@@ -223,7 +223,7 @@ N['Liquids at rest'] = r"""
   - **floating solid (cork):** use a **sinker** to hold it under water and measure the extra volume.
   - Example: a stone of mass 75 g raises the water in a measuring cylinder from 50 cm³ to 80 cm³: ρ = 75 ÷ 30 = **2.5 g/cm³ = 2500 kg/m³**.
 - **Relative density (R.D.)** (specific gravity) = **density of the substance ÷ density of water** = mass of the substance ÷ mass of an **equal volume of water**; **no unit**. E.g. R.D. of mercury = 13.6; R.D. of ice = 0.92.
-  - **Density bottle method (liquid):** a **density (specific gravity) bottle** holds a fixed volume. Weigh it empty (m₁), full of the liquid (m₂) and full of water (m₃): **R.D. = (m₂ − m₁) ÷ (m₃ − m₁)**. Example: empty 20 g, full of oil 60 g, full of water 70 g: R.D. = 40 ÷ 50 = **0.8**.
+  - **Density bottle method (liquid):** a **density (specific gravity) bottle** holds a fixed volume. Weigh it empty (m₁), full of the liquid (m₂) and full of water (m₃): **\(\text{R.D.} = (m_{2} - m_{1}) \div (m_{3} - m_{1})\)**. Example: empty 20 g, full of oil 60 g, full of water 70 g: R.D. = 40 ÷ 50 = **0.8**.
   - **R.D. by Archimedes' principle (solid that sinks):** **R.D. = weight in air ÷ loss of weight (upthrust) in water** = W₁ ÷ (W₁ − W₂).
   - **R.D. of a liquid by Archimedes:** **R.D. = loss of weight in the liquid ÷ loss of weight in water** (using the same solid).
 - **Mixtures:** density of a mixture = total mass ÷ total volume (e.g. mixing 100 cm³ of a liquid of density 0.8 g/cm³ with 200 cm³ of water: (80 + 200) ÷ 300 = **0.93 g/cm³**).
@@ -233,7 +233,7 @@ N['Liquids at rest'] = r"""
 - **Archimedes' principle:** **when a body is wholly or partially immersed in a fluid, it experiences an upthrust (apparent loss of weight) equal to the weight of the fluid displaced**.
   - **Upthrust U = weight in air − apparent weight in fluid = weight of fluid displaced = V ρ(fluid) g** (V = volume immersed).
 - **Worked examples:**
-  - a stone weighs 2.5 N in air and 1.5 N in water: upthrust = **1.0 N** (= weight of water displaced); volume of the stone = 1.0 ÷ (1000 × 10) = **1 × 10⁻⁴ m³ (100 cm³)**; **R.D. = 2.5 ÷ 1.0 = 2.5**;
+  - a stone weighs 2.5 N in air and 1.5 N in water: upthrust = **1.0 N** (= weight of water displaced); volume of the stone = 1.0 ÷ (1000 × 10) = **1 × 10⁻⁴ m³ (100 cm³)**; **\(\text{R.D.} = 2.5 \div 1.0 = 2.5\)**;
   - the same stone weighs 1.7 N in a liquid: loss in liquid = 0.8 N; R.D. of the liquid = 0.8 ÷ 1.0 = **0.8**;
   - a metal block of volume 50 cm³ (5 × 10⁻⁵ m³) fully immersed in water: upthrust = 5 × 10⁻⁵ × 1000 × 10 = **0.5 N**.
 - **The upthrust depends on the volume immersed and the density of the fluid**, not on the material of the body (a cubic decimetre of iron and of wood, both fully immersed, get the same upthrust).
@@ -257,7 +257,7 @@ N['Liquids at rest'] = r"""
 - **Floating of an egg:** an egg sinks in fresh water and floats in salty water; a **bad egg** floats in fresh water (gas inside).
 
 ## Common traps
-- **ρ = m/V; 1 g/cm³ = 1000 kg/m³; R.D. has no unit.**
+- **\(\rho = m/V\); 1 g/cm³ = 1000 kg/m³; R.D. has no unit.**
 - **Upthrust = weight in air − weight in fluid = weight of fluid displaced** (Archimedes).
 - **R.D. of a solid = weight in air ÷ loss of weight in water.** R.D. of a liquid = loss in liquid ÷ loss in water.
 - **Floating: upthrust = weight of the body** (law of flotation).
@@ -280,9 +280,9 @@ N['Liquids at rest'] = r"""
 
 === Step: Density and relative density ===
 ## Density 🧠 "Mass over Volume; RD = compared with water"
-- **ρ = m/V**: 75 g stone, 30 cm³ displaced → **2.5 g/cm³ = 2500 kg/m³**.
+- **\(\rho = m/V\)**: 75 g stone, 30 cm³ displaced → **2.5 g/cm³ = 2500 kg/m³**.
 - **R.D. = ρ(substance) ÷ ρ(water)**, no unit; mercury 13.6.
-- **Density bottle:** R.D. = (m₂ − m₁) ÷ (m₃ − m₁): 40 ÷ 50 → **0.8**.
+- **Density bottle:** \(\text{R.D.} = (m_{2} - m_{1}) \div (m_{3} - m_{1})\): 40 ÷ 50 → **0.8**.
 - Irregular solids: **displacement** or eureka can.
 - **Key points:** density = mass ÷ volume (kg/m³; 1 g/cm³ = 1000 kg/m³). RD = density ÷ density of water, with no unit.
 - ⚡ 45 N in air, 15 N in water → RD = **1.5**. ⚡ Density bottle: kerosene 9.6 g, water 12 g → **0.8**.
@@ -318,7 +318,7 @@ N['Liquids at rest'] = r"""
 - **Hydrometer:** weighted bulb, narrow stem; floats **higher in denser liquids**; tests milk, battery acid, alcohol.
 - Balloons (helium/hot air), life jackets, fish swim bladders.
 - **Key points:** a ship floats because its hollow shape displaces a lot of water; it rides lower in fresh water. A submarine changes its weight with ballast tanks. A hydrometer floats deeper in less dense liquids, so its scale reads **smaller values higher up**.
-- ⚡ 20 g hydrometer, 0.54 cm² stem, 25 cm under → ρ ≈ **1.48 g/cm³**.
+- ⚡ WAEC 2000: 20 g hydrometer, 0.54 cm² stem, 25 cm under → ρ ≈ **1.48 g/cm³**.
 - **Watch out:** the hydrometer's bulb of lead keeps it upright; a narrow stem makes it more sensitive.
 
 ## Quick summary
@@ -337,7 +337,7 @@ N['Liquids at rest'] = r"""
 - 🧠 **"Total over total"** for the density of a mixture.
 
 ## Quick revision: relationships
-- **ρ = m/V; RD = ρ/ρ_water = W_air/(W_air − W_water).**
+- **\(\rho = m/V\); RD = ρ/ρ_water = W_air/(W_air − W_water).**
 - **Upthrust U = Vρg; apparent weight = W − U.**
 - **Floating: weight = upthrust; V_sub/V = ρ_body/ρ_liquid.**
 """

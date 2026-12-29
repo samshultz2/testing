@@ -41,7 +41,7 @@ N['Sources of light'] = r"""
   - **convergent (converging) beam**: rays **meet at a point** (after passing through a convex lens);
   - **divergent (diverging) beam**: rays **spread out** from a point (from a bulb or candle, a torch).
 - **We see a luminous object** because the light it emits enters our eyes; **we see a non-luminous object** because light from a source is **reflected** from it into our eyes. In total darkness, non-luminous objects cannot be seen.
-- **Light intensity (illumination)** from a point source decreases with distance: **inverse square law: E ∝ 1/d²** (double the distance → quarter the brightness); the **luminous intensity** of a source is measured in **candela (cd)** (an SI base unit); a **photometer** compares two sources.
+- **Light intensity (illumination)** from a point source decreases with distance: **inverse square law: \(E \propto 1/d^{2}\)** (double the distance → quarter the brightness); the **luminous intensity** of a source is measured in **candela (cd)** (an SI base unit); a **photometer** compares two sources.
 
 ## Common traps
 - **Luminous = makes its own light; non-luminous = reflects light.** The **moon is non-luminous**.
@@ -111,7 +111,7 @@ N['Propagation of light'] = r"""
 - **Speed of light in a vacuum (and almost the same in air): c = 3.0 × 10⁸ m/s** (300 000 km/s): the fastest speed in the universe. Light is **slower in denser media**: about **2.25 × 10⁸ m/s in water** and **2.0 × 10⁸ m/s in glass**.
   - **Light from the sun** takes about **8 minutes** to reach the earth (distance ≈ 1.5 × 10¹¹ m: t = 1.5 × 10¹¹ ÷ 3 × 10⁸ = **500 s**); the moon's light about 1.3 s.
   - **Light year:** the distance light travels in a year ≈ **9.5 × 10¹⁵ m** (a unit of distance, not time).
-- **c = fλ**: visible light has **wavelengths from about 4 × 10⁻⁷ m (violet, 400 nm) to 7 × 10⁻⁷ m (red, 700 nm)**, with frequencies of about **4 × 10¹⁴ Hz (red) to 7.5 × 10¹⁴ Hz (violet)**.
+- **\(c = f\lambda\)**: visible light has **wavelengths from about 4 × 10⁻⁷ m (violet, 400 nm) to 7 × 10⁻⁷ m (red, 700 nm)**, with frequencies of about **4 × 10¹⁴ Hz (red) to 7.5 × 10¹⁴ Hz (violet)**.
   - Example: yellow light of wavelength 6 × 10⁻⁷ m: f = 3 × 10⁸ ÷ 6 × 10⁻⁷ = **5 × 10¹⁴ Hz**.
   - In glass (refractive index n), the speed and wavelength are reduced by the factor n, but the **frequency (and colour) is unchanged**.
 - **Measuring the speed of light:** **Römer** (eclipses of Jupiter's moons, 1676), **Fizeau** (toothed wheel, 1849), **Michelson** (rotating octagonal mirror). Light is so fast that in everyday life it seems instantaneous (we see lightning before hearing the thunder).
@@ -152,12 +152,12 @@ N['Propagation of light'] = r"""
 - **Visible light: 400 nm (violet) to 700 nm (red).**
 - **Umbra = total shadow; penumbra = partial shadow** (extended source).
 - **Solar eclipse: Sun–Moon–Earth (new moon, day). Lunar eclipse: Sun–Earth–Moon (full moon, night).**
-- **Pinhole image: real, inverted; m = v/u**; bigger hole → brighter but blurred; longer box → bigger but fainter.
+- **Pinhole image: real, inverted; \(m = v/u\)**; bigger hole → brighter but blurred; longer box → bigger but fainter.
 - **Light year is a distance** (≈ 9.5 × 10¹⁵ m).
 
 ## Quick revision
 - Rectilinear propagation; evidence.
-- Speed of light (3 × 10⁸ m/s), in media; c = fλ; visible wavelengths; light year; measurement.
+- Speed of light (3 × 10⁸ m/s), in media; \(c = f\lambda\); visible wavelengths; light year; measurement.
 - Shadows: point and extended sources; umbra and penumbra.
 - Eclipses: solar (total, partial, annular) and lunar; why not monthly.
 - Pinhole camera: image properties; magnification m = v/u; effects of changes.
@@ -165,7 +165,7 @@ N['Propagation of light'] = r"""
 === Easy ways to remember ===
 ## In one minute
 - **Light goes straight**, which is why shadows, eclipses and pinhole images exist.
-- **c = 3 × 10⁸ m/s; c = fλ.**
+- **c = 3 × 10⁸ m/s; \(c = f\lambda\).**
 - **Solar: Moon in the Middle. Lunar: Earth in the middle.**
 
 === Step: Straight lines and speed ===
@@ -216,14 +216,14 @@ N['Reflection of light'] = r"""
 - **Terms:** the **incident ray** strikes the surface; the **reflected ray** leaves it; the **normal** is the line **perpendicular to the surface** at the point of incidence; the **angle of incidence (i)** is the angle between the incident ray and the **normal**; the **angle of reflection (r)** is between the reflected ray and the normal.
 - **Laws of reflection:**
   1. **the incident ray, the reflected ray and the normal at the point of incidence all lie in the same plane**;
-  2. **the angle of incidence is equal to the angle of reflection** (i = r).
+  2. **the angle of incidence is equal to the angle of reflection** (\(i = r\)).
 - A ray striking a mirror **along the normal** (i = 0°) is reflected **straight back** along itself.
 - **Glancing angle** (angle between the ray and the mirror) = 90° − i.
 
 ## Plane mirrors
 - **Characteristics of the image in a plane mirror:** **virtual** (cannot be formed on a screen); **upright (erect)**; **the same size as the object**; **laterally inverted** (left and right interchanged: "AMBULANCE" is written in mirror writing on ambulances so drivers read it correctly in their rear-view mirrors); **as far behind the mirror as the object is in front** (the line joining the object and image is perpendicular to the mirror).
 - **Rotating a mirror:** if a plane mirror is rotated through an angle θ (keeping the incident ray fixed), the **reflected ray turns through 2θ** (used in the optical lever of galvanometers and sextants).
-- **Two plane mirrors inclined at an angle θ:** the number of images formed **n = (360° ÷ θ) − 1** (when 360/θ is an even number). E.g. mirrors at **90° → 3 images**; at **60° → 5 images**; at 45° → 7; **parallel mirrors (θ = 0) → infinite** images (as in a barber's shop). This is the principle of the **kaleidoscope** (mirrors at 60°).
+- **Two plane mirrors inclined at an angle θ:** the number of images formed **\(n = (360^\circ \div \theta ) - 1\)** (when 360/θ is an even number). E.g. mirrors at **90° → 3 images**; at **60° → 5 images**; at 45° → 7; **parallel mirrors (θ = 0) → infinite** images (as in a barber's shop). This is the principle of the **kaleidoscope** (mirrors at 60°).
 - **Moving mirror:** if a mirror moves a distance d towards or away from a stationary object, the image moves **2d** (relative to the object); if a person walks towards a mirror at speed v, the image approaches the person at **2v**.
 - **A full-length view:** the minimum length of a plane mirror needed to see your full height is **half your height**.
 - **Applications of plane mirrors:** looking glasses; the **periscope** (two plane mirrors parallel to each other at 45° to the tube, used in submarines and to see over crowds or walls: the image is upright); **kaleidoscope**; the **sextant**; mirror galvanometers (optical lever); making rooms look bigger; dentists' mirrors (small plane or concave); shop displays; the "Pepper's ghost" illusion.
@@ -232,7 +232,7 @@ N['Reflection of light'] = r"""
 - **Concave (converging) mirror:** the reflecting surface **curves inward** (like the inside of a spoon); it **converges** parallel rays to a real focus.
 - **Convex (diverging) mirror:** the reflecting surface **bulges outward** (the back of a spoon); it **diverges** parallel rays, which appear to come from a virtual focus behind it.
 - **Pole (P):** the centre of the mirror's surface. **Centre of curvature (C):** the centre of the sphere of which the mirror is a part. **Radius of curvature (r):** the distance PC. **Principal axis:** the line through P and C.
-- **Principal focus (F):** the point on the principal axis **to which rays parallel to the axis converge** after reflection (concave: **real**, in front) or **from which they appear to diverge** (convex: **virtual**, behind). **Focal length (f)** = PF = **r/2** (r = 2f).
+- **Principal focus (F):** the point on the principal axis **to which rays parallel to the axis converge** after reflection (concave: **real**, in front) or **from which they appear to diverge** (convex: **virtual**, behind). **Focal length (f)** = PF = **r/2** (\(r = 2f\)).
 
 ## Ray diagrams and images in a concave mirror
 - **Rules for ray diagrams (concave mirror):**
@@ -254,7 +254,7 @@ N['Reflection of light'] = r"""
 - **Convex mirror:** for **all positions** of the object, the image is **virtual, upright (erect), diminished**, and formed **behind the mirror between P and F**.
 
 ## The mirror formula and magnification
-- **Mirror formula: 1/f = 1/u + 1/v** (u = object distance, v = image distance, f = focal length, all measured from the pole).
+- **Mirror formula: \(1/f = 1/u + 1/v\)** (u = object distance, v = image distance, f = focal length, all measured from the pole).
 - **Sign convention ("real is positive"):** distances of **real** objects and images are **positive**; distances of **virtual** images are **negative**; the focal length of a **concave mirror is positive**, of a **convex mirror negative**.
 - **Linear (lateral) magnification: m = image height ÷ object height = v ÷ u**.
 - **Worked examples:**
@@ -263,7 +263,7 @@ N['Reflection of light'] = r"""
   - an object 20 cm from a convex mirror of focal length 20 cm (f = −20): 1/v = −1/20 − 1/20 = −2/20 → **v = −10 cm** (virtual); m = 10/20 = **0.5**;
   - a concave mirror forms a real image 3 times the size of the object, 60 cm from the mirror: u = 20 cm; 1/f = 1/20 + 1/60 = 4/60 → **f = 15 cm**.
 - **Angular magnification** (for optical instruments) = the angle subtended at the eye by the image ÷ the angle subtended by the object.
-- **Determining f of a concave mirror:** focus a distant object (a window) on a screen: the distance from the mirror to the screen ≈ f; or the **no-parallax method** at C (r = 2f); or plot 1/v against 1/u (intercepts = 1/f).
+- **Determining f of a concave mirror:** focus a distant object (a window) on a screen: the distance from the mirror to the screen ≈ f; or the **no-parallax method** \(at C (r = 2f)\); or plot 1/v against 1/u (intercepts = 1/f).
 
 ## Uses of curved mirrors
 - **Concave mirrors:**
@@ -285,10 +285,10 @@ N['Reflection of light'] = r"""
 - **Plane mirror image: virtual, upright, same size, laterally inverted, as far behind as the object is in front.**
 - **Rotating a mirror by θ turns the reflected ray by 2θ.**
 - **Number of images n = 360/θ − 1**: 90° → 3; 60° → 5; parallel → infinite.
-- **f = r/2.**
+- **\(f = r/2\).**
 - **Concave: object at C → image at C, same size; object within F → virtual, upright, magnified.**
 - **Convex: always virtual, upright, diminished.**
-- **1/f = 1/u + 1/v; m = v/u; virtual distances negative; f negative for convex.**
+- **\(1/f = 1/u + 1/v\); \(m = v/u\); virtual distances negative; f negative for convex.**
 - **Torch/headlamp: bulb at F; shaving mirror: concave; driving mirror: convex.**
 
 ## Quick revision
@@ -307,10 +307,10 @@ N['Reflection of light'] = r"""
 
 === Step: Laws and plane mirrors ===
 ## Plane mirrors 🧠 "VUSLE: Virtual, Upright, Same size, Laterally inverted, Equal distance"
-- **i = r**; incident ray, reflected ray and normal in one plane.
+- **\(i = r\)**; incident ray, reflected ray and normal in one plane.
 - Image **as far behind** as the object is in front; "AMBULANCE" is written reversed.
 - **Rotate the mirror by θ → ray turns 2θ.**
-- **n = 360/θ − 1**: 90° → **3**, 60° → **5**; periscope = two mirrors at 45°.
+- **\(n = 360/\theta - 1\)**: 90° → **3**, 60° → **5**; periscope = two mirrors at 45°.
 - **Key points:** i = r (measured from the **normal**); turning the mirror through θ turns the reflected ray through 2θ; the image is as far behind as the object is in front.
 - ⚡ i = 55° → the reflected ray makes **35°** with the mirror. ⚡ Glancing angle 60° → deviation **120°**.
 - ⚡ 2 m from a mirror → **4 m** from your image. ⚡ Walking towards it at 4 m/s → the gap shrinks at **8 m/s**.
@@ -320,7 +320,7 @@ N['Reflection of light'] = r"""
 === Step: Concave mirror images ===
 ## Concave 🧠 "Beyond C → small; At C → same; C–F → big; inside F → virtual big"
 - Rays: parallel → through **F**; through F → parallel; through **C** → straight back.
-- **f = r/2.**
+- **\(f = r/2\).**
 - Object at C → real, inverted, **same size** at C.
 - Object inside F → **virtual, upright, magnified** (shaving mirror).
 - **Key points:** object beyond C → smaller; at C → same size at C; between F and C → bigger, beyond C; at F → at infinity; inside F → virtual, upright, magnified.
@@ -331,11 +331,11 @@ N['Reflection of light'] = r"""
 
 === Step: The mirror formula ===
 ## 1/f = 1/u + 1/v 🧠 "Real is Positive; Virtual is negative"
-- u = 30, f = 10 → **v = 15 cm**, m = **0.5**.
-- u = 6, f = 12 → **v = −12 cm** (virtual), m = **2**.
+- \(u = 30, f = 10\) → **v = 15 cm**, m = **0.5**.
+- \(u = 6, f = 12\) → **v = −12 cm** (virtual), m = **2**.
 - Convex f = −20, u = 20 → **v = −10 cm**, m = 0.5.
 - **m = v/u = image height ÷ object height.**
-- **Formula:** 1/f = 1/u + 1/v, f = r/2, m = v/u.
+- **Formula:** \(1/f = 1/u + 1/v\), \(f = r/2\), \(m = v/u\).
 - ⚡ u = 20 cm, f = 10 cm → v = 20 cm, **m = 1**. ⚡ u = 15 cm, r = 20 cm → v = 30 cm, **m = 2**.
 - ⚡ Real image 3 × as big, 24 cm from the mirror → u = 8 cm → **f = 6 cm**.
 - ⚡ Convex: u = 25 cm, v = −5 cm (behind) → **f = −6.25 cm**.
@@ -368,9 +368,9 @@ N['Reflection of light'] = r"""
 - 🧠 **"Lamp at F, beam goes straight"** (headlamps, torches, searchlights).
 
 ## Quick revision: relationships
-- **i = r; deviation = 180° − 2i = 2 × glancing angle.**
-- **n = 360/θ − 1.**
-- **f = r/2; 1/f = 1/u + 1/v; m = v/u = hᵢ/hₒ.**
+- **\(i = r\); deviation = 180° − 2i = 2 × glancing angle.**
+- **\(n = 360/\theta - 1\).**
+- **\(f = r/2\); \(1/f = 1/u + 1/v\); m = v/u = hᵢ/hₒ.**
 """
 
 N['Refraction'] = r"""
@@ -386,10 +386,10 @@ N['Refraction'] = r"""
 - **In terms of velocity: n = speed of light in vacuum (air) ÷ speed of light in the medium = c ÷ v**. Also **n = λ(air) ÷ λ(medium)** (the frequency doesn't change).
   - Typical values: **water 1.33 (4/3)**, **glass 1.5 (3/2)**, diamond 2.42, air ≈ 1.
   - **The speed of light in glass** (n = 1.5): v = 3 × 10⁸ ÷ 1.5 = **2 × 10⁸ m/s**; in water: 2.25 × 10⁸ m/s.
-- **Between two media:** ₁n₂ = n₂/n₁ = v₁/v₂; **n₁ sin θ₁ = n₂ sin θ₂** (general Snell's law). E.g. light from water (4/3) into glass (3/2): ₍w₎n₍g₎ = (3/2) ÷ (4/3) = **9/8**.
+- **Between two media:** \(_{1}n_{2} = n_{2}/n_{1} = v_{1}/v_{2}\); **\(n_{1} \sin \theta_{1} = n_{2} \sin \theta_{2}\)** (general Snell's law). E.g. light from water (4/3) into glass (3/2): ₍w₎n₍g₎ = (3/2) ÷ (4/3) = **9/8**.
 - **Worked examples:**
   - a ray strikes glass at i = 60° and is refracted at r = 35°: n = sin 60° ÷ sin 35° = 0.866 ÷ 0.574 = **1.51**;
-  - light enters water (n = 4/3) at 45°: sin r = sin 45° ÷ 1.33 = 0.707 ÷ 1.333 = 0.53 → **r ≈ 32°**;
+  - light enters water (n = 4/3) at 45°: \(\sin r = \sin 45^\circ \div 1.33 = 0.707 \div 1.333 = 0.53\) → **r ≈ 32°**;
   - yellow light of wavelength 6 × 10⁻⁷ m in air enters glass (n = 1.5): wavelength in glass = **4 × 10⁻⁷ m**; frequency unchanged.
 - **Determining n (Snell's law):** trace rays through a rectangular glass block with pins (or a ray box) for several angles of incidence; measure i and r; plot **sin i against sin r**: a straight line through the origin of **slope n**.
 
@@ -411,7 +411,7 @@ N['Refraction'] = r"""
 ## Critical angle and total internal reflection
 - When light passes from a **denser to a less dense medium** (e.g. glass → air), the refracted ray bends away from the normal. As the angle of incidence increases, the angle of refraction approaches 90°.
 - The **critical angle (c)** is the **angle of incidence in the denser medium for which the angle of refraction in the less dense medium is 90°** (the refracted ray grazes the surface).
-  - **sin c = 1 ÷ n** (for the medium against air): **n = 1/sin c**.
+  - **\(\sin c = 1 \div n\)** (for the medium against air): **\(n = 1/\sin c\)**.
   - **Glass (n = 1.5): c ≈ 42°**; **water (n = 1.33): c ≈ 49°**; **diamond (n = 2.42): c ≈ 24°** (small, which is why diamonds sparkle).
   - Example: a medium has a critical angle of 30°: n = 1/sin 30° = **2**. For n = √2, c = **45°**.
 - **Total internal reflection (TIR)** occurs when light travelling in a **denser medium** strikes the boundary with a **less dense medium** at an **angle of incidence greater than the critical angle**: **all** the light is **reflected back** into the denser medium (no refraction).
@@ -429,7 +429,7 @@ N['Refraction'] = r"""
 - **n = sin i/sin r = c/v = λ(air)/λ(medium)**; frequency doesn't change.
 - **Real depth ÷ apparent depth = n**; objects in water look **raised (shallower)**.
 - **Parallel-sided block: emergent ray parallel to the incident ray**, laterally displaced.
-- **sin c = 1/n**; glass c ≈ 42°, water ≈ 49°.
+- **\(\sin c = 1/n\)**; glass c ≈ 42°, water ≈ 49°.
 - **TIR needs denser → less dense AND i > c.**
 - **Mirage = TIR in hot air**, not water on the road.
 - **45° prisms in periscopes and binoculars** use TIR.
@@ -439,31 +439,31 @@ N['Refraction'] = r"""
 - Laws of refraction; Snell's law; refractive index (sin i/sin r, c/v, λ ratio); values; between two media; determination.
 - Real and apparent depth: n = real/apparent; examples.
 - Lateral displacement and its factors.
-- Critical angle: sin c = 1/n; total internal reflection: conditions and applications (prisms, fibres, diamonds, mirages).
+- Critical angle: \(\sin c = 1/n\); total internal reflection: conditions and applications (prisms, fibres, diamonds, mirages).
 
 === Easy ways to remember ===
 ## In one minute
 - **Into denser = slower = bends towards the normal.**
 - **n = sin i/sin r = c/v = real depth/apparent depth.**
-- **TIR: dense → less dense, beyond the critical angle; sin c = 1/n.**
+- **TIR: dense → less dense, beyond the critical angle; \(\sin c = 1/n\).**
 
 === Step: Snell's law ===
 ## Refraction 🧠 "Slower in, bends in (towards the normal)"
 - Light **slows** in denser media → bends **towards** the normal.
-- **sin i ÷ sin r = n** (constant).
+- **\(\sin i \div \sin r = n\)** (constant).
 - 60° in, 35° refracted → n = **1.51**.
 - Plot **sin i vs sin r**: slope = n.
 - **Key points:** the incident ray, the refracted ray and the normal lie in one plane; sin i/sin r is constant (Snell's law). Refraction happens because the speed changes.
-- ⚡ n = 1.5, i = 30° → sin r = 0.5/1.5 = 0.333 → **r ≈ 19.5°**.
+- ⚡ \(n = 1.5, i = 30^\circ\) → \(\sin r = 0.5/1.5 = 0.333\) → **r ≈ 19.5°**.
 - **Watch out:** angles are measured from the **normal**: 50° to the surface is i = 40°.
 
 === Step: Refractive index ===
 ## n 🧠 "n = c over v"
 - **n = c/v = λ(air)/λ(medium)**; frequency unchanged.
 - Glass **1.5** → v = **2 × 10⁸ m/s**; water **1.33**.
-- Between media: n₁ sin θ₁ = n₂ sin θ₂; water → glass = **9/8**.
+- Between media: \(n_{1} \sin \theta_{1} = n_{2} \sin \theta_{2}\); water → glass = **9/8**.
 - Glass block: emergent ray **parallel**, **laterally displaced** (more with thickness and i).
-- **Formula:** n = c/v = λ₀/λ; between two media ₁n₂ = n₂/n₁.
+- **Formula:** \(n = c/v = \lambda_{0}/\lambda\); between two media ₁n₂ = n₂/n₁.
 - ⚡ Glass (3/2) and water (4/3) → **9/8** from water to glass.
 - ⚡ 5.9 × 10⁻⁷ m in air → **3.83 × 10⁻⁷ m** in n = 1.54. The frequency does not change.
 - **Watch out:** n has no unit and is never less than 1 for light going from air.
@@ -480,7 +480,7 @@ N['Refraction'] = r"""
 
 === Step: Critical angle and TIR ===
 ## Total internal reflection 🧠 "Dense to light, angle too wide → all reflected"
-- **sin c = 1/n**: glass **42°**, water **49°**, diamond 24°.
+- **\(\sin c = 1/n\)**: glass **42°**, water **49°**, diamond 24°.
 - **TIR conditions:** denser → less dense **and** i > c.
 - Uses: **45° prisms** (periscopes, binoculars), **optical fibres**, **diamonds sparkle**.
 - **Mirage:** hot air near the road → TIR → "water" on the road.
@@ -506,7 +506,7 @@ N['Refraction'] = r"""
 
 ## Quick revision: relationships
 - **n = sin i/sin r = c/v = λ₀/λ = real/apparent = 1/sin C.**
-- **n₁ sin θ₁ = n₂ sin θ₂; ₁n₂ = n₂/n₁.**
+- **\(n_{1} \sin \theta_{1} = n_{2} \sin \theta_{2}\); \(_{1}n_{2} = n_{2}/n_{1}\).**
 - **Shift = t(1 − 1/n).**
 """
 
@@ -517,9 +517,9 @@ N['Glass prism and lenses'] = r"""
 - **At minimum deviation**, the ray passes **symmetrically** through the prism (parallel to the base for an isosceles prism): i₁ = i₂ and r₁ = r₂ = A/2.
 - **The minimum deviation formula: n = sin((A + D_m)/2) ÷ sin(A/2)**.
   - **Worked example:** a prism of refracting angle 60° has a minimum deviation of 40°: n = sin 50° ÷ sin 30° = 0.766 ÷ 0.5 = **1.53**.
-  - Another: A = 60°, n = 1.5: sin((60 + D)/2) = 1.5 × 0.5 = 0.75 → (60 + D)/2 = 48.6° → **D_m ≈ 37.2°**.
-- **General relations:** **r₁ + r₂ = A**; **D = i₁ + i₂ − A**.
-- **For a thin prism (small A): D = (n − 1)A**. E.g. A = 5°, n = 1.5 → D = **2.5°**.
+  - Another: \(A = 60^\circ , n = 1.5\): \(\sin ((60 + D)/2) = 1.5 \times 0.5 = 0.75\) → (60 + D)/2 = 48.6° → **D_m ≈ 37.2°**.
+- **General relations:** **\(r_{1} + r_{2} = A\)**; **\(D = i_{1} + i_{2} - A\)**.
+- **For a thin prism (small A): \(D = (n - 1)A\)**. E.g. A = 5°, n = 1.5 → D = **2.5°**.
 - A prism also **disperses white light** into a spectrum (see "Dispersion of light and colours"), and a **right-angled prism** totally internally reflects light (periscopes, binoculars).
 
 ## Types of lenses
@@ -527,7 +527,7 @@ N['Glass prism and lenses'] = r"""
 - **Converging (convex) lenses** are **thicker in the middle** than at the edges; they **converge (bring together)** parallel rays to a **real principal focus**. Types: **biconvex**, **plano-convex**, **converging meniscus (concavo-convex)**.
 - **Diverging (concave) lenses** are **thinner in the middle**; they **diverge (spread out)** parallel rays, which appear to come from a **virtual principal focus**. Types: **biconcave**, **plano-concave**, **diverging meniscus (convexo-concave)**.
 - **Terms:** **optical centre (O)**: the centre of the lens; a ray through it passes **undeviated**; **principal axis**: the line through O and the centres of curvature of the surfaces; **principal focus (F)**: the point on the axis to which rays parallel to it converge (convex) or from which they appear to diverge (concave) after refraction; a lens has **two** principal foci, one on each side; **focal length (f)** = OF; **focal plane**: the plane through F perpendicular to the axis.
-- **Power of a lens: P = 1/f** (f in metres); unit the **dioptre (D)**. Converging lenses have **positive** power; diverging lenses, **negative** power. E.g. f = 25 cm → P = 1/0.25 = **+4 D**; f = −50 cm → **−2 D**. A thicker (more curved) lens has a shorter focal length and greater power.
+- **Power of a lens: \(P = 1/f\)** (f in metres); unit the **dioptre (D)**. Converging lenses have **positive** power; diverging lenses, **negative** power. E.g. f = 25 cm → P = 1/0.25 = **+4 D**; f = −50 cm → **−2 D**. A thicker (more curved) lens has a shorter focal length and greater power.
 
 ## Images formed by a converging (convex) lens
 - **Ray-diagram rules:**
@@ -547,8 +547,8 @@ N['Glass prism and lenses'] = r"""
 - **A diverging (concave) lens** always forms a **virtual, upright, diminished** image, on the **same side as the object**, between F and O, for every object position.
 
 ## The lens formula and magnification
-- **Lens formula: 1/f = 1/u + 1/v** ("real is positive" convention: real objects and images positive, virtual negative; **f positive for a converging lens, negative for a diverging lens**).
-- **Linear magnification: m = v/u = image height ÷ object height**. Also **m = v/f − 1** (useful for graphs: m against v is a line of slope 1/f).
+- **Lens formula: \(1/f = 1/u + 1/v\)** ("real is positive" convention: real objects and images positive, virtual negative; **f positive for a converging lens, negative for a diverging lens**).
+- **Linear magnification: m = v/u = image height ÷ object height**. Also **\(m = v/f - 1\)** (useful for graphs: m against v is a line of slope 1/f).
 - **Worked examples:**
   - an object 30 cm from a converging lens of focal length 10 cm: 1/v = 1/10 − 1/30 = 2/30 → **v = 15 cm** (real, inverted); m = **0.5**;
   - an object 15 cm from a converging lens of focal length 10 cm: 1/v = 1/10 − 1/15 = 1/30 → **v = 30 cm**; m = **2** (projector);
@@ -556,8 +556,8 @@ N['Glass prism and lenses'] = r"""
   - an object 20 cm from a diverging lens of f = −20 cm: 1/v = −1/20 − 1/20 → **v = −10 cm** (virtual); m = 0.5;
   - a lens forms a real image 3 times the size of the object on a screen 40 cm from the object: u + v = 40 and v = 3u → u = 10 cm, v = 30 cm; 1/f = 1/10 + 1/30 → **f = 7.5 cm**;
   - **minimum distance between an object and its real image** for a converging lens = **4f** (object and image both at 2F).
-- **Newton's formula (with distances from the foci):** **xy = f²**, where x = distance of the object from the first focus and y = distance of the image from the second focus. E.g. f = 10 cm, object 5 cm beyond F (x = 5): y = 100 ÷ 5 = **20 cm** beyond the other focus (so v = 30 cm, which agrees with u = 15 cm above).
-- **Combination of thin lenses in contact:** **1/F = 1/f₁ + 1/f₂**; powers add: **P = P₁ + P₂**. E.g. +10 cm and −20 cm in contact: 1/F = 1/10 − 1/20 → **F = 20 cm** (converging); P = 10 − 5 = **+5 D**.
+- **Newton's formula (with distances from the foci):** **\(xy = f^{2}\)**, where x = distance of the object from the first focus and y = distance of the image from the second focus. E.g. f = 10 cm, object 5 cm beyond F (x = 5): y = 100 ÷ 5 = **20 cm** beyond the other focus (so v = 30 cm, which agrees with u = 15 cm above).
+- **Combination of thin lenses in contact:** **\(1/F = 1/f_{1} + 1/f_{2}\)**; powers add: **\(P = P_{1} + P_{2}\)**. E.g. +10 cm and −20 cm in contact: 1/F = 1/10 − 1/20 → **F = 20 cm** (converging); P = 10 − 5 = **+5 D**.
 - **Determining f of a converging lens:** (1) focus a **distant object** (a window or the sun) on a screen: the distance from the lens to the screen ≈ f; (2) **plane-mirror method**: place a plane mirror behind the lens and move an object pin until it coincides (no parallax) with its own image: the object is then at F; (3) measure several pairs of u and v and plot **1/v against 1/u** (both intercepts = 1/f), or **m against v** (slope 1/f).
 
 ## Common traps
@@ -567,7 +567,7 @@ N['Glass prism and lenses'] = r"""
 - **Ray through the optical centre goes straight through.**
 - **Object at 2F → image at 2F, same size; object inside F → virtual, upright, magnified (magnifying glass).**
 - **Concave lens: always virtual, upright, diminished.**
-- **1/f = 1/u + 1/v; m = v/u; virtual = negative; f negative for a diverging lens.**
+- **\(1/f = 1/u + 1/v\); \(m = v/u\); virtual = negative; f negative for a diverging lens.**
 - **Power P = 1/f (f in metres!), dioptres**; converging +, diverging −; powers add for lenses in contact.
 - **Camera: object beyond 2F; projector: object between F and 2F.**
 
@@ -582,14 +582,14 @@ N['Glass prism and lenses'] = r"""
 ## In one minute
 - **Prisms bend light towards their base; n = sin((A + D)/2)/sin(A/2).**
 - **Convex converges, concave spreads; power = 1/f in dioptres.**
-- **1/f = 1/u + 1/v; m = v/u.**
+- **\(1/f = 1/u + 1/v\); \(m = v/u\).**
 
 === Step: The prism ===
 ## Prisms 🧠 "Bends to the Base; Minimum when Symmetrical"
 - Light deviates **towards the base**; D falls to a **minimum**, then rises.
-- At minimum deviation, the ray is symmetrical: r = A/2.
-- **n = sin((A + D_m)/2) ÷ sin(A/2)**: A = 60°, D = 40° → **1.53**.
-- Thin prism: **D = (n − 1)A**.
+- At minimum deviation, the ray is symmetrical: \(r = A/2\).
+- **n = sin((A + D_m)/2) ÷ sin(A/2)**: \(A = 60^\circ , D = 40^\circ\) → **1.53**.
+- Thin prism: **\(D = (n - 1)A\)**.
 
 === Step: Kinds of lenses ===
 ## Lenses 🧠 "Convex = Cuddly fat middle, Converges"
@@ -607,11 +607,11 @@ N['Glass prism and lenses'] = r"""
 
 === Step: Lens calculations ===
 ## Lens formula 🧠 "One over f = one over u + one over v"
-- u = 30, f = 10 → **v = 15**, m = 0.5. u = 15 → **v = 30**, m = 2.
-- u = 5, f = 10 → **v = −10** (virtual), m = 2.
-- **Newton: xy = f²**; real image 3× on a screen 40 cm away → f = **7.5 cm**.
+- \(u = 30, f = 10\) → **v = 15**, m = 0.5. u = 15 → **v = 30**, m = 2.
+- \(u = 5, f = 10\) → **v = −10** (virtual), m = 2.
+- **Newton: \(xy = f^{2}\)**; real image 3× on a screen 40 cm away → f = **7.5 cm**.
 - Object–real-image distance is at least **4f**.
-- **Formula:** 1/f = 1/u + 1/v; m = v/u.
+- **Formula:** \(1/f = 1/u + 1/v\); \(m = v/u\).
 - ⚡ f = 15 cm, real image 3 × → u = **20 cm**. ⚡ f = 15 cm, upright image 3 × → u = **10 cm**.
 - ⚡ Camera f = 20 cm, object 1 m → film **25 cm** behind the lens.
 - **Watch out:** an upright image from a convex lens is virtual, so v is negative.
@@ -626,14 +626,14 @@ N['Glass prism and lenses'] = r"""
 - 🧠 **"Bends to the Base"** (prisms) and **"Violet Veers most."**
 - 🧠 **"60° prism: sin of half (60 + D) = n ÷ 2."**
 - 🧠 **"One over f = one over u + one over v; real is positive."**
-- 🧠 **"Real n×: u = f(n+1)/n. Virtual n×: u = f(n−1)/n."**
+- 🧠 **"Real n×: u = f(n+1)/n. Virtual n×: \(u = f(n-1)/n\)."**
 - 🧠 **Converging lens: "Camera beyond 2F, Copier at 2F, Projector between, Magnifier inside F."**
 - 🧠 **"Concave lens: always Virtual, Upright, Small."**
 - 🧠 **"Centre ray goes straight."**
 
 ## Quick revision: relationships
 - **Prism: n = sin((A + D)/2)/sin(A/2).**
-- **Lens: 1/f = 1/u + 1/v; m = v/u = hᵢ/hₒ; P = 1/f.**
+- **Lens: \(1/f = 1/u + 1/v\); m = v/u = hᵢ/hₒ; \(P = 1/f\).**
 """
 
 N['Optical instruments'] = r"""
@@ -672,8 +672,8 @@ N['Optical instruments'] = r"""
 ## The simple microscope (magnifying glass)
 - A **single converging lens of short focal length**; the object is placed **between the lens and its principal focus (u < f)**, giving a **virtual, upright, magnified** image, usually at the **near point (25 cm)** for maximum magnification.
 - **Angular magnification (magnifying power) M = angle subtended at the eye by the image ÷ angle subtended by the object at the near point (unaided)**:
-  - with the image at the near point (D = 25 cm): **M = 1 + D/f**;
-  - with the image at infinity (relaxed eye): **M = D/f**.
+  - with the image at the near point (D = 25 cm): **\(M = 1 + D/f\)**;
+  - with the image at infinity (relaxed eye): **\(M = D/f\)**.
   - Example: a lens of f = 5 cm: M = 1 + 25/5 = **6** (image at the near point), or 5 (at infinity).
 - **Uses:** reading small print, examining stamps, jewellery and watch parts, biology (specimens), fingerprints.
 
@@ -705,16 +705,16 @@ N['Optical instruments'] = r"""
 - **Short sight: can't see far; image in front of the retina; diverging (concave) lens.**
 - **Long sight: can't see near; image behind the retina; converging (convex) lens.**
 - **Presbyopia: age; bifocals; astigmatism: cylindrical lens.**
-- **Magnifying glass: object inside F; M = 1 + D/f.**
-- **Compound microscope: M = m₀ × mₑ. Telescope: M = f₀/fₑ; length f₀ + fₑ.**
+- **Magnifying glass: object inside F; \(M = 1 + D/f\).**
+- **Compound microscope: M = m₀ × mₑ. Telescope: \(M = f_{0}/f_{e}\); length f₀ + fₑ.**
 - **Telescope objective: long f; microscope objective: very short f.**
 - **Projector slides go in upside down.**
 
 ## Quick revision
 - The eye: structure, accommodation, near and far points; eye vs camera.
 - Defects: short sight, long sight, presbyopia, astigmatism; corrections and calculations.
-- Simple microscope: M = 1 + D/f.
-- Compound microscope: objective and eyepiece; M = m₀mₑ.
+- Simple microscope: \(M = 1 + D/f\).
+- Compound microscope: objective and eyepiece; \(M = m_{0}m_{e}\).
 - Telescopes: astronomical (M = f₀/fₑ, length f₀ + fₑ), terrestrial, Galilean, binoculars, reflecting.
 - Camera and projector.
 
@@ -739,9 +739,9 @@ N['Optical instruments'] = r"""
 
 === Step: Microscopes ===
 ## Microscopes 🧠 "Magnifier: 1 + 25/f; Compound: multiply the two"
-- **Simple microscope:** object **inside F** → virtual, upright, magnified; **M = 1 + D/f**: f = 5 cm → **6**.
+- **Simple microscope:** object **inside F** → virtual, upright, magnified; **\(M = 1 + D/f\)**: f = 5 cm → **6**.
 - **Compound:** short-f **objective** (real, magnified image) + **eyepiece** (magnifier).
-- **M = m₀ × mₑ**: 10 × 5 = **50**.
+- **\(M = m_{0} \times m_{e}\)**: 10 × 5 = **50**.
 - **Key points:** a magnifying glass holds the object inside its focal length and gives a virtual, upright, enlarged image; normal use puts it at 25 cm.
 - ⚡ f = 5 cm magnifier → M = 1 + 25/5 = **6**.
 - **Watch out:** a projector and a camera give **real** images; a magnifier gives a **virtual** one.
@@ -917,9 +917,9 @@ N['Electromagnetic spectrum'] = r"""
   2. they all travel at the **same speed in a vacuum: c = 3 × 10⁸ m/s**;
   3. they are **transverse** (can be **polarised**);
   4. they show **reflection, refraction, diffraction and interference**;
-  5. they **carry energy** and obey **c = fλ**;
+  5. they **carry energy** and obey **\(c = f\lambda\)**;
   6. they are **not deflected by electric or magnetic fields** (they carry no charge);
-  7. their energy is carried in packets (photons) of energy **E = hf** (h = Planck's constant = 6.63 × 10⁻³⁴ J s): **higher frequency → more energetic (and more penetrating, more dangerous)**.
+  7. their energy is carried in packets (photons) of energy **\(E = hf\)** (h = Planck's constant = 6.63 × 10⁻³⁴ J s): **higher frequency → more energetic (and more penetrating, more dangerous)**.
 
 ## The electromagnetic spectrum
 - The **electromagnetic spectrum** is the **family of e.m. waves arranged in order of wavelength (or frequency)**. From **longest wavelength (lowest frequency)** to **shortest wavelength (highest frequency)**:
@@ -964,7 +964,7 @@ N['Electromagnetic spectrum'] = r"""
 - **Visible light is a tiny part of the spectrum: violet 400 nm, red 700 nm** (infrared just beyond red; ultraviolet just beyond violet).
 
 ## Quick revision
-- Nature of e.m. waves; common properties; E = hf.
+- Nature of e.m. waves; common properties; \(E = hf\).
 - The spectrum in order; mnemonic.
 - Table: wavelengths, sources, detectors and uses of each radiation.
 - Patterns across the spectrum; c = fλ calculations.
@@ -982,7 +982,7 @@ N['Electromagnetic spectrum'] = r"""
 - **Electric + magnetic fields** at right angles; **transverse** (can be polarised).
 - All travel at **c = 3 × 10⁸ m/s** in a vacuum; need **no medium**.
 - Reflect, refract, diffract, interfere; **not bent by electric or magnetic fields**.
-- **E = hf**: higher frequency → more energy.
+- **\(E = hf\)**: higher frequency → more energy.
 
 === Step: The order of the spectrum ===
 ## Order 🧠 "Rich Men In Vegas Use X-ray Glasses"
@@ -1018,5 +1018,5 @@ N['Electromagnetic spectrum'] = r"""
 - 🧠 **"Sound is not EM."**
 
 ## Quick revision: relationships
-- **c = fλ (c = 3 × 10⁸ m/s); E = hf** (higher frequency, more energy).
+- **c = fλ (c = 3 × 10⁸ m/s); \(E = hf\)** (higher frequency, more energy).
 """

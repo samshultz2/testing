@@ -15,13 +15,13 @@ N['Elementary modern physics'] = r"""
 - **Bohr (1913): the Bohr model** (for hydrogen):
   1. electrons move round the nucleus only in certain **allowed (stationary) orbits** (energy levels) **without radiating energy**;
   2. in these orbits, the **angular momentum is quantised**: mvr = nh/2π (n = 1, 2, 3, …);
-  3. an electron **emits** a photon of radiation when it **jumps from a higher energy level (E₂) to a lower one (E₁)**, and **absorbs** one to jump up: **hf = E₂ − E₁**.
+  3. an electron **emits** a photon of radiation when it **jumps from a higher energy level (E₂) to a lower one (E₁)**, and **absorbs** one to jump up: **\(hf = E_{2} - E_{1}\)**.
   - This explains the **line spectra** of hydrogen. **Weakness:** it fails for atoms with many electrons and doesn't explain the relative intensities of lines (replaced by the **quantum mechanical / electron cloud model**, in which electrons are found in orbitals described by probabilities).
 
 ## Energy levels, excitation and spectra
 - The electrons in an atom occupy definite **energy levels**; the **lowest** is the **ground state** (n = 1); higher ones are **excited states**. The energies are negative (bound); **E = 0** at n = ∞ (the electron is free). For hydrogen: **Eₙ = −13.6/n² eV** (E₁ = −13.6 eV, E₂ = −3.4 eV, E₃ = −1.51 eV).
 - **Excitation:** raising an electron to a higher level (by heating, electrical discharge, collision, or absorbing a photon). **Ionisation:** removing the electron completely (to n = ∞); the **ionisation energy/potential** of hydrogen = **13.6 eV**.
-- **Emission:** an excited electron falls back to a lower level, emitting a photon: **hf = E₂ − E₁ → λ = hc ÷ (E₂ − E₁)**.
+- **Emission:** an excited electron falls back to a lower level, emitting a photon: **\(hf = E_{2} - E_{1}\) → \(\lambda = hc \div (E_{2} - E_{1})\)**.
   - **Worked example:** an electron in hydrogen falls from E = −3.4 eV to −13.6 eV: ΔE = 10.2 eV = 10.2 × 1.6 × 10⁻¹⁹ = 1.632 × 10⁻¹⁸ J; f = ΔE/h = 1.632 × 10⁻¹⁸ ÷ 6.63 × 10⁻³⁴ = **2.46 × 10¹⁵ Hz**; λ = c/f = **1.22 × 10⁻⁷ m** (ultraviolet: the Lyman series).
   - Example: a transition releasing 3.0 × 10⁻¹⁹ J: λ = 6.63 × 10⁻³⁴ × 3 × 10⁸ ÷ 3 × 10⁻¹⁹ = **6.63 × 10⁻⁷ m** (red light).
 - **Spectra:**
@@ -38,7 +38,7 @@ N['Elementary modern physics'] = r"""
   2. the **maximum kinetic energy** of the photoelectrons **increases with the frequency** of the light but is **independent of its intensity**;
   3. the **number of photoelectrons emitted per second (the photocurrent)** is **proportional to the intensity** of the light;
   4. emission is **instantaneous** (no time delay, even with weak light).
-- **Einstein's explanation (1905, using Planck's quantum theory):** light consists of packets (**quanta**) of energy called **photons**, each with energy **E = hf** (h = **Planck's constant = 6.63 × 10⁻³⁴ J s**). A photon gives **all its energy to one electron**; part is used to free the electron from the surface (the **work function W₀ = hf₀**) and the rest becomes the electron's kinetic energy:
+- **Einstein's explanation (1905, using Planck's quantum theory):** light consists of packets (**quanta**) of energy called **photons**, each with energy **\(E = hf\)** (h = **Planck's constant = 6.63 × 10⁻³⁴ J s**). A photon gives **all its energy to one electron**; part is used to free the electron from the surface (the **work function W₀ = hf₀**) and the rest becomes the electron's kinetic energy:
   - **Einstein's photoelectric equation: hf = W₀ + ½mv²max** → **½mv²max = hf − hf₀ = h(f − f₀)**.
   - Higher intensity → **more photons** → more electrons (not faster ones).
 - **Stopping potential (V_s):** the reverse p.d. needed to stop the fastest photoelectrons: **eV_s = ½mv²max**. A graph of KEmax (or V_s) against f is a **straight line** with **slope = h** (or h/e), an intercept on the f-axis = **f₀**, and an intercept on the KE-axis = **−W₀**.
@@ -47,12 +47,12 @@ N['Elementary modern physics'] = r"""
   - a metal has a work function of 2.0 eV (3.2 × 10⁻¹⁹ J); its **threshold frequency** f₀ = W₀/h = 3.2 × 10⁻¹⁹ ÷ 6.63 × 10⁻³⁴ = **4.8 × 10¹⁴ Hz**; **threshold wavelength** λ₀ = c/f₀ = **6.2 × 10⁻⁷ m**;
   - light of frequency 1.0 × 10¹⁵ Hz on that metal: KEmax = 6.63 × 10⁻³⁴ × 10¹⁵ − 3.2 × 10⁻¹⁹ = 6.63 × 10⁻¹⁹ − 3.2 × 10⁻¹⁹ = **3.43 × 10⁻¹⁹ J**; stopping potential = 3.43 × 10⁻¹⁹/1.6 × 10⁻¹⁹ ≈ **2.1 V**.
 - **Applications:** **photocells (photoemissive cells)** in **burglar alarms**, **automatic doors**, counting objects on conveyor belts, **sound tracks of films**, light meters in cameras, **solar cells** (photovoltaic), smoke detectors, street lights that switch on at dusk, television camera tubes, photomultipliers.
-- **Wave–particle duality:** light behaves as **waves** (interference, diffraction) and as **particles** (photoelectric effect). **De Broglie** (1924): particles (e.g. electrons) also have wave properties, with wavelength **λ = h ÷ p = h ÷ (mv)** (electron diffraction confirms it; used in **electron microscopes**). E.g. an electron (m = 9.1 × 10⁻³¹ kg) moving at 10⁶ m/s: λ = 6.63 × 10⁻³⁴ ÷ 9.1 × 10⁻²⁵ = **7.3 × 10⁻¹⁰ m**.
+- **Wave–particle duality:** light behaves as **waves** (interference, diffraction) and as **particles** (photoelectric effect). **De Broglie** (1924): particles (e.g. electrons) also have wave properties, with wavelength **\(\lambda = h \div p = h \div (mv)\)** (electron diffraction confirms it; used in **electron microscopes**). E.g. an electron (m = 9.1 × 10⁻³¹ kg) moving at 10⁶ m/s: λ = 6.63 × 10⁻³⁴ ÷ 9.1 × 10⁻²⁵ = **7.3 × 10⁻¹⁰ m**.
 
 ## Wave–particle duality and the uncertainty principle
 - **Light behaves as both a wave and a particle.** Interference and diffraction show it is a wave; the **photoelectric effect** shows it comes in particles (photons, E = hf).
-- **Matter behaves as both too (de Broglie):** a particle of momentum p has a wavelength **λ = h/p = h/mv**. **Electron diffraction** by a crystal proves electrons behave as waves.
-  - For a kinetic energy E: λ = h ÷ √(2mE). For an electron accelerated through V volts: E = eV.
+- **Matter behaves as both too (de Broglie):** a particle of momentum p has a wavelength **\(\lambda = h/p = h/mv\)**. **Electron diffraction** by a crystal proves electrons behave as waves.
+  - For a kinetic energy E: λ = h ÷ √(2mE). For an electron accelerated through V volts: \(E = eV\).
   - ⚡ An electron (9.1 × 10⁻³¹ kg) at 2.0 × 10⁶ m/s: λ = 6.6 × 10⁻³⁴ ÷ (9.1 × 10⁻³¹ × 2.0 × 10⁶) = **3.6 × 10⁻¹⁰ m**.
 - **Heisenberg's uncertainty principle:** the position and momentum of a particle cannot both be known exactly at the same time: **Δx × Δp ≥ h/4π**. The same holds for energy and time: ΔE × Δt ≥ h/4π. These pairs are called **complementary variables**.
   - ⚡ Δx = 2.0 × 10⁻¹⁰ m → Δp ≥ 6.63 × 10⁻³⁴ ÷ (4π × 2.0 × 10⁻¹⁰) = **2.6 × 10⁻²⁵ kg m/s**.
@@ -110,12 +110,12 @@ N['Elementary modern physics'] = r"""
 ## Isotopes, isotones and isobars
 - **Isotopes:** same proton number Z, different neutron number (e.g. ²³⁵U and ²³⁸U, ¹²C and ¹⁴C). Same chemistry, different mass.
 - **Isotones:** same neutron number. **Isobars:** same nucleon (mass) number A.
-- The nuclide ᴬ_Z X has Z protons, (A − Z) neutrons and, as a neutral atom, Z electrons. ⚡ 28 electrons and 30 neutrons → **⁵⁸₂₈X**.
+- The nuclide ᴬ_Z X has Z protons, (A − Z) neutrons and, as a neutral atom, Z electrons. ⚡ WAEC 2004: 28 electrons and 30 neutrons → **⁵⁸₂₈X**.
 
 ## Half-life and the decay law
-- Radioactive decay is **random**: the rate of decay (activity) is proportional to the number of undecayed nuclei N: **dN/dt = −λN**, where **λ = the decay constant** (the probability per second that a nucleus decays). This gives the **exponential decay law: N = N₀e^(−λt)**.
+- Radioactive decay is **random**: the rate of decay (activity) is proportional to the number of undecayed nuclei N: **dN/dt = −λN**, where **λ = the decay constant** (the probability per second that a nucleus decays). This gives the **exponential decay law: \(N = N_{0}e^(-\lambda t)\)**.
 - **Half-life (T½):** the **time taken for half the radioactive nuclei in a sample to decay** (or for the **activity to fall to half** its initial value). It is constant for a given isotope, from fractions of a second (polonium-214: 1.6 × 10⁻⁴ s) to billions of years (uranium-238: 4.5 × 10⁹ years; carbon-14: **5730 years**; radium-226: 1600 years; iodine-131: 8 days; cobalt-60: 5.3 years).
-- **Relation: T½ = ln 2 ÷ λ = 0.693 ÷ λ.**
+- **Relation: \(T\tfrac{1}{2} = \ln 2 \div \lambda = 0.693 \div \lambda\).**
 - **After n half-lives, the amount left = N₀ × (½)ⁿ**, where n = t ÷ T½.
 - **Worked examples:**
   - a radioactive substance has a half-life of 10 days. What fraction remains after 40 days? n = 4 → (½)⁴ = **1/16**; fraction decayed = **15/16**;
@@ -136,7 +136,7 @@ N['Elementary modern physics'] = r"""
 - **Safety precautions:** **handle sources with long tongs** (never with bare hands); **store them in thick lead containers**; **keep a safe distance**; minimise exposure time; wear **protective clothing** and **film badges** (to monitor doses); use **remote handling** and lead or concrete shielding; never eat, drink or smoke in radioactive areas; label with the radiation hazard symbol; dispose of radioactive waste safely (buried deep in sealed containers).
 
 ## Nuclear reactions: fission and fusion
-- **Mass defect and binding energy:** the mass of a nucleus is **less than the sum of the masses** of its separate protons and neutrons; the difference is the **mass defect (Δm)**. It is converted into the **binding energy** (the energy needed to split the nucleus into its nucleons) according to **Einstein's mass–energy equation: E = mc² (ΔE = Δm c²)**. **1 u (atomic mass unit) = 1.66 × 10⁻²⁷ kg ≡ 931 MeV.**
+- **Mass defect and binding energy:** the mass of a nucleus is **less than the sum of the masses** of its separate protons and neutrons; the difference is the **mass defect (Δm)**. It is converted into the **binding energy** (the energy needed to split the nucleus into its nucleons) according to **Einstein's mass–energy equation: \(E = mc^{2} (\Delta E = \Delta m c^{2})\)**. **1 u (atomic mass unit) = 1.66 × 10⁻²⁷ kg ≡ 931 MeV.**
   - Example: a mass defect of 0.03 u releases 0.03 × 931 = **27.9 MeV**; a loss of 1 g of mass releases 10⁻³ × (3 × 10⁸)² = **9 × 10¹³ J**.
 - **Nuclear fission:** the **splitting of a heavy nucleus** (e.g. **uranium-235**, plutonium-239) **into two lighter nuclei of roughly equal mass**, when struck by a **slow (thermal) neutron**, with the release of **2–3 neutrons** and a large amount of **energy** (about 200 MeV per fission): ²³⁵₉₂U + ¹₀n → ¹⁴¹₅₆Ba + ⁹²₃₆Kr + 3¹₀n + energy.
   - **Chain reaction:** the neutrons released cause further fissions, so the reaction becomes self-sustaining. **Controlled** in a **nuclear reactor** (power stations); **uncontrolled** in an **atomic bomb**. A minimum mass (**critical mass**) of fissile material is needed.
@@ -149,19 +149,19 @@ N['Elementary modern physics'] = r"""
 
 ## Common traps
 - **Rutherford: most alphas pass through (empty space), a few bounce back (small dense positive nucleus).**
-- **Bohr: hf = E₂ − E₁**; line spectra come from excited gases.
+- **Bohr: \(hf = E_{2} - E_{1}\)**; line spectra come from excited gases.
 - **Photoelectric effect: frequency (not intensity) must exceed f₀; KEmax = hf − W₀; intensity changes the number of electrons, not their energy.**
-- **E = hf = hc/λ; h = 6.63 × 10⁻³⁴ J s; 1 eV = 1.6 × 10⁻¹⁹ J.**
+- **\(E = hf = hc/\lambda\); h = 6.63 × 10⁻³⁴ J s; 1 eV = 1.6 × 10⁻¹⁹ J.**
 - **X-rays: hot filament + high voltage + tungsten target; filament current controls intensity, voltage controls penetration.**
 - **Alpha: helium nucleus, stopped by paper, most ionising. Beta: electron, stopped by aluminium. Gamma: e.m. wave, needs lead, not deflected.**
 - **Alpha decay: A − 4, Z − 2. Beta decay: A same, Z + 1. Gamma: no change.**
-- **Fraction left = (½)ⁿ, n = t/T½; T½ = 0.693/λ.**
+- **Fraction left = (½)ⁿ, n = t/T½; \(T\tfrac{1}{2} = 0.693/\lambda\).**
 - **Fission splits heavy nuclei (reactors, moderators slow neutrons, control rods absorb them); fusion joins light nuclei (sun).**
-- **E = mc²; 1 u = 931 MeV.**
+- **\(E = mc^{2}\); \(1 u = 931 MeV\).**
 
 ## Quick revision
 - Models of the atom: Dalton, Thomson, Rutherford (alpha scattering), Bohr, electron cloud.
-- Energy levels, excitation, ionisation; hf = E₂ − E₁; line, continuous and absorption spectra.
+- Energy levels, excitation, ionisation; \(hf = E_{2} - E_{1}\); line, continuous and absorption spectra.
 - Photoelectric effect: observations, Einstein's equation, work function, threshold, stopping potential, uses; wave–particle duality.
 - Thermionic emission; CRO; X-rays: production, control, properties, uses and safety.
 - Radioactivity: nucleus, isotopes, α, β, γ properties, detectors, background radiation.
@@ -178,13 +178,13 @@ N['Elementary modern physics'] = r"""
 === Step: Atoms and spectra ===
 ## Atomic models 🧠 "Dalton's ball, Thomson's pudding, Rutherford's nucleus, Bohr's orbits"
 - **Rutherford's gold foil:** most alphas pass (empty space), a few bounce back (tiny dense + nucleus).
-- **Bohr:** fixed energy levels; **hf = E₂ − E₁**.
+- **Bohr:** fixed energy levels; **\(hf = E_{2} - E_{1}\)**.
 - Hydrogen −3.4 → −13.6 eV: **10.2 eV**, λ = **1.22 × 10⁻⁷ m** (UV).
 - **Line spectra** from excited gases (fingerprints); continuous from hot solids; absorption = dark lines.
 
 === Step: Photoelectric effect and X-rays ===
 ## Photons 🧠 "Frequency frees, Intensity increases the number"
-- **hf = W₀ + ½mv²max**; **W₀ = hf₀**.
+- **hf = W₀ + ½mv²max**; **\(W_{0} = hf_{0}\)**.
 - W₀ = 2 eV → **f₀ = 4.8 × 10¹⁴ Hz**; with 10¹⁵ Hz light, KEmax = **3.43 × 10⁻¹⁹ J**.
 - Brighter light → **more** electrons, not faster ones. Uses: **photocells**, solar cells, burglar alarms.
 - **X-rays:** hot filament (intensity) + high voltage (penetration) + **tungsten target**; λ_min = hc/eV.
@@ -198,7 +198,7 @@ N['Elementary modern physics'] = r"""
 
 === Step: Half-life ===
 ## Half-life 🧠 "Halve, halve, halve: count the halvings"
-- **Remaining = N₀(½)ⁿ**, n = t/T½; **T½ = 0.693/λ**.
+- **Remaining = N₀(½)ⁿ**, n = t/T½; **\(T\tfrac{1}{2} = 0.693/\lambda\)**.
 - 10-day half-life, 40 days → **1/16** left.
 - 800 → 100 counts in 24 h → 3 half-lives → **T½ = 8 h**.
 - **Carbon dating:** 1/4 activity → 2 × 5730 = **11 460 years**.
@@ -211,7 +211,7 @@ N['Elementary modern physics'] = r"""
 ## Nuclear energy 🧠 "Fission = Fracture heavy; Fusion = Fuse light"
 - **Uses:** cobalt-60 radiotherapy, tracers (I-131, P-32), thickness gauges, smoke detectors, dating, sterilising.
 - **Safety:** tongs, **lead containers**, distance, film badges.
-- **E = mc²**, 1 u = **931 MeV**; mass defect → binding energy.
+- **\(E = mc^{2}\)**, 1 u = **931 MeV**; mass defect → binding energy.
 - **Reactor:** fuel rods, **moderator** (slows neutrons), **control rods** (boron/cadmium absorb neutrons), coolant. **Fusion** powers the sun.
 
 ## Quick summary
@@ -235,12 +235,12 @@ N['Elementary modern physics'] = r"""
 - 🧠 **Rutherford: "Most went through (empty space), a few bounced back (a tiny, dense, positive nucleus)."**
 
 ## Quick revision: relationships
-- **T½ = 0.693 ÷ λ**; left = N₀(½)ⁿ, n = t ÷ T½.
-- **E = hf = hc ÷ λ**; E (eV) ≈ 1240 ÷ λ (nm).
-- **KEmax = hf − W₀; W₀ = hf₀; eV₀ = KEmax.**
-- **ΔE = hf** between energy levels; hydrogen Eₙ = −13.6/n² eV.
-- **E = mc²**; 1 u = 931 MeV.
-- **λ = h/mv**; Δx Δp ≥ h/4π.
+- **\(T\tfrac{1}{2} = 0.693 \div \lambda\)**; left = N₀(½)ⁿ, n = t ÷ T½.
+- **\(E = hf = hc \div \lambda\)**; E (eV) ≈ 1240 ÷ λ (nm).
+- **KEmax = hf − W₀; \(W_{0} = hf_{0}\); eV₀ = KEmax.**
+- **\(\Delta E = hf\)** between energy levels; hydrogen Eₙ = −13.6/n² eV.
+- **\(E = mc^{2}\)**; \(1 u = 931 MeV\).
+- **\(\lambda = h/mv\)**; Δx Δp ≥ h/4π.
 """
 
 N['Introductory electronics'] = r"""
@@ -366,9 +366,9 @@ N['Fibre optics and lasers'] = r"""
 ## Total internal reflection: the basis of fibre optics
 - **Total internal reflection** happens when light travelling in an **optically denser medium** (e.g. glass) meets the boundary with a **less dense medium** (e.g. air or a cladding of lower refractive index) at an **angle of incidence greater than the critical angle (c)**: all the light is **reflected back** into the denser medium (no refraction).
 - **Conditions:** (1) light must travel **from a denser to a less dense medium**; (2) the **angle of incidence must exceed the critical angle**.
-- **Critical angle:** **sin c = 1/n** (from glass/fibre to air), or **sin c = n₂/n₁** (from a core of index n₁ to a cladding of index n₂ < n₁).
-  - Example: glass with n = 1.5: sin c = 1/1.5 = 0.667 → **c ≈ 41.8°**.
-  - Example: a fibre core of index 1.50 with cladding of index 1.45: sin c = 1.45/1.50 = 0.967 → **c ≈ 75.2°** (so rays must hit the boundary at more than 75° to stay in the core).
+- **Critical angle:** **\(\sin c = 1/n\)** (from glass/fibre to air), or **\(\sin c = n_{2}/n_{1}\)** (from a core of index n₁ to a cladding of index n₂ < n₁).
+  - Example: glass with n = 1.5: \(\sin c = 1/1.5 = 0.667\) → **c ≈ 41.8°**.
+  - Example: a fibre core of index 1.50 with cladding of index 1.45: \(\sin c = 1.45/1.50 = 0.967\) → **c ≈ 75.2°** (so rays must hit the boundary at more than 75° to stay in the core).
 
 ## Optical fibres
 - An **optical fibre** is a **very thin, flexible strand of high-quality (very pure) glass or plastic** (about the thickness of a hair) that carries light along its length (even round bends) by **repeated total internal reflection**.
@@ -435,7 +435,7 @@ N['Fibre optics and lasers'] = r"""
 
 === Step: Total internal reflection and fibres ===
 ## Fibres 🧠 "Core is Crowded (high n); Cladding is Calmer (low n)"
-- TIR when going **dense → less dense** with **i > c**; **sin c = 1/n**: glass 1.5 → **41.8°**.
+- TIR when going **dense → less dense** with **i > c**; **\(\sin c = 1/n\)**: glass 1.5 → **41.8°**.
 - Core 1.50, cladding 1.45 → **c ≈ 75.2°**.
 - Light zig-zags along the fibre by repeated TIR, even round bends.
 - Single-mode (thin core, long distance) and multimode; graded-index reduces pulse spreading.

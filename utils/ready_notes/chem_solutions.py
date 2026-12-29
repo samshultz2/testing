@@ -146,7 +146,7 @@ N['Air'] = r"""
   - it has **no fixed formula** and **no fixed boiling point** (liquid air boils over a range).
 
 ## Experiments on air
-- **Percentage of oxygen in air:** pass a known volume of air (e.g. 100 cm³) **repeatedly over heated copper** turnings in a tube between two syringes; copper combines with oxygen (2Cu + O₂ → 2CuO, the copper turns **black**); the volume falls by about **21 cm³** (21%). Alternatives: **burning phosphorus** in a bell jar over water (water rises about one-fifth), **alkaline pyrogallol** solution absorbs oxygen, **rusting iron filings** in a test tube inverted in water (water rises about one-fifth over a few days).
+- **Percentage of oxygen in air:** pass a known volume of air (e.g. 100 cm³) **repeatedly over heated copper** turnings in a tube between two syringes; copper combines with oxygen (\(\mathrm{2Cu + O_{2} \longrightarrow 2CuO}\), the copper turns **black**); the volume falls by about **21 cm³** (21%). Alternatives: **burning phosphorus** in a bell jar over water (water rises about one-fifth), **alkaline pyrogallol** solution absorbs oxygen, **rusting iron filings** in a test tube inverted in water (water rises about one-fifth over a few days).
 - **Carbon(IV) oxide in air:** air drawn through **lime water** turns it **milky**; **sodium hydroxide or potassium hydroxide solution** absorbs CO₂.
 - **Water vapour in air:** turns **anhydrous copper(II) tetraoxosulphate(VI)** from **white to blue**, or anhydrous **cobalt(II) chloride** from **blue to pink**; **deliquescent** substances (calcium chloride, NaOH pellets) absorb it. **Concentrated H₂SO₄** and anhydrous CaCl₂ dry air.
 - **Nitrogen:** the gas left after removing CO₂, water vapour and oxygen is mainly nitrogen (with about 1% noble gases), so "atmospheric nitrogen" is slightly denser than pure nitrogen made chemically (this led **Rayleigh and Ramsay** to discover argon in 1894).
@@ -241,7 +241,7 @@ N['Pollution'] = r"""
 - **Pollutants, sources and effects:**
   - **Carbon(II) oxide (CO):** from **incomplete combustion** of fuels in car engines, generators, charcoal stoves in closed rooms, bush burning. A colourless, odourless, **very poisonous** gas: it combines with **haemoglobin** to form stable **carboxyhaemoglobin**, so blood cannot carry oxygen → headache, dizziness, death (people die from running generators in closed rooms).
   - **Carbon(IV) oxide (CO₂):** from burning fossil fuels, wood, bush burning, respiration and deforestation; a **greenhouse gas** causing **global warming** (climate change, melting ice caps, rising sea levels, floods, droughts).
-  - **Sulphur(IV) oxide (SO₂):** from burning **coal and petroleum (containing sulphur)**, smelting sulphide ores, refineries. It irritates the respiratory system and causes **acid rain** (SO₂ + H₂O → H₂SO₃; further oxidised to H₂SO₄).
+  - **Sulphur(IV) oxide (SO₂):** from burning **coal and petroleum (containing sulphur)**, smelting sulphide ores, refineries. It irritates the respiratory system and causes **acid rain** (\(\mathrm{SO_{2} + H_{2}O \longrightarrow H_{2}SO_{3}}\); further oxidised to H₂SO₄).
   - **Oxides of nitrogen (NO, NO₂):** from **car exhausts**, power stations, lightning; cause **acid rain** (HNO₃), respiratory problems, and form **photochemical smog** with hydrocarbons in sunlight.
   - **Hydrogen sulphide (H₂S):** from decaying organic matter, sewage, volcanoes, refineries; poisonous, smells of **rotten eggs**, blackens lead paints.
   - **Hydrocarbons** (unburnt petrol vapour, methane from rubbish dumps and cattle): smog, greenhouse effect (methane is a strong greenhouse gas).
@@ -332,25 +332,25 @@ N['Pollution'] = r"""
 N['Acids, bases and salts'] = r"""
 ## Acids
 - **Arrhenius definition:** an **acid** is a substance which, in **aqueous solution**, produces **hydrogen ions (H⁺)** (strictly **hydroxonium ions, H₃O⁺**) as the only positive ions. Water is needed: dry HCl gas or HCl in methylbenzene does not show acidic properties.
-- **Brønsted–Lowry:** an acid is a **proton (H⁺) donor**; a base is a **proton acceptor**. In HCl + H₂O → H₃O⁺ + Cl⁻, HCl is the acid, water the base. **Conjugate pairs:** an acid and the base formed from it by losing a proton (HCl/Cl⁻; H₃O⁺/H₂O; NH₄⁺/NH₃).
+- **Brønsted–Lowry:** an acid is a **proton (H⁺) donor**; a base is a **proton acceptor**. In \(\mathrm{HCl + H_{2}O}\) \(\longrightarrow \mathrm{H_{3}O^{ + } + Cl^{-}}\), HCl is the acid, water the base. **Conjugate pairs:** an acid and the base formed from it by losing a proton (HCl/Cl⁻; H₃O⁺/H₂O; NH₄⁺/NH₃).
 - **Lewis:** an acid is an **electron-pair acceptor** (BF₃, H⁺, AlCl₃); a base is an electron-pair donor (NH₃, H₂O, OH⁻).
 - **Mineral (inorganic) acids:** hydrochloric (HCl), **tetraoxosulphate(VI) (H₂SO₄)**, **trioxonitrate(V) (HNO₃)**, tetraoxophosphate(V) (H₃PO₄), trioxocarbonate(IV) (H₂CO₃). **Organic acids:** ethanoic (vinegar), citric (lemons, oranges), lactic (sour milk), tartaric (grapes), ascorbic (vitamin C), methanoic (ant stings), oxalic, amino acids.
-- **Properties of acids:** **sour taste**; turn **blue litmus red**; pH below 7; **react with reactive metals** (Mg, Zn, Fe, Al, not Cu, Ag, Au) to give a **salt and hydrogen** (Zn + H₂SO₄ → ZnSO₄ + H₂); **react with trioxocarbonates(IV) and hydrogentrioxocarbonates(IV)** to give a **salt, water and CO₂** (effervescence) (CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂); **neutralise bases** to give a **salt and water only**; conduct electricity (electrolytes). (HNO₃ is an oxidising acid and does not usually give hydrogen with metals.)
+- **Properties of acids:** **sour taste**; turn **blue litmus red**; pH below 7; **react with reactive metals** (Mg, Zn, Fe, Al, not Cu, Ag, Au) to give a **salt and hydrogen** (\(\mathrm{Zn + H_{2}SO_{4} \longrightarrow ZnSO_{4} + H_{2}}\)); **react with trioxocarbonates(IV) and hydrogentrioxocarbonates(IV)** to give a **salt, water and CO₂** (effervescence) (\(\mathrm{CaCO_{3} + 2HCl}\) \(\longrightarrow \mathrm{CaCl_{2}} +\) \(\mathrm{H_{2}O} +\) \(\mathrm{CO_{2}}\)); **neutralise bases** to give a **salt and water only**; conduct electricity (electrolytes). (HNO₃ is an oxidising acid and does not usually give hydrogen with metals.)
 - **Basicity of an acid:** the **number of replaceable (ionisable) hydrogen ions per molecule** of the acid, not the total number of H atoms:
   - **monobasic (1):** **HCl** (hydrochloric), **HBr** (hydrobromic), **HI**, **HNO₃** (trioxonitrate(V)), **HNO₂** (dioxonitrate(III)), **HOCl** (oxochlorate(I), hypochlorous), **HClO₃**, **HCOOH** (methanoic), **CH₃COOH** (ethanoic: 4 H atoms but only the H of –COOH is replaceable);
   - **dibasic (2):** **H₂SO₄** (tetraoxosulphate(VI)), **H₂SO₃** (trioxosulphate(IV)), **H₂CO₃** (trioxocarbonate(IV)), **H₂S**, **(COOH)₂ / H₂C₂O₄** (**ethanedioic acid**, oxalic acid: two –COOH groups);
   - **tribasic (3):** **H₃PO₄** (tetraoxophosphate(V)), citric acid.
   - So, among hydrobromic, dioxonitrate(III), oxochlorate(I), methanoic and ethanedioic acids, the one that is **not monobasic is ethanedioic acid**.
 - **Strong acids** **ionise (dissociate) completely** in water (HCl, H₂SO₄, HNO₃); **weak acids** ionise **partially** (ethanoic acid, carbonic acid, citric acid, H₂S). **Concentrated** and **dilute** refer to the amount of acid per volume, not strength.
-- **Electrical conductivity of equimolar solutions** depends on **how many ions** are present: a **strong** electrolyte (fully ionised) conducts better than a weak one, and one that gives **more ions per formula** conducts better still. H₂SO₄ → 2H⁺ + SO₄²⁻ (**3 ions**, and H⁺ moves fastest), NaOH → Na⁺ + OH⁻ (2 ions), while weak CH₃COOH and H₂CO₃ give very few ions. So, of equimolar **NaOH, H₂SO₄, CH₃COOH and H₂CO₃**, **H₂SO₄ has the highest conductivity** and the weak acids the lowest.
+- **Electrical conductivity of equimolar solutions** depends on **how many ions** are present: a **strong** electrolyte (fully ionised) conducts better than a weak one, and one that gives **more ions per formula** conducts better still. \(\mathrm{H_{2}SO_{4} \longrightarrow 2H^{ + }}\) + SO₄²⁻ (**3 ions**, and H⁺ moves fastest), \(\mathrm{NaOH \longrightarrow Na^{ + } + OH^{-}}\) (2 ions), while weak CH₃COOH and H₂CO₃ give very few ions. So, of equimolar **NaOH, H₂SO₄, CH₃COOH and H₂CO₃**, **H₂SO₄ has the highest conductivity** and the weak acids the lowest.
 - **Uses:** H₂SO₄ in car batteries, fertilisers, detergents, drying agent; HCl in cleaning metals (pickling) and the stomach; HNO₃ in fertilisers and explosives; ethanoic acid (vinegar) as food preservative; citric acid in drinks.
 
 ## Bases and alkalis
 - A **base** is a substance that **reacts with an acid to form a salt and water only** (metal oxides and hydroxides: CaO, CuO, MgO, NaOH, Cu(OH)₂). Arrhenius: a base gives **hydroxide ions (OH⁻)** in water.
 - An **alkali** is a **base that is soluble in water** (NaOH, KOH, Ca(OH)₂ (slightly), aqueous ammonia NH₄OH). All alkalis are bases, but not all bases are alkalis (CuO, Fe(OH)₃, ZnO are insoluble bases).
-- **Properties of alkalis:** **bitter taste**, **soapy/slippery feel**, turn **red litmus blue**, pH above 7; neutralise acids; **react with ammonium salts on warming to liberate ammonia** (NH₄Cl + NaOH → NaCl + H₂O + NH₃); precipitate insoluble metal hydroxides from salt solutions (used in qualitative analysis).
+- **Properties of alkalis:** **bitter taste**, **soapy/slippery feel**, turn **red litmus blue**, pH above 7; neutralise acids; **react with ammonium salts on warming to liberate ammonia** (\(\mathrm{NH_{4}Cl + NaOH}\) \(\longrightarrow \mathrm{NaCl + H_{2}O + NH_{3}}\)); precipitate insoluble metal hydroxides from salt solutions (used in qualitative analysis).
 - **Strong alkalis** ionise completely (NaOH, KOH); **weak alkalis** ionise partially (aqueous ammonia).
-- **Amphoteric oxides and hydroxides** react with **both acids and alkalis**: **ZnO, Al₂O₃, PbO, SnO** and their hydroxides (Zn(OH)₂, Al(OH)₃, Pb(OH)₂). E.g. ZnO + 2HCl → ZnCl₂ + H₂O; ZnO + 2NaOH → Na₂ZnO₂ + H₂O (sodium zincate).
+- **Amphoteric oxides and hydroxides** react with **both acids and alkalis**: **ZnO, Al₂O₃, PbO, SnO** and their hydroxides (Zn(OH)₂, Al(OH)₃, Pb(OH)₂). E.g. \(\mathrm{ZnO + 2HCl \longrightarrow ZnCl_{2} + H_{2}O}\); \(\mathrm{ZnO + 2NaOH}\) \(\longrightarrow \mathrm{Na_{2}ZnO_{2} + H_{2}O}\) (sodium zincate).
 - **Uses:** NaOH in soap making and paper; Ca(OH)₂ (slaked lime) to reduce soil acidity and in mortar; Mg(OH)₂ (milk of magnesia) as antacid; aqueous ammonia in cleaning and fertilisers.
 
 ## Indicators
@@ -370,12 +370,12 @@ N['Acids, bases and salts'] = r"""
   - weak acid + weak base: no suitable indicator.
 
 ## pH and pOH
-- **pH** measures acidity: **pH = −log₁₀[H⁺]**; **pOH = −log₁₀[OH⁻]**; at 25 °C, **[H⁺][OH⁻] = Kw = 1 × 10⁻¹⁴ mol²/dm⁶**, so **pH + pOH = 14**.
+- **pH** measures acidity: **pH = −log₁₀[H⁺]**; **pOH = −log₁₀[OH⁻]**; at 25 °C, **[H⁺][OH⁻] = Kw = 1 × 10⁻¹⁴ mol²/dm⁶**, so **\(pH + pOH = 14\)**.
 - **pH < 7 acidic** (lower = more acidic), **pH = 7 neutral** (pure water), **pH > 7 alkaline**. Each unit of pH = a **tenfold** change in [H⁺].
 - **Examples:**
-  - 0.01 mol/dm³ HCl: [H⁺] = 10⁻² → **pH = 2**.
-  - 0.001 mol/dm³ NaOH: [OH⁻] = 10⁻³ → pOH = 3 → **pH = 11**.
-  - 0.05 mol/dm³ H₂SO₄ (dibasic): [H⁺] = 0.1 → **pH = 1**.
+  - 0.01 mol/dm³ HCl: [H⁺] = 10⁻² → **\(pH = 2\)**.
+  - 0.001 mol/dm³ NaOH: \([OH^{-}] = 10^{-3}\) → \(pOH = 3\) → **\(pH = 11\)**.
+  - 0.05 mol/dm³ H₂SO₄ (dibasic): [H⁺] = 0.1 → **\(pH = 1\)**.
   - A solution of pH 3 has [H⁺] = 10⁻³ mol/dm³; pH 3 is 100 times more acidic than pH 5.
 - Approximate pH values: stomach acid 1–2, lemon juice 2–3, vinegar 3, rain water ~5.6, pure water 7, blood 7.4, sea water 8, baking soda solution 8–9, soap 9–10, ammonia solution 11, NaOH solution 13–14.
 - **Buffer solutions:** solutions that **resist changes in pH** when small amounts of acid or alkali are added (or on dilution). Made from a **weak acid and its salt** (ethanoic acid + sodium ethanoate: acidic buffer) or a **weak base and its salt** (ammonia + ammonium chloride: basic buffer). **Blood** is buffered (H₂CO₃/HCO₃⁻) at pH about 7.4. Uses: biological systems, calibrating pH meters, fermentation, medicines, dyeing.
@@ -400,8 +400,8 @@ N['Acids, bases and salts'] = r"""
   - all **trioxocarbonates(IV)** are **insoluble except Na₂CO₃, K₂CO₃ and (NH₄)₂CO₃**;
   - most hydroxides are insoluble except those of Na, K, NH₄ (and Ca, Ba slightly).
 - **Methods of preparing salts:**
-  - **soluble salts:** acid + metal (Zn + H₂SO₄); acid + insoluble base or carbonate (excess solid added, then filtered: CuO + H₂SO₄ → CuSO₄ + H₂O); **acid + alkali by titration** (for Na, K and NH₄ salts: NaOH + HCl); then evaporate and crystallise;
-  - **insoluble salts:** **double decomposition (precipitation)**: mix solutions of two soluble salts (AgNO₃ + NaCl → AgCl↓ + NaNO₃; Pb(NO₃)₂ + 2KI → PbI₂↓ (yellow) + 2KNO₃; BaCl₂ + Na₂SO₄ → BaSO₄↓ + 2NaCl), then filter, wash and dry;
+  - **soluble salts:** acid + metal (Zn + H₂SO₄); acid + insoluble base or carbonate (excess solid added, then filtered: \(\mathrm{CuO + H_{2}SO_{4} \longrightarrow CuSO_{4} + H_{2}O}\)); **acid + alkali by titration** (for Na, K and NH₄ salts: NaOH + HCl); then evaporate and crystallise;
+  - **insoluble salts:** **double decomposition (precipitation)**: mix solutions of two soluble salts (\(\mathrm{AgNO_{3} + NaCl}\) \(\longrightarrow \mathrm{AgCl\downarrow + NaNO_{3}}\); \(\mathrm{Pb(NO_{3})_{2} + 2KI \longrightarrow PbI_{2}\downarrow}\) (yellow) + 2KNO₃; \(\mathrm{BaCl_{2} + Na_{2}SO_{4}}\) \(\longrightarrow \mathrm{BaSO_{4}\downarrow + 2NaCl}\)), then filter, wash and dry;
   - **direct combination (synthesis)** of elements: iron + chlorine → FeCl₃; iron + sulphur → FeS (used for salts that hydrolyse in water, like anhydrous FeCl₃ and AlCl₃).
 - **Water of crystallisation:** water chemically combined in a definite proportion in crystals (CuSO₄·5H₂O blue, Na₂CO₃·10H₂O washing soda, FeSO₄·7H₂O green, MgSO₄·7H₂O Epsom salt, CaSO₄·2H₂O gypsum). Heating drives it off: blue CuSO₄·5H₂O → white anhydrous CuSO₄.
   - **Efflorescence:** a hydrated salt **loses** water of crystallisation to the atmosphere (washing soda Na₂CO₃·10H₂O turns to powder).
@@ -411,17 +411,17 @@ N['Acids, bases and salts'] = r"""
 ## Acid–base titrations
 - **Titration** (volumetric analysis): finding the concentration of a solution by reacting it with a **standard solution** (one of known concentration) using an indicator to show the **end point**. Apparatus: **burette** (acid), **pipette** (25.0 cm³ of base into a conical flask), indicator, white tile.
 - **Key formula: (CₐVₐ) ÷ (C_(b)V_(b)) = nₐ ÷ n_b**, where C = concentration (mol/dm³), V = volume, and nₐ, n_b are the mole ratio from the balanced equation.
-- **Example 1:** 25.0 cm³ of NaOH needed 20.0 cm³ of 0.10 mol/dm³ HCl. NaOH + HCl → NaCl + H₂O (1 : 1). C_b = (0.10 × 20.0) ÷ 25.0 = **0.080 mol/dm³** (= 0.080 × 40 = 3.2 g/dm³).
-- **Example 2:** 25.0 cm³ of 0.05 mol/dm³ Na₂CO₃ needed 25.0 cm³ of HCl. Na₂CO₃ + 2HCl → 2NaCl + H₂O + CO₂. Cₐ × 25 ÷ (0.05 × 25) = 2 → **Cₐ = 0.10 mol/dm³**.
-- **Example 3:** 20.0 cm³ of 0.1 mol/dm³ H₂SO₄ neutralises 25.0 cm³ of KOH. H₂SO₄ + 2KOH → K₂SO₄ + 2H₂O. 0.1 × 20 ÷ (C_b × 25) = 1/2 → **C_b = 0.16 mol/dm³**.
+- **Example 1:** 25.0 cm³ of NaOH needed 20.0 cm³ of 0.10 mol/dm³ HCl. \(\mathrm{NaOH + HCl \longrightarrow NaCl + H_{2}O}\) (1 : 1). C_b = (0.10 × 20.0) ÷ 25.0 = **0.080 mol/dm³** (= 0.080 × 40 = 3.2 g/dm³).
+- **Example 2:** 25.0 cm³ of 0.05 mol/dm³ Na₂CO₃ needed 25.0 cm³ of HCl. \(\mathrm{Na_{2}CO_{3} + 2HCl}\) \(\longrightarrow \mathrm{2NaCl} +\) \(\mathrm{H_{2}O} +\) \(\mathrm{CO_{2}}\). Cₐ × 25 ÷ (0.05 × 25) = 2 → **Cₐ = 0.10 mol/dm³**.
+- **Example 3:** 20.0 cm³ of 0.1 mol/dm³ H₂SO₄ neutralises 25.0 cm³ of KOH. \(\mathrm{H_{2}SO_{4} + 2KOH}\) \(\longrightarrow \mathrm{K_{2}SO_{4} + 2H_{2}O}\). 0.1 × 20 ÷ (C_b × 25) = 1/2 → **C_b = 0.16 mol/dm³**.
 - **Water of crystallisation from titration:** if Na₂CO₃·xH₂O has a mass concentration of 14.3 g/dm³ and molar concentration of 0.05 mol/dm³, M = 14.3 ÷ 0.05 = 286 = 106 + 18x → **x = 10**.
 - Average titre uses concordant readings (within 0.10 cm³). Rinse the burette with the acid and the pipette with the base; rinse the conical flask with distilled water only.
 
 ## Hydrolysis of salts
 - **Salt hydrolysis:** the reaction of the ions of a salt **with water**, making the solution acidic or alkaline.
   - **Salt of a strong acid + strong base** (NaCl, KNO₃, Na₂SO₄): **no hydrolysis**, solution **neutral (pH 7)**.
-  - **Salt of a strong acid + weak base** (NH₄Cl, (NH₄)₂SO₄, CuSO₄, FeCl₃, AlCl₃, ZnCl₂): solution is **acidic (pH < 7)** (e.g. NH₄⁺ + H₂O ⇌ NH₃ + H₃O⁺; Fe³⁺ and Al³⁺ hydrated ions release H⁺).
-  - **Salt of a weak acid + strong base** (Na₂CO₃, NaHCO₃, CH₃COONa, K₂CO₃, Na₂S): solution is **alkaline (pH > 7)** (CO₃²⁻ + H₂O ⇌ HCO₃⁻ + OH⁻).
+  - **Salt of a strong acid + weak base** (NH₄Cl, (NH₄)₂SO₄, CuSO₄, FeCl₃, AlCl₃, ZnCl₂): solution is **acidic (pH < 7)** (e.g. \(\mathrm{NH_{4}^{ + } + H_{2}O}\) \(\rightleftharpoons \mathrm{NH_{3} + H_{3}O^{ + }}\); Fe³⁺ and Al³⁺ hydrated ions release H⁺).
+  - **Salt of a weak acid + strong base** (Na₂CO₃, NaHCO₃, CH₃COONa, K₂CO₃, Na₂S): solution is **alkaline (pH > 7)** (CO₃²⁻ + \(\mathrm{H_{2}O \rightleftharpoons HCO_{3}^{-} + OH^{-}}\)).
   - **Salt of a weak acid + weak base** (CH₃COONH₄): roughly neutral, depending on relative strengths.
 - This is why **washing soda solution is alkaline** and **ammonium sulphate fertiliser makes soil acidic** over time.
 
@@ -430,7 +430,7 @@ N['Acids, bases and salts'] = r"""
 - **Basicity = replaceable H per molecule** (CH₃COOH is monobasic; H₃PO₄ tribasic).
 - **Strong/weak = degree of ionisation**; concentrated/dilute = amount per volume.
 - **Methyl orange: red in acid, yellow in alkali; phenolphthalein: colourless in acid, pink in alkali.** Strong acid–weak base → methyl orange; weak acid–strong base → phenolphthalein.
-- **pH = −log[H⁺]; pH + pOH = 14.** 0.01 M HCl → pH 2; 0.001 M NaOH → pH 11.
+- **pH = −log[H⁺]; \(pH + pOH = 14\).** 0.01 M HCl → pH 2; 0.001 M NaOH → pH 11.
 - **CₐVₐ/C_(b)V_(b) = nₐ/n_b.**
 - **Insoluble salts by precipitation** (AgCl, BaSO₄, PbI₂, PbSO₄, CaCO₃).
 - **NH₄Cl solution is acidic; Na₂CO₃ solution is alkaline; NaCl neutral.**
@@ -441,7 +441,7 @@ N['Acids, bases and salts'] = r"""
 - Acids (Arrhenius, Brønsted–Lowry, Lewis), properties, basicity, strong vs weak.
 - Bases and alkalis; amphoteric oxides.
 - Indicators and choosing them.
-- pH = −log[H⁺]; pH + pOH = 14; buffers.
+- pH = −log[H⁺]; \(pH + pOH = 14\); buffers.
 - Conductance: strong electrolytes conduct well.
 - Salts: normal, acid, basic, double, complex; solubility rules; preparation; water of crystallisation; deliquescence, efflorescence, hygroscopy.
 - Titration: CₐVₐ/C_(b)V_(b) = nₐ/n_b.
@@ -465,7 +465,7 @@ N['Acids, bases and salts'] = r"""
 ## Indicators and pH 🧠 "Methyl orange: Red-Yellow; Phenolphthalein: Colourless-Pink"
 - **Litmus:** red in acid, blue in alkali. **Methyl orange:** red in acid, yellow in alkali. **Phenolphthalein:** colourless in acid, pink in alkali.
 - Strong acid + weak base → **methyl orange**; weak acid + strong base → **phenolphthalein**.
-- **pH = −log[H⁺]; pH + pOH = 14.** 0.01 M HCl → **pH 2**; 0.001 M NaOH → **pH 11**.
+- **pH = −log[H⁺]; \(pH + pOH = 14\).** 0.01 M HCl → **pH 2**; 0.001 M NaOH → **pH 11**.
 - **Buffer** (weak acid + its salt) resists pH change; blood is buffered at 7.4.
 
 === Step: Salts ===
@@ -505,5 +505,5 @@ N['Acids, bases and salts'] = r"""
 - 🧠 **"HF is the weak one."**
 
 ## Quick revision: relationships
-- **C_A V_A / C_B V_B = n_A/n_B; pH = −log[H⁺]; pH + pOH = 14.**
+- **C_A V_A / C_B V_B = n_A/n_B; pH = −log[H⁺]; \(pH + pOH = 14\).**
 """

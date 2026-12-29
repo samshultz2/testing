@@ -8,7 +8,7 @@ N['Electrostatics'] = r"""
 - **Electrostatics** is the study of **electric charges at rest** (static electricity).
 - All matter is made of atoms containing **positively charged protons** (in the nucleus), **negatively charged electrons** (around the nucleus) and uncharged **neutrons**. A normal atom is **neutral** (equal numbers of protons and electrons).
 - A body becomes **charged** by **gaining or losing electrons** (protons don't move): **losing electrons → positively charged**; **gaining electrons → negatively charged**. Charge is **conserved** (never created or destroyed, only transferred).
-- **The unit of charge is the coulomb (C)**. The charge of one electron e = **−1.6 × 10⁻¹⁹ C** (the smallest charge, the **elementary charge**); charge is quantised: Q = ne.
+- **The unit of charge is the coulomb (C)**. The charge of one electron e = **−1.6 × 10⁻¹⁹ C** (the smallest charge, the **elementary charge**); charge is quantised: \(Q = ne\).
   - Example: a body with a charge of −3.2 × 10⁻¹⁸ C has gained 3.2 × 10⁻¹⁸ ÷ 1.6 × 10⁻¹⁹ = **20 electrons**.
 - **Law of electrostatics (fundamental law of charges):** **like charges repel; unlike charges attract**. A charged body also **attracts light uncharged objects** (bits of paper, dust) by induction. **Repulsion is the sure test** for the sign of a charge (attraction could be to an uncharged body).
 - **Conductors** (metals, graphite, the human body, the earth, salt water) allow charges to flow through them (they have free electrons); **insulators** (glass, plastic, rubber, polythene, ebonite, silk, dry wood, wool, amber) don't, so charges stay where they are put.
@@ -45,28 +45,28 @@ N['Electrostatics'] = r"""
 
 ## Coulomb's inverse square law
 - **Coulomb's law:** **the force between two point charges is directly proportional to the product of the charges and inversely proportional to the square of the distance between them**:
-  - **F = kQ₁Q₂ ÷ r² = Q₁Q₂ ÷ (4πε₀r²)**;
+  - **\(F = kQ_{1}Q_{2} \div r^{2} = Q_{1}Q_{2} \div (4\pi \varepsilon_{0}r^{2})\)**;
   - **k = 1/(4πε₀) = 9 × 10⁹ N m² C⁻²**; **ε₀ = permittivity of free space = 8.85 × 10⁻¹² F/m** (C² N⁻¹ m⁻²).
   - The force is **repulsive for like charges, attractive for unlike charges**, and acts along the line joining them.
 - **Worked examples:**
   - two charges of +2 μC and +3 μC are 0.3 m apart: F = 9 × 10⁹ × 2 × 10⁻⁶ × 3 × 10⁻⁶ ÷ 0.09 = **0.6 N** (repulsive);
   - **inverse square:** doubling the distance makes the force **one quarter**; halving it makes it four times; doubling both charges makes it four times.
-- **In a medium** of relative permittivity εᵣ, the force is reduced: F = Q₁Q₂ ÷ (4πε₀εᵣr²).
+- **In a medium** of relative permittivity εᵣ, the force is reduced: \(F = Q_{1}Q_{2} \div (4\pi \varepsilon_{0}\varepsilon_{r}r^{2})\).
 
 ## Electric field and field intensity
 - An **electric field** is the **region around a charge in which another charge experiences a force**.
 - **Electric field lines (lines of force)** show the direction of the force on a **positive test charge**: they go **outward from positive charges** and **inward to negative charges**; they never cross; they are closer where the field is stronger; between two parallel oppositely charged plates, the field is **uniform** (parallel, equally spaced lines).
-- **Electric field intensity (strength) E** at a point = the **force per unit positive charge** placed there: **E = F ÷ q**; unit **N/C** (equivalent to **V/m**). It is a **vector**.
-  - For a point charge Q: **E = kQ ÷ r² = Q ÷ (4πε₀r²)**.
+- **Electric field intensity (strength) E** at a point = the **force per unit positive charge** placed there: **\(E = F \div q\)**; unit **N/C** (equivalent to **V/m**). It is a **vector**.
+  - For a point charge Q: **\(E = kQ \div r^{2} = Q \div (4\pi \varepsilon_{0}r^{2})\)**.
   - Example: the field 0.2 m from a charge of 4 × 10⁻⁸ C: E = 9 × 10⁹ × 4 × 10⁻⁸ ÷ 0.04 = **9000 N/C**; the force on an electron there: F = eE = 1.6 × 10⁻¹⁹ × 9000 = **1.44 × 10⁻¹⁵ N**.
-- **Uniform field between parallel plates:** **E = V ÷ d** (V = p.d., d = separation). E.g. 200 V across plates 4 mm apart: E = 200 ÷ 0.004 = **5 × 10⁴ V/m**.
+- **Uniform field between parallel plates:** **\(E = V \div d\)** (V = p.d., d = separation). E.g. 200 V across plates 4 mm apart: E = 200 ÷ 0.004 = **5 × 10⁴ V/m**.
 
 ## Electric potential and potential difference
-- **Electric potential (V)** at a point = the **work done in bringing a unit positive charge from infinity to that point**; unit the **volt (V)** = J/C. For a point charge: **V = kQ ÷ r = Q ÷ (4πε₀r)** (a scalar; positive near positive charges).
-- **Potential difference (p.d.)** between two points = the **work done in moving a unit positive charge from one point to the other**: **V = W ÷ Q** → **W = QV**. **1 volt** = 1 joule per coulomb. The **earth is taken as zero potential**.
+- **Electric potential (V)** at a point = the **work done in bringing a unit positive charge from infinity to that point**; unit the **volt (V)** = J/C. For a point charge: **\(V = kQ \div r = Q \div (4\pi \varepsilon_{0}r)\)** (a scalar; positive near positive charges).
+- **Potential difference (p.d.)** between two points = the **work done in moving a unit positive charge from one point to the other**: **\(V = W \div Q\)** → **\(W = QV\)**. **1 volt** = 1 joule per coulomb. The **earth is taken as zero potential**.
   - Example: moving a charge of 5 μC through a p.d. of 200 V needs W = 5 × 10⁻⁶ × 200 = **1 × 10⁻³ J**.
   - **Electron-volt (eV):** the energy gained by an electron accelerated through 1 V = **1.6 × 10⁻¹⁹ J**.
-  - An electron accelerated through a p.d. V gains KE = eV: ½mv² = eV.
+  - An electron accelerated through a p.d. V gains KE = eV: \(\tfrac{1}{2}mv^{2} = eV\).
 - **Relation between field and potential:** **E = −dV/dr** (the field is the potential gradient); in a uniform field, E = V/d.
 - **Equipotential surfaces** are surfaces on which all points have the same potential; they are perpendicular to the field lines; **no work is done moving a charge along an equipotential**. A conductor's surface is an equipotential.
 
@@ -86,7 +86,7 @@ N['Electrostatics'] = r"""
 - **Electroscope: only an increase in divergence proves the same charge.**
 - **Charge gathers at sharp points** (action of points; lightning conductors).
 - **F = kQ₁Q₂/r²**, k = 9 × 10⁹; inverse square law.
-- **E = F/q = kQ/r² (N/C); uniform field E = V/d (V/m); V = kQ/r; W = QV.**
+- **\(E = F/q = kQ/r^{2} (N/C)\); uniform field E = V/d (V/m); \(V = kQ/r\); \(W = QV\).**
 - **Lightning conductor: sharp spikes + thick copper strip + buried plate.**
 
 ## Quick revision
@@ -95,13 +95,13 @@ N['Electrostatics'] = r"""
 - The gold-leaf electroscope and its uses.
 - Charge distribution; action of points.
 - Coulomb's law; electric field lines; field intensity E = F/q = kQ/r², E = V/d.
-- Potential V = kQ/r; p.d. V = W/Q; the electron-volt; equipotentials.
+- Potential V = kQ/r; \(\text{p.d.} V = W/Q\); the electron-volt; equipotentials.
 - Discharge, lightning and the lightning conductor; dangers and uses of static electricity.
 
 === Easy ways to remember ===
 ## In one minute
 - **Charge = extra or missing electrons. Like repel, unlike attract.**
-- **F = kQ₁Q₂/r²; E = F/q; V = W/Q.**
+- **F = kQ₁Q₂/r²; \(E = F/q\); \(V = W/Q\).**
 - **Charge crowds at sharp points** → lightning conductors.
 
 === Step: Charges and charging ===
@@ -129,7 +129,7 @@ N['Electrostatics'] = r"""
 ## Coulomb 🧠 "Charges multiply, distance squared divides (like gravity)"
 - **F = kQ₁Q₂/r²**, **k = 9 × 10⁹ N m² C⁻²**: 2 μC and 3 μC at 0.3 m → **0.6 N**.
 - Double r → **F/4**.
-- **E = F/q = kQ/r²** (N/C); uniform plates **E = V/d**: 200 V across 4 mm → **5 × 10⁴ V/m**.
+- **\(E = F/q = kQ/r^{2}\)** (N/C); uniform plates **\(E = V/d\)**: 200 V across 4 mm → **5 × 10⁴ V/m**.
 - Field lines run **from + to −**.
 - **Formula:** F = kq₁q₂/r², E = F/q, E = V/d for parallel plates.
 - ⚡ 1.0 µC and 1.0 µC, 0.2 m apart → **0.225 N**; double the gap → **0.056 N** (a quarter).
@@ -138,11 +138,11 @@ N['Electrostatics'] = r"""
 
 === Step: Potential and lightning ===
 ## Potential 🧠 "Volt = Joule per coulomb"
-- **V = W/Q → W = QV**: 5 μC through 200 V → **1 mJ**; **1 eV = 1.6 × 10⁻¹⁹ J**.
-- Point charge: **V = kQ/r**; equipotentials ⟂ field lines.
+- **\(V = W/Q\) → \(W = QV\)**: 5 μC through 200 V → **1 mJ**; **1 eV = 1.6 × 10⁻¹⁹ J**.
+- Point charge: **\(V = kQ/r\)**; equipotentials ⟂ field lines.
 - **Lightning:** charged cloud → huge spark; air expands → **thunder**.
 - **Lightning conductor:** spikes on top, thick copper strip, plate in moist earth; earthing fuel tankers.
-- **Formula:** V = W/q; an electron through V gains eV joules; V = kQ/r.
+- **Formula:** \(V = W/q\); an electron through V gains eV joules; \(V = kQ/r\).
 - ⚡ 0.08 J to move 100 µC → **800 V**. ⚡ Through 40 kV → **6.4 × 10⁻¹⁵ J**. ⚡ 4.8 × 10⁻¹⁷ J gained → **300 V**.
 - **Watch out:** 1 eV = 1.6 × 10⁻¹⁹ J; potential is a scalar, so add potentials with their signs.
 
@@ -165,8 +165,8 @@ N['Electrostatics'] = r"""
 
 ## Quick revision: relationships
 - **F = kq₁q₂/r², k = 9 × 10⁹ N m² C⁻².**
-- **E = F/q = kQ/r² = V/d.**
-- **V = W/q = kQ/r; KE gained = qV.**
+- **\(E = F/q = kQ/r^{2} = V/d\).**
+- **\(V = W/q = kQ/r\); KE gained = qV.**
 - **n = Q/e, e = 1.6 × 10⁻¹⁹ C.**
 """
 
@@ -177,15 +177,15 @@ N['Capacitors'] = r"""
 - **A capacitor blocks steady d.c.** (no current flows once it is charged) but **allows a.c. to pass** (it charges and discharges continuously).
 
 ## Capacitance
-- **Capacitance (C)** = the **ratio of the charge on either plate to the p.d. between the plates**: **C = Q ÷ V**; unit the **farad (F)** = 1 C/V. The farad is very large; practical units: **microfarad (μF) = 10⁻⁶ F**, **nanofarad (nF) = 10⁻⁹ F**, **picofarad (pF) = 10⁻¹² F**.
+- **Capacitance (C)** = the **ratio of the charge on either plate to the p.d. between the plates**: **\(C = Q \div V\)**; unit the **farad (F)** = 1 C/V. The farad is very large; practical units: **microfarad (μF) = 10⁻⁶ F**, **nanofarad (nF) = 10⁻⁹ F**, **picofarad (pF) = 10⁻¹² F**.
   - Example: a 20 μF capacitor connected to a 12 V supply stores Q = CV = 20 × 10⁻⁶ × 12 = **2.4 × 10⁻⁴ C**.
   - Example: a capacitor stores 6 × 10⁻⁴ C at 300 V: C = **2 μF**.
 
 ## Parallel-plate capacitor: factors affecting capacitance
-- **C = εA ÷ d = ε₀εᵣA ÷ d**, where A = the **area of overlap** of the plates, d = the **separation**, ε₀ = 8.85 × 10⁻¹² F/m (permittivity of free space) and εᵣ = **relative permittivity (dielectric constant)** of the material between the plates.
+- **\(C = \varepsilon A \div d = \varepsilon_{0}\varepsilon_{r}A \div d\)**, where A = the **area of overlap** of the plates, d = the **separation**, ε₀ = 8.85 × 10⁻¹² F/m (permittivity of free space) and εᵣ = **relative permittivity (dielectric constant)** of the material between the plates.
 - **The capacitance increases when:**
-  1. the **area of overlap (A)** of the plates **increases** (C ∝ A);
-  2. the **distance (d)** between the plates **decreases** (C ∝ 1/d);
+  1. the **area of overlap (A)** of the plates **increases** (\(C \propto A\));
+  2. the **distance (d)** between the plates **decreases** (\(C \propto 1/d\));
   3. a **dielectric of higher permittivity** is placed between the plates (C ∝ εᵣ): e.g. inserting glass or mica instead of air increases C several times (εᵣ: air ≈ 1, paper ≈ 3.5, glass ≈ 5–10, mica ≈ 6, water ≈ 80).
 - **Worked example:** two plates of area 0.02 m² are 1 mm apart in air: C = 8.85 × 10⁻¹² × 0.02 ÷ 0.001 = **1.77 × 10⁻¹⁰ F (177 pF)**; with a dielectric of εᵣ = 5: **885 pF**; doubling the separation halves C.
 - **Experiment:** a charged parallel-plate capacitor connected to an electroscope (charge Q constant): moving the plates **apart** makes the electroscope leaf **diverge more** (the p.d. V = Q/C increases because C decreases); inserting a dielectric makes the leaf **collapse a little** (C increases, V decreases).
@@ -208,8 +208,8 @@ N['Capacitors'] = r"""
   - **power-factor correction** in a.c. power systems; touch screens and sensors.
 
 ## Capacitors in series and in parallel
-- **In parallel:** the **p.d. is the same** across each capacitor, and the charges add: **C = C₁ + C₂ + C₃** (the total capacitance is **larger** than any single one). E.g. 2 μF and 4 μF in parallel → **6 μF**.
-- **In series:** each capacitor carries the **same charge Q**, and the p.d.s add: **1/C = 1/C₁ + 1/C₂ + 1/C₃** (the total is **smaller** than the smallest one). For two: **C = C₁C₂ ÷ (C₁ + C₂)**. E.g. 2 μF and 4 μF in series → 8/6 = **1.33 μF**; two equal capacitors C in series → C/2.
+- **In parallel:** the **p.d. is the same** across each capacitor, and the charges add: **\(C = C_{1} + C_{2} + C_{3}\)** (the total capacitance is **larger** than any single one). E.g. 2 μF and 4 μF in parallel → **6 μF**.
+- **In series:** each capacitor carries the **same charge Q**, and the p.d.s add: **\(1/C = 1/C_{1} + 1/C_{2} + 1/C_{3}\)** (the total is **smaller** than the smallest one). For two: **\(C = C_{1}C_{2} \div (C_{1} + C_{2})\)**. E.g. 2 μF and 4 μF in series → 8/6 = **1.33 μF**; two equal capacitors C in series → C/2.
 - **Note:** this is the **opposite** of resistors (capacitors in parallel add; resistors in series add).
 - **Worked example:** 3 μF and 6 μF in series across 12 V: C = 18/9 = **2 μF**; Q = 2 × 10⁻⁶ × 12 = **24 μC** (same on each); V across 3 μF = 24/3 = **8 V**; across 6 μF = **4 V** (the smaller capacitor takes the larger p.d.).
 - **Mixed:** e.g. 2 μF in series with a parallel pair of 3 μF and 3 μF (= 6 μF): C = 2 × 6 ÷ 8 = **1.5 μF**.
@@ -226,8 +226,8 @@ N['Capacitors'] = r"""
 - **Doubling the p.d.** stores **four times** the energy (W ∝ V²).
 
 ## Common traps
-- **C = Q/V**; unit farad; **1 μF = 10⁻⁶ F**, 1 pF = 10⁻¹² F.
-- **C = ε₀εᵣA/d**: bigger area, smaller gap or a better dielectric → bigger C.
+- **\(C = Q/V\)**; unit farad; **\(1 \mu F = 10^{-6} F\)**, 1 pF = 10⁻¹² F.
+- **\(C = \varepsilon_{0}\varepsilon_{r}A/d\)**: bigger area, smaller gap or a better dielectric → bigger C.
 - **Capacitors block d.c. and pass a.c.**
 - **Parallel: C = C₁ + C₂ (adds). Series: 1/C = 1/C₁ + 1/C₂ (smaller)** — the opposite of resistors.
 - **In series: the same Q on each; the smaller capacitor has the larger p.d.**
@@ -244,14 +244,14 @@ N['Capacitors'] = r"""
 
 === Easy ways to remember ===
 ## In one minute
-- **Capacitor = two plates + an insulator; stores charge: Q = CV.**
+- **Capacitor = two plates + an insulator; stores charge: \(Q = CV\).**
 - **Bigger plates, closer together, better dielectric → bigger C.**
 - **Energy = ½CV². Parallel adds, series shrinks (opposite of resistors).**
 
 === Step: Capacitance ===
 ## Q = CV 🧠 "Charge = Capacity × Voltage"
 - Two plates and a **dielectric**; charges to the supply voltage; **blocks d.c., passes a.c.**
-- **C = Q/V** (farads; μF, nF, pF).
+- **\(C = Q/V\)** (farads; μF, nF, pF).
 - 20 μF at 12 V → **2.4 × 10⁻⁴ C**.
 - Discharge through a resistor or a wire.
 - **Formula:** C = Q/V (farad; 1 µF = 10⁻⁶ F).
@@ -260,15 +260,15 @@ N['Capacitors'] = r"""
 
 === Step: The parallel-plate capacitor ===
 ## Factors 🧠 "Area Up, Distance Down, Dielectric in → C Up"
-- **C = ε₀εᵣA/d.**
+- **\(C = \varepsilon_{0}\varepsilon_{r}A/d\).**
 - 0.02 m², 1 mm, air → **177 pF**; εᵣ = 5 → 885 pF.
 - Plates pulled apart → C falls → V rises (electroscope leaf rises).
 - Types: paper, mica, ceramic, **electrolytic (polarised)**, **variable (radio tuning)**.
 
 === Step: Series and parallel ===
 ## Combinations 🧠 "Capacitors are Contrary: Parallel Plus, Series Shrinks"
-- **Parallel:** C = C₁ + C₂: 2 + 4 → **6 μF**.
-- **Series:** 1/C = 1/C₁ + 1/C₂: 2 and 4 → **1.33 μF**; equal pair → C/2.
+- **Parallel:** \(C = C_{1} + C_{2}\): 2 + 4 → **6 μF**.
+- **Series:** \(1/C = 1/C_{1} + 1/C_{2}\): 2 and 4 → **1.33 μF**; equal pair → C/2.
 - Series 3 μF + 6 μF on 12 V → 2 μF, **24 μC each**, **8 V and 4 V**.
 - Uses: tuning, **smoothing**, coupling, **flash guns**, timing.
 
@@ -278,7 +278,7 @@ N['Capacitors'] = r"""
 - 10 μF at 100 V → **0.05 J**; 2000 μF at 300 V → **90 J** (camera flash).
 - Double V → **4×** the energy.
 - Half the battery's energy is lost as heat while charging.
-- **Formula:** W = ½CV².
+- **Formula:** \(W = \tfrac{1}{2}CV^{2}\).
 - ⚡ 8 µF at 100 V → **0.04 J**. ⚡ 0.2 J at 110 V → **≈ 33 µF**.
 - **Watch out:** doubling V makes the energy **four** times as big.
 
@@ -289,7 +289,7 @@ N['Capacitors'] = r"""
 - Series and parallel combinations; energy stored.
 
 ## Quick revision: memory hooks
-- 🧠 **"Q = CV: Charge = Capacity × Volts."**
+- 🧠 **"\(Q = CV\): Charge = Capacity × Volts."**
 - 🧠 **"Capacitors are rebels":** they add in parallel and use reciprocals in series (the opposite of resistors).
 - 🧠 **"Series shares the charge, parallel shares the voltage."**
 - 🧠 **"Area Up, Distance Down, Dielectric in → C goes up."**
@@ -297,7 +297,7 @@ N['Capacitors'] = r"""
 - 🧠 **"Small capacitor, big p.d."** in series.
 
 ## Quick revision: relationships
-- **Q = CV; C = εA/d; ε = ε_r ε₀ (ε₀ = 8.85 × 10⁻¹² F/m).**
+- **\(Q = CV\); \(C = \varepsilon A/d\); ε = ε_r ε₀ (ε₀ = 8.85 × 10⁻¹² F/m).**
 - **Parallel C = ΣC; series 1/C = Σ1/C.**
 - **W = ½CV² = ½QV = Q²/2C.**
 """
@@ -350,14 +350,14 @@ N['Electric cells'] = r"""
 - **Dry cells:** store in a **cool, dry** place; remove them from devices not in use (to prevent leakage); don't mix old and new cells; don't recharge primary cells; dispose of them properly.
 
 ## Arrangement of cells and efficiency
-- **E.m.f. and internal resistance:** each cell has an e.m.f. E and an internal resistance r. With an external resistance R: **I = E ÷ (R + r)**.
-- **Cells in series** (positive of one to negative of the next): the **e.m.f.s add** and the **internal resistances add**: n identical cells → **E_total = nE**, **r_total = nr**; **I = nE ÷ (R + nr)**. Used when a **large voltage** is needed (e.g. a torch with two cells: 3 V). If one cell is reversed, its e.m.f. subtracts.
-- **Cells in parallel** (all positives together, all negatives together): the **e.m.f. is the same as that of one cell** (identical cells), and the **internal resistance is reduced**: **r_total = r/n**; **I = E ÷ (R + r/n)**. The cells **last longer** (each supplies a smaller share of the current); used when a **large current** with low internal resistance is needed for a long time.
+- **E.m.f. and internal resistance:** each cell has an e.m.f. E and an internal resistance r. With an external resistance R: **\(I = E \div (R + r)\)**.
+- **Cells in series** (positive of one to negative of the next): the **e.m.f.s add** and the **internal resistances add**: n identical cells → **E_total = nE**, **r_total = nr**; **\(I = nE \div (R + nr)\)**. Used when a **large voltage** is needed (e.g. a torch with two cells: 3 V). If one cell is reversed, its e.m.f. subtracts.
+- **Cells in parallel** (all positives together, all negatives together): the **e.m.f. is the same as that of one cell** (identical cells), and the **internal resistance is reduced**: **r_total = r/n**; **\(I = E \div (R + r/n)\)**. The cells **last longer** (each supplies a smaller share of the current); used when a **large current** with low internal resistance is needed for a long time.
 - **Worked examples:**
   - **three cells in series**, each 1.5 V with r = 0.5 Ω, connected to a 4.5 Ω resistor: E = 4.5 V; r = 1.5 Ω; I = 4.5 ÷ 6 = **0.75 A**;
   - the **same three cells in parallel** with the 4.5 Ω resistor: E = 1.5 V; r = 0.5/3 = 0.167 Ω; I = 1.5 ÷ 4.667 = **0.32 A**;
   - **mixed grouping:** 6 cells in 2 parallel rows of 3 in series: E = 3 × 1.5 = 4.5 V; r = (3 × 0.5)/2 = 0.75 Ω.
-- **Efficiency of a cell** = useful power in the external circuit ÷ total power produced = **I²R ÷ I²(R + r) = R ÷ (R + r) = V/E**. The efficiency is high when **R is much larger than r**. The **maximum power** is delivered to the external resistor when **R = r** (but the efficiency is then only **50%**).
+- **Efficiency of a cell** = useful power in the external circuit ÷ total power produced = **\(I^{2}R \div I^{2}(R + r) = R \div (R + r) = V/E\)**. The efficiency is high when **R is much larger than r**. The **maximum power** is delivered to the external resistor when **\(R = r\)** (but the efficiency is then only **50%**).
   - Example: E = 2 V, r = 0.5 Ω, R = 4.5 Ω: I = 0.4 A; efficiency = 4.5/5 = **90%**.
 
 ## Common traps
@@ -377,7 +377,7 @@ N['Electric cells'] = r"""
 - Lead–acid accumulator: plates, electrolyte, discharge, charging, capacity in Ah.
 - NiFe, lithium-ion and mercury cells.
 - Maintenance of accumulators and dry cells.
-- Series and parallel arrangements; I = E/(R + r); efficiency; maximum power.
+- Series and parallel arrangements; \(I = E/(R + r)\); efficiency; maximum power.
 
 === Easy ways to remember ===
 ## In one minute
@@ -408,9 +408,9 @@ N['Electric cells'] = r"""
 
 === Step: Arranging cells ===
 ## Series and parallel cells 🧠 "Series: more Push; Parallel: more Stamina"
-- **I = E/(R + r).**
-- **Series:** E = nE, r = nr: three 1.5 V (0.5 Ω) cells on 4.5 Ω → **0.75 A**.
-- **Parallel:** E = E, r = r/n → same three → **0.32 A**, but they last longer.
+- **\(I = E/(R + r)\).**
+- **Series:** \(E = nE\), \(r = nr\): three 1.5 V (0.5 Ω) cells on 4.5 Ω → **0.75 A**.
+- **Parallel:** \(E = E\), \(r = r/n\) → same three → **0.32 A**, but they last longer.
 - **Efficiency = R/(R + r)**; **maximum power when R = r** (only 50% efficient).
 
 ## Quick summary
@@ -428,20 +428,20 @@ N['Electric cells'] = r"""
 - 🧠 **"Size doesn't set the e.m.f.; materials do."**
 
 ## Quick revision: relationships
-- **E = I(R + r); V = E − Ir; parallel identical cells: r/n; capacity = I × t (Ah).**
+- **\(E = I(R + r)\); \(V = E - Ir\); parallel identical cells: r/n; capacity = I × t (Ah).**
 """
 
 N['Current electricity'] = r"""
 ## Current, e.m.f. and potential difference
-- **Electric current (I)** is the **rate of flow of electric charge**: **I = Q ÷ t**; unit the **ampere (A)** (an SI base unit). **1 A = 1 C/s**. In metals, the current is a flow of **free electrons**; the **conventional current** flows from **positive to negative** (the electrons actually flow from negative to positive).
+- **Electric current (I)** is the **rate of flow of electric charge**: **\(I = Q \div t\)**; unit the **ampere (A)** (an SI base unit). **1 A = 1 C/s**. In metals, the current is a flow of **free electrons**; the **conventional current** flows from **positive to negative** (the electrons actually flow from negative to positive).
   - Example: a current of 2 A for 5 minutes carries Q = 2 × 300 = **600 C** (= 600 ÷ 1.6 × 10⁻¹⁹ ≈ 3.75 × 10²¹ electrons).
   - **Ammeters** measure current and are connected **in series** (they have a very **low** resistance).
 - **Electromotive force (e.m.f., E)** of a source (cell, generator) = the **energy converted (from chemical, mechanical, etc.) into electrical energy per unit charge** passing through it; it is the **p.d. across the terminals when no current is drawn** (open circuit). Unit: **volt (V)**.
-- **Potential difference (p.d., V)** between two points = the **electrical energy converted into other forms (work done) per unit charge** moving between them: **V = W ÷ Q**; unit **volt** (J/C). **Voltmeters** are connected **in parallel** (across the component) and have a very **high** resistance.
+- **Potential difference (p.d., V)** between two points = the **electrical energy converted into other forms (work done) per unit charge** moving between them: **\(V = W \div Q\)**; unit **volt** (J/C). **Voltmeters** are connected **in parallel** (across the component) and have a very **high** resistance.
 
 ## Internal resistance and lost volts
 - Every source has an **internal resistance (r)**: the resistance of the materials inside it (the electrolyte, the windings). When a current flows, some energy is used up inside the source.
-- **E = I(R + r) = V + Ir**, where V = IR is the **terminal p.d.** (the p.d. across the external resistance R), and **Ir is the "lost volts"** (the p.d. used to drive the current through the internal resistance).
+- **\(E = I(R + r) = V + Ir\)**, where V = IR is the **terminal p.d.** (the p.d. across the external resistance R), and **Ir is the "lost volts"** (the p.d. used to drive the current through the internal resistance).
   - **Terminal p.d. V = E − Ir**: it is **less than the e.m.f.** when a current flows, and equals E on open circuit (I = 0).
 - **Worked examples:**
   - a cell of e.m.f. 1.5 V and internal resistance 0.5 Ω is connected to a 2.5 Ω resistor: I = 1.5 ÷ 3 = **0.5 A**; terminal p.d. = 0.5 × 2.5 = **1.25 V**; lost volts = 0.5 × 0.5 = **0.25 V**;
@@ -449,34 +449,34 @@ N['Current electricity'] = r"""
   - **short circuit** (R = 0): I = E/r (maximum current).
 
 ## Ohm's law
-- **Ohm's law:** **the current flowing through a metallic conductor is directly proportional to the potential difference across its ends, provided the temperature and other physical conditions remain constant**: **V ∝ I → V = IR**.
+- **Ohm's law:** **the current flowing through a metallic conductor is directly proportional to the potential difference across its ends, provided the temperature and other physical conditions remain constant**: **\(V \propto I\) → \(V = IR\)**.
 - **Resistance (R)** = **V ÷ I**; unit the **ohm (Ω)**: 1 Ω = 1 V/A. It is the opposition of a conductor to the flow of current.
 - **Ohmic conductors** (metals at constant temperature, carbon resistors) give a **straight-line I–V graph through the origin** (slope of V against I = R).
 - **Non-ohmic conductors** do not obey Ohm's law: a **filament lamp** (its resistance **increases as it gets hotter**: the I–V graph curves, bending towards the V-axis), a **semiconductor diode** (conducts in one direction only), a **thermistor** (resistance **decreases** as the temperature rises), electrolytes, gas discharge tubes.
 - **Worked examples:** a 12 V battery drives 3 A through a heater: R = **4 Ω**; a 5 Ω resistor carries 0.4 A: V = **2 V**.
 
 ## Resistivity and conductivity
-- **The resistance of a wire is:** **directly proportional to its length (l)**, **inversely proportional to its cross-sectional area (A)**, and depends on the **material** and the **temperature**: **R = ρl ÷ A**.
-- **Resistivity (ρ)** = the resistance of a sample of the material of **unit length and unit cross-sectional area**: **ρ = RA ÷ l**; unit **ohm metre (Ω m)**. Copper ≈ 1.7 × 10⁻⁸ Ω m (very low: used for connecting wires); nichrome ≈ 1.1 × 10⁻⁶ Ω m (high: used for heating elements); constantan and manganin (resistance wires, whose resistance barely changes with temperature).
+- **The resistance of a wire is:** **directly proportional to its length (l)**, **inversely proportional to its cross-sectional area (A)**, and depends on the **material** and the **temperature**: **\(R = \rho l \div A\)**.
+- **Resistivity (ρ)** = the resistance of a sample of the material of **unit length and unit cross-sectional area**: **\(\rho = RA \div l\)**; unit **ohm metre (Ω m)**. Copper ≈ 1.7 × 10⁻⁸ Ω m (very low: used for connecting wires); nichrome ≈ 1.1 × 10⁻⁶ Ω m (high: used for heating elements); constantan and manganin (resistance wires, whose resistance barely changes with temperature).
 - **Conductivity (σ) = 1 ÷ ρ**; unit **Ω⁻¹ m⁻¹ (S/m, siemens per metre)**.
 - **Worked examples:**
   - a nichrome wire 2 m long with a cross-sectional area of 1 × 10⁻⁷ m² (ρ = 1.1 × 10⁻⁶ Ω m): R = 1.1 × 10⁻⁶ × 2 ÷ 10⁻⁷ = **22 Ω**;
   - a wire is **stretched to twice its length** (same volume, so the area is halved): R becomes **4 times** as large;
-  - a wire of diameter 0.5 mm (radius 2.5 × 10⁻⁴ m) and length 1.5 m has R = 3 Ω: A = π(2.5 × 10⁻⁴)² = 1.96 × 10⁻⁷ m²; ρ = 3 × 1.96 × 10⁻⁷ ÷ 1.5 = **3.9 × 10⁻⁷ Ω m**.
+  - a wire of diameter 0.5 mm (radius 2.5 × 10⁻⁴ m) and length 1.5 m has R = 3 Ω: \(A = \pi (2.5 \times 10^{-4})^{2} = 1.96 \times 10^{-7} m^{2}\); ρ = 3 × 1.96 × 10⁻⁷ ÷ 1.5 = **3.9 × 10⁻⁷ Ω m**.
   - Doubling the diameter → A × 4 → R ÷ 4.
 - **Temperature:** the resistance of **metals increases** with temperature; that of **semiconductors (thermistors) and electrolytes decreases**. **Superconductors** have zero resistance below a very low critical temperature.
 
 ## Measurement of resistance
 - **Ammeter–voltmeter method:** connect the resistor in series with an ammeter and a rheostat; put a voltmeter across it; vary the current and plot V against I: **slope = R**.
-- **The Wheatstone bridge:** four resistors P, Q, R, S in a diamond with a galvanometer between the two middle junctions and a cell across the other two; the bridge is **balanced** (zero galvanometer deflection) when **P/Q = R/S**.
-- **The metre bridge** (slide-wire Wheatstone bridge): a uniform **resistance wire 1 m long** stretched along a metre rule; a **known resistance R** and the **unknown X** are placed in the two gaps; a **jockey** connected through a galvanometer is slid along the wire to the **balance point** (no deflection) at a distance l from one end: **X/R = l/(100 − l)** (since the resistance of each part of the wire is proportional to its length).
+- **The Wheatstone bridge:** four resistors P, Q, R, S in a diamond with a galvanometer between the two middle junctions and a cell across the other two; the bridge is **balanced** (zero galvanometer deflection) when **\(P/Q = R/S\)**.
+- **The metre bridge** (slide-wire Wheatstone bridge): a uniform **resistance wire 1 m long** stretched along a metre rule; a **known resistance R** and the **unknown X** are placed in the two gaps; a **jockey** connected through a galvanometer is slid along the wire to the **balance point** (no deflection) at a distance l from one end: **\(X/R = l/(100 - l)\)** (since the resistance of each part of the wire is proportional to its length).
   - Example: R = 4 Ω in the left gap, X in the right; balance at 40 cm from the left end: 4/X = 40/60 → **X = 6 Ω**.
   - To reduce errors: the balance point should be near the **middle** of the wire; interchange R and X and average; avoid sliding the jockey (it scrapes the wire); clean the contacts.
 
 ## Resistors in series and parallel
-- **In series:** the **same current** flows through each; the p.d.s add; **R = R₁ + R₂ + R₃** (the total is larger than any one).
+- **In series:** the **same current** flows through each; the p.d.s add; **\(R = R_{1} + R_{2} + R_{3}\)** (the total is larger than any one).
   - E.g. 2 Ω, 3 Ω and 5 Ω in series → **10 Ω**; across 20 V: I = 2 A; p.d.s = 4 V, 6 V, 10 V (the **potential divider**: V₁ = V × R₁/(R₁ + R₂)).
-- **In parallel:** the **same p.d.** is across each; the currents add; **1/R = 1/R₁ + 1/R₂ + 1/R₃** (the total is **less than the smallest** one). For two: **R = R₁R₂ ÷ (R₁ + R₂)** ("product over sum"); n equal resistors r in parallel → r/n.
+- **In parallel:** the **same p.d.** is across each; the currents add; **\(1/R = 1/R_{1} + 1/R_{2} + 1/R_{3}\)** (the total is **less than the smallest** one). For two: **\(R = R_{1}R_{2} \div (R_{1} + R_{2})\)** ("product over sum"); n equal resistors r in parallel → r/n.
   - E.g. 3 Ω and 6 Ω in parallel → 18/9 = **2 Ω**; across 12 V: currents 4 A and 2 A (total **6 A**); the **smaller resistor takes the larger current** (current divider: I₁ = I × R₂/(R₁ + R₂)).
 - **Combination example:** a 4 Ω resistor in series with a parallel pair of 6 Ω and 3 Ω (= 2 Ω), connected to a 12 V battery of internal resistance 0 Ω: R_total = **6 Ω**; I = **2 A**; p.d. across the parallel pair = 2 × 2 = 4 V; current in the 6 Ω = **0.67 A**, in the 3 Ω = **1.33 A**.
 - With internal resistance: I = E ÷ (R_external + r).
@@ -484,9 +484,9 @@ N['Current electricity'] = r"""
 
 ## The potentiometer
 - A **potentiometer** is a long **uniform resistance wire** (e.g. 1 m or several metres) with a steady current from a **driver cell (accumulator)**, so there is a **uniform fall of potential along the wire** (the p.d. across a length is proportional to the length: V ∝ l). It measures p.d.s and e.m.f.s by a **null (balance) method**: at balance, **no current** is drawn from the cell being tested, so it measures the **true e.m.f.** (a voltmeter draws some current and reads the terminal p.d.).
-- **Comparing e.m.f.s of two cells:** find the balance lengths l₁ and l₂: **E₁/E₂ = l₁/l₂**. E.g. a standard cell of 1.02 V balances at 51 cm; an unknown cell balances at 75 cm: E = 1.02 × 75/51 = **1.5 V**.
-- **Measuring internal resistance:** find the balance length l₀ for the cell on open circuit (∝ E), then with a known resistance R across the cell, the balance length l (∝ terminal p.d. V): **r = R(l₀ − l)/l**. E.g. l₀ = 80 cm, l = 60 cm with R = 3 Ω: r = 3 × 20/60 = **1 Ω**.
-- **Measuring current:** the p.d. across a known standard resistor carrying the current is measured: I = V/R.
+- **Comparing e.m.f.s of two cells:** find the balance lengths l₁ and l₂: **\(E_{1}/E_{2} = l_{1}/l_{2}\)**. E.g. a standard cell of 1.02 V balances at 51 cm; an unknown cell balances at 75 cm: E = 1.02 × 75/51 = **1.5 V**.
+- **Measuring internal resistance:** find the balance length l₀ for the cell on open circuit (∝ E), then with a known resistance R across the cell, the balance length l (∝ terminal p.d. V): **\(r = R(l_{0} - l)/l\)**. E.g. l₀ = 80 cm, l = 60 cm with R = 3 Ω: r = 3 × 20/60 = **1 Ω**.
+- **Measuring current:** the p.d. across a known standard resistor carrying the current is measured: \(I = V/R\).
 - **Advantages:** very **accurate**; measures the **e.m.f.** (no current drawn at balance); its accuracy is increased with a longer wire.
 - A **rheostat** (variable resistor) controls current; a **potential divider** gives a variable p.d.
 
@@ -496,19 +496,19 @@ N['Current electricity'] = r"""
 - **Example:** two cells of e.m.f. 6 V and 4 V (negligible r) are connected in series **opposing** each other with a 2 Ω resistor: net e.m.f. = 2 V; I = **1 A**. **Aiding** each other: net 10 V, I = 5 A.
 
 ## Common traps
-- **I = Q/t; 1 A = 1 C/s**; conventional current + → −; electrons − → +.
+- **\(I = Q/t\); 1 A = 1 C/s**; conventional current + → −; electrons − → +.
 - **Ammeter in series (low R); voltmeter in parallel (high R).**
-- **E = V + Ir; terminal p.d. < e.m.f. when current flows**; lost volts = Ir.
+- **\(E = V + Ir\); terminal p.d. < e.m.f. when current flows**; lost volts = Ir.
 - **Ohm's law needs constant temperature**; filament lamps and diodes are non-ohmic.
-- **R = ρl/A**; stretch to twice the length → **4R**; double the diameter → R/4.
+- **\(R = \rho l/A\)**; stretch to twice the length → **4R**; double the diameter → R/4.
 - **Series: R adds, same current. Parallel: 1/R adds, same p.d.; total < smallest.**
-- **Metre bridge: X/R = l/(100 − l)**; balance near the middle.
-- **Potentiometer: E₁/E₂ = l₁/l₂; measures the true e.m.f. (no current at balance).**
+- **Metre bridge: \(X/R = l/(100 - l)\)**; balance near the middle.
+- **Potentiometer: \(E_{1}/E_{2} = l_{1}/l_{2}\); measures the true e.m.f. (no current at balance).**
 - **Kirchhoff: currents at a junction balance; e.m.f.s = IR drops round a loop.**
 
 ## Quick revision
 - Current, charge, e.m.f., p.d.; ammeters and voltmeters.
-- Internal resistance; E = V + Ir; lost volts; examples.
+- Internal resistance; \(E = V + Ir\); lost volts; examples.
 - Ohm's law; ohmic and non-ohmic conductors.
 - Resistivity R = ρl/A; conductivity; temperature effects; examples.
 - Measuring resistance: ammeter–voltmeter, Wheatstone bridge, metre bridge.
@@ -519,12 +519,12 @@ N['Current electricity'] = r"""
 === Easy ways to remember ===
 ## In one minute
 - **V = IR ("Very Interesting Rule").**
-- **E = V + Ir: some volts are lost inside the cell.**
+- **\(E = V + Ir\): some volts are lost inside the cell.**
 - **Series adds; parallel: product over sum, smaller than the smallest.**
 
 === Step: Current, e.m.f. and p.d. ===
 ## Basics 🧠 "Current = Charge per second; Volt = Joule per coulomb"
-- **I = Q/t**: 2 A for 5 min → **600 C**.
+- **\(I = Q/t\)**: 2 A for 5 min → **600 C**.
 - **E.m.f.** = energy given per coulomb by the source; **p.d.** = energy used per coulomb in a component.
 - **Ammeter in series** (low R); **voltmeter in parallel** (high R).
 - Conventional current flows **+ → −**.
@@ -535,19 +535,19 @@ N['Current electricity'] = r"""
 
 === Step: Ohm's law and internal resistance ===
 ## Ohm 🧠 "V = IR; E = I(R + r)"
-- **V = IR** at constant temperature (straight-line graph); filament lamp, diode, thermistor are **non-ohmic**.
-- **E = V + Ir**: 1.5 V, r = 0.5 Ω, R = 2.5 Ω → **0.5 A**, terminal p.d. **1.25 V**, lost volts **0.25 V**.
+- **\(V = IR\)** at constant temperature (straight-line graph); filament lamp, diode, thermistor are **non-ohmic**.
+- **\(E = V + Ir\)**: 1.5 V, r = 0.5 Ω, R = 2.5 Ω → **0.5 A**, terminal p.d. **1.25 V**, lost volts **0.25 V**.
 - Open circuit 6 V, 5 V at 2 A → **r = 0.5 Ω**.
-- **Key points:** E = I(R + r); terminal p.d. V = IR = E − Ir; lost volts = Ir; efficiency = V/E = R/(R + r).
+- **Key points:** \(E = I(R + r)\); terminal p.d. V = IR = E − Ir; lost volts = Ir; efficiency = V/E = R/(R + r).
 - ⚡ 3.0 V on open circuit and 2.6 V with load → lost volts = **0.4 V**.
-- ⚡ Ammeter reads 5 A with 8 Ω and 7 A with 5 Ω: 5(8 + x) = 7(5 + x) → **x = 2.5 Ω**.
-- ⚡ r = 2 Ω, efficiency 75% → R/(R + 2) = 0.75 → **R = 6 Ω**.
+- ⚡ Ammeter reads 5 A with 8 Ω and 7 A with 5 Ω: \(5(8 + x) = 7(5 + x)\) → **x = 2.5 Ω**.
+- ⚡ r = 2 Ω, efficiency 75% → \(R/(R + 2) = 0.75\) → **R = 6 Ω**.
 - **Cells:** n in series → nE and nr; n identical in parallel → E and r/n. ⚡ Two 1.5 V, 1 Ω cells in parallel with 2 Ω → I = 1.5 ÷ 2.5 = **0.6 A**.
 - **Watch out:** R halved and V tripled → I becomes **6 times** as large.
 
 === Step: Resistivity ===
 ## R = ρl/A 🧠 "Long and thin = high resistance"
-- **R = ρl/A**; ρ in **Ω m**; conductivity σ = 1/ρ.
+- **\(R = \rho l/A\)**; ρ in **Ω m**; conductivity σ = 1/ρ.
 - Nichrome 2 m, 10⁻⁷ m² → **22 Ω**.
 - **Stretch to double length → 4R**; double the diameter → R/4.
 - Metals' R **rises** with temperature; thermistors' **falls**.
@@ -555,20 +555,20 @@ N['Current electricity'] = r"""
 - ⚡ 10 Ω, 100 cm long, 0.005 cm² → ρ = 10 × 5 × 10⁻⁷ ÷ 1 = **5 × 10⁻⁶ Ω m**.
 - ⚡ 10 Ω, 5 m, 4.0 × 10⁻³ m² → σ = 5 ÷ (10 × 4 × 10⁻³) = **125 S/m**.
 - Stretched to twice the length (same volume) → **4R**. Melted and recast as a cube → R changes, ρ stays.
-- **Watch out:** cm² × 10⁻⁴ = m²; mm² × 10⁻⁶ = m².
+- **Watch out:** \(cm^{2} \times 10^{-4} = m^{2}\); \(mm^{2} \times 10^{-6} = m^{2}\).
 
 === Step: Series, parallel and bridges ===
 ## Networks 🧠 "Series Sums; Parallel = Product over Sum"
-- **Series:** R = R₁ + R₂; same current; p.d.s divide.
-- **Parallel:** 1/R = 1/R₁ + 1/R₂: 3 and 6 → **2 Ω**; same p.d.; small R takes big current.
-- **Metre bridge:** X/R = l/(100 − l): 4 Ω, balance at 40 cm → **X = 6 Ω**.
+- **Series:** \(R = R_{1} + R_{2}\); same current; p.d.s divide.
+- **Parallel:** \(1/R = 1/R_{1} + 1/R_{2}\): 3 and 6 → **2 Ω**; same p.d.; small R takes big current.
+- **Metre bridge:** \(X/R = l/(100 - l)\): 4 Ω, balance at 40 cm → **X = 6 Ω**.
 - Kirchhoff: junction currents balance; loop e.m.f.s = IR drops.
 
 === Step: The potentiometer ===
 ## Potentiometer 🧠 "Balance length ∝ e.m.f."
-- Uniform wire, steady current: **V ∝ l**; null method → **no current drawn** → true e.m.f.
-- **E₁/E₂ = l₁/l₂**: 1.02 V at 51 cm, unknown at 75 cm → **1.5 V**.
-- **r = R(l₀ − l)/l**: 80 and 60 cm with 3 Ω → **1 Ω**.
+- Uniform wire, steady current: **\(V \propto l\)**; null method → **no current drawn** → true e.m.f.
+- **\(E_{1}/E_{2} = l_{1}/l_{2}\)**: 1.02 V at 51 cm, unknown at 75 cm → **1.5 V**.
+- **\(r = R(l_{0} - l)/l\)**: 80 and 60 cm with 3 Ω → **1 Ω**.
 - More accurate than a voltmeter.
 
 ## Quick summary
@@ -578,7 +578,7 @@ N['Current electricity'] = r"""
 - Series and parallel resistors; potentiometer; Kirchhoff's rules.
 
 ## Quick revision: memory hooks
-- 🧠 **VIR triangle:** V on top, I × R below. Cover what you want: V = IR, I = V/R, R = V/I.
+- 🧠 **VIR triangle:** V on top, I × R below. Cover what you want: \(V = IR\), \(I = V/R\), \(R = V/I\).
 - 🧠 **"Series: Same current, Shared voltage. Parallel: same Potential, Portioned current."**
 - 🧠 **"Parallel is always smaller than the smallest."** Two in parallel: product over sum.
 - 🧠 **"Ammeter Along, Voltmeter Across":** the ammeter goes in series (very low resistance), the voltmeter in parallel (very high resistance).
@@ -590,26 +590,26 @@ N['Current electricity'] = r"""
 - 🧠 **Ohmic or not:** metals at a steady temperature obey Ohm's law (a straight V–I line through the origin); filament lamps, diodes and gas tubes don't.
 
 ## Quick revision: relationships
-- **Q = It; V = IR; E = I(R + r); V = E − Ir.**
+- **\(Q = It\); \(V = IR\); \(E = I(R + r)\); \(V = E - Ir\).**
 - **Series R = R₁ + R₂ + …; parallel 1/R = 1/R₁ + 1/R₂ + ….**
-- **R = ρL/A; σ = 1/ρ.**
+- **\(R = \rho L/A\); \(\sigma = 1/\rho\).**
 - **Efficiency = V/E = R/(R + r).**
-- **Metre bridge: R₁/R₂ = l/(100 − l). Potentiometer: E₁/E₂ = l₁/l₂.**
+- **Metre bridge: R₁/R₂ = l/(100 − l). Potentiometer: \(E_{1}/E_{2} = l_{1}/l_{2}\).**
 """
 
 N['Electrical energy and power'] = r"""
 ## Electrical energy
-- When a charge Q moves through a p.d. V, the **electrical energy converted (work done)** is **W = QV = IVt** (since Q = It).
-- Using V = IR: **W = IVt = I²Rt = V²t ÷ R** (joules).
+- When a charge Q moves through a p.d. V, the **electrical energy converted (work done)** is **\(W = QV = IVt\)** (since Q = It).
+- Using V = IR: **\(W = IVt = I^{2}Rt = V^{2}t \div R\)** (joules).
 - **Worked examples:**
   - a lamp draws 0.5 A from a 240 V supply for 1 hour: W = 0.5 × 240 × 3600 = **432 000 J (432 kJ)**;
   - a 10 Ω resistor carries 2 A for 1 minute: W = 2² × 10 × 60 = **2400 J**;
   - a 24 Ω heater on a 12 V supply for 10 s: W = 144 × 10 ÷ 24 = **60 J**.
 
 ## Electrical power
-- **Electrical power** is the **rate of converting electrical energy** (or the rate of doing work): **P = W ÷ t = IV = I²R = V² ÷ R**; unit the **watt (W)**; 1 kW = 1000 W.
+- **Electrical power** is the **rate of converting electrical energy** (or the rate of doing work): **\(P = W \div t = IV = I^{2}R = V^{2} \div R\)**; unit the **watt (W)**; 1 kW = 1000 W.
 - **Power rating:** an appliance marked "**240 V, 60 W**" uses **60 J per second** when connected to a 240 V supply.
-  - **Current drawn: I = P ÷ V** = 60 ÷ 240 = **0.25 A**; **resistance: R = V² ÷ P** = 57 600 ÷ 60 = **960 Ω** (when hot).
+  - **Current drawn: \(I = P \div V\)** = 60 ÷ 240 = **0.25 A**; **resistance: \(R = V^{2} \div P\)** = 57 600 ÷ 60 = **960 Ω** (when hot).
   - On a **lower voltage** (e.g. 120 V), the same lamp (same R) uses P = V²/R = 14 400/960 = **15 W** (one quarter: P ∝ V²).
 - **Comparing lamps:** a **100 W** lamp has a **lower resistance** than a 60 W lamp (R = V²/P). In **parallel** (house wiring), the 100 W lamp is brighter; in **series**, the **60 W** lamp (higher R) is brighter (the same current, P = I²R).
 - **Worked examples:**
@@ -628,7 +628,7 @@ N['Electrical energy and power'] = r"""
 - **The electricity (energy) meter** in a house records the energy used in kWh (prepaid meters deduct units).
 
 ## Heating effect of an electric current
-- When a current flows through a resistor, **electrical energy is converted into heat**: **H = I²Rt** (**Joule's law**: the heat produced is proportional to the **square of the current**, to the **resistance**, and to the **time**).
+- When a current flows through a resistor, **electrical energy is converted into heat**: **\(H = I^{2}Rt\)** (**Joule's law**: the heat produced is proportional to the **square of the current**, to the **resistance**, and to the **time**).
   - Doubling the current produces **four times** the heat.
 - **Applications of the heating effect:** **electric fires/heaters, cookers, kettles, irons, toasters, water heaters (immersion heaters), hair dryers, soldering irons**; **filament lamps** (the filament gets white-hot); **fuses** and circuit breakers (thermal type); electric welding.
 - **Heating elements** are made of **nichrome** (an alloy of nickel and chromium) because it has a **high resistivity** (a manageable length gives enough resistance), a **high melting point**, and it **does not oxidise** (rust/burn) easily when red-hot.
@@ -672,7 +672,7 @@ N['Electrical energy and power'] = r"""
 - **Electrical safety:** never touch switches with wet hands; don't overload sockets; replace damaged cables; use the correct fuse; switch off at the mains before repairs; never use water on electrical fires.
 
 ## Common traps
-- **W = IVt = I²Rt = V²t/R; P = IV = I²R = V²/R.**
+- **\(W = IVt = I^{2}Rt = V^{2}t/R\); \(P = IV = I^{2}R = V^{2}/R\).**
 - **"240 V, 60 W": I = P/V = 0.25 A; R = V²/P = 960 Ω.**
 - **P ∝ V² for a fixed resistance**: half the voltage → quarter of the power.
 - **1 kWh = 3.6 × 10⁶ J; units = kW × hours** (convert W to kW and minutes to hours).
@@ -694,18 +694,18 @@ N['Electrical energy and power'] = r"""
 === Easy ways to remember ===
 ## In one minute
 - **Power = IV = I²R = V²/R; Energy = Power × time.**
-- **Units (kWh) = kilowatts × hours; 1 kWh = 3.6 MJ.**
+- **Units (kWh) = kilowatts × hours; \(1 kWh = 3.6 MJ\).**
 - **Fuse and switch go in the Live; fuse just above the normal current.**
 
 === Step: Energy and power formulas ===
 ## Power 🧠 "P = IV; swap V = IR to get I²R and V²/R"
-- **W = IVt = I²Rt = V²t/R**; **P = IV = I²R = V²/R**.
+- **\(W = IVt = I^{2}Rt = V^{2}t/R\)**; **\(P = IV = I^{2}R = V^{2}/R\)**.
 - "240 V, 60 W" → **0.25 A, 960 Ω**; on 120 V → **15 W**.
 - 2 kW kettle on 240 V → **8.3 A**.
 - In series, the **lower-wattage lamp glows brighter**; in parallel, the higher-wattage one.
 - **Key points:** E = IVt = I²Rt = V²t/R (J); P = E/t = IV = I²R = V²/R (W). The rating "240 V, 60 W" gives R = V²/P = **960 Ω**.
 - ⚡ 500 W oven on 220 V → I = P/V = **2.27 A**. ⚡ 1500 W, 375 Ω → I = √(P/R) = **2 A**.
-- **Heating water:** IVt = mcΔθ. ⚡ 3.5 A from 200 V for 2 min on 2 kg of water → Δθ = 84 000 ÷ (2 × 4200) = **10 °C**.
+- **Heating water:** \(IVt = mc\Delta \theta\). ⚡ 3.5 A from 200 V for 2 min on 2 kg of water → Δθ = 84 000 ÷ (2 × 4200) = **10 °C**.
 - In parallel, power ∝ 1/R (6 Ω : 3 Ω → 1 : 2); in series, power ∝ R.
 - **Watch out:** the "kilowatt-hour" is a unit of **energy**; the watt is power; J/s = W, and V A = W, but **kWh is not** a unit of power.
 
@@ -717,13 +717,13 @@ N['Electrical energy and power'] = r"""
 - Change **W to kW** and **minutes to hours** first.
 - **Key points:** cost = power (kW) × time (h) × price per kWh; 1 kWh = 3.6 × 10⁶ J; house meters read kWh.
 - ⚡ 200 W fridge for 20 days at 5 k per kWh: 0.2 kW × 480 h = 96 kWh → **480 k (N4.80)**.
-- ⚡ Five 60 W and four 100 W lamps for 20 h at N10/kWh: 700 W × 20 h = 14 kWh → **N140**.
+- ⚡ JAMB 1996: Five 60 W and four 100 W lamps for 20 h at N10/kWh: 700 W × 20 h = 14 kWh → **N140**.
 - ⚡ 1000 W cooker for 5 h → **5 kWh** (1.8 × 10⁷ J).
 - **Watch out:** days → hours (× 24) and W → kW (÷ 1000) before multiplying.
 
 === Step: Heating and transmission ===
 ## Heat and the grid 🧠 "High voltage, Low current, Little loss"
-- **Joule's law: H = I²Rt**: double I → **4×** heat.
+- **Joule's law: \(H = I^{2}Rt\)**: double I → **4×** heat.
 - **Nichrome** elements (high ρ, high m.p., no oxidation); **tungsten** filaments in inert gas.
 - Grid: **step-up** to 330 kV, **step-down** to 240 V; loss = I²R: 100 kW at 1 kV loses **50 kW**, at 10 kV only **500 W**.
 - **A.c.** because transformers need it.
@@ -744,7 +744,7 @@ N['Electrical energy and power'] = r"""
 ## Quick revision: memory hooks
 - 🧠 **"P = IV, and the I²R and V²/R twins":** use V²/R for fixed-voltage appliances, I²R for cables carrying a known current.
 - 🧠 **"kWh is energy, not power":** kilowatts × hours. Cost = kW × h × rate.
-- 🧠 **"Watts per Volt gives the Amps"** (I = P/V) → choose the fuse just above it.
+- 🧠 **"Watts per Volt gives the Amps"** (\(I = P/V\)) → choose the fuse just above it.
 - 🧠 **"High Volts, Low Losses":** power lines carry a high voltage so the current, and the I²R heating, stay small.
 - 🧠 **"Fuse and switch sit on the Live wire"**, so switching off or blowing the fuse makes the appliance safe.
 - 🧠 **Wire colours: BRown = BuRning (live), BLue = BLank (neutral), Green-yellow goes to Ground (earth).**
@@ -753,7 +753,7 @@ N['Electrical energy and power'] = r"""
 - 🧠 **"Series bulbs: the Weak one Wins"** (the lower-watt, higher-resistance bulb is brighter).
 
 ## Quick revision: relationships
-- **E = IVt = I²Rt = V²t/R; P = E/t.**
+- **\(E = IVt = I^{2}Rt = V^{2}t/R\); \(P = E/t\).**
 - **Heat from a heater = mcΔθ = IVt.**
 - **1 kWh = 3.6 × 10⁶ J.**
 - **Line loss = I²R, I = P/V.**
@@ -782,8 +782,8 @@ N['Conduction of electricity through liquids'] = r"""
   - **brine (concentrated sodium chloride solution)**: hydrogen at the cathode, chlorine at the anode, sodium hydroxide left in solution.
 
 ## Faraday's laws of electrolysis
-- **Faraday's first law:** **the mass (m) of a substance liberated (deposited or dissolved) at an electrode during electrolysis is directly proportional to the quantity of electricity (charge Q) passed through the electrolyte**: **m ∝ Q → m = zQ = zIt**, where **z** is the **electrochemical equivalent (e.c.e.)** of the substance: the **mass liberated by 1 coulomb** of electricity; unit **kg/C** (or g/C). E.g. z(copper) = 3.3 × 10⁻⁷ kg/C; z(silver) = 1.12 × 10⁻⁶ kg/C.
-- **Faraday's second law:** **when the same quantity of electricity is passed through different electrolytes, the masses of the substances liberated are proportional to their chemical equivalents** (relative atomic mass ÷ valency/charge on the ion). Equivalently, **one faraday (F ≈ 96 500 C)** — the charge on one mole of electrons — liberates **one mole of a univalent element** (e.g. 108 g of silver), **half a mole of a divalent element** (e.g. 63.5/2 = 31.75 g of copper), and so on: **m = MIt ÷ (nF)** (M = molar mass, n = charge on the ion).
+- **Faraday's first law:** **the mass (m) of a substance liberated (deposited or dissolved) at an electrode during electrolysis is directly proportional to the quantity of electricity (charge Q) passed through the electrolyte**: **\(m \propto Q\) → \(m = zQ = zIt\)**, where **z** is the **electrochemical equivalent (e.c.e.)** of the substance: the **mass liberated by 1 coulomb** of electricity; unit **kg/C** (or g/C). E.g. z(copper) = 3.3 × 10⁻⁷ kg/C; z(silver) = 1.12 × 10⁻⁶ kg/C.
+- **Faraday's second law:** **when the same quantity of electricity is passed through different electrolytes, the masses of the substances liberated are proportional to their chemical equivalents** (relative atomic mass ÷ valency/charge on the ion). Equivalently, **one faraday (F ≈ 96 500 C)** — the charge on one mole of electrons — liberates **one mole of a univalent element** (e.g. 108 g of silver), **half a mole of a divalent element** (e.g. 63.5/2 = 31.75 g of copper), and so on: **\(m = MIt \div (nF)\)** (M = molar mass, n = charge on the ion).
 - **Worked examples:**
   - **mass of copper** deposited by a current of 2 A flowing for 30 minutes (z = 3.3 × 10⁻⁷ kg/C): Q = 2 × 1800 = 3600 C; m = 3.3 × 10⁻⁷ × 3600 = **1.19 × 10⁻³ kg (1.19 g)**; or m = 63.5 × 3600 ÷ (2 × 96 500) = **1.18 g**;
   - **time to deposit 0.54 g of silver** with a current of 0.5 A (Ag = 108, n = 1): Q = 0.54 × 96 500 ÷ 108 = 482.5 C; t = 482.5 ÷ 0.5 = **965 s**;
@@ -805,7 +805,7 @@ N['Conduction of electricity through liquids'] = r"""
 - **Conduction in electrolytes is by ions**: cations → cathode (−), anions → anode (+).
 - **Acidified water: H₂ at the cathode, O₂ at the anode, 2 : 1 by volume.**
 - **CuSO₄ with copper electrodes: copper deposited at the cathode; the anode dissolves; concentration unchanged.**
-- **Faraday's first law: m = zIt** (time in **seconds**); z in kg/C.
+- **Faraday's first law: \(m = zIt\)** (time in **seconds**); z in kg/C.
 - **Faraday's second law: 96 500 C liberates (molar mass ÷ charge) grams**: 108 g Ag, 31.75 g Cu.
 - **Electroplating: object = cathode; plating metal = anode; electrolyte = a salt of the plating metal.**
 - **Ammeter calibration: true I = m/(zt).**
@@ -821,7 +821,7 @@ N['Conduction of electricity through liquids'] = r"""
 ## In one minute
 - **Electrolyte = a liquid that conducts by ions and gets split up.**
 - **Cations to the Cathode (−); Anions to the Anode (+).**
-- **m = zIt; 96 500 C = 1 mole of electrons.**
+- **\(m = zIt\); 96 500 C = 1 mole of electrons.**
 
 === Step: Electrolytes and electrolysis ===
 ## Electrolysis 🧠 "PANIC: Positive is Anode, Negative Is Cathode"
@@ -832,7 +832,7 @@ N['Conduction of electricity through liquids'] = r"""
 
 === Step: Faraday's laws ===
 ## Faraday 🧠 "Mass = z × I × t"
-- **1st law: m = zIt** (z = e.c.e., kg/C).
+- **1st law: \(m = zIt\)** (\(z = e.c.e., kg/C\)).
 - 2 A for 30 min, z = 3.3 × 10⁻⁷ → **1.19 g** of copper.
 - **2nd law:** 96 500 C → 1 mole of a univalent element: **108 g Ag**, **31.75 g Cu**.
 - 0.54 g of Ag at 0.5 A → **965 s**.
@@ -840,7 +840,7 @@ N['Conduction of electricity through liquids'] = r"""
 === Step: Applications ===
 ## Uses 🧠 "Plate it, Check it, Extract it, Purify it"
 - **Electroplating:** object = **cathode**, plating metal = anode, its salt = electrolyte; small current, long time.
-- **Ammeter calibration:** true **I = m/(zt)**: 0.63 g in 30 min → **1.06 A** (meter reads 1.0 A: too low).
+- **Ammeter calibration:** true **\(I = m/(zt)\)**: 0.63 g in 30 min → **1.06 A** (meter reads 1.0 A: too low).
 - **Extraction** of Na, K, Ca, Mg, **Al**; **refining copper** (impure anode).
 - Chlorine and NaOH from brine; anodising aluminium.
 
@@ -851,14 +851,14 @@ N['Conduction of electricity through liquids'] = r"""
 - Electroplating, ammeter calibration and other uses.
 
 ## Quick revision: memory hooks
-- 🧠 **"m = zIt — 'my zIt'."**
+- 🧠 **"\(m = zIt\) — 'my zIt'."**
 - 🧠 **"Same charge, mass ∝ atomic mass ÷ valency."**
 - 🧠 **"Plate the Cathode with the Anode's metal"** (the object being plated is the cathode).
 - 🧠 **"Ions carry the current in liquids; electrons in metals."**
 - 🧠 **"Cations to the Cathode, Anions to the Anode."**
 
 ## Quick revision: relationships
-- **m = zIt = zQ; m₁/m₂ = E₁/E₂ (chemical equivalents).**
+- **\(m = zIt = zQ\); m₁/m₂ = E₁/E₂ (chemical equivalents).**
 """
 
 N['Gases'] = r"""

@@ -14,9 +14,9 @@ N["Newton's laws of motion"] = r"""
 - The first law defines **force**: a force is what **changes** (or tends to change) a body's state of rest or uniform motion.
 
 ## Newton's second law, momentum and F = ma
-- **Momentum (p)** = **mass × velocity**: **p = mv**; a **vector**; unit **kg m s⁻¹** (= N s).
+- **Momentum (p)** = **mass × velocity**: **\(p = mv\)**; a **vector**; unit **kg m s⁻¹** (\(= N s\)).
 - **Second law:** the **rate of change of momentum** of a body is **directly proportional to the applied (resultant) force** and takes place **in the direction of the force**.
-  - F ∝ (mv − mu) ÷ t → **F = m(v − u) ÷ t = ma** (with the unit of force chosen so the constant is 1).
+  - \(F \propto (mv - mu) \div t\) → **\(F = m(v - u) \div t = ma\)** (with the unit of force chosen so the constant is 1).
 - **The newton (N)** is the force that gives a mass of **1 kg** an acceleration of **1 m s⁻²** (1 N = 1 kg m s⁻²).
 - **Worked examples:**
   - a force of 20 N acts on a 4 kg mass: a = F ÷ m = 20 ÷ 4 = **5 m s⁻²**;
@@ -24,15 +24,15 @@ N["Newton's laws of motion"] = r"""
   - **resultant force:** a 2 kg box pulled with 15 N against friction of 5 N: a = (15 − 5) ÷ 2 = **5 m s⁻²**.
 - **Weight W = mg** is the second law with a = g.
 - **Lift (elevator) problems:** for a person of mass m standing on a scale in a lift (reaction R = apparent weight):
-  - lift **accelerating upward** (or decelerating while going down): **R = m(g + a)** (feels heavier);
-  - lift **accelerating downward**: **R = m(g − a)** (feels lighter);
-  - lift moving at **constant velocity** or at rest: **R = mg**;
+  - lift **accelerating upward** (or decelerating while going down): **\(R = m(g + a)\)** (feels heavier);
+  - lift **accelerating downward**: **\(R = m(g - a)\)** (feels lighter);
+  - lift moving at **constant velocity** or at rest: **\(R = mg\)**;
   - **free fall** (cable breaks, a = g): **R = 0** (weightless).
   - Example: a 50 kg girl in a lift accelerating upward at 2 m s⁻² (g = 10): R = 50(10 + 2) = **600 N**.
-- **Connected bodies:** two masses joined by a string over a pulley (Atwood machine): a = (m₁ − m₂)g ÷ (m₁ + m₂); tension T = 2m₁m₂g ÷ (m₁ + m₂).
+- **Connected bodies:** two masses joined by a string over a pulley (Atwood machine): \(a = (m_{1} - m_{2})g \div (m_{1} + m_{2})\); tension T = 2m₁m₂g ÷ (m₁ + m₂).
 
 ## Impulse and the force–time graph
-- **Impulse** = **force × time** for which it acts = **change in momentum**: **Ft = mv − mu**; unit **N s**.
+- **Impulse** = **force × time** for which it acts = **change in momentum**: **\(Ft = mv - mu\)**; unit **N s**.
 - The **area under a force–time graph = impulse = change in momentum**.
 - **Examples:**
   - a 0.5 kg ball moving at 20 m/s is stopped in 0.1 s: impulse = 0.5 × 20 = **10 N s**; average force = 10 ÷ 0.1 = **100 N**;
@@ -47,12 +47,12 @@ N["Newton's laws of motion"] = r"""
 - **A rocket works in space** because it pushes against its own exhaust gases, not against the air.
 
 ## Conservation of linear momentum
-- **Principle:** **when two or more bodies act on one another, their total momentum remains constant (conserved) in any direction, provided no external force acts**. Total momentum before = total momentum after: **m₁u₁ + m₂u₂ = m₁v₁ + m₂v₂**.
+- **Principle:** **when two or more bodies act on one another, their total momentum remains constant (conserved) in any direction, provided no external force acts**. Total momentum before = total momentum after: **\(m_{1}u_{1} + m_{2}u_{2} = m_{1}v_{1} + m_{2}v_{2}\)**.
 - It follows from the second and third laws (the forces between the bodies are equal and opposite and act for the same time).
 - **Collisions:**
   - **elastic collision**: **both momentum and kinetic energy are conserved** (e.g. collisions between gas molecules, ideal billiard balls); the bodies separate after impact;
   - **inelastic collision**: momentum is conserved but **kinetic energy is not** (some is changed into heat, sound, deformation);
-  - **perfectly (completely) inelastic collision**: the bodies **stick together** and move with a common velocity: **m₁u₁ + m₂u₂ = (m₁ + m₂)v**.
+  - **perfectly (completely) inelastic collision**: the bodies **stick together** and move with a common velocity: **\(m_{1}u_{1} + m_{2}u_{2} = (m_{1} + m_{2})v\)**.
   - **Momentum is conserved in all collisions** (no external force); kinetic energy only in elastic ones.
 - **Worked examples:**
   - a 2 kg trolley moving at 6 m/s hits a stationary 1 kg trolley and they stick: 2 × 6 + 0 = 3v → **v = 4 m/s**; KE before = ½ × 2 × 36 = 36 J; after = ½ × 3 × 16 = 24 J (12 J lost: inelastic);
@@ -71,7 +71,7 @@ N["Newton's laws of motion"] = r"""
 
 ## Quick revision
 - First law: inertia, examples, seat belts; mass measures inertia.
-- Second law: p = mv; F = m(v − u)/t = ma; the newton; lift problems; connected bodies.
+- Second law: \(p = mv\); \(F = m(v - u)/t = ma\); the newton; lift problems; connected bodies.
 - Impulse = Ft = Δp; force–time graph; longer impact time → smaller force.
 - Third law: action–reaction pairs; rockets, guns, walking.
 - Conservation of momentum; elastic, inelastic and perfectly inelastic collisions; recoil and explosions.
@@ -94,7 +94,7 @@ N["Newton's laws of motion"] = r"""
 
 === Step: Second law, F = ma ===
 ## F = ma 🧠 "Force = Mass × Acceleration = change of momentum ÷ time"
-- **Momentum p = mv** (kg m/s). **F = m(v − u) ÷ t = ma.**
+- **Momentum p = mv** (kg m/s). **\(F = m(v - u) \div t = ma\).**
 - 20 N on 4 kg → **5 m/s²**; car 1000 kg, 10 → 30 m/s in 5 s → **4000 N**.
 - Use the **net** force: (15 − 5) ÷ 2 = 5 m/s².
 - **Lift:** up-accel **m(g + a)**, down-accel **m(g − a)**, free fall **0**.
@@ -119,13 +119,13 @@ N["Newton's laws of motion"] = r"""
 === Step: Third law and conservation of momentum ===
 ## Action–reaction 🧠 "Gun kicks back, rocket shoots forward"
 - Equal and opposite forces on **different bodies**: they never cancel.
-- **m₁u₁ + m₂u₂ = m₁v₁ + m₂v₂** when no external force acts.
+- **\(m_{1}u_{1} + m_{2}u_{2} = m_{1}v_{1} + m_{2}v_{2}\)** when no external force acts.
 - Stick together: 2 × 6 = 3v → **v = 4 m/s**. Gun recoil: 0.02 × 400 = 4V → **2 m/s backward**.
 - **Elastic:** momentum + KE conserved. **Inelastic:** only momentum.
 - **Key points:** action and reaction are equal, opposite, and act on different bodies. Total momentum is conserved when no outside force acts.
-- ⚡ 0.05 kg bullet at 200 m/s into a 0.95 kg block → **10 m/s** together.
+- ⚡ JAMB 2021: 0.05 kg bullet at 200 m/s into a 0.95 kg block → **10 m/s** together.
 - ⚡ 12 kg at 4.2 m/s + 18 kg at rest → **1.68 m/s** together.
-- ⚡ 800 kg at 80 km/h + 1200 kg at 40 km/h, same way, stuck → **56 km/h**.
+- ⚡ WAEC 2019: 800 kg at 80 km/h + 1200 kg at 40 km/h, same way, stuck → **56 km/h**.
 - **Watch out:** in an inelastic collision the KE falls, but momentum is still conserved.
 
 ## Quick summary
@@ -137,7 +137,7 @@ N["Newton's laws of motion"] = r"""
 ## Quick revision: memory hooks
 - 🧠 **"Lazy objects" (1st law):** things keep doing what they're doing unless pushed; the heavier, the lazier (more inertia).
 - 🧠 **"F = ma, but net F only."**
-- 🧠 **"Lift going up feels heavy, lift going down feels light, falling lift feels nothing."** R = m(g ± a).
+- 🧠 **"Lift going up feels heavy, lift going down feels light, falling lift feels nothing."** \(R = m(g \pm a)\).
 - 🧠 **"Bounce back, add the speeds"** for impulse on rebound.
 - 🧠 **"Long time, small force":** bend your knees, crumple zones, padded gloves.
 - 🧠 **"Gun kicks back"** (3rd law): action and reaction act on **different** bodies, so they never cancel.
@@ -145,9 +145,9 @@ N["Newton's laws of motion"] = r"""
 - 🧠 **"Stuck together? Add the masses, share the momentum."**
 
 ## Quick revision: relationships
-- **F = ma = (mv − mu)/t; impulse = Ft = Δp.**
+- **\(F = ma = (mv - mu)/t\); impulse = Ft = Δp.**
 - **R = m(g + a) up, m(g − a) down; a = g sin θ on a smooth slope.**
-- **m₁u₁ + m₂u₂ = m₁v₁ + m₂v₂; stuck: v = (m₁u₁ + m₂u₂)/(m₁ + m₂).**
+- **\(m_{1}u_{1} + m_{2}u_{2} = m_{1}v_{1} + m_{2}v_{2}\); stuck: \(v = (m_{1}u_{1} + m_{2}u_{2})/(m_{1} + m_{2})\).**
 - **Thrust = (Δm/Δt) × v.**
 """
 
@@ -170,7 +170,7 @@ N['Types and causes of motion'] = r"""
 ## Causes of motion: force
 - **Motion is caused (started, stopped or changed) by a force.** A **force** is a **push or a pull** that **changes or tends to change the state of rest or uniform motion of a body**, or its **shape or size**. Force is a **vector**; its SI unit is the **newton (N)**.
 - **Effects of a force:** it can start a body moving, stop a moving body, change its speed (accelerate or decelerate it), change its direction, change its shape or size (stretching, compressing, bending), or turn it about a pivot (moment).
-- A body moves with **uniform velocity** or stays at rest if the **resultant (net) force is zero** (balanced forces, Newton's first law). An **unbalanced (resultant) force** produces **acceleration**: F = ma.
+- A body moves with **uniform velocity** or stays at rest if the **resultant (net) force is zero** (balanced forces, Newton's first law). An **unbalanced (resultant) force** produces **acceleration**: \(F = ma\).
 - **Other causes in everyday life:** muscular effort (people, animals), engines (burning fuel), wind and water currents, gravity (falling bodies, rivers), magnetic and electric forces (motors), and elastic forces (springs, catapults).
 
 ## Types of force
@@ -222,7 +222,7 @@ N['Types and causes of motion'] = r"""
 ## Force 🧠 "Push or Pull that changes Speed, Shape, Size or Steering"
 - A **force** changes (or tends to change) a body's state of rest or motion, or its shape/size; unit **newton**.
 - **Balanced** forces (resultant 0): rest or constant velocity.
-- **Unbalanced** force: acceleration, **F = ma**.
+- **Unbalanced** force: acceleration, **\(F = ma\)**.
 - Motion is **relative** to a frame of reference (passenger at rest in a moving bus).
 
 === Step: Contact and field forces ===
@@ -255,27 +255,27 @@ N['Linear motion'] = r"""
 
 ## Equations of uniformly accelerated motion
 - For **constant acceleration a**, with u = initial velocity, v = final velocity, s = displacement, t = time:
-  1. **v = u + at**
-  2. **s = ut + ½at²**
-  3. **v² = u² + 2as**
-  4. **s = (u + v)t ÷ 2** (average velocity × time)
-  5. s = vt − ½at²
+  1. **\(v = u + at\)**
+  2. **\(s = ut + \tfrac{1}{2}at^{2}\)**
+  3. **\(v^{2} = u^{2} + 2as\)**
+  4. **\(s = (u + v)t \div 2\)** (average velocity × time)
+  5. \(s = vt - \tfrac{1}{2}at^{2}\)
 - **Choosing an equation:** list the known and wanted quantities, then pick the equation without the quantity you don't know and don't need.
 - **Worked examples:**
   - a car starts from rest and accelerates at 2 m s⁻² for 10 s: v = 0 + 2 × 10 = **20 m/s**; s = ½ × 2 × 100 = **100 m**;
   - a car moving at 20 m/s brakes and stops in 40 m: 0 = 400 + 2a(40) → a = **−5 m s⁻²**; time = (0 − 20) ÷ (−5) = **4 s**;
   - a body moving at 10 m/s accelerates at 3 m s⁻² for 4 s: s = 10 × 4 + ½ × 3 × 16 = **64 m**;
-  - **distance in the nth second:** sₙ = u + ½a(2n − 1); e.g. from rest at 4 m s⁻², distance in the 3rd second = 0 + 2(5) = **10 m**.
+  - **distance in the nth second:** \(s_{n} = u + \tfrac{1}{2}a(2n - 1)\); e.g. from rest at 4 m s⁻², distance in the 3rd second = 0 + 2(5) = **10 m**.
 
 ## Motion under gravity
 - All bodies falling freely near the earth's surface (no air resistance) have the **same acceleration**, the **acceleration due to gravity g ≈ 9.8 m s⁻²** (often **10 m s⁻²** in exams), directed **vertically downward**, whatever their mass (Galileo; a feather and a coin fall together in a vacuum).
-- Use the same equations with **a = g** (taking downward as positive) or **a = −g** for upward motion.
-- **Body dropped from rest (u = 0):** v = gt; h = ½gt²; v² = 2gh.
+- Use the same equations with **\(a = g\)** (taking downward as positive) or **\(a = -g\)** for upward motion.
+- **Body dropped from rest (u = 0):** \(v = gt\); \(h = \tfrac{1}{2}gt^{2}\); \(v^{2} = 2gh\).
   - Example: a stone dropped from a cliff reaches the ground in 3 s: height = ½ × 10 × 9 = **45 m**; speed on impact = 10 × 3 = **30 m/s**.
 - **Body thrown vertically upward with speed u:**
   - at the **maximum height, v = 0** (but the acceleration is still g downward);
   - **time to reach maximum height t = u ÷ g**; **maximum height H = u² ÷ 2g**;
-  - **total time of flight** (back to the point of projection) **T = 2u ÷ g**; it returns with the **same speed u** (no air resistance); time up = time down.
+  - **total time of flight** (back to the point of projection) **\(T = 2u \div g\)**; it returns with the **same speed u** (no air resistance); time up = time down.
   - Example: a ball thrown up at 20 m/s (g = 10): time to the top = **2 s**; max height = 400 ÷ 20 = **20 m**; back in **4 s**.
 - **With air resistance:** a falling body speeds up until the air resistance equals its weight; it then falls at a constant **terminal velocity** (see "Friction").
 
@@ -304,13 +304,13 @@ N['Linear motion'] = r"""
 
 ## Quick revision
 - Speed, velocity, acceleration; average speed; instantaneous values.
-- The equations: v = u + at, s = ut + ½at², v² = u² + 2as, s = (u + v)t/2.
+- The equations: \(v = u + at\), \(s = ut + \tfrac{1}{2}at^{2}\), \(v^{2} = u^{2} + 2as\), \(s = (u + v)t/2\).
 - Free fall and vertical projection: g, H = u²/2g, T = 2u/g.
 - s–t and v–t graphs: slopes and areas; trapezium examples; ticker tape.
 
 === Easy ways to remember ===
 ## In one minute
-- **Three equations do everything: v = u + at, s = ut + ½at², v² = u² + 2as.**
+- **Three equations do everything: \(v = u + at\), \(s = ut + \tfrac{1}{2}at^{2}\), \(v^{2} = u^{2} + 2as\).**
 - **On a v–t graph: Slope = acceleration, Area = distance.**
 - **At the top of a throw: velocity 0, acceleration still g.**
 
@@ -323,16 +323,16 @@ N['Linear motion'] = r"""
 - **Key points:** speed = distance ÷ time (scalar); velocity = displacement ÷ time (vector); acceleration = change in velocity ÷ time (m/s²). Uniform speed = equal distances in equal times; uniform acceleration = equal changes of velocity in equal times.
 - A body accelerates when its **speed or its direction** changes.
 - ⚡ 120 km/h for 4 min → 120 × 4 ÷ 60 = **8 km**. km/h ÷ 3.6 → m/s: 90 km/h = **25 m/s**.
-- ⚡ v = 10 + 2t² → a = 4t = **20 m/s²** at t = 5 s.
+- ⚡ \(v = 10 + 2t^{2}\) → a = 4t = **20 m/s²** at t = 5 s.
 - **Watch out:** "rectilinear acceleration" = rate of increase of velocity along a straight line; the slope of a displacement–time graph is the **velocity**.
 
 === Step: The equations of motion ===
 ## The equations 🧠 "VUAT, SUT-half-AT-squared, V-squared U-squared 2AS"
-- **v = u + at**; **s = ut + ½at²**; **v² = u² + 2as**; s = (u + v)t ÷ 2.
+- **\(v = u + at\)**; **\(s = ut + \tfrac{1}{2}at^{2}\)**; **\(v^{2} = u^{2} + 2as\)**; \(s = (u + v)t \div 2\).
 - From rest at 2 m/s² for 10 s → **20 m/s, 100 m**.
 - 20 m/s stopping in 40 m → a = **−5 m/s²**, t = 4 s.
 - Pick the equation that leaves out what you don't know.
-- **Pick by the missing quantity:** no s → v = u + at; no v → s = ut + ½at²; no t → v² = u² + 2as; no a → s = ½(u + v)t.
+- **Pick by the missing quantity:** no s → \(v = u + at\); no v → \(s = ut + \tfrac{1}{2}at^{2}\); no t → \(v^{2} = u^{2} + 2as\); no a → \(s = \tfrac{1}{2}(u + v)t\).
 - ⚡ 20 m/s braked at 2 m/s² → stops in **10 s**, after 20²/(2 × 2) = **100 m**.
 - ⚡ From rest, 3 m/s² over 24 m → v = √(2 × 3 × 24) = **12 m/s**.
 - ⚡ From rest, 40 m in 10 s → a = 2s/t² = **0.8 m/s²**.
@@ -344,11 +344,11 @@ N['Linear motion'] = r"""
 - Free fall: **a = g = 10 m/s²** for every mass (no air).
 - Dropped for 3 s: **h = ½gt² = 45 m**, v = **30 m/s**.
 - Thrown up at u: **t(top) = u/g, H = u²/2g, T = 2u/g**: 20 m/s → 2 s, **20 m**, 4 s.
-- At the top **v = 0, a = g**.
+- At the top **\(v = 0, a = g\)**.
 - **Key points (g = 10 m/s²):** dropped → v = gt, h = ½gt², v = √(2gh). Thrown up at u → time to top u/g, height u²/2g, back down after 2u/g.
 - ⚡ Fruit falls 45 m → t = √(2 × 45 ÷ 10) = **3 s**; from 10 m it lands at √200 ≈ **14 m/s**.
 - ⚡ A bullet reaching 500 m left the gun at √(2 × 10 × 500) = **100 m/s**; reaching its top in 4 s → u = **40 m/s**.
-- At the top: **v = 0, a = g** (still pulled down). Potential energy is greatest there.
+- At the top: **\(v = 0, a = g\)** (still pulled down). Potential energy is greatest there.
 - **Watch out:** thrown from a height above the ground, the time is longer than 2u/g: solve −h = ut − ½gt².
 
 === Step: Motion graphs ===
@@ -358,7 +358,7 @@ N['Linear motion'] = r"""
 - **Area under v–t = distance**: 0 → 20 m/s in 10 s, 20 s steady, stop in 5 s → **550 m**.
 - Ticker tape (50 Hz): **0.02 s** between dots.
 - **Key points:** s–t slope = velocity; v–t slope = acceleration (negative slope = retardation); v–t area = distance; a horizontal v–t line = constant velocity.
-- ⚡ Points (10 s, 15 m/s) and (20 s, 35 m/s) on a v–t line → a = 20 ÷ 10 = **2 m/s²**.
+- ⚡ JAMB 2009: Points (10 s, 15 m/s) and (20 s, 35 m/s) on a v–t line → a = 20 ÷ 10 = **2 m/s²**.
 - ⚡ A v–t trapezium: 0 → 20 m/s in 4 s, steady for 6 s, stops in 2 s → area = ½(12 + 6) × 20 = **180 m**.
 - **Average velocity** = total area ÷ total time.
 - **Watch out:** on a distance against t² graph (from rest) the slope is **½a**, not a.
@@ -381,9 +381,9 @@ N['Linear motion'] = r"""
 - 🧠 **Scalar vs vector: Speed has Size only; Velocity has a Vector (direction).** Distance is scalar, displacement is vector.
 
 ## Quick revision: relationships
-- **v = u + at; s = ut + ½at²; v² = u² + 2as; s = ½(u + v)t.**
-- **Free fall: h = ½gt², v = √(2gh); thrown up: H = u²/2g, T = 2u/g.**
-- **nth second: sₙ = u + ½a(2n − 1).**
+- **\(v = u + at\); \(s = ut + \tfrac{1}{2}at^{2}\); \(v^{2} = u^{2} + 2as\); \(s = \tfrac{1}{2}(u + v)t\).**
+- **Free fall: \(h = \tfrac{1}{2}gt^{2}\), \(v = \sqrt{2gh}\); thrown up: H = u²/2g, T = 2u/g.**
+- **nth second: \(s_{n} = u + \tfrac{1}{2}a(2n - 1)\).**
 - **Stopping distance = u²/2a.**
 """
 
@@ -392,19 +392,19 @@ N['Projectiles'] = r"""
 - A **projectile** is any body **thrown (projected) into the air** that then moves **under the action of gravity alone** (air resistance ignored); e.g. a kicked football, a thrown javelin or stone, a bullet from a gun, a bomb dropped from a moving plane, water from a hose, a long jumper.
 - Its path (**trajectory**) is a **parabola**.
 - **Key idea:** the **horizontal and vertical motions are independent**:
-  - **horizontally**: **no force** (no air resistance), so the **horizontal velocity is constant**: **uₓ = u cos θ** throughout; horizontal acceleration = 0;
+  - **horizontally**: **no force** (no air resistance), so the **horizontal velocity is constant**: **\(u_{x} = u \cos \theta\)** throughout; horizontal acceleration = 0;
   - **vertically**: **acceleration = g downward**; vertical velocity starts at **u_y = u sin θ**, decreases to **zero at the highest point**, then increases downward.
   - At the **highest point**, the velocity is **horizontal (= u cos θ)**, not zero; the acceleration is still **g downward** everywhere.
 
 ## Projectile fired at an angle θ to the horizontal (with speed u)
 - **Time to reach maximum height:** t = **u sin θ ÷ g**.
-- **Time of flight** (back to the same level): **T = 2u sin θ ÷ g**.
+- **Time of flight** (back to the same level): **\(T = 2u \sin \theta \div g\)**.
 - **Maximum height:** **H = u² sin²θ ÷ 2g**.
-- **Horizontal range:** **R = u² sin 2θ ÷ g** (= horizontal velocity × time of flight = u cos θ × 2u sin θ/g).
+- **Horizontal range:** **\(R = u^{2} \sin 2\theta \div g\)** (= horizontal velocity × time of flight = u cos θ × 2u sin θ/g).
 - **Maximum range** occurs when sin 2θ = 1, i.e. **θ = 45°**: **R_max = u² ÷ g**.
 - **Complementary angles** (θ and 90° − θ, e.g. 30° and 60°) give the **same range** (but different heights and times; the larger angle goes higher and stays longer).
-- **Position at time t:** x = (u cos θ)t; y = (u sin θ)t − ½gt².
-- **Velocity at time t:** vₓ = u cos θ; v_y = u sin θ − gt; speed = √(vₓ² + v_y²).
+- **Position at time t:** \(x = (u \cos \theta )t\); \(y = (u \sin \theta )t - \tfrac{1}{2}gt^{2}\).
+- **Velocity at time t:** \(v_{x} = u \cos \theta\); v_y = u sin θ − gt; speed = √(vₓ² + v_y²).
 - **Worked example:** a ball is kicked at 20 m/s at 30° to the horizontal (g = 10):
   - horizontal component = 20 cos 30° = **17.3 m/s**; vertical = 20 sin 30° = **10 m/s**;
   - time to the top = 10 ÷ 10 = **1 s**; time of flight = **2 s**;
@@ -416,7 +416,7 @@ N['Projectiles'] = r"""
 ## Projectile fired horizontally from a height h
 - E.g. a stone thrown horizontally off a cliff, a ball rolling off a table, a bomb released from an aircraft flying horizontally (the bomb keeps the plane's horizontal velocity).
 - **Initial vertical velocity = 0**, horizontal velocity = u (constant).
-- **Time to reach the ground: h = ½gt² → t = √(2h ÷ g)** (the same as for a body **dropped** from the same height, whatever u is).
+- **Time to reach the ground: \(h = \tfrac{1}{2}gt^{2}\) → t = √(2h ÷ g)** (the same as for a body **dropped** from the same height, whatever u is).
 - **Horizontal distance (range) = u × t = u√(2h/g)**.
 - **Vertical velocity on landing = gt**; resultant speed = √(u² + (gt)²); angle with the horizontal tan α = gt ÷ u.
 - **Worked example:** a ball is thrown horizontally at 15 m/s from a cliff 80 m high (g = 10): t = √(160 ÷ 10) = **4 s**; horizontal distance = 15 × 4 = **60 m**; vertical velocity on landing = 40 m/s; speed = √(225 + 1600) ≈ **42.7 m/s**.
@@ -432,8 +432,8 @@ N['Projectiles'] = r"""
 ## Common traps
 - **Horizontal velocity is constant (u cos θ); vertical acceleration is g.**
 - **At the highest point: vertical velocity = 0, but speed = u cos θ (not zero) and acceleration = g.**
-- **T = 2u sin θ/g; H = u² sin²θ/2g; R = u² sin 2θ/g.**
-- **Maximum range at 45°: R = u²/g.**
+- **\(T = 2u \sin \theta /g\); H = u² sin²θ/2g; \(R = u^{2} \sin 2\theta /g\).**
+- **Maximum range at 45°: \(R = u^{2}/g\).**
 - **30° and 60° give the same range.**
 - **Fired horizontally: time depends only on height: t = √(2h/g)**, the same as dropping.
 - Don't forget **sin 2θ** in the range formula (sin 60° for θ = 30°).
@@ -461,7 +461,7 @@ N['Projectiles'] = r"""
 ## Angle formulas 🧠 "Two-u-sin over g; u-squared sin-squared over 2g; u-squared sin 2θ over g"
 - **Time of flight T = 2u sin θ ÷ g.**
 - **Max height H = u² sin²θ ÷ 2g.**
-- **Range R = u² sin 2θ ÷ g**; **max at 45°: R = u²/g**.
+- **Range R = u² sin 2θ ÷ g**; **max at 45°: \(R = u^{2}/g\)**.
 - 20 m/s at 30°: T = **2 s**, H = **5 m**, R = **34.6 m**. 30° and 60° → same range.
 
 === Step: Fired sideways from a height ===
@@ -486,7 +486,7 @@ N['Projectiles'] = r"""
 - 🧠 **"Sideways launch falls like a drop."** t = √(2h/g).
 
 ## Quick revision: relationships
-- **T = 2u sin θ/g; H = u² sin² θ/2g; R = u² sin 2θ/g; R_max = u²/g.**
+- **\(T = 2u \sin \theta /g\); H = u² sin² θ/2g; \(R = u^{2} \sin 2\theta /g\); R_max = u²/g.**
 """
 
 N['Motion in a circle'] = r"""
@@ -495,18 +495,18 @@ N['Motion in a circle'] = r"""
 - Its **speed is constant** but its **velocity is changing** (direction changes continuously), so it **is accelerating**. Its velocity at any point is along the **tangent** to the circle.
 
 ## Angular quantities
-- **Angular displacement (θ):** the angle swept out at the centre, in **radians**: **θ = s ÷ r** (arc length ÷ radius). **2π rad = 360°**; 1 rad ≈ 57.3°.
-- **Angular velocity (ω):** the **rate of change of angular displacement**: **ω = θ ÷ t**; unit **rad s⁻¹**.
-  - **ω = 2π ÷ T = 2πf** (T = period, the time for one revolution; f = frequency in revolutions per second, Hz).
+- **Angular displacement (θ):** the angle swept out at the centre, in **radians**: **\(\theta = s \div r\)** (arc length ÷ radius). **\(2\pi rad = 360^\circ\)**; 1 rad ≈ 57.3°.
+- **Angular velocity (ω):** the **rate of change of angular displacement**: **\(\omega = \theta \div t\)**; unit **rad s⁻¹**.
+  - **\(\omega = 2\pi \div T = 2\pi f\)** (T = period, the time for one revolution; f = frequency in revolutions per second, Hz).
 - **Linear (tangential) speed v = ωr**.
   - Example: a wheel of radius 0.5 m makes 10 revolutions per second: ω = 2π × 10 = **62.8 rad s⁻¹**; v = 62.8 × 0.5 = **31.4 m/s**.
   - Example: converting 120 revolutions per minute: f = 2 Hz → ω = 4π = **12.6 rad s⁻¹**.
-- **Angular acceleration (α):** the rate of change of angular velocity: **α = (ω₂ − ω₁) ÷ t**; unit rad s⁻². Linear (tangential) acceleration a = αr.
-- **Equations for uniform angular acceleration** (like the linear ones): ω₂ = ω₁ + αt; θ = ω₁t + ½αt²; ω₂² = ω₁² + 2αθ.
+- **Angular acceleration (α):** the rate of change of angular velocity: **\(\alpha = (\omega_{2} - \omega_{1}) \div t\)**; unit rad s⁻². Linear (tangential) acceleration a = αr.
+- **Equations for uniform angular acceleration** (like the linear ones): \(\omega_{2} = \omega_{1} + \alpha t\); \(\theta = \omega_{1}t + \tfrac{1}{2}\alpha t^{2}\); \(\omega_{2}^{2} = \omega_{1}^{2} + 2\alpha \theta\).
 
 ## Centripetal acceleration and force
-- A body in circular motion has an acceleration **directed towards the centre** of the circle: the **centripetal acceleration**: **a = v² ÷ r = ω²r = vω**.
-- By F = ma, there must be a **resultant force towards the centre**, the **centripetal force**: **F = mv² ÷ r = mω²r**.
+- A body in circular motion has an acceleration **directed towards the centre** of the circle: the **centripetal acceleration**: **\(a = v^{2} \div r = \omega^{2}r = v\omega\)**.
+- By F = ma, there must be a **resultant force towards the centre**, the **centripetal force**: **\(F = mv^{2} \div r = m\omega^{2}r\)**.
 - **The centripetal force is not a new kind of force**: it is provided by an existing force:
   - **tension** in the string (stone whirled on a string);
   - **friction** between the tyres and the road (car rounding a flat bend);
@@ -526,103 +526,103 @@ N['Motion in a circle'] = r"""
 - **Applications of circular motion:**
   - **centrifuge** (separating cream from milk, blood cells from plasma, solids from liquids: the denser particles move outward);
   - **spin drier** (water leaves through the holes in the drum because there's not enough force to keep it moving in a circle);
-  - **banking of roads and race tracks**: the outer edge is raised so that a component of the normal reaction provides the centripetal force, reducing reliance on friction: **tan θ = v² ÷ rg**;
+  - **banking of roads and race tracks**: the outer edge is raised so that a component of the normal reaction provides the centripetal force, reducing reliance on friction: **\(\tan \theta = v^{2} \div rg\)**;
   - **a cyclist leans inwards** when rounding a bend;
-  - **vertical circle:** a bucket of water swung in a vertical circle does not spill if it moves fast enough: at the top, the minimum speed is **v = √(rg)** (gravity alone provides the centripetal force); tension is greatest at the bottom (T = mg + mv²/r) and least at the top (T = mv²/r − mg);
+  - **vertical circle:** a bucket of water swung in a vertical circle does not spill if it moves fast enough: at the top, the minimum speed is **\(v = \sqrt{rg}\)** (gravity alone provides the centripetal force); tension is greatest at the bottom (T = mg + mv²/r) and least at the top (T = mv²/r − mg);
   - **satellites:** gravity provides the centripetal force (see "Gravitational field");
   - the **conical pendulum**, the governor of a steam engine, the **merry-go-round**, the "wall of death", the speedometer and the cream separator.
 
 ## Common traps
 - **Uniform circular motion: constant speed, changing velocity → acceleration towards the centre.**
-- **a = v²/r = ω²r; F = mv²/r = mω²r**, directed **towards the centre**.
-- **v = ωr; ω = 2π/T = 2πf**; convert rpm to rev/s (÷ 60) first.
+- **\(a = v^{2}/r = \omega^{2}r\); \(F = mv^{2}/r = m\omega^{2}r\)**, directed **towards the centre**.
+- **\(v = \omega r\); \(\omega = 2\pi /T = 2\pi f\)**; convert rpm to rev/s (÷ 60) first.
 - **If the string breaks, the body moves along the tangent.**
 - **Centrifugal force is fictitious**; the real force is centripetal (inward).
 - **The centripetal force does no work** (it's perpendicular to the velocity).
-- **Doubling the speed quadruples the centripetal force** (F ∝ v²); halving the radius doubles it (at the same v).
+- **Doubling the speed quadruples the centripetal force** (\(F \propto v^{2}\)); halving the radius doubles it (at the same v).
 
 ## Quick revision
 - Uniform circular motion; tangential velocity; acceleration despite constant speed.
 - Angular displacement (radians), angular velocity ω = θ/t = 2πf, v = ωr; angular acceleration and its equations.
-- Centripetal acceleration and force: a = v²/r = ω²r; F = mv²/r; what provides it.
+- Centripetal acceleration and force: \(a = v^{2}/r = \omega^{2}r\); \(F = mv^{2}/r\); what provides it.
 - Breaking string → tangent; no work done.
 - Centrifugal force (apparent); applications: centrifuge, spin drier, banking, vertical circle, satellites.
 
 === Easy ways to remember ===
 ## In one minute
 - **Steady speed in a circle still means acceleration, pointing to the centre.**
-- **F = mv²/r**: something real (tension, friction, gravity) must supply it.
+- **\(F = mv^{2}/r\)**: something real (tension, friction, gravity) must supply it.
 - **Cut the string → off along the tangent.**
 
 === Step: Angular velocity ===
 ## Angles and turns 🧠 "One turn = 2π radians"
-- **θ = s/r** (radians); 2π rad = 360°.
-- **ω = θ/t = 2π/T = 2πf** (rad/s).
-- **v = ωr**: radius 0.5 m, 10 rev/s → ω = **62.8 rad/s**, v = **31.4 m/s**.
+- **\(\theta = s/r\)** (radians); \(2\pi rad = 360^\circ\).
+- **\(\omega = \theta /t = 2\pi /T = 2\pi f\)** (rad/s).
+- **\(v = \omega r\)**: radius 0.5 m, 10 rev/s → ω = **62.8 rad/s**, v = **31.4 m/s**.
 - 120 rpm = 2 rev/s → ω = **4π rad/s**.
 
 === Step: Centripetal force ===
 ## Centripetal 🧠 "Centre-Seeking: mv² over r"
-- **a = v²/r = ω²r**, towards the centre.
-- **F = mv²/r = mω²r**: 0.5 kg, 4 m/s, 2 m string → **4 N** of tension.
+- **\(a = v^{2}/r = \omega^{2}r\)**, towards the centre.
+- **\(F = mv^{2}/r = m\omega^{2}r\)**: 0.5 kg, 4 m/s, 2 m string → **4 N** of tension.
 - Supplied by: **tension, friction, gravity, electric attraction, banking, magnetic force**.
-- **F ∝ v²**: double the speed → four times the force. No work done.
+- **\(F \propto v^{2}\)**: double the speed → four times the force. No work done.
 
 === Step: Centrifugal effects and uses ===
 ## Uses 🧠 "Spin dries, Separates, and Satellites stay up"
 - **Centrifugal force** is only apparent (inertia); string cut → **tangent**.
 - **Centrifuge, cream separator, spin drier**: dense bits/water go outward.
-- **Banked roads**: tan θ = v²/rg; cyclists lean in.
+- **Banked roads**: \(\tan \theta = v^{2}/rg\); cyclists lean in.
 - **Vertical circle:** at the top, minimum speed **√(rg)**; tension biggest at the bottom.
 
 ## Quick summary
-- Angular displacement, velocity and acceleration; v = ωr.
+- Angular displacement, velocity and acceleration; \(v = \omega r\).
 - Centripetal acceleration and force.
 - Centrifugal force; applications.
 
 ## Quick revision: memory hooks
-- 🧠 **"v = ωr" — "very wide road."**
+- 🧠 **"\(v = \omega r\)" — "very wide road."**
 - 🧠 **"Centripetal = Centre-seeking."**
 - 🧠 **"Double the speed, four times the pull."**
 - 🧠 **"Cut the string, off on the tangent."**
 - 🧠 **"Steady speed, changing velocity":** circular motion is accelerated motion.
 
 ## Quick revision: relationships
-- **v = ωr; ω = 2π/T = 2πf.**
-- **a = v²/r = ω²r; F = mv²/r = mω²r.**
+- **\(v = \omega r\); \(\omega = 2\pi /T = 2\pi f\).**
+- **\(a = v^{2}/r = \omega^{2}r\); \(F = mv^{2}/r = m\omega^{2}r\).**
 """
 
 N['Simple harmonic motion (S.H.M)'] = r"""
 ## What S.H.M. is
-- **Simple harmonic motion (S.H.M.)** is the **oscillatory motion of a body whose acceleration is always directed towards a fixed point (the equilibrium position) and is directly proportional to its displacement from that point**: **a = −ω²x** (the minus sign: the acceleration is opposite to the displacement).
-- The **restoring force** is proportional to the displacement: F = −kx.
+- **Simple harmonic motion (S.H.M.)** is the **oscillatory motion of a body whose acceleration is always directed towards a fixed point (the equilibrium position) and is directly proportional to its displacement from that point**: **\(a = -\omega^{2}x\)** (the minus sign: the acceleration is opposite to the displacement).
+- The **restoring force** is proportional to the displacement: \(F = -kx\).
 - **Examples:** a **simple pendulum** (small swings), a **mass on a spring** (vertical or horizontal), a **loaded test tube** floating and bobbing in water, a liquid oscillating in a U-tube, the **prongs of a tuning fork**, a vibrating string, the balance wheel of a watch, atoms vibrating in a solid, the motion of the projection of a body moving in a circle onto a diameter.
 
 ## Terms
 - **Amplitude (A or r):** the **maximum displacement** from the equilibrium position (m).
-- **Period (T):** the time for **one complete oscillation** (s). **T = 2π ÷ ω**.
-- **Frequency (f):** the number of complete oscillations per second (Hz): **f = 1 ÷ T**; **ω = 2πf** (angular frequency).
-- **Displacement (x):** the distance from the equilibrium position at any time: **x = A sin ωt** (or A cos ωt).
+- **Period (T):** the time for **one complete oscillation** (s). **\(T = 2\pi \div \omega\)**.
+- **Frequency (f):** the number of complete oscillations per second (Hz): **\(f = 1 \div T\)**; **\(\omega = 2\pi f\)** (angular frequency).
+- **Displacement (x):** the distance from the equilibrium position at any time: **\(x = A \sin \omega t\)** (or A cos ωt).
 - **Phase:** the stage of an oscillation (how far through its cycle).
 - Example: a pendulum makes 20 oscillations in 40 s: T = 40 ÷ 20 = **2 s**, f = **0.5 Hz**.
 
 ## Velocity and acceleration in S.H.M.
-- **Velocity: v = ω√(A² − x²)**.
+- **Velocity: \(v = \omega \sqrt{A^{2} - x^{2}}\)**.
   - **Maximum velocity v_max = ωA**, at the **equilibrium position** (x = 0);
-  - **zero velocity at the extreme positions** (x = ±A).
-- **Acceleration: a = −ω²x**.
+  - **zero velocity at the extreme positions** (\(x = \pm A\)).
+- **Acceleration: \(a = -\omega^{2}x\)**.
   - **Maximum acceleration a_max = ω²A**, at the **extreme positions**;
   - **zero acceleration at the equilibrium position**.
-- **Worked example:** a body moves in S.H.M. with amplitude 0.1 m and period 2 s: ω = 2π ÷ 2 = π rad s⁻¹; v_max = π × 0.1 = **0.314 m/s**; a_max = π² × 0.1 = **0.987 m s⁻²**; speed at x = 0.06 m: v = π√(0.01 − 0.0036) = π × 0.08 = **0.251 m/s**.
+- **Worked example:** a body moves in S.H.M. with amplitude 0.1 m and period 2 s: \(\omega = 2\pi \div 2 = \pi rad s^{-1}\); v_max = π × 0.1 = **0.314 m/s**; a_max = π² × 0.1 = **0.987 m s⁻²**; speed at x = 0.06 m: v = π√(0.01 − 0.0036) = π × 0.08 = **0.251 m/s**.
 - **Relation to circular motion:** S.H.M. is the projection, on a diameter, of a body moving round a circle with uniform angular velocity ω.
 
 ## Period of a simple pendulum and of a spring
-- **Simple pendulum** (a small bob on a light inextensible string, small angles < about 10°): **T = 2π√(l ÷ g)**.
+- **Simple pendulum** (a small bob on a light inextensible string, small angles < about 10°): **\(T = 2\pi \sqrt{l \div g}\)**.
   - T depends **only on the length l and g**: **not on the mass of the bob** or the amplitude (for small swings).
-  - **T ∝ √l**: making the length **four times** as long **doubles** the period; T² ∝ l, so a graph of **T² against l** is a straight line through the origin with **slope 4π²/g** → **g = 4π² ÷ slope** (the experiment to measure g).
+  - **\(T \propto \sqrt{l}\)**: making the length **four times** as long **doubles** the period; T² ∝ l, so a graph of **T² against l** is a straight line through the origin with **slope 4π²/g** → **g = 4π² ÷ slope** (the experiment to measure g).
   - Example: l = 1.0 m, g = 9.8 m s⁻²: T = 2π√(1/9.8) ≈ **2.0 s** (a "seconds pendulum", which takes 1 s for each swing across).
   - A pendulum clock **loses time** (runs slow) in hot weather (length increases), at the equator or high altitudes (g smaller), and on the moon (g is one-sixth: T is √6 ≈ 2.45 times longer).
-- **Mass on a spring:** **T = 2π√(m ÷ k)** (k = spring constant, N/m): depends on the **mass and the stiffness**, not on g.
+- **Mass on a spring:** **\(T = 2\pi \sqrt{m \div k}\)** (k = spring constant, N/m): depends on the **mass and the stiffness**, not on g.
   - Example: a 0.4 kg mass on a spring of k = 40 N/m: T = 2π√(0.01) = **0.628 s**.
   - For a vertical spring, k = mg ÷ e (e = static extension), so T = 2π√(e ÷ g).
 
@@ -631,7 +631,7 @@ N['Simple harmonic motion (S.H.M)'] = r"""
   - **kinetic energy is maximum at the equilibrium position** (maximum speed), zero at the extremes;
   - **potential energy is maximum at the extreme positions**, minimum at the equilibrium position;
   - **total energy E = ½mω²A² = ½kA²** (proportional to the **square of the amplitude**).
-  - KE = ½mω²(A² − x²); PE = ½mω²x² (for a spring, ½kx²).
+  - \(\text{KE} = \tfrac{1}{2}m\omega^{2}(A^{2} - x^{2})\); PE = ½mω²x² (for a spring, ½kx²).
 - **Damping:** in practice, friction and air resistance remove energy, so the **amplitude decreases** gradually with time (**damped oscillation**); the period remains almost the same. Heavy damping is used in car shock absorbers and in moving-coil meters (so the needle settles quickly).
 
 ## Forced vibration and resonance
@@ -651,7 +651,7 @@ N['Simple harmonic motion (S.H.M)'] = r"""
 - **S.H.M.: acceleration ∝ displacement and directed towards the equilibrium point (a = −ω²x).**
 - **Maximum speed (ωA) at the centre; maximum acceleration (ω²A) at the extremes.** At the centre a = 0; at the extremes v = 0.
 - **Pendulum period T = 2π√(l/g): independent of the mass and of small amplitudes.**
-- **T ∝ √l**: four times the length → twice the period.
+- **\(T \propto \sqrt{l}\)**: four times the length → twice the period.
 - **Spring T = 2π√(m/k)**: does not depend on g.
 - **Energy ∝ amplitude²**; damping reduces the amplitude, not the period (much).
 - **Resonance: driving frequency = natural frequency → maximum amplitude.**
@@ -660,21 +660,21 @@ N['Simple harmonic motion (S.H.M)'] = r"""
 - Definition (a = −ω²x) and examples.
 - Amplitude, period, frequency, ω = 2πf, x = A sin ωt.
 - v = ω√(A² − x²), v_max = ωA; a_max = ω²A.
-- T = 2π√(l/g); T² vs l graph to find g; T = 2π√(m/k).
-- Energy interchange; E = ½mω²A²; damping.
+- \(T = 2\pi \sqrt{l/g}\); T² vs l graph to find g; \(T = 2\pi \sqrt{m/k}\).
+- Energy interchange; \(E = \tfrac{1}{2}m\omega^{2}A^{2}\); damping.
 - Free and forced vibration; resonance; uses and dangers.
 
 === Easy ways to remember ===
 ## In one minute
-- **S.H.M. = pulled back to the middle, harder the further you go** (a = −ω²x).
+- **S.H.M. = pulled back to the middle, harder the further you go** (\(a = -\omega^{2}x\)).
 - **Fast in the middle, stopped at the ends.**
 - **Pendulum: T = 2π√(l/g), mass doesn't matter.**
 
 === Step: What S.H.M. means ===
 ## Definition 🧠 "Always pulled Home, and harder the farther away"
-- **a = −ω²x**: acceleration ∝ displacement, towards the centre.
+- **\(a = -\omega^{2}x\)**: acceleration ∝ displacement, towards the centre.
 - Examples: **pendulum, mass on a spring, tuning fork, bobbing test tube, U-tube liquid**.
-- **Amplitude** = max displacement; **period T** = time for one oscillation; **f = 1/T**; **ω = 2πf**.
+- **Amplitude** = max displacement; **period T** = time for one oscillation; **\(f = 1/T\)**; **\(\omega = 2\pi f\)**.
 - 20 swings in 40 s → T = **2 s**, f = **0.5 Hz**.
 - **Key points:** in S.H.M. the acceleration is proportional to the displacement and points back to the centre. Amplitude = the largest displacement; period = time for one full swing.
 - ⚡ 10 oscillations in 8.0 s → T = **0.8 s**, f = **1.25 Hz**.
@@ -682,10 +682,10 @@ N['Simple harmonic motion (S.H.M)'] = r"""
 
 === Step: Speed and acceleration ===
 ## Where things peak 🧠 "Speed Centre, Acceleration Ends"
-- **v = ω√(A² − x²)**; **v_max = ωA** at the centre; **v = 0** at the ends.
-- **a = −ω²x**; **a_max = ω²A** at the ends; **a = 0** at the centre.
+- **\(v = \omega \sqrt{A^{2} - x^{2}}\)**; **v_max = ωA** at the centre; **v = 0** at the ends.
+- **\(a = -\omega^{2}x\)**; **a_max = ω²A** at the ends; **a = 0** at the centre.
 - A = 0.1 m, T = 2 s → ω = π, v_max = **0.314 m/s**, a_max = **0.99 m/s²**.
-- **Formula:** v_max = ωA at the centre; a_max = ω²A at the ends; ω = 2π/T.
+- **Formula:** v_max = ωA at the centre; a_max = ω²A at the ends; \(\omega = 2\pi /T\).
 - ⚡ T = 0.02 s, A = 0.25 m → **≈ 78.5 m/s** at the centre.
 - **Watch out:** at the ends the speed is zero but the acceleration is greatest.
 
@@ -695,13 +695,13 @@ N['Simple harmonic motion (S.H.M)'] = r"""
 - **4 × length → 2 × period**; plot **T² vs l**, g = 4π²/slope.
 - **Spring T = 2π√(m/k)**: 0.4 kg, 40 N/m → **0.63 s**.
 - Clock slow in heat (longer l), at the equator or on the moon (smaller g).
-- **Formula:** T = 2π√(L/g); T = 2π√(m/k).
+- **Formula:** \(T = 2\pi \sqrt{L/g}\); \(T = 2\pi \sqrt{m/k}\).
 - ⚡ Length doubled → 2.0 s becomes **2.83 s**. ⚡ 17.0 s → 8.5 s after shortening 1.5 m → L = **2 m**.
 - **Watch out:** the bob's mass does not change a pendulum's period.
 
 === Step: Energy and resonance ===
 ## Energy and resonance 🧠 "KE in the middle, PE at the ends; Match the frequency, Max the amplitude"
-- KE max at the centre, PE max at the ends; **E = ½kA²** (∝ A²).
+- KE max at the centre, PE max at the ends; **\(E = \tfrac{1}{2}kA^{2}\)** (∝ A²).
 - **Damping** shrinks the amplitude (shock absorbers).
 - **Forced vibration** follows the driver; **resonance** when driving f = natural f → huge amplitude.
 - Uses: radio tuning, resonance tube, instruments. Dangers: bridges (soldiers **break step**).
@@ -713,22 +713,22 @@ N['Simple harmonic motion (S.H.M)'] = r"""
 - Energy, damping, forced vibration and resonance.
 
 ## Quick revision: memory hooks
-- 🧠 **"Always pulled home, harder the further":** a = −ω²x.
+- 🧠 **"Always pulled home, harder the further":** \(a = -\omega^{2}x\).
 - 🧠 **"Speed at the Centre, Stop at the ends; Acceleration at the ends."**
-- 🧠 **"Pendulum: Length Leads, mass doesn't matter."** T = 2π√(L/g).
+- 🧠 **"Pendulum: Length Leads, mass doesn't matter."** \(T = 2\pi \sqrt{L/g}\).
 - 🧠 **"Four times the length, twice the period."**
 - 🧠 **"Same length, same swing"** (Barton's pendulums resonate).
 - 🧠 **"Break step on the bridge."**
 
 ## Quick revision: relationships
-- **T = 1/f; ω = 2π/T; a = −ω²x; v_max = ωA; a_max = ω²A.**
+- **\(T = 1/f\); \(\omega = 2\pi /T\); \(a = -\omega^{2}x\); v_max = ωA; a_max = ω²A.**
 - **Pendulum T = 2π√(L/g); spring T = 2π√(m/k).**
 """
 
 N['Gravitational field'] = r"""
 ## Newton's law of universal gravitation
 - **Law:** **every particle of matter in the universe attracts every other particle with a force that is directly proportional to the product of their masses and inversely proportional to the square of the distance between their centres**:
-  - **F = G m₁m₂ ÷ r²**
+  - **\(F = G m_{1}m_{2} \div r^{2}\)**
   - **G = universal gravitational constant = 6.67 × 10⁻¹¹ N m² kg⁻²**.
 - Gravitational force is **always attractive**, acts along the line joining the centres, and is the **weakest** of the fundamental forces (noticeable only for very large masses like planets).
 - **Inverse square law:** doubling the distance makes the force **one quarter**; tripling it makes it one ninth; halving it makes it four times.
@@ -736,11 +736,11 @@ N['Gravitational field'] = r"""
 
 ## Gravitational field and field strength
 - A **gravitational field** is the **region around a mass in which another mass experiences a gravitational force**. **Field lines** around the earth point radially **inward** (towards its centre).
-- **Gravitational field strength (g)** at a point is the **force per unit mass** placed there: **g = F ÷ m**; unit **N kg⁻¹** (equivalent to m s⁻²); it is the same as the **acceleration due to gravity**.
-- At the earth's surface: mg = GMm ÷ R² → **g = GM ÷ R²** (M = mass of the earth ≈ 6 × 10²⁴ kg; R = radius ≈ 6.4 × 10⁶ m) → **g ≈ 9.8 m s⁻²**.
-  - So **GM = gR²** (a useful substitution).
+- **Gravitational field strength (g)** at a point is the **force per unit mass** placed there: **\(g = F \div m\)**; unit **N kg⁻¹** (equivalent to m s⁻²); it is the same as the **acceleration due to gravity**.
+- At the earth's surface: \(mg = GMm \div R^{2}\) → **\(g = GM \div R^{2}\)** (M = mass of the earth ≈ 6 × 10²⁴ kg; R = radius ≈ 6.4 × 10⁶ m) → **g ≈ 9.8 m s⁻²**.
+  - So **\(GM = gR^{2}\)** (a useful substitution).
   - **Mass of the earth M = gR² ÷ G** ≈ 9.8 × (6.4 × 10⁶)² ÷ 6.67 × 10⁻¹¹ ≈ **6.0 × 10²⁴ kg** ("weighing the earth").
-- **Above the earth's surface** (height h): **g' = GM ÷ (R + h)²** → g decreases with height; at a distance **2R from the centre** (h = R), g' = g ÷ 4.
+- **Above the earth's surface** (height h): **\(g' = GM \div (R + h)^{2}\)** → g decreases with height; at a distance **2R from the centre** \((h = R)\), \(g' = g \div 4\).
 - **Inside the earth**, g decreases towards the centre and is **zero at the centre**.
 
 ## Variation of g on the earth's surface
@@ -764,22 +764,22 @@ N['Gravitational field'] = r"""
 - On the **moon**, g ≈ 1.6 m s⁻² (about **one-sixth** of the earth's): a 60 kg astronaut has a mass of 60 kg but weighs about 100 N instead of 600 N.
 
 ## Gravitational potential and conservative fields
-- **Gravitational potential (V)** at a point is the **work done in bringing a unit mass from infinity to that point**: **V = −GM ÷ r**; unit **J kg⁻¹**. It is **negative** (work is done by the field as the mass is brought in; potential is zero at infinity and decreases towards the mass).
-- **Potential energy** of mass m at distance r: **U = −GMm ÷ r**. Near the surface, the change in PE when raised through h is **mgh**.
+- **Gravitational potential (V)** at a point is the **work done in bringing a unit mass from infinity to that point**: **\(V = -GM \div r\)**; unit **J kg⁻¹**. It is **negative** (work is done by the field as the mass is brought in; potential is zero at infinity and decreases towards the mass).
+- **Potential energy** of mass m at distance r: **\(U = -GMm \div r\)**. Near the surface, the change in PE when raised through h is **mgh**.
 - **Conservative fields:** a field in which the **work done in moving a body between two points is independent of the path taken** (and the work done round a closed path is zero); mechanical energy is conserved. **Gravitational and electrostatic fields are conservative.**
 - **Non-conservative forces:** the work done **depends on the path**; energy is lost as heat; e.g. **friction, air resistance, viscous drag**.
 
 ## Escape velocity
 - The **escape velocity** is the **minimum velocity with which a body must be projected from the earth's surface so that it escapes completely from the earth's gravitational field** (never returns).
-- KE = the work needed to reach infinity: ½mv² = GMm ÷ R → **v_e = √(2GM ÷ R) = √(2gR)**.
+- KE = the work needed to reach infinity: \(\tfrac{1}{2}mv^{2} = GMm \div R\) → **v_e = √(2GM ÷ R) = √(2gR)**.
   - For the earth: v_e = √(2 × 9.8 × 6.4 × 10⁶) ≈ **11.2 km/s** (1.12 × 10⁴ m/s).
   - It **does not depend on the mass** of the body.
   - The moon's escape velocity (≈ 2.4 km/s) is so low that gas molecules escape easily, so the **moon has no atmosphere**.
 
 ## Satellites, orbits and weightlessness
-- For a satellite of mass m orbiting at radius r, gravity provides the centripetal force: **GMm ÷ r² = mv² ÷ r** → **orbital speed v = √(GM ÷ r)**; for a low orbit near the surface (r ≈ R), **v = √(gR) ≈ 7.9 km/s**.
-- **Period of the orbit:** T = 2πr ÷ v = **2π√(r³ ÷ GM)**: so **T² ∝ r³** (**Kepler's third law**).
-- **Kepler's laws:** (1) planets move in **ellipses** with the sun at one focus; (2) the line joining a planet to the sun **sweeps out equal areas in equal times**; (3) **T² ∝ r³**.
+- For a satellite of mass m orbiting at radius r, gravity provides the centripetal force: **\(GMm \div r^{2} = mv^{2} \div r\)** → **orbital speed v = √(GM ÷ r)**; for a low orbit near the surface (r ≈ R), **v = √(gR) ≈ 7.9 km/s**.
+- **Period of the orbit:** T = 2πr ÷ v = **2π√(r³ ÷ GM)**: so **\(T^{2} \propto r^{3}\)** (**Kepler's third law**).
+- **Kepler's laws:** (1) planets move in **ellipses** with the sun at one focus; (2) the line joining a planet to the sun **sweeps out equal areas in equal times**; (3) **\(T^{2} \propto r^{3}\)**.
 - A **parking (geostationary) orbit** is an orbit in which a satellite has a **period of 24 hours**, the same as the earth's rotation, and moves **in the same direction (west to east) over the equator**, so it **stays above the same point** on the earth: radius about **42 000 km** from the centre (≈ 36 000 km above the surface). Used for **communication (telephone, TV broadcasting, internet)** and weather satellites.
 - **Weightlessness:** an astronaut in an orbiting spacecraft (or in a freely falling lift) feels **weightless** because she and the craft are **falling freely together** with the same acceleration (g), so there is **no reaction force** from the floor. Gravity still acts (it provides the centripetal force); the **apparent weight is zero**. Similar effects: a person in a lift whose cable has broken; a diver at the top of a dive.
 - **Uses of satellites:** communication, weather forecasting, navigation (GPS), surveying and mapping, spying/military, scientific research (telescopes in space).
@@ -787,7 +787,7 @@ N['Gravitational field'] = r"""
 ## Common traps
 - **F = Gm₁m₂/r²: inverse square**; double r → F ÷ 4.
 - **G = 6.67 × 10⁻¹¹ N m² kg⁻²** is universal; **g** varies.
-- **g = GM/R²**; GM = gR²; **g is zero at the centre of the earth**.
+- **\(g = GM/R^{2}\)**; \(GM = gR^{2}\); **g is zero at the centre of the earth**.
 - **g is greater at the poles** (smaller radius, no rotation effect).
 - **Mass is constant; weight = mg changes.**
 - **Gravitational potential is negative** (zero at infinity).
@@ -798,43 +798,43 @@ N['Gravitational field'] = r"""
 
 ## Quick revision
 - Newton's law of gravitation; G; the inverse square law.
-- Field, field strength g = F/m; g = GM/R²; variation of g with height, depth, latitude.
+- Field, field strength g = F/m; \(g = GM/R^{2}\); variation of g with height, depth, latitude.
 - Mass vs weight table.
 - Gravitational potential V = −GM/r; conservative and non-conservative fields.
-- Escape velocity √(2gR); orbital speed √(GM/r); T² ∝ r³; Kepler's laws.
+- Escape velocity √(2gR); orbital speed √(GM/r); \(T^{2} \propto r^{3}\); Kepler's laws.
 - Parking orbits; weightlessness; uses of satellites.
 
 === Easy ways to remember ===
 ## In one minute
 - **F = Gm₁m₂/r²**: twice as far → a quarter of the pull.
-- **g = GM/R²**: biggest at the poles, zero at the centre.
+- **\(g = GM/R^{2}\)**: biggest at the poles, zero at the centre.
 - **Escape 11.2 km/s; geostationary 24 h; weightless because falling.**
 
 === Step: The law of gravitation ===
 ## Gravitation 🧠 "Masses multiply, distance squared divides"
-- **F = Gm₁m₂ ÷ r²**, G = **6.67 × 10⁻¹¹ N m² kg⁻²**, always attractive.
+- **\(F = Gm_{1}m_{2} \div r^{2}\)**, G = **6.67 × 10⁻¹¹ N m² kg⁻²**, always attractive.
 - **Inverse square:** 2r → F/4; 3r → F/9; r/2 → 4F.
-- Field strength **g = F/m** (N/kg) = acceleration due to gravity.
-- **g = GM/R² ≈ 9.8 m/s²**; GM = gR²; mass of the earth ≈ 6 × 10²⁴ kg.
+- Field strength **\(g = F/m\)** (N/kg) = acceleration due to gravity.
+- **g = GM/R² ≈ 9.8 m/s²**; \(GM = gR^{2}\); mass of the earth ≈ 6 × 10²⁴ kg.
 
 === Step: How g varies ===
 ## g changes 🧠 "Poles are Plump with g"
 - **g is larger at the poles** (closer to the centre, no rotation effect) than at the equator.
-- g falls with **height**: g' = GM/(R + h)²; at h = R, g/4.
+- g falls with **height**: \(g' = GM/(R + h)^{2}\); \(at h = R, g/4\).
 - g falls with **depth**: **zero at the centre**.
 - **Mass constant; weight = mg changes**; the moon's g ≈ 1/6 of the earth's.
 
 === Step: Potential and escape ===
 ## Escape 🧠 "Root 2gR to get free"
-- **V = −GM/r** (J/kg), negative, zero at infinity.
+- **\(V = -GM/r\)** (J/kg), negative, zero at infinity.
 - **Conservative fields** (gravity, electric): work doesn't depend on the path; **friction** is non-conservative.
 - **Escape velocity v = √(2gR) ≈ 11.2 km/s**, mass doesn't matter.
 - The moon's low escape velocity → **no atmosphere**.
 
 === Step: Satellites and weightlessness ===
 ## Orbits 🧠 "Gravity is the string that whirls the satellite"
-- GMm/r² = mv²/r → **v = √(GM/r)**; near the surface **√(gR) ≈ 7.9 km/s**.
-- **T² ∝ r³** (Kepler's third law); planets move in ellipses; equal areas in equal times.
+- GMm/r² = mv²/r → **\(v = \sqrt{GM/r}\)**; near the surface **√(gR) ≈ 7.9 km/s**.
+- **\(T^{2} \propto r^{3}\)** (Kepler's third law); planets move in ellipses; equal areas in equal times.
 - **Parking orbit:** **24 h**, over the equator, west → east, ≈ 36 000 km up: TV and phone satellites.
 - **Weightless** in orbit because astronaut and craft **fall freely together**, not because gravity is gone.
 
@@ -853,7 +853,7 @@ N['Gravitational field'] = r"""
 - 🧠 **"Orbiting = falling forever"** (weightlessness).
 
 ## Quick revision: relationships
-- **F = Gm₁m₂/r²; g = GM/R²; W = mg.**
-- **g at height h: g' = g R²/(R + h)².**
+- **F = Gm₁m₂/r²; \(g = GM/R^{2}\); \(W = mg\).**
+- **g at height h: \(g' = g R^{2}/(R + h)^{2}\).**
 - **Escape v = √(2gR); orbital v = √(GM/r).**
 """

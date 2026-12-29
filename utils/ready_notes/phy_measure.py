@@ -73,7 +73,7 @@ N['Units'] = r"""
 | nano | n | 10⁻⁹ |
 | pico | p | 10⁻¹² |
 
-- **Conversions:** 1 km = 1000 m; 1 cm = 10⁻² m; 1 mm = 10⁻³ m; 1 μm = 10⁻⁶ m; 1 g = 10⁻³ kg; 1 tonne = 1000 kg; 1 litre = 1 dm³ = 1000 cm³ = 10⁻³ m³; **1 cm³ = 10⁻⁶ m³**; **1 cm² = 10⁻⁴ m²**; 1 hour = 3600 s; 1 km/h = 1000/3600 m/s = **5/18 m/s** (so 72 km/h = 20 m/s).
+- **Conversions:** 1 km = 1000 m; 1 cm = 10⁻² m; 1 mm = 10⁻³ m; 1 μm = 10⁻⁶ m; 1 g = 10⁻³ kg; 1 tonne = 1000 kg; 1 litre = 1 dm³ = 1000 cm³ = 10⁻³ m³; **\(1 cm^{3} = 10^{-6} m^{3}\)**; **\(1 cm^{2} = 10^{-4} m^{2}\)**; 1 hour = 3600 s; 1 km/h = 1000/3600 m/s = **5/18 m/s** (so 72 km/h = 20 m/s).
 - **Density conversion:** 1 g/cm³ = **1000 kg/m³** (water: 1 g/cm³ = 1000 kg/m³).
 
 ## Common traps
@@ -93,8 +93,8 @@ N['Units'] = r"""
 === Easy ways to remember ===
 ## In one minute
 - **Seven base units**, everything else is built from them.
-- Build a derived unit by **putting units into the formula**: N = kg m s⁻², J = N m, W = J/s.
-- **km/h × 5/18 = m/s.**
+- Build a derived unit by **putting units into the formula**: \(N = kg m s^{-2}\), \(J = N m\), \(W = J/s\).
+- **\(km/h \times 5/18 = m/s\).**
 
 === Step: The seven base units ===
 ## Base units 🧠 "My Kind Sister Always Keeps Cool Moods" (metre, kilogram, second, ampere, kelvin, candela, mole)
@@ -114,7 +114,7 @@ N['Units'] = r"""
 === Step: Prefixes and conversions ===
 ## Prefixes 🧠 "Tiny Giants Make Kites; milli micro nano pico"
 - T 10¹², G 10⁹, M 10⁶, k 10³ … m 10⁻³, μ 10⁻⁶, n 10⁻⁹, p 10⁻¹².
-- **1 cm² = 10⁻⁴ m²; 1 cm³ = 10⁻⁶ m³; 1 litre = 1000 cm³.**
+- **\(1 cm^{2} = 10^{-4} m^{2}\); \(1 cm^{3} = 10^{-6} m^{3}\); 1 litre = 1000 cm³.**
 - **1 g/cm³ = 1000 kg/m³.**
 - **72 km/h × 5/18 = 20 m/s.**
 
@@ -251,13 +251,13 @@ N['Physical quantities'] = r"""
 
 ## Key definitions to know
 - **Mass:** the quantity of matter in a body; a scalar; measured in kg; the same everywhere; a measure of **inertia**.
-- **Weight:** the force with which the earth (or a planet) attracts a body: **W = mg** (g ≈ 9.8 m s⁻², often 10 m s⁻² in exams); a vector, in newtons; varies from place to place (greater at the poles than at the equator; about one-sixth on the moon).
+- **Weight:** the force with which the earth (or a planet) attracts a body: **\(W = mg\)** (g ≈ 9.8 m s⁻², often 10 m s⁻² in exams); a vector, in newtons; varies from place to place (greater at the poles than at the equator; about one-sixth on the moon).
   - Example: a 60 kg man weighs 60 × 10 = **600 N** on earth and about 100 N on the moon, but his mass is 60 kg in both places.
-- **Density (ρ):** mass per unit volume: **ρ = m ÷ V**. E.g. a block of mass 240 g and volume 30 cm³ has ρ = 8 g/cm³ = **8000 kg/m³**.
+- **Density (ρ):** mass per unit volume: **\(\rho = m \div V\)**. E.g. a block of mass 240 g and volume 30 cm³ has ρ = 8 g/cm³ = **8000 kg/m³**.
 - **Relative density** = density of substance ÷ density of water (no unit).
 - **Speed** = distance ÷ time; **velocity** = displacement ÷ time.
 - **Acceleration** = change in velocity ÷ time taken.
-- **Force:** a push or pull that changes (or tends to change) the state of rest or uniform motion of a body; **F = ma**.
+- **Force:** a push or pull that changes (or tends to change) the state of rest or uniform motion of a body; **\(F = ma\)**.
 - **Work** = force × distance moved in the direction of the force; **energy** = the ability (capacity) to do work; **power** = rate of doing work.
 - **Pressure** = force per unit area (perpendicular force).
 
@@ -270,7 +270,7 @@ N['Physical quantities'] = r"""
 - **Mass (kg, scalar, constant) vs weight (N, vector, W = mg, varies with g).**
 - **Speed is scalar; velocity is vector. Distance is scalar; displacement is vector.**
 - **Energy, work, power, pressure and temperature are scalars**, even though force is a vector.
-- **ρ = m/V; 1 g/cm³ = 1000 kg/m³.**
+- **\(\rho = m/V\); 1 g/cm³ = 1000 kg/m³.**
 
 ## Quick revision
 - Fundamental quantities (7) and derived quantities with their defining equations and units.
@@ -281,7 +281,7 @@ N['Physical quantities'] = r"""
 === Easy ways to remember ===
 ## In one minute
 - **Seven fundamental quantities**; every other quantity is a **recipe** made from them.
-- **Mass stays, weight changes** (W = mg).
+- **Mass stays, weight changes** (\(W = mg\)).
 - **Scalar = size only; vector = size + direction.**
 
 === Step: Fundamental vs derived ===
@@ -293,7 +293,7 @@ N['Physical quantities'] = r"""
 === Step: Mass, weight and density ===
 ## Mass and weight 🧠 "Mass is Matter, Weight is Pull"
 - **Mass:** amount of matter, **kg**, same everywhere, measured by a balance.
-- **Weight:** pull of gravity, **W = mg**, **newtons**, smaller on the moon: 60 kg → 600 N on earth.
+- **Weight:** pull of gravity, **\(W = mg\)**, **newtons**, smaller on the moon: 60 kg → 600 N on earth.
 - **Density ρ = m ÷ V**: 240 g ÷ 30 cm³ = 8 g/cm³ = **8000 kg/m³**.
 - **Relative density** = ρ(substance) ÷ ρ(water), no unit.
 
@@ -340,12 +340,12 @@ N['Dimensions and limitations'] = r"""
 | Strain, refractive index, angles | ratio | **dimensionless** (M⁰L⁰T⁰) |
 
 - **Uses of dimensions:**
-  1. **checking whether an equation is correct (dimensionally consistent)**: every term on both sides of an equation must have the **same dimensions** (principle of homogeneity). E.g. v = u + at: [LT⁻¹] = [LT⁻¹] + [LT⁻²][T] = [LT⁻¹] ✓. s = ut + ½at²: [L] = [L] + [L] ✓. (Dimensionless numbers like ½ or 2π cannot be checked this way.)
-  2. **deriving the relationship between quantities**: e.g. the period T of a pendulum depends on length l, mass m and g: T = k lˣ mʸ gᶻ → [T] = [L]ˣ[M]ʸ[LT⁻²]ᶻ → M: y = 0; T: −2z = 1 → z = −½; L: x + z = 0 → x = ½ → **T = k√(l/g)** (k = 2π found by experiment);
+  1. **checking whether an equation is correct (dimensionally consistent)**: every term on both sides of an equation must have the **same dimensions** (principle of homogeneity). E.g. v = u + at: \([LT^{-1}] = [LT^{-1}] + [LT^{-2}][T] = [LT^{-1}]\) ✓. s = ut + ½at²: \([L] = [L] + [L]\) ✓. (Dimensionless numbers like ½ or 2π cannot be checked this way.)
+  2. **deriving the relationship between quantities**: e.g. the period T of a pendulum depends on length l, mass m and g: T = k lˣ mʸ gᶻ → [T] = [L]ˣ[M]ʸ[LT⁻²]ᶻ → M: y = 0; T: −2z = 1 → z = −½; L: \(x + z = 0\) → x = ½ → **\(T = k\sqrt{l/g}\)** (k = 2π found by experiment);
   3. **finding the units/dimensions of a constant**: e.g. G in F = Gm₁m₂/r² has units N m² kg⁻²;
   4. **converting units** between systems.
 - **Worked example:** find the dimensions of **power**: P = work ÷ time = ML²T⁻² ÷ T = **ML²T⁻³**. Of **pressure**: F ÷ A = MLT⁻² ÷ L² = **ML⁻¹T⁻²**.
-- **Example (exponent):** if velocity v depends on force F, length l and mass m as v = Fˣ lʸ mᶻ: LT⁻¹ = (MLT⁻²)ˣ Lʸ Mᶻ → T: −2x = −1 → x = ½; M: x + z = 0 → z = −½; L: x + y = 1 → y = ½ → **v = √(Fl/m)** (speed of a wave on a string).
+- **Example (exponent):** if velocity v depends on force F, length l and mass m as v = Fˣ lʸ mᶻ: LT⁻¹ = (MLT⁻²)ˣ Lʸ Mᶻ → T: −2x = −1 → x = ½; M: \(x + z = 0\) → z = −½; L: \(x + y = 1\) → y = ½ → **\(v = \sqrt{Fl/m}\)** (speed of a wave on a string).
 - **Limitations:** dimensions cannot give dimensionless constants (2π, ½), cannot handle sums of terms, trigonometric, exponential or logarithmic functions, and cannot distinguish quantities with the same dimensions (work and torque).
 
 ## Limitations of experimental measurements
@@ -407,8 +407,8 @@ N['Dimensions and limitations'] = r"""
 
 === Step: Using dimensions ===
 ## Using them 🧠 "Same on both sides, or it's wrong"
-- Check: v = u + at → LT⁻¹ = LT⁻¹ + (LT⁻²)(T) ✓.
-- Derive: T = k lˣ mʸ gᶻ → **x = ½, y = 0, z = −½** → T = k√(l/g).
+- Check: \(v = u + at\) → \(LT^{-1} = LT^{-1} + (LT^{-2})(T)\) ✓.
+- Derive: T = k lˣ mʸ gᶻ → **\(x = \tfrac{1}{2}, y = 0, z = -\tfrac{1}{2}\)** → \(T = k\sqrt{l/g}\).
 - Find units of constants (G: N m² kg⁻²).
 - Can't find ½ or 2π, can't handle sin, log or sums.
 
@@ -450,9 +450,9 @@ N['Scalars and vectors'] = r"""
 - The **resultant** of two or more vectors is the **single vector that has the same effect** as all of them acting together. The **equilibrant** is the single vector that **balances** them: it is **equal in magnitude and opposite in direction to the resultant**.
 - **Vectors in the same direction:** add: 3 N east + 4 N east = **7 N east**.
 - **Vectors in opposite directions:** subtract: 7 N east + 4 N west = **3 N east**.
-- **Two vectors at right angles:** use **Pythagoras' theorem**: **R = √(A² + B²)**, direction **tan θ = B ÷ A**.
+- **Two vectors at right angles:** use **Pythagoras' theorem**: **\(R = \sqrt{A^{2} + B^{2}}\)**, direction **\(\tan \theta = B \div A\)**.
   - Example: a boy walks 3 km east then 4 km north: displacement = √(3² + 4²) = **5 km**, at tan⁻¹(4/3) = **53.1° north of east** (N 36.9° E).
-- **Two vectors at any angle θ (parallelogram law):** "if two vectors acting at a point are represented in magnitude and direction by the adjacent sides of a parallelogram, their resultant is represented by the **diagonal** of the parallelogram drawn from that point." **R² = A² + B² + 2AB cos θ** (θ = angle between the vectors).
+- **Two vectors at any angle θ (parallelogram law):** "if two vectors acting at a point are represented in magnitude and direction by the adjacent sides of a parallelogram, their resultant is represented by the **diagonal** of the parallelogram drawn from that point." **\(R^{2} = A^{2} + B^{2} + 2AB \cos \theta\)** (θ = angle between the vectors).
   - Example: forces of 3 N and 5 N at 60°: R² = 9 + 25 + 2(3)(5)(0.5) = 49 → **R = 7 N**.
   - **Range of the resultant:** the resultant of A and B lies between **(A − B)** (opposite) and **(A + B)** (same direction). Two forces of 6 N and 8 N can have a resultant anywhere from **2 N to 14 N** (10 N at right angles).
 - **Triangle law (head-to-tail):** draw the second vector starting from the head of the first; the resultant joins the tail of the first to the head of the second. For more vectors, the **polygon law** (head to tail in order).
@@ -478,14 +478,14 @@ N['Scalars and vectors'] = r"""
   - **At right angles:** use Pythagoras: rain falling vertically at 4 m/s seen by a man running at 3 m/s → the rain appears to fall at √(4² + 3²) = **5 m/s**, slanting towards him (so he tilts his umbrella forward).
 - **River crossing:** a boat moving at v (relative to water) across a river flowing at u:
   - if it is pointed **straight across**, its resultant velocity = √(v² + u²) and it lands **downstream**; time to cross = width ÷ v; drift downstream = u × time;
-  - to reach the point **directly opposite**, it must be pointed **upstream** at an angle θ to the bank such that **cos θ = u ÷ v** (or sin α = u/v with the normal), and its speed across = √(v² − u²).
+  - to reach the point **directly opposite**, it must be pointed **upstream** at an angle θ to the bank such that **\(\cos \theta = u \div v\)** (or sin α = u/v with the normal), and its speed across = √(v² − u²).
   - Example: river 60 m wide flowing at 3 m/s, boat 4 m/s pointed straight across: time = 60 ÷ 4 = **15 s**; drift = 3 × 15 = **45 m** downstream; resultant speed = **5 m/s**.
 - **Aircraft in a crosswind:** the same idea (air velocity + wind velocity = ground velocity).
 
 ## Common traps
 - **Speed, distance, mass, energy, work, power, pressure, temperature are scalars; velocity, displacement, force, momentum, acceleration are vectors.**
 - **Resultant of perpendicular vectors = √(A² + B²)** (3 and 4 → 5).
-- **R² = A² + B² + 2AB cos θ** (θ = angle between them); the resultant lies between |A − B| and A + B.
+- **\(R^{2} = A^{2} + B^{2} + 2AB \cos \theta\)** (θ = angle between them); the resultant lies between |A − B| and A + B.
 - **Horizontal component F cos θ, vertical F sin θ** (θ measured from the horizontal).
 - **Inclined plane: W sin θ down the slope, W cos θ into the slope.**
 - **Equilibrant = equal and opposite to the resultant.**
@@ -550,7 +550,7 @@ N['Position, distance and displacement'] = r"""
 - A **frame of reference** is a set of axes (a coordinate system) attached to an observer, relative to which positions and motion are described. Motion is **relative**: a passenger sitting in a moving bus is at rest relative to the bus but moving relative to the road.
 - **Coordinates:**
   - in **one dimension** (a straight line), position is given by a single number with a sign: e.g. x = +5 m (5 m to the right of the origin) or x = −3 m;
-  - in **two dimensions** (a plane), by **Cartesian coordinates (x, y)**, e.g. (3, 4) m, or by **polar coordinates (r, θ)**: a distance r from the origin and an angle θ from a reference direction (e.g. 5 m at 53° north of east). Conversion: **x = r cos θ, y = r sin θ**; **r = √(x² + y²)**, **tan θ = y ÷ x**;
+  - in **two dimensions** (a plane), by **Cartesian coordinates (x, y)**, e.g. (3, 4) m, or by **polar coordinates (r, θ)**: a distance r from the origin and an angle θ from a reference direction (e.g. 5 m at 53° north of east). Conversion: **\(x = r \cos \theta\), \(y = r \sin \theta\)**; **\(r = \sqrt{x^{2} + y^{2}}\)**, **\(\tan \theta = y \div x\)**;
   - in **three dimensions**, (x, y, z).
 - On the **earth's surface**, position is given by **latitude and longitude**, or by **bearings** (compass directions measured clockwise from north, e.g. 060°) and distances.
 
@@ -603,7 +603,7 @@ N['Position, distance and displacement'] = r"""
 === Step: Position and frames of reference ===
 ## Position 🧠 "Where am I? Depends who's watching"
 - Position = location **from an origin**; motion is **relative** to a frame of reference (a passenger is at rest in the bus, moving on the road).
-- 1-D: x = +5 m or −3 m. 2-D: **(x, y)** or **(r, θ)** with **x = r cos θ, y = r sin θ**, r = √(x² + y²).
+- 1-D: x = +5 m or −3 m. 2-D: **(x, y)** or **(r, θ)** with **\(x = r \cos \theta\), \(y = r \sin \theta\)**, r = √(x² + y²).
 - On earth: latitude/longitude or **bearings** (clockwise from north).
 
 === Step: Distance vs displacement ===

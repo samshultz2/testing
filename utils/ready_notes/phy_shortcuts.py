@@ -4,7 +4,7 @@ way to the answer, with a flash example (g = 10 m/s² unless told)."""
 
 S = {}
 
-S['Units'] = """
+S['Units'] = r"""
 ## ⚡ Fundamental (base) SI units
 - **Seven base units:** metre (length), kilogram (mass), second (time), ampere (current), kelvin (temperature), mole (amount), candela (luminous intensity).
 - **Everything else is derived:** newton, joule, watt, pascal, coulomb, volt, ohm, hertz. ⚡ "Which is not fundamental?" → newton, joule, coulomb, etc. Area, thrust and pressure are derived; **mass is not**.
@@ -16,7 +16,7 @@ S['Units'] = """
 - **Flow rate in kg/s:** volume ÷ time × density. ⚡ 540.0 m³ drained in 5.0 h → 540 × 1000 kg ÷ 18 000 s = **30 kg/s**.
 """
 
-S['Measuring instruments'] = """
+S['Measuring instruments'] = r"""
 ## ⚡ Pick the right length instrument
 - **Metre rule:** to 1 mm (0.1 cm) — lengths of tables, rods. **Vernier calipers:** to **0.01 cm (0.1 mm)** — internal and external diameters of tubes, beakers, the length of a glass block. **Micrometer screw gauge:** to **0.01 mm (0.001 cm)** — **thin wires, ball bearings, thickness of paper**.
 - ⚡ Internal diameter of a test tube → **vernier calipers** (their inside jaws). ⚡ Diameter of a thin constantan wire → **micrometer screw gauge**.
@@ -31,7 +31,7 @@ S['Measuring instruments'] = """
 - **Time:** stop-clock or stopwatch.
 """
 
-S['Physical quantities'] = """
+S['Physical quantities'] = r"""
 ## ⚡ Fundamental vs derived
 - **Fundamental quantities:** **length, mass, time**, electric current, temperature, amount of substance, luminous intensity. They are not defined from others.
 - **Derived quantities** come from combining them: **area, volume, velocity, acceleration, force (thrust), pressure, density, work, energy, power, momentum, charge**.
@@ -43,13 +43,13 @@ S['Physical quantities'] = """
 - **PV (pressure × volume) = N m⁻² × m³ = N m = J → the same unit as work/energy.**
 """
 
-S['Dimensions and limitations'] = """
+S['Dimensions and limitations'] = r"""
 ## ⚡ Build any dimension from the formula
 - **Base dimensions: M (mass), L (length), T (time).** Velocity LT⁻¹; acceleration LT⁻²; force MLT⁻².
 - **Momentum = impulse = MLT⁻¹** (impulse has the same dimensions as momentum).
 - **Work = energy = moment of a force = torque = ML²T⁻²** → for the joule, a = 1, b = 2, c = −2. (Acceleration is not one of them.)
 - **Power = ML²T⁻³. Pressure = force ÷ area = ML⁻¹T⁻².** Density ML⁻³.
-- **G** (from F = Gm₁m₂/r²): G = Fr²/m² → **M⁻¹L³T⁻²** (x = −1, y = 3, z = −2).
+- **G** (from F = Gm₁m₂/r²): \(G = Fr^{2}/m^{2}\) → **M⁻¹L³T⁻²** (\(x = -1, y = 3, z = -2\)).
 - **e.m.f. (volt) = work ÷ charge = ML²T⁻³A⁻¹.**
 - **Dimensionless (no dimensions):** relative density, **efficiency**, strain, refractive index, **dielectric constant** (relative permittivity), angles in radians. Momentum is **not** dimensionless.
 - **Length only:** a steel bar's length, width, area (L²) and volume (L³) need length alone; its mass or density do not.
@@ -61,7 +61,7 @@ S['Dimensions and limitations'] = """
 - An **error that is NOT a limitation** of measurement is usually one with nothing to do with the reading (e.g. the colour of the object).
 """
 
-S['Scalars and vectors'] = """
+S['Scalars and vectors'] = r"""
 ## ⚡ Scalar or vector?
 - **A vector needs a size (magnitude) and a direction.** Vectors: displacement, velocity, acceleration, force, weight, **momentum**, **torque**, impulse, electric and magnetic field strength.
 - **Scalars (size only):** distance, speed, mass, time, temperature, **energy (KE, PE)**, work, power, **electric potential**, density, volume, charge, pressure.
@@ -69,7 +69,7 @@ S['Scalars and vectors'] = """
 
 ## ⚡ Adding vectors
 - **Same direction: add. Opposite: subtract. At right angles: Pythagoras; direction tan θ = opposite ÷ adjacent.**
-- ⚡ Boat 40 m/s east across a river flowing 30 m/s south → **50 m/s**, at tan⁻¹(30/40) ≈ **37° south of east**.
+- ⚡ JAMB 1994: Boat 40 m/s east across a river flowing 30 m/s south → **50 m/s**, at tan⁻¹(30/40) ≈ **37° south of east**.
 - ⚡ Forces 7 N and 3 N at right angles → resultant ≈ 7.6 N at tan⁻¹(3/7) ≈ **23°** to the 7 N force.
 - ⚡ Plane heading north at 100 km/h, wind from east to west at 60 km/h → √(100² + 60²) ≈ **117 km/h**, about **31° west of north**.
 - **Any angle:** R² = A² + B² + 2AB cos θ (θ = angle between them).
@@ -82,7 +82,7 @@ S['Scalars and vectors'] = """
 - **Round a full circle:** distance is the whole path, but displacement is **zero** back at the start.
 """
 
-S['Position, distance and displacement'] = """
+S['Position, distance and displacement'] = r"""
 ## ⚡ Position
 - **Position** is where something is, measured from a chosen **origin** (reference point), e.g. as coordinates (x, y) or a distance and a bearing.
 
@@ -95,22 +95,22 @@ S['Position, distance and displacement'] = """
 - Displacement can never be **more** than the distance.
 """
 
-S["Newton's laws of motion"] = """
+S["Newton's laws of motion"] = r"""
 ## ⚡ F = ma with the net force
 - **Net force = the forces in the direction of motion − those against it** (friction, opposite pulls). ⚡ 100 N and 60 N in opposite directions on 10 kg → a = 40 ÷ 10 = **4 m/s²**.
 - **Forces at right angles:** add them with Pythagoras first. ⚡ 12 N and 5 N on 5 kg → 13 N → **2.6 m/s²**.
-- **Blocks pushed or pulled together:** a = F ÷ (total mass). ⚡ P 27.3 kg and Q 6.2 kg pushed by F → a = F ÷ 33.5.
-- **Ratios:** F ∝ ma. ⚡ Masses 3 : 1, accelerations 2 : 9 → forces 6 : 9 = **2 : 3**. ⚡ Mass doubled, force halved → **a/4**.
+- **Blocks pushed or pulled together:** a = F ÷ (total mass). ⚡ P 27.3 kg and Q 6.2 kg pushed by F → \(a = F \div 33.5\).
+- **Ratios:** \(F \propto ma\). ⚡ Masses 3 : 1, accelerations 2 : 9 → forces 6 : 9 = **2 : 3**. ⚡ Mass doubled, force halved → **a/4**.
 - **F = ma then v = u + at.** ⚡ 16 N on 4 kg from rest → a = 4 → after 5 s, **20 m/s**.
 - **Retarding force = m × deceleration = m(u − v)/t.** ⚡ 25 kg, 20 m/s² → **500 N**. ⚡ 8 kg from 30 m/s to rest in 2.5 s → **96 N**.
 
 ## ⚡ Smooth slope
-- **a = g sin θ** down a smooth incline (the mass doesn't matter). ⚡ 30° → **5 m/s²**; 60° → 10 × 0.866 ≈ **8.66 m/s²**.
+- **\(a = g \sin \theta\)** down a smooth incline (the mass doesn't matter). ⚡ 30° → **5 m/s²**; 60° → 10 × 0.866 ≈ **8.66 m/s²**.
 - With friction: a = (mg sin θ − friction) ÷ m.
 
-## ⚡ Lifts, ropes and scales: R = m(g ± a)
-- **Accelerating up (or slowing while going down): R = m(g + a)** → you feel heavier.
-- **Accelerating down (or slowing while going up): R = m(g − a)** → you feel lighter. Scale reads less than your weight → the lift **accelerates downwards**.
+## ⚡ Lifts, ropes and scales: \(R = m(g \pm a)\)
+- **Accelerating up (or slowing while going down): \(R = m(g + a)\)** → you feel heavier.
+- **Accelerating down (or slowing while going up): \(R = m(g - a)\)** → you feel lighter. Scale reads less than your weight → the lift **accelerates downwards**.
 - **Free fall (a = g): R = 0** → weightless (a man in a falling lift feels no weight).
 - ⚡ 1000 kg lift going down at 1.0 m/s² → T = 1000 × (10 − 1) = **9000 N**.
 - ⚡ Force to lift 60 kg at 10 m/s² upwards → 60 × (10 + 10) = **1200 N**.
@@ -118,7 +118,7 @@ S["Newton's laws of motion"] = """
 - **Apparent loss of weight = ma.** ⚡ 70 kg, going down at 1.5 m/s² → **105 N**.
 
 ## ⚡ Momentum and impulse
-- **p = mv (kg m/s = N s).** ⚡ 5.0 kg at 10 m/s → **50 kg m/s**.
+- **\(p = mv (kg m/s = N s)\).** ⚡ 5.0 kg at 10 m/s → **50 kg m/s**.
 - **Impulse = Ft = change in momentum = m(v − u).** ⚡ 5 N for 5 s from rest → **25 kg m/s**.
 - **Force = change in momentum ÷ time.** ⚡ 16 → 21 kg m/s in 0.5 s → **10 N**. ⚡ 12 → 16 kg m/s in 0.2 s → **20 N**.
 - **Rebound: the velocity changes sign, so add the speeds.** ⚡ 0.8 kg hits a wall at 5 m/s and comes back at 5 m/s → impulse = 0.8 × (5 + 5) = **8 N s**.
@@ -128,11 +128,11 @@ S["Newton's laws of motion"] = """
 - Bending your knees on landing, crumple zones, padded gloves: a **longer time** → a smaller force for the same Δp.
 
 ## ⚡ Collisions: total momentum before = total momentum after
-- **Stick together:** v = (m₁u₁ + m₂u₂) ÷ (m₁ + m₂).
-- ⚡ 0.05 kg bullet at 200 m/s into a 0.95 kg block → v = 10 ÷ 1.0 = **10 m/s**.
-- ⚡ 0.1 kg arrow at 15 m/s into a 0.4 kg block → 1.5 ÷ 0.5 = **3 m/s**.
+- **Stick together:** \(v = (m_{1}u_{1} + m_{2}u_{2}) \div (m_{1} + m_{2})\).
+- ⚡ JAMB 2021: 0.05 kg bullet at 200 m/s into a 0.95 kg block → v = 10 ÷ 1.0 = **10 m/s**.
+- ⚡ JAMB 1997: 0.1 kg arrow at 15 m/s into a 0.4 kg block → 1.5 ÷ 0.5 = **3 m/s**.
 - ⚡ 12 kg at 4.2 m/s hits 18 kg at rest, they join → 50.4 ÷ 30 = **1.68 m/s**.
-- ⚡ 800 kg at 80 km/h and 1200 kg at 40 km/h, same direction, stick → (64 000 + 48 000) ÷ 2000 = **56 km/h**.
+- ⚡ WAEC 2019: 800 kg at 80 km/h and 1200 kg at 40 km/h, same direction, stick → (64 000 + 48 000) ÷ 2000 = **56 km/h**.
 - **Explosions and recoil** (start at rest, total momentum 0): m₁v₁ = m₂v₂ in opposite directions. ⚡ 40 kg boy jumps off at 1.5 m/s → the board gets 60 kg m/s backwards.
 - **Elastic:** momentum and KE both conserved. **Inelastic:** momentum conserved, **KE decreases** (to heat, sound). Bodies that stick together = perfectly inelastic.
 
@@ -143,7 +143,7 @@ S["Newton's laws of motion"] = """
 - **Towing:** the force the car exerts on the bus equals the force the bus exerts on the car (3rd law), even while they speed up.
 """
 
-S['Types and causes of motion'] = """
+S['Types and causes of motion'] = r"""
 ## ⚡ The four types of motion
 - **Translational (linear):** the whole body moves from place to place (a car along a road, a falling stone).
 - **Rotational:** turning about an axis (a wheel, a fan, the earth spinning).
@@ -158,23 +158,23 @@ S['Types and causes of motion'] = """
 - **Not a force:** quantities like mass, energy, power, momentum or inertia.
 """
 
-S['Linear motion'] = """
+S['Linear motion'] = r"""
 ## ⚡ Units first
 - **km/h → m/s: ÷ 3.6 (× 5/18).** 90 km/h = **25 m/s**, 72 km/h = 20 m/s, 36 km/h = 10 m/s.
 - Distance at a steady speed: **s = speed × time** (keep the units matching). ⚡ 120 km/h for 4 min → 120 × 4/60 = **8 km**.
 
 ## ⚡ Pick the equation by the missing quantity
-- No s: **v = u + at** · No v: **s = ut + ½at²** · No t: **v² = u² + 2as** · No a: **s = ½(u + v)t**.
+- No s: **\(v = u + at\)** · No v: **\(s = ut + \tfrac{1}{2}at^{2}\)** · No t: **\(v^{2} = u^{2} + 2as\)** · No a: **\(s = \tfrac{1}{2}(u + v)t\)**.
 - **Average speed = (u + v)/2 only when the acceleration is uniform.**
 - ⚡ 15 m/s, accelerating at 4 m/s² for 10 s → s = 150 + 200 = **350 m**.
 - ⚡ a = 4 m/s² covers 250 m in 10 s: 250 = 10u + 200 → **u = 5 m/s**.
 
 ## ⚡ From rest: ready answers
-- **s = ½at², v = at, v² = 2as.** ⚡ 2 m/s² for 4 s → **16 m**. ⚡ 2 m/s² over 9 m → v = √36 = **6 m/s**. ⚡ 3 m/s² over 24 m → **12 m/s**.
+- **\(s = \tfrac{1}{2}at^{2}\), \(v = at\), \(v^{2} = 2as\).** ⚡ 2 m/s² for 4 s → **16 m**. ⚡ 2 m/s² over 9 m → v = √36 = **6 m/s**. ⚡ 3 m/s² over 24 m → **12 m/s**.
 - **a = 2s/t².** ⚡ 40 m in 10 s from rest → a = 80 ÷ 100 = **0.8 m/s²**.
 - Distances in successive equal seconds go **1 : 3 : 5 : 7** (odd numbers); total distance ∝ t².
-- **Distance in the nth second: sₙ = u + ½a(2n − 1).** ⚡ From rest, a = 10 m/s², the 10th second → 5 × 19 = **95 m**.
-- Same distance, different accelerations from rest: **t ∝ 1/√a**. ⚡ X has twice Y's acceleration → t_X : t_Y = **1 : √2**.
+- **Distance in the nth second: \(s_{n} = u + \tfrac{1}{2}a(2n - 1)\).** ⚡ From rest, a = 10 m/s², the 10th second → 5 × 19 = **95 m**.
+- Same distance, different accelerations from rest: **\(t \propto 1/\sqrt{a}\)**. ⚡ X has twice Y's acceleration → t_X : t_Y = **1 : √2**.
 
 ## ⚡ Stopping
 - **Time to stop = u ÷ deceleration.** ⚡ 20 m/s at 2 m/s² → **10 s**.
@@ -183,24 +183,24 @@ S['Linear motion'] = """
 
 ## ⚡ Graphs
 - **s–t: slope = velocity** (a straight line = uniform velocity; flat = at rest). **v–t: slope = acceleration; area = distance.**
-- **Slope from two points:** a = (v₂ − v₁) ÷ (t₂ − t₁). ⚡ (10 s, 15 m/s) and (20 s, 35 m/s) → **2 m/s²**. ⚡ (5, 15) and (20, 60) → **3 m/s²**.
+- **Slope from two points:** \(a = (v_{2} - v_{1}) \div (t_{2} - t_{1})\). ⚡ (10 s, 15 m/s) and (20 s, 35 m/s) → **2 m/s²**. ⚡ (5, 15) and (20, 60) → **3 m/s²**.
 - **Area:** triangle = ½ × base × height; trapezium = ½ × (sum of the parallel sides) × width. Add the pieces for the total distance.
 - **Average velocity from a v–t graph** = total area ÷ total time.
 - **s against t² graph** (from rest): a straight line with **slope = ½a**.
 - Two bodies on a distance–time graph meet where their lines cross.
-- **Velocity as a formula:** acceleration = rate of change. ⚡ v = 10 + 2t² → a = 4t → at t = 5 s, **20 m/s²**.
+- **Velocity as a formula:** acceleration = rate of change. ⚡ \(v = 10 + 2t^{2}\) → \(a = 4t\) → at t = 5 s, **20 m/s²**.
 
 ## ⚡ Free fall (g = 10 m/s²)
 - **Dropped:** v = gt, h = 5t², v = √(2gh), t = √(2h/g).
 - ⚡ 3 s → **45 m**. ⚡ 45 m → **3 s**. ⚡ 10 m → v = √200 = **14.1 m/s**. ⚡ 25 m → v = **22.4 m/s**, t = **2.24 s**. ⚡ 50 m → t = √10 = **3.16 s**.
 - **Thrown up at u:** time to the top = u/g; maximum height = u²/2g; back to the start after 2u/g. **At the top v = 0, but a = g.**
 - ⚡ 15 m/s up → top after **1.5 s**. ⚡ Top after 4 s → u = **40 m/s**. ⚡ Reaches 500 m → u = √(2 × 10 × 500) = **100 m/s**.
-- **Thrown up from a height h above the ground:** use −h = ut − 5t² and take the positive root. ⚡ 10 m/s up from 2 m: 5t² − 10t − 2 = 0 → t ≈ **2.2 s**.
-- **Ball dropped from the top while another is thrown up from the bottom at u:** they meet after **t = h ÷ u**.
+- **Thrown up from a height h above the ground:** use −h = ut − 5t² and take the positive root. ⚡ 10 m/s up from 2 m: \(5t^{2} - 10t - 2 = 0\) → t ≈ **2.2 s**.
+- **Ball dropped from the top while another is thrown up from the bottom at u:** they meet after **\(t = h \div u\)**.
 - With no air resistance, a stone and a feather (or steel and wood) land **together**: g is the same for all.
 """
 
-S['Projectiles'] = """
+S['Projectiles'] = r"""
 ## ⚡ Two separate motions
 - **Horizontal: steady speed u cos θ (no acceleration). Vertical: free fall with g downwards all the time.**
 - At the top the vertical velocity is **zero**, but the body still moves horizontally at **u cos θ** (its speed is **not** zero) and its acceleration is still **g**.
@@ -213,23 +213,23 @@ S['Projectiles'] = """
 - **"θ to the vertical" → use 90° − θ to the horizontal.** ⚡ 100 m/s at 60° to the vertical (30° to the horizontal) → T = **10 s**, time to the top **5 s**.
 - **Greatest range at 45°: R_max = u²/g.** ⚡ R_max = 36 m, g = 9.8 → u = √(36 × 9.8) ≈ **18.8 m/s**.
 - **Complementary angles give the same range** (30° and 60°, 15° and 75°); the steeper one goes higher and stays up longer.
-- **R/H = 4 cot θ.** ⚡ R/H = 4 → cot θ = 1 → **θ = 45°**.
+- **\(R/H = 4 \cot \theta\).** ⚡ \(R/H = 4\) → \(\cot \theta = 1\) → **θ = 45°**.
 
 ## ⚡ Fired horizontally from a height h
 - **Time: t = √(2h/g)** (as if simply dropped); **range = u × t**.
 - ⚡ 15 m/s off a 20 m tower → t = **2 s**, lands **30 m** out. ⚡ 20 m/s, lands after 4 s → hill **80 m** high, range **80 m**.
-- ⚡ Cliff 45 m, lands 30 m out → t = 3 s → u = **10 m/s**. ⚡ 7 m/s for 0.3 s → **2.1 m**.
-- **Fired at an angle from a height:** solve −h = (u sin θ)t − ½gt². ⚡ 40 m/s at 30° from 80 m → −80 = 20t − 5t² → **t ≈ 6.5 s**.
+- ⚡ WAEC 2010: Cliff 45 m, lands 30 m out → t = 3 s → u = **10 m/s**. ⚡ 7 m/s for 0.3 s → **2.1 m**.
+- **Fired at an angle from a height:** solve −h = (u sin θ)t − ½gt². ⚡ 40 m/s at 30° from 80 m → \(-80 = 20t - 5t^{2}\) → **t ≈ 6.5 s**.
 """
 
-S['Motion in a circle'] = """
+S['Motion in a circle'] = r"""
 ## ⚡ Angular quantities
-- **v = ωr; ω = 2πf = 2π/T.** ⚡ r = 4 m, v = 10 m/s → **ω = 2.5 rad/s**. ⚡ 50 cycles/s → ω = 100π ≈ **314 rad/s**.
-- **Frequency from speed: f = v/(2πr).** ⚡ r = 0.02 m, v = 0.88 m/s → 0.88 ÷ 0.1257 ≈ **7 Hz**.
+- **\(v = \omega r\); \(\omega = 2\pi f = 2\pi /T\).** ⚡ r = 4 m, v = 10 m/s → **ω = 2.5 rad/s**. ⚡ 50 cycles/s → ω = 100π ≈ **314 rad/s**.
+- **Frequency from speed: \(f = v/(2\pi r)\).** ⚡ r = 0.02 m, v = 0.88 m/s → 0.88 ÷ 0.1257 ≈ **7 Hz**.
 - ⚡ Wheel 1.2 m across at 1 rev/s → v = π × 1.2 ≈ **3.8 m/s**. ⚡ Seconds hand 0.1 m long → v = 2π × 0.1 ÷ 60 ≈ **0.0105 m/s**.
 
-## ⚡ Centripetal force: F = mv²/r = mω²r
-- ⚡ 2 kg at 10 m/s, r = 4 m → **50 N**. ⚡ 1500 kg car at 40 m/s round r = 50 m → **48 000 N**. ⚡ 100 N body (10 kg) at 5 m/s, r = 5 m → **50 N**. ⚡ 5 kg at 7 m/s, r = 3.5 m → **70 N**.
+## ⚡ Centripetal force: \(F = mv^{2}/r = m\omega^{2}r\)
+- ⚡ 2 kg at 10 m/s, r = 4 m → **50 N**. ⚡ JAMB 2007: 1500 kg car at 40 m/s round r = 50 m → **48 000 N**. ⚡ 100 N body (10 kg) at 5 m/s, r = 5 m → **50 N**. ⚡ 5 kg at 7 m/s, r = 3.5 m → **70 N**.
 - **Acceleration a = v²/r = ω²r.** ⚡ r = 2.5 m, ω = 5 rad/s → **62.5 m/s²**. ⚡ 3.6 × 10⁻⁶ kg with a = 4.3 × 10⁷ m/s² → F ≈ **155 N**.
 - **Speed doubled → force (string tension) × 4.** Force doubled at the same radius → speed × √2.
 - The acceleration and the force point **towards the centre**; the velocity is along the **tangent**.
@@ -240,27 +240,27 @@ S['Motion in a circle'] = """
 - Uses: cream separators, spin driers, centrifuges, banked roads and tracks (friction or banking supplies the centripetal force), the "wall of death".
 """
 
-S['Simple harmonic motion (S.H.M)'] = """
+S['Simple harmonic motion (S.H.M)'] = r"""
 ## ⚡ What S.H.M. is
-- **Acceleration ∝ displacement and always directed towards the equilibrium (rest) position: a = −ω²x.**
+- **Acceleration ∝ displacement and always directed towards the equilibrium (rest) position: \(a = -\omega^{2}x\).**
 - A displaced pendulum or spring swings back because a **restoring force** (a component of its weight, or the spring's tension) pulls it towards the rest position.
-- **Period = time for one complete oscillation; f = 1/T; ω = 2πf = 2π/T.**
+- **Period = time for one complete oscillation; \(f = 1/T\); \(\omega = 2\pi f = 2\pi /T\).**
 - ⚡ 10 oscillations in 8.0 s → T = 0.8 s → **f = 1.25 Hz**. ⚡ 20 in 38 s → **T = 1.9 s**.
 - ⚡ 30 oscillations timed as 70 s, 72 s, 67 s → mean 69.67 s → **T ≈ 2.32 s**.
 
 ## ⚡ Where things peak
 - **Speed and KE are greatest at the centre (the lowest point of a pendulum); zero at the ends.** **Acceleration and PE are greatest at the ends; zero at the centre.**
 - Between the centre and an end the body has **both KE and PE**; the total stays the same.
-- **v_max = ωA; a_max = ω²A; v at x = ω√(A² − x²).** ⚡ T = 0.02 s, A = 0.25 m → ω = 100π → v_max = **25π ≈ 78.5 m/s**.
+- **v_max = ωA; a_max = ω²A; \(v at x = \omega \sqrt{A^{2} - x^{2}}\).** ⚡ T = 0.02 s, A = 0.25 m → \(\omega = 100\pi\) → v_max = **25π ≈ 78.5 m/s**.
 - KE against displacement is an **upside-down parabola** (greatest at x = 0); PE is a U-shaped parabola.
 - Displacement and acceleration are always in **opposite** directions (antiphase).
 
 ## ⚡ Pendulums and springs
-- **Simple pendulum: T = 2π√(L/g)** (it does not depend on the mass or, for small swings, the amplitude). **Spring: T = 2π√(m/k).**
-- **T ∝ √L:** length doubled → T × √2. ⚡ 2.0 s → **2.83 s**. Length × 4 → T doubles.
+- **Simple pendulum: \(T = 2\pi \sqrt{L/g}\)** (it does not depend on the mass or, for small swings, the amplitude). **Spring: \(T = 2\pi \sqrt{m/k}\).**
+- **\(T \propto \sqrt{L}\):** length doubled → T × √2. ⚡ 2.0 s → **2.83 s**. Length × 4 → T doubles.
 - ⚡ L = 120 cm, g = 10 → T = 2 × 22/7 × √0.12 ≈ 2.18 s → **f ≈ 0.46 Hz**.
 - **Two pendulums in the same time:** T ∝ 1/(number of swings). ⚡ 400 and 500 swings, T_x = 1.5 s → T_y = 1.5 × 400/500 = **1.2 s**.
-- **Shortened pendulum:** (T₁/T₂)² = L/(L − d). ⚡ 17.0 s → 8.5 s when 1.5 m shorter → 4 = L/(L − 1.5) → **L = 2 m**. ⚡ 5.77 s → 4.60 s when 3 m shorter → L ≈ 8.23 m, new length **≈ 5.23 m**.
+- **Shortened pendulum:** \((T_{1}/T_{2})^{2} = L/(L - d)\). ⚡ 17.0 s → 8.5 s when 1.5 m shorter → \(4 = L/(L - 1.5)\) → **L = 2 m**. ⚡ 5.77 s → 4.60 s when 3 m shorter → L ≈ 8.23 m, new length **≈ 5.23 m**.
 - **Assumptions:** a light, inextensible string; a small (point-like) bob; small swings (under about 10°); no air resistance.
 
 ## ⚡ Resonance
@@ -269,7 +269,7 @@ S['Simple harmonic motion (S.H.M)'] = """
 - **Soldiers break step on a bridge** so their marching does not match the bridge's natural frequency (resonance could damage it). Other examples: tuning a radio, a wine glass shattered by a note, the resonance tube.
 """
 
-S['Gravitational field'] = """
+S['Gravitational field'] = r"""
 ## ⚡ F = Gm₁m₂/r² (G = 6.67 × 10⁻¹¹ N m²/kg²)
 - **Distance halved → 4F; tripled → F/9.** ⚡ 10 N, distance halved → **40 N**. ⚡ 10⁻⁴ N at 0.18 m → at 0.06 m (⅓) → **9 × 10⁻⁴ N**.
 - ⚡ 10²⁴ kg and 10²⁷ kg, 10²⁰ m apart → 6.67 × 10⁻¹¹ × 10⁵¹ ÷ 10⁴⁰ = **6.67 N**.
@@ -277,11 +277,11 @@ S['Gravitational field'] = """
 - **Ratios:** ⚡ a planet 10 × the mass at 2 × the distance → force × 10/4 = **2.5 ×**.
 - **G is the same everywhere** (a universal constant); g is not. F against r is a curve falling as 1/r².
 
-## ⚡ g = GM/R²
+## ⚡ \(g = GM/R^{2}\)
 - ⚡ G = 6.7 × 10⁻¹¹, M = 6 × 10²⁴ kg, R = 6.4 × 10⁶ m → **g ≈ 9.8 N/kg**.
 - **Field strength = weight ÷ mass.** ⚡ 60.0 kg feels 100.2 N on the moon → **1.67 N/kg** (about g/6).
 - **Mass never changes; weight = mg changes.** ⚡ 8 kg taken where g is one-third → mass **8 kg**, weight ≈ **26.7 N**. ⚡ 6.0 N on the moon (g/6) → **36 N** on earth. ⚡ 2.5 × 10³ N on earth → **≈ 417 N** on the moon.
-- **Above the surface: g ∝ 1/r².** ⚡ Height = R (r = 2R) → g/4, so a 400 N missile weighs **100 N**. ⚡ Orbit radius 4R → **g/16**.
+- **Above the surface: \(g \propto 1/r^{2}\).** ⚡ Height = R (r = 2R) → g/4, so a 400 N missile weighs **100 N**. ⚡ Orbit radius 4R → **g/16**.
 - **g is greatest at the poles** and least at the equator (the earth bulges at the equator and spins). It does **not** depend on the mass of the falling body.
 
 ## ⚡ Escape and orbits
@@ -291,25 +291,25 @@ S['Gravitational field'] = """
 - **Geostationary satellite:** period 24 h, above the equator, moving the same way as the earth spins (communications).
 """
 
-S['Equilibrium of particles'] = """
+S['Equilibrium of particles'] = r"""
 ## ⚡ Conditions
 - **A particle is in equilibrium when the sum (resultant) of all the forces on it is zero.** Resolving: Σ horizontal = 0 and Σ vertical = 0.
 - **The equilibrant** is equal and opposite to the resultant. ⚡ A 10 N force at P → a **10 N** force in the opposite direction stops it moving.
 
 ## ⚡ Resultant of two forces
-- **R² = A² + B² + 2AB cos θ.** Greatest when θ = **0°** (R = A + B); least when θ = 180° (R = A − B).
+- **\(R^{2} = A^{2} + B^{2} + 2AB \cos \theta\).** Greatest when θ = **0°** (\(R = A + B\)); least when θ = 180° (R = A − B).
 - ⚡ 12 N and 5 N give 13 N → 12² + 5² = 13², so the angle between them is **90°**.
-- ⚡ Resultant 50 N of two perpendicular forces, one at 30° to it → the forces are 50 cos 30° ≈ **43.3 N** and 50 sin 30° = **25 N**.
+- ⚡ JAMB 2013: Resultant 50 N of two perpendicular forces, one at 30° to it → the forces are 50 cos 30° ≈ **43.3 N** and 50 sin 30° = **25 N**.
 
 ## ⚡ Three forces (strings holding a weight)
 - **Lami's theorem:** each force ÷ the sine of the angle **opposite** it (between the other two) is the same: T₁/sin α = T₂/sin β = W/sin γ.
 - **Triangle of forces:** three forces in equilibrium can be drawn nose to tail as a closed triangle.
-- ⚡ A 162 N bag held by two students whose arms make 60° with each other (each 30° to the vertical) → 2T cos 30° = 162 → **T ≈ 93.5 N**.
-- **Symmetrical strings at θ to the vertical:** 2T cos θ = W. **One horizontal string and one at θ to the vertical:** T cos θ = W, horizontal pull = T sin θ = W tan θ.
-- **A rope at 30° to the vertical** pulling with force F → the horizontal (useful) part is **F sin 30° = F/2**.
+- ⚡ A 162 N bag held by two students whose arms make 60° with each other (each 30° to the vertical) → \(2T \cos 30^\circ = 162\) → **T ≈ 93.5 N**.
+- **Symmetrical strings at θ to the vertical:** \(2T \cos \theta = W\). **One horizontal string and one at θ to the vertical:** T cos θ = W, horizontal pull = T sin θ = W tan θ.
+- **A rope at 30° to the vertical** pulling with force F → the horizontal (useful) part is **\(F \sin 30^\circ = F/2\)**.
 """
 
-S['Principle of moments'] = """
+S['Principle of moments'] = r"""
 ## ⚡ Moments
 - **Moment = force × perpendicular distance from the pivot (N m).** ⚡ 5 N acting 2 m from X at right angles → **10 N m**.
 - **Principle of moments:** in equilibrium, **sum of clockwise moments = sum of anticlockwise moments** (and the upward forces = the downward forces). A **beam balance** works on it.
@@ -317,8 +317,8 @@ S['Principle of moments'] = """
 
 ## ⚡ The metre-rule questions
 - **A uniform rule's weight acts at its centre (50 cm).** Take moments about the pivot.
-- ⚡ 120 g at the 10 cm mark balances the rule on a pivot at 35 cm → 120 × 25 = M × 15 → rule's mass **M = 200 g**.
-- ⚡ Rule of 0.5 N pivoted at 30 cm: its weight acts 20 cm away (10 N cm) → a 2 N force must be 5 cm on the other side, at the **25 cm mark**.
+- ⚡ WAEC 2016: 120 g at the 10 cm mark balances the rule on a pivot at 35 cm → 120 × 25 = M × 15 → rule's mass **M = 200 g**.
+- ⚡ JAMB 1998: Rule of 0.5 N pivoted at 30 cm: its weight acts 20 cm away (10 N cm) → a 2 N force must be 5 cm on the other side, at the **25 cm mark**.
 - ⚡ 22 g hanging 10 cm from A balances a uniform metre rule on a knife-edge 60 cm from B (40 cm from A) → 22 × 30 = M × 10 → **M = 66 g**.
 - ⚡ 90 cm uniform lever, pivot at its centre (45 cm), 30 N load 15 cm from one end (30 cm from the pivot) → effort at the other end = 30 × 30 ÷ 45 = **20 N**.
 - **A string or support holding a rule:** the upward force(s) = the total weight; take moments about one support to find the other.
@@ -329,7 +329,7 @@ S['Principle of moments'] = """
 - **Unit of moment: newton metre (N m).**
 """
 
-S['Equilibrium of rigid bodies'] = """
+S['Equilibrium of rigid bodies'] = r"""
 ## ⚡ Two conditions
 - **1. The resultant force is zero:** upward forces = downward forces, left = right.
 - **2. The resultant moment about any point is zero:** clockwise moments = anticlockwise moments.
@@ -343,12 +343,12 @@ S['Equilibrium of rigid bodies'] = """
 ## ⚡ Components of forces
 - **Down a slope: mg sin θ. Into the slope (normal): mg cos θ.**
 - **A pull at θ to the direction of motion:** the useful part is F cos θ. ⚡ 60° → F/2.
-- ⚡ String pulling a nail at 60° to the wall with force F → the part straight out from the wall is **F cos 30° = F sin 60°**, the part along the wall is F cos 60°.
+- ⚡ String pulling a nail at 60° to the wall with force F → the part straight out from the wall is **\(F \cos 30^\circ = F \sin 60^\circ\)**, the part along the wall is F cos 60°.
 - **Several forces at a point:** resolve each into x and y parts, add them, then R = √(X² + Y²).
-- **Hanging masses on one string:** the upper tension carries both: T = (M₁ + M₂)g; the lower one only M₂g.
+- **Hanging masses on one string:** the upper tension carries both: \(T = (M_{1} + M_{2})g\); the lower one only M₂g.
 """
 
-S['Centre of gravity and stability'] = """
+S['Centre of gravity and stability'] = r"""
 ## ⚡ Centre of gravity
 - **The point where the whole weight seems to act.** For a uniform rod it is at the middle; a uniform circle its centre.
 - **Two masses on a light rod:** take moments: x̄ = (m₁x₁ + m₂x₂) ÷ (m₁ + m₂). ⚡ 40 g at 0 cm and 60 g at 100 cm → x̄ = 6000 ÷ 100 = **60 cm** from the 40 g end.
@@ -361,15 +361,15 @@ S['Centre of gravity and stability'] = """
 - **To make a body more stable:** a **low centre of gravity** and a **wide base**.
 """
 
-S['Friction'] = """
+S['Friction'] = r"""
 ## ⚡ μ = F/R (R = normal reaction = mg on a level surface)
 - **Limiting (static) friction F = μR.** ⚡ 40 kg crate, μ = 0.25 → F = 0.25 × 400 = **100 N** to start it moving. ⚡ 80 kg just moved by 500 N → μ = 500 ÷ 800 = **0.625**.
 - **A body that doesn't move:** friction equals the applied force (up to the limit). ⚡ 8 N on a 5 kg block that stays put → friction = **8 N**.
 - **Moving with acceleration:** friction = applied force − ma. ⚡ 10 N drags 10 kg at 0.2 m/s² → friction = 10 − 2 = 8 N → **μ = 0.08**.
 - **Sliding to a stop:** a = u²/2s, friction = ma, μ = a/g. ⚡ 45 kg at 5 m/s stops in 3 m → a ≈ 4.17 m/s² → friction ≈ **188 N**, μ ≈ **0.42**.
 - **Force at an angle θ (steady speed):** friction = P cos θ; R = W ± P sin θ (+ when pushing down, − when pulling up). ⚡ 400 N box pushed at 30° by 100 N → friction ≈ **86.6 N**, R = 450 N → **μ ≈ 0.19**.
-- **Hanging mass just moving a block on a table:** μ = m₂/m₁.
-- **On a slope: μ = tan θ** when the body is just about to slide; θ is then the **angle of friction** (angle of repose).
+- **Hanging mass just moving a block on a table:** \(\mu = m_{2}/m_{1}\).
+- **On a slope: \(\mu = \tan \theta\)** when the body is just about to slide; θ is then the **angle of friction** (angle of repose).
 
 ## ⚡ Laws of solid friction
 - Friction **opposes motion**; it depends on the **nature of the surfaces** and the **normal reaction**; it is **independent of the area of contact** (and, for sliding, roughly of the speed).
@@ -385,7 +385,7 @@ S['Friction'] = """
 - **A ball falling through a liquid** feels its **weight** (down), **upthrust** and **viscous drag** (up). **Terminal velocity:** weight = upthrust + drag → **no acceleration, constant speed**.
 """
 
-S['Simple machines'] = """
+S['Simple machines'] = r"""
 ## ⚡ The three numbers
 - **MA = load ÷ effort; VR = distance moved by the effort ÷ distance moved by the load; efficiency = MA/VR × 100 % = work out ÷ work in × 100 %.**
 - **MA = efficiency × VR.** **Effort = load ÷ MA.**
@@ -397,9 +397,9 @@ S['Simple machines'] = """
 - Efficiency is always **less than 100 %** (friction, the weight of moving parts). VR does **not** change with friction; MA does.
 
 ## ⚡ Velocity ratios to read off
-- **Pulley block and tackle:** VR = **number of rope sections holding the lower block** (= number of pulleys). Single fixed pulley: VR = 1.
-- **Inclined plane: VR = length ÷ height = 1/sin θ.** 30° → **VR = 2**; VR 10 → **sin θ = 0.1**. A barrel rolled up 30° → VR **2**.
-- **Inclined plane, finding the effort:** ⚡ 7.5 kg (75 N) up 30° at 75 % → MA = 1.5 → **50 N**. ⚡ 30° at 50 % → MA = 1 → effort = the load. ⚡ 120 N up 30° at 60 % → MA 1.2 → **100 N**.
+- **Pulley block and tackle:** VR = **number of rope sections holding the lower block** (= number of pulleys). Single fixed pulley: \(\text{VR} = 1\).
+- **Inclined plane: VR = length ÷ height = 1/sin θ.** 30° → **\(\text{VR} = 2\)**; VR 10 → **\(\sin \theta = 0.1\)**. A barrel rolled up 30° → VR **2**.
+- **Inclined plane, finding the effort:** ⚡ 7.5 kg (75 N) up 30° at 75 % → \(\text{MA} = 1.5\) → **50 N**. ⚡ 30° at 50 % → \(\text{MA} = 1\) → effort = the load. ⚡ 120 N up 30° at 60 % → MA 1.2 → **100 N**.
 - The MA of an inclined plane depends on its **angle** and on **friction**.
 - **Wheel and axle: VR = R/r (or D/d).** ⚡ Wheel 40 cm, axle 8 cm → VR 5; at 80 % → MA **4**. ⚡ Radii 30 cm and 6 cm → VR 5 → ideal effort for 120 N = **24 N**. Ideal MA = **R/r**.
 - **Screw jack: VR = 2πL ÷ pitch.** ⚡ Handle 35 cm, pitch 0.5 cm → 2 × 22/7 × 35 ÷ 0.5 = **440**.
@@ -414,7 +414,7 @@ S['Simple machines'] = """
 - A **machine** is a device that lets a force applied at one point overcome a load at another, usually more conveniently.
 """
 
-S['Elasticity'] = """
+S['Elasticity'] = r"""
 ## ⚡ Hooke's law: F = ke (within the elastic limit)
 - **Extension ∝ load.** ⚡ 10 g gives 5 cm → 15 g gives **7.5 cm**. ⚡ 50 N stretches a 20 m wire by 0.01 m → 0.02 m needs **100 N**.
 - ⚡ 10 N extends a 1 m spring by 0.02 m → 40 N extends it 0.08 m → length **1.08 m**.
@@ -446,18 +446,18 @@ S['Elasticity'] = """
 - Area under the force–extension graph = energy stored.
 """
 
-S['Work, energy and power'] = """
+S['Work, energy and power'] = r"""
 ## ⚡ Work: W = Fs cos θ (joule)
 - ⚡ 80 N at 60° to the motion over 5 m → 80 × 5 × 0.5 = **200 J**. A 100 N pull at 60° does **50 J per metre**.
 - **No work if there is no movement, or the force is ⟂ to the motion** (carrying a load across a level floor, a satellite in a circular orbit).
 - **Work = area under a force–distance graph.** (The area under a force–**velocity** graph is not work: F × v = **power**.)
 - **Work against gravity = mgh** (whatever the path). Gravity does no work on a pendulum bob between two points at the same height.
-- **Work by a gas at constant pressure: W = PΔV.** ⚡ 2 × 10⁻⁶ m³ expanding to 6 times at 2 × 10⁵ Pa → 2 × 10⁵ × 10⁻⁵ = **2 J**.
+- **Work by a gas at constant pressure: \(W = P\Delta V\).** ⚡ 2 × 10⁻⁶ m³ expanding to 6 times at 2 × 10⁵ Pa → 2 × 10⁵ × 10⁻⁵ = **2 J**.
 - **F = ma then W = Fs.** ⚡ 40 N gives 0.1 m/s² from rest for 4 s → s = 0.8 m → **32 J**.
 - **Work = change in KE.** ⚡ 10 N raises KE from 20 J to 60 J → s = 40 ÷ 10 = **4 m**.
 
 ## ⚡ Energy
-- **KE = ½mv²; PE = mgh.** ⚡ 4 kg at 40 m → **1600 J**.
+- **\(\text{KE} = \tfrac{1}{2}mv^{2}\); \(\text{PE} = mgh\).** ⚡ 4 kg at 40 m → **1600 J**.
 - **Falling freely, PE turns into KE; the total stays the same.** ⚡ 300 g from 100 m → KE at the bottom **300 J**. ⚡ 20 kg from 10 m → **2000 J**. ⚡ 1 kg from 10 m, KE at 5 m → **50 J**.
 - ⚡ 100 g moving at 20 m/s at 10 m height → total = 10 J + 20 J = **30 J**.
 - ⚡ 0.1 kg thrown up at 10 m/s from a 10 m tower → KE on hitting the ground = 5 + 10 = **15 J**.
@@ -474,12 +474,12 @@ S['Work, energy and power'] = """
 ## ⚡ Power: P = W/t = Fv (watt)
 - ⚡ 50 N moving a body 500 cm (5 m) in 1 s → **250 W**.
 - ⚡ Pump lifts 200 kg through 6 m in 10 s → 12 000 ÷ 10 = **1200 W**. ⚡ 120 kg through 2 m in 30 s → **80 W**.
-- ⚡ 1600 kg train from rest to 25 m/s in 20 s → KE 500 000 J ÷ 20 = **25 kW**.
+- ⚡ JAMB 2022: 1600 kg train from rest to 25 m/s in 20 s → KE 500 000 J ÷ 20 = **25 kW**.
 - ⚡ 20 N over 500 m at 0.4 kW → t = 10 000 ÷ 400 = **25 s**.
 - **Efficiency = useful output ÷ input × 100 %.** ⚡ 20 N lifted 10 m (200 J) at 40 % efficiency → input **500 J**.
 """
 
-S['Energy and society'] = """
+S['Energy and society'] = r"""
 ## ⚡ Renewable or not
 - **Renewable (never run out):** solar, wind, hydroelectric, **tidal**, geothermal, biomass.
 - **Non-renewable (exhaustible):** **fossil fuels** (coal, oil, natural gas) and nuclear fuel (uranium).
@@ -493,7 +493,7 @@ S['Energy and society'] = """
 - Save energy: insulation, efficient bulbs, switching off appliances, public transport.
 """
 
-S['Energy production'] = """
+S['Energy production'] = r"""
 ## ⚡ Nuclear reactor
 - **Order:** fission in the fuel (uranium) gives **heat** → heat makes **steam** → steam turns the **turbine** → the turbine drives the **generator** → **electricity**.
 - **Moderator** (graphite or heavy water) **slows down fast neutrons** so they cause more fission. The graphite around the fuel rods is a moderator.
@@ -507,7 +507,7 @@ S['Energy production'] = """
 - **Solar:** a **concave mirror** (or converging lens) concentrates the sun's rays; **solar cells (photovoltaic cells)** convert light directly to electricity.
 """
 
-S['Atmospheric pressure'] = """
+S['Atmospheric pressure'] = r"""
 ## ⚡ Barometers
 - **Normal atmospheric pressure = 760 mm (76 cm) of mercury ≈ 1.01 × 10⁵ Pa ≈ 10.3 m of water.**
 - **Least tube length for a liquid barometer:** h = P ÷ (ρg), or by ratio: h = 76 cm × 13.6 ÷ (density in g/cm³). ⚡ Liquid of 16.2 g/cm³ → 76 × 13.6 ÷ 16.2 ≈ **64 cm**.
@@ -527,45 +527,45 @@ S['Atmospheric pressure'] = """
 - **P = weight ÷ area in contact.** ⚡ 10 × 5 × 2 cm block: greatest pressure on the **smallest face** (5 × 2 cm), least on the biggest (10 × 5 cm).
 """
 
-S['Pressure in liquids'] = """
-## ⚡ P = hρg
+S['Pressure in liquids'] = r"""
+## ⚡ \(P = h\rho g\)
 - **Pressure in a liquid depends on the depth and the density only** (not on the shape of the vessel or the surface area), and acts **equally in all directions** at a point.
 - ⚡ 12 m of water → 12 × 1000 × 10 = **1.2 × 10⁵ Pa** (from the water). **Total pressure = atmospheric + hρg.**
-- ⚡ Divers at 20 m and 40 m: water alone → P₂ = **2P₁**; including the atmosphere (≈ 10 m of water) → 3 atm and 5 atm, **P₂ = 5P₁/3**.
-- **Depth for a given pressure:** h = P ÷ (ρg). ⚡ Density 2000 kg/m³ → each 10⁴ Pa needs **0.5 m**.
-- **Blood pressure head to feet:** h = ΔP ÷ (ρg). ⚡ 1.65 × 10⁴ Pa with blood ≈ 1060 kg/m³ → **≈ 1.56 m** tall.
+- ⚡ Divers at 20 m and 40 m: water alone → P₂ = **2P₁**; including the atmosphere (≈ 10 m of water) → 3 atm and 5 atm, **\(P_{2} = 5P_{1}/3\)**.
+- **Depth for a given pressure:** \(h = P \div (\rho g)\). ⚡ Density 2000 kg/m³ → each 10⁴ Pa needs **0.5 m**.
+- **Blood pressure head to feet:** \(h = \Delta P \div (\rho g)\). ⚡ 1.65 × 10⁴ Pa with blood ≈ 1060 kg/m³ → **≈ 1.56 m** tall.
 - **Bubbles grow as they rise** because the pressure falls nearer the surface (Boyle's law).
 
 ## ⚡ U-tubes and Hare's apparatus
-- **Balanced columns: ρ₁h₁ = ρ₂h₂.** ⚡ 8 cm of a liquid of 1000 kg/m³ balances h₂ of the other: h₂ = 8000 ÷ ρ₂.
+- **Balanced columns: \(\rho_{1}h_{1} = \rho_{2}h_{2}\).** ⚡ 8 cm of a liquid of 1000 kg/m³ balances h₂ of the other: \(h_{2} = 8000 \div \rho_{2}\).
 - **Hare's apparatus:** RD = h_water ÷ h_liquid.
 
-## ⚡ Pressure on solids: P = F/A
+## ⚡ Pressure on solids: \(P = F/A\)
 - **Smallest area → greatest pressure:** a man standing on **one foot** (or on pointed heels) presses hardest; lying down the least.
 
 ## ⚡ Pascal's principle and the hydraulic press
 - **Pressure applied to an enclosed liquid is passed on equally throughout it.**
-- **Hydraulic press: F₁/A₁ = F₂/A₂ → F ∝ d².** ⚡ 40 N on 10 cm² with a 200 cm² large piston → **800 N**. ⚡ 100 Pa on the small piston → the large piston also gets **100 Pa**, so F₂ = 100 × A₂.
+- **Hydraulic press: \(F_{1}/A_{1} = F_{2}/A_{2}\) → \(F \propto d^{2}\).** ⚡ 40 N on 10 cm² with a 200 cm² large piston → **800 N**. ⚡ 100 Pa on the small piston → the large piston also gets **100 Pa**, so F₂ = 100 × A₂.
 - Uses: hydraulic brakes, jacks, lifts, presses.
 - **Lift pump:** on the **down-stroke** the piston valve opens and the bottom valve closes; on the up-stroke the bottom valve opens and water is pushed up by atmospheric pressure (it can only lift water about 10 m).
 """
 
-S['Liquids at rest'] = """
-## ⚡ Density: ρ = m/V
+S['Liquids at rest'] = r"""
+## ⚡ Density: \(\rho = m/V\)
 - **1 g/cm³ = 1000 kg/m³.** ⚡ 540 g in 200 cm³ → **2.7 g/cm³**. Sphere: ρ = m ÷ (πd³/6) = **6m/(πd³)**.
 - **Mass stays the same when the volume changes.** ⚡ 400 cm³ of oil at 0.9 g/cm³ (360 g) becomes 0.6 g/cm³ → V = **600 cm³**. ⚡ 90 g of ice (0.9 g/cm³) = 100 cm³ melts to 90 cm³ of water → volume falls by **10 cm³**.
 - **Mixture density = total mass ÷ total volume** (never average the densities). ⚡ 2 m³ at 1000 + 3 m³ at 8000 → 26 000 ÷ 5 = **5200 kg/m³**.
-- **Length of a rod:** L = m ÷ (ρA). ⚡ 1.76 kg at 7000 kg/m³, A = 0.001257 m² → **0.2 m**.
-- ⚡ 60 L tank (10 kg) full of fuel of RD 0.72 → 10 + 60 × 0.72 = **53.2 kg**.
+- **Length of a rod:** \(L = m \div (\rho A)\). ⚡ 1.76 kg at 7000 kg/m³, A = 0.001257 m² → **0.2 m**.
+- ⚡ JAMB 1997: 60 L tank (10 kg) full of fuel of RD 0.72 → 10 + 60 × 0.72 = **53.2 kg**.
 
 ## ⚡ Relative density (no unit)
 - **RD = density of substance ÷ density of water = weight in air ÷ loss of weight in water.**
 - ⚡ 45 N in air, 15 N in water → 45 ÷ 30 = **1.5**.
-- **Liquid's RD = loss in the liquid ÷ loss in water.** ⚡ 10 N, 6 N in water, 7 N in X → 3 ÷ 4 = **0.75**. ⚡ 60.0, 44.9 (water), 48.2 (X) → 11.8 ÷ 15.1 ≈ **0.78**.
-- **Density bottle:** RD = (mass of liquid) ÷ (mass of the same volume of water). ⚡ Empty 15.2 g, kerosene 24.8 g, water 27.2 g → 9.6 ÷ 12 = **0.8**. ⚡ Empty 2 N, water 5 N, oil 4 N → 2 ÷ 3 ≈ **0.67**.
+- **Liquid's RD = loss in the liquid ÷ loss in water.** ⚡ 10 N, 6 N in water, 7 N in X → 3 ÷ 4 = **0.75**. ⚡ WAEC 2004: 60.0, 44.9 (water), 48.2 (X) → 11.8 ÷ 15.1 ≈ **0.78**.
+- **Density bottle:** RD = (mass of liquid) ÷ (mass of the same volume of water). ⚡ JAMB 1994: Empty 15.2 g, kerosene 24.8 g, water 27.2 g → 9.6 ÷ 12 = **0.8**. ⚡ Empty 2 N, water 5 N, oil 4 N → 2 ÷ 3 ≈ **0.67**.
 - **Hare's apparatus:** RD = height of water ÷ height of liquid. ⚡ 26.5 cm and 20.4 cm → **1.30**.
 - RD is measured with a **hydrometer** (liquids) or a density bottle.
-- ⚡ Solid 4.8 g in air, 2.8 g in water, 3.2 g in kerosene → solid RD 4.8/2 = 2.4, kerosene 1.6/2 = 0.8 → ratio **3 : 1**.
+- ⚡ JAMB 2020: Solid 4.8 g in air, 2.8 g in water, 3.2 g in kerosene → solid RD 4.8/2 = 2.4, kerosene 1.6/2 = 0.8 → ratio **3 : 1**.
 
 ## ⚡ Upthrust (Archimedes)
 - **Upthrust = weight of fluid displaced = V × ρ × g = loss of weight.**
@@ -573,13 +573,13 @@ S['Liquids at rest'] = """
 - ⚡ Displaces 0.3 kg of water → upthrust **3 N**.
 - **Volume from loss of weight:** V = loss ÷ (ρg). ⚡ 96 N in air, 32 N in water → V = 64 ÷ 10 000 = **6.4 × 10⁻³ m³**.
 - **Weight in water = weight − upthrust.** ⚡ RD 5, 60 N in air → upthrust 60/5 = 12 → **48 N**.
-- **Part immersed:** use only the immersed volume. ⚡ 400 cm³ at 2.5 g/cm³, half in water → 10 N − 2 N = **8 N** on the balance. ⚡ 20 cm³ at 2.5, half in → 0.5 N − 0.1 N = **0.4 N**.
+- **Part immersed:** use only the immersed volume. ⚡ WAEC 2016: 400 cm³ at 2.5 g/cm³, half in water → 10 N − 2 N = **8 N** on the balance. ⚡ 20 cm³ at 2.5, half in → 0.5 N − 0.1 N = **0.4 N**.
 - **Apparent weight = mg − Vρg.** ⚡ 1 m³, 2 kg, in a liquid of 1 kg/m³ → 20 − 10 = **10 N**.
 
 ## ⚡ Floating
 - **A floating body displaces its own weight of fluid.** Forces on it: **weight down, upthrust up**, and they are equal.
 - **Fraction submerged = ρ_body ÷ ρ_liquid.** ⚡ 700 g cube of side 10 cm → ρ = 0.7 → floats **70 % submerged**.
-- **Same body in two liquids: ρ₁ × fraction₁ = ρ₂ × fraction₂.** ⚡ 0.5 submerged in water, 0.4 in oil → ρ_oil = 1000 × 0.5/0.4 = **1250 kg/m³**.
+- **Same body in two liquids: ρ₁ × fraction₁ = ρ₂ × fraction₂.** ⚡ JAMB 1992: 0.5 submerged in water, 0.4 in oil → ρ_oil = 1000 × 0.5/0.4 = **1250 kg/m³**.
 - Floats in P (RD 2.0) and Q (RD 1.5): it sinks **deeper in Q** (the less dense liquid); the upthrust is the same in both.
 - **Just floats fully immersed → ρ_liquid = ρ_body.** ⚡ 2 kg, 500 cm³ → **4000 kg/m³**.
 - **Cylindrical hydrometer:** ρ = m ÷ (A × depth). ⚡ 20 g, 0.54 cm², 25 cm deep → 20 ÷ 13.5 ≈ **1.48 g/cm³**.
@@ -587,21 +587,21 @@ S['Liquids at rest'] = """
 - Submarine: fills ballast tanks to sink, blows them out to rise. Balloon: rises while the upthrust from the air is greater than its weight.
 """
 
-S['Temperature and its measurement'] = """
+S['Temperature and its measurement'] = r"""
 ## ⚡ Conversions
 - **K = °C + 273. A rise of 120 °C = a rise of 120 K** (the degree is the same size). Ice point = **273 K**; steam point = 373 K.
 - **°F = 1.8 °C + 32.** −40 is the same on both scales.
 
 ## ⚡ One formula for every uncalibrated thermometer
-- **θ/100 = (X − X₀) ÷ (X₁₀₀ − X₀)**, where X is any thermometric property (length, resistance, e.m.f., a reading on a faulty scale).
-- ⚡ Mercury thread 25 mm, 225 mm, 175 mm → θ = 150/200 × 100 = **75 °C**.
+- **\(\theta /100 = (X - X_{0}) \div (X_{100} - X_{0})\)**, where X is any thermometric property (length, resistance, e.m.f., a reading on a faulty scale).
+- ⚡ JAMB 1997: Mercury thread 25 mm, 225 mm, 175 mm → θ = 150/200 × 100 = **75 °C**.
 - ⚡ 4 cm at ice, 29 cm at steam → each cm = 4 °C → length L gives (L − 4) × 4.
-- **Length for a given temperature:** L = L₀ + (θ/100)(L₁₀₀ − L₀). ⚡ At 20 °C the thread is a fifth of the way from the ice mark to the steam mark.
+- **Length for a given temperature:** \(L = L_{0} + (\theta /100)(L_{100} - L_{0})\). ⚡ At 20 °C the thread is a fifth of the way from the ice mark to the steam mark.
 - ⚡ Fixed points 210 mm apart → each mm = 100/210 °C.
-- **Resistance thermometer:** ⚡ 3.0 Ω at 0 °C, 8.0 Ω at 100 °C, reads 6.0 Ω → 3/5 × 100 = **60 °C**. ⚡ 3.5 Ω and 10.52 Ω → θ = (R − 3.5) ÷ 7.02 × 100. ⚡ 5 Ω and 5.5 Ω → each 0.005 Ω = 1 °C.
+- **Resistance thermometer:** ⚡ 3.0 Ω at 0 °C, 8.0 Ω at 100 °C, reads 6.0 Ω → 3/5 × 100 = **60 °C**. ⚡ 3.5 Ω and 10.52 Ω → \(\theta = (R - 3.5) \div 7.02 \times 100\). ⚡ 5 Ω and 5.5 Ω → each 0.005 Ω = 1 °C.
 - **Faulty or arbitrary scale:** convert both ways with the same ratio: (S − S_ice)/(S_steam − S_ice) = θ/100.
 - ⚡ Reads −20 at ice, 100 at steam (120 divisions) → a reading R means θ = (R + 20) × 100/120.
-- ⚡ Scale S: −30 °S at ice, +90 °S at steam → θ = (S + 30) × 100/120.
+- ⚡ Scale S: −30 °S at ice, +90 °S at steam → \(\theta = (S + 30) \times 100/120\).
 - ⚡ Lower point reads 2 °C, upper 100 °C → true θ = (reading − 2) × 100/98.
 
 ## ⚡ Kinds of thermometer and their properties
@@ -617,11 +617,11 @@ S['Temperature and its measurement'] = """
 - Bodies in **thermal equilibrium** are at the **same temperature**; no net heat flows between them.
 """
 
-S['Quantity of heat'] = """
+S['Quantity of heat'] = r"""
 ## ⚡ Q = mcΔθ and C = mc
 - **Heat capacity C = Q/Δθ (J/K) = mc**: depends on the **mass and the material**. **Specific heat capacity c** = heat to raise **1 kg by 1 K** (J/kg K).
 - "c = 36.4 J/kg K" means **36.4 J raises 1 kg of it by 1 K**.
-- ⚡ 0.50 kg of water from 20 °C to 80 °C → 0.5 × 4200 × 60 = **126 000 J**.
+- ⚡ JAMB 2026: 0.50 kg of water from 20 °C to 80 °C → 0.5 × 4200 × 60 = **126 000 J**.
 - ⚡ 48 kJ for a 53 °C rise → C = 48 000 ÷ 53 ≈ **906 J/K**.
 - ⚡ 500 J into 100 g of water → Δθ = 500 ÷ (0.1 × 4200) ≈ **1.2 K**.
 - ⚡ 20 g of ice from −5 °C to 0 °C (c = 2100) → 0.02 × 2100 × 5 = **210 J**.
@@ -630,24 +630,24 @@ S['Quantity of heat'] = """
 - Equal masses at the same temperature: the one with the **smaller c** cools (and heats) faster. Copper (c ≈ 400) cools faster than rubber.
 
 ## ⚡ Mixing: heat lost = heat gained
-- **Same liquid, no losses: θ = (m₁θ₁ + m₂θ₂) ÷ (m₁ + m₂).**
+- **Same liquid, no losses: \(\theta = (m_{1}\theta_{1} + m_{2}\theta_{2}) \div (m_{1} + m_{2})\).**
 - ⚡ 200 g at 90 °C + 100 g at 30 °C → (18 000 + 3000) ÷ 300 = **70 °C**.
-- ⚡ 150 g at 60 °C + 300 g at 20 °C → 15 000 ÷ 450 ≈ **33.3 °C**. ⚡ Equal masses at 25 °C and 35 °C → **30 °C**.
-- **Mass ratio from the temperatures:** m_cold ÷ m_hot = (θ_hot − θ) ÷ (θ − θ_cold). ⚡ 30 °C and 70 °C giving 45 °C → cold : hot = 25 : 15 = **5 : 3**.
-- **Hot metal into water:** m_m c_m (θ_m − θ) = m_w c_w (θ − θ_w). ⚡ 250 g of lead at 170 °C into 100 g of water at 0 °C, final 12 °C → c = (0.1 × 4200 × 12) ÷ (0.25 × 158) ≈ **128 J/kg K**.
+- ⚡ JAMB 2018: 150 g at 60 °C + 300 g at 20 °C → 15 000 ÷ 450 ≈ **33.3 °C**. ⚡ Equal masses at 25 °C and 35 °C → **30 °C**.
+- **Mass ratio from the temperatures:** m_cold ÷ m_hot = (θ_hot − θ) ÷ (θ − θ_cold). ⚡ 30 °C and 70 °C giving 45 °C → cold : \(hot = 25\) : 15 = **5 : 3**.
+- **Hot metal into water:** m_m c_m (θ_m − θ) = m_w c_w (θ − θ_w). ⚡ JAMB 1982: 250 g of lead at 170 °C into 100 g of water at 0 °C, final 12 °C → c = (0.1 × 4200 × 12) ÷ (0.25 × 158) ≈ **128 J/kg K**.
 - A good calorimeter is made of a **good conductor with a low specific heat capacity** (copper), polished and lagged to cut losses.
 
 ## ⚡ Other energy into heat
-- **Electrical: IVt = I²Rt = Pt = mcΔθ.** ⚡ 3 A through 20 Ω → **180 W**. ⚡ 400 W drill for 20 s into 400 g of copper (c = 400) → Δθ = 8000 ÷ 160 = **50 K**.
-- ⚡ 500 W heater, 0.6 kg from 25 °C to 100 °C → t = 0.6 × 4200 × 75 ÷ 500 = **378 s**; 1000 W for 0.2 kg through the same rise → **63 s** (ratio 6 : 1).
-- **Falling water: mgh = mcΔθ → Δθ = gh/c** (mass cancels). ⚡ 50 m fall → 500 ÷ 4200 ≈ **0.12 K**.
+- **Electrical: \(IVt = I^{2}Rt = Pt = mc\Delta \theta\).** ⚡ 3 A through 20 Ω → **180 W**. ⚡ WAEC 2010: 400 W drill for 20 s into 400 g of copper (c = 400) → Δθ = 8000 ÷ 160 = **50 K**.
+- ⚡ JAMB 1998: 500 W heater, 0.6 kg from 25 °C to 100 °C → t = 0.6 × 4200 × 75 ÷ 500 = **378 s**; 1000 W for 0.2 kg through the same rise → **63 s** (ratio 6 : 1).
+- **Falling water: \(mgh = mc\Delta \theta\) → \(\Delta \theta = gh/c\)** (mass cancels). ⚡ 50 m fall → 500 ÷ 4200 ≈ **0.12 K**.
 
 ## ⚡ Newton's law of cooling
 - **Rate of heat loss ∝ the excess temperature** (body − surroundings). Valid for **small temperature excesses** (with a steady draught).
 - A cooling curve is steep at first and flattens as the body nears room temperature.
 """
 
-S['Change of state'] = """
+S['Change of state'] = r"""
 ## ⚡ Latent heat: Q = mL (temperature stays the same)
 - Usual values: **Lf (ice) = 3.36 × 10⁵ J/kg = 336 J/g; Lv (water) = 2.26 × 10⁶ J/kg ≈ 2260 J/g; c (water) = 4200 J/kg K = 4.2 J/g K.** Always use the values the question gives.
 - "Lv of lead = 8.7 × 10⁵ J/kg" means **8.7 × 10⁵ J turns 1 kg of liquid lead at its boiling point into vapour**, with no change in temperature.
@@ -656,12 +656,12 @@ S['Change of state'] = """
 ## ⚡ Electrical heating: Pt = mL (or I²Rt = mL)
 - ⚡ 2 A through 5 Ω for 30 s → 2² × 5 × 30 = 600 J evaporates 5 g → L = 600 ÷ 0.005 = **1.2 × 10⁵ J/kg**.
 - ⚡ 100 g of ice at 0 °C melts in 60 s → P = 0.1 × 3.36 × 10⁵ ÷ 60 = **560 W**.
-- ⚡ A 1500 W kettle boils away 0.3 kg in 300 s → L = 1500 × 300 ÷ 0.3 = **1.5 × 10⁶ J/kg**.
-- **Time to boil off: t = mL ÷ P.** ⚡ 1000 W, 2 kg, L = 2.3 × 10⁶ J/kg → **4600 s**.
+- ⚡ WAEC 1994: A 1500 W kettle boils away 0.3 kg in 300 s → L = 1500 × 300 ÷ 0.3 = **1.5 × 10⁶ J/kg**.
+- **Time to boil off: \(t = mL \div P\).** ⚡ 1000 W, 2 kg, L = 2.3 × 10⁶ J/kg → **4600 s**.
 
 ## ⚡ Several stages: add one term per stage
 - **Warm (mcΔθ) → melt (mLf) → warm (mcΔθ) → boil (mLv).** Flat parts of a heating curve = changes of state.
-- ⚡ 50 g of water at 80 °C to steam (c = 4.2 J/g K, L = 2260 J/g): 50 × 4.2 × 20 + 50 × 2260 = 4200 + 113 000 = **117 200 J**.
+- ⚡ WAEC 2002: 50 g of water at 80 °C to steam (c = 4.2 J/g K, L = 2260 J/g): 50 × 4.2 × 20 + 50 × 2260 = 4200 + 113 000 = **117 200 J**.
 - ⚡ 2 kg of ice at −2 °C to water at 0 °C: 2 × 2090 × 2 + 2 × 3.36 × 10⁵ = 8360 + 672 000 = **680 360 J**.
 - Steam condensing and cooling: mLv + mcΔθ. ⚡ 0.02 kg condensing then cooling to 97 °C → 0.02 × Lv + 0.02 × 4200 × 3.
 
@@ -689,16 +689,16 @@ S['Change of state'] = """
 - **More pressure lowers the melting point of ice → regelation:** a loaded wire cuts through a block of ice but the ice freezes again behind it; skating and snowballs work the same way.
 """
 
-S['Solids'] = """
-## ⚡ One rule: β = 2α, γ = 3α
-- **Linear: ΔL = αLΔθ. Area: ΔA = 2αAΔθ. Volume: ΔV = 3αVΔθ.** ⚡ γ = 6.3 × 10⁻⁶ K⁻¹ → β = ⅔γ = **4.2 × 10⁻⁶ K⁻¹**.
+S['Solids'] = r"""
+## ⚡ One rule: \(\beta = 2\alpha\), \(\gamma = 3\alpha\)
+- **Linear: ΔL = αLΔθ. Area: ΔA = 2αAΔθ. Volume: \(\Delta V = 3\alpha V\Delta \theta\).** ⚡ γ = 6.3 × 10⁻⁶ K⁻¹ → β = ⅔γ = **4.2 × 10⁻⁶ K⁻¹**.
 - ⚡ 10 cm cube (1000 cm³), α = 1.2 × 10⁻⁵, heated 50 K → ΔV = 3 × 1.2 × 10⁻⁵ × 1000 × 50 = **1.8 cm³**.
 - ⚡ 40 cm³, α = 2.0 × 10⁻⁵, from 30 °C to 90 °C → ΔV = 3 × 2 × 10⁻⁵ × 40 × 60 = **0.144 cm³**.
 - ⚡ 10⁻⁶ m³ from 273 K to 573 K, α = 1.2 × 10⁻⁵ → ΔV = **1.08 × 10⁻⁸ m³**.
 - ⚡ Glass bottle 2 × 10⁴ cm³, α = 9 × 10⁻⁶, heated 30 K → ΔV = **16.2 cm³**.
 - **A hole (bore) expands like the solid around it.** Cooling uses a negative Δθ (it shrinks).
 - **Same temperature rise, same length:** expansions are in the ratio of the α's. ⚡ α_P : α_Q = 2 : 3 → expansions **2 : 3**.
-- **Temperature for a given change:** Δθ = ΔL ÷ (αL). ⚡ A 1 cm³ ball grows 0.0018 cm³ → 3αθ = 0.0018.
+- **Temperature for a given change:** \(\Delta \theta = \Delta L \div (\alpha L)\). ⚡ A 1 cm³ ball grows 0.0018 cm³ → \(3\alpha \theta = 0.0018\).
 - **Finding α from data:** α = ΔL ÷ (L × Δθ) (units K⁻¹).
 
 ## ⚡ Problems and remedies
@@ -712,12 +712,12 @@ S['Solids'] = """
 - A **simple pendulum** does **not** need expansion (a long pendulum clock actually loses time when it expands).
 """
 
-S['Expansion of liquids'] = """
+S['Expansion of liquids'] = r"""
 ## ⚡ Real and apparent expansion
 - A liquid is always held in a vessel that expands too, so **real expansivity = apparent expansivity + cubic expansivity of the vessel** (γ_r = γ_a + γ_v, with γ_v = 3α of the vessel).
 - **Apparent expansivity = mass expelled ÷ (mass left × temperature rise)** (density-bottle method; volumes can be used in the same way).
 - ⚡ 50 cm³ bottle, 30 °C → 80 °C, 0.7 cm³ overflows → γ_a ≈ 0.7 ÷ (49.3 × 50) ≈ **2.8 × 10⁻⁴ K⁻¹**.
-- ⚡ Empty bottle 30 g, full 40 g (10 g of liquid); if m g overflows on heating through Δθ → γ_a = m ÷ ((10 − m) × Δθ).
+- ⚡ WAEC 2014: Empty bottle 30 g, full 40 g (10 g of liquid); if m g overflows on heating through Δθ → γ_a = m ÷ ((10 − m) × Δθ).
 - **Glass vessel of mercury:** the apparent expansion of the mercury = its real expansion − the expansion of the glass.
 
 ## ⚡ Water's odd behaviour (anomalous expansion)
@@ -729,7 +729,7 @@ S['Expansion of liquids'] = """
 - **Floating wood:** as the water warms above 4 °C it gets less dense, so the wood **sinks a little deeper**.
 """
 
-S['Gas laws'] = """
+S['Gas laws'] = r"""
 ## ⚡ One equation for all: P₁V₁/T₁ = P₂V₂/T₂ (T in kelvin)
 - Cross out whatever stays constant: **T constant → Boyle (P₁V₁ = P₂V₂); P constant → Charles (V/T); V constant → pressure law (P/T).**
 - **Boyle:** ⚡ 10 cm³ at 400 cmHg → 200 cmHg → **20 cm³**. ⚡ 20 m³ at 10⁵ Pa → 4 × 10⁵ Pa → **5 m³**.
@@ -737,11 +737,11 @@ S['Gas laws'] = """
 - **Charles:** ⚡ 300 cm³ at 27 °C → 54 °C: 300 × 327/300 = **327 cm³**. ⚡ 283 cm³ at 10 °C → 30 °C → **303 cm³**. ⚡ 546 cm³ at 0 °C → 10 °C → 546 × 283/273 = **566 cm³**.
 - ⚡ 100 cm³ at 27 °C (300 K) grows to 120 cm³ → T = 360 K = **87 °C**. ⚡ Volume tripled from 27 °C → 900 K = **627 °C**.
 - **To s.t.p. (273 K, 76 cmHg = 760 mmHg):**
-  - ⚡ 2000 cm³ at 27 °C, 700 mmHg → 2000 × 700/760 × 273/300 ≈ **1676 cm³**.
+  - ⚡ JAMB 2012: 2000 cm³ at 27 °C, 700 mmHg → 2000 × 700/760 × 273/300 ≈ **1676 cm³**.
   - ⚡ 900 cm³ at 114 cmHg, 27 °C → 900 × 114/76 × 273/300 ≈ **1229 cm³**.
   - ⚡ 2667 cm³ at 546 K, 114 cmHg → 2667 × 1.5 × 0.5 = **2000 cm³**.
-  - ⚡ 76 cm³ at 27 °C, 800 mmHg → **≈ 72.8 cm³**.
-  - ⚡ 40 cm³ at 327 K, 9.52 × 10⁴ Pa → 273 K, 1.034 × 10⁵ Pa → **≈ 30.7 cm³**.
+  - ⚡ JAMB 2015: 76 cm³ at 27 °C, 800 mmHg → **≈ 72.8 cm³**.
+  - ⚡ WAEC 2003: 40 cm³ at 327 K, 9.52 × 10⁴ Pa → 273 K, 1.034 × 10⁵ Pa → **≈ 30.7 cm³**.
 - **Cubic expansivity of a gas = 1/273 per K** (at constant pressure, from 0 °C).
 
 ## ⚡ PV = nRT (R = 8.31 J/mol K)
@@ -763,7 +763,7 @@ S['Gas laws'] = """
 - A helium balloon rising through air at a steady temperature **expands** (the outside pressure falls).
 """
 
-S['Vapours'] = """
+S['Vapours'] = r"""
 ## ⚡ Saturated vapour
 - A vapour is **saturated** when it is in **dynamic equilibrium** with its liquid: as many molecules leave the liquid as return, so the space holds the **most vapour it can** at that temperature.
 - **S.V.P. depends only on the temperature (and the nature of the liquid)**, not on the volume or the amount of liquid. It **rises with temperature**. A saturated vapour **does not obey Boyle's law**; an unsaturated one roughly does.
@@ -771,7 +771,7 @@ S['Vapours'] = """
 
 ## ⚡ Humidity
 - **Relative humidity = S.V.P. at the dew point ÷ S.V.P. at the air temperature × 100 %.**
-- ⚡ S.V.P. 13.5 mmHg at 33 °C (air) and 7.3 mmHg at 7 °C (dew point) → 7.3 ÷ 13.5 ≈ **54 %**.
+- ⚡ JAMB 2024: S.V.P. 13.5 mmHg at 33 °C (air) and 7.3 mmHg at 7 °C (dew point) → 7.3 ÷ 13.5 ≈ **54 %**.
 - Measured with a **hygrometer**: the **wet-and-dry-bulb hygrometer** (or a hair hygrometer, or a dew-point hygrometer). A manometer or barometer does not measure humidity.
 - **A big difference between the wet and dry bulbs = dry air (low humidity)**, because water evaporates fast from the wet bulb and cools it.
 - **Low humidity → fast evaporation:** a pool dries quickly and sweat evaporates fast. **High humidity → sweat evaporates slowly** (you feel sticky).
@@ -783,7 +783,7 @@ S['Vapours'] = """
 - **Clouds** form when rising air **cools** (expands) below its dew point and the vapour **condenses** on dust. **Mist/fog:** the same near the ground. **Rain:** droplets grow and fall.
 """
 
-S['Molecular nature of matter'] = """
+S['Molecular nature of matter'] = r"""
 ## ⚡ Evidence that matter is particles in motion
 - **Brownian motion** (smoke or pollen jiggling under a microscope) is the direct evidence that molecules **keep moving at random**.
 - **Diffusion** = molecules of different substances spreading and mixing by their random motion. A leaking gas is smelt far away because of **diffusion**.
@@ -792,7 +792,7 @@ S['Molecular nature of matter'] = """
 - **States:** solids – particles close, fixed places, vibrate (strong forces); liquids – close, slide past each other; gases – far apart, fast, random (weak forces). The differences come from the **spacing and forces between the molecules**.
 - **Crystalline solids** have a **regular arrangement** and a **sharp melting point**; **amorphous** solids (glass, wax, rubber) have no regular pattern and soften over a range.
 - A molecule of table salt (NaCl) has **2 atoms**.
-- **Size of a molecule (oil film):** thickness = volume ÷ area. ⚡ 1000 drops weigh 5 × 10⁻⁴ kg (density 500 kg/m³) → one drop 5 × 10⁻⁷ kg → V = 10⁻⁹ m³ → on 0.5 m², thickness **2 × 10⁻⁹ m**.
+- **Size of a molecule (oil film):** thickness = volume ÷ area. ⚡ 1000 drops weigh 5 × 10⁻⁴ kg (density 500 kg/m³) → one drop 5 × 10⁻⁷ kg → \(V = 10^{-9} m^{3}\) → on 0.5 m², thickness **2 × 10⁻⁹ m**.
 
 ## ⚡ Cohesion, adhesion, surface tension
 - **Cohesion:** attraction between **like** molecules. **Adhesion:** between **unlike** molecules (a liquid and a solid).
@@ -808,7 +808,7 @@ S['Molecular nature of matter'] = """
 - **Angle of contact:** the angle between the tube wall and the **tangent to the liquid surface** where it meets the wall (water ≈ 0°, mercury ≈ 140°).
 """
 
-S['Kinetic theory'] = """
+S['Kinetic theory'] = r"""
 ## ⚡ The model
 - **All matter is made of tiny particles in constant random motion.** That is the one thing solids, liquids and gases share.
 - **Solids:** particles close together, held by strong forces, **vibrating about fixed positions**. **Liquids:** close but able to slide past each other. **Gases:** far apart, very weak forces, moving fast at random.
@@ -824,7 +824,7 @@ S['Kinetic theory'] = """
 - **Evaporation:** the fastest molecules escape from the surface, so the liquid that's left **cools**; a liquid left in an open dish slowly disappears this way.
 """
 
-S['Heat transfer'] = """
+S['Heat transfer'] = r"""
 ## ⚡ Which mode?
 - **Conduction:** through solids, by **vibrating molecules** (and **free electrons** in metals); the medium itself doesn't move. It is like a wave in that energy passes along without the particles travelling.
 - **Convection:** in fluids, by the **movement of the fluid** (warm, less dense fluid rises). Land and sea breezes, a car radiator's cooling air, the hot-water tank, the air above a fire.
@@ -835,8 +835,8 @@ S['Heat transfer'] = """
 ## ⚡ Conduction facts
 - **Good conductors:** metals (copper, aluminium, silver) → pots and pans. **Poor (insulators):** wood, plastic, cork, wool, **air** (very low conductivity), water.
 - **Metal feels colder than wood at the same temperature** because the metal **conducts heat away from your hand faster**.
-- **Temperature gradient = Δθ ÷ length.** ⚡ A 0.2 m lagged rod with 416 K/m and one end at 233 °C → the other end is 233 − 83.2 ≈ **150 °C**.
-- **Rate: Q/t = kA(Δθ/l).** A ÷ the gradient: A = (Q/t) ÷ (k × gradient).
+- **Temperature gradient = Δθ ÷ length.** ⚡ JAMB 2025: A 0.2 m lagged rod with 416 K/m and one end at 233 °C → the other end is 233 − 83.2 ≈ **150 °C**.
+- **Rate: \(Q/t = kA(\Delta \theta /l)\).** A ÷ the gradient: A = (Q/t) ÷ (k × gradient).
 
 ## ⚡ Radiation facts
 - **Dull black surfaces are the best absorbers and best emitters**; shiny white or silvered surfaces are the worst (they reflect).
@@ -848,12 +848,12 @@ S['Heat transfer'] = """
 - The heat that still escapes leaks mainly by **conduction through the stopper and the glass at the neck**.
 """
 
-S['Production and propagation'] = """
+S['Production and propagation'] = r"""
 ## ⚡ v = fλ in one line
-- Cover what you want: **v = fλ, f = v/λ, λ = v/f**, and **T = 1/f = λ/v**. ⚡ v = 360 m/s, λ = 60 m → T = 60/360 = **0.17 s**.
+- Cover what you want: **\(v = f\lambda\), \(f = v/\lambda\), \(\lambda = v/f\)**, and **\(T = 1/f = \lambda /v\)**. ⚡ v = 360 m/s, λ = 60 m → T = 60/360 = **0.17 s**.
 - Change units first: cm → m, kHz × 10³, MHz × 10⁶.
-- Radio and light: λ = 3 × 10⁸ ÷ f. ⚡ 800 kHz → **375 m**; 600 kHz → **500 m**.
-- **Same speed, new frequency:** λ ∝ 1/f. ⚡ 1500 m at 200 kHz → at 1000 kHz (× 5) λ = 1500 ÷ 5 = **300 m**.
+- Radio and light: \(\lambda = 3 \times 10^{8} \div f\). ⚡ 800 kHz → **375 m**; 600 kHz → **500 m**.
+- **Same speed, new frequency:** \(\lambda \propto 1/f\). ⚡ 1500 m at 200 kHz → at 1000 kHz (× 5) λ = 1500 ÷ 5 = **300 m**.
 
 ## ⚡ Wave drawn against distance (find λ, then f or v)
 - Count **complete waves** (one crest + one trough = 1 cycle) across the marked distance: **λ = distance ÷ number of cycles**. ⚡ 2½ waves across 50 cm → λ = **20 cm**.
@@ -864,29 +864,29 @@ S['Production and propagation'] = """
 - Amplitude = centre line to the top of a crest. Crest-to-trough height is **2A** (halve it).
 
 ## ⚡ Wave drawn against time (find T, then f or λ)
-- The length of one cycle on the time axis is the **period T**; f = 1/T. ⚡ one cycle takes 0.2 s → f = **5 Hz**.
-- n cycles shown in time t: **f = n ÷ t**. ⚡ 5 waves from A to B in 2.5 × 10⁻³ s → f = **2.0 × 10³ Hz**.
-- Speed given too: **λ = v × T** (λ is also "the distance between two particles in phase"). ⚡ T = 0.02 s, v = 330 m/s → λ = **6.6 m**.
+- The length of one cycle on the time axis is the **period T**; \(f = 1/T\). ⚡ one cycle takes 0.2 s → f = **5 Hz**.
+- n cycles shown in time t: **\(f = n \div t\)**. ⚡ 5 waves from A to B in 2.5 × 10⁻³ s → f = **2.0 × 10³ Hz**.
+- Speed given too: **\(\lambda = v \times T\)** (λ is also "the distance between two particles in phase"). ⚡ T = 0.02 s, v = 330 m/s → λ = **6.6 m**.
 - **Two waves on the same axes:** count cycles of each over the same width; f_Y = f_X × (cycles of Y ÷ cycles of X). ⚡ X shows 2 cycles, Y shows 5, f_X = 30 Hz → f_Y = **75 Hz**.
 
 ## ⚡ Waves passing a point or a boat
-- **n waves pass in t seconds → f = n/t.** ⚡ 60 waves in 4 s → f = 15 Hz; with λ = 7.5 m → v = 15 × 7.5 = **112.5 m/s**.
+- **n waves pass in t seconds → \(f = n/t\).** ⚡ 60 waves in 4 s → f = 15 Hz; with λ = 7.5 m → v = 15 × 7.5 = **112.5 m/s**.
 - A particle (or cork) makes n full up-and-down movements a second → that is f. ⚡ 4 a second, crests 0.25 m apart → v = 4 × 0.25 = **1 m/s**.
 - Wave goes distance d in time t → v = d/t, then f = v/λ. ⚡ 50 cm in 2 s, crests 5 cm apart → v = 25 cm/s, f = **5 Hz**.
-- "How often does a crest hit the boat?" = **T = λ/v**. "At what rate does it receive waves?" = **f = v/λ**. ⚡ Crests 100 m apart at 25 m/s → every **4 s**; crests 10 m apart at 30 m/s → **3 per second**.
+- "How often does a crest hit the boat?" = **\(T = \lambda /v\)**. "At what rate does it receive waves?" = **\(f = v/\lambda\)**. ⚡ Crests 100 m apart at 25 m/s → every **4 s**; crests 10 m apart at 30 m/s → **3 per second**.
 
 ## ⚡ Wave equation y = A sin(ωt − kx)
 - Read it off: **A** = number in front; **ω** = number with t; **k** = number with x.
-- **f = ω ÷ 2π, λ = 2π ÷ k, v = ω ÷ k** (v needs neither f nor λ). ⚡ y = 4 sin(100πt − 50πx): f = **50 Hz**, λ = **0.04 m**, v = 100π ÷ 50π = **2 m/s**.
+- **\(f = \omega \div 2\pi\), \(\lambda = 2\pi \div k\), \(v = \omega \div k\)** (v needs neither f nor λ). ⚡ y = 4 sin(100πt − 50πx): f = **50 Hz**, λ = **0.04 m**, v = 100π ÷ 50π = **2 m/s**.
 - Wave number k = 2π/λ. ⚡ f = 16 Hz, v = 20 m/s → λ = 1.25 m → k = 2π ÷ 1.25 ≈ **5**.
-- **Form y = A sin 2π(t/T − x/λ):** T and λ are read straight off. ⚡ y = 2 sin 2π(t/0.01 − x/30) → T = **0.01 s**, λ = 30 cm.
-- **Form y = A sin (2π/λ)(vt − x):** λ and v are read straight off. ⚡ y = 15 sin (2π/5)(60t − x) → λ = **5 m**, v = 60 m/s.
+- **Form y = A sin 2π(t/T − x/λ):** T and λ are read straight off. ⚡ \(y = 2 \sin 2\pi (t/0.01 - x/30)\) → T = **0.01 s**, λ = 30 cm.
+- **Form y = A sin (2π/λ)(vt − x):** λ and v are read straight off. ⚡ \(y = 15 \sin (2\pi /5)(60t - x)\) → λ = **5 m**, v = 60 m/s.
 - (ωt − kx) moves in the +x direction; (ωt + kx) moves in the −x direction.
-- **Writing the equation:** y = A sin 2π(ft − x/λ). ⚡ A = 0.15 m, f = 550 Hz, λ = 0.01 m → y = 0.15 sin 2π(550t − 100x).
+- **Writing the equation:** \(y = A \sin 2\pi (ft - x/\lambda )\). ⚡ A = 0.15 m, f = 550 Hz, λ = 0.01 m → \(y = 0.15 \sin 2\pi (550t - 100x)\).
 
 ## ⚡ Phase difference
-- **φ = 2πx ÷ λ** radians (= 360° × x/λ). ⚡ λ = 50 cm, x = 20 cm → φ = **4π/5**. ⚡ x = 0.05 m, λ = 0.10 m → **π**.
-- From an equation: **φ = k × x** (then take away whole 2π's). ⚡ y = 10 sin(1000πt − πx/34), x = 153 cm → φ = 4.5π → same as 0.5π = **90°**.
+- **\(\phi = 2\pi x \div \lambda\)** radians (= 360° × x/λ). ⚡ λ = 50 cm, x = 20 cm → φ = **4π/5**. ⚡ x = 0.05 m, λ = 0.10 m → **π**.
+- From an equation: **\(\phi = k \times x\)** (then take away whole 2π's). ⚡ y = 10 sin(1000πt − πx/34), x = 153 cm → \(\phi = 4.5\pi\) → same as 0.5π = **90°**.
 - In phase: a whole λ apart (crest and next crest). Half a λ apart (crest and trough) → **π, 180° out of phase**.
 
 ## ⚡ What changes, what doesn't
@@ -894,7 +894,7 @@ S['Production and propagation'] = """
 - A wave carries **energy**, not the medium.
 """
 
-S['Classification'] = """
+S['Classification'] = r"""
 ## ⚡ Transverse or longitudinal?
 - **Transverse:** light and all EM waves, water ripples, waves on a string, S-waves. **Longitudinal:** sound, P-waves, compressions on a slinky pushed along its length.
 - Slinky: displaced **sideways** → transverse; pushed **along its length** → longitudinal.
@@ -913,7 +913,7 @@ S['Classification'] = """
 - Period given: f = 1/T, then λ from the graph and v = λ/T. ⚡ T = 0.125 s → f = **8 Hz**.
 """
 
-S['Characteristics/properties'] = """
+S['Characteristics/properties'] = r"""
 ## ⚡ Which property?
 - **All waves:** reflection, refraction, diffraction, interference. **Only transverse:** polarisation (so longitudinal waves and sound don't polarise).
 - Depth of the sea (echo sounding) → **reflection**. Light bending round an edge (no sharp shadow) → **diffraction**. Colours in soap bubbles and oil films → **interference**.
@@ -923,7 +923,7 @@ S['Characteristics/properties'] = """
 
 ## ⚡ Interference
 - Bright (constructive): path difference nλ; dark (destructive): (n + ½)λ.
-- Young's fringe spacing **y = λD/d**: wider with longer λ (red), bigger D, smaller slit gap d. ⚡ λ = 600 nm, D = 1 m, d = 0.5 mm → y = **1.2 mm**.
+- Young's fringe spacing **\(y = \lambda D/d\)**: wider with longer λ (red), bigger D, smaller slit gap d. ⚡ λ = 600 nm, D = 1 m, d = 0.5 mm → y = **1.2 mm**.
 
 ## ⚡ Refraction of water waves
 - Shallow water is slower: **f stays**, so v ∝ λ. ⚡ 3.6 cm at 18 cm/s, then λ = 2.0 cm → v = 18 × 2.0 ÷ 3.6 = **10 cm/s**.
@@ -941,11 +941,11 @@ S['Characteristics/properties'] = """
 - Approaching → higher pitch; moving away → lower pitch.
 """
 
-S['Propagation of sound waves'] = """
+S['Propagation of sound waves'] = r"""
 ## ⚡ Sound needs a medium
 - Sound is a **mechanical, longitudinal** wave: it passes through solids, liquids and gases but **not a vacuum**. A bell in a jar fades as the air is pumped out.
 - **Fastest in solids, then liquids, slowest in gases** (steel ≈ 5000 m/s, water ≈ 1400–1500 m/s, air ≈ 330–340 m/s).
-- **In a solid rod: v = √(E/ρ).** ⚡ Aluminium, E = 7.0 × 10¹⁰ Pa, ρ = 2.7 × 10³ kg/m³ → v ≈ **5.1 × 10³ m/s**.
+- **In a solid rod: \(v = \sqrt{E/\rho }\).** ⚡ Aluminium, E = 7.0 × 10¹⁰ Pa, ρ = 2.7 × 10³ kg/m³ → v ≈ **5.1 × 10³ m/s**.
 
 ## ⚡ What changes the speed in air
 - **Changes it:** temperature (hotter → faster), humidity (damper → faster), wind.
@@ -955,7 +955,7 @@ S['Propagation of sound waves'] = """
 
 ## ⚡ Distance = speed × time (one way)
 - ⚡ 4.95 km at 330 m/s → **15 s**. ⚡ Thunder 4 s after the flash at 330 m/s → **1320 m** (light arrives almost at once, so you see lightning first).
-- **Echo: 2d = vt** (the sound goes there and back).
+- **Echo: \(2d = vt\)** (the sound goes there and back).
 - ⚡ Sea: echo after 4 s at 1500 m/s → **3000 m** deep. ⚡ 2.5 s at 1400 m/s → **1750 m**. ⚡ Echo after 1 s → depth = **v/2**.
 - ⚡ Echo after 2 s, v = 330 m/s → cliff **330 m** away.
 - **Clapping in time with the echo:** the gap between claps t = 2d/v. ⚡ Cliff 165 m away, v = 330 m/s → t = 330 ÷ 330 = **1 s** between claps (60 claps a minute).
@@ -969,7 +969,7 @@ S['Propagation of sound waves'] = """
 - **Uses of echoes:** depth sounding (sonar, echo sounder), finding fish shoals, ultrasound scans, oil prospecting, bats and dolphins finding their way.
 """
 
-S['Characteristics of sound waves'] = """
+S['Characteristics of sound waves'] = r"""
 ## ⚡ Pitch, loudness, quality
 - **Pitch ↔ frequency. Loudness ↔ amplitude (intensity). Quality (timbre) ↔ the overtones present.**
 - Two instruments playing the same note (same frequency) are told apart by their **quality**, because they give **different overtones**.
@@ -980,36 +980,36 @@ S['Characteristics of sound waves'] = """
 - Wind instruments (flute, trumpet, organ pipe) sound by a **vibrating air column**; string instruments (guitar, violin, piano) by a string; drums by a skin (membrane).
 
 ## ⚡ Strings: f = (1/2L)√(T/μ), μ = mass per unit length
-- **f ∝ 1/L, f ∝ √T, f ∝ 1/√μ.**
+- **\(f \propto 1/L\), \(f \propto \sqrt{T}\), \(f \propto 1/\sqrt{\mu }\).**
 - ⚡ Tension × 4 → f × 2: 14 Hz → **28 Hz**; 50 Hz → **100 Hz**.
 - ⚡ 225 Hz at 225 N, tension raised to 324 N → 225 × √(324/225) = 225 × 18/15 = **270 Hz**.
 - **To halve f:** double the length or quarter the tension. **One octave up:** halve the length or × 4 the tension.
 - Load hanging in water → less tension (upthrust) → **lower** frequency.
-- ⚡ Piano wire 0.5 m, 10 g, 800 N → μ = 0.02 kg/m → v = √(800/0.02) = 200 m/s → f₀ = 200 ÷ 1 = **200 Hz**.
-- ⚡ Same length and tension, frequencies 4 : 1 → masses 1 : 16 (f ∝ 1/√m).
-- **Speed on a string: v = 2Lf₀.** ⚡ 0.50 m, 200 Hz → **200 m/s**. ⚡ 0.6 m, 220 Hz → **264 m/s**.
+- ⚡ JAMB 1988: Piano wire 0.5 m, 10 g, 800 N → μ = 0.02 kg/m → v = √(800/0.02) = 200 m/s → f₀ = 200 ÷ 1 = **200 Hz**.
+- ⚡ Same length and tension, frequencies 4 : 1 → masses 1 : \(16 (f \propto 1/\sqrt{m})\).
+- **Speed on a string: \(v = 2Lf_{0}\).** ⚡ 0.50 m, 200 Hz → **200 m/s**. ⚡ 0.6 m, 220 Hz → **264 m/s**.
 - **Harmonics:** a string gives all of them: f₀, 2f₀, 3f₀… The **nth overtone = (n + 1)th harmonic.** ⚡ 450 Hz, 5th overtone → 6 × 450 = **2700 Hz**.
-- **n loops:** λ = 2L/n. ⚡ 1.0 m in 10 loops, μ = 10⁻³ kg/m, T = 10 N → v = 100 m/s, λ = 0.2 m → **500 Hz**.
+- **n loops:** \(\lambda = 2L/n\). ⚡ 1.0 m in 10 loops, μ = 10⁻³ kg/m, T = 10 N → v = 100 m/s, λ = 0.2 m → **500 Hz**.
 - ⚡ 24 cm string, 2nd overtone (3 loops) → λ = 2 × 24/3 = **16 cm**.
 
 ## ⚡ Pipes
-- **Closed pipe:** node at the closed end, **antinode at the open end**; λ = 4L; f₀ = v/4L; **odd harmonics only** (f₀, 3f₀, 5f₀…). nth overtone = **(2n + 1)f₀**.
+- **Closed pipe:** node at the closed end, **antinode at the open end**; \(\lambda = 4L\); \(f_{0} = v/4L\); **odd harmonics only** (f₀, 3f₀, 5f₀…). nth overtone = **(2n + 1)f₀**.
 - ⚡ 4th overtone of a closed pipe = 9f₀ = 900 Hz → **f₀ = 100 Hz**.
-- ⚡ Closed pipe 80 cm with v = 340 m/s → 340 ÷ 3.2 ≈ **106 Hz**.
-- **Open pipe:** antinodes at both ends; λ = 2L; f₀ = v/2L; **all harmonics**. nth overtone = (n + 1)f₀.
+- ⚡ JAMB 1990: Closed pipe 80 cm with v = 340 m/s → 340 ÷ 3.2 ≈ **106 Hz**.
+- **Open pipe:** antinodes at both ends; \(\lambda = 2L\); \(f_{0} = v/2L\); **all harmonics**. nth overtone = (n + 1)f₀.
 - Open pipe, 3rd overtone (4th harmonic): **4 nodes and 5 antinodes**.
 - An open pipe of the same length gives a fundamental **twice** that of a closed pipe.
 - **Distance between two neighbouring nodes (or antinodes) = λ/2**; node to the next antinode = λ/4.
 
 ## ⚡ Resonance tube (closed at one end)
-- **First resonance: L₁ + e = λ/4; second: L₂ + e = 3λ/4 → λ = 2(L₂ − L₁), e = (L₂ − 3L₁)/2** (end correction).
-- **Speed: v = 4f(L₁ + e) = 2f(L₂ − L₁).**
+- **First resonance: \(L_{1} + e = \lambda /4\); second: \(L_{2} + e = 3\lambda /4\) → \(\lambda = 2(L_{2} - L_{1})\), \(e = (L_{2} - 3L_{1})/2\)** (end correction).
+- **Speed: \(v = 4f(L_{1} + e) = 2f(L_{2} - L_{1})\).**
 - ⚡ 340 Hz fork, v = 340 m/s → λ = 1 m → first resonance at a column of about **25 cm**, second at **75 cm**.
 - The sound gets louder at resonance because the air column's natural frequency **equals** the fork's frequency.
 - Higher-frequency forks resonate with **shorter** air columns.
 """
 
-S['Sources of light'] = """
+S['Sources of light'] = r"""
 ## ⚡ Luminous or non-luminous
 - **Luminous objects produce their own light:** the sun, stars, a candle flame, a lit bulb, a firefly.
 - **Non-luminous objects** don't make light; we see them because they **reflect light** into our eyes: the **moon**, planets, a book, a mirror.
@@ -1024,7 +1024,7 @@ S['Sources of light'] = """
 - Fluorescent tubes and LEDs are **not** incandescent.
 """
 
-S['Propagation of light'] = """
+S['Propagation of light'] = r"""
 ## ⚡ Light travels in straight lines (rectilinear propagation)
 - Evidence: **shadows, eclipses, the pinhole camera**, a beam through dust. The path light takes is a **ray**; many rays a **beam**.
 - **All electromagnetic waves travel at the same speed in a vacuum** (3 × 10⁸ m/s). ⚡ UV of 400 nm → f = 3 × 10⁸ ÷ 4 × 10⁻⁷ = **7.5 × 10¹⁴ Hz**.
@@ -1032,7 +1032,7 @@ S['Propagation of light'] = """
 
 ## ⚡ Pinhole camera
 - Image is **real and inverted**. **Magnification = image height ÷ object height = image distance ÷ object distance.**
-- ⚡ Man 1.5 m tall, 3 m away, camera 0.1 m long → image = 1.5 × 0.1/3 = **5 cm**.
+- ⚡ JAMB 2013: Man 1.5 m tall, 3 m away, camera 0.1 m long → image = 1.5 × 0.1/3 = **5 cm**.
 - ⚡ 4 cm object gives a 2 cm image in a 6 cm camera → object is **12 cm** away.
 - ⚡ 12 cm camera, object 60 cm away → image is **⅕** of the object's height.
 - **Smaller hole → sharper but dimmer. Bigger hole → brighter but blurred.** Several holes → several images.
@@ -1046,7 +1046,7 @@ S['Propagation of light'] = """
 - An upright object casts **no shadow** when the sun is **directly overhead**.
 """
 
-S['Reflection of light'] = """
+S['Reflection of light'] = r"""
 ## ⚡ Plane mirror angles
 - **Angle with the mirror = 90° − angle of incidence.** ⚡ i = 55° → the reflected ray makes **35°** with the mirror.
 - **Glancing angle g** (the angle between the ray and the mirror): **deviation = 2g**. ⚡ g = 60° → deviation **120°**.
@@ -1060,17 +1060,17 @@ S['Reflection of light'] = """
 - Moving the object x further away: the image moves x further back too. ⚡ 10 cm, then 8 cm further → the object is 18 cm away, the image **36 cm** from the object.
 - **Speeds:** you move at v → your image moves at **v** (relative to the mirror) and at **2v** relative to you. ⚡ Walking at 4 m/s towards it → the gap closes at **8 m/s**. ⚡ Walking away at 3 m/s → the image moves at **3 m/s** away from the mirror (**6 m/s** relative to the boy).
 - **Magnification of a plane mirror = 1** (same size), so a 2 cm object gives a 2 cm image.
-- Number of images between two mirrors at θ: **n = 360/θ − 1**. ⚡ 60° → **5**; 90° → **3**; n = 7 → θ = 360/8 = **45°**. Parallel mirrors (0°) → infinitely many.
+- Number of images between two mirrors at θ: **\(n = 360/\theta - 1\)**. ⚡ 60° → **5**; 90° → **3**; n = 7 → θ = 360/8 = **45°**. Parallel mirrors (0°) → infinitely many.
 - **Smallest mirror to see your whole height = half your height.**
 - Plane mirror image: virtual, upright, same size, same distance behind, **laterally inverted** (left–right swapped). It is never real and never magnified.
 
 ## ⚡ Curved mirrors: the numbers
-- **f = r/2.** ⚡ r = 36 cm → f = 18 cm; r = 20 cm → f = 10 cm; r = 1 m → f = 0.5 m.
-- **1/f = 1/u + 1/v; m = v/u = image height ÷ object height.** (Real is positive: a convex mirror has a negative f and a virtual image a negative v.)
+- **\(f = r/2\).** ⚡ r = 36 cm → f = 18 cm; r = 20 cm → f = 10 cm; r = 1 m → f = 0.5 m.
+- **\(1/f = 1/u + 1/v\); m = v/u = image height ÷ object height.** (Real is positive: a convex mirror has a negative f and a virtual image a negative v.)
 - **Object at C (u = 2f) → image at C, real, inverted, same size, m = 1.** ⚡ u = 20 cm, f = 10 cm → m = **1**, a 2.5 cm object gives a **2.5 cm** image. ⚡ u = 1 m, r = 4 m (f = 2 m): the object is inside F → v = −2 m, virtual, **m = 2**.
 - **Real image the same size as the object → put the object at C (u = r).** ⚡ r = 36 cm → **36 cm**.
 - ⚡ u = 15 cm, f = 10 cm → v = 30 cm, **m = 2**.
-- ⚡ u = 10 cm, f = 5 cm → u = 2f → the image is at **10 cm**, real, inverted, same size.
+- ⚡ u = 10 cm, f = 5 cm → \(u = 2f\) → the image is at **10 cm**, real, inverted, same size.
 - **From m and v:** u = v/m, then f from the formula. ⚡ Real image 3 × size at 24 cm → u = 8 cm → 1/f = 1/8 + 1/24 = 4/24 → **f = 6 cm**.
 - **Dentist's mirror** (virtual, m = 4, u = 2 cm): v = −8 cm → 1/f = 1/2 − 1/8 = 3/8 → **f ≈ 2.67 cm**.
 - **Convex mirror** (f negative): ⚡ r = 1 m → f = −0.5 m; car 4 m away → 1/v = −2 − 0.25 → v = **−0.44 m** (behind the mirror). ⚡ u = 25 cm, v = −5 cm → 1/f = 1/25 − 1/5 → **f = −6.25 cm** (6.25 cm, virtual focus).
@@ -1092,14 +1092,14 @@ S['Reflection of light'] = """
 - **Real image** → can be put on a screen; **virtual image** → cannot.
 """
 
-S['Refraction'] = """
+S['Refraction'] = r"""
 ## ⚡ Refractive index: four ways
 - **n = sin i / sin r = c/v = λ_air/λ_medium = real depth ÷ apparent depth = 1/sin C.**
 - **Going into a denser medium: speed and wavelength fall, frequency stays the same**, and the ray bends **towards** the normal (r < i). ⚡ Air into water at 30° → refracted at less than 30°.
 - ⚡ 6.0 × 10¹⁴ Hz in air → still **6.0 × 10¹⁴ Hz** in glass. ⚡ 589 nm into quartz → f = c/λ = 3 × 10⁸ ÷ 589 × 10⁻⁹ ≈ **5.1 × 10¹⁴ Hz** (unchanged).
 - **Wavelength in a medium = λ ÷ n.** ⚡ 5.9 × 10⁻⁷ m into n = 1.54 → **3.83 × 10⁻⁷ m**.
 - **Speed in a medium = c ÷ n.** ⚡ Glass n = 1.5 → **2 × 10⁸ m/s**.
-- **From medium 1 to medium 2: ₁n₂ = n₂ ÷ n₁; n₁ sin θ₁ = n₂ sin θ₂.** ⚡ Glass 3/2 and water 4/3 → water-to-glass index = (3/2) ÷ (4/3) = **9/8 = 1.125**.
+- **From medium 1 to medium 2: \(_{1}n_{2} = n_{2} \div n_{1}\); \(n_{1} \sin \theta_{1} = n_{2} \sin \theta_{2}\).** ⚡ Glass 3/2 and water 4/3 → water-to-glass index = (3/2) ÷ (4/3) = **9/8 = 1.125**.
 - Normal incidence (i = 0) → the ray goes straight through, **undeviated**.
 - A ray meeting the surface at 50° to the surface has **i = 40°** (measure from the normal).
 - Yellow has a bigger n than red in glass because **yellow travels more slowly** in glass.
@@ -1113,7 +1113,7 @@ S['Refraction'] = """
 - A fish (or a coin in a well) looks **nearer the surface** than it is, because of refraction.
 
 ## ⚡ Critical angle and total internal reflection
-- **sin C = 1/n.** n = 2 → **30°**; n = √2 → **45°**; n = 1.5 → **41.8°**; water 4/3 → **48.6°**; diamond 2.42 → **≈ 24°**.
+- **\(\sin C = 1/n\).** n = 2 → **30°**; n = √2 → **45°**; n = 1.5 → **41.8°**; water 4/3 → **48.6°**; diamond 2.42 → **≈ 24°**.
 - ⚡ C = 34° → n = 1/sin 34° ≈ **1.79**.
 - **TIR needs both:** light going from the **denser** to the **less dense** medium, **and** i > C. It never happens going from air into glass or water.
 - At i = C the refracted ray **grazes** along the surface (r = 90°).
@@ -1123,10 +1123,10 @@ S['Refraction'] = """
 - The ray leaves a parallel-sided block **parallel to the incident ray**, shifted sideways (lateral displacement); a thicker block or a bigger angle gives a bigger shift.
 """
 
-S['Glass prism and lenses'] = """
+S['Glass prism and lenses'] = r"""
 ## ⚡ Prisms
-- **Minimum deviation:** n = sin((A + D)/2) ÷ sin(A/2). For a 60° prism: **sin((60 + D)/2) = n/2**.
-- ⚡ n = 1.5 → sin((60 + D)/2) = 0.75 → (60 + D)/2 = 49° → **D = 38°**. ⚡ n = 1.4 → 0.7 → 44.4° → **D ≈ 29°**.
+- **Minimum deviation:** n = sin((A + D)/2) ÷ sin(A/2). For a 60° prism: **\(\sin ((60 + D)/2) = n/2\)**.
+- ⚡ n = 1.5 → \(\sin ((60 + D)/2) = 0.75\) → (60 + D)/2 = 49° → **D = 38°**. ⚡ n = 1.4 → 0.7 → 44.4° → **D ≈ 29°**.
 - Minimum deviation happens when the ray passes through **symmetrically** (angle of incidence = angle of emergence; inside an equilateral prism the ray runs **parallel to the base**).
 - A prism bends light **towards its base**. **Angular dispersion** depends on the **material** (how n differs between colours) and the prism's angle; violet is deviated most, red least.
 
@@ -1134,9 +1134,9 @@ S['Glass prism and lenses'] = """
 - Convex (converging) f is **+**; concave (diverging) f is **−**; a virtual image has a **−** v.
 - ⚡ f = 20 cm camera, object 100 cm → v = **25 cm** from the film. ⚡ Object at **2f** → image at **2f**, same size.
 - ⚡ 3.0 cm object 60 cm from f = 20 cm → v = 30 cm, m = 0.5 → **1.5 cm** image.
-- ⚡ Object 20 cm from the lens, screen 80 cm from the object → v = 60 cm → 1/f = 1/20 + 1/60 → **f = 15 cm**.
-- **Real image n times bigger: v = nu, so u = f(n + 1)/n.** ⚡ f = 15 cm, 3 × → u = **20 cm**, v = 60 cm. ⚡ f = 10 cm, 2 × → u = 15 cm, v = **30 cm**.
-- **Virtual (upright) image n times bigger: v = −nu, so u = f(n − 1)/n.** ⚡ f = 15 cm, 3 × → u = **10 cm**. ⚡ f = 20 cm, 2 × → u = **10 cm**. ⚡ f = 12 cm, 3 × → u = 8 cm, v = −24 cm → object and image **16 cm** apart (same side).
+- ⚡ WAEC 2008: Object 20 cm from the lens, screen 80 cm from the object → v = 60 cm → 1/f = 1/20 + 1/60 → **f = 15 cm**.
+- **Real image n times bigger: \(v = nu\), \(so u = f(n + 1)/n\).** ⚡ f = 15 cm, 3 × → u = **20 cm**, v = 60 cm. ⚡ f = 10 cm, 2 × → u = 15 cm, v = **30 cm**.
+- **Virtual (upright) image n times bigger: \(v = -nu\), \(so u = f(n - 1)/n\).** ⚡ f = 15 cm, 3 × → u = **10 cm**. ⚡ f = 20 cm, 2 × → u = **10 cm**. ⚡ f = 12 cm, 3 × → u = 8 cm, v = −24 cm → object and image **16 cm** apart (same side).
 - ⚡ Object 10 cm from f = 15 cm → v = −30 cm, **m = 3** (virtual). ⚡ Virtual image 3 × with u = 10 cm → **f = 15 cm**.
 - **Magnifier:** ⚡ image 5 × the size at 20 cm (virtual) → u = 20/5 = **4 cm**.
 - **Projector:** m = image size ÷ slide size, u = v/m. ⚡ 3 m picture from a 7.62 cm slide on a screen 10 m away → m ≈ 39.4 → u ≈ 25.4 cm → **f ≈ 24.8 cm**.
@@ -1149,7 +1149,7 @@ S['Glass prism and lenses'] = """
 - Power **P = 1/f (m)**; lenses in contact add their powers.
 """
 
-S['Optical instruments'] = """
+S['Optical instruments'] = r"""
 ## ⚡ Power of a lens
 - **P = 1/f with f in metres (dioptres).** Converging = +, diverging = −. ⚡ f = 5 cm → **+20 D**. ⚡ +2.5 D → f = **40 cm**.
 
@@ -1167,17 +1167,17 @@ S['Optical instruments'] = """
 - **Difference:** the eye focuses by **changing the lens shape (f)**; a camera by **moving the lens** (changing the image distance). Both give a real, inverted, diminished image.
 
 ## ⚡ Microscopes and magnifiers
-- **Simple microscope (magnifying glass):** object **between F and the lens** → image **virtual, upright, magnified**, at the near point (25 cm) in normal use. ⚡ f = 15 cm → it magnifies when **u < 15 cm**. **M = 1 + D/f** (D = 25 cm).
+- **Simple microscope (magnifying glass):** object **between F and the lens** → image **virtual, upright, magnified**, at the near point (25 cm) in normal use. ⚡ f = 15 cm → it magnifies when **u < 15 cm**. **\(M = 1 + D/f\)** (D = 25 cm).
 - For viewing **small nearby** objects → a microscope; the **compound microscope** has a short-f objective and a short-f eyepiece, **M = M_o × M_e**.
 
 ## ⚡ Telescopes and projectors
 - **Astronomical telescope in normal adjustment: final image at infinity; M = f_o/f_e; length = f_o + f_e.** ⚡ f_o = 3.5 m, f_e = 5 cm → **M = 70**.
 - **Galilean / terrestrial telescopes** give an upright image; prism binoculars use total internal reflection.
-- **Projector:** the slide sits **just beyond F** (between f and 2f), **upside down**, giving a large, real image on the screen. **Magnification = v/u.** ⚡ Image 24 × the slide → v = 24u; the screen distance is v, so u = v/24, then f from 1/f = 1/u + 1/v (f = v/25).
+- **Projector:** the slide sits **just beyond F** (between f and 2f), **upside down**, giving a large, real image on the screen. **Magnification = v/u.** ⚡ Image 24 × the slide → \(v = 24u\); the screen distance is v, so u = v/24, then f from 1/f = 1/u + 1/v (f = v/25).
 - **Camera:** object beyond 2F → real, inverted, diminished image on the film.
 """
 
-S['Dispersion of light and colours'] = """
+S['Dispersion of light and colours'] = r"""
 ## ⚡ Dispersion
 - **White light is a mixture of colours: ROYGBIV** (red, orange, yellow, green, blue, indigo, violet). A prism separates them (dispersion).
 - **Why:** each colour travels at a **different speed in glass**, so each has a different refractive index. **Red** is fastest in glass (lowest n) → deviated **least**; **violet** slowest (highest n) → deviated **most**. Deviation increases **red → violet**.
@@ -1198,7 +1198,7 @@ S['Dispersion of light and colours'] = """
 - ⚡ A red object in green light → **black**; a white object in red light → **red**; a blue object in white light seen through a blue filter → **blue**.
 """
 
-S['Electromagnetic spectrum'] = """
+S['Electromagnetic spectrum'] = r"""
 ## ⚡ The order
 - **Increasing wavelength (decreasing frequency): gamma rays → X-rays → ultraviolet → visible (violet … red) → infrared → microwaves → radio waves.**
 - **Gamma rays** have the **shortest wavelength, highest frequency and most energy**; **radio waves** the longest wavelength.
@@ -1213,7 +1213,7 @@ S['Electromagnetic spectrum'] = """
 - **Gamma rays:** killing cancer cells, sterilising instruments.
 """
 
-S['Electrostatics'] = """
+S['Electrostatics'] = r"""
 ## ⚡ Which charge?
 - **Rubbing:** ebonite (or polythene) with fur → **ebonite negative**, fur positive. Glass with silk → **glass positive**, silk negative. Only **electrons** move.
 - An atom that loses or gains electrons becomes an **ion**. Charge comes from moving electrons (electron theory), never from moving protons.
@@ -1242,38 +1242,38 @@ S['Electrostatics'] = """
 - ⚡ 5 µC and 8 µC 0.02 m apart: F = 9 × 10⁹ × 40 × 10⁻¹² ÷ 4 × 10⁻⁴ = **900 N**.
 - **Touching identical spheres share equally:** +6 and −2 → each +2.
 
-## ⚡ Field: E = F/q = kQ/r² = V/d
+## ⚡ Field: \(E = F/q = kQ/r^{2} = V/d\)
 - ⚡ 4 N on 0.2 C → E = **20 N/C**. ⚡ 40 N on 1.0 × 10⁻⁵ C → **4 × 10⁶ N/C**.
-- ⚡ F = qE: 1.6 × 10⁻¹⁰ C in 2.0 × 10⁵ N/C → **3.2 × 10⁻⁵ N**; 1.6 × 10⁻⁸ C in 5 × 10⁵ N/C → **8 × 10⁻³ N**.
-- **Between plates: E = V/d.** ⚡ 6.5 V across 35 cm → 6.5 ÷ 0.35 ≈ **18.6 V/m**. ⚡ 600 V across 8.0 × 10⁻³ m → **7.5 × 10⁴ V/m**.
+- ⚡ \(F = qE\): 1.6 × 10⁻¹⁰ C in 2.0 × 10⁵ N/C → **3.2 × 10⁻⁵ N**; 1.6 × 10⁻⁸ C in 5 × 10⁵ N/C → **8 × 10⁻³ N**.
+- **Between plates: \(E = V/d\).** ⚡ 6.5 V across 35 cm → 6.5 ÷ 0.35 ≈ **18.6 V/m**. ⚡ 600 V across 8.0 × 10⁻³ m → **7.5 × 10⁴ V/m**.
 - **E ∝ Q at the same point.** ⚡ 50 µC gives 360 N/C → 120 µC gives 360 × 120/50 = **864 N/C**.
-- **Acceleration of a charge: a = qE/m.** ⚡ An electron in 1200 V/m: 1.6 × 10⁻¹⁹ × 1200 ÷ 9.1 × 10⁻³¹ ≈ **2.1 × 10¹⁴ m/s²**.
+- **Acceleration of a charge: \(a = qE/m\).** ⚡ An electron in 1200 V/m: 1.6 × 10⁻¹⁹ × 1200 ÷ 9.1 × 10⁻³¹ ≈ **2.1 × 10¹⁴ m/s²**.
 - Field lines go from **+ to −**. Lines leaving both charges and bending apart → **like charges**; lines joining them → **unlike**.
 
-## ⚡ Potential: V = W/q = kQ/r = Q/(4πε₀r)
+## ⚡ Potential: \(V = W/q = kQ/r = Q/(4\pi \varepsilon_{0}r)\)
 - ⚡ 8 × 10⁻² J moves 100 µC → V = 0.08 ÷ 10⁻⁴ = **800 V**.
 - **Electron accelerated through V gains KE = eV.** ⚡ 40 kV → 1.6 × 10⁻¹⁹ × 4 × 10⁴ = **6.4 × 10⁻¹⁵ J**. ⚡ KE 4.8 × 10⁻¹⁷ J → V = **300 V**.
 - **Speed: v = √(2eV/m).** ⚡ 70 kV → √(2 × 1.6 × 10⁻¹⁹ × 7 × 10⁴ ÷ 9.1 × 10⁻³¹) ≈ **1.6 × 10⁸ m/s**.
 - Potential is a **scalar** (add with signs); field is a **vector**. Potential falls as 1/r, field as 1/r².
 """
 
-S['Capacitors'] = """
-## ⚡ Q = CV
+S['Capacitors'] = r"""
+## ⚡ \(Q = CV\)
 - ⚡ 2.0 µF on a 5 V battery → **10 µC**. ⚡ Two 2 µF in parallel at 120 V → each has **240 µC**.
-- ⚡ 0.4 µF and 0.5 µF in parallel at 50 V → 0.9 µF × 50 = **45 µC** in total.
+- ⚡ WAEC 2005: 0.4 µF and 0.5 µF in parallel at 50 V → 0.9 µF × 50 = **45 µC** in total.
 - A capacitor = **two conductors with equal and opposite charges separated by a dielectric**. A d.c. current cannot pass because the **dielectric is an insulator** (current flows only while it charges).
 
 ## ⚡ Combinations (the opposite of resistors)
-- **Parallel: C = C₁ + C₂ + …** (same p.d.; charges add). **Series: 1/C = 1/C₁ + 1/C₂ + …** (same charge on each; p.d.s add).
+- **Parallel: \(C = C_{1} + C_{2} +\) …** (same p.d.; charges add). **Series: \(1/C = 1/C_{1} + 1/C_{2} +\) …** (same charge on each; p.d.s add).
 - **Two in series: C₁C₂/(C₁ + C₂).** n equal ones in series: C/n. ⚡ Three 1.5 µF → **0.5 µF**; three 18 µF → **6 µF**.
 - **Smallest total = all in series; largest = all in parallel.** ⚡ 0.3, 0.5 and 0.2 µF in series → 1/C = 10.33 → **≈ 0.097 µF**.
 - **Series charge:** ⚡ 3 µF and 6 µF in series on 400 V → C = 2 µF → **Q = 800 µC** on each.
 - **Series p.d. splits in inverse ratio to C:** the **smaller** capacitor takes the **bigger** p.d. (3 µF takes 267 V, 6 µF takes 133 V above).
 
-## ⚡ The parallel-plate capacitor: C = εA/d
-- **C ∝ A, C ∝ ε, C ∝ 1/d.** It increases if the plates come **closer**, the **overlap area** grows, or a **dielectric** is put in.
+## ⚡ The parallel-plate capacitor: \(C = \varepsilon A/d\)
+- **\(C \propto A\), \(C \propto \varepsilon\), \(C \propto 1/d\).** It increases if the plates come **closer**, the **overlap area** grows, or a **dielectric** is put in.
 - **Dielectric constant = C with dielectric ÷ C in air.** ⚡ 20 µF → 60 µF → **3**.
-- ⚡ Circular plates, r = 6 cm, d = 0.12 cm → A = π × 0.06² ≈ 0.0113 m² → C = 8.85 × 10⁻¹² × 0.0113 ÷ 0.0012 ≈ **8.3 × 10⁻¹¹ F**.
+- ⚡ Circular plates, r = 6 cm, d = 0.12 cm → \(A = \pi \times 0.06^{2} \approx 0.0113 m^{2}\) → C = 8.85 × 10⁻¹² × 0.0113 ÷ 0.0012 ≈ **8.3 × 10⁻¹¹ F**.
 - ⚡ Plate gap from C: d = εA/C. 10 cm² (10⁻³ m²), 10⁻² µF (10⁻⁸ F), ε = 9 × 10⁻¹² → d = **9 × 10⁻⁷ m**.
 - A **variable** capacitor (radio tuning) changes the **overlapping area** of its plates.
 - A **mica** capacitor has **mica** as its dielectric. Solid dielectrics raise C, keep the plates apart and resist breakdown; they do **not** make the capacitor conduct.
@@ -1283,13 +1283,13 @@ S['Capacitors'] = """
 - ⚡ 0.2 J from a 110 V supply → C = 2W/V² = 0.4 ÷ 12 100 ≈ **33 µF**.
 """
 
-S['Electric cells'] = """
+S['Electric cells'] = r"""
 ## ⚡ Combining cells
 - **Series: e.m.f.s add, internal resistances add** (a reversed cell **subtracts** its e.m.f.).
 - **n identical cells in parallel: e.m.f. = one cell's E; internal resistance = r/n.**
 - ⚡ Three 1.5 V, 1.0 Ω cells in parallel → **1.5 V, ⅓ Ω**. ⚡ Four 1.5 V, 4 Ω cells in parallel → **1.5 V, 1 Ω**.
 - ⚡ Three 1.0 V, 2 Ω cells in parallel across 3 Ω → E = 1.0 V, r = ⅔ Ω → I = 1 ÷ 3.67 ≈ **0.27 A**.
-- **I = E/(R + r); terminal p.d. V = IR = E − Ir.** ⚡ r = 1 Ω with R = 3 Ω → V = **¾E**, and the cell's efficiency is **75 %**.
+- **\(I = E/(R + r)\); terminal p.d. V = IR = E − Ir.** ⚡ r = 1 Ω with R = 3 Ω → V = **¾E**, and the cell's efficiency is **75 %**.
 
 ## ⚡ Primary cells
 - **Simple cell:** copper (+) and zinc (−) in dilute sulphuric acid. Its energy is stored as **chemical energy**.
@@ -1304,76 +1304,76 @@ S['Electric cells'] = """
 - Capacity is measured in **ampere-hours**: ⚡ a 40 Ah battery gives 2 A for **20 h**.
 """
 
-S['Current electricity'] = """
+S['Current electricity'] = r"""
 ## ⚡ Charge and electrons
-- **Q = It** (I in A, t in s). ⚡ 100 mA for 2 min = 0.1 × 120 = **12 C**.
+- **\(Q = It\)** (I in A, t in s). ⚡ 100 mA for 2 min = 0.1 × 120 = **12 C**.
 - Number of electrons = Q ÷ 1.6 × 10⁻¹⁹. ⚡ 16 mA for 1 s → 0.016 ÷ 1.6 × 10⁻¹⁹ = **1 × 10¹⁷**.
 - **Ratio questions:** I = V/R. R halved and V tripled → I × 3 ÷ ½ = **6 times**.
 
 ## ⚡ Resistors fast
 - Series: add. Two in parallel: **product ÷ sum**. ⚡ 6 Ω ∥ 3 Ω = **2 Ω**. n equal resistors R in parallel → **R/n** (three 3 Ω → 1 Ω).
-- Parallel: **1/R = 1/R₁ + 1/R₂ + …**, always less than the smallest. ⚡ 2, 4 and 12 Ω → 1/R = 6/12 + 3/12 + 1/12 = 10/12 → **1.2 Ω**; on 12 V, I = **10 A**.
+- Parallel: **\(1/R = 1/R_{1} + 1/R_{2} +\) …**, always less than the smallest. ⚡ 2, 4 and 12 Ω → 1/R = 6/12 + 3/12 + 1/12 = 10/12 → **1.2 Ω**; on 12 V, I = **10 A**.
 - **What to add to get a smaller total:** a resistor X in **parallel**, with 1/X = 1/R_new − 1/R_old. ⚡ 200 Ω → 40 Ω: 1/X = 1/40 − 1/200 = 4/200 → **50 Ω in parallel**. 200 → 120 Ω needs **300 Ω in parallel**.
 - **Current divides inversely:** in 6 Ω ∥ 3 Ω the 3 Ω takes ⅔. The p.d. is the same across parallel branches.
 
 ## ⚡ e.m.f. and internal resistance
-- **E = I(R + r)**; terminal p.d. **V = E − Ir = IR**; lost volts = Ir.
-- **Open-circuit reading = E.** ⚡ 3.0 V open, 2.6 V with load R → lost volts 0.4 V; **r = R × (E − V) ÷ V**.
-- **Efficiency = V ÷ E = R ÷ (R + r).** ⚡ r = 2 Ω, 75% → R ÷ (R + 2) = 0.75 → **R = 6 Ω**.
-- **Two readings, one unknown:** write E = I(R + x) twice and equate. ⚡ 5 A with 8 Ω, 7 A with 5 Ω: 5(8 + x) = 7(5 + x) → **x = 2.5 Ω**. ⚡ 3 A with 5 Ω, 6 A with 2 Ω → 15 + 3x = 12 + 6x → **x = 1 Ω**.
-- ⚡ A cell gives 0.4 A through 4 Ω and 0.2 A through 10 Ω: 0.4(4 + r) = 0.2(10 + r) → **r = 2 Ω** (E = 2.4 V).
+- **\(E = I(R + r)\)**; terminal p.d. **\(V = E - Ir = IR\)**; lost volts = Ir.
+- **Open-circuit reading = E.** ⚡ 3.0 V open, 2.6 V with load R → lost volts 0.4 V; **\(r = R \times (E - V) \div V\)**.
+- **Efficiency = V ÷ E = R ÷ (R + r).** ⚡ r = 2 Ω, 75% → \(R \div (R + 2) = 0.75\) → **R = 6 Ω**.
+- **Two readings, one unknown:** write E = I(R + x) twice and equate. ⚡ 5 A with 8 Ω, 7 A with 5 Ω: \(5(8 + x) = 7(5 + x)\) → **x = 2.5 Ω**. ⚡ 3 A with 5 Ω, 6 A with 2 Ω → \(15 + 3x = 12 + 6x\) → **x = 1 Ω**.
+- ⚡ A cell gives 0.4 A through 4 Ω and 0.2 A through 10 Ω: \(0.4(4 + r) = 0.2(10 + r)\) → **r = 2 Ω** (E = 2.4 V).
 - ⚡ 1.5 V, r = 1 Ω, with 2 Ω and 3 Ω in series: I = 1.5 ÷ 6 = **0.25 A**.
 
 ## ⚡ Cells together
 - **n identical cells in series:** e.m.f. nE, internal resistance nr.
 - **n identical cells in parallel:** e.m.f. **E (unchanged)**, internal resistance **r/n**.
-- ⚡ Two 1.5 V, 1 Ω cells in parallel with 2 Ω: I = 1.5 ÷ (2 + 0.5) = **0.6 A**. ⚡ Three 1.5 V, 1 Ω cells in parallel with 2.67 Ω: I = 1.5 ÷ (2.67 + 0.33) = **0.5 A**.
+- ⚡ Two 1.5 V, 1 Ω cells in parallel with 2 Ω: I = 1.5 ÷ (2 + 0.5) = **0.6 A**. ⚡ JAMB 1990: Three 1.5 V, 1 Ω cells in parallel with 2.67 Ω: I = 1.5 ÷ (2.67 + 0.33) = **0.5 A**.
 - Cells facing opposite ways in series: e.m.f.s subtract.
 
 ## ⚡ Resistivity and conductivity
-- **R = ρL ÷ A → ρ = RA ÷ L, A = ρL ÷ R, L = RA ÷ ρ.** Convert cm² → m² (× 10⁻⁴) and mm² → m² (× 10⁻⁶).
+- **\(R = \rho L \div A\) → \(\rho = RA \div L\), \(A = \rho L \div R\), \(L = RA \div \rho\).** Convert cm² → m² (× 10⁻⁴) and mm² → m² (× 10⁻⁶).
 - ⚡ 10 Ω, 100 cm, 0.005 cm² → ρ = 10 × 5 × 10⁻⁷ ÷ 1 = **5 × 10⁻⁶ Ω m**. ⚡ 15 m, ρ = 1.8 × 10⁻⁶ Ω m, R = 0.27 Ω → A = **1 × 10⁻⁴ m²**.
 - **Conductivity σ = 1/ρ = L ÷ (RA)** (S/m). ⚡ 10 Ω, 5 m, 4.0 × 10⁻³ m² → σ = 5 ÷ 0.04 = **125 S/m**. ⚡ 0.1 Ω, 1.0 m, 2.0 × 10⁻⁷ m² → **5 × 10⁷ S/m**.
 - Stretched to n × the length (same volume) → **n² × R**. Recast into another shape → R changes, **ρ does not** (it belongs to the material and the temperature).
 
 ## ⚡ Bridges and potentiometers
 - **Metre bridge:** R_left ÷ R_right = l ÷ (100 − l), l measured from the left. ⚡ 4 Ω on the left, balance at 40 cm → R = 4 × 60 ÷ 40 = **6 Ω**.
-- **Wheatstone bridge (null galvanometer):** P/Q = R/S; no current flows through G.
-- **Potentiometer:** E₁ ÷ E₂ = l₁ ÷ l₂. ⚡ 3.06 V at 75 cm → 2.295 V balances at 75 × 2.295 ÷ 3.06 = **56.25 cm**.
-- With a potential gradient k (V/cm): **E = k × l**. ⚡ 0.02 V/cm × 75 cm = **1.5 V**.
-- Shunt for an ammeter (low, in parallel): S = IgRg ÷ (I − Ig). Multiplier for a voltmeter (high, in series): R = V/Ig − Rg.
+- **Wheatstone bridge (null galvanometer):** \(P/Q = R/S\); no current flows through G.
+- **Potentiometer:** \(E_{1} \div E_{2} = l_{1} \div l_{2}\). ⚡ 3.06 V at 75 cm → 2.295 V balances at 75 × 2.295 ÷ 3.06 = **56.25 cm**.
+- With a potential gradient k (V/cm): **\(E = k \times l\)**. ⚡ 0.02 V/cm × 75 cm = **1.5 V**.
+- Shunt for an ammeter (low, in parallel): S = IgRg ÷ (I − Ig). Multiplier for a voltmeter (high, in series): \(R = V/Ig - Rg\).
 
 ## ⚡ Fuse resistance and house circuits
-- R = V/I. ⚡ 3 A fuse on 12 V → **4 Ω**.
+- \(R = V/I\). ⚡ 3 A fuse on 12 V → **4 Ω**.
 - Lamps at home are in **parallel**: each gets the full mains voltage and works on its own.
 """
 
-S['Electrical energy and power'] = """
+S['Electrical energy and power'] = r"""
 ## ⚡ Power three ways
-- **P = IV = I²R = V²/R.** Pick the one with the two quantities you know.
+- **\(P = IV = I^{2}R = V^{2}/R\).** Pick the one with the two quantities you know.
 - **Resistance of an appliance = V² ÷ P.** ⚡ 240 V, 60 W → **960 Ω**; 240 V, 40 W → **1440 Ω**; 1000 W, 230 V → **52.9 Ω**.
 - **Current = P ÷ V.** ⚡ 500 W on 220 V → **2.27 A**. ⚡ Three 100 W lamps in parallel on 250 V → 300 ÷ 250 = **1.2 A**.
-- **Current from P and R: I = √(P/R).** ⚡ 1500 W, 375 Ω → **2 A**. 1000 W, 250 V → I = 4 A, R = **62.5 Ω**.
+- **Current from P and R: \(I = \sqrt{P/R}\).** ⚡ 1500 W, 375 Ω → **2 A**. 1000 W, 250 V → I = 4 A, R = **62.5 Ω**.
 - ⚡ 50 Ω heater drawing 4 A → P = I²R = **800 W**. 12 V across 6 Ω for 10 min → P = 24 W, heat = **14 400 J**.
 - **Same appliance on half the voltage** → quarter of the power (P ∝ V²).
 - **Heat rate against current:** H ∝ I² (a parabola through the origin).
 
 ## ⚡ Ratios between resistors
-- **Parallel (same V): P ∝ 1/R.** ⚡ 6 Ω and 3 Ω in parallel → **1 : 2**.
-- **Series (same I): P ∝ R.** ⚡ 6 Ω and 3 Ω in series → **2 : 1**. The lower-watt bulb is brighter in series.
+- **Parallel (same V): \(P \propto 1/R\).** ⚡ 6 Ω and 3 Ω in parallel → **1 : 2**.
+- **Series (same I): \(P \propto R\).** ⚡ 6 Ω and 3 Ω in series → **2 : 1**. The lower-watt bulb is brighter in series.
 
 ## ⚡ Cost
 - **Cost = kW × hours × rate.** Change W to kW (÷ 1000) and days to hours (× 24).
-- ⚡ 200 W fridge for 20 days at 5 k/kWh: 0.2 × 480 = 96 kWh → **480 k = N4.80**.
-- ⚡ 40 W lamp for 72 h at N2.50 → 2.88 kWh → **N7.20**. ⚡ 100 W for 5 h at N5 → **N2.50**.
+- ⚡ 200 W fridge for 20 days at 5 k/kWh: \(0.2 \times 480 = 96 kWh\) → **\(480 k = N4.80\)**.
+- ⚡ WAEC 2005: 40 W lamp for 72 h at N2.50 → 2.88 kWh → **N7.20**. ⚡ 100 W for 5 h at N5 → **N2.50**.
 - **Many appliances:** add the powers first. ⚡ Five 60 W + four 100 W = 700 W for 20 h at N10 → 14 kWh → **N140**. Five 50 W + four 100 W for 10 h at 2 k → **13 k**.
 - **1 kWh = 3.6 × 10⁶ J.** The house meter counts **kWh**.
 
 ## ⚡ Heating water
-- **IVt = mcΔθ** (c = 4200 J kg⁻¹ K⁻¹). Solve for whichever is missing.
-- **Time:** t = mcΔθ ÷ P. ⚡ 4 kg from 30 °C to 65 °C on 5 A, 240 V: 4 × 4200 × 35 ÷ 1200 = **490 s**. ⚡ 750 W heater, 1 kg, 20 → 50 °C → **168 s**.
-- **Power:** P = mcΔθ ÷ t. ⚡ 10 kg warmed 15 K in 10 min → 630 000 ÷ 600 = **1050 W**.
-- **Temperature rise:** Δθ = IVt ÷ mc. ⚡ 3.5 A, 200 V, 2 min, 2 kg → 84 000 ÷ 8400 = **10 °C**.
+- **\(IVt = mc\Delta \theta\)** (c = 4200 J kg⁻¹ K⁻¹). Solve for whichever is missing.
+- **Time:** \(t = mc\Delta \theta \div P\). ⚡ 4 kg from 30 °C to 65 °C on 5 A, 240 V: 4 × 4200 × 35 ÷ 1200 = **490 s**. ⚡ 750 W heater, 1 kg, 20 → 50 °C → **168 s**.
+- **Power:** \(P = mc\Delta \theta \div t\). ⚡ 10 kg warmed 15 K in 10 min → 630 000 ÷ 600 = **1050 W**.
+- **Temperature rise:** \(\Delta \theta = IVt \div mc\). ⚡ 3.5 A, 200 V, 2 min, 2 kg → 84 000 ÷ 8400 = **10 °C**.
 - **Same water, coils changed (fixed V):** time ∝ R. Two equal coils in series → twice the time; in parallel → half the time.
 - ⚡ Kettle gives 6.0 × 10⁵ J in 5 min on 240 V → P = **2000 W**, I = 8.3 A, R = V²/P = **28.8 Ω**.
 
@@ -1387,33 +1387,33 @@ S['Electrical energy and power'] = """
 - The fuse (and the switch) go in the **live** wire. Fuse wire has a **low melting point** (tin–lead alloy).
 """
 
-S['Conduction of electricity through liquids'] = """
+S['Conduction of electricity through liquids'] = r"""
 ## ⚡ Electrolytes
 - **Electrolytes** (conduct, and are decomposed): solutions of acids, bases and salts (salt water, dilute H₂SO₄, CuSO₄ solution), molten salts. **Non-electrolytes:** distilled water, paraffin, alcohol, sugar solution, oil.
 - In a liquid the current is carried by **ions**; in a metal, by electrons. Positive ions go to the **cathode** (−), negative ions to the **anode** (+).
 - **Electrolysis** is studied with a **voltameter** (two electrodes in an electrolyte).
 
-## ⚡ Faraday's first law: m = zIt = zQ
+## ⚡ Faraday's first law: \(m = zIt = zQ\)
 - ⚡ z = 1.3 × 10⁻⁷ kg/C, Q = 2.0 × 10⁴ C → **2.6 × 10⁻³ kg**.
 - ⚡ Platinum, z = 5.0 × 10⁻⁷ kg/C: 1.0 kg at 100 A → t = 1 ÷ (5 × 10⁻⁷ × 100) = **2 × 10⁴ s**.
 - ⚡ Silver (z ≈ 1.12 × 10⁻⁶ kg/C), 0.8 A for 25 min (1200 C) → **≈ 1.34 g**.
 - ⚡ Copper (z ≈ 3.3 × 10⁻⁷ kg/C), 4 A for 2 h (28 800 C) → **≈ 9.5 g**.
-- **z from an experiment:** z = m ÷ (It). ⚡ Cathode 5.00 g → 5.01 g with 5 A for 50 s → z = 0.01 g ÷ 250 C = **4 × 10⁻⁵ g/C** (4 × 10⁻⁸ kg/C). ⚡ 1.8 g in 3 h at 2.5 A → z = 1.8 ÷ 27 000 ≈ **6.7 × 10⁻⁵ g/C**.
-- **Current from the mass (calibrating an ammeter):** I = m ÷ (zt); compare with the meter reading.
+- **z from an experiment:** \(z = m \div (It)\). ⚡ Cathode 5.00 g → 5.01 g with 5 A for 50 s → z = 0.01 g ÷ 250 C = **4 × 10⁻⁵ g/C** (4 × 10⁻⁸ kg/C). ⚡ 1.8 g in 3 h at 2.5 A → z = 1.8 ÷ 27 000 ≈ **6.7 × 10⁻⁵ g/C**.
+- **Current from the mass (calibrating an ammeter):** \(I = m \div (zt)\); compare with the meter reading.
 - **Mass ∝ It:** ⚡ 2.0 g with 0.5 A for 3 h → double the current for the same time gives **4.0 g**.
 - A graph of mass against time at steady current is a **straight line through the origin**.
 
 ## ⚡ Faraday's second law
 - **The same charge deposits masses in proportion to the chemical equivalents** (relative atomic mass ÷ valency). Ag: 108/1 = 108; Cu: 63.5/2 = 31.75.
 - ⚡ Silver and copper voltameters in series: 34.28 g of silver → copper = 34.28 × 31.75/108 ≈ **10.1 g**.
-- ⚡ 0.2 g of copper and 1.2 g of silver in series → their chemical equivalents are in the ratio 1 : 6.
+- ⚡ JAMB 2025: 0.2 g of copper and 1.2 g of silver in series → their chemical equivalents are in the ratio 1 : 6.
 
 ## ⚡ Uses
 - **Electroplating metal X with metal Y:** X is the **cathode**, Y is the **anode**, and the electrolyte is a **salt of Y**.
 - Also: refining copper, extracting aluminium and sodium, anodising, making chlorine and hydrogen.
 """
 
-S['Gases'] = """
+S['Gases'] = r"""
 ## ⚡ When gases conduct
 - At normal pressure a gas is an **insulator**. It conducts at **low pressure** with a **high p.d.** across it (in a discharge tube), or when it is **ionised** (by flames, X-rays, radioactivity).
 - ⚡ "I. Low pressure, II. High pressure, III. High p.d., IV. Low p.d." → the true combination is **low pressure and high p.d.**
@@ -1429,7 +1429,7 @@ S['Gases'] = """
 - **Fluorescent tubes, neon signs, sodium and mercury street lamps**, cathode-ray tubes and X-ray tubes. Lightning is a natural discharge.
 """
 
-S['Magnets and magnetic fields'] = """
+S['Magnets and magnetic fields'] = r"""
 ## ⚡ Facts that settle questions
 - **Only repulsion proves that a bar is a magnet** (attraction happens with any iron too).
 - A freely suspended magnet settles **roughly north–south**, in the **magnetic meridian**.
@@ -1460,20 +1460,20 @@ S['Magnets and magnetic fields'] = """
 - The magnetic north of the earth behaves like a magnet's **south** pole (it attracts the compass's N pole).
 """
 
-S['Force on a current-carrying conductor'] = """
+S['Force on a current-carrying conductor'] = r"""
 ## ⚡ The size of the force
-- **On a wire: F = BIL sin θ. On a moving charge: F = Bqv sin θ.** Biggest at 90°; **zero when the wire or the charge moves parallel to the field**.
+- **On a wire: F = BIL sin θ. On a moving charge: \(F = Bqv \sin \theta\).** Biggest at 90°; **zero when the wire or the charge moves parallel to the field**.
 - ⚡ 0.5 T, 4 A, 0.2 m at 90° → **0.4 N**.
 - ⚡ Alpha particle (q = 2e) at 2 × 10⁵ m/s in 5 T → 2 × 1.6 × 10⁻¹⁹ × 2 × 10⁵ × 5 = **3.2 × 10⁻¹³ N**.
-- ⚡ Proton at 1.0 × 10⁶ m/s in 1.0 T feeling 8.0 × 10⁻¹⁴ N → sin θ = 8 × 10⁻¹⁴ ÷ 1.6 × 10⁻¹³ = 0.5 → **θ = 30°**.
-- **B from the force:** B = F ÷ (qv sin θ). ⚡ 5 µC at 45° and 3 × 10⁴ m/s → B = F ÷ (5 × 10⁻⁶ × 3 × 10⁴ × 0.707).
+- ⚡ Proton at 1.0 × 10⁶ m/s in 1.0 T feeling 8.0 × 10⁻¹⁴ N → \(\sin \theta = 8 \times 10^{-14} \div 1.6 \times 10^{-13} = 0.5\) → **θ = 30°**.
+- **B from the force:** \(B = F \div (qv \sin \theta )\). ⚡ 5 µC at 45° and 3 × 10⁴ m/s → \(B = F \div (5 \times 10^{-6} \times 3 \times 10^{4} \times 0.707)\).
 - **Fleming's left-hand rule:** First finger = Field, seCond finger = Current, thuMb = Motion (force).
 - The force arises because the conductor's own field **interacts with** the magnet's field.
 
 ## ⚡ Charges in fields
 - A charge moving **across** a field goes in a **circle**: r = mv/(qB), so **v = qBr/m** (mass spectrometer).
 - The magnetic force is always ⟂ to the velocity, so it **changes the direction but not the speed** (no work done).
-- **Crossed E and B fields (velocity selector):** the ion goes straight when **v = E/B**.
+- **Crossed E and B fields (velocity selector):** the ion goes straight when **\(v = E/B\)**.
 
 ## ⚡ Two parallel wires
 - **Same direction → attract; opposite directions → repel.**
@@ -1497,11 +1497,11 @@ S['Force on a current-carrying conductor'] = """
 - An ammeter has a **very low** resistance; a voltmeter a **very high** one. A voltmeter measures the p.d. between two points.
 """
 
-S['Electromagnetic induction'] = """
+S['Electromagnetic induction'] = r"""
 ## ⚡ Faraday and Lenz
 - **An e.m.f. is induced whenever the magnetic flux linking a circuit changes** (relative motion, or a changing current nearby). A magnet **at rest** beside a coil → **no deflection**.
-- **Faraday: E = N ΔΦ/Δt = N A ΔB/Δt.** ⚡ 500 loops of 20 cm × 20 cm (0.04 m²), B falls from 1.0 T to 0.4 T in t seconds → E = 500 × 0.04 × 0.6 ÷ t = **12/t volts**.
-- **Moving wire: E = BLv.**
+- **Faraday: \(E = N \Delta \Phi /\Delta t = N A \Delta B/\Delta t\).** ⚡ 500 loops of 20 cm × 20 cm (0.04 m²), B falls from 1.0 T to 0.4 T in t seconds → E = 500 × 0.04 × 0.6 ÷ t = **12/t volts**.
+- **Moving wire: \(E = BLv\).**
 - **More e.m.f.:** faster motion, more turns, stronger magnet, soft-iron core, bigger coil area.
 - **Lenz: the induced current flows so as to oppose the change causing it** → a statement of **conservation of energy**.
 - What is generated is an **induced e.m.f.** (a voltage); a current flows only if the circuit is closed.
@@ -1516,7 +1516,7 @@ S['Electromagnetic induction'] = """
 - ⚡ 240 V, 3000 : 500 turns → **40 V**. ⚡ 300 : 30, 100 V in → **10 V**. ⚡ 240 V → 12 V with 4000 primary turns → **200** secondary turns.
 - ⚡ 2.2 kV → 110 V with 25 secondary turns → 25 × 20 = **500** primary turns.
 - ⚡ 400 : 200 turns → the secondary current is **twice** the primary current.
-- **Ns < Np → step-down** (voltage down, current up). ⚡ 50 primary, 20 secondary → a **step-down transformer**.
+- **Ns < Np → step-down** (voltage down, current up). ⚡ WAEC 2020: 50 primary, 20 secondary → a **step-down transformer**.
 - **100 % efficient: VpIp = VsIs. Efficiency = VsIs ÷ VpIp × 100 %** (power out ÷ power in).
 - **Cutting losses:** **laminated** soft-iron core (eddy currents), **soft iron** (hysteresis), **thick copper** wire (heating, I²R), the secondary wound on the primary (flux leakage).
 - A transformer works only on **a.c.** In a radio it **steps the mains voltage down**.
@@ -1528,20 +1528,20 @@ S['Electromagnetic induction'] = """
 - Uses: car ignition (spark plugs), gas lighters, X-ray and discharge tubes.
 """
 
-S['Inductance'] = """
-## ⚡ Energy in an inductor: E = ½LI²
+S['Inductance'] = r"""
+## ⚡ Energy in an inductor: \(E = \tfrac{1}{2}LI^{2}\)
 - ⚡ 5 mH with 6 A → ½ × 0.005 × 36 = **0.09 J**. ⚡ 0.2 H with 5 A → **2.5 J**. ⚡ 10 H with 0.2 A → **0.2 J**.
-- **Current for a given energy:** I = √(2E/L). ⚡ 2.5 J in 3 H → I = √(5/3) ≈ **1.29 A**.
-- **Series inductors add:** L = L₁ + L₂ + … ⚡ 4 H + 8 H = 12 H; with 10 A → E = ½ × 12 × 100 = **600 J**. ⚡ 5 + 10 + 20 mH = **35 mH**. ⚡ 5 mH + 15 mH = 20 mH; with 5 A → **0.25 J**.
+- **Current for a given energy:** \(I = \sqrt{2E/L}\). ⚡ 2.5 J in 3 H → I = √(5/3) ≈ **1.29 A**.
+- **Series inductors add:** \(L = L_{1} + L_{2} +\) … ⚡ \(4 H + 8 H = 12 H\); with 10 A → E = ½ × 12 × 100 = **600 J**. ⚡ 5 + 10 + 20 mH = **35 mH**. ⚡ \(5 mH + 15 mH = 20 mH\); with 5 A → **0.25 J**.
 - **Unit of inductance: the henry (H).**
 
 ## ⚡ Reactance and back e.m.f.
 - **Inductive reactance X_L = 2πfL.** ⚡ X_L = 1 Ω at f = 50/π Hz → L = 1 ÷ (2π × 50/π) = **0.01 H**.
-- **Back e.m.f. E = L × (ΔI/Δt)**, so **L = E ÷ (ΔI/Δt)**. An inductor opposes **changes** in current (Lenz's law).
+- **Back e.m.f. E = L × (ΔI/Δt)**, so **\(L = E \div (\Delta I/\Delta t)\)**. An inductor opposes **changes** in current (Lenz's law).
 - ⚡ A back e.m.f. of 3 V while the current rises to 2 A in 0.4 s → L = 3 ÷ (2/0.4) = **0.6 H**, stored energy ½ × 0.6 × 4 = **1.2 J**.
 """
 
-S['Eddy current'] = """
+S['Eddy current'] = r"""
 ## ⚡ What they are
 - **Eddy currents** are currents **induced in a solid block of metal** when it moves in a magnetic field or sits in a changing one. They swirl in loops, **waste energy as heat**, and oppose the motion (Lenz's law).
 - **A coil on a metal frame:** the induced currents in the frame **damp (slow) its motion** — used to make meter needles settle quickly (damping).
@@ -1554,19 +1554,19 @@ S['Eddy current'] = """
 - A device that does **not** use eddy currents: e.g. an ordinary electric bulb or a simple cell.
 """
 
-S['Simple a.c. circuits'] = """
+S['Simple a.c. circuits'] = r"""
 ## ⚡ Peak, r.m.s. and period
 - **I_rms = I₀/√2 ≈ 0.707 I₀; I₀ = √2 × I_rms ≈ 1.414 I_rms** (the same for voltage). The r.m.s. value is the **d.c. equivalent** (same heating).
-- ⚡ 240 V r.m.s. → peak ≈ **339 V**. ⚡ I = 2 sin ωt → **1.41 A**. ⚡ I = 10 sin ωt → **7.07 A**.
+- ⚡ 240 V r.m.s. → peak ≈ **339 V**. ⚡ \(I = 2 \sin \omega t\) → **1.41 A**. ⚡ \(I = 10 \sin \omega t\) → **7.07 A**.
 - **Power in a resistor uses r.m.s.:** P = I_rms²R = I₀²R/2. ⚡ Peak 5 A in 10 Ω → 25 × 10 ÷ 2 = **125 W**.
 - ⚡ 120 W lamp on 240 V r.m.s. → R = V²/P = **480 Ω**.
-- **T = 1/f.** ⚡ 50 Hz → **0.02 s**; half a cycle (e.g. P to R on a full wave PQRST) = **0.01 s**.
+- **\(T = 1/f\).** ⚡ 50 Hz → **0.02 s**; half a cycle (e.g. P to R on a full wave PQRST) = **0.01 s**.
 - A.c. meters: **moving-iron** or **hot-wire** (a moving-coil meter needs a rectifier).
 
 ## ⚡ Reactance
 - **Inductor: X_L = 2πfL** (grows with f). **Capacitor: X_C = 1/(2πfC)** (falls with f). Unit: **ohm**.
 - **f given as "something/π"** makes the π cancel: 2πf = 2 × something.
-- ⚡ L = 2 H at 50/π Hz → X_L = 100 × 2 = **200 Ω**. ⚡ L = 0.9 H at 500/π Hz → 1000 × 0.9 = **900 Ω**.
+- ⚡ \(L = 2 H at 50/\pi Hz\) → X_L = 100 × 2 = **200 Ω**. ⚡ \(L = 0.9 H at 500/\pi Hz\) → 1000 × 0.9 = **900 Ω**.
 - ⚡ C = 25 µF at 200/π Hz → X_C = 1 ÷ (400 × 25 × 10⁻⁶) = **100 Ω**.
 - ⚡ 30.0 mH at 1.3 × 10³ Hz → 2π × 1300 × 0.03 ≈ **245 Ω**.
 - ⚡ X_L = 1 Ω at 100 Hz → L = 1 ÷ 628 ≈ **1.6 × 10⁻³ H**.
@@ -1577,30 +1577,30 @@ S['Simple a.c. circuits'] = """
 - A pure capacitor or inductor uses **no power** on average: V and I are 90° out of phase.
 
 ## ⚡ Impedance: Pythagoras
-- **Z = √(R² + (X_L − X_C)²); V = √(V_R² + (V_L − V_C)²); I = V/Z.**
+- **Z = √(R² + (X_L − X_C)²); V = √(V_R² + (V_L − V_C)²); \(I = V/Z\).**
 - ⚡ R = 12 Ω, X_L = 16 Ω on 100 V → Z = **20 Ω** → I = **5 A** (a 3-4-5 triangle).
 - ⚡ V_R = 80 V, V_C = 110 V, V_L = 40 V → √(80² + 70²) ≈ **106 V**.
-- ⚡ Coil of 0.12 H and 4 Ω on 240 V, 50 Hz → X_L ≈ 37.7 Ω, Z ≈ 37.9 Ω → I ≈ **6.3 A**.
+- ⚡ WAEC 2013: Coil of 0.12 H and 4 Ω on 240 V, 50 Hz → X_L ≈ 37.7 Ω, Z ≈ 37.9 Ω → I ≈ **6.3 A**.
 - The opposition of a C–R (or any) series circuit to a.c. is its **impedance**.
 
 ## ⚡ Power
-- **Average power = V_rms × I_rms × cos φ; power factor cos φ = R/Z.** ⚡ 240 V, 5 A, power factor 0.8 → **960 W**.
-- Only the **resistor** uses power: P = I²R.
+- **Average power = V_rms × I_rms × cos φ; power factor cos φ = R/Z.** ⚡ JAMB 2026: 240 V, 5 A, power factor 0.8 → **960 W**.
+- Only the **resistor** uses power: \(P = I^{2}R\).
 
 ## ⚡ Resonance
 - **At resonance X_L = X_C → Z = R (smallest), current greatest, phase angle 0, power factor 1.**
-- **f₀ = 1/(2π√(LC)).** Halving both L and C quarters LC → f₀ **doubles**. ⚡ 1000 kHz → **2000 kHz**.
+- **\(f_{0} = 1/(2\pi \sqrt{LC})\).** Halving both L and C quarters LC → f₀ **doubles**. ⚡ 1000 kHz → **2000 kHz**.
 - At resonance **V_L and V_C cancel**, so the supply voltage = V_R. ⚡ V_R = 30 V, V_L = 40 V → supply **30 V** (and V_C = 40 V).
 - Tuning a radio = changing C until f₀ equals the station's frequency.
 """
 
-S['Elementary modern physics'] = """
+S['Elementary modern physics'] = r"""
 ## ⚡ Nuclide arithmetic
 - **A (top) = protons + neutrons; Z (bottom) = protons.** Neutrons = A − Z; electrons in a neutral atom = Z.
-- **Balance any nuclear equation:** tops add up on both sides, bottoms add up on both sides. ⚡ ²⁷₁₃Al + ¹₀n → ²⁴₁₁Na + X: top 28 − 24 = 4, bottom 13 − 11 = 2 → X = ⁴₂He, an **α-particle**.
-- α: A − 4, Z − 2. β⁻: A same, Z + 1. γ: no change. ⚡ β emission from proton number X gives **Y = X + 1**.
-- **Count α and β from A and Z:** α = ΔA ÷ 4; β = 2α − ΔZ. ⚡ U-238 (92) → Pb-206 (82): α = 8, β = 16 − 10 = **6**.
-- **Final product from given α and β:** A = A₀ − 4α; Z = Z₀ − 2α + β. ⚡ ²³⁸₉₂U, 8α and 6β → A = 206, Z = 82 → **²⁰⁶₈₂Pb** (nucleon number 206).
+- **Balance any nuclear equation:** tops add up on both sides, bottoms add up on both sides. ⚡ ²⁷₁₃Al + ¹₀n → ²⁴₁₁Na + X: top 28 − 24 = 4, bottom 13 − 11 = 2 → \(X =^{4}_{2}He, an\) **α-particle**.
+- α: A − 4, Z − 2. β⁻: A same, Z + 1. γ: no change. ⚡ β emission from proton number X gives **\(Y = X + 1\)**.
+- **Count α and β from A and Z:** \(\alpha = \Delta A \div 4\); \(\beta = 2\alpha - \Delta Z\). ⚡ U-238 (92) → Pb-206 (82): α = 8, β = 16 − 10 = **6**.
+- **Final product from given α and β:** \(A = A_{0} - 4\alpha\); \(Z = Z_{0} - 2\alpha + \beta\). ⚡ ²³⁸₉₂U, 8α and 6β → \(A = 206, Z = 82\) → **²⁰⁶₈₂Pb** (nucleon number 206).
 - **Name the particle in a chain:** A same and Z same → γ; A − 4, Z − 2 → α; A same, Z + 1 → β. ⚡ ²³⁵₉₂ → ²³⁵₉₂ → ²³¹₉₀ → ²³¹₉₁ is **γ, α, β**.
 
 ## ⚡ Half-life
@@ -1608,7 +1608,7 @@ S['Elementary modern physics'] = """
 - **Count the halvings:** 64 g → 32 → 16 → 8 → 4 → 2 is 5 halvings in 24 days → T½ = 24 ÷ 5 = **4.8 days**.
 - ⚡ 1 kg, T½ = 6 h, after 24 h (4 halvings) → 1/16 kg left → **15/16 kg = 0.94 kg decayed**.
 - ⚡ 4 g, T½ = 10 days: to lose 3.5 g, 0.5 g must remain = ⅛ → 3 half-lives = **30 days**.
-- **Decay constant: λ = 0.693 ÷ T½** (and T½ = 0.693 ÷ λ). ⚡ T½ = 2 s → λ = **0.35 s⁻¹**; λ = 0.231 s⁻¹ → T½ = **3 s**; λ = 0.077 s⁻¹ → **9 s**.
+- **Decay constant: \(\lambda = 0.693 \div T\tfrac{1}{2}\)** (and T½ = 0.693 ÷ λ). ⚡ T½ = 2 s → λ = **0.35 s⁻¹**; λ = 0.231 s⁻¹ → T½ = **3 s**; λ = 0.077 s⁻¹ → **9 s**.
 - **Two samples, equal start:** after time t, ratio left = (½)^(t/T₁) ÷ (½)^(t/T₂). ⚡ T = 100 y and 50 y, after 200 y → ¼ : 1/16 = **4 : 1**.
 - Count rates halve the same way (subtract background count first).
 
@@ -1626,20 +1626,20 @@ S['Elementary modern physics'] = """
 - Ionisation energy of hydrogen from the ground state = **13.6 eV**. The minimum energy to remove an electron = the ionisation energy (for a metal surface: the work function).
 
 ## ⚡ Mass and energy
-- **E = mc²**, with m in kg. ⚡ 0.5 kg → 0.5 × 9 × 10¹⁶ = **4.5 × 10¹⁶ J**.
+- **\(E = mc^{2}\)**, with m in kg. ⚡ 0.5 kg → 0.5 × 9 × 10¹⁶ = **4.5 × 10¹⁶ J**.
 - **Percentage mass loss:** m = % × mass. ⚡ 0.1% of 0.1 g = 1 × 10⁻⁷ kg → E = **9 × 10⁹ J**. ⚡ 0.02% of 1.0 × 10⁻² kg = 2 × 10⁻⁶ kg → **1.8 × 10¹¹ J**.
 - **Binding energy:** mass defect = (Z × m_p + N × m_n) − mass of nucleus; **1 u ≡ 931 MeV**. ⚡ Defect 0.0304 u → **28.3 MeV** (helium-4).
 - Fusion of four protons into X: energy = (4m_p − m_X)c².
 
 ## ⚡ Matter waves and uncertainty
-- **λ = h ÷ mv = h ÷ √(2mE).** For an electron accelerated through V volts: **λ ≈ 1.23 ÷ √V nm**. ⚡ 100 eV → λ ≈ 0.123 nm = **1.2 × 10⁻¹⁰ m**.
+- **\(\lambda = h \div mv = h \div \sqrt{2mE}\).** For an electron accelerated through V volts: **\(\lambda \approx 1.23 \div \sqrt{V} nm\)**. ⚡ 100 eV → λ ≈ 0.123 nm = **1.2 × 10⁻¹⁰ m**.
 - **Δx Δp ≥ h ÷ 4π** → Δp = h ÷ (4πΔx). Complementary pairs: **position & momentum**, **energy & time**.
 
 ## ⚡ X-rays
 - Shortest wavelength: **λ_min = hc ÷ eV** (V = tube voltage). Higher voltage → harder (more penetrating) X-rays; hotter filament → more X-rays (intensity).
 """
 
-S['Introductory electronics'] = """
+S['Introductory electronics'] = r"""
 ## ⚡ Conductors, insulators, semiconductors
 - **Band theory** explains all three: conductors have overlapping bands (free electrons); insulators a **wide** energy gap; semiconductors a **narrow** gap.
 - **Metals** conduct by **free mobile electrons**. Insulators: rubber, glass, plastic, dry wood, mica. Graphite **does** conduct.
@@ -1664,7 +1664,7 @@ S['Introductory electronics'] = """
 - It works mainly as an **amplifier** or a **switch**. With **zero base current** it is **cut off** (switched off). A small base current controls a large collector current (current gain β = I_C/I_B).
 """
 
-S['Fibre optics and lasers'] = """
+S['Fibre optics and lasers'] = r"""
 ## ⚡ Optical fibres
 - **Work by total internal reflection:** light enters a thin glass core with a higher refractive index than its cladding and strikes the boundary at more than the critical angle each time, so it stays inside even round bends.
 - **Uses:** telephone and internet cables (huge data, little loss, no electrical interference), **endoscopes** for seeing inside the body, decorative lamps.

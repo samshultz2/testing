@@ -11,15 +11,15 @@ N['General and alkali metals'] = r"""
 
 ## The reactivity (activity) series
 - **K > Na > Ca > Mg > Al > Zn > Fe > Sn > Pb > (H) > Cu > Hg > Ag > Au** ("Please Send Charlie's Monkeys And Zebras In Large Hired Cars, Mainly Silver and Gold"). Pt and Au are least reactive.
-- **Reactions with water and steam:** **K, Na** react **vigorously with cold water** (Na melts into a silvery ball and darts about; K bursts into a **lilac flame**): 2Na + 2H₂O → 2NaOH + H₂; **Ca** reacts steadily with cold water: Ca + 2H₂O → Ca(OH)₂ + H₂; **Mg** reacts very slowly with cold water but burns in **steam**: Mg + H₂O → MgO + H₂; **Zn and Fe** react with **steam** when **red hot** (3Fe + 4H₂O ⇌ Fe₃O₄ + 4H₂); **Pb, Cu, Ag, Au** do not react.
+- **Reactions with water and steam:** **K, Na** react **vigorously with cold water** (Na melts into a silvery ball and darts about; K bursts into a **lilac flame**): \(\mathrm{2Na + 2H_{2}O \longrightarrow 2NaOH + H_{2}}\); **Ca** reacts steadily with cold water: \(\mathrm{Ca + 2H_{2}O \longrightarrow Ca(OH)_{2} + H_{2}}\); **Mg** reacts very slowly with cold water but burns in **steam**: \(\mathrm{Mg + H_{2}O \longrightarrow MgO + H_{2}}\); **Zn and Fe** react with **steam** when **red hot** (\(\mathrm{3Fe + 4H_{2}O \rightleftharpoons Fe_{3}O_{4} + 4H_{2}}\)); **Pb, Cu, Ag, Au** do not react.
 - **Reactions with dilute acids:** metals **above hydrogen** displace hydrogen (K, Na dangerously explosive; Mg vigorous; Zn, Fe moderate; Pb very slow); **Cu, Ag, Au do not**.
-- **Displacement:** a metal displaces any metal **below it** from a solution of its salt (Zn + CuSO₄ → ZnSO₄ + Cu; Fe + CuSO₄ → FeSO₄ + Cu; Cu + 2AgNO₃ → Cu(NO₃)₂ + 2Ag).
+- **Displacement:** a metal displaces any metal **below it** from a solution of its salt (\(\mathrm{Zn + CuSO_{4} \longrightarrow ZnSO_{4} + Cu}\); \(\mathrm{Fe + CuSO_{4} \longrightarrow FeSO_{4} + Cu}\); \(\mathrm{Cu + 2AgNO_{3}}\) \(\longrightarrow \mathrm{Cu(NO_{3})_{2} + 2Ag}\)).
 - **Stability of compounds:** the **more reactive the metal, the more stable** its compounds: Na₂CO₃ and K₂CO₃ are not decomposed by heat; NaOH and KOH are stable to heat (other hydroxides decompose to oxides); NaNO₃ gives only nitrite + O₂ (see Nitrogen).
 - **Reducibility of oxides:** oxides of metals **below zinc/iron** (ZnO, Fe₂O₃, PbO, CuO) can be **reduced by carbon, CO or hydrogen**; oxides of K, Na, Ca, Mg, Al **cannot** (these metals are extracted by **electrolysis**).
 
 ## Extraction of metals (general principles)
 - **Ores:** naturally occurring minerals from which metals can be extracted profitably: **oxides** (bauxite Al₂O₃·2H₂O, haematite Fe₂O₃, magnetite Fe₃O₄, cassiterite SnO₂), **sulphides** (galena PbS, zinc blende ZnS, copper pyrites CuFeS₂), **carbonates** (limestone CaCO₃, siderite FeCO₃, calamine ZnCO₃, malachite), **chlorides** (rock salt NaCl, carnallite), sulphates.
-- **Steps:** **mining**, **concentration** (removing earthy impurities: **froth flotation**, magnetic separation, washing, gravity); **roasting** sulphide and carbonate ores in air to convert them to oxides (2ZnS + 3O₂ → 2ZnO + 2SO₂); **reduction** to the metal; **purification (refining)**.
+- **Steps:** **mining**, **concentration** (removing earthy impurities: **froth flotation**, magnetic separation, washing, gravity); **roasting** sulphide and carbonate ores in air to convert them to oxides (\(\mathrm{2ZnS + 3O_{2} \longrightarrow 2ZnO + 2SO_{2}}\)); **reduction** to the metal; **purification (refining)**.
 - **Method depends on reactivity:**
   - **very reactive metals (K, Na, Ca, Mg, Al): electrolysis of the molten chloride or oxide**;
   - **moderately reactive (Zn, Fe, Sn, Pb): reduction of the oxide with carbon (coke) or carbon(II) oxide** (Fe in the blast furnace);
@@ -34,27 +34,27 @@ N['General and alkali metals'] = r"""
 - All their compounds are **ionic and soluble** in water; their hydroxides are **strong alkalis**; their carbonates are not decomposed by heat.
 
 ## Sodium
-- **Extraction:** **electrolysis of molten (fused) sodium chloride** in the **Downs cell**, with **calcium chloride added to lower the melting point** (from about 800 °C to about 600 °C). **Cathode (iron/steel):** Na⁺ + e⁻ → Na (molten sodium floats and is collected); **anode (graphite/carbon):** 2Cl⁻ → Cl₂ + 2e⁻. A steel gauze separates the products to stop them recombining. (Sodium cannot be extracted by electrolysing aqueous NaCl, because hydrogen is discharged instead, or by carbon reduction.)
+- **Extraction:** **electrolysis of molten (fused) sodium chloride** in the **Downs cell**, with **calcium chloride added to lower the melting point** (from about 800 °C to about 600 °C). **Cathode (iron/steel):** \(\mathrm{Na^{ + } + e^{-} \longrightarrow Na}\) (molten sodium floats and is collected); **anode (graphite/carbon):** \(\mathrm{2Cl^{-} \longrightarrow Cl_{2} + 2e^{-}}\). A steel gauze separates the products to stop them recombining. (Sodium cannot be extracted by electrolysing aqueous NaCl, because hydrogen is discharged instead, or by carbon reduction.)
 - **Physical properties:** soft, silvery-white metal; density 0.97 g/cm³ (floats on water); melting point 98 °C; good conductor.
 - **Chemical properties:**
-  - **tarnishes in air** (forms Na₂O, then NaOH, then Na₂CO₃); **burns with a golden yellow flame** in oxygen to form **sodium peroxide** (Na₂O₂) and oxide (4Na + O₂ → 2Na₂O; 2Na + O₂ → Na₂O₂);
-  - **reacts vigorously with cold water**, darting about on the surface as a molten ball: **2Na + 2H₂O → 2NaOH + H₂** (the solution turns red litmus blue);
+  - **tarnishes in air** (forms Na₂O, then NaOH, then Na₂CO₃); **burns with a golden yellow flame** in oxygen to form **sodium peroxide** (Na₂O₂) and oxide (\(\mathrm{4Na + O_{2} \longrightarrow 2Na_{2}O}\); \(\mathrm{2Na + O_{2} \longrightarrow Na_{2}O_{2}}\));
+  - **reacts vigorously with cold water**, darting about on the surface as a molten ball: **\(\mathrm{2Na + 2H_{2}O \longrightarrow 2NaOH + H_{2}}\)** (the solution turns red litmus blue);
   - reacts explosively with acids; **with chlorine** gives NaCl; with hydrogen (hot) gives NaH; reduces many metal oxides and chlorides; with ethanol gives sodium ethoxide and H₂.
 - **Uses:** **coolant in nuclear reactors** (liquid sodium: good heat conductor); **sodium vapour street lamps** (yellow light); making **sodium peroxide, sodium cyanide**, tetraethyl lead; as a **reducing agent** in extracting titanium and other metals; sodium–lead alloy; organic synthesis.
 
 ## Sodium compounds
 - **Sodium hydroxide (NaOH, caustic soda):**
-  - **manufacture:** **electrolysis of brine** (concentrated NaCl solution), in a **diaphragm cell** or **mercury cathode cell** (Castner–Kellner) or **membrane cell**: H₂ at the cathode, Cl₂ at the anode, and NaOH solution left (Na⁺ + OH⁻). In the mercury cell, sodium amalgam forms and then reacts with water: 2NaHg + 2H₂O → 2NaOH + H₂ + 2Hg. Also from sodium carbonate and slaked lime.
+  - **manufacture:** **electrolysis of brine** (concentrated NaCl solution), in a **diaphragm cell** or **mercury cathode cell** (Castner–Kellner) or **membrane cell**: H₂ at the cathode, Cl₂ at the anode, and NaOH solution left (Na⁺ + OH⁻). In the mercury cell, sodium amalgam forms and then reacts with water: \(\mathrm{2NaHg + 2H_{2}O}\) \(\longrightarrow \mathrm{2NaOH + H_{2} + 2Hg}\). Also from sodium carbonate and slaked lime.
   - **properties:** white, **deliquescent** solid (absorbs moisture and dissolves; also absorbs CO₂ from the air, forming Na₂CO₃); **dissolves in water with much heat** (exothermic); **strong alkali** with a **soapy feel**; **corrosive** (caustic: attacks skin); neutralises acids; **liberates ammonia from ammonium salts**; **precipitates metal hydroxides** from salt solutions (used in qualitative analysis): Cu²⁺ → blue; Fe²⁺ → green; Fe³⁺ → reddish-brown; Ca²⁺, Mg²⁺ → white, insoluble in excess; **Zn²⁺, Al³⁺, Pb²⁺ → white, soluble in excess** (amphoteric hydroxides); reacts with amphoteric metals (Zn, Al) to give H₂; with chlorine (bleach); absorbs CO₂, SO₂ (acidic gases); saponifies fats and oils.
   - **uses:** **soap making** (saponification), **paper and pulp**, **rayon (artificial silk)** and textiles, refining petroleum, making **sodium salts** and household cleaners (oven/drain cleaners), extracting aluminium (purifying bauxite), absorbing acidic gases in the laboratory.
 - **Sodium trioxocarbonate(IV) (Na₂CO₃):**
-  - **manufacture: the Solvay (ammonia-soda) process**: **brine** saturated with **ammonia** is treated with **CO₂** in a tower: **NaCl + NH₃ + CO₂ + H₂O → NaHCO₃↓ + NH₄Cl**; NaHCO₃ (less soluble) precipitates and is filtered; heating gives **2NaHCO₃ → Na₂CO₃ + H₂O + CO₂** (the CO₂ is recycled). CO₂ comes from heating limestone (CaCO₃ → CaO + CO₂); the CaO is slaked (CaO + H₂O → Ca(OH)₂) and used to **recover ammonia**: 2NH₄Cl + Ca(OH)₂ → CaCl₂ + 2NH₃ + 2H₂O (by-product: **calcium chloride**). Raw materials: **brine, limestone, ammonia** (recycled).
+  - **manufacture: the Solvay (ammonia-soda) process**: **brine** saturated with **ammonia** is treated with **CO₂** in a tower: **\(\mathrm{NaCl} +\) \(\mathrm{NH_{3}} +\) \(\mathrm{CO_{2}} +\) \(\mathrm{H_{2}O}\) \(\longrightarrow \mathrm{NaHCO_{3}\downarrow + NH_{4}Cl}\)**; NaHCO₃ (less soluble) precipitates and is filtered; heating gives **\(\mathrm{2NaHCO_{3}}\) \(\longrightarrow \mathrm{Na_{2}CO_{3}} +\) \(\mathrm{H_{2}O} +\) \(\mathrm{CO_{2}}\)** (the CO₂ is recycled). CO₂ comes from heating limestone (\(\mathrm{CaCO_{3} \longrightarrow CaO + CO_{2}}\)); the CaO is slaked (\(\mathrm{CaO + H_{2}O \longrightarrow Ca(OH)_{2}}\)) and used to **recover ammonia**: \(\mathrm{2NH_{4}Cl + Ca(OH)_{2}}\) \(\longrightarrow \mathrm{CaCl_{2}} +\) \(\mathrm{2NH_{3}} +\) \(\mathrm{2H_{2}O}\) (by-product: **calcium chloride**). Raw materials: **brine, limestone, ammonia** (recycled).
   - **forms:** **washing soda (Na₂CO₃·10H₂O)**, crystals that **effloresce** (lose water to the air and turn powdery); **soda ash (anhydrous Na₂CO₃)**, a white powder.
   - **properties:** soluble in water; its solution is **alkaline** (hydrolysis); not decomposed by heat; gives CO₂ with acids.
   - **uses:** **softening hard water**, **glass making** (with sand and limestone), making **soap, detergents and paper**, **caustic soda**, borax; as a **cleaning agent**; in textile industry; as a primary standard in titrations.
 - **Sodium hydrogentrioxocarbonate(IV) (NaHCO₃, baking soda, bicarbonate of soda):**
   - made in the Solvay process (or by passing CO₂ into Na₂CO₃ solution); a white powder, soluble, **weakly alkaline**;
-  - **decomposes on heating: 2NaHCO₃ → Na₂CO₃ + H₂O + CO₂**;
+  - **decomposes on heating: \(\mathrm{2NaHCO_{3}}\) \(\longrightarrow \mathrm{Na_{2}CO_{3}} +\) \(\mathrm{H_{2}O} +\) \(\mathrm{CO_{2}}\)**;
   - **uses:** **baking powder** (with tartaric acid, releases CO₂ to make dough rise), **antacid** (relieves indigestion: neutralises excess stomach acid), **fire extinguishers** (soda-acid), effervescent drinks and health salts.
 - **Sodium chloride (NaCl, common salt):**
   - **sources:** **sea water** (about 3%) by evaporation in **salt pans** (solar evaporation) and **rock salt** deposits (mined or dissolved and pumped up as brine). In Nigeria: salt lakes at **Ogoja, Uburu, Awe** and **Abakaliki**.
@@ -74,7 +74,7 @@ N['General and alkali metals'] = r"""
 - **Sodium is stored under kerosene**; it reacts violently with water to give NaOH + H₂.
 - **Sodium is extracted from molten NaCl (Downs cell) with CaCl₂ added to lower the melting point**; Na at the iron cathode, Cl₂ at the graphite anode.
 - **NaOH is made by electrolysis of brine**; it is **deliquescent** and **caustic**.
-- **Na₂CO₃ by the Solvay process** (brine + NH₃ + CO₂ → NaHCO₃ → heat → Na₂CO₃); washing soda **effloresces**.
+- **Na₂CO₃ by the Solvay process** (brine + \(\mathrm{NH_{3} + CO_{2} \longrightarrow NaHCO_{3}}\) → heat → Na₂CO₃); washing soda **effloresces**.
 - **NaHCO₃ = baking soda, antacid; decomposes on heating.**
 - **Table salt gets damp because of deliquescent MgCl₂/CaCl₂ impurities.**
 - **Flame test: Na golden-yellow; K lilac; Ca brick-red; Cu bluish-green.**
@@ -113,13 +113,13 @@ N['General and alkali metals'] = r"""
 ## Sodium 🧠 "Downs cell: Down with the chloride, out comes the sodium"
 - **Downs cell:** molten NaCl + **CaCl₂** (lowers melting point); **Na at the iron cathode**, **Cl₂ at the graphite anode**.
 - Soft, floats, **stored in kerosene**; tarnishes in air; **yellow flame** when burnt.
-- **2Na + 2H₂O → 2NaOH + H₂** (darting silvery ball).
+- **\(\mathrm{2Na + 2H_{2}O \longrightarrow 2NaOH + H_{2}}\)** (darting silvery ball).
 - Uses: **nuclear reactor coolant**, **sodium street lamps**, reducing agent.
 
 === Step: Sodium compounds ===
 ## Compounds 🧠 "Caustic from Brine, Soda from Solvay, Bicarb for Baking"
 - **NaOH:** electrolysis of **brine**; deliquescent, caustic, strong alkali → **soap, paper, rayon**.
-- **Na₂CO₃:** **Solvay process** (brine + NH₃ + CO₂ → NaHCO₃ → heat); washing soda **effloresces** → **glass, softening water**.
+- **Na₂CO₃:** **Solvay process** (brine + \(\mathrm{NH_{3} + CO_{2} \longrightarrow NaHCO_{3}}\) → heat); washing soda **effloresces** → **glass, softening water**.
 - **NaHCO₃:** baking soda; heat → Na₂CO₃ + H₂O + CO₂ → **baking powder, antacid, fire extinguishers**.
 - **NaCl:** sea water and rock salt; **damp because of MgCl₂/CaCl₂**; food, NaOH and Cl₂, de-icing roads.
 - **Test for Na⁺:** **golden-yellow flame**.
@@ -149,19 +149,19 @@ N['Alkaline-earth metals and aluminium'] = r"""
 ## Calcium
 - **Occurrence:** **limestone, chalk and marble (CaCO₃)**, **gypsum (CaSO₄·2H₂O)**, **fluorspar (CaF₂)**, **dolomite (CaCO₃·MgCO₃)**, phosphate rock; in bones, teeth and shells. Nigeria has large limestone deposits (Nkalagu, Ewekoro, Sokoto, Kalambaina, Obajana, Ukpilla).
 - **Extraction:** **electrolysis of molten calcium chloride** (with a little CaF₂ to lower the melting point): calcium at the iron/graphite cathode, chlorine at the graphite anode.
-- **Properties:** silvery-white, fairly hard metal; tarnishes in air; **reacts steadily with cold water**: **Ca + 2H₂O → Ca(OH)₂ + H₂** (the solution turns milky as slightly soluble Ca(OH)₂ forms); burns with a **brick-red flame** forming CaO; reacts with acids (forms H₂; with dilute H₂SO₄ the reaction soon stops because CaSO₄ is only slightly soluble); combines with nitrogen (Ca₃N₂), hydrogen (CaH₂) and chlorine.
+- **Properties:** silvery-white, fairly hard metal; tarnishes in air; **reacts steadily with cold water**: **\(\mathrm{Ca + 2H_{2}O \longrightarrow Ca(OH)_{2} + H_{2}}\)** (the solution turns milky as slightly soluble Ca(OH)₂ forms); burns with a **brick-red flame** forming CaO; reacts with acids (forms H₂; with dilute H₂SO₄ the reaction soon stops because CaSO₄ is only slightly soluble); combines with nitrogen (Ca₃N₂), hydrogen (CaH₂) and chlorine.
 - **Uses of calcium:** reducing agent in extracting some metals (uranium, thorium); removing oxygen and sulphur from steel; alloys; drying ethanol.
 
 ## Calcium compounds
-- **Calcium trioxocarbonate(IV) (CaCO₃: limestone, chalk, marble):** insoluble; **decomposes on strong heating** (about 900 °C) in a **lime kiln**: **CaCO₃ → CaO + CO₂** (endothermic, reversible; CO₂ is removed to drive it forward); gives CO₂ with dilute acids; dissolves in water containing CO₂ (forming Ca(HCO₃)₂: temporary hardness).
+- **Calcium trioxocarbonate(IV) (CaCO₃: limestone, chalk, marble):** insoluble; **decomposes on strong heating** (about 900 °C) in a **lime kiln**: **\(\mathrm{CaCO_{3} \longrightarrow CaO + CO_{2}}\)** (endothermic, reversible; CO₂ is removed to drive it forward); gives CO₂ with dilute acids; dissolves in water containing CO₂ (forming Ca(HCO₃)₂: temporary hardness).
   - **Uses:** **making quicklime and slaked lime**, **cement**, **glass**; flux in the **blast furnace** (removes silica impurities as slag); **building stone** (marble); **chalk** (blackboard chalk is actually mostly CaSO₄), toothpaste, antacids, neutralising soil acidity, Solvay process (CO₂ source), filler in paper and paint.
-- **Calcium oxide (CaO, quicklime):** made by heating limestone. A white solid, **basic oxide**, **very high melting point** (glows brightly when heated: **limelight**). **Reacts vigorously with water with much heat (slaking)**: **CaO + H₂O → Ca(OH)₂** (it hisses, swells and crumbles). Absorbs moisture (hygroscopic) and CO₂.
-  - **Uses:** **drying agent for ammonia**; making **slaked lime**, **cement**, **calcium carbide** (CaO + 3C → CaC₂ + CO; used to make ethyne); flux in steel making (removes SiO₂, P); **neutralising acidic soil** (liming); purifying sugar; refractory lining of furnaces.
+- **Calcium oxide (CaO, quicklime):** made by heating limestone. A white solid, **basic oxide**, **very high melting point** (glows brightly when heated: **limelight**). **Reacts vigorously with water with much heat (slaking)**: **\(\mathrm{CaO + H_{2}O \longrightarrow Ca(OH)_{2}}\)** (it hisses, swells and crumbles). Absorbs moisture (hygroscopic) and CO₂.
+  - **Uses:** **drying agent for ammonia**; making **slaked lime**, **cement**, **calcium carbide** (\(\mathrm{CaO + 3C \longrightarrow CaC_{2} + CO}\); used to make ethyne); flux in steel making (removes SiO₂, P); **neutralising acidic soil** (liming); purifying sugar; refractory lining of furnaces.
 - **Calcium hydroxide (Ca(OH)₂, slaked lime):** a white powder, **slightly soluble in water**; its **clear solution is lime water** (test for CO₂: turns milky); a suspension is **milk of lime**; an alkali (base).
-  - **Uses:** **reducing soil acidity**; **mortar** (slaked lime + sand + water: hardens by losing water and absorbing CO₂ from the air, forming CaCO₃); **whitewash** (lime wash); **softening temporary hard water** (Clark's method); making **bleaching powder** (Ca(OH)₂ + Cl₂ → CaOCl₂ + H₂O); **lime water** for testing CO₂; recovering ammonia in the Solvay process; treating water and sewage; in sugar refining.
+  - **Uses:** **reducing soil acidity**; **mortar** (slaked lime + sand + water: hardens by losing water and absorbing CO₂ from the air, forming CaCO₃); **whitewash** (lime wash); **softening temporary hard water** (Clark's method); making **bleaching powder** (\(\mathrm{Ca(OH)_{2} + Cl_{2}}\) \(\longrightarrow \mathrm{CaOCl_{2} + H_{2}O}\)); **lime water** for testing CO₂; recovering ammonia in the Solvay process; treating water and sewage; in sugar refining.
 - **Calcium tetraoxosulphate(VI) (CaSO₄):** occurs as **gypsum, CaSO₄·2H₂O**. Heating gypsum to about 120 °C gives **plaster of Paris** (2CaSO₄·H₂O, i.e. CaSO₄·½H₂O), which **sets hard** when mixed with water (re-forms gypsum and expands slightly). Uses: **plaster of Paris** for **casts for broken bones**, moulds, statues, ceilings and wall boards (POP); gypsum is added to **cement** to slow down its setting; blackboard chalk; fertiliser; causes permanent hardness of water.
 - **Calcium chloride (CaCl₂):** deliquescent; anhydrous CaCl₂ is a **drying agent** (not for NH₃ or ethanol); by-product of the Solvay process; used to melt ice on roads and in refrigeration brines.
-- **Calcium carbide (CaC₂):** with water gives **ethyne (acetylene)**: CaC₂ + 2H₂O → Ca(OH)₂ + C₂H₂ (for welding and ripening fruit).
+- **Calcium carbide (CaC₂):** with water gives **ethyne (acetylene)**: \(\mathrm{CaC_{2} + 2H_{2}O}\) \(\longrightarrow \mathrm{Ca(OH)_{2} + C_{2}H_{2}}\) (for welding and ripening fruit).
 
 ## Cement and concrete
 - **Cement (Portland cement):** made by **heating limestone (CaCO₃) and clay** (aluminium silicates, with silica SiO₂ and Al₂O₃, iron oxide) to about **1500 °C** in a **rotary kiln**; the product (**clinker**: calcium silicates and calcium aluminates) is cooled and **ground with a little gypsum (CaSO₄·2H₂O)** to **slow down (regulate) the setting**.
@@ -176,25 +176,25 @@ N['Alkaline-earth metals and aluminium'] = r"""
 - With **dilute H₂SO₄ or Na₂SO₄**: a white precipitate of CaSO₄ (from concentrated solutions); with **ammonium ethanedioate (oxalate)**: a **white precipitate of calcium oxalate** (confirmatory); with Na₂CO₃: white CaCO₃.
 
 ## Magnesium (briefly)
-- Extracted by **electrolysis of molten MgCl₂** (from sea water or carnallite). A light, silvery metal; **burns with a dazzling white light** (2Mg + O₂ → 2MgO), even in CO₂, steam and nitrogen; reacts with hot water and steam and with acids. **Uses:** **light alloys** (magnalium with Al) for **aircraft**, cars and bicycles; **flares, fireworks, flash bulbs**; **sacrificial protection** of iron pipes and ships; extraction of titanium; Grignard reagents. **Mg²⁺ test:** white precipitate with NaOH and with aqueous ammonia, **insoluble in excess** of both; no flame colour. Mg(OH)₂ (milk of magnesia) is an antacid and laxative; **MgSO₄·7H₂O (Epsom salt)** is a laxative. Magnesium is in **chlorophyll**.
+- Extracted by **electrolysis of molten MgCl₂** (from sea water or carnallite). A light, silvery metal; **burns with a dazzling white light** (\(\mathrm{2Mg + O_{2} \longrightarrow 2MgO}\)), even in CO₂, steam and nitrogen; reacts with hot water and steam and with acids. **Uses:** **light alloys** (magnalium with Al) for **aircraft**, cars and bicycles; **flares, fireworks, flash bulbs**; **sacrificial protection** of iron pipes and ships; extraction of titanium; Grignard reagents. **Mg²⁺ test:** white precipitate with NaOH and with aqueous ammonia, **insoluble in excess** of both; no flame colour. Mg(OH)₂ (milk of magnesia) is an antacid and laxative; **MgSO₄·7H₂O (Epsom salt)** is a laxative. Magnesium is in **chlorophyll**.
 
 ## Aluminium
 - **Occurrence:** the **most abundant metal** in the earth's crust (about 8%; the third most abundant element after oxygen and silicon). Never found free. Ores and minerals: **bauxite (Al₂O₃·2H₂O)**, the main ore; **cryolite (Na₃AlF₆)**; **clay, mica, feldspar** (aluminium silicates); **corundum (Al₂O₃)**, from which rubies and sapphires are formed.
-- **Purification of bauxite (Bayer process):** bauxite contains impurities, mainly **iron(III) oxide (Fe₂O₃)** and **silica (SiO₂)**. It is crushed and heated under pressure with **concentrated sodium hydroxide solution**; **amphoteric Al₂O₃ dissolves** to form **sodium aluminate** (Al₂O₃ + 2NaOH + 3H₂O → 2NaAl(OH)₄, or Al₂O₃ + 2NaOH → 2NaAlO₂ + H₂O), while **Fe₂O₃ (basic) does not dissolve** and is **filtered off as "red mud"**. The filtrate is **seeded with a little Al(OH)₃** (or CO₂ is bubbled through it) and cooled, so **aluminium hydroxide precipitates**: NaAl(OH)₄ → Al(OH)₃ + NaOH. The Al(OH)₃ is filtered, washed and **heated strongly** to give **pure alumina**: **2Al(OH)₃ → Al₂O₃ + 3H₂O**.
+- **Purification of bauxite (Bayer process):** bauxite contains impurities, mainly **iron(III) oxide (Fe₂O₃)** and **silica (SiO₂)**. It is crushed and heated under pressure with **concentrated sodium hydroxide solution**; **amphoteric Al₂O₃ dissolves** to form **sodium aluminate** (\(\mathrm{Al_{2}O_{3}} +\) \(\mathrm{2NaOH} +\) \(\mathrm{3H_{2}O}\) \(\longrightarrow \mathrm{2NaAl(OH)_{4}}\), or \(\mathrm{Al_{2}O_{3} + 2NaOH}\) \(\longrightarrow \mathrm{2NaAlO_{2} + H_{2}O}\)), while **Fe₂O₃ (basic) does not dissolve** and is **filtered off as "red mud"**. The filtrate is **seeded with a little Al(OH)₃** (or CO₂ is bubbled through it) and cooled, so **aluminium hydroxide precipitates**: \(\mathrm{NaAl(OH)_{4}}\) \(\longrightarrow \mathrm{Al(OH)_{3} + NaOH}\). The Al(OH)₃ is filtered, washed and **heated strongly** to give **pure alumina**: **\(\mathrm{2Al(OH)_{3} \longrightarrow Al_{2}O_{3} + 3H_{2}O}\)**.
 - **Extraction (Hall–Héroult process): electrolysis of pure alumina dissolved in molten cryolite (Na₃AlF₆)**:
   - alumina melts at about 2050 °C, but **dissolving it in molten cryolite lowers the operating temperature to about 950 °C** and makes it a better conductor (saves energy and cost);
   - the cell is a steel tank **lined with carbon (graphite), which is the cathode**; **carbon (graphite) blocks dipping into the melt are the anodes**;
-  - **cathode:** **Al³⁺ + 3e⁻ → Al** (molten aluminium collects at the bottom and is tapped off);
-  - **anode:** **2O²⁻ → O₂ + 4e⁻**; the **oxygen reacts with the hot carbon anodes**, forming CO₂ (C + O₂ → CO₂), so the **anodes burn away and must be replaced regularly**;
-  - overall: 2Al₂O₃ → 4Al + 3O₂;
+  - **cathode:** **Al³⁺ + \(\mathrm{3e^{-} \longrightarrow Al}\)** (molten aluminium collects at the bottom and is tapped off);
+  - **anode:** **2O²⁻ → O₂ + 4e⁻**; the **oxygen reacts with the hot carbon anodes**, forming CO₂ (\(\mathrm{C + O_{2} \longrightarrow CO_{2}}\)), so the **anodes burn away and must be replaced regularly**;
+  - overall: \(\mathrm{2Al_{2}O_{3} \longrightarrow 4Al + 3O_{2}}\);
   - the process uses **a lot of electricity**, so aluminium plants are built near **cheap hydroelectric power** (e.g. ALSCON at Ikot Abasi in Nigeria uses gas power; the Kainji dam supplies power nationally).
 - **Physical properties:** silvery-white, **light (low density, 2.7 g/cm³)**, **strong** (especially as alloys), **malleable and ductile**, **good conductor of heat and electricity**, **resists corrosion**, non-toxic, shiny (reflects light and heat).
 - **Chemical properties:**
   - **resistance to corrosion:** although aluminium is fairly high in the reactivity series, it is covered by a **thin, tough, unreactive layer of aluminium oxide (Al₂O₃)** that protects it from further attack by air and water; **anodising** thickens this layer;
-  - burns in oxygen when powdered (4Al + 3O₂ → 2Al₂O₃) with much heat;
-  - reacts with **dilute HCl** (2Al + 6HCl → 2AlCl₃ + 3H₂), slowly at first (the oxide layer must be removed); **not attacked by HNO₃** (rendered **passive**), so HNO₃ is transported in aluminium tanks;
-  - **amphoteric**: reacts with **hot concentrated NaOH** to give hydrogen and sodium aluminate: 2Al + 2NaOH + 6H₂O → 2NaAl(OH)₄ + 3H₂ (so aluminium pots should not be washed with strong alkalis such as washing soda);
-  - **reducing agent: thermite reaction**: powdered aluminium reduces iron(III) oxide with **intense heat** (molten iron is produced): **2Al + Fe₂O₃ → Al₂O₃ + 2Fe**; used for **welding railway lines** and in incendiary bombs; also reduces Cr₂O₃ and MnO₂ (extraction of chromium and manganese);
+  - burns in oxygen when powdered (\(\mathrm{4Al + 3O_{2} \longrightarrow 2Al_{2}O_{3}}\)) with much heat;
+  - reacts with **dilute HCl** (\(\mathrm{2Al + 6HCl \longrightarrow 2AlCl_{3} + 3H_{2}}\)), slowly at first (the oxide layer must be removed); **not attacked by HNO₃** (rendered **passive**), so HNO₃ is transported in aluminium tanks;
+  - **amphoteric**: reacts with **hot concentrated NaOH** to give hydrogen and sodium aluminate: \(\mathrm{2Al} +\) \(\mathrm{2NaOH} +\) \(\mathrm{6H_{2}O}\) \(\longrightarrow \mathrm{2NaAl(OH)_{4} + 3H_{2}}\) (so aluminium pots should not be washed with strong alkalis such as washing soda);
+  - **reducing agent: thermite reaction**: powdered aluminium reduces iron(III) oxide with **intense heat** (molten iron is produced): **\(\mathrm{2Al + Fe_{2}O_{3} \longrightarrow Al_{2}O_{3} + 2Fe}\)**; used for **welding railway lines** and in incendiary bombs; also reduces Cr₂O₃ and MnO₂ (extraction of chromium and manganese);
   - combines directly with chlorine (anhydrous AlCl₃, which sublimes and is covalent), nitrogen and sulphur.
 - **Uses of aluminium:**
   - **aircraft, cars, ships, trains and bicycle bodies** (light alloys such as **duralumin**: Al with Cu, Mg and Mn; **magnalium**: Al + Mg);
@@ -211,13 +211,13 @@ N['Alkaline-earth metals and aluminium'] = r"""
   - **aluminium chloride (AlCl₃):** covalent, sublimes, fumes in moist air (hydrolyses), dimerises to Al₂Cl₆; used as a catalyst in organic chemistry (Friedel–Crafts) and in antiperspirants.
 
 ## Test for aluminium ions (Al³⁺)
-- With **NaOH solution: a white gelatinous precipitate of Al(OH)₃ that dissolves in excess NaOH** (forming a colourless solution of aluminate): Al³⁺ + 3OH⁻ → Al(OH)₃↓.
+- With **NaOH solution: a white gelatinous precipitate of Al(OH)₃ that dissolves in excess NaOH** (forming a colourless solution of aluminate): Al³⁺ + \(\mathrm{3OH^{-} \longrightarrow Al(OH)_{3}\downarrow}\).
 - With **aqueous ammonia: a white precipitate, insoluble in excess** ammonia.
 - **Distinguishing from Zn²⁺:** Zn(OH)₂ dissolves in excess **NaOH and in excess ammonia**; Al(OH)₃ dissolves only in excess NaOH. **From Pb²⁺:** Pb²⁺ gives a white precipitate with dilute HCl (PbCl₂) and a **yellow precipitate with KI** (PbI₂); Al³⁺ does not. Al³⁺ gives no flame colour.
 
 ## Common traps
 - **Group II: two valence electrons, M²⁺, less reactive than group I.** Calcium: **brick-red flame**; reacts steadily with cold water (milky Ca(OH)₂).
-- **Lime kiln: CaCO₃ → CaO + CO₂. Slaking: CaO + H₂O → Ca(OH)₂ (very exothermic).**
+- **Lime kiln: \(\mathrm{CaCO_{3} \longrightarrow CaO + CO_{2}}\). Slaking: \(\mathrm{CaO + H_{2}O \longrightarrow Ca(OH)_{2}}\) (very exothermic).**
 - **Quicklime (CaO) dries ammonia**; **lime water** (Ca(OH)₂ solution) tests for CO₂; **slaked lime** reduces soil acidity and makes mortar.
 - **Plaster of Paris** is made by heating **gypsum**; it sets with water (casts).
 - **Cement = limestone + clay heated in a rotary kiln; gypsum added to slow setting.**
@@ -226,7 +226,7 @@ N['Alkaline-earth metals and aluminium'] = r"""
 - **Bayer process: NaOH dissolves amphoteric Al₂O₃, leaving Fe₂O₃ (red mud).**
 - **Hall–Héroult: alumina dissolved in molten cryolite (lowers the temperature to ~950 °C); carbon anodes burn away (react with O₂).**
 - **Aluminium resists corrosion because of its oxide layer**; it is made **passive by HNO₃**; it dissolves in **NaOH** (amphoteric).
-- **Thermite: 2Al + Fe₂O₃ → Al₂O₃ + 2Fe (welding rails).**
+- **Thermite: \(\mathrm{2Al + Fe_{2}O_{3} \longrightarrow Al_{2}O_{3} + 2Fe}\) (welding rails).**
 - **Al³⁺ test: white precipitate soluble in excess NaOH, insoluble in excess NH₃** (Zn²⁺ dissolves in both).
 - **Alum purifies water (coagulation) and is a mordant.**
 
@@ -240,17 +240,17 @@ N['Alkaline-earth metals and aluminium'] = r"""
 
 === Easy ways to remember ===
 ## In one minute
-- **Limestone cycle:** **CaCO₃ → (heat) CaO → (water) Ca(OH)₂ → (CO₂) CaCO₃** again.
+- **Limestone cycle:** **CaCO₃ → (heat) CaO → (water) \(\mathrm{Ca(OH)_{2} \longrightarrow (CO_{2})}\) CaCO₃** again.
 - **Aluminium:** **bauxite purified with NaOH**, then **electrolysed in molten cryolite**; light, rust-proof (oxide skin), used for **planes, cables, pots and cans**.
 - **Brick-red flame = calcium**; **white precipitate that vanishes in excess NaOH but not in ammonia = aluminium**.
 
 === Step: Calcium and its compounds ===
 ## The lime cycle 🧠 "Bake, Slake, and Take back the CO₂"
-- **Bake:** CaCO₃ → CaO + CO₂ (lime kiln).
-- **Slake:** CaO + H₂O → Ca(OH)₂ (hiss, heat).
-- **Take back:** Ca(OH)₂ + CO₂ → CaCO₃ (lime water turns milky; mortar hardens).
+- **Bake:** \(\mathrm{CaCO_{3} \longrightarrow CaO + CO_{2}}\) (lime kiln).
+- **Slake:** \(\mathrm{CaO + H_{2}O \longrightarrow Ca(OH)_{2}}\) (hiss, heat).
+- **Take back:** \(\mathrm{Ca(OH)_{2} + CO_{2} \longrightarrow CaCO_{3}}\) (lime water turns milky; mortar hardens).
 - **CaO:** dries NH₃, makes CaC₂. **Ca(OH)₂:** soil acidity, mortar, whitewash, bleaching powder.
-- **Gypsum → heat → plaster of Paris** (casts). Calcium: brick-red flame; Ca + 2H₂O → Ca(OH)₂ + H₂.
+- **Gypsum → heat → plaster of Paris** (casts). Calcium: brick-red flame; \(\mathrm{Ca + 2H_{2}O \longrightarrow Ca(OH)_{2} + H_{2}}\).
 
 === Step: Cement ===
 ## Cement 🧠 "Limestone + Clay + Kiln + a pinch of Gypsum"
@@ -261,17 +261,17 @@ N['Alkaline-earth metals and aluminium'] = r"""
 
 === Step: Getting aluminium ===
 ## Extraction 🧠 "Bayer Bathes in soda; Hall-Héroult Heats in cryolite"
-- **Bauxite** (Al₂O₃·2H₂O) + hot **conc. NaOH** → Al₂O₃ dissolves (amphoteric); **Fe₂O₃ = red mud** filtered off.
+- **Bauxite** (Al₂O₃·2H₂O) + hot **conc. NaOH** → Al₂O₃ dissolves (amphoteric); **\(Fe_{2}O_{3} = red mud\)** filtered off.
 - Seed → **Al(OH)₃** → heat → **pure Al₂O₃**.
 - Electrolyse alumina **dissolved in molten cryolite** (~950 °C instead of 2050 °C).
-- **Cathode (carbon lining):** Al³⁺ + 3e⁻ → Al. **Anode (carbon blocks):** O₂ forms and **burns the anodes away**.
+- **Cathode (carbon lining):** Al³⁺ + \(\mathrm{3e^{-} \longrightarrow Al}\). **Anode (carbon blocks):** O₂ forms and **burns the anodes away**.
 - Needs lots of **cheap electricity**.
 
 === Step: Aluminium's properties and uses ===
 ## Aluminium 🧠 "Light, Bright, Tight (oxide skin)"
 - **Light, strong alloys (duralumin)**, good conductor, **corrosion-resistant** (Al₂O₃ layer).
 - **Amphoteric:** dissolves in HCl and in hot NaOH (H₂); **passive in HNO₃**.
-- **Thermite:** 2Al + Fe₂O₃ → Al₂O₃ + 2Fe (welds rails).
+- **Thermite:** \(\mathrm{2Al + Fe_{2}O_{3} \longrightarrow Al_{2}O_{3} + 2Fe}\) (welds rails).
 - Uses: **aircraft, cables, pots, foil, cans, window frames**.
 - **Alum** purifies water and fixes dyes; Al(OH)₃ is an antacid.
 - **Al³⁺ test:** white precipitate **dissolves in excess NaOH**, **not in excess NH₃**.
@@ -292,10 +292,10 @@ N['Alkaline-earth metals and aluminium'] = r"""
 
 N['Tin and transition metals'] = r"""
 ## Tin
-- **Occurrence and extraction:** the main ore is **cassiterite (tinstone, SnO₂)**. Nigeria's tin is mined on the **Jos Plateau** (together with **columbite**). The ore is **concentrated** (washing, gravity and **magnetic separation** to remove iron compounds and wolfram), **roasted** to remove sulphur and arsenic, then **reduced by heating with carbon (coke/anthracite)** in a furnace: **SnO₂ + 2C → Sn + 2CO**; the crude tin is refined (melting on a sloping hearth, or electrolysis).
+- **Occurrence and extraction:** the main ore is **cassiterite (tinstone, SnO₂)**. Nigeria's tin is mined on the **Jos Plateau** (together with **columbite**). The ore is **concentrated** (washing, gravity and **magnetic separation** to remove iron compounds and wolfram), **roasted** to remove sulphur and arsenic, then **reduced by heating with carbon (coke/anthracite)** in a furnace: **\(\mathrm{SnO_{2} + 2C \longrightarrow Sn + 2CO}\)**; the crude tin is refined (melting on a sloping hearth, or electrolysis).
 - **Properties:** a **soft, silvery-white, malleable** metal; low melting point (232 °C); **resists corrosion** by air and water (protective oxide film); when bent, a tin bar makes a "**tin cry**" sound.
   - **Allotropes:** **white (β) tin**, stable **above 13.2 °C** (metallic); **grey (α) tin**, a powdery form stable below 13.2 °C (the slow change at low temperatures is "**tin plague/tin pest**"); **rhombic tin** above 161 °C (brittle).
-  - **Reactions:** burns on strong heating to form **tin(IV) oxide, SnO₂**; reacts slowly with **dilute HCl** (Sn + 2HCl → SnCl₂ + H₂, faster with concentrated acid); hot **conc. H₂SO₄** gives SnSO₄ + SO₂; **conc. HNO₃** gives hydrated **SnO₂** (metastannic acid); **amphoteric**: dissolves in hot concentrated alkali (Sn + 2NaOH + H₂O → Na₂SnO₃ + 2H₂); combines with chlorine to form **SnCl₄** (a covalent fuming liquid).
+  - **Reactions:** burns on strong heating to form **tin(IV) oxide, SnO₂**; reacts slowly with **dilute HCl** (\(\mathrm{Sn + 2HCl \longrightarrow SnCl_{2} + H_{2}}\), faster with concentrated acid); hot **conc. H₂SO₄** gives SnSO₄ + SO₂; **conc. HNO₃** gives hydrated **SnO₂** (metastannic acid); **amphoteric**: dissolves in hot concentrated alkali (\(\mathrm{Sn + 2NaOH + H_{2}O}\) \(\longrightarrow \mathrm{Na_{2}SnO_{3} + 2H_{2}}\)); combines with chlorine to form **SnCl₄** (a covalent fuming liquid).
   - Tin shows **oxidation states +2 and +4**: **Sn²⁺ compounds are reducing agents** (SnCl₂ reduces Fe³⁺ to Fe²⁺ and HgCl₂ to Hg); SnO and SnO₂ are amphoteric.
 - **Uses of tin:**
   - **tin plating (tinplate):** coating **steel sheets** to make **cans for food and drinks** (tin is non-toxic and resists corrosion by food acids); if scratched, the iron underneath **rusts faster** (iron is more reactive than tin, so it corrodes first: tin does **not** give sacrificial protection, unlike zinc);
@@ -318,10 +318,10 @@ N['Tin and transition metals'] = r"""
 - **Ores:** **haematite (Fe₂O₃)**, **magnetite (Fe₃O₄)**, **limonite (2Fe₂O₃·3H₂O)**, **siderite (FeCO₃)**, iron pyrites (FeS₂, used for SO₂, not iron). Nigeria: Itakpe (Kogi), Agbaja, Ajabanoko; steel at Ajaokuta, Delta Steel (Aladja).
 - **Extraction in the blast furnace:**
   - **raw materials (the charge): iron ore (haematite), coke, limestone**, fed in at the top; **hot air** is blown in near the bottom through **tuyères**;
-  - **coke burns** to give heat and CO₂: **C + O₂ → CO₂** (very exothermic, about 1900 °C at the bottom);
-  - CO₂ is **reduced by more coke** to carbon(II) oxide: **CO₂ + C → 2CO**;
-  - **CO reduces the iron ore**: **Fe₂O₃ + 3CO → 2Fe + 3CO₂** (some is reduced directly by carbon: Fe₂O₃ + 3C → 2Fe + 3CO);
-  - **limestone decomposes** (CaCO₃ → CaO + CO₂), and the **CaO (basic) reacts with silica (acidic sand impurity)** to form **molten slag (calcium silicate)**: **CaO + SiO₂ → CaSiO₃**;
+  - **coke burns** to give heat and CO₂: **\(\mathrm{C + O_{2} \longrightarrow CO_{2}}\)** (very exothermic, about 1900 °C at the bottom);
+  - CO₂ is **reduced by more coke** to carbon(II) oxide: **\(\mathrm{CO_{2} + C \longrightarrow 2CO}\)**;
+  - **CO reduces the iron ore**: **\(\mathrm{Fe_{2}O_{3} + 3CO \longrightarrow 2Fe + 3CO_{2}}\)** (some is reduced directly by carbon: \(\mathrm{Fe_{2}O_{3} + 3C \longrightarrow 2Fe + 3CO}\));
+  - **limestone decomposes** (\(\mathrm{CaCO_{3} \longrightarrow CaO + CO_{2}}\)), and the **CaO (basic) reacts with silica (acidic sand impurity)** to form **molten slag (calcium silicate)**: **\(\mathrm{CaO + SiO_{2} \longrightarrow CaSiO_{3}}\)**;
   - **molten iron** sinks to the bottom; **slag floats on top of it** (and protects it from re-oxidation); both are tapped off separately;
   - **waste gases** (CO, CO₂, N₂) leave at the top and are used to **preheat the air** (hot blast stoves);
   - **slag** is used for **road making, cement and building blocks**, and as a fertiliser (phosphate slag).
@@ -331,14 +331,14 @@ N['Tin and transition metals'] = r"""
   - **steel:** iron with **0.1–1.5% carbon** (and other elements); made by **burning off most of the carbon and impurities** from pig iron by blowing **oxygen** through the molten iron (**basic oxygen (L–D) process**), or in an **electric arc furnace** (scrap iron); impurities form oxides (CO₂, SO₂ escape; SiO₂ and P₂O₅ are removed as slag with CaO). **Mild steel** (low carbon, about 0.25%): car bodies, ships, bridges, roofing, nails, wire, reinforcing rods; **high-carbon steel** (0.5–1.5%): hard, used for tools, knives, springs, drills, razor blades. **Alloy steels:** **stainless steel** (Fe + **Cr** + **Ni**: does not rust: cutlery, sinks, surgical instruments, kitchen ware), **manganese steel** (very hard and tough: rock drills, safes, railway points), **tungsten steel** (high-speed cutting tools, remains hard when hot), **cobalt steel** (permanent magnets), nickel steel (cables, armour plates), chromium-vanadium steel (spanners, springs).
 - **Properties of iron:** grey, lustrous, **magnetic** (ferromagnetic), malleable and ductile metal; melting point 1535 °C.
   - **rusting** in moist air (needs oxygen and water): 4Fe + 3O₂ + 2xH₂O → 2Fe₂O₃·xH₂O (see Electrolysis for prevention);
-  - **burns in oxygen** with sparks: **3Fe + 2O₂ → Fe₃O₄** (black, magnetic oxide);
-  - **red-hot iron with steam**: **3Fe + 4H₂O ⇌ Fe₃O₄ + 4H₂**;
-  - **with dilute HCl and H₂SO₄**: forms **iron(II) salts** and **hydrogen**: Fe + 2HCl → FeCl₂ + H₂; Fe + H₂SO₄ → FeSO₄ + H₂;
-  - **with chlorine**: forms **iron(III) chloride**: **2Fe + 3Cl₂ → 2FeCl₃** (chlorine is a strong oxidiser); with **sulphur**: Fe + S → FeS;
+  - **burns in oxygen** with sparks: **\(\mathrm{3Fe + 2O_{2} \longrightarrow Fe_{3}O_{4}}\)** (black, magnetic oxide);
+  - **red-hot iron with steam**: **\(\mathrm{3Fe + 4H_{2}O \rightleftharpoons Fe_{3}O_{4} + 4H_{2}}\)**;
+  - **with dilute HCl and H₂SO₄**: forms **iron(II) salts** and **hydrogen**: \(\mathrm{Fe + 2HCl \longrightarrow FeCl_{2} + H_{2}}\); \(\mathrm{Fe + H_{2}SO_{4} \longrightarrow FeSO_{4} + H_{2}}\);
+  - **with chlorine**: forms **iron(III) chloride**: **\(\mathrm{2Fe + 3Cl_{2} \longrightarrow 2FeCl_{3}}\)** (chlorine is a strong oxidiser); with **sulphur**: \(\mathrm{Fe + S \longrightarrow FeS}\);
   - **concentrated HNO₃ makes iron passive**; dilute HNO₃ oxidises it;
-  - **displaces copper** from CuSO₄: Fe + CuSO₄ → FeSO₄ + Cu.
+  - **displaces copper** from CuSO₄: \(\mathrm{Fe + CuSO_{4} \longrightarrow FeSO_{4} + Cu}\).
 - **Iron(II) and iron(III) compounds:**
-  - **iron(II) compounds** (Fe²⁺): **pale green** (FeSO₄·7H₂O green vitriol; FeCl₂); **reducing agents**, easily **oxidised to iron(III) by air**, H₂O₂, Cl₂, HNO₃, acidified KMnO₄ (decolourised) and K₂Cr₂O₇: 2Fe²⁺ + Cl₂ → 2Fe³⁺ + 2Cl⁻. Heating FeSO₄·7H₂O gives water, then **2FeSO₄ → Fe₂O₃ + SO₂ + SO₃**. FeSO₄ is used in the **brown ring test**, as an iron tonic for anaemia, and in ink making.
+  - **iron(II) compounds** (Fe²⁺): **pale green** (FeSO₄·7H₂O green vitriol; FeCl₂); **reducing agents**, easily **oxidised to iron(III) by air**, H₂O₂, Cl₂, HNO₃, acidified KMnO₄ (decolourised) and K₂Cr₂O₇: 2Fe²⁺ + Cl₂ → 2Fe³⁺ + 2Cl⁻. Heating FeSO₄·7H₂O gives water, then **\(\mathrm{2FeSO_{4}}\) \(\longrightarrow \mathrm{Fe_{2}O_{3}} +\) \(\mathrm{SO_{2}} +\) \(\mathrm{SO_{3}}\)**. FeSO₄ is used in the **brown ring test**, as an iron tonic for anaemia, and in ink making.
   - **iron(III) compounds** (Fe³⁺): **yellow to reddish-brown** (FeCl₃, Fe₂(SO₄)₃, Fe₂O₃); **oxidising agents**, **reduced to iron(II)** by H₂S (yellow sulphur), SO₂, Sn²⁺, iodide ions (iodine liberated), zinc and acid. Anhydrous FeCl₃ (made by passing chlorine over hot iron) is covalent, sublimes and is deliquescent; its solution is acidic (hydrolysis) and is used to **stop bleeding** and **etch copper** in printed circuits. **Fe₂O₃** is a red pigment (paint, jewellers' rouge).
 - **Tests for iron ions:**
 
@@ -352,20 +352,20 @@ N['Tin and transition metals'] = r"""
 
 ## Copper
 - **Ores:** **copper pyrites (CuFeS₂, chalcopyrite)**, **malachite (CuCO₃·Cu(OH)₂)**, cuprite (Cu₂O), copper glance (Cu₂S); sometimes native copper.
-- **Extraction (from copper pyrites):** concentration by **froth flotation**; **roasting in limited air** (2CuFeS₂ + 4O₂ → Cu₂S + 2FeO + 3SO₂); heating with **silica** to remove iron as **slag (FeSiO₃)**; then **heating the Cu₂S in air**: 2Cu₂S + 3O₂ → 2Cu₂O + 2SO₂, and **Cu₂S + 2Cu₂O → 6Cu + SO₂** (self-reduction) → **blister copper** (about 98% pure). **Purification by electrolysis:** **impure copper as the anode**, a **thin sheet of pure copper as the cathode**, and **acidified copper(II) tetraoxosulphate(VI) solution** as the electrolyte: Cu → Cu²⁺ + 2e⁻ at the anode; Cu²⁺ + 2e⁻ → Cu at the cathode; impurities like **silver and gold** collect below the anode as **anode sludge (mud)** (valuable); more reactive impurities (Zn, Fe) stay in solution.
+- **Extraction (from copper pyrites):** concentration by **froth flotation**; **roasting in limited air** (\(\mathrm{2CuFeS_{2} + 4O_{2}}\) \(\longrightarrow \mathrm{Cu_{2}S} +\) \(\mathrm{2FeO} +\) \(\mathrm{3SO_{2}}\)); heating with **silica** to remove iron as **slag (FeSiO₃)**; then **heating the Cu₂S in air**: \(\mathrm{2Cu_{2}S + 3O_{2}}\) \(\longrightarrow \mathrm{2Cu_{2}O + 2SO_{2}}\), and **\(\mathrm{Cu_{2}S + 2Cu_{2}O \longrightarrow 6Cu + SO_{2}}\)** (self-reduction) → **blister copper** (about 98% pure). **Purification by electrolysis:** **impure copper as the anode**, a **thin sheet of pure copper as the cathode**, and **acidified copper(II) tetraoxosulphate(VI) solution** as the electrolyte: Cu → Cu²⁺ + 2e⁻ at the anode; Cu²⁺ + \(\mathrm{2e^{-} \longrightarrow Cu}\) at the cathode; impurities like **silver and gold** collect below the anode as **anode sludge (mud)** (valuable); more reactive impurities (Zn, Fe) stay in solution.
 - **Properties:** **reddish-brown (pink)**, lustrous, **malleable and ductile**, **excellent conductor of heat and electricity** (second only to silver), fairly unreactive; high melting point (1083 °C).
-  - **in air:** when heated it forms **black copper(II) oxide**: 2Cu + O₂ → 2CuO; in moist air over a long time it gets a **green coating (patina, verdigris)** of **basic copper(II) carbonate** (CuCO₃·Cu(OH)₂) (as on copper roofs and statues);
+  - **in air:** when heated it forms **black copper(II) oxide**: \(\mathrm{2Cu + O_{2} \longrightarrow 2CuO}\); in moist air over a long time it gets a **green coating (patina, verdigris)** of **basic copper(II) carbonate** (CuCO₃·Cu(OH)₂) (as on copper roofs and statues);
   - **does not react with water or with dilute HCl and dilute H₂SO₄** (it is below hydrogen in the series);
-  - **reacts with oxidising acids:** **hot concentrated H₂SO₄** (Cu + 2H₂SO₄ → CuSO₄ + SO₂ + 2H₂O); **dilute HNO₃** → NO; **concentrated HNO₃** → NO₂ (brown);
+  - **reacts with oxidising acids:** **hot concentrated H₂SO₄** (\(\mathrm{Cu + 2H_{2}SO_{4}}\) \(\longrightarrow \mathrm{CuSO_{4}} +\) \(\mathrm{SO_{2}} +\) \(\mathrm{2H_{2}O}\)); **dilute HNO₃** → NO; **concentrated HNO₃** → NO₂ (brown);
   - **with chlorine:** CuCl₂; with sulphur on heating: Cu₂S/CuS;
-  - **displaces silver** from AgNO₃ solution (Cu + 2AgNO₃ → Cu(NO₃)₂ + 2Ag); is displaced by Zn, Fe, Mg from its salts.
+  - **displaces silver** from AgNO₃ solution (\(\mathrm{Cu + 2AgNO_{3}}\) \(\longrightarrow \mathrm{Cu(NO_{3})_{2} + 2Ag}\)); is displaced by Zn, Fe, Mg from its salts.
   - Oxidation states **+1 (copper(I): Cu₂O red, CuCl white)** and **+2 (copper(II): CuO black, CuSO₄·5H₂O blue)**.
 - **Uses of copper:** **electrical wires and cables**, electric motors and generators (excellent conductor, ductile); **water pipes and plumbing**, boilers, **cooking utensils** and heat exchangers (good heat conductor, resists corrosion); **coins**; roofing; electroplating; **alloys**: **brass** (Cu + **Zn**), **bronze** (Cu + **Sn**), cupronickel (Cu + Ni: "silver" coins), **German silver/nickel silver** (Cu + Zn + Ni), gun metal (Cu + Sn + Zn), aluminium bronze, copper–gold (jewellery).
 
 ## Copper(II) tetraoxosulphate(VI) (CuSO₄·5H₂O)
-- **Preparation:** adding **excess copper(II) oxide** (or copper(II) carbonate or hydroxide) to **warm dilute H₂SO₄**: **CuO + H₂SO₄ → CuSO₄ + H₂O**; filter off the excess oxide, concentrate the filtrate and **crystallise** → **blue crystals** of **CuSO₄·5H₂O** (blue vitriol). (Copper metal does not react with dilute H₂SO₄; with hot conc. H₂SO₄ it gives CuSO₄ but wastes acid and produces SO₂.) Industrially, scrap copper is heated in air with dilute H₂SO₄.
+- **Preparation:** adding **excess copper(II) oxide** (or copper(II) carbonate or hydroxide) to **warm dilute H₂SO₄**: **\(\mathrm{CuO + H_{2}SO_{4} \longrightarrow CuSO_{4} + H_{2}O}\)**; filter off the excess oxide, concentrate the filtrate and **crystallise** → **blue crystals** of **CuSO₄·5H₂O** (blue vitriol). (Copper metal does not react with dilute H₂SO₄; with hot conc. H₂SO₄ it gives CuSO₄ but wastes acid and produces SO₂.) Industrially, scrap copper is heated in air with dilute H₂SO₄.
 - **Properties:** **blue crystalline solid**, soluble in water (blue solution, slightly acidic by hydrolysis).
-  - **action of heat:** loses its water of crystallisation to form **white anhydrous CuSO₄**: **CuSO₄·5H₂O → CuSO₄ + 5H₂O** (blue → white); adding water turns it **blue again** with the release of heat (**test for water**); on strong heating it decomposes: **CuSO₄ → CuO + SO₃** (black residue);
+  - **action of heat:** loses its water of crystallisation to form **white anhydrous CuSO₄**: **CuSO₄·\(\mathrm{5H_{2}O \longrightarrow CuSO_{4} + 5H_{2}O}\)** (blue → white); adding water turns it **blue again** with the release of heat (**test for water**); on strong heating it decomposes: **\(\mathrm{CuSO_{4} \longrightarrow CuO + SO_{3}}\)** (black residue);
   - with NaOH: pale blue precipitate of Cu(OH)₂; with aqueous ammonia: pale blue precipitate that dissolves in excess to give a **deep blue solution** ([Cu(NH₃)₄]²⁺);
   - **with iron or zinc**: copper is displaced (reddish-brown deposit) and the blue colour fades;
   - with KI: a white precipitate of CuI and brown iodine (Cu²⁺ is reduced);
@@ -407,7 +407,7 @@ N['Tin and transition metals'] = r"""
 - **Transition metals: variable oxidation states, coloured ions, catalysts, complex ions.** Zn²⁺ and Sc³⁺ compounds are colourless.
 - **Blast furnace: iron ore + coke + limestone; CO is the main reducing agent; limestone removes silica as slag (CaSiO₃).**
 - **Cast iron 3–5% C (brittle); wrought iron almost pure (malleable); steel 0.1–1.5% C.**
-- **Iron + HCl → FeCl₂ (iron(II)); iron + Cl₂ → FeCl₃ (iron(III)).**
+- **Iron + \(\mathrm{HCl \longrightarrow FeCl_{2}}\) (iron(II)); iron + \(\mathrm{Cl_{2} \longrightarrow FeCl_{3}}\) (iron(III)).**
 - **Fe²⁺: green precipitate (turns brown in air); Fe³⁺: reddish-brown precipitate; KSCN → blood red with Fe³⁺; K₃[Fe(CN)₆] → dark blue with Fe²⁺.**
 - **Copper does not react with dilute HCl or dilute H₂SO₄**; it is refined by electrolysis (impure anode, pure cathode, CuSO₄ electrolyte; Ag and Au in anode sludge).
 - **Green patina (verdigris) on copper = basic copper carbonate.**
@@ -430,7 +430,7 @@ N['Tin and transition metals'] = r"""
 
 === Step: Tin ===
 ## Tin 🧠 "Cassiterite + Carbon = Can"
-- Ore: **cassiterite SnO₂** (Jos Plateau); **SnO₂ + 2C → Sn + 2CO**.
+- Ore: **cassiterite SnO₂** (Jos Plateau); **\(\mathrm{SnO_{2} + 2C \longrightarrow Sn + 2CO}\)**.
 - Soft, silvery, corrosion-resistant; white tin above 13.2 °C, grey tin below (tin plague).
 - **Tinplate** for food cans; scratched tinplate **rusts faster** (tin is less reactive than iron).
 - Alloys: **solder** (Sn + Pb), **bronze** (Cu + Sn), **pewter**.
@@ -446,7 +446,7 @@ N['Tin and transition metals'] = r"""
 
 === Step: Iron ===
 ## Iron 🧠 "Ore, Coke, Limestone in; Iron, Slag, Gas out"
-- **Blast furnace:** C + O₂ → CO₂; CO₂ + C → 2CO; **Fe₂O₃ + 3CO → 2Fe + 3CO₂**; CaCO₃ → CaO; **CaO + SiO₂ → CaSiO₃ (slag)**.
+- **Blast furnace:** \(\mathrm{C + O_{2} \longrightarrow CO_{2}}\); \(\mathrm{CO_{2} + C \longrightarrow 2CO}\); **\(\mathrm{Fe_{2}O_{3} + 3CO \longrightarrow 2Fe + 3CO_{2}}\)**; \(\mathrm{CaCO_{3} \longrightarrow CaO}\); **\(\mathrm{CaO + SiO_{2} \longrightarrow CaSiO_{3}}\) (slag)**.
 - **Cast iron** (3–5% C, brittle); **wrought iron** (pure, malleable); **steel** (0.1–1.5% C); **stainless steel** (Cr + Ni).
 - Fe + HCl → **FeCl₂**; Fe + Cl₂ → **FeCl₃**; red-hot Fe + steam → Fe₃O₄ + H₂.
 - **Tests:** Fe²⁺ → **green** precipitate (turns brown); Fe³⁺ → **reddish-brown** precipitate, **blood-red with KSCN**.
@@ -454,7 +454,7 @@ N['Tin and transition metals'] = r"""
 === Step: Copper and copper sulphate ===
 ## Copper 🧠 "Impure Anode, Pure Cathode, Precious mud below"
 - Ores: copper pyrites, malachite. **Refining:** impure anode, pure cathode, **CuSO₄** electrolyte; **Ag, Au in anode sludge**.
-- Red-brown, best cheap conductor; **no reaction with dilute HCl/H₂SO₄**; hot conc. H₂SO₄ → SO₂; HNO₃ → NO/NO₂.
+- Red-brown, best cheap conductor; **no reaction with dilute HCl/H₂SO₄**; hot conc. \(\mathrm{H_{2}SO_{4} \longrightarrow SO_{2}}\); \(\mathrm{HNO_{3} \longrightarrow NO}\)/NO₂.
 - Green **patina** = basic copper carbonate.
 - **CuSO₄:** CuO + dil. H₂SO₄ → blue crystals; **blue → heat → white** (water test); **Bordeaux mixture** for cocoa.
 - **Cu²⁺ test:** NaOH → pale blue (black when heated); NH₃ excess → **deep blue solution**; **bluish-green flame**.

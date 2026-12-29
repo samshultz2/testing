@@ -158,21 +158,74 @@ def render(body):
     return Markup('%s\n%s\n<h3 class="tn-tricks-h">🧠 %s</h3>\n%s' % (_render(a), TRICKS_HTML, TRICKS_TITLE, _render(b)))
 
 
+# Look of rendered notes. Colours are see-through tints over whatever is
+# behind them, so the same rules read well on the light website, the app's
+# light page and its dark page.
+NOTES_CSS = (
+    '<style>'
+    '.tn-doc{line-height:1.65}'
+    '.tn-doc h3{margin:1.7rem 0 .55rem;padding-left:.6rem;border-left:4px solid #6366f1;font-size:1.08em;line-height:1.35}'
+    '.tn-doc h4{margin:1.25rem 0 .45rem;font-size:1em}'
+    '.tn-doc p{margin:.55rem 0 .75rem}'
+    '.tn-doc ul,.tn-doc ol{margin:.4rem 0 .9rem;padding-left:1.25rem}'
+    '.tn-doc li{margin:.15rem 0 .7rem;padding-left:.15rem}'
+    '.tn-doc li li{margin-bottom:.4rem}'
+    '.tn-doc li::marker{color:#6366f1}'
+    '.tn-ex{display:block;margin:.5rem 0 .2rem;padding:.55rem .75rem;border-radius:10px;'
+    'background:rgba(249,115,22,.09);border-left:3px solid #f97316;font-size:.95em}'
+    '.tn-ex-t{display:inline-block;margin-right:.35rem;padding:0 .45rem;border-radius:999px;'
+    'background:rgba(249,115,22,.18);color:#ea580c;font-size:.72em;font-weight:800;letter-spacing:.04em;'
+    'text-transform:uppercase;vertical-align:.12em}'
+    '.tn-ex-t.pq{background:rgba(16,185,129,.18);color:#059669}'
+    '.tn-mem{display:block;margin:-.2rem 0 .8rem;padding:.5rem .75rem;border-radius:10px;'
+    'background:rgba(168,85,247,.10);border-left:3px solid #a855f7;font-weight:600}'
+    '.tn-doc li.tn-memli{list-style:none;margin-left:-1.25rem;padding:.5rem .75rem;border-radius:10px;'
+    'background:rgba(168,85,247,.09)}'
+    '.tn-doc li.tn-warn{list-style:none;margin-left:-1.25rem;padding:.55rem .75rem;border-radius:10px;'
+    'background:rgba(245,158,11,.12);border-left:3px solid #f59e0b}'
+    '.tn-lbl{margin:1rem 0 .35rem;font-weight:800;font-size:.9em;letter-spacing:.03em;color:#6366f1}'
+    '.tn-doc li.tn-exli{list-style:none;margin-left:-1.25rem;padding:.55rem .75rem;border-radius:10px;'
+    'background:rgba(249,115,22,.09);border-left:3px solid #f97316}'
+    '</style>')
+
+_EX_SPLIT = re.compile(r"\s*⚡\s*")
+_PQ = re.compile(r"^\(?((?:JAMB|UTME|WAEC|NECO|SSCE|GCE|PUTME|Post-UTME)[^):]{0,24})\)?\s*[:·-]\s*", re.I)
+
+
+def _item(text):
+    """A list item: its point, then each ⚡ example on its own tinted card. An
+    example that starts with "JAMB 2015:" (any exam and year) is a real past
+    question and says so."""
+    parts = _EX_SPLIT.split(text)
+    head, exs = parts[0].strip(), [x.strip() for x in parts[1:] if x.strip()]
+    m = _PQ.match(head)
+    out = ('<span class="tn-ex-t pq">%s</span>' % escape(m.group(1).strip()) + _inline(head[m.end():])) if m \
+        else _inline(head) if head else ''
+    for x in exs:
+        m = _PQ.match(x)
+        if m:
+            tag = '<span class="tn-ex-t pq">%s</span>' % escape(m.group(1).strip())
+            x = x[m.end():]
+        else:
+            tag = '<span class="tn-ex-t">Example</span>'
+        out += '<span class="tn-ex">%s%s</span>' % (tag, _inline(x))
+    return out
+
+
 def _render(body):
     if not body:
         return Markup('')
-    out, para, lst = [], [], None
+    out, para = [], []
+    stack = []                                   # open lists: [(kind, indent)]
 
     def flush_para():
         if para:
             out.append('<p>%s</p>' % ' '.join(_inline(x) for x in para))
             para.clear()
 
-    def close_list():
-        nonlocal lst
-        if lst:
-            out.append('</%s>' % lst)
-            lst = None
+    def close_list(to=0):
+        while len(stack) > to:
+            out.append('</li></%s>' % stack.pop()[0])
 
     table = []
 
@@ -196,7 +249,8 @@ def _render(body):
         table.clear()
 
     step = 0
-    for raw in str(body).replace('\r', '').split('\n'):
+    examples = False                             # under a "Worked examples" label: each bullet is an example card
+    for raw in str(body).replace('\r', '').replace('\t', '    ').split('\n'):
         line = raw.rstrip()
         s = line.strip()
         if s.startswith('|') and s.endswith('|') and len(s) > 2:
@@ -224,24 +278,49 @@ def _render(body):
             continue
         if m:
             flush_para(); close_list()
+            examples = False
             level = 3 if len(m.group(1)) <= 2 else 4
-            out.append('<h%d>%s</h%d>' % (level, _inline(m.group(2)), level))
+            title, _, hook = m.group(2).partition('🧠')   # "Title 🧠 hook": the hook goes under the heading
+            out.append('<h%d>%s</h%d>' % (level, _inline(title.strip()), level))
+            if hook.strip():
+                out.append('<div class="tn-mem">🧠 %s</div>' % _inline(hook.strip().strip('"“”')))
             continue
         m = re.match(r"^[-*•]\s+(.*)$", s)
         n = re.match(r"^\d+[.)]\s+(.*)$", s)
         if m or n:
             flush_para()
-            kind = 'ul' if m else 'ol'
-            if lst != kind:
+            text = (m or n).group(1)
+            if re.match(r"^\*\*[^*]{1,60}:\*\*$|^\*\*[^*]{1,60}\*\*:$", text.strip()):
+                # a bullet that is only a label ("**Worked examples:**") heads the bullets under it
                 close_list()
+                label = text.strip().replace('**', '').rstrip(':')
+                examples = 'example' in label.lower()
+                out.append('<div class="tn-lbl">%s</div>' % _inline(label))
+                continue
+            indent = len(line) - len(line.lstrip(' '))
+            kind = 'ul' if m else 'ol'
+            while stack and indent < stack[-1][1]:
+                out.append('</li></%s>' % stack.pop()[0])
+            if stack and indent > stack[-1][1]:
+                out.append('<%s>' % kind)            # a list inside the item above
+                stack.append((kind, indent))
+            elif stack and stack[-1][0] == kind:
+                out.append('</li>')
+            else:
+                if stack:
+                    out.append('</li></%s>' % stack.pop()[0])
                 out.append('<%s>' % kind)
-                lst = kind
-            out.append('<li>%s</li>' % _inline((m or n).group(1)))
+                stack.append((kind, indent))
+            low = text.lstrip()
+            cls = ' class="tn-exli"' if examples and not stack[:-1] and '⚡' not in low else \
+                ' class="tn-memli"' if low.startswith('🧠') else \
+                ' class="tn-warn"' if re.match(r"^\*\*(watch out|careful|common mistake|trap)", low, re.I) else ''
+            out.append('<li%s>%s' % (cls, _item(text)))
             continue
         close_list()
         para.append(s)
     flush_table(); flush_para(); close_list()
-    return Markup('\n'.join(out))
+    return Markup('%s<div class="tn-doc">%s</div>' % (NOTES_CSS, '\n'.join(out)))
 
 
 # ---- writing notes with Claude ---------------------------------------------
