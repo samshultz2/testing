@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Pressable, View } from 'react-native';
 import { useSavedLoad, fetchAhead } from '../useSaved';
-import { Button, C, Card, ErrorBox, H1, H2, Loading, P, Row, Screen, Text } from '../ui';
+import { Button, C, Card, ErrorBox, H1, H2, Icon, Loading, P, Row, Screen, Text } from '../ui';
 import { tfg } from '../theme';
 
 const MODE_LABEL: Record<string, string> = { practice: 'Practice (see answers as you go)', quiz: 'Timed quiz (JAMB pace)', drill: 'Quick drill' };
@@ -16,6 +16,83 @@ function Chips({ items, value, onChange, label }: { items: [string, string][]; v
         </Pressable>
       ))}
     </View>
+  );
+}
+
+const LETTERS = 'abcdefghijklmnopqrstuvwxyz';
+const NOTE_SUB = 'Lesson notes and what JAMB asked';
+
+function Num({ n }: { n: number | null }) {
+  return (
+    <View style={{ minWidth: 30, height: 30, borderRadius: 9, backgroundColor: C.soft, alignItems: 'center', justifyContent: 'center' }}>
+      <Text style={{ color: tfg(C.brandDark), fontWeight: '800', fontSize: 13 }}>{n == null ? '•' : n}</Text>
+    </View>
+  );
+}
+
+/** Topic notes grouped as the JAMB syllabus groups them: numbered headings that
+ *  fold open, (a) (b) (c) subtopics under them; a heading with one subtopic is
+ *  one row. "A–Z" gives the plain list back. */
+export function GroupedTopics({ groups, flat, onOpen }: { groups: any[] | null; flat: string[]; onOpen: (t: string) => void }) {
+  const [az, setAz] = useState(false);
+  const [open, setOpen] = useState<Record<string, boolean>>({});
+  const multi = (groups || []).filter((g) => g.topics.length > 1);
+  const allOpen = multi.length > 0 && multi.every((g) => open[g.name]);
+  const chip = (label: string, on: boolean, press: () => void) => (
+    <Pressable key={label} onPress={press} accessibilityRole="button" accessibilityState={{ selected: on }}
+      style={{ paddingHorizontal: 12, paddingVertical: 7, borderRadius: 999, backgroundColor: on ? C.brand : C.soft }}>
+      <Text style={{ color: tfg(on ? '#fff' : C.brandDark), fontWeight: '700', fontSize: 13 }}>{label}</Text>
+    </Pressable>
+  );
+  if (!groups || !groups.length) {
+    return (
+      <Card style={{ paddingVertical: 4 }}>
+        {flat.map((t) => <Row key={t} title={t} sub={NOTE_SUB} onPress={() => onOpen(t)} />)}
+      </Card>
+    );
+  }
+  return (
+    <>
+      <View style={{ flexDirection: 'row', gap: 8, marginBottom: 10, flexWrap: 'wrap' }}>
+        {chip('Syllabus order', !az, () => setAz(false))}
+        {chip('A–Z', az, () => setAz(true))}
+        {!az && multi.length ? chip(allOpen ? 'Fold all' : 'Expand all', false, () => {
+          const next: Record<string, boolean> = {};
+          if (!allOpen) multi.forEach((g) => { next[g.name] = true; });
+          setOpen(next);
+        }) : null}
+      </View>
+      <Card style={{ paddingVertical: 4 }}>
+        {az ? flat.map((t) => <Row key={t} title={t} sub={NOTE_SUB} onPress={() => onOpen(t)} />)
+          : groups.map((g) => {
+            if (g.topics.length === 1 && g.n != null) {
+              const t = g.topics[0];
+              return <Row key={g.name} lead={<Num n={g.n} />} title={t} sub={NOTE_SUB} onPress={() => onOpen(t)} />;
+            }
+            const isOpen = !!open[g.name];
+            return (
+              <View key={g.name}>
+                <Pressable onPress={() => setOpen({ ...open, [g.name]: !isOpen })} accessibilityRole="button"
+                  accessibilityState={{ expanded: isOpen }} accessibilityLabel={`${g.name}, ${g.topics.length} subtopics`}
+                  style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 13, borderBottomWidth: 1, borderBottomColor: C.line }}>
+                  <View style={{ marginRight: 14 }}><Num n={g.n} /></View>
+                  <View style={{ flex: 1 }}>
+                    <Text style={{ fontSize: 16.5, fontWeight: '800', color: C.ink }}>{g.name}</Text>
+                    <Text style={{ fontSize: 13, color: C.muted, marginTop: 2 }}>{g.topics.length} subtopics</Text>
+                  </View>
+                  <Icon name={isOpen ? 'chevron-up' : 'chevron-down'} size={20} color={C.brandDark} />
+                </Pressable>
+                {isOpen ? g.topics.map((t: string, i: number) => (
+                  <View key={t} style={{ paddingLeft: 12 }}>
+                    <Row lead={<Text style={{ color: tfg(C.violet), fontWeight: '800', width: 18 }}>{g.n == null ? '·' : LETTERS[i] || '·'}</Text>}
+                      title={t} sub={NOTE_SUB} onPress={() => onOpen(t)} />
+                  </View>
+                )) : null}
+              </View>
+            );
+          })}
+      </Card>
+    </>
   );
 }
 
@@ -118,12 +195,8 @@ export default function StudySubjectScreen({ route, navigation }: any) {
       {(data.noted || []).length ? (
         <>
           <H2>Topic notes</H2>
-          <Card style={{ paddingVertical: 4 }}>
-            {data.noted.map((t: string) => (
-              <Row key={t} title={t} sub="Lesson notes and what JAMB asked"
-                onPress={() => navigation.navigate('TopicNotes', { subjectId, topic: t })} />
-            ))}
-          </Card>
+          <GroupedTopics groups={data.noted_groups || null} flat={data.noted}
+            onOpen={(t) => navigation.navigate('TopicNotes', { subjectId, topic: t })} />
         </>
       ) : null}
     </Screen>

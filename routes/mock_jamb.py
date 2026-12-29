@@ -4872,6 +4872,8 @@ def study_subject(subject_id):
         except Exception:
             db.session.rollback()
             revise = {}
+        from utils import topic_groups as _tg
+        noted = _published_note_topics(subject_id)
         return render_template('mock_jamb/study_subject.html', student=student, subject=subject, revise=revise,
                                has_sheet=_fs.has_sheet(subject_id),
                                due=len(study.due_ids(student, subject_id)),
@@ -4880,7 +4882,8 @@ def study_subject(subject_id):
                                total=study.usable(subject_id).count(),
                                mistakes=len(study.mistake_ids(student, subject_id)),
                                bookmarks=_study_bookmark_count(student, subject_id),
-                               sizes=study.SIZES, noted=_published_note_topics(subject_id),
+                               sizes=study.SIZES, noted=noted,
+                               noted_groups=_tg.groups(subject, sorted(noted)),
                                rounds=study.recent_rounds(student, subject_id, limit=8),
                                repeats=__import__('utils.question_repeats', fromlist=['x']).counts_by_subject([subject_id]).get(subject_id, 0))
     return _inner()

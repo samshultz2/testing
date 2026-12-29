@@ -265,10 +265,13 @@ def study_subject(subject_id):
     from routes.mock_jamb import _published_note_topics, _study_bookmark_count
     from utils.question_repeats import counts_by_subject
     from utils import fact_sheets
+    from utils.topic_groups import groups as _groups
+    noted = sorted(_published_note_topics(subject_id))
     return jsonify(plain({'subject': {'id': subject.id, 'name': subject.name},
                           'sheet': fact_sheets.has_sheet(subject_id),
                           'bookmarks': _study_bookmark_count(st, subject_id),
-                          'noted': sorted(_published_note_topics(subject_id)),
+                          'noted': noted,
+                          'noted_groups': _groups(subject, noted),
                           'repeats': counts_by_subject([subject_id]).get(subject_id, 0),
                           'total': study.usable(subject_id).count(),
                           'due': len(study.due_ids(st, subject_id)),

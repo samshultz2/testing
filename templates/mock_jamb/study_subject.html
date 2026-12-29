@@ -33,6 +33,22 @@
 .ss-nlist a span{flex:1}
 .ss-nlist a i:first-child{color:var(--px);width:1.2rem;text-align:center}
 .ss-nlist a i:last-child{color:#94a3b8;font-size:.8rem}
+.tg-bar{display:flex;gap:.45rem;flex-wrap:wrap;margin:.2rem 0 .7rem}
+.tg-bar button{border:0;border-radius:999px;padding:.4rem .8rem;font-weight:700;font-size:.82rem;background:#eef2ff;color:#3730a3;cursor:pointer}
+.tg-bar button[aria-pressed=true]{background:var(--px,#4f46e5);color:#fff}
+.tg-list{display:flex;flex-direction:column}
+.tg-row,.tg-list summary{display:flex;align-items:center;gap:.8rem;padding:.75rem .2rem;border-top:1px solid #eef2f7;color:#0f172a;text-decoration:none;cursor:pointer;list-style:none}
+.tg-list summary::-webkit-details-marker{display:none}
+.tg-list>:first-child,.tg-list>details:first-child>summary{border-top:0}
+.tg-n{min-width:1.9rem;height:1.9rem;border-radius:.55rem;background:#eef2ff;color:#3730a3;font-weight:800;font-size:.8rem;display:flex;align-items:center;justify-content:center}
+.tg-t{flex:1;min-width:0}.tg-t b{display:block;font-weight:700}.tg-t small{color:#64748b;font-size:.8rem}
+.tg-list summary .tg-t b{font-weight:800}
+.tg-list summary .fa-chevron-down{color:var(--px,#4f46e5);transition:transform .15s}
+.tg-list details[open]>summary .fa-chevron-down{transform:rotate(180deg)}
+.tg-list details[open]>summary{background:#f8f7ff}
+.tg-sub{padding-left:1.1rem;background:#fcfcff}.tg-sub .tg-n{background:none;color:#6d28d9;min-width:1.1rem}
+.tg-row .fa-chevron-right{color:#94a3b8;font-size:.8rem}
+@media (prefers-color-scheme: dark){.tg-bar button{background:#1e2447;color:#a5b4fc}.tg-row,.tg-list summary{color:#e2e8f0;border-color:#26324a}.tg-n{background:#1e2447;color:#a5b4fc}.tg-list details[open]>summary{background:#1a2438}.tg-sub{background:#121a29}}
 .ss-nb{display:inline-block;margin-left:.35rem;font-size:.66rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;background:#dcfce7;color:#166534;border-radius:6px;padding:.05rem .35rem;vertical-align:middle}
 .ss-t b{font-size:.9rem;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ss-t small{grid-column:1;color:#64748b;font-size:.76rem}
@@ -175,15 +191,27 @@
   {% if (topics|rejectattr('uncoded')|list|length) > 8 %}<button type="button" class="p-btn sm ghost ss-more" id="ssMore">Show all topics</button>{% endif %}
 </section>
 {% endif %}
-{% set topic_names = (topics or [])|map(attribute='topic')|list %}
-{% set extra_notes = (noted or [])|reject('in', topic_names)|sort %}
-{% if extra_notes %}
-<section class="ss-card">
-  <h2>Topic notes <span class="p-muted" style="font-weight:500;font-size:.8rem">— rules, examples and practice questions</span></h2>
-  <div class="ss-nlist">
-    {% for t in extra_notes %}
-    <a href="{{ url_for('mock_jamb_portal.study_topic_notes', subject_id=subject.id, topic=t) }}"><i class="fas fa-book-open" aria-hidden="true"></i><span>{{ t }}</span><i class="fas fa-chevron-right" aria-hidden="true"></i></a>
+{% if noted %}
+{% macro tgrow(t, mark, sub=False) %}<a class="tg-row{{ ' tg-sub' if sub }}" href="{{ url_for('mock_jamb_portal.study_topic_notes', subject_id=subject.id, topic=t) }}"><span class="tg-n">{{ mark }}</span><span class="tg-t"><b>{{ t }}</b><small>Lesson notes and what JAMB asked</small></span><i class="fas fa-chevron-right" aria-hidden="true"></i></a>{% endmacro %}
+<section class="ss-card" id="tgCard">
+  <h2>Topic notes <span class="p-muted" style="font-weight:500;font-size:.8rem">— rules, examples and Learn in steps</span></h2>
+  {% if noted_groups %}
+  <div class="tg-bar" role="group" aria-label="Order">
+    <button type="button" data-tg="syl" aria-pressed="true">Syllabus order</button>
+    <button type="button" data-tg="az" aria-pressed="false">A–Z</button>
+    <button type="button" data-tg="all" id="tgAll">Expand all</button>
+  </div>
+  <div class="tg-list" id="tgSyl">
+    {% for g in noted_groups %}
+      {% if g.topics|length == 1 and g.n %}{{ tgrow(g.topics[0], g.n) }}
+      {% else %}<details><summary><span class="tg-n">{{ g.n or '•' }}</span><span class="tg-t"><b>{{ g.name }}</b><small>{{ g.topics|length }} subtopic{{ '' if g.topics|length == 1 else 's' }}</small></span><i class="fas fa-chevron-down" aria-hidden="true"></i></summary>
+        {% for t in g.topics %}{{ tgrow(t, ('abcdefghijklmnopqrstuvwxyz'[loop.index0] if g.n else '·'), True) }}{% endfor %}
+      </details>{% endif %}
     {% endfor %}
+  </div>
+  {% endif %}
+  <div class="tg-list" id="tgAz" {% if noted_groups %}hidden{% endif %}>
+    {% for t in noted|sort %}{{ tgrow(t, t[:1]|upper) }}{% endfor %}
   </div>
 </section>
 {% endif %}
@@ -192,6 +220,17 @@
 {% include "mock_jamb/_study_sw.html" %}
 <script src="{{ url_for('static', filename='js/study_offline.js') }}"></script>
 <script nonce="{{ csp_nonce }}">
+(function(){
+  var card = document.getElementById('tgCard'); if (!card) return;
+  var syl = document.getElementById('tgSyl'), az = document.getElementById('tgAz'), all = document.getElementById('tgAll');
+  card.querySelectorAll('[data-tg]').forEach(function(b){ b.addEventListener('click', function(){
+    var k = b.getAttribute('data-tg');
+    if (k === 'all') { var ds = syl.querySelectorAll('details'), open = Array.prototype.some.call(ds, function(d){ return !d.open; });
+      ds.forEach(function(d){ d.open = open; }); all.textContent = open ? 'Fold all' : 'Expand all'; return; }
+    syl.hidden = k !== 'syl'; az.hidden = k !== 'az'; all.hidden = k !== 'syl';
+    card.querySelectorAll('[data-tg=syl],[data-tg=az]').forEach(function(x){ x.setAttribute('aria-pressed', String(x === b)); });
+  }); });
+})();
 (function(){
   var more = document.getElementById('ssMore');
   if (more) more.addEventListener('click', function(){
