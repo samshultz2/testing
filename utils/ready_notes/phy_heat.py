@@ -99,6 +99,10 @@ N['Temperature and its measurement'] = r"""
 - **θ = (X − X₀) ÷ (X₁₀₀ − X₀) × 100**: 4, 24 and 10 cm → **30 °C**.
 - **K = °C + 273**: 27 °C = **300 K**; absolute zero **−273 °C**.
 - **F = 9C/5 + 32**: 37 °C = **98.6 °F**; equal at **−40**.
+- **Formula:** θ = (X − X₀)/(X₁₀₀ − X₀) × 100.
+- ⚡ Thread 25 mm at 0 °C, 225 mm at 100 °C, 175 mm now → **75 °C**.
+- ⚡ Resistance 3.0 Ω, 8.0 Ω, now 6.0 Ω → **60 °C**.
+- **Watch out:** a temperature **rise** of 120 °C is a rise of 120 K, not 393 K.
 
 === Step: Kinds of thermometer ===
 ## Thermometers 🧠 "Mercury for heat, Alcohol for Arctic cold, Kink in the Clinical"
@@ -106,12 +110,28 @@ N['Temperature and its measurement'] = r"""
 - **Clinical:** 35–42 °C, **constriction** holds the reading; don't boil it.
 - **Six's:** daily max and min (steel indices, reset by a magnet).
 - **Thermocouple:** quick, very high temperatures; **gas thermometer:** the accurate standard; **pyrometer:** furnaces.
+- **Key points:** each thermometer uses a property that changes steadily with temperature: liquid expansion, resistance, thermo-e.m.f., gas pressure.
+- Clinical: constriction + short range. Thermocouple: fast, for small or very hot spots. Thermistor: semiconductor, resistance falls on heating.
+- **Watch out:** water is never used as a thermometric liquid.
 
 ## Quick summary
 - Heat vs temperature.
 - Thermometric properties.
 - Fixed points, calibration, scales and conversions.
 - Types of thermometers and their uses.
+
+## Quick revision: memory hooks
+- 🧠 **"Heat is How much (joules); Temperature is How hot (kelvin)."**
+- 🧠 **"Add 273, and a change in °C is the same change in K."**
+- 🧠 **"Part over whole times 100":** θ = (X − X₀)/(X₁₀₀ − X₀) × 100 for every thermometer.
+- 🧠 **"Clinical has a kink"** (the constriction) and a short range.
+- 🧠 **"Thermocouple = two metals, one e.m.f."**
+- 🧠 **"Thermistor: hotter = lower resistance."**
+- 🧠 **"Same temperature, no flow"** (thermal equilibrium).
+
+## Quick revision: relationships
+- **T(K) = θ(°C) + 273; °F = 1.8θ + 32.**
+- **θ = (X_θ − X₀)/(X₁₀₀ − X₀) × 100.**
 """
 
 N['Quantity of heat'] = r"""
@@ -191,6 +211,9 @@ N['Quantity of heat'] = r"""
 - **Q = mcΔθ**: 2 kg of water, 20 → 70 °C → **420 kJ**.
 - Water **4200** (high), aluminium 900, copper 400.
 - High c of water: **radiator coolant**, hot-water bottles, **mild coastal climate**.
+- **Key points:** heat capacity C = mc (J/K) belongs to the whole body; specific heat capacity c (J/kg K) belongs to the material.
+- ⚡ 0.5 kg of water, 20 → 80 °C → **126 kJ**. ⚡ 48 kJ for 53 K → C ≈ **906 J/K**.
+- **Watch out:** change grams to kilograms when c is in J/kg K.
 
 === Step: Method of mixtures ===
 ## Mixtures 🧠 "Hot gives, cold takes, until they meet"
@@ -198,6 +221,10 @@ N['Quantity of heat'] = r"""
 - 2 kg at 80 °C + 3 kg at 20 °C → **44 °C**.
 - Metal 0.2 kg at 100 °C into 0.5 kg of water at 20 °C → 24 °C → c ≈ **553**.
 - Copper calorimeter, lagged, with a lid; transfer quickly; stir.
+- **Method:** heat lost by the hot body = heat gained by the cold body (and the calorimeter).
+- ⚡ 200 g at 90 °C + 100 g at 30 °C → **70 °C**.
+- ⚡ 250 g of lead at 170 °C into 100 g of water at 0 °C, final 12 °C → **≈ 128 J/kg K**.
+- **Watch out:** the temperature change for the hot body is (its start − the final), for the cold body (final − its start).
 
 === Step: Electrical method ===
 ## Electrical 🧠 "IVt = mcΔθ"
@@ -205,6 +232,10 @@ N['Quantity of heat'] = r"""
 - 50 W, 200 s, 1 kg, +11 °C → c ≈ **909 J/(kg K)**.
 - 2 kW kettle, 1.5 kg of water, 20 → 100 °C → **252 s**.
 - Waterfall 100 m: Δθ = gh/c ≈ **0.24 °C**.
+- **Formula:** IVt = mcΔθ (add the calorimeter's heat if it is given).
+- ⚡ 400 W for 20 s into 400 g of copper (c = 400) → **50 K** rise.
+- ⚡ A 50 m waterfall warms the water by gh/c ≈ **0.12 K**.
+- **Watch out:** time must be in seconds.
 
 === Step: Newton's law of cooling ===
 ## Cooling 🧠 "The hotter it is, the faster it cools"
@@ -212,12 +243,27 @@ N['Quantity of heat'] = r"""
 - Cooling curve: **steep at first, then flatter**.
 - Faster with a **large area, dull black surface, draughts**; slower with lagging.
 - Compare c of liquids by cooling equal volumes in identical cans.
+- **Key points:** the rate of heat loss is proportional to the excess temperature over the surroundings; it holds for small excesses.
+- **Watch out:** the body cools fastest at the start, when it is hottest.
 
 ## Quick summary
 - Heat as energy.
 - Heat capacity, specific heat capacity, Q = mcΔθ.
 - Method of mixtures and the electrical method.
 - Newton's law of cooling.
+
+## Quick revision: memory hooks
+- 🧠 **"Big C for the whole body, small c for each kilogram."**
+- 🧠 **"Q = mcθ is 'M-CAT'":** mass × c × ΔT.
+- 🧠 **"Hot gives, cold takes, the totals match."**
+- 🧠 **"Low c, fast change":** a small specific heat capacity heats up and cools down quickly.
+- 🧠 **"The waterfall forgets the mass":** Δθ = gh/c.
+- 🧠 **"The hotter it is, the faster it cools"** (Newton's law of cooling).
+
+## Quick revision: relationships
+- **Q = mcΔθ; C = mc = Q/Δθ.**
+- **Mixture: θ = (m₁θ₁ + m₂θ₂)/(m₁ + m₂) for the same liquid.**
+- **Pt = IVt = I²Rt = mcΔθ; mgh = mcΔθ.**
 """
 
 N['Change of state'] = r"""
@@ -641,6 +687,10 @@ N['Gas laws'] = r"""
 - 500 cm³ at 27 °C → s.t.p. (273 K) → **455 cm³**.
 - 2 m³, 10⁵ Pa, 300 K → 0.5 m³, 600 K → **8 × 10⁵ Pa**.
 - **s.t.p. = 273 K and 760 mmHg.**
+- **Formula:** P₁V₁/T₁ = P₂V₂/T₂ (T in K).
+- ⚡ 2000 cm³ at 27 °C, 700 mmHg → s.t.p. **≈ 1676 cm³**.
+- ⚡ 2667 cm³ at 546 K, 114 cmHg → s.t.p. **2000 cm³**.
+- **Watch out:** pressures may stay in cmHg or mmHg as long as both sides use the same unit; temperatures must be in kelvin.
 
 === Step: Ideal and real gases ===
 ## PV = nRT 🧠 "Pivnert: P V = n R T, R = 8.31"
@@ -648,10 +698,27 @@ N['Gas laws'] = r"""
 - 2 mol, 300 K, 10⁵ Pa → **≈ 50 L**.
 - **Ideal gas:** no molecular volume, no attraction.
 - **Real gases** deviate at **high P, low T**: Van der Waals **(P + a/V²)(V − b) = RT**.
+- **Formula:** PV = nRT, R = 8.31 J mol⁻¹ K⁻¹.
+- ⚡ 3 mol at 300 K in 10⁻³ m³ → **≈ 7.5 × 10⁶ Pa**.
+- Real gases behave like ideal ones at **low pressure and high temperature**.
+- **Watch out:** V must be in m³ (1 cm³ = 10⁻⁶ m³) when R = 8.31 is used.
 
 ## Quick summary
 - Boyle's, Charles' and the pressure laws.
 - Absolute zero and the Kelvin scale.
 - General gas equation; s.t.p.
 - Ideal gas equation; real gases and Van der Waals.
+
+## Quick revision: memory hooks
+- 🧠 **"Kelvin or Kaput":** always turn °C into K before using any gas law.
+- 🧠 **"PV over T stays the same"** for a fixed mass of gas.
+- 🧠 **"Boyle Bounces: Press it, it shrinks"** (P up, V down, T fixed).
+- 🧠 **"Charles Climbs with temperature"** (V ∝ T at fixed P); **"Pressure law: Pot gets hotter, pushes harder"** (P ∝ T at fixed V).
+- 🧠 **"Pivnert": PV = nRT.**
+- 🧠 **"Ten metres of water = one atmosphere"** for bubble questions.
+- 🧠 **"Straight line through the origin: P vs 1/V, or V vs T in kelvin."**
+
+## Quick revision: relationships
+- **P₁V₁/T₁ = P₂V₂/T₂; PV = nRT.**
+- **s.t.p. = 273 K and 760 mmHg (1.01 × 10⁵ Pa).**
 """

@@ -254,6 +254,9 @@ N['Capacitors'] = r"""
 - **C = Q/V** (farads; μF, nF, pF).
 - 20 μF at 12 V → **2.4 × 10⁻⁴ C**.
 - Discharge through a resistor or a wire.
+- **Formula:** C = Q/V (farad; 1 µF = 10⁻⁶ F).
+- ⚡ 2.0 µF on 5 V → **10 µC**. ⚡ 2 µF at 120 V → **240 µC**.
+- **Watch out:** a capacitor blocks steady d.c. once it has charged.
 
 === Step: The parallel-plate capacitor ===
 ## Factors 🧠 "Area Up, Distance Down, Dielectric in → C Up"
@@ -275,12 +278,28 @@ N['Capacitors'] = r"""
 - 10 μF at 100 V → **0.05 J**; 2000 μF at 300 V → **90 J** (camera flash).
 - Double V → **4×** the energy.
 - Half the battery's energy is lost as heat while charging.
+- **Formula:** W = ½CV².
+- ⚡ 8 µF at 100 V → **0.04 J**. ⚡ 0.2 J at 110 V → **≈ 33 µF**.
+- **Watch out:** doubling V makes the energy **four** times as big.
 
 ## Quick summary
 - What capacitors are; capacitance C = Q/V.
 - Parallel-plate capacitors and the factors affecting C.
 - Types and uses.
 - Series and parallel combinations; energy stored.
+
+## Quick revision: memory hooks
+- 🧠 **"Q = CV: Charge = Capacity × Volts."**
+- 🧠 **"Capacitors are rebels":** they add in parallel and use reciprocals in series (the opposite of resistors).
+- 🧠 **"Series shares the charge, parallel shares the voltage."**
+- 🧠 **"Area Up, Distance Down, Dielectric in → C goes up."**
+- 🧠 **"Half C V squared"** for the energy stored.
+- 🧠 **"Small capacitor, big p.d."** in series.
+
+## Quick revision: relationships
+- **Q = CV; C = εA/d; ε = ε_r ε₀ (ε₀ = 8.85 × 10⁻¹² F/m).**
+- **Parallel C = ΣC; series 1/C = Σ1/C.**
+- **W = ½CV² = ½QV = Q²/2C.**
 """
 
 N['Electric cells'] = r"""

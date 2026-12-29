@@ -441,6 +441,9 @@ N['Refraction'] = r"""
 - **sin i ÷ sin r = n** (constant).
 - 60° in, 35° refracted → n = **1.51**.
 - Plot **sin i vs sin r**: slope = n.
+- **Key points:** the incident ray, the refracted ray and the normal lie in one plane; sin i/sin r is constant (Snell's law). Refraction happens because the speed changes.
+- ⚡ n = 1.5, i = 30° → sin r = 0.5/1.5 = 0.333 → **r ≈ 19.5°**.
+- **Watch out:** angles are measured from the **normal**: 50° to the surface is i = 40°.
 
 === Step: Refractive index ===
 ## n 🧠 "n = c over v"
@@ -448,6 +451,10 @@ N['Refraction'] = r"""
 - Glass **1.5** → v = **2 × 10⁸ m/s**; water **1.33**.
 - Between media: n₁ sin θ₁ = n₂ sin θ₂; water → glass = **9/8**.
 - Glass block: emergent ray **parallel**, **laterally displaced** (more with thickness and i).
+- **Formula:** n = c/v = λ₀/λ; between two media ₁n₂ = n₂/n₁.
+- ⚡ Glass (3/2) and water (4/3) → **9/8** from water to glass.
+- ⚡ 5.9 × 10⁻⁷ m in air → **3.83 × 10⁻⁷ m** in n = 1.54. The frequency does not change.
+- **Watch out:** n has no unit and is never less than 1 for light going from air.
 
 === Step: Real and apparent depth ===
 ## Depth 🧠 "Things in water look Higher"
@@ -455,6 +462,9 @@ N['Refraction'] = r"""
 - Pool 2 m deep (n = 4/3) looks **1.5 m** deep.
 - 6 cm block, mark looks 4 cm deep → n = **1.5**.
 - Stick looks **bent**; coin looks raised.
+- **Formula:** n = real depth ÷ apparent depth; the object seems raised by t(1 − 1/n).
+- ⚡ Looks 1.00 m deep in water → **1.33 m** really. ⚡ 18 cm glass block → raised **6 cm**.
+- **Watch out:** "how far is the microscope raised" asks for the **shift**, not the apparent depth.
 
 === Step: Critical angle and TIR ===
 ## Total internal reflection 🧠 "Dense to light, angle too wide → all reflected"
@@ -462,12 +472,30 @@ N['Refraction'] = r"""
 - **TIR conditions:** denser → less dense **and** i > c.
 - Uses: **45° prisms** (periscopes, binoculars), **optical fibres**, **diamonds sparkle**.
 - **Mirage:** hot air near the road → TIR → "water" on the road.
+- **Formula:** sin C = 1/n. TIR needs denser → less dense and i > C.
+- ⚡ n = 2 → **30°**; n = √2 → **45°**; C = 34° → **n ≈ 1.79**.
+- Uses: periscope prisms, optical fibres, sparkling diamonds; a mirage.
+- **Watch out:** light going from air into glass can never be totally internally reflected.
 
 ## Quick summary
 - Laws of refraction and refractive index.
 - Real and apparent depth; lateral displacement.
 - Critical angle and total internal reflection.
 - Applications of TIR.
+
+## Quick revision: memory hooks
+- 🧠 **"Slower in, bend in":** entering a denser (slower) medium, the ray bends towards the normal.
+- 🧠 **"Frequency is Fixed":** speed and wavelength change on crossing a boundary, frequency never does.
+- 🧠 **"n is c over v"** (and real over apparent, and 1 over sin C).
+- 🧠 **"Things in water look Shallower":** apparent = real ÷ n.
+- 🧠 **"Dense to Less, and Bigger than C"** for total internal reflection.
+- 🧠 **Critical angles: "2 → 30, √2 → 45, 1.5 → 42."**
+- 🧠 **"A mirage is the sky on the road."**
+
+## Quick revision: relationships
+- **n = sin i/sin r = c/v = λ₀/λ = real/apparent = 1/sin C.**
+- **n₁ sin θ₁ = n₂ sin θ₂; ₁n₂ = n₂/n₁.**
+- **Shift = t(1 − 1/n).**
 """
 
 N['Glass prism and lenses'] = r"""
@@ -685,6 +713,9 @@ N['Optical instruments'] = r"""
 - **Simple microscope:** object **inside F** → virtual, upright, magnified; **M = 1 + D/f**: f = 5 cm → **6**.
 - **Compound:** short-f **objective** (real, magnified image) + **eyepiece** (magnifier).
 - **M = m₀ × mₑ**: 10 × 5 = **50**.
+- **Key points:** a magnifying glass holds the object inside its focal length and gives a virtual, upright, enlarged image; normal use puts it at 25 cm.
+- ⚡ f = 5 cm magnifier → M = 1 + 25/5 = **6**.
+- **Watch out:** a projector and a camera give **real** images; a magnifier gives a **virtual** one.
 
 === Step: Telescopes, cameras and projectors ===
 ## Seeing far 🧠 "Telescope: Long over short; tube = sum"
@@ -698,6 +729,20 @@ N['Optical instruments'] = r"""
 - Sight defects and their correction.
 - Simple and compound microscopes.
 - Telescopes, binoculars, cameras and projectors.
+
+## Quick revision: memory hooks
+- 🧠 **"Short sight, Sees near; Concave Cures."**  **"Long sight Looks far; conveX fiXes."**
+- 🧠 **"Power = 1 over f in metres."**
+- 🧠 **"Iris is the diaphragm, retina is the film."**
+- 🧠 **"Eye changes shape, camera changes distance."**
+- 🧠 **"Old eyes lose accommodation"** (presbyopia).
+- 🧠 **"Magnifier: object inside F."**
+- 🧠 **"Telescope: Long objective, short eyepiece; M = f_o/f_e; image at infinity."**
+- 🧠 **"Projector: slide just past F and upside down."**
+
+## Quick revision: relationships
+- **P = 1/f (m); long sight 1/f = 1/25 − 1/near point; short sight f = −far point.**
+- **Magnifier M = 1 + D/f; telescope M = f_o/f_e; compound M = M_o × M_e.**
 """
 
 N['Dispersion of light and colours'] = r"""

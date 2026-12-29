@@ -297,15 +297,32 @@ S['Friction'] = """
 """
 
 S['Simple machines'] = """
-## ⚡ Velocity ratio (VR) — read it off
-- **Pulley system:** VR = number of rope sections holding the load (block and tackle = total number of pulleys).
-- **Inclined plane:** VR = length ÷ height = 1 ÷ sin θ.
-- **Lever:** effort arm ÷ load arm. **Wheel and axle:** R ÷ r. **Screw jack:** 2π × arm length ÷ pitch. **Gears:** teeth on driven ÷ teeth on driver.
+## ⚡ The three numbers
+- **MA = load ÷ effort; VR = distance moved by the effort ÷ distance moved by the load; efficiency = MA/VR × 100 % = work out ÷ work in × 100 %.**
+- **MA = efficiency × VR.** **Effort = load ÷ MA.**
+- ⚡ 800 N raised with 250 N → MA = **3.2**.
+- ⚡ 1000 J of work raises 500 N through 1.5 m → 750 ÷ 1000 = **75 %**.
+- ⚡ Lever with an effort arm twice the load arm (VR 2) at 90 % → MA 1.8 → effort for 180 N = **100 N**.
+- **Power input = useful power ÷ efficiency.** ⚡ 75 kg raised 3 m in 30 s at 80 % → useful 2250 ÷ 30 = 75 W → input **93.75 W**.
+- ⚡ 1.44 × 10⁵ J in, a quarter wasted → useful **1.08 × 10⁵ J** (efficiency 75 %).
+- Efficiency is always **less than 100 %** (friction, the weight of moving parts). VR does **not** change with friction; MA does.
 
-## ⚡ MA and efficiency
-- MA = load ÷ effort; efficiency = MA ÷ VR × 100%.
-- **Effort from efficiency:** E = load ÷ (VR × efficiency). ⚡ VR 4, 80%, load 800 N → effort = 800 ÷ 3.2 = **250 N**.
-- **Work wasted** = effort × effort distance − load × load distance.
+## ⚡ Velocity ratios to read off
+- **Pulley block and tackle:** VR = **number of rope sections holding the lower block** (= number of pulleys). Single fixed pulley: VR = 1.
+- **Inclined plane: VR = length ÷ height = 1/sin θ.** 30° → **VR = 2**; VR 10 → **sin θ = 0.1**. A barrel rolled up 30° → VR **2**.
+- **Inclined plane, finding the effort:** ⚡ 7.5 kg (75 N) up 30° at 75 % → MA = 1.5 → **50 N**. ⚡ 30° at 50 % → MA = 1 → effort = the load. ⚡ 120 N up 30° at 60 % → MA 1.2 → **100 N**.
+- The MA of an inclined plane depends on its **angle** and on **friction**.
+- **Wheel and axle: VR = R/r (or D/d).** ⚡ Wheel 40 cm, axle 8 cm → VR 5; at 80 % → MA **4**. ⚡ Radii 30 cm and 6 cm → VR 5 → ideal effort for 120 N = **24 N**. Ideal MA = **R/r**.
+- **Screw jack: VR = 2πL ÷ pitch.** ⚡ Handle 35 cm, pitch 0.5 cm → 2 × 22/7 × 35 ÷ 0.5 = **440**.
+- Spanners turning the same screw: VR ∝ length. ⚡ 15 cm and 20 cm → R_X : R_Y = **3 : 4**.
+- **Gears:** VR = teeth on the driven gear ÷ teeth on the driving gear.
+
+## ⚡ Levers
+- **1st class: fulcrum in the middle** (see-saw, crowbar, scissors, pliers, beam balance).
+- **2nd class: load in the middle** (wheelbarrow, nutcracker, bottle opener): MA > 1.
+- **3rd class: effort in the middle** (tweezers, fishing rod, the forearm, sugar tongs): MA < 1, but it gains distance and speed.
+- **Not levers:** the inclined plane, the screw and the wedge.
+- A **machine** is a device that lets a force applied at one point overcome a load at another, usually more conveniently.
 """
 
 S['Elasticity'] = """
@@ -320,19 +337,36 @@ S['Elasticity'] = """
 """
 
 S['Work, energy and power'] = """
-## ⚡ Work
-- W = Fs cos θ. No work if the force is perpendicular to motion (carrying a box horizontally, circular motion).
-- Work against gravity = mgh, independent of the path.
+## ⚡ Work: W = Fs cos θ (joule)
+- ⚡ 80 N at 60° to the motion over 5 m → 80 × 5 × 0.5 = **200 J**. A 100 N pull at 60° does **50 J per metre**.
+- **No work if there is no movement, or the force is ⟂ to the motion** (carrying a load across a level floor, a satellite in a circular orbit).
+- **Work = area under a force–distance graph.** (The area under a force–**velocity** graph is not work: F × v = **power**.)
+- **Work against gravity = mgh** (whatever the path). Gravity does no work on a pendulum bob between two points at the same height.
+- **Work by a gas at constant pressure: W = PΔV.** ⚡ 2 × 10⁻⁶ m³ expanding to 6 times at 2 × 10⁵ Pa → 2 × 10⁵ × 10⁻⁵ = **2 J**.
+- **F = ma then W = Fs.** ⚡ 40 N gives 0.1 m/s² from rest for 4 s → s = 0.8 m → **32 J**.
+- **Work = change in KE.** ⚡ 10 N raises KE from 20 J to 60 J → s = 40 ÷ 10 = **4 m**.
 
 ## ⚡ Energy
-- KE = ½mv²; double speed → 4× KE. **KE from momentum:** KE = p²/2m.
-- Falling: v = √(2gh). ⚡ 5 m drop → **10 m/s**.
-- Height reached when thrown up at u: h = u²/2g.
+- **KE = ½mv²; PE = mgh.** ⚡ 4 kg at 40 m → **1600 J**.
+- **Falling freely, PE turns into KE; the total stays the same.** ⚡ 300 g from 100 m → KE at the bottom **300 J**. ⚡ 20 kg from 10 m → **2000 J**. ⚡ 1 kg from 10 m, KE at 5 m → **50 J**.
+- ⚡ 100 g moving at 20 m/s at 10 m height → total = 10 J + 20 J = **30 J**.
+- ⚡ 0.1 kg thrown up at 10 m/s from a 10 m tower → KE on hitting the ground = 5 + 10 = **15 J**.
+- **PE = KE at half the maximum height: h = u²/4g.**
+- **Stretched catapult or spring: energy = ½Fe = ½ke².** ⚡ 500 g stone leaves at 40 m/s (400 J) after a 0.20 m stretch → F = 2 × 400 ÷ 0.2 = **4000 N**.
+- A body at rest at a height has **potential energy**. A diver falling: PE **decreases**, KE **increases**.
+- Mechanical energy is **kinetic or potential**.
 
-## ⚡ Power
-- P = W/t = Fv. ⚡ Car at 20 m/s against 500 N resistance → **10 kW**.
-- Pump lifting water: P = mgh/t (mass per second × g × h).
-- Efficiency = output ÷ input × 100%.
+## ⚡ Energy changes
+- **Hydroelectric:** PE of the water → KE → electrical → (in the lamp) light and heat.
+- **Telephone earpiece / loudspeaker:** electrical → sound. **Microphone:** sound → electrical.
+- Into **light directly**: chemical (burning, a glow-worm), electrical (a lamp). Sound cannot be turned into light directly.
+
+## ⚡ Power: P = W/t = Fv (watt)
+- ⚡ 50 N moving a body 500 cm (5 m) in 1 s → **250 W**.
+- ⚡ Pump lifts 200 kg through 6 m in 10 s → 12 000 ÷ 10 = **1200 W**. ⚡ 120 kg through 2 m in 30 s → **80 W**.
+- ⚡ 1600 kg train from rest to 25 m/s in 20 s → KE 500 000 J ÷ 20 = **25 kW**.
+- ⚡ 20 N over 500 m at 0.4 kW → t = 10 000 ÷ 400 = **25 s**.
+- **Efficiency = useful output ÷ input × 100 %.** ⚡ 20 N lifted 10 m (200 J) at 40 % efficiency → input **500 J**.
 """
 
 S['Energy and society'] = """
@@ -413,20 +447,62 @@ S['Liquids at rest'] = """
 
 S['Temperature and its measurement'] = """
 ## ⚡ Conversions
-- K = °C + 273. °F = 1.8 °C + 32. **−40° is the same on both** Celsius and Fahrenheit.
+- **K = °C + 273. A rise of 120 °C = a rise of 120 K** (the degree is the same size). Ice point = **273 K**; steam point = 373 K.
+- **°F = 1.8 °C + 32.** −40 is the same on both scales.
 
-## ⚡ Uncalibrated thermometer
-- θ = (reading − ice point) ÷ (steam point − ice point) × 100.
-- ⚡ Mercury length 4 cm at 0 °C, 24 cm at 100 °C, 9 cm now → (5 ÷ 20) × 100 = **25 °C**.
-- Same for resistance thermometers and thermocouples.
+## ⚡ One formula for every uncalibrated thermometer
+- **θ/100 = (X − X₀) ÷ (X₁₀₀ − X₀)**, where X is any thermometric property (length, resistance, e.m.f., a reading on a faulty scale).
+- ⚡ Mercury thread 25 mm, 225 mm, 175 mm → θ = 150/200 × 100 = **75 °C**.
+- ⚡ 4 cm at ice, 29 cm at steam → each cm = 4 °C → length L gives (L − 4) × 4.
+- **Length for a given temperature:** L = L₀ + (θ/100)(L₁₀₀ − L₀). ⚡ At 20 °C the thread is a fifth of the way from the ice mark to the steam mark.
+- ⚡ Fixed points 210 mm apart → each mm = 100/210 °C.
+- **Resistance thermometer:** ⚡ 3.0 Ω at 0 °C, 8.0 Ω at 100 °C, reads 6.0 Ω → 3/5 × 100 = **60 °C**. ⚡ 3.5 Ω and 10.52 Ω → θ = (R − 3.5) ÷ 7.02 × 100. ⚡ 5 Ω and 5.5 Ω → each 0.005 Ω = 1 °C.
+- **Faulty or arbitrary scale:** convert both ways with the same ratio: (S − S_ice)/(S_steam − S_ice) = θ/100.
+- ⚡ Reads −20 at ice, 100 at steam (120 divisions) → a reading R means θ = (R + 20) × 100/120.
+- ⚡ Scale S: −30 °S at ice, +90 °S at steam → θ = (S + 30) × 100/120.
+- ⚡ Lower point reads 2 °C, upper 100 °C → true θ = (reading − 2) × 100/98.
+
+## ⚡ Kinds of thermometer and their properties
+- **Liquid-in-glass:** expansion of the liquid. **Resistance:** change in electrical resistance. **Thermocouple (thermoelectric):** the **e.m.f.** between two junctions of different metals. **Constant-volume gas:** pressure. **Thermistor:** a semiconductor resistor whose resistance falls sharply as it warms. **Pyrometer:** radiation (very hot bodies).
+- **Clinical thermometer:** a **constriction** (kink) keeps the mercury from falling back, and a **short range** (35–43 °C) with fine divisions.
+- For −50 °C to 50 °C use a **mercury or alcohol** thermometer (not a clinical one). Alcohol works down to about −115 °C (mercury freezes at −39 °C).
+- **Water is a poor thermometric liquid:** it wets the glass, needs colouring, expands unevenly (anomalous below 4 °C) and freezes at 0 °C.
+- **Sensitivity** of a liquid thermometer = how far the thread moves per degree: a **narrow bore** and a **thin-walled bulb** make it more sensitive.
+- **Thermostats** control the temperature of irons, ovens, refrigerators, fish tanks (a bimetallic strip). They are not used in a clinical thermometer.
+
+## ⚡ Heat and temperature
+- **Temperature** decides the **direction** of heat flow (hot to cold) and is proportional to the **average KE of the molecules**. **Heat** is the energy that flows (joules).
+- Bodies in **thermal equilibrium** are at the **same temperature**; no net heat flows between them.
 """
 
 S['Quantity of heat'] = """
-## ⚡ Q = mcθ
-- ⚡ 2 kg water, 4200 J/kg K, 10 K rise → **84 kJ**.
-- **Mixing:** heat lost = heat gained. Equal masses of the same liquid → final temperature = average. Unequal: θ = (m₁θ₁ + m₂θ₂) ÷ (m₁ + m₂).
-- **Electrical heating:** Pt = mcθ → t = mcθ ÷ P. ⚡ 1 kW heater, 1 kg water, 20 °C → 100 °C: t = 336 s.
-- **Falling water heats up:** mgh = mcθ → θ = gh/c (mass cancels).
+## ⚡ Q = mcΔθ and C = mc
+- **Heat capacity C = Q/Δθ (J/K) = mc**: depends on the **mass and the material**. **Specific heat capacity c** = heat to raise **1 kg by 1 K** (J/kg K).
+- "c = 36.4 J/kg K" means **36.4 J raises 1 kg of it by 1 K**.
+- ⚡ 0.50 kg of water from 20 °C to 80 °C → 0.5 × 4200 × 60 = **126 000 J**.
+- ⚡ 48 kJ for a 53 °C rise → C = 48 000 ÷ 53 ≈ **906 J/K**.
+- ⚡ 500 J into 100 g of water → Δθ = 500 ÷ (0.1 × 4200) ≈ **1.2 K**.
+- ⚡ 20 g of ice from −5 °C to 0 °C (c = 2100) → 0.02 × 2100 × 5 = **210 J**.
+- **Heat per minute:** ⚡ 0.5 kg from 30 °C to 72 °C in 7 min → 88 200 J ÷ 7 = **12 600 J/min**.
+- **Same heat, twice the temperature rise → half the heat capacity.** ⚡ P rises twice as much as Q → C_P = **½ C_Q**.
+- Equal masses at the same temperature: the one with the **smaller c** cools (and heats) faster. Copper (c ≈ 400) cools faster than rubber.
+
+## ⚡ Mixing: heat lost = heat gained
+- **Same liquid, no losses: θ = (m₁θ₁ + m₂θ₂) ÷ (m₁ + m₂).**
+- ⚡ 200 g at 90 °C + 100 g at 30 °C → (18 000 + 3000) ÷ 300 = **70 °C**.
+- ⚡ 150 g at 60 °C + 300 g at 20 °C → 15 000 ÷ 450 ≈ **33.3 °C**. ⚡ Equal masses at 25 °C and 35 °C → **30 °C**.
+- **Mass ratio from the temperatures:** m_cold ÷ m_hot = (θ_hot − θ) ÷ (θ − θ_cold). ⚡ 30 °C and 70 °C giving 45 °C → cold : hot = 25 : 15 = **5 : 3**.
+- **Hot metal into water:** m_m c_m (θ_m − θ) = m_w c_w (θ − θ_w). ⚡ 250 g of lead at 170 °C into 100 g of water at 0 °C, final 12 °C → c = (0.1 × 4200 × 12) ÷ (0.25 × 158) ≈ **128 J/kg K**.
+- A good calorimeter is made of a **good conductor with a low specific heat capacity** (copper), polished and lagged to cut losses.
+
+## ⚡ Other energy into heat
+- **Electrical: IVt = I²Rt = Pt = mcΔθ.** ⚡ 3 A through 20 Ω → **180 W**. ⚡ 400 W drill for 20 s into 400 g of copper (c = 400) → Δθ = 8000 ÷ 160 = **50 K**.
+- ⚡ 500 W heater, 0.6 kg from 25 °C to 100 °C → t = 0.6 × 4200 × 75 ÷ 500 = **378 s**; 1000 W for 0.2 kg through the same rise → **63 s** (ratio 6 : 1).
+- **Falling water: mgh = mcΔθ → Δθ = gh/c** (mass cancels). ⚡ 50 m fall → 500 ÷ 4200 ≈ **0.12 K**.
+
+## ⚡ Newton's law of cooling
+- **Rate of heat loss ∝ the excess temperature** (body − surroundings). Valid for **small temperature excesses** (with a steady draught).
+- A cooling curve is steep at first and flattens as the body nears room temperature.
 """
 
 S['Change of state'] = """
@@ -489,17 +565,37 @@ S['Expansion of liquids'] = """
 """
 
 S['Gas laws'] = """
-## ⚡ One equation for all
-- P₁V₁/T₁ = P₂V₂/T₂ with **T in kelvin**; cross out whatever stays constant.
-- ⚡ 27 °C to 327 °C at constant volume: 300 K → 600 K → pressure **doubles**.
-- ⚡ Boyle: 200 cm³ at 1 atm → at 4 atm: **50 cm³**.
+## ⚡ One equation for all: P₁V₁/T₁ = P₂V₂/T₂ (T in kelvin)
+- Cross out whatever stays constant: **T constant → Boyle (P₁V₁ = P₂V₂); P constant → Charles (V/T); V constant → pressure law (P/T).**
+- **Boyle:** ⚡ 10 cm³ at 400 cmHg → 200 cmHg → **20 cm³**. ⚡ 20 m³ at 10⁵ Pa → 4 × 10⁵ Pa → **5 m³**.
+- **Bubble rising in water** (10 m of water ≈ 1 atm): ⚡ 2 cm³ at 20 m (3 atm) → at the surface (1 atm) **6 cm³**.
+- **Charles:** ⚡ 300 cm³ at 27 °C → 54 °C: 300 × 327/300 = **327 cm³**. ⚡ 283 cm³ at 10 °C → 30 °C → **303 cm³**. ⚡ 546 cm³ at 0 °C → 10 °C → 546 × 283/273 = **566 cm³**.
+- ⚡ 100 cm³ at 27 °C (300 K) grows to 120 cm³ → T = 360 K = **87 °C**. ⚡ Volume tripled from 27 °C → 900 K = **627 °C**.
+- **To s.t.p. (273 K, 76 cmHg = 760 mmHg):**
+  - ⚡ 2000 cm³ at 27 °C, 700 mmHg → 2000 × 700/760 × 273/300 ≈ **1676 cm³**.
+  - ⚡ 900 cm³ at 114 cmHg, 27 °C → 900 × 114/76 × 273/300 ≈ **1229 cm³**.
+  - ⚡ 2667 cm³ at 546 K, 114 cmHg → 2667 × 1.5 × 0.5 = **2000 cm³**.
+  - ⚡ 76 cm³ at 27 °C, 800 mmHg → **≈ 72.8 cm³**.
+  - ⚡ 40 cm³ at 327 K, 9.52 × 10⁴ Pa → 273 K, 1.034 × 10⁵ Pa → **≈ 30.7 cm³**.
+- **Cubic expansivity of a gas = 1/273 per K** (at constant pressure, from 0 °C).
 
-## ⚡ Direction first
-- Decide whether the answer should be bigger or smaller, then reject options going the wrong way.
-- Doubling °C does not double anything — convert to kelvin.
+## ⚡ PV = nRT (R = 8.31 J/mol K)
+- ⚡ 3 mol at 27 °C in 10⁻³ m³ → P = 3 × 8.31 × 300 ÷ 10⁻³ ≈ **7.5 × 10⁶ Pa**.
+- ⚡ 8.3 mol at 17 °C in 4.5 m³ → P = 8.3 × 8.31 × 290 ÷ 4.5 ≈ **4.4 × 10³ Pa**.
+- **PV has the unit of work (energy).**
+- Ideal-gas behaviour is best at **high temperature and low pressure**.
 
-## ⚡ Moles
-- PV = nRT; 1 mole at s.t.p. = 22.4 dm³. Density of a gas ∝ P/T.
+## ⚡ Graphs and meanings
+- **P against 1/V (constant T): a straight line through the origin.** P against V: a curve (hyperbola). PV against P: a flat line.
+- **V against T (K) at constant P:** a straight line through the origin (through −273 °C on a °C axis).
+- **At −273 °C (0 K) the pressure (and volume) of an ideal gas would be zero.**
+- "Volume varies inversely as pressure at constant temperature" = **Boyle's law**.
+
+## ⚡ Molecules
+- **Compressing at constant T:** the molecules hit the walls **more often**, so the pressure rises; their speed and KE stay the same.
+- **Expanding at constant T:** the **distance between molecules (mean free path)** grows; their average KE does not change.
+- **Heating at constant volume:** faster molecules hit harder and more often → pressure rises.
+- A helium balloon rising through air at a steady temperature **expands** (the outside pressure falls).
 """
 
 S['Vapours'] = """
@@ -752,14 +848,34 @@ S['Reflection of light'] = """
 """
 
 S['Refraction'] = """
-## ⚡ Refractive index four ways
-- n = sin i/sin r = c/v = real depth/apparent depth = 1/sin c.
-- ⚡ Pool 2 m deep, n = 4/3 → looks **1.5 m** deep; object appears raised by d(1 − 1/n).
-- ⚡ Glass n = 1.5 → speed = 3 × 10⁸ ÷ 1.5 = **2 × 10⁸ m/s**; critical angle ≈ 42°.
+## ⚡ Refractive index: four ways
+- **n = sin i / sin r = c/v = λ_air/λ_medium = real depth ÷ apparent depth = 1/sin C.**
+- **Going into a denser medium: speed and wavelength fall, frequency stays the same**, and the ray bends **towards** the normal (r < i). ⚡ Air into water at 30° → refracted at less than 30°.
+- ⚡ 6.0 × 10¹⁴ Hz in air → still **6.0 × 10¹⁴ Hz** in glass. ⚡ 589 nm into quartz → f = c/λ = 3 × 10⁸ ÷ 589 × 10⁻⁹ ≈ **5.1 × 10¹⁴ Hz** (unchanged).
+- **Wavelength in a medium = λ ÷ n.** ⚡ 5.9 × 10⁻⁷ m into n = 1.54 → **3.83 × 10⁻⁷ m**.
+- **Speed in a medium = c ÷ n.** ⚡ Glass n = 1.5 → **2 × 10⁸ m/s**.
+- **From medium 1 to medium 2: ₁n₂ = n₂ ÷ n₁; n₁ sin θ₁ = n₂ sin θ₂.** ⚡ Glass 3/2 and water 4/3 → water-to-glass index = (3/2) ÷ (4/3) = **9/8 = 1.125**.
+- Normal incidence (i = 0) → the ray goes straight through, **undeviated**.
+- A ray meeting the surface at 50° to the surface has **i = 40°** (measure from the normal).
+- Yellow has a bigger n than red in glass because **yellow travels more slowly** in glass.
 
-## ⚡ Total internal reflection
-- Needs denser → less dense and i > c. Water c ≈ 49°, glass ≈ 42°, diamond ≈ 24° (sparkles).
-- **Between two media:** ₁n₂ = n₂/n₁.
+## ⚡ Real and apparent depth
+- **Apparent depth = real depth ÷ n. Shift (how much it seems raised) = t(1 − 1/n).**
+- ⚡ Pool looks 1.00 m deep, n = 4/3 → real depth **1.33 m**.
+- ⚡ Glass block 3.0 cm, n = 1.5 → the object seems raised by 3(1 − 2/3) = **1.0 cm**. ⚡ 18.0 cm block → the microscope is raised **6.0 cm**.
+- ⚡ Submarine rises from 80 m to 60 m (n = 4/3) → apparent depth 60 m → 45 m: a change of **15 m**.
+- Coin under glass of thickness t → appears at **t/μ** below the top.
+- A fish (or a coin in a well) looks **nearer the surface** than it is, because of refraction.
+
+## ⚡ Critical angle and total internal reflection
+- **sin C = 1/n.** n = 2 → **30°**; n = √2 → **45°**; n = 1.5 → **41.8°**; water 4/3 → **48.6°**; diamond 2.42 → **≈ 24°**.
+- ⚡ C = 34° → n = 1/sin 34° ≈ **1.79**.
+- **TIR needs both:** light going from the **denser** to the **less dense** medium, **and** i > C. It never happens going from air into glass or water.
+- At i = C the refracted ray **grazes** along the surface (r = 90°).
+- **Uses:** prisms in periscopes and binoculars (light meets the inner face at 45° > 42°), optical fibres, diamonds sparkle, **mirage** (hot air near the road is less dense, so light from the sky is totally internally reflected and looks like water).
+
+## ⚡ Glass block
+- The ray leaves a parallel-sided block **parallel to the incident ray**, shifted sideways (lateral displacement); a thicker block or a bigger angle gives a bigger shift.
 """
 
 S['Glass prism and lenses'] = """
@@ -779,14 +895,31 @@ S['Glass prism and lenses'] = """
 """
 
 S['Optical instruments'] = """
-## ⚡ Eye defects
-- Short sight → can't see far → **concave** (diverging) lens. Long sight → can't see near → **convex** lens.
-- Lens for short sight: f = −(far point). For long sight: 1/f = 1/25 − 1/(near point) (in cm).
+## ⚡ Power of a lens
+- **P = 1/f with f in metres (dioptres).** Converging = +, diverging = −. ⚡ f = 5 cm → **+20 D**. ⚡ +2.5 D → f = **40 cm**.
 
-## ⚡ Telescope and microscope
-- Astronomical telescope, normal adjustment: length = f₀ + fₑ; M = f₀/fₑ. ⚡ 100 cm and 5 cm → M = **20**, length 105 cm.
-- Microscope: M = m₀ × mₑ. Magnifying glass: M = 1 + 25/f (image at near point).
-- Camera ↔ eye: diaphragm ↔ iris, film ↔ retina, focusing by moving lens ↔ by changing lens shape.
+## ⚡ Sight defects
+- **Short sight (myopia):** sees near, not far; the eyeball is too long, so the image forms **in front of** the retina → **concave (diverging) lens with f = −(far point)**. ⚡ Far point 95 cm → concave lens, **f = 95 cm**.
+- **Long sight (hypermetropia):** sees far, not near; image **behind** the retina → **convex (converging) lens**. **1/f = 1/25 − 1/(near point)** (cm).
+- ⚡ Near point 75 cm → 1/f = 1/25 − 1/75 = 2/75 → **f = 37.5 cm**, convex. ⚡ Near point 100 cm → 1/f = 1/25 − 1/100 → **f ≈ 33.3 cm**, convex.
+- **Working back from the glasses:** ⚡ convex f = 30 cm corrects to 25 cm → 1/d = 1/25 − 1/30 = 1/150 → his near point is **150 cm**.
+- **Presbyopia:** the lens hardens and the ciliary muscles weaken with **old age**, so the eye loses its **accommodation** → bifocal or convex reading lenses.
+- **Astigmatism:** an uneven cornea → **cylindrical** lens.
+
+## ⚡ The eye and the camera
+- **Accommodation** = the eye's power to focus near and far objects by changing the **focal length** of its lens, using the **ciliary muscles**.
+- **Iris** controls how much light enters (like the camera's **diaphragm**); the **pupil** is the hole (the aperture). **Retina** = the film/sensor. **Sclera** = the tough white outer coat. **Cornea** does most of the bending. **Choroid** is black (like the camera's black inside).
+- **Difference:** the eye focuses by **changing the lens shape (f)**; a camera by **moving the lens** (changing the image distance). Both give a real, inverted, diminished image.
+
+## ⚡ Microscopes and magnifiers
+- **Simple microscope (magnifying glass):** object **between F and the lens** → image **virtual, upright, magnified**, at the near point (25 cm) in normal use. ⚡ f = 15 cm → it magnifies when **u < 15 cm**. **M = 1 + D/f** (D = 25 cm).
+- For viewing **small nearby** objects → a microscope; the **compound microscope** has a short-f objective and a short-f eyepiece, **M = M_o × M_e**.
+
+## ⚡ Telescopes and projectors
+- **Astronomical telescope in normal adjustment: final image at infinity; M = f_o/f_e; length = f_o + f_e.** ⚡ f_o = 3.5 m, f_e = 5 cm → **M = 70**.
+- **Galilean / terrestrial telescopes** give an upright image; prism binoculars use total internal reflection.
+- **Projector:** the slide sits **just beyond F** (between f and 2f), **upside down**, giving a large, real image on the screen. **Magnification = v/u.** ⚡ Image 24 × the slide → v = 24u; the screen distance is v, so u = v/24, then f from 1/f = 1/u + 1/v (f = v/25).
+- **Camera:** object beyond 2F → real, inverted, diminished image on the film.
 """
 
 S['Dispersion of light and colours'] = """
@@ -851,15 +984,29 @@ S['Electrostatics'] = """
 """
 
 S['Capacitors'] = """
-## ⚡ Combinations (opposite of resistors)
-- Parallel: C = C₁ + C₂. Series: 1/C = 1/C₁ + 1/C₂ → two in series: C₁C₂/(C₁ + C₂). n equal in series: C/n.
-- ⚡ 2 μF and 3 μF: series **1.2 μF**, parallel **5 μF**.
+## ⚡ Q = CV
+- ⚡ 2.0 µF on a 5 V battery → **10 µC**. ⚡ Two 2 µF in parallel at 120 V → each has **240 µC**.
+- ⚡ 0.4 µF and 0.5 µF in parallel at 50 V → 0.9 µF × 50 = **45 µC** in total.
+- A capacitor = **two conductors with equal and opposite charges separated by a dielectric**. A d.c. current cannot pass because the **dielectric is an insulator** (current flows only while it charges).
 
-## ⚡ Charge and energy
-- Q = CV; W = ½CV² = ½QV = Q²/2C.
-- Series: same Q on each; parallel: same V on each.
-- C = εA/d: double the area → 2C; double the gap → C/2; dielectric of constant k → kC.
-- **Battery stays connected:** V fixed. **Disconnected:** Q fixed.
+## ⚡ Combinations (the opposite of resistors)
+- **Parallel: C = C₁ + C₂ + …** (same p.d.; charges add). **Series: 1/C = 1/C₁ + 1/C₂ + …** (same charge on each; p.d.s add).
+- **Two in series: C₁C₂/(C₁ + C₂).** n equal ones in series: C/n. ⚡ Three 1.5 µF → **0.5 µF**; three 18 µF → **6 µF**.
+- **Smallest total = all in series; largest = all in parallel.** ⚡ 0.3, 0.5 and 0.2 µF in series → 1/C = 10.33 → **≈ 0.097 µF**.
+- **Series charge:** ⚡ 3 µF and 6 µF in series on 400 V → C = 2 µF → **Q = 800 µC** on each.
+- **Series p.d. splits in inverse ratio to C:** the **smaller** capacitor takes the **bigger** p.d. (3 µF takes 267 V, 6 µF takes 133 V above).
+
+## ⚡ The parallel-plate capacitor: C = εA/d
+- **C ∝ A, C ∝ ε, C ∝ 1/d.** It increases if the plates come **closer**, the **overlap area** grows, or a **dielectric** is put in.
+- **Dielectric constant = C with dielectric ÷ C in air.** ⚡ 20 µF → 60 µF → **3**.
+- ⚡ Circular plates, r = 6 cm, d = 0.12 cm → A = π × 0.06² ≈ 0.0113 m² → C = 8.85 × 10⁻¹² × 0.0113 ÷ 0.0012 ≈ **8.3 × 10⁻¹¹ F**.
+- ⚡ Plate gap from C: d = εA/C. 10 cm² (10⁻³ m²), 10⁻² µF (10⁻⁸ F), ε = 9 × 10⁻¹² → d = **9 × 10⁻⁷ m**.
+- A **variable** capacitor (radio tuning) changes the **overlapping area** of its plates.
+- A **mica** capacitor has **mica** as its dielectric. Solid dielectrics raise C, keep the plates apart and resist breakdown; they do **not** make the capacitor conduct.
+
+## ⚡ Energy: W = ½CV² = ½QV = Q²/2C
+- ⚡ 8 µF at 100 V → ½ × 8 × 10⁻⁶ × 10⁴ = **0.04 J**. ⚡ 20 µF at 40 V → **0.016 J**.
+- ⚡ 0.2 J from a 110 V supply → C = 2W/V² = 0.4 ÷ 12 100 ≈ **33 µF**.
 """
 
 S['Electric cells'] = """
@@ -979,22 +1126,70 @@ S['Gases'] = """
 
 S['Magnets and magnetic fields'] = """
 ## ⚡ Facts that settle questions
-- Only **repulsion** proves a magnet. Field lines N → S outside, never cross.
-- Soft iron: temporary (electromagnets, cores). Steel: permanent.
-- Demagnetise: heat, hammer, or withdraw slowly from a coil carrying a.c.
-- Dip 0° at the magnetic equator, 90° at the poles. Declination: angle between true and magnetic north.
-- **Field of a solenoid:** right-hand grip — fingers along the current, thumb points to N.
+- **Only repulsion proves that a bar is a magnet** (attraction happens with any iron too).
+- A freely suspended magnet settles **roughly north–south**, in the **magnetic meridian**.
+- **Breaking a magnet gives smaller complete magnets**, each with its own N and S; the two faces at a break are **opposite** poles.
+- **Ferromagnetic** materials (iron, nickel, cobalt and their alloys) are strongly attracted and can be magnetised. **Ferrites** are metal oxides: magnetic but very high resistance (used in transformer and radio cores).
+- **Soft iron:** magnetised and demagnetised **easily** → electromagnets, relays, transformer cores, keepers. **Steel:** harder to magnetise but **keeps** its magnetism → permanent magnets (a horseshoe magnet is a permanent, artificial magnet).
+
+## ⚡ Making and destroying magnets
+- **Making:** stroking (single or divided touch), a **d.c.** solenoid, hammering a bar lying north–south in the earth's field.
+- **Stroking rule: the end the stroke finishes at gets the pole opposite to the stroking pole.** ⚡ A south pole stroked from P to Q → **Q is N**. Two south poles stroking outwards from the middle → **both ends N**.
+- **Destroying:** heating (red hot), hammering a bar lying east–west, **a.c.** in a solenoid while the bar is pulled out slowly.
+- A freshly demagnetised bar is laid **east–west** so the earth's field cannot magnetise it again.
+- **Storing:** in pairs, **opposite poles side by side**, with soft-iron **keepers** across the ends: the keepers close the loop and stop self-demagnetisation.
+- **Electromagnet:** its polarity is set by the **direction of the current**; its strength rises with **more current, more turns and a soft-iron core**.
+
+## ⚡ Fields
+- A field exists where a **magnetic pole (or a moving charge) feels a force**. Lines run **N → S outside** the magnet and never cross.
+- Two like poles facing each other → the lines push apart and there is a **neutral point** between them (no resultant field). Unlike poles → lines join straight across.
+- **Neutral point of a bar magnet in the earth's field:** N pole pointing north → the neutral points lie **east and west** of the magnet; N pole pointing south → they lie on the **axis**, north and south of it.
+- **Straight wire (right-hand grip):** thumb along the current, fingers curl the field. ⚡ Current flowing **up** a vertical wire → seen from above the field goes anticlockwise → at a point due **north** of the wire it points **west**.
+- **Solenoid:** like a bar magnet; looking at an end, current **clockwise = S**, **anticlockwise = N**.
+- **Flux density B** = flux per unit area (Wb/m² = tesla) = the force per unit current per unit length on a wire at right angles (B = F/IL).
+
+## ⚡ The earth's field
+- **Declination:** angle between geographic north and magnetic north. **Dip (inclination):** angle between the field and the **horizontal**.
+- **Dip is 0° at the magnetic equator and 90° at the magnetic poles.**
+- **True bearing = compass reading + east declination (− west declination).** ⚡ Declination 10° E, compass N40°E → **N50°E**.
+- The magnetic north of the earth behaves like a magnet's **south** pole (it attracts the compass's N pole).
 """
 
 S['Force on a current-carrying conductor'] = """
-## ⚡ Size of the force
-- F = BIL sin θ. ⚡ 0.5 T, 4 A, 0.2 m at 90° → **0.4 N**. Parallel to the field → 0.
-- Moving charge: F = Bqv; circular path radius r = mv/(Bq).
+## ⚡ The size of the force
+- **On a wire: F = BIL sin θ. On a moving charge: F = Bqv sin θ.** Biggest at 90°; **zero when the wire or the charge moves parallel to the field**.
+- ⚡ 0.5 T, 4 A, 0.2 m at 90° → **0.4 N**.
+- ⚡ Alpha particle (q = 2e) at 2 × 10⁵ m/s in 5 T → 2 × 1.6 × 10⁻¹⁹ × 2 × 10⁵ × 5 = **3.2 × 10⁻¹³ N**.
+- ⚡ Proton at 1.0 × 10⁶ m/s in 1.0 T feeling 8.0 × 10⁻¹⁴ N → sin θ = 8 × 10⁻¹⁴ ÷ 1.6 × 10⁻¹³ = 0.5 → **θ = 30°**.
+- **B from the force:** B = F ÷ (qv sin θ). ⚡ 5 µC at 45° and 3 × 10⁴ m/s → B = F ÷ (5 × 10⁻⁶ × 3 × 10⁴ × 0.707).
+- **Fleming's left-hand rule:** First finger = Field, seCond finger = Current, thuMb = Motion (force).
+- The force arises because the conductor's own field **interacts with** the magnet's field.
 
-## ⚡ Direction
-- **Fleming's left-hand rule** (motors): thumb Force, first finger Field, second finger Current.
-- Parallel wires: same direction attract, opposite repel.
-- Motor speed up: more current, more turns, stronger magnet.
+## ⚡ Charges in fields
+- A charge moving **across** a field goes in a **circle**: r = mv/(qB), so **v = qBr/m** (mass spectrometer).
+- The magnetic force is always ⟂ to the velocity, so it **changes the direction but not the speed** (no work done).
+- **Crossed E and B fields (velocity selector):** the ion goes straight when **v = E/B**.
+
+## ⚡ Two parallel wires
+- **Same direction → attract; opposite directions → repel.**
+- The forces on the two wires are **equal and opposite** (Newton's 3rd law) even if the currents differ. ⚡ 3 A and 5 A, 5 × 10⁻⁵ N per metre on X → also **5 × 10⁻⁵ N/m** on Y.
+
+## ⚡ Motors and devices
+- **A motor turns electrical energy into mechanical (kinetic) energy.** Parts: coil (armature), magnets, **split-ring commutator**, carbon brushes. (Slip rings belong to an **a.c. generator**, not a d.c. motor.)
+- More turning effect: more current, more turns, stronger magnet, bigger coil, soft-iron core.
+- Devices using the magnetic effect of a current: electric bell, relay, telephone earpiece, loudspeaker, moving-coil meter, electromagnet, circuit breaker.
+- **Relay:** a small current in one circuit switches on a large or dangerous current in another.
+- An electromagnet's core is **soft iron** (easily magnetised and demagnetised), not steel.
+
+## ⚡ Meters
+- **Moving-coil meter:** works by the force on a current-carrying coil; **d.c. only**, even (linear) scale, very sensitive. **Moving-iron and hot-wire meters** measure both **a.c. and d.c.**
+- **More sensitive moving-coil meter:** more turns, stronger magnet, bigger coil area, weaker hairsprings.
+- **Ammeter: a small shunt in PARALLEL. S = I_g R_g ÷ (I − I_g).**
+- ⚡ 0–10 mA, 30 Ω → 0–10 A: S = 0.01 × 30 ÷ 9.99 ≈ **0.03 Ω** in parallel.
+- ⚡ 10 mA, 5 Ω → 1 A: S = 0.05 ÷ 0.99 ≈ **0.0505 Ω**.
+- ⚡ A 5 Ω meter with a 0.05 Ω shunt reads (5 + 0.05)/0.05 = **101 ×** its old range.
+- **Voltmeter: a large multiplier in SERIES. R = V/I_g − R_g.** ⚡ 10 mA, 5 Ω → 15 V: R = 1500 − 5 = **1495 Ω**.
+- An ammeter has a **very low** resistance; a voltmeter a **very high** one. A voltmeter measures the p.d. between two points.
 """
 
 S['Electromagnetic induction'] = """

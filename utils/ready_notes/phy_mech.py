@@ -510,6 +510,9 @@ N['Simple machines'] = r"""
 - 600 N raised 2 m by 200 N moving 8 m → M.A. **3**, V.R. **4**, η **75%**, 400 J wasted.
 - **Ideal:** η = 100%, M.A. = V.R.
 - Losses: **friction** and **weight of moving parts**.
+- **Formula:** MA = load/effort, VR = effort distance/load distance, efficiency = MA/VR × 100 %.
+- ⚡ 500 N raised 1.5 m for 1000 J of work → **75 %**. ⚡ VR 2 at 90 % → MA 1.8 → 180 N needs **100 N**.
+- **Watch out:** a mass in kg must become a weight in N (× 10) before finding MA.
 
 === Step: Pulleys and inclined planes ===
 ## Pulleys and slopes 🧠 "Count the pulleys; Length over height"
@@ -529,6 +532,18 @@ N['Simple machines'] = r"""
 - Machines and their purpose.
 - M.A., V.R. and efficiency.
 - Velocity ratios of levers, pulleys, inclined plane, wheel and axle, screw jack, gears.
+
+## Quick revision: memory hooks
+- 🧠 **"MA = Load over Effort; VR = Distance over distance; Efficiency = MA over VR."**
+- 🧠 **"Count the ropes"** holding the lower block for a pulley's VR.
+- 🧠 **"Slope VR = 1 over sin θ" (30° gives 2).**
+- 🧠 **"Wheel over axle"** for a wheel and axle; **"2πL over pitch"** for a screw jack.
+- 🧠 **Lever classes "FLE" (1-2-3): Fulcrum, Load, Effort in the middle.**
+- 🧠 **"Friction lowers MA, never VR."**
+
+## Quick revision: relationships
+- **MA = L/E; VR = d_E/d_L; efficiency = MA/VR × 100 %.**
+- **Incline VR = l/h = 1/sin θ; wheel and axle VR = R/r; screw VR = 2πL/p.**
 """
 
 N['Elasticity'] = r"""

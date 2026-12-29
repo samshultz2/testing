@@ -140,6 +140,21 @@ N['Magnets and magnetic fields'] = r"""
 - Making and demagnetising magnets.
 - Magnetic fields of magnets and currents; electromagnets.
 - The earth's field; flux and flux density; applications.
+
+## Quick revision: memory hooks
+- 🧠 **"Repulsion is the real test."**
+- 🧠 **"Iron, Nickel, Cobalt: the ferromagnetic trio."**
+- 🧠 **"Soft iron Swings (easy on, easy off); Steel Stays."**
+- 🧠 **"Finish opposite":** the end a stroke finishes at gets the pole opposite to the stroking pole.
+- 🧠 **"D.c. makes, a.c. breaks."**
+- 🧠 **"Lines leave North, enter South, never cross."**
+- 🧠 **"Clockwise South, anticlockwise North"** for a solenoid end.
+- 🧠 **"Declination is sideways, Dip is downwards."**
+- 🧠 **"Dip zero at the equator, ninety at the poles."**
+
+## Quick revision: relationships
+- **B = Φ/A = F/(IL) (tesla = Wb/m²).**
+- **True bearing = magnetic bearing ± declination (add east, subtract west).**
 """
 
 N['Force on a current-carrying conductor'] = r"""
@@ -235,6 +250,10 @@ N['Force on a current-carrying conductor'] = r"""
 - **Fleming's left-hand rule**: first finger = field, second = current, thumb = force.
 - Reverse the current **or** the field → the force reverses.
 - **Parallel wires:** same direction **attract**, opposite **repel**.
+- **Formula:** F = BIL sin θ; direction by Fleming's left-hand rule.
+- ⚡ 0.5 T, 4 A, 0.2 m at 90° → **0.4 N**; at 30° → **0.2 N**; parallel → **0**.
+- Parallel wires: same direction attract, opposite repel; the forces on them are equal.
+- **Watch out:** change cm to m before using BIL.
 
 === Step: Moving charges ===
 ## Charges in fields 🧠 "Force ⟂ velocity → circle"
@@ -242,6 +261,9 @@ N['Force on a current-carrying conductor'] = r"""
 - Zero force if moving **parallel** to the field.
 - Moves in a **circle**, r = mv/(qB); speed unchanged.
 - Uses: **TV tubes**, mass spectrometers, cyclotrons, the aurora.
+- **Formula:** F = Bqv sin θ; in a circle r = mv/(qB); straight through crossed fields when v = E/B.
+- ⚡ Alpha (2e) at 2 × 10⁵ m/s in 5 T → **3.2 × 10⁻¹³ N**.
+- **Watch out:** an alpha particle carries **2e**; the magnetic force does no work on the charge.
 
 === Step: The d.c. motor and other devices ===
 ## Motor 🧠 "Split ring Swaps the current every half turn"
@@ -249,6 +271,9 @@ N['Force on a current-carrying conductor'] = r"""
 - Faster with **more current, more turns, a stronger magnet, a soft-iron core, a bigger coil**.
 - **Bell:** make-and-break electromagnet; **relay:** small current switches a big one.
 - **Carbon microphone:** sound squeezes carbon granules → varying resistance → varying current.
+- **Key points:** a motor changes electrical energy to mechanical energy; the split-ring commutator reverses the current every half-turn so the coil keeps turning one way.
+- Magnetic-effect devices: bell, relay, loudspeaker, electromagnet, telephone earpiece.
+- **Watch out:** an electric motor does not "produce" electricity; that is a generator.
 
 === Step: Meters, shunts and multipliers ===
 ## Meters 🧠 "Shunt Sideways (parallel) for Amps; Multiplier in line for Volts"
@@ -256,12 +281,29 @@ N['Force on a current-carrying conductor'] = r"""
 - **Moving-iron:** a.c. and d.c., **uneven scale**.
 - **Ammeter:** S = I_g r_g/(I − I_g): 5 Ω, 10 mA → 1 A needs **≈ 0.05 Ω** in parallel.
 - **Voltmeter:** R = V/I_g − r_g: 10 V needs **995 Ω** in series.
+- **Formula:** shunt S = I_g R_g/(I − I_g) in parallel; multiplier R = V/I_g − R_g in series.
+- ⚡ 0–10 mA, 30 Ω → 0–10 A: **≈ 0.03 Ω** shunt. ⚡ 10 mA, 5 Ω → 15 V: **1495 Ω** multiplier.
+- **Watch out:** a moving-coil meter cannot read a.c. without a rectifier.
 
 ## Quick summary
 - Force on a current in a field; Fleming's left-hand rule.
 - Parallel conductors; moving charges.
 - The d.c. motor, electromagnets, bells, relays, carbon microphone.
 - Moving-coil and moving-iron meters; shunts and multipliers.
+
+## Quick revision: memory hooks
+- 🧠 **Left hand for Motors: "FBI"** (thumb = Force, first finger = B field, second finger = I current).
+- 🧠 **"Parallel to the field? No force at all."**
+- 🧠 **"Same way attract, opposite repel"** for parallel currents (the opposite of magnet poles).
+- 🧠 **"Split ring for d.c. motors, slip rings for a.c. generators."**
+- 🧠 **"Shunt Sideways, Multiplier in a line":** ammeter shunt in parallel, voltmeter multiplier in series.
+- 🧠 **"Moving coil: d.c. only; moving iron: both."**
+- 🧠 **"Magnetic force turns, never speeds":** it changes direction, not speed.
+
+## Quick revision: relationships
+- **F = BIL sin θ; F = Bqv sin θ; r = mv/(qB).**
+- **Velocity selector: v = E/B.**
+- **Shunt S = I_g R_g/(I − I_g); multiplier R = V/I_g − R_g.**
 """
 
 N['Electromagnetic induction'] = r"""

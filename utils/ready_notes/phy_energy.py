@@ -97,12 +97,18 @@ N['Work, energy and power'] = r"""
 - Holding a load still or carrying it along level ground: **no work** (on the load).
 - Lifting: **W = mgh**: 50 kg up 4 m → **2000 J**.
 - **Area under the F–s graph = work.**
+- **Formula:** W = Fs cos θ; 1 J = 1 N × 1 m.
+- ⚡ 80 N at 60° over 5 m → **200 J**. ⚡ Gas: 2 × 10⁵ Pa × 10⁻⁵ m³ → **2 J**.
+- **Watch out:** a force at right angles to the motion does **no** work.
 
 === Step: Kinetic and potential energy ===
 ## Two energies 🧠 "Kinetic = Keeps moving, Potential = Position"
 - **KE = ½mv²**: 1000 kg at 20 m/s → **200 kJ**; double v → **4× KE**.
 - **PE = mgh**: 2 kg, 10 m → **200 J**. Elastic PE = ½ke².
 - Forms: heat, chemical, electrical, light, sound, nuclear, solar.
+- **Formula:** KE = ½mv²; PE = mgh.
+- ⚡ 4 kg at 40 m → **1600 J**. ⚡ 300 g dropped 100 m → **300 J** of KE at the bottom.
+- **Watch out:** change grams to kg; doubling the speed makes KE **four** times as big.
 
 === Step: Conservation and changes of energy ===
 ## Conservation 🧠 "Energy changes its clothes, never disappears"
@@ -110,6 +116,10 @@ N['Work, energy and power'] = r"""
 - Falling: **mgh = ½mv² → v = √(2gh)**: 20 m → **20 m/s**.
 - With friction: lost energy → heat: 100 J PE, 64 J KE → **36 J** lost.
 - Motor elec → mech; generator mech → elec; cell chem → elec; bulb elec → light + heat.
+- **Key points:** energy is never created or destroyed, only changed from one form to another (some always ends as heat).
+- ⚡ 0.1 kg thrown up at 10 m/s from a 10 m tower → **15 J** at the ground.
+- Hydroelectric: PE → KE → electrical. Earpiece: electrical → sound.
+- **Watch out:** at the top of a throw the KE is zero only for a **vertical** throw.
 
 === Step: Power ===
 ## Power 🧠 "Power = how Fast you do the work"
@@ -117,12 +127,29 @@ N['Work, energy and power'] = r"""
 - 60 kg up 5 m in 6 s → **500 W**.
 - **P = Fv**: 2000 N at 30 m/s → **60 kW**.
 - Efficiency = useful output ÷ input × 100%.
+- **Formula:** P = W/t = Fv; 1 W = 1 J/s; 1 hp ≈ 746 W.
+- ⚡ Pump: 200 kg through 6 m in 10 s → **1200 W**. ⚡ Train: 500 kJ of KE in 20 s → **25 kW**.
+- **Watch out:** efficiency = output ÷ input; the input is always the bigger number.
 
 ## Quick summary
 - Work and its unit; work at an angle; F–s graphs.
 - Kinetic and potential energy; forms of energy.
 - Conservation of energy and energy conversions.
 - Power; P = Fv; efficiency.
+
+## Quick revision: memory hooks
+- 🧠 **"No move, no work"; "Sideways force, no work."**
+- 🧠 **"Work is the area under F–s."**
+- 🧠 **"Kinetic = Keep moving (½mv²); Potential = Put up high (mgh)."**
+- 🧠 **"Falling swaps PE for KE; the total stays put."**
+- 🧠 **"Power = how Fast you do the work" (P = W/t = Fv).**
+- 🧠 **"Halfway up, half and half":** PE = KE at half the maximum height.
+- 🧠 **"Efficiency is never over 100 %."**
+
+## Quick revision: relationships
+- **W = Fs cos θ; W = PΔV; W = ΔKE.**
+- **KE = ½mv²; PE = mgh; spring: ½Fe = ½ke².**
+- **P = W/t = Fv; efficiency = output/input × 100 %.**
 """
 
 N['Energy and society'] = r"""
