@@ -13,7 +13,7 @@ from __future__ import annotations
 
 import re
 
-VERSION = '16'
+VERSION = '17'
 SETTING = 'english_notes_installed'
 
 # note title -> the English sections whose questions it covers
@@ -181,6 +181,19 @@ for _t, _fp in (
         ('Sentence Interpretation', '99ac60cb863882ea30a05c91ad5809c87f1ba382'),
         ('Synonyms', '59ea9be25778eadf451a8b713811019d4c882f86'),
         ('Antonyms', 'e4fedb088873a746be2165784b33f71366bbecb6'),):
+    OLD_BODIES[_t] = OLD_BODIES.get(_t, ()) + (_fp,)
+# version 16: before numbered questions, lettered options and one-line option reasons
+for _t, _fp in (
+        ('Vowels', '0e26e4407dba1622ecf8724989e7e9c258b47bc0'),
+        ('Consonants', '8fbbdd864ddb773d256fa16460427ff5eec0fc30'),
+        ('Rhymes', '3b22323b5f9e354c0d7207650e28d846cbeb2550'),
+        ('Word Stress', '3a8d66e3bb4ca23f2afdb7f69105d2ece17d917f'),
+        ('Emphatic Stress', 'e4f2f80420df8cbbdd81c999e599f668167b6588'),
+        ('Basic Grammar', '0e175de4f7823d677a778fc846bf29d04c636f1b'),
+        ('Concord', '136a0373b42d63bbe81fa73fa455f92675ad8ba4'),
+        ('Sentence Interpretation', 'eb42007f5d493a11e84f4b7934e527f567c2e5de'),
+        ('Synonyms', '76f15fc747d85e453a2c9c7803e7717f99d269a8'),
+        ('Antonyms', '85bb0cb3d83fb637316904f75100ab48d428db69'),):
     OLD_BODIES[_t] = OLD_BODIES.get(_t, ()) + (_fp,)
 
 

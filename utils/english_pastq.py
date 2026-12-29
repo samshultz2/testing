@@ -6,6 +6,8 @@ options are shuffled when students practise).
 """
 
 # note title -> [(exam and year, question, first step, [(option, right?, reason), ...]), ...]
+import re
+
 _Q = {}
 
 _Q['Word Stress'] = [
@@ -471,43 +473,54 @@ def _caps(q):
 
 
 def _emphatic(items):
-    """Say WHY options are crossed out: they keep the capitalised word."""
-    import re as _re
+    """Short Step 1 (the capital word must not be in the answer) and plain option reasons."""
     out = []
     for exam, q, step, opts in items:
-        caps = _caps(q)
-        w = ' '.join(caps) or 'the word in capitals'
-        lead = ('**%s** is in capitals, so it is the stressed word: the speaker means "%s, not something else". '
-                'The right option replaces %s and keeps everything else. ' % (w, w.lower(), w))
+        w = ' '.join(_caps(q)) or 'the word in capitals'
+        lead = ('In the question, **%s** is in capitals, so the correct option should not contain %s '
+                'or any word that means the same as %s.' % (w, w, w))
+        if 'Rule 3' in step:
+            extra = step.split(': ', 1)[1]
+        elif 'then Rule 2' in step:
+            extra = 'Then pick the one that keeps all the other words.'
+        elif '. ' in step:
+            extra = step.split('. ', 1)[1]
+        else:
+            extra = ''
         new = []
         for text, ok, why in opts:
-            if not ok and 'means the same as' in why:
-                why = why.replace(': crossed out', '').rstrip('.') + ', so it keeps the meaning of the capitalised word: wrong'
-            elif not ok and 'still has' in why:
-                why = why.rstrip('.') + ', the capitalised word, so it has not changed the stressed word: wrong'
+            why = why.replace(': crossed out', '')
+            if why.startswith('still has'):
+                why = 'This option ' + why
+            elif why.startswith('the only'):
+                why = 'This is ' + why
+            else:
+                why = 'In this option, ' + why
             new.append((text, ok, why))
-        out.append((exam, q, lead + step, new))
+        out.append((exam, q, (lead + ' ' + extra).strip(), new))
     return out
 
 
 def _md(items):
     out = ['## Past questions, step by step']
-    for exam, q, step, opts in items:
-        out.append('- %s: %s' % (exam, q))
-        out.append('  - **Options:**')
-        for text, ok, why in opts:
-            out.append('    - %s' % text)
-        out.append('  - **Solution**')
+    for n, (exam, q, step, opts) in enumerate(items, 1):
+        letters = 'ABCDE'[:len(opts)]
+        out.append('%d. %s: %s' % (n, exam, q))
+        for L, (text, ok, why) in zip(letters, opts):
+            out.append('   - **%s.** %s' % (L, text))
+        out.append('   - **Solution**')
         if isinstance(step, (list, tuple)):         # several worked steps (bank explanation)
-            for n, st in enumerate(step, 1):
-                out.append('  - **Step %d:** %s' % (n, st))
+            for k, st in enumerate(step, 1):
+                out.append('   - **Step %d:** %s' % (k, st))
         else:
-            out.append('  - **Step 1:** %s' % step)
-            out.append('  - **Step 2, check each option:**')
-            for text, ok, why in opts:
-                out.append('    - %s **%s** %s.' % ('✓' if ok else '✗', text, '→ ' + why.rstrip('.')))
-        ans = next(t for t, ok, _ in opts if ok)
-        out.append('  - **Answer:** **%s**%s' % (ans, '' if ans[-1:] in '?.!' else '.'))
+            out.append('   - **Step 1:** %s' % step)
+            out.append('   - **Step 2:** check each option.')
+            for L, (text, ok, why) in zip(letters, opts):
+                why = why.strip().rstrip('.')
+                why = why[:1].upper() + why[1:]
+                out.append('      - **%s.** %s, so %s is %s.' % (L, why, L, 'correct' if ok else 'wrong'))
+        L, ans = next((L, t) for L, (t, ok, _) in zip(letters, opts) if ok)
+        out.append('   - **Answer:** **%s.** %s' % (L, ans))
     return '\n'.join(out) + '\n'
 
 
@@ -1011,7 +1024,7 @@ def _sound_items(rows, title):
                         why = 'has %s: the same sound' % _snd(c)
                     else:
                         why = 'has %s, not %s' % (_snd(c), _snd(t).split(' (as in')[0])
-            items.append((o, ok, why))
+            items.append((o, ok, '**%s** %s' % (re.sub(r'\[/?u\]', '', o), why)))
         out.append((exam, q, step + tip, items))
     return out
 

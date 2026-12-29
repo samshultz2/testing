@@ -1179,7 +1179,7 @@ def test_english_notes_have_strong_weak_syllables_past_questions_and_shortcuts()
     from utils.ready_notes import shortcuts_for
     ws = en.NOTES['Word Stress']
     for bit in ('## Strong and weak syllables', '## Stress patterns as boxes', '## Strong and weak forms of small words',
-                '/bəˈnɑːnə/', 'the only verb: ex-TRUDE, oO', '### Strong and weak beats'):
+                '/bəˈnɑːnə/', 'The only verb: ex-TRUDE, oO', '### Strong and weak beats'):
         assert bit in ws, bit
     assert ws.index('## Strong and weak syllables') < ws.index('## Rule 1')
     eng = Subject(name='English Language')
@@ -1188,7 +1188,7 @@ def test_english_notes_have_strong_weak_syllables_past_questions_and_shortcuts()
         if '## Try these' in body:
             assert body.index('## Past questions, step by step') < body.index('## Try these'), t
         pq = body.split('## Past questions, step by step')[1].split('\n## ')[0]
-        assert re.search(r'^- (JAMB|WAEC) \d{4}', pq, re.M) and '**Answer:**' in pq and '**Step 1:**' in pq, t
+        assert re.search(r'^\d+\. (JAMB|WAEC) \d{4}', pq, re.M) and '**Answer:** **' in pq and '**Step 1:**' in pq, t
         sc = shortcuts_for(eng, t)
         assert sc.startswith('## ⚡') and '## ⚡ Real past questions in seconds' in sc, t
         assert en.fingerprint(body) not in en.OLD_BODIES.get(t, ()), t     # the new text is not mistaken for an old one
@@ -1201,11 +1201,10 @@ def test_english_notes_have_strong_weak_syllables_past_questions_and_shortcuts()
     # every past question shows its options, each marked right or wrong with a reason (never a letter)
     for t in en.NOTES:
         pq = en.NOTES[t].split('## Past questions, step by step', 1)[1]
-        assert '**Solution**' in pq and '✓ **' in pq and '✗ **' in pq, t
-        assert not re.search(r'\(([A-D])\)|option [A-D]\b', pq.split('## Try these')[0]), t
-    assert ws.count('\n- JAMB ') + ws.count('\n- WAEC ') >= 80 and 'Boxes, Job, Ending, Prefix' in ws
+        assert '**Solution**' in pq and '   - **A.** ' in pq and ', so A is wrong.' in pq or ', so A is correct.' in pq, t
+    assert len(re.findall(r'^\d+\. (?:JAMB|WAEC) ', ws, re.M)) >= 80 and 'Boxes, Job, Ending, Prefix' in ws
     assert ws.index('## The quick method') < ws.index('## Strong and weak syllables') < ws.index('## Rule 1')
-    count = lambda t: en.NOTES[t].count('\n- JAMB ') + en.NOTES[t].count('\n- WAEC ')
+    count = lambda t: len(re.findall(r'^\d+\. (?:JAMB|WAEC) ', en.NOTES[t], re.M))
     assert count('Vowels') >= 200 and count('Consonants') >= 200 and count('Rhymes') >= 80
     assert all(count(t) >= 25 for t in ('Basic Grammar', 'Concord', 'Synonyms', 'Antonyms', 'Sentence Interpretation'))
     assert 'Watch out: in upholstery the p and h are separate sounds' in en.NOTES['Consonants']
@@ -1213,9 +1212,9 @@ def test_english_notes_have_strong_weak_syllables_past_questions_and_shortcuts()
     assert '<u>o</u>' in _tn.render('- the underlined letters in **l[u]o[/u]ck**')
     emph = en.NOTES['Emphatic Stress']
     first = emph[emph.index('## Past questions'):]
-    assert first.index('**Options:**') < first.index('**Solution**') < first.index('**Step 1:**') < first.index('✓ **')
-    assert 'is in capitals, so it is the stressed word' in emph and 'it keeps the meaning of the capitalised word' in emph
-    assert emph.count('\n- JAMB ') + emph.count('\n- WAEC ') >= 18 and 'Find, Flip, Fix' not in emph
+    assert first.index('   - **A.** ') < first.index('**Solution**') < first.index('**Step 1:**') < first.index('so B is correct.')
+    assert 'so the correct option should not contain ENTIRELY or any word that means the same as ENTIRELY' in emph and 'In this option, "completely" means the same as ENTIRELY, so A is wrong.' in emph
+    assert len(re.findall(r'^\d+\. (?:JAMB|WAEC) ', emph, re.M)) >= 18 and 'Find, Flip, Fix' not in emph
     # every rule explained (what it means, then examples), and the words used to trick candidates
     for bit in ('**Step 1: find the second-last syllable**', 'It is **HEAVY** when', 'It is **LIGHT** when',
                 '### E3: -AGE never takes the stress', '**GAR**-age', 'EEN is keen to be stressed',
