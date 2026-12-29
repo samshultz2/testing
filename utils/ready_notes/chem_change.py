@@ -306,7 +306,7 @@ N['Electrolysis'] = r"""
 - 🧠 **"One faraday, one mole of electrons."**
 - 🧠 **"Copper anode dissolves to purify."**
 - 🧠 **"Rust needs Rain and Air."**
-- 🧠 **Series: "Please Stop Calling Me A Zebra, I Like Her Calling Me Smart Goat" — K, Na, Ca, Mg, Al, Zn, Fe, Pb, H, Cu, Hg, Ag, Au.**
+- 🧠 **Series:** "**P**lease **S**top **C**alling **M**e **A** **Z**ebra, **I** **L**ike **H**er **C**alling **M**e **S**mart **G**oat": each word starts like the element's **name**: Potassium (K), Sodium (Na), Calcium (Ca), Magnesium (Mg), Aluminium (Al), Zinc (Zn), Iron (Fe), Lead (Pb), Hydrogen (H), Copper (Cu), Mercury (Hg), Silver (Ag), Gold (Au).
 
 ## Quick revision: relationships
 - **\(Q = It\); moles of element = Q ÷ (nF); F = 96 500 C mol⁻¹.**

@@ -228,7 +228,7 @@ N['Periodicity'] = r"""
 - 🧠 **"Fluorine is the Fiercest"** (most electronegative, most reactive halogen).
 - 🧠 **"Positive ions Pinch, Negative ions swell."**
 - 🧠 **"Bottom-left is most metallic; top-right is most non-metallic."**
-- 🧠 **Metalloids: "Big Sister Gets Alarm At Ten" — B, Si, Ge, As, Sb, Te.**
+- 🧠 **Metalloids:** "**B**ig **Si**ster **Ge**ts **As**hes and **S**o**b**s **Te**rribly" → B, Si, Ge, As, Sb, Te (Sb is antimony, from its Latin name *stibium*).
 """
 
 N['Chemical bonding'] = r"""
