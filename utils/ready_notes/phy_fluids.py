@@ -266,6 +266,10 @@ N['Liquids at rest'] = r"""
 - **R.D. = ρ(substance) ÷ ρ(water)**, no unit; mercury 13.6.
 - **Density bottle:** R.D. = (m₂ − m₁) ÷ (m₃ − m₁): 40 ÷ 50 → **0.8**.
 - Irregular solids: **displacement** or eureka can.
+- **Key points:** density = mass ÷ volume (kg/m³; 1 g/cm³ = 1000 kg/m³). RD = density ÷ density of water, with no unit.
+- ⚡ 45 N in air, 15 N in water → RD = **1.5**. ⚡ Density bottle: kerosene 9.6 g, water 12 g → **0.8**.
+- ⚡ Mixing 2 m³ at 1000 and 3 m³ at 8000 kg/m³ → **5200 kg/m³**.
+- **Watch out:** heating or frying changes the volume, not the mass.
 
 === Step: Archimedes' principle ===
 ## Upthrust 🧠 "Lost weight = Weight of fluid displaced"
@@ -273,6 +277,10 @@ N['Liquids at rest'] = r"""
 - 2.5 N in air, 1.5 N in water → upthrust **1 N**, volume **100 cm³**, **R.D. 2.5**.
 - **R.D. of a liquid = loss in liquid ÷ loss in water**: 0.8 ÷ 1.0 → **0.8**.
 - Upthrust depends on the **volume immersed and the fluid's density**.
+- **Key points:** a body in a fluid feels an upthrust equal to the weight of the fluid it displaces.
+- ⚡ 50 cm³ fully in water → upthrust **0.5 N**. ⚡ 96 N in air, 32 N in water → volume **6.4 × 10⁻³ m³**.
+- ⚡ RD 5, 60 N in air → **48 N** in water.
+- **Watch out:** with half the body immersed, only half the volume pushes water aside.
 
 === Step: Floating ===
 ## Flotation 🧠 "A floater displaces its own weight"
@@ -280,6 +288,10 @@ N['Liquids at rest'] = r"""
 - Floats if **ρ(body) < ρ(fluid)**; sinks if denser.
 - **Fraction under = ρ(body) ÷ ρ(liquid)**: ice → **0.92**; wood 600 → **0.6**.
 - Floats **higher** in denser liquids (salt water).
+- **Key points:** a floating body's weight = the upthrust = the weight of fluid displaced. Fraction under = ρ_body/ρ_liquid.
+- ⚡ 0.5 under in water, 0.4 under in oil → oil **1250 kg/m³**.
+- ⚡ 2 kg body of 500 cm³ just floats when fully under → liquid **4000 kg/m³**.
+- **Watch out:** the upthrust on a floating body is the same in every liquid it floats in (it always equals the weight); only the depth changes.
 
 === Step: Ships, submarines and hydrometers ===
 ## Applications 🧠 "Hollow ships, Ballast subs, Bulb hydrometers"
@@ -287,10 +299,27 @@ N['Liquids at rest'] = r"""
 - **Submarines:** **flood the tanks to sink, blow them out to rise**.
 - **Hydrometer:** weighted bulb, narrow stem; floats **higher in denser liquids**; tests milk, battery acid, alcohol.
 - Balloons (helium/hot air), life jackets, fish swim bladders.
+- **Key points:** a ship floats because its hollow shape displaces a lot of water; it rides lower in fresh water. A submarine changes its weight with ballast tanks. A hydrometer floats deeper in less dense liquids, so its scale reads **smaller values higher up**.
+- ⚡ 20 g hydrometer, 0.54 cm² stem, 25 cm under → ρ ≈ **1.48 g/cm³**.
+- **Watch out:** the hydrometer's bulb of lead keeps it upright; a narrow stem makes it more sensitive.
 
 ## Quick summary
 - Density and relative density.
 - Upthrust and Archimedes' principle.
 - The law of flotation.
 - Ships, submarines, hydrometers and balloons.
+
+## Quick revision: memory hooks
+- 🧠 **"Mass over Volume; water is one (g/cm³)."**
+- 🧠 **"RD = Air ÷ Loss"** (weight in air ÷ loss of weight in water); no unit.
+- 🧠 **"Lost weight = Weight of the liquid pushed aside"** (Archimedes).
+- 🧠 **"A floater displaces its own weight."**
+- 🧠 **"Fraction under = body's density ÷ liquid's density."**
+- 🧠 **"Thin liquid, sink deeper":** a ship rides lower in fresh water than in sea water.
+- 🧠 **"Total over total"** for the density of a mixture.
+
+## Quick revision: relationships
+- **ρ = m/V; RD = ρ/ρ_water = W_air/(W_air − W_water).**
+- **Upthrust U = Vρg; apparent weight = W − U.**
+- **Floating: weight = upthrust; V_sub/V = ρ_body/ρ_liquid.**
 """

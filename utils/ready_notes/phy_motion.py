@@ -88,6 +88,9 @@ N["Newton's laws of motion"] = r"""
 - **Inertia** = resistance to change; **mass measures it**.
 - Bus stops → you jerk **forward**; bus starts → you jerk **back**; hence **seat belts**.
 - Card flicked from under a coin → the coin drops into the glass.
+- **Key points:** with no net force a body stays at rest or keeps moving in a straight line at a steady speed. Inertia = the tendency to resist change; **mass** is its measure.
+- Examples: passengers jerk forward when a bus stops suddenly; a coin on a card drops into a glass when the card is flicked; seat belts.
+- **Watch out:** constant velocity means the net force is **zero**, not that no forces act.
 
 === Step: Second law, F = ma ===
 ## F = ma 🧠 "Force = Mass × Acceleration = change of momentum ÷ time"
@@ -95,6 +98,11 @@ N["Newton's laws of motion"] = r"""
 - 20 N on 4 kg → **5 m/s²**; car 1000 kg, 10 → 30 m/s in 5 s → **4000 N**.
 - Use the **net** force: (15 − 5) ÷ 2 = 5 m/s².
 - **Lift:** up-accel **m(g + a)**, down-accel **m(g − a)**, free fall **0**.
+- **Formula:** F = ma = (mv − mu)/t. 1 N gives 1 kg an acceleration of 1 m/s².
+- ⚡ 16 N on 4 kg from rest → 4 m/s² → **20 m/s** after 5 s.
+- ⚡ Smooth 30° slope → a = g sin 30° = **5 m/s²**.
+- ⚡ Lift: 1000 kg going down at 1 m/s² → cable tension = 1000 × 9 = **9000 N**.
+- **Watch out:** in lift questions decide first whether the lift accelerates up (g + a) or down (g − a).
 
 === Step: Impulse ===
 ## Impulse 🧠 "Bend the knees: more time, less force"
@@ -102,6 +110,11 @@ N["Newton's laws of motion"] = r"""
 - 0.5 kg at 20 m/s stopped in 0.1 s: impulse **10 N s**, force **100 N**.
 - **Rebound:** 0.2 kg, 10 m/s in, 8 m/s out → Δp = 0.2 × 18 = **3.6 N s**.
 - Airbags, crumple zones, sand pits, catching by drawing back: longer time → smaller force.
+- **Formula:** impulse = Ft = mv − mu (units N s = kg m/s).
+- ⚡ 0.8 kg ball at 5 m/s bounces back at 5 m/s → **8 N s**.
+- ⚡ Momentum 12 → 16 kg m/s in 0.2 s → F = **20 N**.
+- ⚡ Rocket: 10 kg/s of gas at 5000 m/s → thrust **5 × 10⁴ N**.
+- **Watch out:** the area under a force–time graph is the impulse.
 
 === Step: Third law and conservation of momentum ===
 ## Action–reaction 🧠 "Gun kicks back, rocket shoots forward"
@@ -109,12 +122,33 @@ N["Newton's laws of motion"] = r"""
 - **m₁u₁ + m₂u₂ = m₁v₁ + m₂v₂** when no external force acts.
 - Stick together: 2 × 6 = 3v → **v = 4 m/s**. Gun recoil: 0.02 × 400 = 4V → **2 m/s backward**.
 - **Elastic:** momentum + KE conserved. **Inelastic:** only momentum.
+- **Key points:** action and reaction are equal, opposite, and act on different bodies. Total momentum is conserved when no outside force acts.
+- ⚡ 0.05 kg bullet at 200 m/s into a 0.95 kg block → **10 m/s** together.
+- ⚡ 12 kg at 4.2 m/s + 18 kg at rest → **1.68 m/s** together.
+- ⚡ 800 kg at 80 km/h + 1200 kg at 40 km/h, same way, stuck → **56 km/h**.
+- **Watch out:** in an inelastic collision the KE falls, but momentum is still conserved.
 
 ## Quick summary
 - Newton's three laws and inertia.
 - F = ma, momentum, lift problems.
 - Impulse and the F–t graph.
 - Conservation of momentum and collisions.
+
+## Quick revision: memory hooks
+- 🧠 **"Lazy objects" (1st law):** things keep doing what they're doing unless pushed; the heavier, the lazier (more inertia).
+- 🧠 **"F = ma, but net F only."**
+- 🧠 **"Lift going up feels heavy, lift going down feels light, falling lift feels nothing."** R = m(g ± a).
+- 🧠 **"Bounce back, add the speeds"** for impulse on rebound.
+- 🧠 **"Long time, small force":** bend your knees, crumple zones, padded gloves.
+- 🧠 **"Gun kicks back"** (3rd law): action and reaction act on **different** bodies, so they never cancel.
+- 🧠 **"Momentum is always saved; KE is saved only if it's elastic."**
+- 🧠 **"Stuck together? Add the masses, share the momentum."**
+
+## Quick revision: relationships
+- **F = ma = (mv − mu)/t; impulse = Ft = Δp.**
+- **R = m(g + a) up, m(g − a) down; a = g sin θ on a smooth slope.**
+- **m₁u₁ + m₂u₂ = m₁v₁ + m₂v₂; stuck: v = (m₁u₁ + m₂u₂)/(m₁ + m₂).**
+- **Thrust = (Δm/Δt) × v.**
 """
 
 N['Types and causes of motion'] = r"""

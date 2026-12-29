@@ -661,6 +661,10 @@ N['Simple a.c. circuits'] = r"""
 - **V_rms = V₀/√2 ≈ 0.707V₀**: peak 100 V → **70.7 V**.
 - r.m.s. = the d.c. that gives the **same heating**; meters read r.m.s.
 - **P = I_rms²R**: 240 V on 48 Ω → 5 A, **1200 W**.
+- **Key points:** r.m.s. = peak ÷ √2 = the d.c. that gives the same heating; T = 1/f.
+- ⚡ 240 V mains → peak **339 V**. ⚡ I = 10 sin ωt → **7.07 A** d.c. equivalent.
+- ⚡ Peak 5 A in 10 Ω → **125 W** (use r.m.s.).
+- **Watch out:** "d.c. equivalent" means the r.m.s. value, not the peak.
 
 === Step: R, C and L with a.c. ===
 ## Reactance 🧠 "CIVIL: Capacitor, I before V; V before I, L"
@@ -668,6 +672,9 @@ N['Simple a.c. circuits'] = r"""
 - **Capacitor: X_C = 1/(2πfC)** (10 μF at 50 Hz → **318 Ω**); blocks d.c.; **I leads V by 90°**.
 - **Inductor: X_L = 2πfL** (0.2 H at 50 Hz → **62.8 Ω**); **I lags V by 90°**.
 - Pure L or C: **no power used**.
+- **Formula:** X_L = 2πfL, X_C = 1/(2πfC). In a capacitor the current leads by 90°; in an inductor it lags by 90°.
+- ⚡ 2 H at 50/π Hz → **200 Ω**. ⚡ 25 µF at 200/π Hz → **100 Ω**.
+- **Watch out:** change mH to H and µF to F before using the formulas.
 
 === Step: Impedance and power factor ===
 ## R–L–C 🧠 "Pythagoras for volts and ohms"
@@ -675,16 +682,39 @@ N['Simple a.c. circuits'] = r"""
 - **tan φ = (X_L − X_C)/R** → 53°; **cos φ = R/Z = 0.6**.
 - **True power = VI cos φ = I²R** → **120 W**.
 - V_L and V_C can each **exceed** the supply voltage.
+- **Formula:** Z = √(R² + (X_L − X_C)²); P = V I cos φ.
+- ⚡ 12 Ω with 16 Ω reactance on 100 V → Z = 20 Ω → **5 A**.
+- ⚡ 240 V, 5 A, power factor 0.8 → **960 W**.
+- **Watch out:** subtract V_C from V_L before squaring; never add all three voltages.
 
 === Step: Resonance ===
 ## Resonance 🧠 "X_L = X_C: Z smallest, I biggest"
 - At resonance **X_L = X_C**, **Z = R**, current **maximum**, **in phase** (power factor 1).
 - **f₀ = 1/(2π√(LC))**: 0.1 H and 10 μF → **≈ 159 Hz**.
 - **Radio tuning:** adjust a variable capacitor until f₀ = the station's frequency.
+- **Key points:** X_L = X_C, Z = R (minimum), current maximum, phase angle 0. f₀ = 1/(2π√(LC)).
+- ⚡ L and C both halved → f₀ doubles (1000 kHz → **2000 kHz**).
+- ⚡ V_R = 30 V at resonance → the supply is **30 V**.
+- **Watch out:** at resonance V_L and V_C can each be bigger than the supply voltage.
 
 ## Quick summary
 - A.c. current and voltage; peak and r.m.s. values.
 - A.c. through R, C and L; reactance.
 - R–L–C circuits: impedance, phase angle, power factor.
 - Resonance and tuning.
+
+## Quick revision: memory hooks
+- 🧠 **"Root two":** peak = √2 × r.m.s.; r.m.s. = peak ÷ √2.
+- 🧠 **"CIVIL":** in a **C**apacitor, **I** leads **V**; **V** leads **I** in an inductor (**L**).
+- 🧠 **"Coils hate fast, Capacitors hate slow":** X_L rises with f, X_C falls with f.
+- 🧠 **"Pythagoras for impedance":** R on one side, (X_L − X_C) on the other.
+- 🧠 **"Only R burns power."**
+- 🧠 **"At resonance, L and C cancel, R rules":** Z = R, current biggest, angle 0.
+- 🧠 **"Over π? Cancel it":** f = 50/π makes 2πf = 100.
+
+## Quick revision: relationships
+- **I_rms = I₀/√2; T = 1/f.**
+- **X_L = 2πfL; X_C = 1/(2πfC).**
+- **Z = √(R² + (X_L − X_C)²); P = VI cos φ, cos φ = R/Z.**
+- **f₀ = 1/(2π√(LC)).**
 """

@@ -80,21 +80,51 @@ S['Position, distance and displacement'] = """
 """
 
 S["Newton's laws of motion"] = """
-## ⚡ Net force
-- F = ma always uses the **net** force: applied − friction. ⚡ 50 N pull, 20 N friction, 10 kg → a = **3 m/s²**.
-- **Connected bodies** (blocks pulled together): a = F ÷ (total mass); tension on the back block = its mass × a.
-- **Atwood machine** (m₁ > m₂ over a pulley): a = (m₁ − m₂)g ÷ (m₁ + m₂); T = 2m₁m₂g ÷ (m₁ + m₂).
+## ⚡ F = ma with the net force
+- **Net force = the forces in the direction of motion − those against it** (friction, opposite pulls). ⚡ 100 N and 60 N in opposite directions on 10 kg → a = 40 ÷ 10 = **4 m/s²**.
+- **Forces at right angles:** add them with Pythagoras first. ⚡ 12 N and 5 N on 5 kg → 13 N → **2.6 m/s²**.
+- **Blocks pushed or pulled together:** a = F ÷ (total mass). ⚡ P 27.3 kg and Q 6.2 kg pushed by F → a = F ÷ 33.5.
+- **Ratios:** F ∝ ma. ⚡ Masses 3 : 1, accelerations 2 : 9 → forces 6 : 9 = **2 : 3**. ⚡ Mass doubled, force halved → **a/4**.
+- **F = ma then v = u + at.** ⚡ 16 N on 4 kg from rest → a = 4 → after 5 s, **20 m/s**.
+- **Retarding force = m × deceleration = m(u − v)/t.** ⚡ 25 kg, 20 m/s² → **500 N**. ⚡ 8 kg from 30 m/s to rest in 2.5 s → **96 N**.
 
-## ⚡ Lifts (scale reading)
-- Up accelerating or down decelerating: R = m(g + a). Down accelerating or up decelerating: R = m(g − a). Constant speed: R = mg. Free fall: 0.
-- ⚡ 60 kg, lift accelerating up at 2 m/s² → **720 N**.
+## ⚡ Smooth slope
+- **a = g sin θ** down a smooth incline (the mass doesn't matter). ⚡ 30° → **5 m/s²**; 60° → 10 × 0.866 ≈ **8.66 m/s²**.
+- With friction: a = (mg sin θ − friction) ÷ m.
 
-## ⚡ Momentum
-- **Stick together:** v = (m₁u₁ + m₂u₂) ÷ (m₁ + m₂). ⚡ 2 kg at 6 m/s hits a still 4 kg and sticks → **2 m/s**.
-- **Recoil:** m₁v₁ = m₂v₂. ⚡ 0.02 kg bullet at 400 m/s from a 4 kg gun → gun **2 m/s**.
-- **Impulse** = Ft = m(v − u) = area under F–t graph. Ball bouncing back with the same speed: change = **2mv**.
-- **Elastic, equal masses, one still:** they swap velocities.
-- **Force from momentum rate:** F = (mass per second) × velocity (water jets, rockets).
+## ⚡ Lifts, ropes and scales: R = m(g ± a)
+- **Accelerating up (or slowing while going down): R = m(g + a)** → you feel heavier.
+- **Accelerating down (or slowing while going up): R = m(g − a)** → you feel lighter. Scale reads less than your weight → the lift **accelerates downwards**.
+- **Free fall (a = g): R = 0** → weightless (a man in a falling lift feels no weight).
+- ⚡ 1000 kg lift going down at 1.0 m/s² → T = 1000 × (10 − 1) = **9000 N**.
+- ⚡ Force to lift 60 kg at 10 m/s² upwards → 60 × (10 + 10) = **1200 N**.
+- ⚡ 2 kg speeding up from 10 to 40 m/s in 4 s while rising → a = 7.5 → force = 2 × 17.5 = **35 N**.
+- **Apparent loss of weight = ma.** ⚡ 70 kg, going down at 1.5 m/s² → **105 N**.
+
+## ⚡ Momentum and impulse
+- **p = mv (kg m/s = N s).** ⚡ 5.0 kg at 10 m/s → **50 kg m/s**.
+- **Impulse = Ft = change in momentum = m(v − u).** ⚡ 5 N for 5 s from rest → **25 kg m/s**.
+- **Force = change in momentum ÷ time.** ⚡ 16 → 21 kg m/s in 0.5 s → **10 N**. ⚡ 12 → 16 kg m/s in 0.2 s → **20 N**.
+- **Rebound: the velocity changes sign, so add the speeds.** ⚡ 0.8 kg hits a wall at 5 m/s and comes back at 5 m/s → impulse = 0.8 × (5 + 5) = **8 N s**.
+- ⚡ Starts at 4 m/s, a = 5 m/s² for 2 s → v = 14 m/s, Δv = 10; impulse 60 → m = **6 kg**.
+- **Rocket thrust = (mass of gas per second) × (gas speed).** ⚡ 10 kg/s at 5 × 10³ m/s → **5 × 10⁴ N**.
+- **Same force for the same time → the same change of momentum**; the lighter body gets the bigger speed.
+- Bending your knees on landing, crumple zones, padded gloves: a **longer time** → a smaller force for the same Δp.
+
+## ⚡ Collisions: total momentum before = total momentum after
+- **Stick together:** v = (m₁u₁ + m₂u₂) ÷ (m₁ + m₂).
+- ⚡ 0.05 kg bullet at 200 m/s into a 0.95 kg block → v = 10 ÷ 1.0 = **10 m/s**.
+- ⚡ 0.1 kg arrow at 15 m/s into a 0.4 kg block → 1.5 ÷ 0.5 = **3 m/s**.
+- ⚡ 12 kg at 4.2 m/s hits 18 kg at rest, they join → 50.4 ÷ 30 = **1.68 m/s**.
+- ⚡ 800 kg at 80 km/h and 1200 kg at 40 km/h, same direction, stick → (64 000 + 48 000) ÷ 2000 = **56 km/h**.
+- **Explosions and recoil** (start at rest, total momentum 0): m₁v₁ = m₂v₂ in opposite directions. ⚡ 40 kg boy jumps off at 1.5 m/s → the board gets 60 kg m/s backwards.
+- **Elastic:** momentum and KE both conserved. **Inelastic:** momentum conserved, **KE decreases** (to heat, sound). Bodies that stick together = perfectly inelastic.
+
+## ⚡ The three laws in one line each
+- **1st:** no net force → rest or steady straight-line motion (inertia; **mass measures inertia**). Constant momentum → **net force = 0**.
+- **2nd:** net force = rate of change of momentum (F = ma). Impulse comes from this law.
+- **3rd:** every action has an equal and opposite reaction **on the other body**. Rockets, jet engines, gun recoil and walking all use the 3rd law.
+- **Towing:** the force the car exerts on the bus equals the force the bus exerts on the car (3rd law), even while they speed up.
 """
 
 S['Types and causes of motion'] = """
@@ -345,14 +375,40 @@ S['Pressure in liquids'] = """
 """
 
 S['Liquids at rest'] = """
-## ⚡ Upthrust and relative density
-- Upthrust = loss of weight = weight of liquid displaced.
-- **Relative density** = weight in air ÷ loss of weight in water. ⚡ 12 N in air, 8 N in water → **3**.
-- **R.D. of a liquid** = loss in liquid ÷ loss in water.
+## ⚡ Density: ρ = m/V
+- **1 g/cm³ = 1000 kg/m³.** ⚡ 540 g in 200 cm³ → **2.7 g/cm³**. Sphere: ρ = m ÷ (πd³/6) = **6m/(πd³)**.
+- **Mass stays the same when the volume changes.** ⚡ 400 cm³ of oil at 0.9 g/cm³ (360 g) becomes 0.6 g/cm³ → V = **600 cm³**. ⚡ 90 g of ice (0.9 g/cm³) = 100 cm³ melts to 90 cm³ of water → volume falls by **10 cm³**.
+- **Mixture density = total mass ÷ total volume** (never average the densities). ⚡ 2 m³ at 1000 + 3 m³ at 8000 → 26 000 ÷ 5 = **5200 kg/m³**.
+- **Length of a rod:** L = m ÷ (ρA). ⚡ 1.76 kg at 7000 kg/m³, A = 0.001257 m² → **0.2 m**.
+- ⚡ 60 L tank (10 kg) full of fuel of RD 0.72 → 10 + 60 × 0.72 = **53.2 kg**.
+
+## ⚡ Relative density (no unit)
+- **RD = density of substance ÷ density of water = weight in air ÷ loss of weight in water.**
+- ⚡ 45 N in air, 15 N in water → 45 ÷ 30 = **1.5**.
+- **Liquid's RD = loss in the liquid ÷ loss in water.** ⚡ 10 N, 6 N in water, 7 N in X → 3 ÷ 4 = **0.75**. ⚡ 60.0, 44.9 (water), 48.2 (X) → 11.8 ÷ 15.1 ≈ **0.78**.
+- **Density bottle:** RD = (mass of liquid) ÷ (mass of the same volume of water). ⚡ Empty 15.2 g, kerosene 24.8 g, water 27.2 g → 9.6 ÷ 12 = **0.8**. ⚡ Empty 2 N, water 5 N, oil 4 N → 2 ÷ 3 ≈ **0.67**.
+- **Hare's apparatus:** RD = height of water ÷ height of liquid. ⚡ 26.5 cm and 20.4 cm → **1.30**.
+- RD is measured with a **hydrometer** (liquids) or a density bottle.
+- ⚡ Solid 4.8 g in air, 2.8 g in water, 3.2 g in kerosene → solid RD 4.8/2 = 2.4, kerosene 1.6/2 = 0.8 → ratio **3 : 1**.
+
+## ⚡ Upthrust (Archimedes)
+- **Upthrust = weight of fluid displaced = V × ρ × g = loss of weight.**
+- ⚡ 50 cm³ in water → 50 × 10⁻⁶ × 1000 × 10 = **0.5 N**. ⚡ A 0.1 m cube in water → 10⁻³ × 1000 × 10 = **10 N**. ⚡ 4.2 × 10⁻⁴ m³ in 1028 kg/m³ → **≈ 4.3 N**.
+- ⚡ Displaces 0.3 kg of water → upthrust **3 N**.
+- **Volume from loss of weight:** V = loss ÷ (ρg). ⚡ 96 N in air, 32 N in water → V = 64 ÷ 10 000 = **6.4 × 10⁻³ m³**.
+- **Weight in water = weight − upthrust.** ⚡ RD 5, 60 N in air → upthrust 60/5 = 12 → **48 N**.
+- **Part immersed:** use only the immersed volume. ⚡ 400 cm³ at 2.5 g/cm³, half in water → 10 N − 2 N = **8 N** on the balance. ⚡ 20 cm³ at 2.5, half in → 0.5 N − 0.1 N = **0.4 N**.
+- **Apparent weight = mg − Vρg.** ⚡ 1 m³, 2 kg, in a liquid of 1 kg/m³ → 20 − 10 = **10 N**.
 
 ## ⚡ Floating
-- Floats when upthrust = weight. **Fraction submerged** = body density ÷ liquid density. ⚡ Wood 600 kg/m³ in water → **60%** under.
-- **Load to sink a block to the brim** = (liquid density − body density) × V × g.
+- **A floating body displaces its own weight of fluid.** Forces on it: **weight down, upthrust up**, and they are equal.
+- **Fraction submerged = ρ_body ÷ ρ_liquid.** ⚡ 700 g cube of side 10 cm → ρ = 0.7 → floats **70 % submerged**.
+- **Same body in two liquids: ρ₁ × fraction₁ = ρ₂ × fraction₂.** ⚡ 0.5 submerged in water, 0.4 in oil → ρ_oil = 1000 × 0.5/0.4 = **1250 kg/m³**.
+- Floats in P (RD 2.0) and Q (RD 1.5): it sinks **deeper in Q** (the less dense liquid); the upthrust is the same in both.
+- **Just floats fully immersed → ρ_liquid = ρ_body.** ⚡ 2 kg, 500 cm³ → **4000 kg/m³**.
+- **Cylindrical hydrometer:** ρ = m ÷ (A × depth). ⚡ 20 g, 0.54 cm², 25 cm deep → 20 ÷ 13.5 ≈ **1.48 g/cm³**.
+- **Ship from sea water to fresh water:** fresh water is less dense, so it **sinks lower**: less of it shows above the water.
+- Submarine: fills ballast tanks to sink, blows them out to rise. Balloon: rises while the upthrust from the air is greater than its weight.
 """
 
 S['Temperature and its measurement'] = """
@@ -591,16 +647,43 @@ S['Propagation of sound waves'] = """
 """
 
 S['Characteristics of sound waves'] = """
-## ⚡ Pipes
-- Closed pipe: fundamental λ = 4L, f = v/4L, only odd harmonics (f, 3f, 5f).
-- Open pipe: λ = 2L, f = v/2L, all harmonics.
-- **Resonance tube:** l₂ − l₁ = λ/2 (end correction cancels); e = (l₂ − 3l₁)/2.
-- ⚡ First resonance 17 cm, second 51 cm → λ = 68 cm.
+## ⚡ Pitch, loudness, quality
+- **Pitch ↔ frequency. Loudness ↔ amplitude (intensity). Quality (timbre) ↔ the overtones present.**
+- Two instruments playing the same note (same frequency) are told apart by their **quality**, because they give **different overtones**.
+- Pitch is **not** affected by amplitude or loudness.
+- **Octave = twice the frequency.** A **tuning fork** gives an almost pure note (no overtones).
+- A fork sounds louder pressed on a table: the table is set into **forced vibration** and moves more air.
+- **Siren frequency = holes × revolutions per second.** ⚡ 32 holes at 25 rev/s → **800 Hz**.
+- Wind instruments (flute, trumpet, organ pipe) sound by a **vibrating air column**; string instruments (guitar, violin, piano) by a string; drums by a skin (membrane).
 
-## ⚡ Strings
-- f = (1/2L)√(T/μ): halve L → double f; tension × 4 → f × 2.
-- **Beats** = |f₁ − f₂|. ⚡ 256 Hz and 260 Hz → **4 beats/s**.
-- Pitch ↔ frequency; loudness ↔ amplitude; quality ↔ overtones.
+## ⚡ Strings: f = (1/2L)√(T/μ), μ = mass per unit length
+- **f ∝ 1/L, f ∝ √T, f ∝ 1/√μ.**
+- ⚡ Tension × 4 → f × 2: 14 Hz → **28 Hz**; 50 Hz → **100 Hz**.
+- ⚡ 225 Hz at 225 N, tension raised to 324 N → 225 × √(324/225) = 225 × 18/15 = **270 Hz**.
+- **To halve f:** double the length or quarter the tension. **One octave up:** halve the length or × 4 the tension.
+- Load hanging in water → less tension (upthrust) → **lower** frequency.
+- ⚡ Piano wire 0.5 m, 10 g, 800 N → μ = 0.02 kg/m → v = √(800/0.02) = 200 m/s → f₀ = 200 ÷ 1 = **200 Hz**.
+- ⚡ Same length and tension, frequencies 4 : 1 → masses 1 : 16 (f ∝ 1/√m).
+- **Speed on a string: v = 2Lf₀.** ⚡ 0.50 m, 200 Hz → **200 m/s**. ⚡ 0.6 m, 220 Hz → **264 m/s**.
+- **Harmonics:** a string gives all of them: f₀, 2f₀, 3f₀… The **nth overtone = (n + 1)th harmonic.** ⚡ 450 Hz, 5th overtone → 6 × 450 = **2700 Hz**.
+- **n loops:** λ = 2L/n. ⚡ 1.0 m in 10 loops, μ = 10⁻³ kg/m, T = 10 N → v = 100 m/s, λ = 0.2 m → **500 Hz**.
+- ⚡ 24 cm string, 2nd overtone (3 loops) → λ = 2 × 24/3 = **16 cm**.
+
+## ⚡ Pipes
+- **Closed pipe:** node at the closed end, **antinode at the open end**; λ = 4L; f₀ = v/4L; **odd harmonics only** (f₀, 3f₀, 5f₀…). nth overtone = **(2n + 1)f₀**.
+- ⚡ 4th overtone of a closed pipe = 9f₀ = 900 Hz → **f₀ = 100 Hz**.
+- ⚡ Closed pipe 80 cm with v = 340 m/s → 340 ÷ 3.2 ≈ **106 Hz**.
+- **Open pipe:** antinodes at both ends; λ = 2L; f₀ = v/2L; **all harmonics**. nth overtone = (n + 1)f₀.
+- Open pipe, 3rd overtone (4th harmonic): **4 nodes and 5 antinodes**.
+- An open pipe of the same length gives a fundamental **twice** that of a closed pipe.
+- **Distance between two neighbouring nodes (or antinodes) = λ/2**; node to the next antinode = λ/4.
+
+## ⚡ Resonance tube (closed at one end)
+- **First resonance: L₁ + e = λ/4; second: L₂ + e = 3λ/4 → λ = 2(L₂ − L₁), e = (L₂ − 3L₁)/2** (end correction).
+- **Speed: v = 4f(L₁ + e) = 2f(L₂ − L₁).**
+- ⚡ 340 Hz fork, v = 340 m/s → λ = 1 m → first resonance at a column of about **25 cm**, second at **75 cm**.
+- The sound gets louder at resonance because the air column's natural frequency **equals** the fork's frequency.
+- Higher-frequency forks resonate with **shorter** air columns.
 """
 
 S['Sources of light'] = """
@@ -943,15 +1026,43 @@ S['Eddy current'] = """
 """
 
 S['Simple a.c. circuits'] = """
-## ⚡ r.m.s. and peak
-- Vrms = V₀/√2 ≈ 0.707V₀; V₀ = 1.414Vrms. ⚡ 240 V mains → peak ≈ **339 V**.
+## ⚡ Peak, r.m.s. and period
+- **I_rms = I₀/√2 ≈ 0.707 I₀; I₀ = √2 × I_rms ≈ 1.414 I_rms** (the same for voltage). The r.m.s. value is the **d.c. equivalent** (same heating).
+- ⚡ 240 V r.m.s. → peak ≈ **339 V**. ⚡ I = 2 sin ωt → **1.41 A**. ⚡ I = 10 sin ωt → **7.07 A**.
+- **Power in a resistor uses r.m.s.:** P = I_rms²R = I₀²R/2. ⚡ Peak 5 A in 10 Ω → 25 × 10 ÷ 2 = **125 W**.
+- ⚡ 120 W lamp on 240 V r.m.s. → R = V²/P = **480 Ω**.
+- **T = 1/f.** ⚡ 50 Hz → **0.02 s**; half a cycle (e.g. P to R on a full wave PQRST) = **0.01 s**.
+- A.c. meters: **moving-iron** or **hot-wire** (a moving-coil meter needs a rectifier).
 
-## ⚡ Reactance and impedance
-- Xc = 1/(2πfC) (falls with f); Xₗ = 2πfL (rises with f).
-- Z = √(R² + (Xₗ − Xc)²). ⚡ R = 3, Xₗ − Xc = 4 → Z = **5 Ω**.
-- **Resonance:** Xₗ = Xc → f₀ = 1/(2π√(LC)); Z = R, current maximum.
-- Phase: **CIVIL** — in C, I leads V; in L, V leads I (by 90°).
-- Power factor = cos φ = R/Z; power used only in R.
+## ⚡ Reactance
+- **Inductor: X_L = 2πfL** (grows with f). **Capacitor: X_C = 1/(2πfC)** (falls with f). Unit: **ohm**.
+- **f given as "something/π"** makes the π cancel: 2πf = 2 × something.
+- ⚡ L = 2 H at 50/π Hz → X_L = 100 × 2 = **200 Ω**. ⚡ L = 0.9 H at 500/π Hz → 1000 × 0.9 = **900 Ω**.
+- ⚡ C = 25 µF at 200/π Hz → X_C = 1 ÷ (400 × 25 × 10⁻⁶) = **100 Ω**.
+- ⚡ 30.0 mH at 1.3 × 10³ Hz → 2π × 1300 × 0.03 ≈ **245 Ω**.
+- ⚡ X_L = 1 Ω at 100 Hz → L = 1 ÷ 628 ≈ **1.6 × 10⁻³ H**.
+- ⚡ A 2.5 µF capacitor has X_C = 250 Ω at f = 1 ÷ (2π × 2.5 × 10⁻⁶ × 250) ≈ **255 Hz**.
+
+## ⚡ Phase
+- **Resistor:** V and I in phase. **Inductor:** current **lags** voltage by 90°. **Capacitor:** current **leads** voltage by 90° (voltage lags current by 90°).
+- A pure capacitor or inductor uses **no power** on average: V and I are 90° out of phase.
+
+## ⚡ Impedance: Pythagoras
+- **Z = √(R² + (X_L − X_C)²); V = √(V_R² + (V_L − V_C)²); I = V/Z.**
+- ⚡ R = 12 Ω, X_L = 16 Ω on 100 V → Z = **20 Ω** → I = **5 A** (a 3-4-5 triangle).
+- ⚡ V_R = 80 V, V_C = 110 V, V_L = 40 V → √(80² + 70²) ≈ **106 V**.
+- ⚡ Coil of 0.12 H and 4 Ω on 240 V, 50 Hz → X_L ≈ 37.7 Ω, Z ≈ 37.9 Ω → I ≈ **6.3 A**.
+- The opposition of a C–R (or any) series circuit to a.c. is its **impedance**.
+
+## ⚡ Power
+- **Average power = V_rms × I_rms × cos φ; power factor cos φ = R/Z.** ⚡ 240 V, 5 A, power factor 0.8 → **960 W**.
+- Only the **resistor** uses power: P = I²R.
+
+## ⚡ Resonance
+- **At resonance X_L = X_C → Z = R (smallest), current greatest, phase angle 0, power factor 1.**
+- **f₀ = 1/(2π√(LC)).** Halving both L and C quarters LC → f₀ **doubles**. ⚡ 1000 kHz → **2000 kHz**.
+- At resonance **V_L and V_C cancel**, so the supply voltage = V_R. ⚡ V_R = 30 V, V_L = 40 V → supply **30 V** (and V_C = 40 V).
+- Tuning a radio = changing C until f₀ equals the station's frequency.
 """
 
 S['Elementary modern physics'] = """

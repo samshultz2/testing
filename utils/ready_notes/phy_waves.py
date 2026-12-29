@@ -608,6 +608,9 @@ N['Characteristics of sound waves'] = r"""
 - **Loudness** depends on **amplitude** (intensity ∝ A²) and distance.
 - **Quality (timbre)** depends on the **overtones**: why piano and violin differ on the same note.
 - **Musical note:** regular vibrations; **noise:** irregular.
+- **Key points:** pitch depends on frequency, loudness on amplitude, quality on the overtones. A noise is irregular; a musical note is regular.
+- ⚡ A siren disc with 32 holes at 25 rev/s → **800 Hz**. An octave above 256 Hz → **512 Hz**.
+- **Watch out:** the same note on a guitar and a flute differs in quality, not pitch.
 
 === Step: Vibrating strings ===
 ## Strings 🧠 "Short, Tight, Thin = high pitch"
@@ -615,6 +618,10 @@ N['Characteristics of sound waves'] = r"""
 - **f ∝ 1/l, f ∝ √T, f ∝ 1/√μ** (Mersenne's laws; sonometer).
 - 0.5 m string, v = 200 m/s → **200 Hz**; halve the length → double the frequency.
 - ×4 tension → ×2 frequency.
+- **Formula:** f₀ = (1/2L)√(T/μ). Overtone n = harmonic n + 1.
+- ⚡ Tension × 4 → 14 Hz becomes **28 Hz**. ⚡ 225 N → 324 N: 225 Hz becomes **270 Hz**.
+- ⚡ 0.5 m wire, 10 g, 800 N → **200 Hz**.
+- **Watch out:** μ is mass ÷ length in kg/m, not the total mass.
 
 === Step: Pipes ===
 ## Pipes 🧠 "Closed: quarter wave, Odd only; Open: half wave, All harmonics"
@@ -622,6 +629,9 @@ N['Characteristics of sound waves'] = r"""
 - **Open pipe:** antinodes at both ends → **f₀ = v/2l**; all harmonics.
 - Closed 0.25 m → **340 Hz**; open 0.5 m → **340 Hz**.
 - **End correction c ≈ 0.3d**.
+- **Key points:** closed pipe λ = 4L and odd harmonics only; open pipe λ = 2L and all harmonics.
+- ⚡ 4th overtone of a closed pipe = 9f₀ = 900 Hz → **f₀ = 100 Hz**.
+- **Watch out:** a closed pipe has an antinode at its open end and a node at its closed end.
 
 === Step: Resonance tube ===
 ## Resonance 🧠 "Two resonances, half a wavelength apart"
@@ -629,10 +639,30 @@ N['Characteristics of sound waves'] = r"""
 - 1st: l₁ + c = λ/4; 2nd: l₂ + c = 3λ/4.
 - **v = 2f(l₂ − l₁)**: 512 Hz, 16.0 and 49.5 cm → **≈ 343 m/s**.
 - **c = (l₂ − 3l₁)/2**; one resonance only: v ≈ 4fl₁.
+- **Formula:** L₁ + e = λ/4; L₂ + e = 3λ/4; v = 2f(L₂ − L₁).
+- ⚡ 340 Hz fork, v = 340 m/s → first resonance near **25 cm**, second near **75 cm**.
+- **Watch out:** without the end correction e, the first length alone gives a slightly wrong speed.
 
 ## Quick summary
 - Noise and musical notes.
 - Pitch, loudness and quality.
 - Vibrating strings and their laws.
 - Closed and open pipes; resonance tube.
+
+## Quick revision: memory hooks
+- 🧠 **"Pitch = Frequency, Loud = Amplitude, Quality = Overtones" (P-F, L-A, Q-O).**
+- 🧠 **"Octave doubles."**
+- 🧠 **"Short, Tight, Thin = high"** for strings (f ∝ 1/L, √T, 1/√μ).
+- 🧠 **"Four times the tension, twice the note."**
+- 🧠 **"Closed pipe is Odd and a Quarter":** λ = 4L, odd harmonics only.
+- 🧠 **"Open pipe is All and a Half":** λ = 2L, every harmonic.
+- 🧠 **"Overtone + 1 = harmonic"** (strings and open pipes); closed pipe: 2n + 1.
+- 🧠 **"Node to node is half a wave."**
+- 🧠 **"Two resonances, subtract and double":** λ = 2(L₂ − L₁).
+
+## Quick revision: relationships
+- **String: f = (n/2L)√(T/μ), v = √(T/μ).**
+- **Closed pipe: f = (2n − 1)v/4L; open pipe: f = nv/2L.**
+- **Resonance tube: v = 4f(L₁ + e) = 2f(L₂ − L₁).**
+- **Siren: f = holes × rev/s.**
 """
