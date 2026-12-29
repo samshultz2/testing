@@ -364858,5 +364858,19 @@
 "was": "45519fe0dc08a137",
 "new": "[img: /static/uploads/mock_jamb/56f43c4f74448edd.png]\n3a. [b]The e.m.f of the accumulator = 1.5 V[/b]\n\nTables of values\n\n\\begin{tabular}{|c|c|c|}\n\\hline\n[b]R(\\(\\Omega\\))[/b] & [b]I(A)[/b] & [b]I\\(^{-1}\\)((A\\(^{-1}\\))[/b] \\\\ \\hline\n[b]0[/b] & [b]0.78[/b] & [b]1.28[/b] \\\\ \\hline\n[b]1[/b] & [b]0.50[/b] & [b]2.00[/b] \\\\ \\hline\n[b]2[/b] & [b]0.38[/b] & [b]2.63[/b] \\\\ \\hline\n[b]3[/b] & [b]0.30[/b] & [b]3.33[/b] \\\\ \\hline\n[b]4[/b] & [b]0.25[/b] & [b]4.00[/b] \\\\ \\hline\n[b]5[/b] & [b]0.22[/b] & [b]4.55[/b] \\\\ \\hline\n\\end{tabular}\n\nS = \\(\\frac{y_2 - y_1}{x_2 - x_1} = \\frac{4 - 2}{4 - 1} = \\frac{2}{3}\\) = 0.67\n\nThe intercept on the vertical axis = 1.32\\(\\Omega\\)\n\n[b]Precautions:[/b]\n\n(i) I ensured all electrical connections were securely tightened to prevent loose contacts, which could lead to fluctuating or inaccurate readings.\n\n(ii) I avoided parallax error by positioning my eyes directly in line with the scale when reading the ammeter or voltmeter for precise measurements.\n\n(iii) I checked and corrected for any zero error on the ammeter and voltmeter before taking readings to improve accuracy.\n\n(iv) I removed the key from the circuit when not taking measurements to avoid unnecessary heating and potential damage to components.\n\n(v) I took multiple readings at each data point and averaged the values to minimize random errors and ensure more reliable results.\n\n(vi) I ensured the apparatus was properly calibrated and regularly checked for consistency throughout the experiment.\n\nbi. 1. Rechargeability: A lead-acid accumulator is rechargeable, making it more suitable for long-term use, whereas a Leclanché cell is primarily a primary (non-rechargeable) cell.\n\n2. Higher Current Supply: Lead-acid accumulators can deliver higher currents, making them ideal for applications requiring significant power, like in vehicles, while Leclanché cells are suitable for low-current devices.\n\n3. Longer Lifespan: Due to its rechargeable nature, the lead-acid accumulator has a longer operational life compared to a Leclanché cell, which has a limited lifespan and must be replaced after depletion.\n\n4. Stable Voltage: Lead-acid accumulators provide a relatively stable output voltage during discharge, while the voltage of a Leclanché cell drops significantly over time.\n\nbii. Since 3 Ω and 4 Ω are connected in parallel,\n\n\\(\\frac{1}{\\text{R}} = \\frac{1}{3} + \\frac{1}{4}\\)\n\n\\(\\frac{1}{\\text{R}} = \\frac{4 + 3}{12}\\)\n\n\\(\\frac{1}{\\text{R}} = \\frac{7}{12}\\)\n\nR = \\(\\frac{12}{7}\\) = 1.71 Ω\n\nNow, 1.71 Ω is connected in series with 4 Ω.\n\n∴ The effective resistance in the circuit = 1.71 Ω + 4 Ω = 5.71 Ω",
 "ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "1d21fee5a5d5ecad",
+"field": "correct_option",
+"old": "B",
+"new": "A",
+"ofp": "5bf816237ceaf1e8"
+},
+{
+"fp": "6f9225050ae1989d",
+"field": "flag",
+"new": "wrong_answer",
+"note": "Bank check: a block mountain is formed by faulting, but \"faulting\" is not among the options (fissure and vulcanicity each appear twice) and the key gives vulcanicity. The options need replacing from the original paper.",
+"ofp": "0841cd0d6c890dd8"
 }
 ]

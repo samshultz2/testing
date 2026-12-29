@@ -1112,12 +1112,12 @@ def test_economics_government_crs_notes_have_worked_past_questions_and_quick_rou
 
 
 def test_biology_commerce_notes_have_worked_past_questions_and_quick_routes():
-    """Every Biology and Commerce part has real past questions worked step by
+    """Every Biology, Geography and Commerce part has real past questions worked step by
     step in its notes, and a Shortcuts entry ending with the same kind of
     questions answered in seconds."""
     import re
-    from utils.ready_notes import biology
-    mods = [biology]
+    from utils.ready_notes import biology, geography
+    mods = [biology, geography]
     try:
         from utils.ready_notes import com_pq  # noqa: F401
         from utils.ready_notes import commerce
@@ -1142,6 +1142,14 @@ def test_biology_commerce_notes_have_worked_past_questions_and_quick_routes():
     # the population-density sum is worked one step per line
     pop = biology._PARTS['The ecology of populations']
     assert '**Step 1:**' in pop and '**Step 2:**' in pop and '2000}{200}' in pop
+    # Geography: the halved-map scale is the corrected one, worked step by step
+    sc = geography._PARTS['Scale and Measurement']
+    assert '**1:100,000**' in sc and '50,000 × 2 = 100,000' in sc
+    # memory lines sit inside the full notes, beside the list they help with
+    for m, part, hook in ((biology, 'Excretion', 'Kids Use Big Umbrellas'),
+                          (geography, 'The Earth as a Planet', 'My Very Educated Mother')):
+        full = m._PARTS[part].split('## Past questions, step by step')[0]
+        assert hook in full, part
 
 
 def test_crs_shortcuts_show_for_crs(app):
