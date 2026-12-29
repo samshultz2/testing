@@ -13,7 +13,7 @@ from __future__ import annotations
 
 import re
 
-VERSION = '11'
+VERSION = '12'
 SETTING = 'english_notes_installed'
 
 # note title -> the English sections whose questions it covers
@@ -128,6 +128,19 @@ for _t, _fp in (('Vowels', '14e0f3e29d95c80be336b10a91f1cd2b0b13e685'),
                 ('Basic Grammar', 'd5ad622a1873b5a0fcb5810476dffcf1f3307c1d'),
                 ('Concord', 'dbea5c1c9da0803a78b947920d9534c7db8176ce')):
     OLD_BODIES[_t] += (_fp,)
+# version 11: never-fail tricks and the three new notes, before every rule was explained
+for _t, _fp in (
+        ('Vowels', '6d6e8e2e4f415d714edcf06c01e8d4d76d02366d'),
+        ('Consonants', 'c60b49a743110a76a3af4f6572c4121f55b1172a'),
+        ('Rhymes', '1303d783fae6399cc5ae55a9b49f4a04b3b36e37'),
+        ('Word Stress', 'beef23e47ea57d654f6304deeeab45c746c34dd8'),
+        ('Emphatic Stress', '111ef1248f96cbe75e4b1f1727f0d33be1ecc849'),
+        ('Basic Grammar', '5d24885def4f0201d8263c9c181584d5632b6bf3'),
+        ('Concord', '1bfdc4a190528b7870573e26eba75d16cda82dff'),
+        ('Sentence Interpretation', '6caeae796f8d0ad3a7ddaeedb0cdcf25e3f16199'),
+        ('Synonyms', '26c1aa5244378b7c596d8b8aa0c260dbbd8a1830'),
+        ('Antonyms', '9c776d9ad09c6d252ecd8b6624325c3dd54e3404'),):
+    OLD_BODIES[_t] = OLD_BODIES.get(_t, ()) + (_fp,)
 
 
 def _sha(text):
@@ -1583,8 +1596,10 @@ FULL['Word Stress'] = FULL['Word Stress'].replace('\n## Rule 1:', _pq.STRESS_EXT
 EASY['Word Stress'] = EASY['Word Stress'].replace('\n\n=== Step:', '\n' + _pq.STRESS_EXTRA_EASY.rstrip() + '\n\n=== Step:', 1)
 FULL.update(_pq.NEW_FULL)
 EASY.update(_pq.NEW_EASY)
-for _t, _md in _pq.EXTRA.items():
-    FULL[_t] = FULL[_t].replace('\n## Try these', '\n' + _md.strip() + '\n\n## Try these', 1)
+from utils import english_explain as _ex  # noqa: E402
+for _t, _md in _ex.EXTRA.items():        # every rule explained: before the practice (or the traps) section
+    _at = next(h for h in ('\n## Try these', '\n## Traps') if h in FULL[_t])
+    FULL[_t] = FULL[_t].replace(_at, '\n' + _md.strip() + '\n' + _at, 1)
 for _t, _md in _pq.PQ.items():
     if '\n## Try these' in FULL[_t]:
         FULL[_t] = FULL[_t].replace('\n## Try these', '\n' + _md.strip() + '\n\n## Try these', 1)
