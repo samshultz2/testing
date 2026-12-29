@@ -307,6 +307,10 @@ def shortcuts_for(subject, topic):
     own "Shortcuts" tab; '' for subjects or topics that have none. They live in
     the code (the module's SHORTCUTS, by part), not in the school's note, so
     teachers' own notes still get them and they never go out of date."""
+    from utils import english_notes
+    if subject is not None and topic and english_notes.is_english(subject):
+        name = {t.lower(): t for t in english_notes.SHORTCUTS}.get(topic.strip().lower())
+        return english_notes.SHORTCUTS[name].strip() if name else ''
     m = module_for_subject(subject) if subject is not None else None
     table = getattr(m, 'SHORTCUTS', None) if m else None
     if not table or not topic:

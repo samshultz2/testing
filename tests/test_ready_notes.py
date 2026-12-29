@@ -1167,3 +1167,27 @@ def test_crs_shortcuts_show_for_crs(app):
     with app.app_context():
         sc = shortcuts_for(Subject(name='Christian Religious Studies'), 'The Transfiguration')
         assert 'Moses' in sc and 'Real past questions in seconds' in sc
+
+
+def test_english_notes_have_strong_weak_syllables_past_questions_and_shortcuts():
+    """Word Stress explains strong and weak syllables (O/o boxes, schwa, weak
+    forms of small words); every English note has real past questions worked
+    step by step before its practice questions, and its own Shortcuts tab."""
+    import re
+    from models import Subject
+    from utils import english_notes as en
+    from utils.ready_notes import shortcuts_for
+    ws = en.NOTES['Word Stress']
+    for bit in ('## Strong and weak syllables', '## Stress patterns as boxes', '## Strong and weak forms of small words',
+                '/bəˈnɑːnə/', 'ex-TRUDE is a verb: **oO**', '### Strong and weak beats'):
+        assert bit in ws, bit
+    assert ws.index('## Strong and weak syllables') < ws.index('## Rule 1')
+    eng = Subject(name='English Language')
+    for t, body in en.NOTES.items():
+        assert body.index('## Past questions, step by step') < body.index('## Try these'), t
+        pq = body.split('## Past questions, step by step')[1].split('\n## ')[0]
+        assert re.search(r'^- (JAMB|WAEC) \d{4}', pq, re.M) and '**Answer:**' in pq and '**Step 1:**' in pq, t
+        sc = shortcuts_for(eng, t)
+        assert sc.startswith('## ⚡') and '## ⚡ Real past questions in seconds' in sc, t
+        assert en.fingerprint(body) not in en.OLD_BODIES[t], t     # the new text is not mistaken for an old one
+    assert shortcuts_for(eng, 'word stress') and shortcuts_for(eng, 'Comprehension') == ''

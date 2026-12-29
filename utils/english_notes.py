@@ -13,7 +13,7 @@ from __future__ import annotations
 
 import re
 
-VERSION = '9'
+VERSION = '10'
 SETTING = 'english_notes_installed'
 
 # note title -> the English sections whose questions it covers
@@ -101,6 +101,16 @@ for _t in _V2:
 OLD_BODIES['Word Stress'] += ('9fb31fe6392ee42b587753a1ceeab1483fd6c032',   # with step lines
                               '900baa1f29df1a28151dd2d91ce11a12ce423ddc',   # first try at the rule-breaker tricks
                               'b60756e61f27127750429f29c00125bc0fef112b')   # before "Endings beat Rule 1"
+
+# the notes before strong/weak syllables, past questions step by step and Shortcuts
+for _t, _fp in (('Vowels', '5637bc7a8386a9b3c3b3dc1e74daa3ece02ed5ca'),
+                ('Consonants', 'fb568e35b88ac560beb296bbc4236c4800729469'),
+                ('Rhymes', '68bef627393084f609e590157660ba5c6ca59b67'),
+                ('Word Stress', 'fbeade7659643968a7f26beface52f8fdf06c019'),
+                ('Emphatic Stress', '23d3f85315a2c1285750abc4a1ccb3b852ee6696'),
+                ('Basic Grammar', '30643c022d5eb80d86e668e723f7e04ae7eeab6e'),
+                ('Concord', '075cf75b45a496e3c54d0c7a95b95c706d08d46d')):
+    OLD_BODIES[_t] += (_fp,)
 
 
 def _sha(text):
@@ -1545,6 +1555,15 @@ everyone, everybody, everything, someone, somebody, no one, nobody, nothing, eac
 
 # each note = the full notes, then the memory tricks after the TRICKS line
 from utils.topic_notes import TRICKS  # noqa: E402
+
+# strong and weak syllables (Word Stress), then real past questions worked
+# step by step just before each note's own practice questions
+from utils import english_pq as _pq  # noqa: E402
+FULL['Word Stress'] = FULL['Word Stress'].replace('\n## Rule 1:', _pq.STRESS_EXTRA.rstrip() + '\n\n## Rule 1:', 1)
+EASY['Word Stress'] = EASY['Word Stress'].replace('\n\n=== Step:', '\n' + _pq.STRESS_EXTRA_EASY.rstrip() + '\n\n=== Step:', 1)
+for _t, _md in _pq.PQ.items():
+    FULL[_t] = FULL[_t].replace('\n## Try these', '\n' + _md.strip() + '\n\n## Try these', 1)
+SHORTCUTS = _pq.SHORTCUTS
 
 NOTES = {t: FULL[t].strip() + '\n\n' + TRICKS + '\n\n' + EASY[t].strip() for t in FULL}
 
