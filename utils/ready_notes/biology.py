@@ -7,7 +7,7 @@ made of several parts is put together by compose.compose.
 from utils.ready_notes import bio_cells, bio_nutrition, bio_form, bio_form2, bio_structure, bio_ecology, bio_ecology2, bio_heredity
 from utils.ready_notes.compose import compose
 
-VERSION = '6'
+VERSION = '7'
 
 _PARTS = {}
 for _m in (bio_cells, bio_nutrition, bio_form, bio_form2, bio_structure, bio_ecology, bio_ecology2, bio_heredity):
@@ -24,6 +24,14 @@ try:
             _PARTS[_part] = _add(_PARTS[_part], _adds, _TRICKS)
 except ImportError:
     pass
+
+# real past questions worked step by step (in the notes) and answered in seconds
+# (in Shortcuts), from the question bank
+from utils.ready_notes import bio_pq as _pq  # noqa: E402
+from utils.ready_notes.compose import add_past_questions as _add_pq, shortcuts_with as _with  # noqa: E402
+from utils.topic_notes import TRICKS as _TRICKS  # noqa: E402
+_add_pq(_PARTS, _pq.PQ, _TRICKS)
+SHORTCUTS = _with({}, _pq.FAST, _pq.NEW)
 
 # coded topic -> its parts, in order (only topics whose parts are all written are offered)
 PLAN = {

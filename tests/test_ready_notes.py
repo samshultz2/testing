@@ -393,7 +393,7 @@ def test_shortcuts_tab_for_maths_physics_chemistry():
     assert 'Common difference' in fast and 'Sum to infinity' in fast
     assert 'Le Chatelier' in shortcuts_for(Subject(name='Chemistry'), 'Chemical equilibria')
     assert '# Expansion of liquids' in shortcuts_for(Subject(name='Physics'), 'Liquids')     # two parts
-    assert shortcuts_for(Subject(name='Biology'), 'Genetics') == ''
+    assert 'AS × AS' in shortcuts_for(Subject(name='Biology'), 'Genetics')
     assert 'Swap, flip signs' in shortcuts_for(Subject(name='Further Mathematics'), 'Matrices')
     assert 'Common difference' not in shortcuts_for(Subject(name='Further Mathematics'), 'Matrices')
     assert shortcuts_for(Subject(name='Mathematics'), 'Football') == ''
@@ -1109,6 +1109,39 @@ def test_economics_government_crs_notes_have_worked_past_questions_and_quick_rou
     # a calculation is worked one step per line
     nat = economics._PARTS['National Income']
     assert '**Step 1:**' in nat and '**Step 4:**' in nat and '\\( Y = \\dfrac{350}{0.25}' in nat
+
+
+def test_biology_commerce_notes_have_worked_past_questions_and_quick_routes():
+    """Every Biology and Commerce part has real past questions worked step by
+    step in its notes, and a Shortcuts entry ending with the same kind of
+    questions answered in seconds."""
+    import re
+    from utils.ready_notes import biology
+    mods = [biology]
+    try:
+        from utils.ready_notes import com_pq  # noqa: F401
+        from utils.ready_notes import commerce
+        mods.append(commerce)
+    except ImportError:
+        pass
+    for m in mods:
+        assert set(m.SHORTCUTS) == set(m._PARTS), m.__name__
+        for part, body in m._PARTS.items():
+            head = body.split('=== Easy ways to remember ===')[0]
+            assert '## Past questions, step by step' in head, (m.__name__, part)
+            pq = head.split('## Past questions, step by step')[1].split('\n## ')[0]
+            assert re.search(r'^- (JAMB|WAEC) \d{4}', pq, re.M), (m.__name__, part)
+            assert '**Answer:**' in pq and '**Step 1:**' in body, (m.__name__, part)
+            assert head.index('## Past questions, step by step') < head.index('## Common traps'), part
+            assert '## ⚡' not in body and '$' not in body, part
+            sc = m.SHORTCUTS[part].strip()
+            assert sc.startswith('## ⚡') and len(sc.split()) > 40 and '$' not in sc, part
+            assert '## ⚡ Real past questions in seconds' in sc, part
+            assert re.search(r'^- ⚡ (JAMB|WAEC) \d{4}', sc, re.M), part
+            assert '🧠' in body, part
+    # the population-density sum is worked one step per line
+    pop = biology._PARTS['The ecology of populations']
+    assert '**Step 1:**' in pop and '**Step 2:**' in pop and '2000}{200}' in pop
 
 
 def test_crs_shortcuts_show_for_crs(app):
