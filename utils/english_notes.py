@@ -13,7 +13,7 @@ from __future__ import annotations
 
 import re
 
-VERSION = '12'
+VERSION = '13'
 SETTING = 'english_notes_installed'
 
 # note title -> the English sections whose questions it covers
@@ -140,6 +140,19 @@ for _t, _fp in (
         ('Sentence Interpretation', '6caeae796f8d0ad3a7ddaeedb0cdcf25e3f16199'),
         ('Synonyms', '26c1aa5244378b7c596d8b8aa0c260dbbd8a1830'),
         ('Antonyms', '9c776d9ad09c6d252ecd8b6624325c3dd54e3404'),):
+    OLD_BODIES[_t] = OLD_BODIES.get(_t, ()) + (_fp,)
+# version 12: every rule explained, before the short emphatic stress rules and options on past questions
+for _t, _fp in (
+        ('Vowels', '9f082cd807639827f12375d074b3ce4e8c143197'),
+        ('Consonants', 'bcdd8f1fe5b566d5f2dd08fac2fe2d137c10ec7b'),
+        ('Rhymes', '6894d0c093a2e8c82a4e66f4508744c6d8cbd70f'),
+        ('Word Stress', 'ca93c703d327548e236f45ab452d8f332521f8c0'),
+        ('Emphatic Stress', '7926cb3597bd8161c7752bc9761c1fdaf85fcc5f'),
+        ('Basic Grammar', '59f7a7643849acb241bd9c4ecc36018311c6abf2'),
+        ('Concord', '3d158ae4367abbe6003aea344037750ef8334c12'),
+        ('Sentence Interpretation', '423019fbc5b9a6010dd716e63d7369757ff40c57'),
+        ('Synonyms', '47dba2a007c0025be79e23f2671298e10f39305a'),
+        ('Antonyms', '4482a64b755df0a498ce1260c9ebeb270d6afd9a'),):
     OLD_BODIES[_t] = OLD_BODIES.get(_t, ()) + (_fp,)
 
 
@@ -1597,6 +1610,9 @@ EASY['Word Stress'] = EASY['Word Stress'].replace('\n\n=== Step:', '\n' + _pq.ST
 FULL.update(_pq.NEW_FULL)
 EASY.update(_pq.NEW_EASY)
 from utils import english_explain as _ex  # noqa: E402
+_f = FULL['Emphatic Stress']                 # the short version: Rule 1 (no CAPITAL word), Rule 2, Rule 3
+FULL['Emphatic Stress'] = _ex.EMPHATIC_FULL.strip() + '\n\n' + _f[_f.index('## Try these'):]
+EASY['Emphatic Stress'] = _ex.EMPHATIC_EASY
 for _t, _md in _ex.EXTRA.items():        # every rule explained: before the practice (or the traps) section
     _at = next(h for h in ('\n## Try these', '\n## Traps') if h in FULL[_t])
     FULL[_t] = FULL[_t].replace(_at, '\n' + _md.strip() + '\n' + _at, 1)

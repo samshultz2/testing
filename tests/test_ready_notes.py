@@ -1179,7 +1179,7 @@ def test_english_notes_have_strong_weak_syllables_past_questions_and_shortcuts()
     from utils.ready_notes import shortcuts_for
     ws = en.NOTES['Word Stress']
     for bit in ('## Strong and weak syllables', '## Stress patterns as boxes', '## Strong and weak forms of small words',
-                '/bəˈnɑːnə/', 'ex-TRUDE is a verb: **oO**', '### Strong and weak beats'):
+                '/bəˈnɑːnə/', 'the only verb: ex-TRUDE, oO', '### Strong and weak beats'):
         assert bit in ws, bit
     assert ws.index('## Strong and weak syllables') < ws.index('## Rule 1')
     eng = Subject(name='English Language')
@@ -1198,19 +1198,26 @@ def test_english_notes_have_strong_weak_syllables_past_questions_and_shortcuts()
                 'A heavy middle holds the stress', 'Lazy tails', 'LUnatic CAtholic', 'aRITHmetic'):
         assert bit in ws, bit
     assert 'ARithmetic' not in ws
+    # every past question shows its options, each marked right or wrong with a reason (never a letter)
+    for t in en.NOTES:
+        pq = en.NOTES[t].split('## Past questions, step by step', 1)[1]
+        assert '**The options:**' in pq and '✓ **' in pq and '✗ **' in pq, t
+        assert not re.search(r'\(([A-D])\)|option [A-D]\b', pq.split('## Try these')[0]), t
+    emph = en.NOTES['Emphatic Stress']
+    assert emph.count('\n- JAMB ') + emph.count('\n- WAEC ') >= 18 and 'Find, Flip, Fix' not in emph
     # every rule explained (what it means, then examples), and the words used to trick candidates
     for bit in ('**Step 1: find the second-last syllable**', 'It is **HEAVY** when', 'It is **LIGHT** when',
                 '### E3: -AGE never takes the stress', '**GAR**-age', 'EEN is keen to be stressed',
                 'The words JAMB and WAEC use to trick you', 'Hidden syllables', 'ADMIRE, COMPARE, PREFER'):
         assert bit in ws, bit
     for t, bit in (('Vowels', 'EAR has four sounds'), ('Vowels', 'homographs'), ('Consonants', 'Hissers get IZ'),
-                   ('Rhymes', 'Said rhymes with bed'), ('Emphatic Stress', 'One sentence, every possible stress'),
+                   ('Rhymes', 'Said rhymes with bed'), ('Emphatic Stress', 'the answer does NOT contain the CAPITAL word'),
                    ('Concord', 'The one idea behind all of them'), ('Basic Grammar', 'Mirror the helper, flip the sign'),
                    ('Sentence Interpretation', 'Few is a frown'), ('Synonyms', 'More look-alike pairs'),
                    ('Antonyms', 'Inflammable burns')):
         assert bit in en.NOTES[t] and '**What it means:**' in en.NOTES[t], (t, bit)
     for t, bit in (('Vowels', 'The SON of my MOTHER'), ('Consonants', 'CHef is French'), ('Rhymes', 'Eye rhymes lie'),
-                   ('Emphatic Stress', 'Find, Flip, Fix'), ('Concord', 'A number ARE, the number IS'),
+                   ('Emphatic Stress', 'Capital OUT, rest IN'), ('Concord', 'A number ARE, the number IS'),
                    ('Basic Grammar', 'OSASCOMP'), ('Sentence Interpretation', 'Had means it didn'),
                    ('Synonyms', 'Charge, Swap, Check'), ('Antonyms', 'The synonym is the bait')):
         assert bit in en.NOTES[t], t

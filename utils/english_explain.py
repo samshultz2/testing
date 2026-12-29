@@ -379,39 +379,6 @@ EXTRA['Rhymes'] = r"""
 - **Trap:** TA-ble and CA-ble rhyme, but TAB-let does not (the strong vowel differs).
 """
 
-EXTRA['Emphatic Stress'] = r"""
-## The method explained: Find, Flip, Fix
-**What it means:** the speaker says one word louder (written in CAPITALS) because they are **correcting** that one thing, or answering a question about it. The right option is the question that **disagrees with that word only**.
-1. **Find** the CAPITAL word. It is the only thing being corrected.
-2. **Flip** it: the right question puts a **different, wrong** value in that one slot, or asks who / what / when / where about it.
-3. **Fix** everything else: every other word in the question must agree with the sentence.
-- 🧠 **Remember:** "**Capitals Correct; everything else stays put.**"
-
-### One sentence, every possible stress
-Take: **Ada sold her old car to John on Monday.** Watch how the question changes as the capitals move:
-| Stressed word | What is being corrected | The question it answers |
-|---|---|---|
-| **ADA** sold her old car… | the **doer** | Did **Bola** sell her old car to John on Monday? |
-| Ada **SOLD** her old car… | the **action** | Did Ada **give** her old car to John on Monday? |
-| Ada sold **HER** old car… | the **owner** | Did Ada sell **Bola's** old car to John on Monday? |
-| Ada sold her **OLD** car… | the **description** | Did Ada sell her **new** car to John on Monday? |
-| Ada sold her old **CAR**… | the **thing** | Did Ada sell her old **bicycle** to John on Monday? |
-| …to **JOHN** on Monday | the **receiver** | Did Ada sell her old car to **Musa** on Monday? |
-| …on **MONDAY** | the **time** | Did Ada sell her old car to John on **Friday**? |
-
-### More kinds of stressed words, explained
-- **An adverb of degree** (ENTIRELY, PRECISELY, ALWAYS): it answers a question with the **opposite degree**. "I agree ENTIRELY" → "Do you agree **partly**?" "He ALWAYS comes late" → "Does he **sometimes** come late?"
-- **A small word made strong** (CAN, IS, DID, NOT): it answers a **doubt** about the fact itself. "She CAN swim" → "**Can't** she swim?" "I DID pay" → "**Didn't** you pay?"
-- **A number** (TWO, FIRST): a different number. "He scored TWO goals" → "Did he score **three** goals?"
-- **A place** (at the HOSPITAL): a different place. "She works at the HOSPITAL" → "Does she work at the **school**?"
-
-### Traps to throw away at once
-- an option that changes a word **other** than the capital one (it corrects the wrong thing);
-- an option that changes **two** things at once;
-- an option with a word that **means the same** as the capital word ("entirely" → "completely"): it corrects nothing;
-- an option that only **repeats** the sentence as a question with nothing changed.
-"""
-
 EXTRA['Concord'] = r"""
 ## Every concord rule explained, with examples
 **The one idea behind all of them:** the verb must agree with its **real subject**: a singular subject takes a singular verb (is, was, has, goes); a plural subject takes a plural verb (are, were, have, go). Every rule below is a way of finding the real subject when the sentence tries to hide it.
@@ -693,4 +660,71 @@ EXTRA['Antonyms'] = r"""
 - zenith – nadir · wax – wane · fundamental – advanced · natives – foreigners · ingenuous (naive) – artful, clever
 - modest – boastful, showy · rugged – smooth · rickety – sturdy · rigid – flexible · ally – enemy · lenient – strict · vague – precise · arrogant – humble
 - 🧠 **Remember:** learn opposites in **pairs**, never one word alone.
+"""
+
+
+# Emphatic Stress is kept short: the golden rule and two helpers replace the
+# long version (everything before "## Try these" in the full note).
+EMPHATIC_FULL = r"""
+## What emphatic stress is
+The word in CAPITALS is the word the speaker says **louder**, because someone got **that word** wrong and the speaker is correcting it. "My SISTER bought the car" means "No, not my brother: my SISTER."
+
+So the right option is the question **that got the CAPITAL word wrong** (or asked about it). Three rules find it.
+
+## Rule 1 (the golden rule): the answer does NOT contain the CAPITAL word
+**What it means:** the right question is the one the speaker is correcting, so it **cannot already have the correct word in it**. Cross out every option that still has the CAPITAL word. Count it as "still there" if it appears in **any form** or as a word that **means the same**:
+- any form: WORKS = work · SPOKE = speak · DANCED = dance · CRUSHED = crush · TOOK OFF = take off
+- same meaning: ENTIRELY = completely, fully, wholly · RARELY = seldom · PRECISELY = exactly, accurately
+
+**Examples:**
+- "His reign was noted for PEACE." Three options still say "peace", so cross them out. Only "Was his reign noted for **wealth**?" is left: the answer.
+- "The United States will host the next FIFA football competition." Three options still say "FIFA". Only "…the next **CAF** football competition?" is left.
+- "The girl DANCED in the village square." "Who danced…?", "…where the girl dance?" and "Did the girl dance…?" all still have dance. Only "Did the girl **sing** in the village square?" is left.
+- "Lambusa TOOK OFF the wig." Three options still say "take off" or "took off". Only "What did Lambusa **do**?" is left.
+
+🧠 **Remember:** "**Capital OUT, rest IN.**"
+
+## Rule 2: everything else stays the same
+**What it means:** if two options are left, keep the one that copies **every other word** of the sentence. The speaker is correcting **one** thing, so an option that changes anything else is wrong.
+- "YOUR sister should come with us tomorrow." After Rule 1 three are left: "Should our **brother** come…?" (changes sister too), "Should **Ado** come…?" (drops sister too) and "Should **my** sister come with us tomorrow?" (changes only YOUR). The answer is the last.
+- "A HAWKER showed him the way to the park." Only "Did a **trader** show him the way to the park?" keeps "him" and "the park".
+
+## Rule 3: words of degree flip to the opposite
+**What it means:** when the CAPITAL word says **how much** or **how often** (ENTIRELY, RARELY, ONLY, PRECISELY, ALWAYS), the speaker is correcting someone who said the **opposite** amount.
+- ENTIRELY → **partly** · PRECISELY → **vaguely** · RARELY → **usually** · ONLY 20 km → **more than** 20 km · ALWAYS → **sometimes**
+
+## Two special cases
+- **A small helping word in capitals** (DID, IS, CAN, DOES): the speaker is arguing back against a doubt, so the answer is that doubt: "She DID pay the fees" → "She didn't pay the fees, did she?" This is the one time the answer can contain the capital word.
+- **The reverse question:** you are given the question and must pick the sentence. Put the capitals on the word the question asks about: "Where did the boy hide the ball?" → "The boy hid the ball under the BED." "Who stole the money?" → "The CLERK stole the money."
+"""
+
+EMPHATIC_EASY = r"""
+## In one minute
+- JAMB writes one word in CAPITALS. The speaker says it louder because someone got **that word** wrong.
+- So the right option is the question that got that word wrong: **it does not contain the CAPITAL word.**
+
+### 🧠 Remember it
+- **"Capital OUT, rest IN."**
+
+=== Step: Find the loud word, then swap it ===
+
+## Three rules
+1. **Cross out every option that still has the CAPITAL word**, in any form (WORKS = work, SPOKE = speak) or a word meaning the same (ENTIRELY = completely).
+2. **If two are left, keep the one that copies every other word** of the sentence.
+3. **ENTIRELY, RARELY, ONLY, PRECISELY: the answer has the opposite** (partly, usually, more than, vaguely).
+
+## See it work
+- "His reign was noted for PEACE." Three options say "peace": out. Left: "Was his reign noted for **wealth**?"
+- "The girl DANCED in the village square." Three options say "dance": out. Left: "Did the girl **sing** in the village square?"
+- "YOUR sister should come with us." Left after Rule 1: our brother, Ado, my sister. Only "**my** sister" keeps "sister".
+
+=== Step: Traps and the reverse question ===
+
+## The two special cases
+- **DID, IS, CAN in capitals:** the answer is the doubt. "She DID pay" → "She didn't pay, did she?"
+- **Reverse question:** the question is given; put the capitals on the word it asks about. "Where did the boy hide the ball?" → "…under the BED."
+
+## Traps
+- An option that changes **two** things.
+- An option with a word that **means the same** as the CAPITAL word.
 """

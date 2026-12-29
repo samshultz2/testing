@@ -83,69 +83,8 @@ STRESS_EXTRA_EASY = r"""
 - 🧠 **Remember:** "**Strong is Loud and Long; weak is Quick and Quiet.**"
 """
 
-PQ = {}
+from utils.english_pastq import PQ  # noqa: E402  (every option shown and explained)
 SHORTCUTS = {}
-
-PQ['Word Stress'] = r"""
-## Past questions, step by step
-- JAMB 2026: Identify the word with a different stress pattern: table, relax, doctor, money.
-  - **Step 1:** mark strong (O) and weak (o): TA-ble **Oo**, DOC-tor **Oo**, MO-ney **Oo**.
-  - **Step 2:** re-LAX **oO** (a two-syllable verb, Rule 2).
-  - **Answer:** **relax**.
-- JAMB 2026: Different stress pattern: elegant, beautiful, entertain, exercise.
-  - **Step 1:** EL-e-gant, BEAU-ti-ful, EX-er-cise are all **Ooo**.
-  - **Step 2:** en-ter-TAIN is **ooO** (strong at the end).
-  - **Answer:** **entertain**.
-- WAEC 2025: Different stress pattern: maintenance, primary, enigma, candidate.
-  - **Step 1:** MAIN-te-nance, PRI-ma-ry, CAN-di-date are strong at the front.
-  - **Step 2:** e-NIG-ma is **oOo**: weak /ɪ/, strong /ɪɡ/, weak /ə/.
-  - **Answer:** **enigma**.
-- WAEC 2025: Different stress pattern: caution, mountain, creature, extrude.
-  - **Step 1:** CAU-tion, MOUN-tain, CREA-ture are **Oo** (nouns).
-  - **Step 2:** ex-TRUDE is a verb: **oO**.
-  - **Answer:** **extrude**.
-- WAEC 2025: Different stress pattern: declare, annoy, radar, believe.
-  - **Step 1:** de-CLARE, an-NOY, be-LIEVE are verbs: **oO**.
-  - **Step 2:** RA-dar is a noun: **Oo**.
-  - **Answer:** **radar**.
-- WAEC 2025: Different stress pattern: discover, pertinent, retrospect, penitence.
-  - **Step 1:** PER-ti-nent, RET-ro-spect, PEN-i-tence: **Ooo**.
-  - **Step 2:** dis-COV-er: the prefix dis- is weak, so **oOo**.
-  - **Answer:** **discover**.
-- WAEC 2025: Correct stress for "horizontal".
-  - **Step 1:** four syllables: ho-ri-zon-tal.
-  - **Step 2:** the strong one is the third: ho-ri-ZON-tal (the noun HOrizon moves its stress when -al is added).
-  - **Answer:** **hor-i-ZON-tal**.
-- WAEC 2024: Different stress pattern: couture, cowshed, forest, gadget.
-  - **Step 1:** COW-shed (a compound noun), FOR-est, GAD-get: **Oo**.
-  - **Step 2:** cou-TURE is French and keeps its stress at the end: **oO**.
-  - **Answer:** **couture**.
-- WAEC 2024: Different stress pattern: remember, harmony, percentage, agreement.
-  - **Step 1:** re-MEM-ber, per-CEN-tage, a-GREE-ment are **oOo**.
-  - **Step 2:** HAR-mo-ny is **Ooo**.
-  - **Answer:** **harmony**.
-- WAEC 2024: Different stress pattern: blossom, faucet, gainsay, bosom.
-  - **Step 1:** BLOS-som, FAU-cet, BO-som are **Oo**.
-  - **Step 2:** gain-SAY is a verb: **oO**.
-  - **Answer:** **gainsay**.
-- JAMB 2023: Same stress pattern as "student": propose, superb, refuse (noun), rebel (verb).
-  - **Step 1:** STU-dent is **Oo**.
-  - **Step 2:** pro-POSE, su-PERB and re-BEL (verb) are **oO**.
-  - **Step 3:** RE-fuse (noun, rubbish) is **Oo** (Rule 3: noun on the first syllable).
-  - **Answer:** **refuse (noun)**.
-- JAMB 2022: Different stress pattern: embrace, suspect (verb), member, project (verb).
-  - **Step 1:** em-BRACE, sus-PECT, pro-JECT: verbs, **oO**.
-  - **Step 2:** MEM-ber: noun, **Oo**.
-  - **Answer:** **member**.
-- WAEC 2022: Different stress pattern: discomfort, aggressive, quality, depended.
-  - **Step 1:** dis-COM-fort, ag-GRES-sive, de-PEN-ded: **oOo**.
-  - **Step 2:** QUAL-i-ty: **Ooo**.
-  - **Answer:** **quality**.
-- WAEC 2021: Different stress pattern: innate, insane, injure, remind.
-  - **Step 1:** in-NATE, in-SANE, re-MIND: **oO**.
-  - **Step 2:** IN-jure: **Oo** (the in- here is part of the word, not a weak prefix).
-  - **Answer:** **injure**.
-"""
 
 SHORTCUTS['Word Stress'] = r"""
 ## ⚡ Stress in seconds
@@ -174,75 +113,21 @@ SHORTCUTS['Word Stress'] = r"""
 - ⚡ WAEC 2021: innate, insane, injure, remind → **injure**.
 """
 
-PQ['Emphatic Stress'] = r"""
-## Past questions, step by step
-- JAMB 2026: The researcher ENTIRELY rejected the misleading conclusion.
-  - **Step 1:** the stressed word is ENTIRELY: the speaker is correcting **how much** was rejected.
-  - **Step 2:** the question must suggest a different amount and keep everything else.
-  - **Step 3:** "completely", "fully", "wholly" mean the same as entirely, so they correct nothing.
-  - **Answer:** **Did the researcher partly reject the misleading conclusion?**
-- JAMB 2026: The witness PRECISELY described the sequence of events.
-  - **Step 1:** PRECISELY is stressed: the point is **how** it was described.
-  - **Step 2:** "accurately" and "exactly" agree with precisely; only the opposite needs correcting.
-  - **Answer:** **Did the witness vaguely describe the sequence of events?**
-- JAMB 2026: I will be at the meeting SOON.
-  - **Step 1:** SOON is stressed: the time is being corrected.
-  - **Step 2:** change only the time; "the shop" and "come to" change other words.
-  - **Answer:** **Will I be at the meeting now?**
-- JAMB 2024: His reign was noted for PEACE.
-  - **Step 1:** PEACE is stressed: the speaker corrects **what** the reign was noted for.
-  - **Answer:** **Was his reign noted for wealth?**
-- WAEC 2024: The United States will host the next FIFA football competition.
-  - **Step 1:** FIFA is stressed: the organiser is being corrected.
-  - **Answer:** **Will the United States host the next CAF football competition?**
-- JAMB 2001: YOUR sister should come with us tomorrow.
-  - **Step 1:** YOUR is stressed: whose sister is being corrected.
-  - **Step 2:** keep "sister"; change only the owner.
-  - **Answer:** **Should my sister come with us tomorrow?**
-"""
-
 SHORTCUTS['Emphatic Stress'] = r"""
 ## ⚡ Emphatic stress in seconds
-- The CAPITAL word is the **correction**. Pick the question that gets **only that word wrong** and keeps the rest.
-- Stressed person → a different person; stressed verb → a different action; stressed time or place → a different time or place.
-- A word that means the **same** as the stressed word (entirely = completely) corrects nothing: reject it.
-- "Who …?" or "What …?" questions fit only when the stressed word is new information (TOOK OFF → "What did Lambusa do?").
+- **Capital OUT, rest IN:** cross out every option that still has the CAPITAL word (any form: WORKS = work; or a word meaning the same: ENTIRELY = completely).
+- Two left? Keep the one that copies **every other word**.
+- ENTIRELY, RARELY, ONLY, PRECISELY → the answer has the **opposite** (partly, usually, more than, vaguely).
+- Only exception: DID / IS / CAN in capitals → the answer is the doubt ("She didn't pay, did she?").
 
 ## ⚡ Real past questions in seconds
-- ⚡ JAMB 2026: ENTIRELY rejected → **partly**.
-- ⚡ JAMB 2026: PRECISELY described → **vaguely**.
-- ⚡ JAMB 2026: at the meeting SOON → **now**.
-- ⚡ JAMB 2024: noted for PEACE → **wealth**.
-- ⚡ WAEC 2024: next FIFA competition → **CAF**.
-- ⚡ JAMB 2001: YOUR sister → **my sister**.
-"""
-
-PQ['Vowels'] = r"""
-## Past questions, step by step
-- WAEC 2025: Same vowel as the "o" in **money**: port, son, coney, bottle.
-  - **Step 1:** money is /ˈmʌni/: the o is the short /ʌ/ of "cup".
-  - **Step 2:** port /ɔː/, coney /əʊ/, bottle /ɒ/; son /sʌn/.
-  - **Answer:** **son**.
-- WAEC 2025: Same vowel as the "u" in **put**: fool, school, wool, cool.
-  - **Step 1:** put is /pʊt/, the short /ʊ/ of "foot".
-  - **Step 2:** fool, school, cool have the long /uː/.
-  - **Answer:** **wool**.
-- WAEC 2025: Same vowel as the "our" in **pour**: hour, how, favour, ore.
-  - **Step 1:** pour is /pɔː/.
-  - **Step 2:** hour /aʊə/, how /aʊ/, favour /ə/ (weak); ore /ɔː/.
-  - **Answer:** **ore**.
-- WAEC 2025: Same vowel as the "er" in **fern**: heart, merge, eureka, beryl.
-  - **Step 1:** fern is /fɜːn/.
-  - **Step 2:** heart /ɑː/; merge /mɜːdʒ/.
-  - **Answer:** **merge**.
-- WAEC 2025: Same vowel as the "e" in **crest**: goitre, breakfast, firm, wheat.
-  - **Step 1:** crest has /e/ (as in "bed").
-  - **Step 2:** the "ea" in breakfast is also /e/ (/ˈbrekfəst/).
-  - **Answer:** **breakfast**.
-- WAEC 2023: Same vowel as the "ure" in **pure**: favour, fur, furore, schwa.
-  - **Step 1:** pure is /pjʊə/: the diphthong /ʊə/.
-  - **Step 2:** furore /fjʊəˈrɔːri/ has the same /ʊə/; fur has /ɜː/.
-  - **Answer:** **furore**.
+- ⚡ JAMB 2024: noted for PEACE → the only option without peace: **wealth**.
+- ⚡ WAEC 2024: next FIFA competition → the only option without FIFA: **CAF**.
+- ⚡ JAMB 2026: at the meeting SOON → the only option without soon: **now**.
+- ⚡ JAMB 2023: Lambusa TOOK OFF the wig → the only option without take off: **What did Lambusa do?**
+- ⚡ JAMB 2009: The girl DANCED → the only option without dance: **sing**.
+- ⚡ JAMB 2026: ENTIRELY rejected → **partly**; PRECISELY described → **vaguely**; RARELY accepts → **usually**.
+- ⚡ JAMB 2001: YOUR sister → **my sister** (keeps "sister").
 """
 
 SHORTCUTS['Vowels'] = r"""
@@ -261,32 +146,6 @@ SHORTCUTS['Vowels'] = r"""
 - ⚡ WAEC 2023: p**ure** → **furore**.
 """
 
-PQ['Consonants'] = r"""
-## Past questions, step by step
-- WAEC 2025: Same consonant sound as the "ss" in **fissure**: erase, vision, unsure, feature.
-  - **Step 1:** fissure is /ˈfɪʃə/: ss = /ʃ/.
-  - **Step 2:** erase /z/, vision /ʒ/, feature /tʃ/; unsure /ʌnˈʃʊə/.
-  - **Answer:** **unsure**.
-- WAEC 2025: Same consonant sound as the "ch" in **orchid**: sceptre, skewer, sham, chagrin.
-  - **Step 1:** orchid has ch = /k/.
-  - **Step 2:** sceptre's sc = /s/, sham /ʃ/, chagrin /ʃ/; skewer starts with /sk/.
-  - **Answer:** **skewer**.
-- WAEC 2025: Same consonant sound as the "t" in **picture**: passion, castor, nation, lurch.
-  - **Step 1:** picture is /ˈpɪktʃə/: t = /tʃ/.
-  - **Answer:** **lurch** (/lɜːtʃ/).
-- WAEC 2025: Same sound as the "b" in **laboratory**: thumb, subtle, debtor, dabble.
-  - **Step 1:** the b is sounded /b/.
-  - **Step 2:** thumb, subtle and debtor have a **silent** b.
-  - **Answer:** **dabble**.
-- WAEC 2025: Same sound as the "x" in **text**: kissed, west, fixed, risked.
-  - **Step 1:** x = /ks/.
-  - **Answer:** **fixed** (/fɪkst/).
-- WAEC 2023: Same sound as the "th" in **then**: thaw, smooth, den, wealthy.
-  - **Step 1:** then has the voiced /ð/.
-  - **Step 2:** thaw and wealthy have voiceless /θ/.
-  - **Answer:** **smooth**.
-"""
-
 SHORTCUTS['Consonants'] = r"""
 ## ⚡ Consonants in seconds
 - **ch** has three sounds: /tʃ/ church, /k/ orchid, chemist, /ʃ/ chagrin, machine.
@@ -303,25 +162,6 @@ SHORTCUTS['Consonants'] = r"""
 - ⚡ WAEC 2023: **th**en → **smooth**; si**gn** → **fawn**.
 """
 
-PQ['Rhymes'] = r"""
-## Past questions, step by step
-- WAEC 2025: Rhymes with **tie**: hay, high, claim, dim.
-  - **Step 1:** tie is /taɪ/: the rhyme part is /aɪ/.
-  - **Step 2:** high is /haɪ/.
-  - **Answer:** **high**.
-- WAEC 2025: Rhymes with **tern**: born, earn, fan, birth.
-  - **Step 1:** tern is /tɜːn/: rhyme part /ɜːn/.
-  - **Step 2:** birth has /ɜːθ/ (wrong ending); earn /ɜːn/.
-  - **Answer:** **earn**.
-- WAEC 2025: Rhymes with **fear**: wore, there, deer, care.
-  - **Step 1:** fear is /fɪə/.
-  - **Step 2:** there and care are /eə/; deer is /dɪə/.
-  - **Answer:** **deer**.
-- WAEC 2025: Rhymes with **mother**: other, smoothen, smoulder, murder.
-  - **Step 1:** mother is /ˈmʌðə/: from the strong vowel, /ʌðə/.
-  - **Answer:** **other** (/ˈʌðə/).
-"""
-
 SHORTCUTS['Rhymes'] = r"""
 ## ⚡ Rhymes in seconds
 - Rhyme = same sound **from the strong vowel to the end**. The first consonant does not matter.
@@ -334,36 +174,6 @@ SHORTCUTS['Rhymes'] = r"""
 - ⚡ WAEC 2025: fear → **deer**.
 - ⚡ WAEC 2025: mother → **other**.
 - ⚡ WAEC 1991: quicken → **chicken**.
-"""
-
-PQ['Basic Grammar'] = r"""
-## Past questions, step by step
-- WAEC 2025: The principal corrected no one else but ______.
-  - **Step 1:** "but" here means "except", a preposition.
-  - **Step 2:** a pronoun after a preposition takes the object form.
-  - **Answer:** **me**.
-- WAEC 2025: John should be through with his work, ______?
-  - **Step 1:** the statement is positive with the helper "should".
-  - **Step 2:** a positive statement takes a negative tag with the same helper and pronoun.
-  - **Answer:** **shouldn't he**.
-- WAEC 2025: The couple ______ their first child when I entered college.
-  - **Step 1:** "when I entered college" is a past point.
-  - **Step 2:** something not yet done **before** a past point takes the past perfect.
-  - **Answer:** **hadn't had**.
-- WAEC 2025: Professor John leads the ______ committee to review the new book.
-  - **Step 1:** a number joined to a noun before another noun is a compound adjective.
-  - **Step 2:** the noun in a compound adjective stays singular, with no 's.
-  - **Answer:** **fifty-man**.
-- WAEC 2025: The footballers have been practising ______.
-  - **Step 1:** order of adverbials: **manner, place, time**.
-  - **Answer:** **hard in the stadium all morning**.
-- JAMB 2024: My uncle is not sure ____ the strange guests were.
-  - **Step 1:** the gap is the complement of "were" in an embedded question about people.
-  - **Step 2:** after "be", the subject form is used.
-  - **Answer:** **who**.
-- JAMB 2026: The manager would rather that his secretary ____ the confidential documents immediately.
-  - **Step 1:** "would rather (that)" + a new subject takes the past form for a present or future wish.
-  - **Answer:** **destroyed**.
 """
 
 SHORTCUTS['Basic Grammar'] = r"""
@@ -384,19 +194,6 @@ SHORTCUTS['Basic Grammar'] = r"""
 - ⚡ WAEC 2025: charged ___ murder → **charged with**; to ___ the inferno → **put out**.
 - ⚡ JAMB 2024: not sure ___ the guests were → **who**.
 - ⚡ JAMB 2026: would rather that his secretary ___ → **destroyed**.
-"""
-
-PQ['Concord'] = r"""
-## Past questions, step by step
-- JAMB 2006: The police claim that a number of stolen cars ______ recovered.
-  - **Step 1:** "a number of" means "many", so the subject is plural.
-  - **Step 2:** plural subject → plural verb; the passive needs "been", not "being".
-  - **Answer:** **have been**.
-  - **Watch out:** "**the** number of" is singular: "The number of stolen cars **has** risen."
-- JAMB 1994: A range of options ______ available to the political parties during the recently concluded elections.
-  - **Step 1:** the head of the subject is "range" (singular); "of options" only describes it.
-  - **Step 2:** "recently concluded" points to the past.
-  - **Answer:** **was made**.
 """
 
 SHORTCUTS['Concord'] = r"""
@@ -595,32 +392,6 @@ NEW_EASY['Antonyms'] = r"""
 - Learn opposites in pairs: condone – condemn, frugal – extravagant, zenith – nadir.
 """
 
-PQ['Sentence Interpretation'] = r"""
-## Past questions, step by step
-- WAEC 2025: Mother always tells me to keep my nose clean.
-  - **Step 1:** picture it: a clean nose has not been poked into dirt.
-  - **Step 2:** for people: keep away from wrongdoing.
-  - **Answer:** **she tells me to stay out of trouble**.
-- WAEC 2025: One of the athletes was disqualified because she jumped the gun.
-  - **Step 1:** a runner who moves before the starting gun.
-  - **Step 2:** "without permission" and "hurriedly" are not the point; the timing is.
-  - **Answer:** **she started too soon**.
-- WAEC 2025: The accountant has been under a cloud since the fraud scandal.
-  - **Step 1:** a cloud brings shadow: people doubt him.
-  - **Answer:** **the accountant is under suspicion**.
-- WAEC 2025: You can see clearly that we are surpassed in numerical strength.
-  - **Step 1:** "numerical strength" is about **number**.
-  - **Step 2:** "surpassed" = the others have more.
-  - **Answer:** **we are fewer than they are** ("much weaker" goes beyond the sentence).
-- WAEC 2025: Revealing that information will cut the ground from under my feet.
-  - **Step 1:** take away the ground you stand on → you fall.
-  - **Answer:** **it will ruin my plans**.
-- WAEC 2025: She has a good head on her shoulders.
-  - **Answer:** **she is sensible**.
-- WAEC 2025: The students cocked their ears at the principal's speech.
-  - **Answer:** **they listened with rapt attention**.
-"""
-
 SHORTCUTS['Sentence Interpretation'] = r"""
 ## ⚡ Interpretation in seconds
 - Rephrase in plain words first; pick the option that says **exactly that**, no more.
@@ -637,18 +408,6 @@ SHORTCUTS['Sentence Interpretation'] = r"""
 - ⚡ WAEC 2025: a good head on her shoulders → **sensible**; cocked their ears → **rapt attention**.
 """
 
-PQ['Synonyms'] = r"""
-## Past questions, step by step
-- WAEC 2009: What was meant to be a peaceful demonstration escalated into a riot.
-  - **Step 1:** charge: negative (peaceful became violent).
-  - **Step 2:** swap: "developed into a riot" keeps the meaning; "rose into a riot" and "elevated into a riot" do not read well.
-  - **Answer:** **developed**.
-- WAEC 2018: He was such a brilliant footballer!
-  - **Step 1:** charge: positive, about a footballer's play.
-  - **Step 2:** "intelligent" is about the mind and "dazzling" about looks; for a footballer, brilliant means very good at the game.
-  - **Answer:** **a skilful** footballer.
-"""
-
 SHORTCUTS['Synonyms'] = r"""
 ## ⚡ Synonyms in seconds
 - **Charge, Swap, Check**: right charge (+ or −), reads well in the sentence, same kind of word.
@@ -658,27 +417,6 @@ SHORTCUTS['Synonyms'] = r"""
 ## ⚡ Real past questions in seconds
 - ⚡ WAEC 2009: escalated into a riot → **developed**.
 - ⚡ WAEC 2018: a brilliant footballer → **a skilful** one.
-"""
-
-PQ['Antonyms'] = r"""
-## Past questions, step by step
-- JAMB 2025: The natives were allowed to stay.
-  - **Step 1:** mean: natives = people born in the place.
-  - **Step 2:** flip: people from another country.
-  - **Step 3:** "indigenes" means the same: the bait.
-  - **Answer:** **foreigners**.
-- JAMB 2018: The driver was discharged while the car owner was ___ for fraud.
-  - **Step 1:** discharged = set free.
-  - **Step 2:** the opposite that fits "for fraud": kept in custody.
-  - **Answer:** **remanded**.
-- WAEC 2018: After grasping the fundamental aspects of his job, Kwesi had to cope with more ___ procedures.
-  - **Step 1:** fundamental = basic.
-  - **Step 2:** the opposite of basic that fits "procedures".
-  - **Answer:** **advanced**.
-- JAMB 2010: Her ingenuous smile drew our attention.
-  - **Step 1:** ingenuous = innocent, naive (not ingenious!).
-  - **Step 2:** "naive" is the bait; the opposite is knowing, artful.
-  - **Answer:** **clever**.
 """
 
 SHORTCUTS['Antonyms'] = r"""
