@@ -227417,14 +227417,6 @@
 "new": "(a)(i) Explain what is meant by saturated solution\n(ii) Describe in outline, a suitable procedure for preparing a saturated solution of sodium trioxonitrate(V) at 30°C.\n(ii) State two techniques that can be used to recover crystals of sodium trioxonitrate(V) from its saturated solution.\n(b) 1.0dm\\(^3\\) of an aqueous solution at 90°C contains 404g of potassium trioxonitrate(V) and 245g of potassium trioxochlorate (V).\n(i) Determine which of the two salts will separate out when the solution is cooled to 60°C. N = 14. O = 16, Cl = 35.5, K = 39; Solubility of KNO\\(_3\\) in water at 60 °C = 5.14 mol.dm\\(^{-3}\\), Solubility of KClO\\(_3\\) in water at 60°C = 1.61 mol.dm\\(^{-3}\\)\n(ii) Calculate the mass of salt that will separate out at 60°C\n(c)(i) List two salts which cause hardness of water.\n(ii) Explain why temporary hardness of water result in the furring of kettle."
 },
 {
-"fp": "1093e7fc8d3f90b0",
-"field": "answer_text",
-"set": true,
-"format_only": true,
-"was": "4826cfc8e6aea0cf",
-"new": "(a)(i) A saturated solution is one which will not dissolve any more of the solute at the given temperature in the presence of crystals of the solute.\n\n(ii) Preparation: To a given volume of distilled water at a temperature above 30°C add NaNO\\(^3\\) crystals with stirring until no more dissolves, cool to 30°C and decant the clear solution on top\n\n(iii) The two techniques are\n\n(a) Evaporation to dryness\n\n(b) Crystallization]\n\n(b(i) Concentration of solutinn. KNO\\(_3\\) = \\(\\frac{404}{101}\\) = 4.0mol dm\\(^3\\)\n\nKClO\\(_3\\) = \\(\\frac{245}{122.5}\\) = 2.0mol dm\\(^3\\)\n\nFrom the information provided KClO\\(_3\\) will crystallize out at 101 60°C\n\nwhile KNO\\(_3\\) will remain in solution since its solubility at 60°C (5.14 mol dm\\(^{-3}\\)) is higher than the amount in solution.\n\n(ii) Excess salt = (2.0 -1.61) = 0.39 mole. Mass that will separate = 0.39 x 122.5 = 47.78g\n\n(c)(i) Two salts which cause hardness of water are\n\n(a) Calcium hydrogen trioxocarbonate (IV) Ca(HCO\\(_3\\))\\(_2\\).\n\n(b) Calcium tetraoxosulphate(VI) CaSO\\(_4\\).\n\n(ii) If temporary hard water is boiled in kettle the calcium hydrogen trioxocarbonate(IV) salt causing the hardness decomposes forming the insoluble calcuim trioxocarbonate (IV) which coats the inside of the kettle;\n\nCa(HCO\\(_3\\))\\(_{2(aq)}\\) -> CaCO\\(_3\\) + H\\(_2\\)O\\(_{(l)}\\) + CO\\(_{2(g)}\\) Soluble insolubl\n\nsoluble insoluble"
-},
-{
 "fp": "c4f9f8428a59a812",
 "field": "question_text",
 "set": true,
@@ -227591,14 +227583,6 @@
 "format_only": true,
 "was": "eb87e0bbd620ac08",
 "new": "(a)(i) State two general methods of preparing soluble salts.\n(ii) Mention three pieces of apparatus required for determining the solubility of a salt at a given temperature.\n(b) The solubilities of two salts represented as K and L were determined at various temperatures. The results are shown in the table below:\n[table: Temperature ( °C) | 0 | 20 | 40 | 60 | 80 | 90 ; Solubility of K (mol. dm\\(^{-3}\\)) | 0.38 | 0.46 | 0.54 | 0.62 | 0.69 | 0.73 ; Solubility of L (mol. dm\\(^{-3}\\)) | 0.12 | 0.34 | 0.64 | 1.08 | 1.64 | 2.00]\n(i) Plot the solubility curves of K and L on the same graph. Use the curves to answer questions (ii) - (iv) below.\n(ii) What is the solubility of K at 50°C?\n(iii) At what temperature is the solubility of L equal to 1.0mol. dm\\(^{-3}\\)?\n(iv) Over what temperature range is K more soluble that L?\n(v) Given that the molar mass of L is 101g, determine whether a solution containing 3.4g of L per 250cm\\(^3\\) at 20°C is saturated or unsaturated."
-},
-{
-"fp": "eb87e0bbd620ac08",
-"field": "answer_text",
-"set": true,
-"format_only": true,
-"was": "924f8d30022b3726",
-"new": "(a)(i) - Neutralization of a base by an acid\n\n- Direct combination of elements\n\n(ii) Thermometer, water bath and stirrer\n\n(b)(i) The solubility of K at 50\\(^o\\) equal to 0.58mol/dm\\(^3\\)\n\n(ii) The solubility of L equals to 1.0mol/dm\\(^{-3}\\) at 57 °C\n\n(iii) K is more soluble than L over the temperature range of 0 °C to 31.5 °C\n\n(iv) Molar mass of L = 101g\n\n3.4gm of L per 250cm\\(^3\\) \\(\\to\\) 3.4 \\(\\to\\) 250X \\(\\to\\) 1000X = \\(\\frac{1000}{250}\\) x 3.4 = 13.6g/dm\\(^3\\)\n\nAt 20 °C the molar conc. of L = 0.34\n\nThe solubility 101 x 0.34 = 34.34g/dm\\(^3\\) at 20 °C. Since the concentration/solubility of 13.6g/dm\\(^3\\) is lower than the required solubility of 34.34g/dm\\(^3\\) at 20 °C, it is therefore not saturated ie. unsaturated\n\n[img: /static/uploads/mock_jamb/efc8c1359bbab360.png]"
 },
 {
 "fp": "cf550a510dde122c",
@@ -295840,6 +295824,1467 @@
 "field": "flag",
 "new": "other",
 "note": "Bank check: this is an objective question with no options saved (the model answer only says 'Correct Optione'). Add the options and the key from the 1990 paper, or remove it.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "fdef2224d94c3a5e",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "ae6fba3a2ca5df4d",
+"new": "The diagram above is the solubility curve of a solute, X. Find the amount of X deposited when 500 cm³ of a solution of X is cooled from 60 °C to 20 °C.",
+"ofp": "fda92138fc100d6e"
+},
+{
+"fp": "ae6fba3a2ca5df4d",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "ae6fba3a2ca5df4d",
+"new": "The diagram above is the solubility curve of a solute, X. Find the amount of X deposited when 500 cm³ of a solution of X is cooled from 60 °C to 20 °C.",
+"ofp": "fda92138fc100d6e"
+},
+{
+"fp": "a4c01146be2e7eb0",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "a4c01146be2e7eb0",
+"new": "Kerosene is commonly used to remove the red colour stain of palm oil from clothes because it",
+"ofp": "a3b2040ab9f26d29"
+},
+{
+"fp": "a4c01146be2e7eb0",
+"field": "option_b",
+"set": true,
+"format_only": true,
+"was": "885f057a0e155918",
+"new": "reacts with the oil to form an odourless compound",
+"ofp": "a3b2040ab9f26d29"
+},
+{
+"fp": "a4c01146be2e7eb0",
+"field": "explanation",
+"set": true,
+"format_only": true,
+"was": "e20fcb463f37a396",
+"new": "[b]Key idea:[/b] Kerosene removes oil stains because palm oil dissolves in it (like dissolves like), and the kerosene-oil mixture then evaporates easily, taking the stain away.[br][b]Why the answer is right:[/b][ul][*]Palm oil is a non-polar substance, and kerosene is also non-polar, so the oil dissolves in it.[*]Once dissolved, the oil is carried away in the kerosene, which evaporates easily because it is volatile.[*]So the stain is removed by dissolving and evaporation, which matches the correct option.[/ul][b]Why the others are wrong:[/b][ul][*]helps to spread the oil over a larger surface area: Spreading the oil would make the stain bigger or no less visible; it does not remove it.[*]reacts with the oil to form an odourless compound: Kerosene does not chemically react with palm oil; the oil is dissolved, not changed into a new compound.[*]helps to dilute the oil and reduce its colour: Dilution alone would leave the oil in the cloth; the stain is removed by dissolving and evaporating it, not just making it lighter.[/ul][b]Answer:[/b] makes the oil evaporate easily by dissolving it[br][b]Remember:[/b] Oil dissolves in oil-like solvents (like dissolves like), and kerosene evaporates easily.[br][b]Watch out:[/b] Choosing the option about diluting the oil confuses lightening the colour with actually removing the oil from the cloth.",
+"ofp": "a3b2040ab9f26d29"
+},
+{
+"fp": "2170c11c5d29bb0b",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "223fcfbc6c3ab041",
+"new": "When 50 cm\\(^3\\) of a saturated solution of sugar of molar mass 342 g at 40 °C was evaporated to dryness, 34.2 g of dry solid was obtained. The solubility of sugar at 40 °C is",
+"ofp": "5435c176040b5419"
+},
+{
+"fp": "223fcfbc6c3ab041",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "223fcfbc6c3ab041",
+"new": "When 50 cm\\(^3\\) of a saturated solution of sugar of molar mass 342 g at 40 °C was evaporated to dryness, 34.2 g of dry solid was obtained. The solubility of sugar at 40 °C is",
+"ofp": "0115b95e7df8a79b"
+},
+{
+"fp": "c23e5b802a85ab9e",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "c23e5b802a85ab9e",
+"new": "In countries where the temperature falls below 273 K, salt is always sprinkled on the icy road in order to",
+"ofp": "d7a6395b101f57f7"
+},
+{
+"fp": "9841b233481591c9",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "4ee5c06e1b88c56d",
+"new": "117.0 g of sodium chloride was dissolved in 1.0 dm³ of distilled water at 25 °C. Determine the solubility in mol dm⁻³ of sodium chloride at that temperature [Na = 23, Cl = 35.5]",
+"ofp": "97f17d4cf52b63d8"
+},
+{
+"fp": "4ee5c06e1b88c56d",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "4ee5c06e1b88c56d",
+"new": "117.0 g of sodium chloride was dissolved in 1.0 dm³ of distilled water at 25 °C. Determine the solubility in mol dm⁻³ of sodium chloride at that temperature [Na = 23, Cl = 35.5]",
+"ofp": "97f17d4cf52b63d8"
+},
+{
+"fp": "b952a92b1bc7b8a3",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "eff06dca5b2c911a",
+"new": "If 10.5 g of lead (II) trioxonitrate (V) is dissolved in 20 cm³ of distilled water at 18 °C, the solubility of the solute in mol dm⁻³ is [Pb = 207, N = 14, O = 16]",
+"ofp": "cf0e437595d61f2d"
+},
+{
+"fp": "eff06dca5b2c911a",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "eff06dca5b2c911a",
+"new": "If 10.5 g of lead (II) trioxonitrate (V) is dissolved in 20 cm³ of distilled water at 18 °C, the solubility of the solute in mol dm⁻³ is [Pb = 207, N = 14, O = 16]",
+"ofp": "cf0e437595d61f2d"
+},
+{
+"fp": "33c8a70c2ce53bc9",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "acc8b898a7ce0e08",
+"new": "Calculate the solubility in mol dm⁻³ of 40 g of CuSO₄ dissolved in 100 g of water at 120 °C? [Cu = 64, S = 32, O = 16]",
+"ofp": "0efc41ee95e2912c"
+},
+{
+"fp": "acc8b898a7ce0e08",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "acc8b898a7ce0e08",
+"new": "Calculate the solubility in mol dm⁻³ of 40 g of CuSO₄ dissolved in 100 g of water at 120 °C? [Cu = 64, S = 32, O = 16]",
+"ofp": "0efc41ee95e2912c"
+},
+{
+"fp": "a7dc09cb5c52fd75",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "a7dc09cb5c52fd75",
+"new": "From the diagram above, find the amount of solute deposited when 200 cm\\(^3\\) of the solution is cooled from 55 °C to 40 °C.",
+"ofp": "b2c481aa1b4ed4ca"
+},
+{
+"fp": "a7dc09cb5c52fd75",
+"field": "option_b",
+"set": true,
+"format_only": true,
+"was": "b551d35d90ac2d36",
+"new": "0.20 mole",
+"ofp": "b2c481aa1b4ed4ca"
+},
+{
+"fp": "a7dc09cb5c52fd75",
+"field": "explanation",
+"set": true,
+"format_only": true,
+"was": "07611d0fc88241ec",
+"new": "Step 1: The graph gives moles of solute per 1 dm³ (1000 cm³) of saturated solution, so convert the volume: 200 cm³ = 0.20 dm³.\nStep 2: Read the line. At 40 °C the value is about 6.4 mol; at 55 °C it is about 7.5 mol.\nStep 3: Solute deposited per dm³ = 7.5 − 6.4 ≈ 1.05 mol.\nStep 4: For 0.20 dm³: amount deposited ≈ 1.05 × 0.20 ≈ 0.21 mol, which matches 0.20 mole.\nCommon mistake: using the 200 cm³ value directly without converting to dm³, which gives an answer in the hundreds of moles and is clearly impossible.\nSo the answer is 0.20 mole.",
+"ofp": "b2c481aa1b4ed4ca"
+},
+{
+"fp": "9ac2bc45f650e351",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "9ac2bc45f650e351",
+"new": "The solubilities of different solutes in a given solvent can be compared by",
+"ofp": "9f5fb12184665ea4"
+},
+{
+"fp": "a02015590e1c7b01",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "7b69f012b88ddc16",
+"new": "Potassium trioxochlorate (V) has a solubility of 1.5 mol dm⁻³ at 45 °C. On cooling this solution to a temperature of 20 °C, the solubility was found to be 0.5 mol dm⁻³. What mass of KClO₃ was crystallized out? [K = 39, Cl = 35.5 O = 16]",
+"ofp": "8de665d47be40c40"
+},
+{
+"fp": "7b69f012b88ddc16",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "7b69f012b88ddc16",
+"new": "Potassium trioxochlorate (V) has a solubility of 1.5 mol dm⁻³ at 45 °C. On cooling this solution to a temperature of 20 °C, the solubility was found to be 0.5 mol dm⁻³. What mass of KClO₃ was crystallized out? [K = 39, Cl = 35.5 O = 16]",
+"ofp": "8de665d47be40c40"
+},
+{
+"fp": "a02015590e1c7b01",
+"field": "option_a",
+"set": true,
+"format_only": true,
+"was": "056f99f2c3c319b7",
+"new": "1.00 g",
+"ofp": "8de665d47be40c40"
+},
+{
+"fp": "7b69f012b88ddc16",
+"field": "option_a",
+"set": true,
+"format_only": true,
+"was": "056f99f2c3c319b7",
+"new": "1.00 g",
+"ofp": "8de665d47be40c40"
+},
+{
+"fp": "a02015590e1c7b01",
+"field": "option_b",
+"set": true,
+"format_only": true,
+"was": "9b3e650eaa1ae48b",
+"new": "10.00 g",
+"ofp": "8de665d47be40c40"
+},
+{
+"fp": "7b69f012b88ddc16",
+"field": "option_b",
+"set": true,
+"format_only": true,
+"was": "9b3e650eaa1ae48b",
+"new": "10.00 g",
+"ofp": "8de665d47be40c40"
+},
+{
+"fp": "a02015590e1c7b01",
+"field": "option_c",
+"set": true,
+"format_only": true,
+"was": "f94568af0a45d7e9",
+"new": "12.25 g",
+"ofp": "8de665d47be40c40"
+},
+{
+"fp": "7b69f012b88ddc16",
+"field": "option_c",
+"set": true,
+"format_only": true,
+"was": "f94568af0a45d7e9",
+"new": "12.25 g",
+"ofp": "8de665d47be40c40"
+},
+{
+"fp": "a02015590e1c7b01",
+"field": "option_d",
+"set": true,
+"format_only": true,
+"was": "c13c045a25776f3e",
+"new": "122.50 g",
+"ofp": "8de665d47be40c40"
+},
+{
+"fp": "7b69f012b88ddc16",
+"field": "option_d",
+"set": true,
+"format_only": true,
+"was": "c13c045a25776f3e",
+"new": "122.50 g",
+"ofp": "8de665d47be40c40"
+},
+{
+"fp": "e602c9184c534969",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "a8f57ce6412e50ea",
+"new": "16.55 g of lead (II) trioxonitrate (V) was dissolved in 100 g of distilled water at 20 °C, calculate the solubility of the solute in mol dm⁻³ [Pb = 207, N = 14, O = 16]",
+"ofp": "234292be44905b0f"
+},
+{
+"fp": "a8f57ce6412e50ea",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "a8f57ce6412e50ea",
+"new": "16.55 g of lead (II) trioxonitrate (V) was dissolved in 100 g of distilled water at 20 °C, calculate the solubility of the solute in mol dm⁻³ [Pb = 207, N = 14, O = 16]",
+"ofp": "234292be44905b0f"
+},
+{
+"fp": "e602c9184c534969",
+"field": "option_a",
+"set": true,
+"format_only": true,
+"was": "8099bb18d4524a79",
+"new": "0.05",
+"ofp": "234292be44905b0f"
+},
+{
+"fp": "a8f57ce6412e50ea",
+"field": "option_a",
+"set": true,
+"format_only": true,
+"was": "8099bb18d4524a79",
+"new": "0.05",
+"ofp": "234292be44905b0f"
+},
+{
+"fp": "e602c9184c534969",
+"field": "option_b",
+"set": true,
+"format_only": true,
+"was": "f711835da5d2c5de",
+"new": "2.00",
+"ofp": "234292be44905b0f"
+},
+{
+"fp": "a8f57ce6412e50ea",
+"field": "option_b",
+"set": true,
+"format_only": true,
+"was": "f711835da5d2c5de",
+"new": "2.00",
+"ofp": "234292be44905b0f"
+},
+{
+"fp": "e602c9184c534969",
+"field": "option_c",
+"set": true,
+"format_only": true,
+"was": "2ed0804712cb223a",
+"new": "1.00",
+"ofp": "234292be44905b0f"
+},
+{
+"fp": "a8f57ce6412e50ea",
+"field": "option_c",
+"set": true,
+"format_only": true,
+"was": "2ed0804712cb223a",
+"new": "1.00",
+"ofp": "234292be44905b0f"
+},
+{
+"fp": "e602c9184c534969",
+"field": "option_d",
+"set": true,
+"format_only": true,
+"was": "4e0ce67e36444276",
+"new": "0.50",
+"ofp": "234292be44905b0f"
+},
+{
+"fp": "a8f57ce6412e50ea",
+"field": "option_d",
+"set": true,
+"format_only": true,
+"was": "4e0ce67e36444276",
+"new": "0.50",
+"ofp": "234292be44905b0f"
+},
+{
+"fp": "15de0b0b66047e47",
+"field": "option_b",
+"set": true,
+"format_only": true,
+"was": "7df3f043da39d2e6",
+"new": "deliquescence",
+"ofp": "f8e587d65f7ff350"
+},
+{
+"fp": "15de0b0b66047e47",
+"field": "explanation",
+"set": true,
+"format_only": true,
+"was": "74bf5eec6edc46d0",
+"new": "[b]Key idea:[/b] Efflorescence is the process in which a hydrated salt loses its water of crystallization to the air and turns into a powder.[br][b]Why the answer is right:[/b][ul][*]Water of crystallization is the water trapped in the crystal structure of a hydrated salt.[*]When the salt is left in the air, it gives up this water to the atmosphere.[*]The salt then crumbles into a powder, and this process is called efflorescence.[/ul][b]Why the others are wrong:[/b][ul][*]deliquescence: This is the opposite process: a substance absorbs moisture from the air and dissolves into a liquid.[*]effervescence: This means fizzing or bubbling caused by a gas being released, which is not about losing water of crystallization.[*]fluorescence: This is the emission of light by a substance after it absorbs radiation, so it has nothing to do with water.[/ul][b]Answer:[/b] efflorescence[br][b]Remember:[/b] Efflorescence means the salt effloresces (loses water to air and crumbles); deliquescence means the salt deliquesces (takes in water and melts).[br][b]Watch out:[/b] Choosing deliquescence because both processes involve water vapour in the air, but deliquescence is the reverse of what happens here.",
+"ofp": "f8e587d65f7ff350"
+},
+{
+"fp": "19519c622349b51c",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "19519c622349b51c",
+"new": "At 27 °C, 58.5 g of sodium chloride is present in 250 cm\\(^3\\) of a solution. The solubility of sodium chloride at this temperature is? (molar mass of sodium chloride = 111.0gmol\\(^{-1}\\))",
+"ofp": "69d2298ca5f6e8bf"
+},
+{
+"fp": "19519c622349b51c",
+"field": "option_a",
+"set": true,
+"format_only": true,
+"was": "57b756e96bea23c3",
+"new": "2.0 mol dm\\(^{-3}\\)",
+"ofp": "69d2298ca5f6e8bf"
+},
+{
+"fp": "19519c622349b51c",
+"field": "option_b",
+"set": true,
+"format_only": true,
+"was": "22ebc20d82dc038a",
+"new": "0.25 mol dm\\(^{-3}\\)",
+"ofp": "69d2298ca5f6e8bf"
+},
+{
+"fp": "19519c622349b51c",
+"field": "option_c",
+"set": true,
+"format_only": true,
+"was": "a0fd0df57fee102c",
+"new": "1.0 mol dm\\(^{-3}\\)",
+"ofp": "69d2298ca5f6e8bf"
+},
+{
+"fp": "19519c622349b51c",
+"field": "option_d",
+"set": true,
+"format_only": true,
+"was": "e67f5d945588e0ef",
+"new": "0.5 mol dm\\(^{-3}\\)",
+"ofp": "69d2298ca5f6e8bf"
+},
+{
+"fp": "b164c4439590e463",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "b164c4439590e463",
+"new": "A solution contains 20 g of solute in 180 g of solvent. If the solvent is water, what is the concentration of the solution in terms of mass by mass percentage",
+"ofp": "b9e4402f33cb8bf0"
+},
+{
+"fp": "b164c4439590e463",
+"field": "option_a",
+"set": true,
+"format_only": true,
+"was": "9efd4b22e52e2877",
+"new": "11.1%",
+"ofp": "b9e4402f33cb8bf0"
+},
+{
+"fp": "066f5ab0b8a3fe25",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "4db6afadb4f04289",
+"new": "If the solubility of KNO\\(_3\\) at 30 °C is 3.10 mol/dm\\(^3\\), a solution containing 303 g/dm\\(^3\\) KNO\\(_3\\) is likely to be",
+"ofp": "5ca58b03979e2741"
+},
+{
+"fp": "4db6afadb4f04289",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "4db6afadb4f04289",
+"new": "If the solubility of KNO\\(_3\\) at 30 °C is 3.10 mol/dm\\(^3\\), a solution containing 303 g/dm\\(^3\\) KNO\\(_3\\) is likely to be",
+"ofp": "5ca58b03979e2741"
+},
+{
+"fp": "523003853e963746",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "4bea1600c61193f7",
+"new": "127 g of sodium chloride was dissolved in 1.0 dm\\(^3\\) of distilled water at 25 °C. Determine the solubility in mol dm\\(^{-3}\\) of sodium chloride at that temperature. [Na = 23, Cl = 35.5]",
+"ofp": "d8465870fa63b045"
+},
+{
+"fp": "4bea1600c61193f7",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "4bea1600c61193f7",
+"new": "127 g of sodium chloride was dissolved in 1.0 dm\\(^3\\) of distilled water at 25 °C. Determine the solubility in mol dm\\(^{-3}\\) of sodium chloride at that temperature. [Na = 23, Cl = 35.5]",
+"ofp": "d8465870fa63b045"
+},
+{
+"fp": "213e3d76de9e7a55",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "288fe914591ebe41",
+"new": "25.0 g of potassium chloride were dissolved in 80 g of distilled water at 30 °C. Calculate the solubility of the solute in mol dm\\(^{-3}\\). [K = 39, Cl = 35.5]",
+"ofp": "a3f860f43991e79a"
+},
+{
+"fp": "288fe914591ebe41",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "288fe914591ebe41",
+"new": "25.0 g of potassium chloride were dissolved in 80 g of distilled water at 30 °C. Calculate the solubility of the solute in mol dm\\(^{-3}\\). [K = 39, Cl = 35.5]",
+"ofp": "a3f860f43991e79a"
+},
+{
+"fp": "213e3d76de9e7a55",
+"field": "option_a",
+"set": true,
+"format_only": true,
+"was": "6ee27f864bc18595",
+"new": "3.9 mol dm\\(^{-3}\\)",
+"ofp": "a3f860f43991e79a"
+},
+{
+"fp": "288fe914591ebe41",
+"field": "option_a",
+"set": true,
+"format_only": true,
+"was": "6ee27f864bc18595",
+"new": "3.9 mol dm\\(^{-3}\\)",
+"ofp": "a3f860f43991e79a"
+},
+{
+"fp": "213e3d76de9e7a55",
+"field": "option_b",
+"set": true,
+"format_only": true,
+"was": "b068a507628f7a79",
+"new": "4.6 mol dm\\(^{-3}\\)",
+"ofp": "a3f860f43991e79a"
+},
+{
+"fp": "288fe914591ebe41",
+"field": "option_b",
+"set": true,
+"format_only": true,
+"was": "b068a507628f7a79",
+"new": "4.6 mol dm\\(^{-3}\\)",
+"ofp": "a3f860f43991e79a"
+},
+{
+"fp": "213e3d76de9e7a55",
+"field": "option_c",
+"set": true,
+"format_only": true,
+"was": "7a266bfe973fc13a",
+"new": "4.0 mol dm\\(^{-3}\\)",
+"ofp": "a3f860f43991e79a"
+},
+{
+"fp": "288fe914591ebe41",
+"field": "option_c",
+"set": true,
+"format_only": true,
+"was": "7a266bfe973fc13a",
+"new": "4.0 mol dm\\(^{-3}\\)",
+"ofp": "a3f860f43991e79a"
+},
+{
+"fp": "213e3d76de9e7a55",
+"field": "option_d",
+"set": true,
+"format_only": true,
+"was": "8808936751502bcb",
+"new": "4.2 mol dm\\(^{-3}\\)",
+"ofp": "a3f860f43991e79a"
+},
+{
+"fp": "288fe914591ebe41",
+"field": "option_d",
+"set": true,
+"format_only": true,
+"was": "8808936751502bcb",
+"new": "4.2 mol dm\\(^{-3}\\)",
+"ofp": "a3f860f43991e79a"
+},
+{
+"fp": "c9d1b3f44462e60e",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "5d9fa5d84976c09b",
+"new": "On heating 12.5 g of saturated solution to dryness at 60 °C, 2 g of anhydrous salt was recovered, calculate its solubility in grams per 100 g of water.",
+"ofp": "7ae8c267151f46e9"
+},
+{
+"fp": "5d9fa5d84976c09b",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "5d9fa5d84976c09b",
+"new": "On heating 12.5 g of saturated solution to dryness at 60 °C, 2 g of anhydrous salt was recovered, calculate its solubility in grams per 100 g of water.",
+"ofp": "7ae8c267151f46e9"
+},
+{
+"fp": "106fe063c7a19a42",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "106fe063c7a19a42",
+"new": "What is the solubility of the salt if 0.4 mole of it dissolves in 250 cm\\(^3\\) of water?",
+"ofp": "9ba26628feafca01"
+},
+{
+"fp": "b11a4e2285dbf54e",
+"field": "option_c",
+"set": true,
+"format_only": true,
+"was": "a41d93a59ff0862b",
+"new": "scum is precipitated when soaps are used with hard water but not with detergents",
+"ofp": "5a5e23d2c790d1c5"
+},
+{
+"fp": "b11a4e2285dbf54e",
+"field": "option_d",
+"set": true,
+"format_only": true,
+"was": "a321ddd8bbac10b6",
+"new": "soaps form soluble salts with ions causing hardness of water while detergents do not",
+"ofp": "5a5e23d2c790d1c5"
+},
+{
+"fp": "b11a4e2285dbf54e",
+"field": "explanation",
+"set": true,
+"format_only": true,
+"was": "b83447102721cf3c",
+"new": "[b]Key idea:[/b] Soaps react with the calcium and magnesium ions in hard water to form insoluble scum, while detergents do not, so detergents clean better in hard water.[br][b]Why the answer is right:[/b][ul][*]Hard water contains Ca²⁺ and Mg²⁺ ions.[*]Soap reacts with these ions to form an insoluble solid, which is scum, and the scum wastes soap and sticks to clothes.[*]Detergents do not form scum with these ions, so they keep working in hard water. This is why detergents are better for laundry.[/ul][b]Why the others are wrong:[/b][ul][*]detergents are synthetic while soaps are not: Being synthetic is a fact about how they are made, not the reason detergents clean better. Some soaps are also made from synthetic chemicals.[*]detergents are more soluble in water than soaps: Both dissolve in water well, so solubility does not explain the difference in laundry performance.[*]soaps form soluble salts with ions causing hardness of water while detergents do not: The statement is wrong: soaps form insoluble salts (scum) with the hardness ions, not soluble ones.[*]soaps are in bars while detergents are in powder form: The physical form does not affect how well the product cleans clothes.[/ul][b]Answer:[/b] scum is precipitated when soaps are used with hard water but not with detergents[br][b]Remember:[/b] Soap + hard water = scum (insoluble). Detergent + hard water = no scum.[br][b]Watch out:[/b] Choosing the 'soluble salts' option by mixing up soluble and insoluble salts; soaps form insoluble scum with hardness ions.",
+"ofp": "5a5e23d2c790d1c5"
+},
+{
+"fp": "3a217a59f295449f",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "3a217a59f295449f",
+"new": "50 cm\\(^3\\) of a saturated solution of potassium trioxonitrate (V) at 40 °C contains 5.05 g of the salt. What is the solubility of potassium trioxonitrate (V) at 40 °C? (KNO\\(_3\\) = 101)",
+"ofp": "57c7c9e7581ecf74"
+},
+{
+"fp": "3a217a59f295449f",
+"field": "option_d",
+"set": true,
+"format_only": true,
+"was": "eb90deefe8dcb60d",
+"new": "2.5 mol dm⁻³",
+"ofp": "57c7c9e7581ecf74"
+},
+{
+"fp": "3a217a59f295449f",
+"field": "option_e",
+"set": true,
+"format_only": true,
+"was": "1a5b17caa974af50",
+"new": "5.0 mol dm⁻³",
+"ofp": "57c7c9e7581ecf74"
+},
+{
+"fp": "1093e7fc8d3f90b0",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "7da611fdc6664e4e",
+"new": "(a)(i) Explain what is meant by saturated solution\n(ii) Describe in outline, a suitable procedure for preparing a saturated solution of sodium trioxonitrate(V) at 30 °C.\n(iii) State two techniques that can be used to recover crystals of sodium trioxonitrate(V) from its saturated solution.\n(b) 1.0 dm\\(^3\\) of an aqueous solution at 90 °C contains 404 g of potassium trioxonitrate(V) and 245 g of potassium trioxochlorate (V).\n(i) Determine which of the two salts will separate out when the solution is cooled to 60 °C. N = 14, O = 16, Cl = 35.5, K = 39; Solubility of KNO\\(_3\\) in water at 60 °C = 5.14 mol dm\\(^{-3}\\), Solubility of KClO\\(_3\\) in water at 60 °C = 1.61 mol dm\\(^{-3}\\)\n(ii) Calculate the mass of salt that will separate out at 60 °C\n(c)(i) List two salts which cause hardness of water.\n(ii) Explain why temporary hardness of water result in the furring of kettle.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "7da611fdc6664e4e",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "7da611fdc6664e4e",
+"new": "(a)(i) Explain what is meant by saturated solution\n(ii) Describe in outline, a suitable procedure for preparing a saturated solution of sodium trioxonitrate(V) at 30 °C.\n(iii) State two techniques that can be used to recover crystals of sodium trioxonitrate(V) from its saturated solution.\n(b) 1.0 dm\\(^3\\) of an aqueous solution at 90 °C contains 404 g of potassium trioxonitrate(V) and 245 g of potassium trioxochlorate (V).\n(i) Determine which of the two salts will separate out when the solution is cooled to 60 °C. N = 14, O = 16, Cl = 35.5, K = 39; Solubility of KNO\\(_3\\) in water at 60 °C = 5.14 mol dm\\(^{-3}\\), Solubility of KClO\\(_3\\) in water at 60 °C = 1.61 mol dm\\(^{-3}\\)\n(ii) Calculate the mass of salt that will separate out at 60 °C\n(c)(i) List two salts which cause hardness of water.\n(ii) Explain why temporary hardness of water result in the furring of kettle.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "1093e7fc8d3f90b0",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "4826cfc8e6aea0cf",
+"new": "(a)(i) A saturated solution is one which will not dissolve any more of the solute at the given temperature in the presence of crystals of the solute.\n\n(ii) Preparation: To a given volume of distilled water at a temperature above 30 °C add NaNO\\(_3\\) crystals with stirring until no more dissolves, cool to 30 °C and decant the clear solution on top\n\n(iii) The two techniques are\n\n(a) Evaporation to dryness\n\n(b) Crystallization\n\n(b)(i) Concentration of each salt: KNO\\(_3\\) = \\(\\frac{404}{101}\\) = 4.0 mol dm\\(^{-3}\\)\n\nKClO\\(_3\\) = \\(\\frac{245}{122.5}\\) = 2.0 mol dm\\(^{-3}\\)\n\nFrom the information provided KClO\\(_3\\) will crystallize out at 60 °C, since 2.0 mol dm\\(^{-3}\\) is more than its solubility (1.61 mol dm\\(^{-3}\\)),\n\nwhile KNO\\(_3\\) will remain in solution since its solubility at 60 °C (5.14 mol dm\\(^{-3}\\)) is higher than the amount in solution.\n\n(ii) Excess salt = (2.0 -1.61) = 0.39 mole. Mass that will separate = 0.39 x 122.5 = 47.78 g\n\n(c)(i) Two salts which cause hardness of water are\n\n(a) Calcium hydrogen trioxocarbonate (IV) Ca(HCO\\(_3\\))\\(_2\\).\n\n(b) Calcium tetraoxosulphate(VI) CaSO\\(_4\\).\n\n(ii) If temporary hard water is boiled in kettle the calcium hydrogen trioxocarbonate(IV) salt causing the hardness decomposes forming the insoluble calcium trioxocarbonate (IV) which coats the inside of the kettle;\n\nCa(HCO\\(_3\\))\\(_{2(aq)}\\) -> CaCO\\(_3\\) + H\\(_2\\)O\\(_{(l)}\\) + CO\\(_{2(g)}\\) Soluble insolubl\n\nsoluble insoluble",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "7da611fdc6664e4e",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "371fcc51e2ff0274",
+"new": "(a)(i) A saturated solution is one which will not dissolve any more of the solute at the given temperature in the presence of crystals of the solute.\n\n(ii) Preparation: To a given volume of distilled water at a temperature above 30 °C add NaNO\\(_3\\) crystals with stirring until no more dissolves, cool to 30 °C and decant the clear solution on top\n\n(iii) The two techniques are\n\n(a) Evaporation to dryness\n\n(b) Crystallization\n\n(b)(i) Concentration of each salt: KNO\\(_3\\) = \\(\\frac{404}{101}\\) = 4.0 mol dm\\(^{-3}\\)\n\nKClO\\(_3\\) = \\(\\frac{245}{122.5}\\) = 2.0 mol dm\\(^{-3}\\)\n\nFrom the information provided KClO\\(_3\\) will crystallize out at 60 °C, since 2.0 mol dm\\(^{-3}\\) is more than its solubility (1.61 mol dm\\(^{-3}\\)),\n\nwhile KNO\\(_3\\) will remain in solution since its solubility at 60 °C (5.14 mol dm\\(^{-3}\\)) is higher than the amount in solution.\n\n(ii) Excess salt = (2.0 -1.61) = 0.39 mole. Mass that will separate = 0.39 x 122.5 = 47.78 g\n\n(c)(i) Two salts which cause hardness of water are\n\n(a) Calcium hydrogen trioxocarbonate (IV) Ca(HCO\\(_3\\))\\(_2\\).\n\n(b) Calcium tetraoxosulphate(VI) CaSO\\(_4\\).\n\n(ii) If temporary hard water is boiled in kettle the calcium hydrogen trioxocarbonate(IV) salt causing the hardness decomposes forming the insoluble calcium trioxocarbonate (IV) which coats the inside of the kettle;\n\nCa(HCO\\(_3\\))\\(_{2(aq)}\\) -> CaCO\\(_3\\) + H\\(_2\\)O\\(_{(l)}\\) + CO\\(_{2(g)}\\) Soluble insolubl\n\nsoluble insoluble",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "eb87e0bbd620ac08",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "f4f062627aff5a22",
+"new": "(a)(i) State two general methods of preparing soluble salts.\n(ii) Mention three pieces of apparatus required for determining the solubility of a salt at a given temperature.\n(b) The solubilities of two salts represented as K and L were determined at various temperatures. The results are shown in the table below:\n[table: Temperature ( °C) | 0 | 20 | 40 | 60 | 80 | 90 ; Solubility of K (mol dm\\(^{-3}\\)) | 0.38 | 0.46 | 0.54 | 0.62 | 0.69 | 0.73 ; Solubility of L (mol dm\\(^{-3}\\)) | 0.12 | 0.34 | 0.64 | 1.08 | 1.64 | 2.00]\n(i) Plot the solubility curves of K and L on the same graph. Use the curves to answer questions (ii) - (iv) below.\n(ii) What is the solubility of K at 50 °C?\n(iii) At what temperature is the solubility of L equal to 1.0 mol dm\\(^{-3}\\)?\n(iv) Over what temperature range is K more soluble than L?\n(v) Given that the molar mass of L is 101 g, determine whether a solution containing 3.4 g of L per 250 cm\\(^3\\) at 20 °C is saturated or unsaturated.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "f4f062627aff5a22",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "f4f062627aff5a22",
+"new": "(a)(i) State two general methods of preparing soluble salts.\n(ii) Mention three pieces of apparatus required for determining the solubility of a salt at a given temperature.\n(b) The solubilities of two salts represented as K and L were determined at various temperatures. The results are shown in the table below:\n[table: Temperature ( °C) | 0 | 20 | 40 | 60 | 80 | 90 ; Solubility of K (mol dm\\(^{-3}\\)) | 0.38 | 0.46 | 0.54 | 0.62 | 0.69 | 0.73 ; Solubility of L (mol dm\\(^{-3}\\)) | 0.12 | 0.34 | 0.64 | 1.08 | 1.64 | 2.00]\n(i) Plot the solubility curves of K and L on the same graph. Use the curves to answer questions (ii) - (iv) below.\n(ii) What is the solubility of K at 50 °C?\n(iii) At what temperature is the solubility of L equal to 1.0 mol dm\\(^{-3}\\)?\n(iv) Over what temperature range is K more soluble than L?\n(v) Given that the molar mass of L is 101 g, determine whether a solution containing 3.4 g of L per 250 cm\\(^3\\) at 20 °C is saturated or unsaturated.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "eb87e0bbd620ac08",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "924f8d30022b3726",
+"new": "(a)(i) - Neutralization of a base by an acid\n\n- Direct combination of elements\n\n(ii) Thermometer, water bath and stirrer\n\n(b)(i) The solubility of K at 50 °C is 0.58 mol/dm\\(^3\\)\n\n(ii) The solubility of L equals to 1.0 mol dm\\(^{-3}\\) at 57 °C\n\n(iii) K is more soluble than L over the temperature range of 0 °C to 31.5 °C\n\n(iv) Molar mass of L = 101 g\n\n3.4 g of L per 250 cm\\(^3\\) = \\(\\frac{1000}{250} \\times 3.4\\) = 13.6 g/dm\\(^3\\)\n\nAt 20 °C the solubility of L = 0.34 mol dm\\(^{-3}\\)\n\nIn grams: 101 × 0.34 = 34.34 g/dm\\(^3\\) at 20 °C. Since the concentration/solubility of 13.6 g/dm\\(^3\\) is lower than the required solubility of 34.34 g/dm\\(^3\\) at 20 °C, it is therefore not saturated ie. unsaturated\n\n[img: /static/uploads/mock_jamb/efc8c1359bbab360.png]",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "f4f062627aff5a22",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "0d737a4e5ec46239",
+"new": "(a)(i) - Neutralization of a base by an acid\n\n- Direct combination of elements\n\n(ii) Thermometer, water bath and stirrer\n\n(b)(i) The solubility of K at 50 °C is 0.58 mol/dm\\(^3\\)\n\n(ii) The solubility of L equals to 1.0 mol dm\\(^{-3}\\) at 57 °C\n\n(iii) K is more soluble than L over the temperature range of 0 °C to 31.5 °C\n\n(iv) Molar mass of L = 101 g\n\n3.4 g of L per 250 cm\\(^3\\) = \\(\\frac{1000}{250} \\times 3.4\\) = 13.6 g/dm\\(^3\\)\n\nAt 20 °C the solubility of L = 0.34 mol dm\\(^{-3}\\)\n\nIn grams: 101 × 0.34 = 34.34 g/dm\\(^3\\) at 20 °C. Since the concentration/solubility of 13.6 g/dm\\(^3\\) is lower than the required solubility of 34.34 g/dm\\(^3\\) at 20 °C, it is therefore not saturated ie. unsaturated\n\n[img: /static/uploads/mock_jamb/efc8c1359bbab360.png]",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "7f0e6b4df62bec43",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "1a97ee8261527d37",
+"new": "If the solubility of KHCO₃ is 0.40 mol dm⁻³ at room temperature, calculate the mass of KHCO₃ in 100 cm³ of the solution at this temperature. [KHCO₃ = 100]",
+"ofp": "1ad1c0e6bec39533"
+},
+{
+"fp": "1a97ee8261527d37",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "1a97ee8261527d37",
+"new": "If the solubility of KHCO₃ is 0.40 mol dm⁻³ at room temperature, calculate the mass of KHCO₃ in 100 cm³ of the solution at this temperature. [KHCO₃ = 100]",
+"ofp": "1ad1c0e6bec39533"
+},
+{
+"fp": "7f0e6b4df62bec43",
+"field": "option_a",
+"set": true,
+"format_only": true,
+"was": "e34a7621addbbe5a",
+"new": "4.0 g",
+"ofp": "1ad1c0e6bec39533"
+},
+{
+"fp": "1a97ee8261527d37",
+"field": "option_a",
+"set": true,
+"format_only": true,
+"was": "e34a7621addbbe5a",
+"new": "4.0 g",
+"ofp": "1ad1c0e6bec39533"
+},
+{
+"fp": "7f0e6b4df62bec43",
+"field": "option_b",
+"set": true,
+"format_only": true,
+"was": "dc4e79b835a9079e",
+"new": "10.0 g",
+"ofp": "1ad1c0e6bec39533"
+},
+{
+"fp": "1a97ee8261527d37",
+"field": "option_b",
+"set": true,
+"format_only": true,
+"was": "dc4e79b835a9079e",
+"new": "10.0 g",
+"ofp": "1ad1c0e6bec39533"
+},
+{
+"fp": "7f0e6b4df62bec43",
+"field": "option_c",
+"set": true,
+"format_only": true,
+"was": "b87ace8a34d74dba",
+"new": "40.0 g",
+"ofp": "1ad1c0e6bec39533"
+},
+{
+"fp": "1a97ee8261527d37",
+"field": "option_c",
+"set": true,
+"format_only": true,
+"was": "b87ace8a34d74dba",
+"new": "40.0 g",
+"ofp": "1ad1c0e6bec39533"
+},
+{
+"fp": "7f0e6b4df62bec43",
+"field": "option_d",
+"set": true,
+"format_only": true,
+"was": "bb29212eb2914515",
+"new": "100.0 g",
+"ofp": "1ad1c0e6bec39533"
+},
+{
+"fp": "1a97ee8261527d37",
+"field": "option_d",
+"set": true,
+"format_only": true,
+"was": "bb29212eb2914515",
+"new": "100.0 g",
+"ofp": "1ad1c0e6bec39533"
+},
+{
+"fp": "7f0e6b4df62bec43",
+"field": "explanation",
+"set": true,
+"format_only": true,
+"was": "47af331ca59668d8",
+"new": "[b]Step 1: Number of moles from concentration and volume[/b][br][b]Formula:[/b] \\(n = c \\times V\\)[br][b]Where:[/b][ul][*]\\(n\\) = number of moles of solute (in mol)[*]\\(c\\) = concentration (solubility) of the solution (in mol/dm³)[*]\\(V\\) = volume of the solution (in dm³)[/ul][b]Given:[/b][ul][*]\\(c = 0.40\\ \\text{mol/dm}^{3}\\)[*]\\(V = 0.1\\ \\text{dm}^{3}\\) (100 cm³ converted to dm³)[/ul][b]Find:[/b] \\(n\\)[br][b]Solution:[/b][br]The question gives the volume as 100 cm³. Convert it to dm³ by dividing by 1000, since 1 dm³ = 1000 cm³:[br]\\(V = \\frac{100}{1000} = 0.1\\ \\text{dm}^{3}\\)[br]Substitute the given values into \\(n = c \\times V\\):[br]\\(n = 0.40 \\times 0.1\\)[br]\\(n = 0.04\\ \\text{mol}\\)[br][b]Step 2: Mass from moles and molar mass[/b][br][b]Formula:[/b] \\(m = n \\times M\\)[br][b]Where:[/b][ul][*]\\(m\\) = mass of solute (in g)[*]\\(n\\) = number of moles (in mol)[*]\\(M\\) = molar mass (in g/mol)[/ul][b]Given:[/b][ul][*]\\(n = 0.04\\ \\text{mol}\\) (from the previous part)[*]\\(M = 100\\ \\text{g/mol}\\) (given in the question as KHCO₃ = 100)[/ul][b]Find:[/b] \\(m\\)[br][b]Solution:[/b][br]Substitute the values into \\(m = n \\times M\\):[br]\\(m = 0.04 \\times 100\\)[br]\\(m = 4.0\\ \\text{g}\\)[br][b]Answer:[/b] \\(4.0\\ \\text{g}\\)[br][b]Watch out:[/b] Forgetting to multiply the concentration by the volume gives 0.40 mol × 100 g/mol = 40.0 g.",
+"ofp": "1ad1c0e6bec39533"
+},
+{
+"fp": "1a97ee8261527d37",
+"field": "explanation",
+"set": true,
+"format_only": true,
+"was": "47af331ca59668d8",
+"new": "[b]Step 1: Number of moles from concentration and volume[/b][br][b]Formula:[/b] \\(n = c \\times V\\)[br][b]Where:[/b][ul][*]\\(n\\) = number of moles of solute (in mol)[*]\\(c\\) = concentration (solubility) of the solution (in mol/dm³)[*]\\(V\\) = volume of the solution (in dm³)[/ul][b]Given:[/b][ul][*]\\(c = 0.40\\ \\text{mol/dm}^{3}\\)[*]\\(V = 0.1\\ \\text{dm}^{3}\\) (100 cm³ converted to dm³)[/ul][b]Find:[/b] \\(n\\)[br][b]Solution:[/b][br]The question gives the volume as 100 cm³. Convert it to dm³ by dividing by 1000, since 1 dm³ = 1000 cm³:[br]\\(V = \\frac{100}{1000} = 0.1\\ \\text{dm}^{3}\\)[br]Substitute the given values into \\(n = c \\times V\\):[br]\\(n = 0.40 \\times 0.1\\)[br]\\(n = 0.04\\ \\text{mol}\\)[br][b]Step 2: Mass from moles and molar mass[/b][br][b]Formula:[/b] \\(m = n \\times M\\)[br][b]Where:[/b][ul][*]\\(m\\) = mass of solute (in g)[*]\\(n\\) = number of moles (in mol)[*]\\(M\\) = molar mass (in g/mol)[/ul][b]Given:[/b][ul][*]\\(n = 0.04\\ \\text{mol}\\) (from the previous part)[*]\\(M = 100\\ \\text{g/mol}\\) (given in the question as KHCO₃ = 100)[/ul][b]Find:[/b] \\(m\\)[br][b]Solution:[/b][br]Substitute the values into \\(m = n \\times M\\):[br]\\(m = 0.04 \\times 100\\)[br]\\(m = 4.0\\ \\text{g}\\)[br][b]Answer:[/b] \\(4.0\\ \\text{g}\\)[br][b]Watch out:[/b] Forgetting to multiply the concentration by the volume gives 0.40 mol × 100 g/mol = 40.0 g.",
+"ofp": "1ad1c0e6bec39533"
+},
+{
+"fp": "18c03520f5f07c11",
+"field": "option_d",
+"set": true,
+"format_only": true,
+"was": "f56c72f4a9509069",
+"new": "form a curdy precipitate with soft water",
+"ofp": "16eab0e7d59860b8"
+},
+{
+"fp": "18c03520f5f07c11",
+"field": "explanation",
+"set": true,
+"format_only": true,
+"was": "9e99a613260e7601",
+"new": "[b]Key idea:[/b] Soapless detergents keep lathering in hard water because their calcium and magnesium salts are soluble, so they do not form scum.[br][b]Why the answer is right:[/b][ul][*]Hard water contains calcium and magnesium ions.[*]Soap reacts with these ions to form insoluble scum, so it stops lathering.[*]Soapless detergents form soluble calcium and magnesium salts instead, so they still lather readily with hard water.[/ul][b]Why the others are wrong:[/b][ul][*]increase the surface tension of water: Detergents lower the surface tension of water, which helps them wet and clean surfaces.[*]cause hydrolysis of salts in water: Detergent salts do not undergo significant hydrolysis, so they do not produce this effect.[*]form a curdy precipitate with soft water: Curdy scum is formed by soap in hard water, not by soapless detergents in soft water.[/ul][b]Answer:[/b] lather readily with hard water[br][b]Watch out:[/b] Students often link the curdy scum to detergents, when scum is formed by soap in hard water.",
+"ofp": "16eab0e7d59860b8"
+},
+{
+"fp": "18c03520f5f07c11",
+"field": "explanation",
+"set": true,
+"format_only": true,
+"was": "f5fe40341112e8d1",
+"new": "[b]Key idea:[/b] Soapless detergents work well in both soft and hard water because their salts do not react with the calcium and magnesium ions that cause hard water.[br][b]Why the answer is right:[/b][ul][*]Soap forms a scum with the calcium and magnesium ions in hard water, so it lathers poorly there.[*]Soapless detergents do not form this scum, so they still lather readily in hard water.[*]So the statement 'lather readily with hard water' is the correct one.[/ul][b]Why the others are wrong:[/b][ul][*]increase the surface tension of water: Detergents lower surface tension, which is why they spread and clean well.[*]cause hydrolysis of salts in water: Detergents are not known for hydrolysing salts; this is not a property they are tested on.[*]form a curdy precipitate with soft water: It is soap, not soapless detergent, that forms curdy scum, and soft water is the one where soap works well.[/ul][b]Answer:[/b] lather readily with hard water[br][b]Remember:[/b] Soapless detergent works in hard water; soap fails in hard water.[br][b]Watch out:[/b] Choosing the option about curdy precipitate by mixing up soap, which forms scum in hard water, with soapless detergents.",
+"ofp": "16eab0e7d59860b8"
+},
+{
+"fp": "6e09d0190c83b37a",
+"field": "option_a",
+"set": true,
+"format_only": true,
+"was": "276c9e44caebdc1f",
+"new": "Pb(NO\\(_3\\))\\(_{2(aq)}\\) and NaCl\\(_{(aq)}\\)",
+"ofp": "77d8a5e37cec4b6c"
+},
+{
+"fp": "6e09d0190c83b37a",
+"field": "option_b",
+"set": true,
+"format_only": true,
+"was": "c13400e4c88b3162",
+"new": "MgSO\\(_{4(aq)}\\) and HCl\\(_{(aq)}\\)",
+"ofp": "77d8a5e37cec4b6c"
+},
+{
+"fp": "6e09d0190c83b37a",
+"field": "option_c",
+"set": true,
+"format_only": true,
+"was": "65c40408a7c41179",
+"new": "ZnCl\\(_{2(aq)}\\) and Na\\(_2\\)SO\\(_{4(aq)}\\)",
+"ofp": "77d8a5e37cec4b6c"
+},
+{
+"fp": "6e09d0190c83b37a",
+"field": "option_d",
+"set": true,
+"format_only": true,
+"was": "32bc55215521736b",
+"new": "NaOH\\(_{(aq)}\\) and HNO\\(_{3(aq)}\\)",
+"ofp": "77d8a5e37cec4b6c"
+},
+{
+"fp": "1c7cdf71ff799683",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "20b5a7296692f3d4",
+"new": "What process is illustrated below? S\\(_{(s)}\\) \\(\\overset{\\text{H}_2\\text{O}}{\\rightleftharpoons}\\) S\\(_{(aq)}\\)",
+"ofp": "7360f035aa39e618"
+},
+{
+"fp": "20b5a7296692f3d4",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "20b5a7296692f3d4",
+"new": "What process is illustrated below? S\\(_{(s)}\\) \\(\\overset{\\text{H}_2\\text{O}}{\\rightleftharpoons}\\) S\\(_{(aq)}\\)",
+"ofp": "7360f035aa39e618"
+},
+{
+"fp": "c1c87bed54ac6a48",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "3159c9922e78b78b",
+"new": "(a)(i) A saturated solution is one that will dissolve no more of the solute at a particular temperature in the presence of excess solute.\n\n(ii) Solubility is the maximum amount of solute (number of moles/mass) that dissolves in 1 dm\\(^3\\) of solvent at a particular temperature.\n\n(b) Mass of saturated solution = 17.85 − 7.16 = 10.69 g\n\nMass of dry salt = 9.30 − 7.16 = 2.14 g\n\nVolume of solution = 10.69 cm\\(^3\\)\n\nSince volume of solution = \\(\\frac{mass}{density}\\)\n\nand density = 1.00 g/cm\\(^3\\)\n\n(i) Solubility in g/dm\\(^3\\)\n\n10.69 cm\\(^3\\) of solution Y contains 2.14 g of salt Y\n\n1 cm\\(^3\\) of solution Y contains \\(\\frac{2.14 }{10.69}\\)\n\n1000 cm\\(^3\\) = \\(\\frac{2.14 \\times 1000}{10.69}\\) = 200.19 g/dm\\(^3\\)\n\n(ii) Solubility in mol/dm\\(^3\\) = \\(\\frac{\\text{solubility in g/dm}^3}{\\text{molar mass of salt Y}}\\)\n\n= \\(\\frac{200.19}{100}\\)\n\n= 2.00 mol/dm\\(^3\\)\n\n(c) NaCl — Ionic or electrovalent bond\n\nCO\\(_{2}\\) — van der Waals forces\n\nSiO\\(_2\\) — Covalent bond\n\nAl\\(_{(s)}\\) — Metallic bond.\n\n(d)(i) Reactivity is due to loss of electrons, i.e the ease of electron loss, hence ionization energy decreases down the group.\n\n(ii) Mg has more valence electrons contributing to the stronger binding energy compared to Na.\n\n(iii) Potassium loses electron more readily than sodium, has lower ionization energy than sodium.\n\n(e)(i) Isotopes are atoms of the same element with the same atomic number but different mass number.\n\n(ii) Li = \\(\\frac{2 \\times 6}{27}\\) + \\(\\frac{25 \\times 7}{27}\\)\n\n= 6.925",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "574166cab4284f1a",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "26705d5f4e8a5b66",
+"new": "When 100 cm³ of a saturated solution of KClO₃ at 40 °C is evaporated, 14 g of the salt is recovered. What is the solubility of KClO₃ at 40 °C? [KClO₃ = 122.5]",
+"ofp": "9d41f4ed89828eb9"
+},
+{
+"fp": "26705d5f4e8a5b66",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "26705d5f4e8a5b66",
+"new": "When 100 cm³ of a saturated solution of KClO₃ at 40 °C is evaporated, 14 g of the salt is recovered. What is the solubility of KClO₃ at 40 °C? [KClO₃ = 122.5]",
+"ofp": "9d41f4ed89828eb9"
+},
+{
+"fp": "574166cab4284f1a",
+"field": "option_c",
+"set": true,
+"format_only": true,
+"was": "04342d484bfa8662",
+"new": "1.14 mol dm⁻³",
+"ofp": "9d41f4ed89828eb9"
+},
+{
+"fp": "26705d5f4e8a5b66",
+"field": "option_c",
+"set": true,
+"format_only": true,
+"was": "04342d484bfa8662",
+"new": "1.14 mol dm⁻³",
+"ofp": "9d41f4ed89828eb9"
+},
+{
+"fp": "f34d2cafa49de247",
+"field": "option_a",
+"set": true,
+"format_only": true,
+"was": "e64e51711f005613",
+"new": "Pb(NO₃)₂",
+"ofp": "6936237883e17c1a"
+},
+{
+"fp": "f34d2cafa49de247",
+"field": "option_d",
+"set": true,
+"format_only": true,
+"was": "599d4cce41a3a26a",
+"new": "AgCl",
+"ofp": "6936237883e17c1a"
+},
+{
+"fp": "f34d2cafa49de247",
+"field": "explanation",
+"set": true,
+"format_only": true,
+"was": "dc58c6786f5eb307",
+"new": "[b]Rule:[/b] Solubility rules tell us which common salts dissolve in water, and silver chloride is one of the few chlorides that does not.[br][b]Applying it:[/b][ul][*]All nitrates are soluble, so Pb(NO\\(_3\\))\\(_2\\) and AgNO\\(_3\\) both dissolve.[*]All sodium salts are soluble, so Na\\(_2\\)CO\\(_3\\) dissolves.[*]Most chlorides are soluble, but chlorides of silver, lead and mercury(I) are not. AgCl is therefore insoluble.[/ul][b]Why the others are wrong:[/b][ul][*]Pb(NO₃)₂: Lead(II) nitrate is soluble because all nitrates dissolve in water.[*]Na₂CO₃: Sodium carbonate is soluble because all sodium salts dissolve in water.[*]AgNO₃: Silver nitrate is soluble; the silver ion only makes chlorides, bromides and iodides insoluble, not nitrates.[/ul][b]Answer:[/b] AgCl[br][b]Remember:[/b] Nitrates and sodium salts are always soluble; for chlorides, remember the exceptions Ag, Pb and Hg(I).[br][b]Watch out:[/b] Thinking that any salt containing silver or lead is insoluble, which wrongly rules out AgNO\\(_3\\) and Pb(NO\\(_3\\))\\(_2\\).",
+"ofp": "6936237883e17c1a"
+},
+{
+"fp": "b0fb41451f1e302f",
+"field": "option_c",
+"set": true,
+"format_only": true,
+"was": "74421a8f2c4c9056",
+"new": "most solid solutes decreases with increase in temperature",
+"ofp": "9322fa480064cce5"
+},
+{
+"fp": "f962c5bd4851b8bc",
+"field": "option_b",
+"set": true,
+"format_only": true,
+"was": "331606b349c5fa8a",
+"new": "are in powdered form",
+"ofp": "6e26bf2e073bb11f"
+},
+{
+"fp": "f962c5bd4851b8bc",
+"field": "explanation",
+"set": true,
+"format_only": true,
+"was": "63579a80fdada51d",
+"new": "[b]Key idea:[/b] Detergents lather well even in hard water, where soap forms scum and does not lather properly.[br][b]Why the answer is right:[/b][ul][*]Soap reacts with calcium and magnesium ions in hard water to form scum, so it lathers poorly.[*]Detergents do not form scum with these ions, so they lather readily with water, even in hard water.[*]This is the real chemical advantage of detergents over soap.[/ul][b]Why the others are wrong:[/b][ul][*]are readily available: Availability is not a chemical property that makes detergents better than soap.[*]are in powdered form: The powder form is not an advantage, and it does not describe how the cleaning agent works.[*]are non-biodegradable: Being non-biodegradable is a disadvantage, because such substances persist and pollute water.[/ul][b]Answer:[/b] lather readily with water[br][b]Remember:[/b] Soap scums in hard water; detergents do not, so detergents lather.[br][b]Watch out:[/b] Choosing non-biodegradable treats a harmful property as a benefit; it is actually a drawback because it pollutes the environment.",
+"ofp": "6e26bf2e073bb11f"
+},
+{
+"fp": "0f147ba7439de8bd",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "0f147ba7439de8bd",
+"new": "(a) (i) Define saturated solution.\n(ii) The solubility of KNO\\(_3\\) at 20 °C was 3.00 mol dm\\(^{-3}\\). If 67.0 g of KNO\\(_3\\) was added to 250 cm\\(^{3}\\) of water and stirred at 20 °C, determine whether the solution formed was saturated or not at that temperature. [ KNO\\(_3\\) = 101.0 ]\n(b) (i) Distinguish between dative bond and covalent bond.\n(ii) Explain why sugar and common salt do not conduct electricity in the solid state.\n(iii) State the type of intermolecular forces present in: I. hydrogen fluoride; II argon.\n(iv) Consider the compounds with the following structures. S - H ---- N and O - H ---- N In which of the compounds is the hydrogen bond stronger? Give reason for your answer.\n(c) (i) State Dalton's Law of Partial Pressure.\n(ii) If 200 cm\\(^3\\) of carbon (IV) oxide were collected over water at 18 °C and 700 mmHg, determine the volume of the dry gas at s.t.p. [ standard vapour pressure of water at 18 °C = 15 mmHg]",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "0f147ba7439de8bd",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "3d08060bcc7294bf",
+"new": "(a)(i) A saturated solution is that which contains the maximum amount of solute it can dissolve at a given temperature (in the presence of undissolved solute).\n\n(ii) solubility of KNO\\(_3\\) in g dm\\(^{-3}\\) = 3.00 × 101 = 303\n\n1000 cm\\(^{3}\\) of saturated solution ---- 303 g\n\n250 cm\\(^{3}\\) of the solution = \\(\\frac{303 \\times 250}{1000}\\) = 75.8 g.\n\nSince the quantity of KNO\\(_3\\) added (67.0) to 250 cm\\(^{3}\\) of water is less than maximum amount required to form a saturated solution, then the solution is unsaturated.\n\n(b)(i) In dative bond, only one of the participating atoms/species donates the electrons to be shared by both atoms while in covalent bond both participating atoms/species contribute equally the electrons being shared.\n\n(ii) Sugar is covalent while common salt (NaCl) is electrovalent/ionic. Electrical conductivity (in compounds) depends on presence of mobile ions. Sugar does not conduct electricity because it does not contain ions (they are molecules) while solid common salt does not conduct electricity because its ions are not mobile.\n\n(iii) I. Hydrogen bond.\n\nII. Van der Waals forces.\n\n(iv) O - H --- N Because oxygen is more electronegative and smaller in size than sulphur.\n\n(c)(i) The total pressure exerted by a mixture of gases which do not-react chemically is equal to the sum of the individual partial pressures of the gases in the mixture.\n\n(ii) pressure of the dry gas (P\\(_1\\) = 700 - 15 = 685 mmHg, V\\(_1\\) = 200 cm\\(^3\\), T\\(_1\\) = 18 °C = 273 + 18 = 291 K, P\\(_2\\) = 760 mmHg, T\\(_2\\) = 273\n\n\\(\\frac{P_1V_1}{T_1}\\) =\\(\\frac{P_2V_2}{T_2}\\)\n\nV\\(_2\\) = \\(\\frac{P_1V_1T_2}{P_2T_1}\\)\n\n\\(\\frac{685 \\times 200 \\times 273}{760 \\times 291}\\)\n\n= 169.1 cm\\(^{3}\\)",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "d1e0aa12d8331dac",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "d1e0aa12d8331dac",
+"new": "Credit will be given for strict adherence to the instructions, for observations precisely recorded, and for accurate inferences. All tests, observations, and inferences must be clearly entered in your answer book, in ink, at the time they are made.\nC and D are inorganic salts. X is a solution of an inorganic compound. Carry out the following exercises on C, D and X. Record your observations and identify any gas(es) involved. State the conclusion drawn from the result of each test.\n(a)(i) Add about 5 cm\\(^3\\) of distilled water to C in a test tube and shake thoroughly, Divide the resulting solution into two portions.\n(ii) Put about 2 cm\\(^3\\) of X into a separate test tube and add the first portion of solution in (a)(i) To the second portion of the resulting solution in (a)(i), add few drops of BaCl\\(_{2(aq)}\\) followed by excess dil. HCl.\n(b) Add about 10 cm\\(^3\\) of distilled water to D in a boiling tube and shake thoroughly.\n(i) To about 2 cm\\(^3\\) portion of the resulting solution in a test tube, add NaOH\\(_{(aq)}\\) in drops and then in excess\n(ii) To another 2 cm\\(^3\\) portion of the resulting solution add few drops of K\\(_2\\)CrO\\(_{4(aq)}\\)",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "d1e0aa12d8331dac",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "9f1e18d0bf3b04ab",
+"new": "[table: | Test | Observation | Inference ; (a)(i) | C\\(_{(s)}\\) | C dissolved to give a colourless solution | ; (ii) | C\\(_{(aq)}\\) + X\\(_{(aq)}\\) | X decolourized/turned colourless | C is a reducing agent ; (iii) | C\\(_{(aq)}\\) + BaCl\\(_{2(aq)}\\) | White precipitate | SO\\(_4^{2-}\\), SO\\(_3^{2-}\\) or S\\(^{2-}\\) or SO\\(_3^{2-}\\) ; | + excess HCl\\(_{(aq)}\\) | precipitate dissolved/precipitate soluble | SO\\(^{2-}_3\\) confirmed ; (b) | D\\(_{(s)}\\) + distilled water | D dissolved to give a colourless solution | ; (i) | D\\(_{(aq)}\\) NaOH\\(_{(aq)}\\) in drops + excess NaOH | White precipitate precipitate dissolved/precipitate | Pb\\(^{2+}\\) or Ca\\(^{2+}\\) Pb\\(^{2+}\\) ; (ii) | D\\(_{(aq)}\\) + K\\(_2\\)CrO\\(_{4(aq)}\\) | Yellow precipitate | Pb\\(^{2+}\\) confirmed]",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "4131c0b5d21bd102",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "65d144629919cde8",
+"new": "On evaporation to dryness, 250 cm³ of saturated solution of salt X with relative molar mass 101 gave 50.5 g of the salt. What is the solubility of the salt?",
+"ofp": "c6279a298c3961cc"
+},
+{
+"fp": "65d144629919cde8",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "65d144629919cde8",
+"new": "On evaporation to dryness, 250 cm³ of saturated solution of salt X with relative molar mass 101 gave 50.5 g of the salt. What is the solubility of the salt?",
+"ofp": "c6279a298c3961cc"
+},
+{
+"fp": "4131c0b5d21bd102",
+"field": "option_c",
+"set": true,
+"format_only": true,
+"was": "4be47bab98af874c",
+"new": "4.0 mol dm⁻³",
+"ofp": "c6279a298c3961cc"
+},
+{
+"fp": "65d144629919cde8",
+"field": "option_c",
+"set": true,
+"format_only": true,
+"was": "4be47bab98af874c",
+"new": "4.0 mol dm⁻³",
+"ofp": "c6279a298c3961cc"
+},
+{
+"fp": "4131c0b5d21bd102",
+"field": "option_d",
+"set": true,
+"format_only": true,
+"was": "1509ab9e7a23bc84",
+"new": "5.0 mol dm⁻³",
+"ofp": "c6279a298c3961cc"
+},
+{
+"fp": "65d144629919cde8",
+"field": "option_d",
+"set": true,
+"format_only": true,
+"was": "1509ab9e7a23bc84",
+"new": "5.0 mol dm⁻³",
+"ofp": "c6279a298c3961cc"
+},
+{
+"fp": "9d6d58a93801a8e9",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "9d6d58a93801a8e9",
+"new": "(a) Define the term solubility.\n(b) The table below gives the solubility of salt Z at various temperatures\n[table: Temperature (°C) | 0 | 10 | 20 | 30 | 40 | 50 | 60 ; Solubility (mol dm\\(^{-3}\\)) | 0.13 | 0.21 | 0.31 | 0.45 | 0.63 | 0.85 | 1.10]\n(i) Plot a graph of solubility against temperature.\n(ii) From the graph determine the solubility of salt Z at 35 °C.\n(iii) If 100 cm\\(^{3}\\) of the saturated solution is cooled from 55 °C to 35 °C, calculate the mass of salt Z that would crystallize out. [Molar mass of salt Z = 100 g]\n(c)(i) Write a balanced equation to illustrate the reaction of Al\\(_2\\)O\\(_3\\) with dilute I. HCl; II. NaOH.\n(ii) What is the name given to an oxide that exhibits both acidic and basic properties?\n(iii) Give one metallic oxide which exhibits these properties.\n(d)(i) Determine the oxidation number of: I. Al in [Al (H\\(_2\\)O)\\(_6\\)]\\(^{3+}\\); II. H in NaH.\n(ii) Give the IUPAC name of each of the following substances; I. CuSO\\(_4\\).5H\\(_2\\)O; II. CaCO\\(_3\\); III. KMnO\\(_4\\).",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "9d6d58a93801a8e9",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "d9647f330cde3b14",
+"new": "(a) Solubility is the maximum amount of solute that would dissolve / be contained in 1 dm\\(^3\\) of solution at a given temperature.\n\n(b)(i)\n\n[img: /static/uploads/mock_jamb/5bcc65622c6f489a.png]\n\n(ii) At 35 °C, solubility = 0.50 to 0.55 mol dm\\(^{-3}\\) range\n\n(iii) Solubility @ 55 °C = 0.95 to 0.98 mol dm\\(^{-3}\\)\n\n1 dm\\(^3\\) contains 0.97 × 100 = 97 g\n\n100 cm\\(^3\\) will contain \\(\\frac{97 \\times 100}{1000}\\) = 9.7 g\n\nSolubility @ 35 °C = 0.54 mol dm\\(^{-3}\\)\n\n1 dm\\(^3\\) contains 0.54 × 100 = 54 g\n\n100 cm\\(^3\\) will contain \\(\\frac{54 \\times 100}{1000}\\) = 5.4 g\n\nMass of salt that would crystallize out = 9.7 - 5.4 = 4.3 g\n\n(c)(i) (I) Al\\(_2\\)O\\(_{3(s)}\\) + 6HCl\\(_{(aq)}\\) \\(\\to\\) 2AlCl\\(_{3(aq)}\\) + 3H\\(_2\\)O\\(_{(l)}\\)\n\n(II) Al\\(_2\\)O\\(_{3(s)}\\) + 2NaOH\\(_{(aq)}\\) + 3H\\(_2\\)O\\(_{(l)}\\) \\(\\to\\) 2NaAl(OH)\\(_4\\)\n\n(ii) Amphoteric\n\n(iii) ZnO / PbO / SnO /Al\\(_2\\)O\\(_3\\)\n\nd)(i) I [Al(H\\(_2\\)O)\\(_6\\)]\\(^{3+}\\) = x + (0) = +3\n\nx = +3\n\nAl = +3\n\n(II) NaH = 1+ x = 0\n\nx = —1\n\nH = — 1\n\n(ii)(I) Copper (II) tetraoxosulphate VI pentahydrate\n\n(II) Calcium trioxocarbonate IV\n\n(III) Potassium tetraoxomanganate VII.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "4e2774f6b38e1c0a",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "4e2774f6b38e1c0a",
+"new": "(a)(i) Name two gases that could be used to perform the fountain experiment.\n(ii) State the physical property which makes the gases suitable for the experiment in (a)(i)\n(b)(i) Define each of the following terms: I. solubility; II. saturated solution.\n(ii) State two factors that affect the solubility of a solid in a liquid.\n(iii) A salt Z of mass 10.2 g was dissolved in 15.4 cm\\(^3\\) of distilled water at 40 °C. Calculate the solubility of Z in mol dm\\(^{-3}\\) at 40 °C. [Mr (Z) = 331].\n(c)(i) Town water supplies that have passed through iron pipes contain P and Q ions. In the presence of air, P ions are slowly converted to Q ions.\nI. Identify P and Q ions. II. Write a balanced equation for the reaction between P ions, hydrogen ions and oxygen to give Q ions and water.\n(ii) Explain briefly a test to confirm the purity of water.\n(iii) State the effect of:\nI. boiling a temporarily hard water. II. adding sodium trioxocarbonate (IV) crystals to permanent hard water;\n(iv) Write a balanced equation for the process in (c)(iii)I.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "4e2774f6b38e1c0a",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "e115a58b7d65cb8a",
+"new": "(a)(i) Gases that could be used to perform the fountain experiment: –Hydrogen chloride. Ammonia\n\n(ii) Physical property which makes the gases suitable for the experiment: –The gases are highly/very soluble in water.\n\n(b)(i) Definition of Solubility and Saturated Solution: I. Solubility is the maximum amount of solute in moles or grams that will dissolve in 1 dm\\(^3\\) of the solvent at that temperature or solubility is the amount of solute that will saturate 1 dm\\(^3\\) of the solvent at that temperature.\n\nII. Saturated solution is a solution that contains as much solute that can dissolve at a particular temperature (in the presence of undissolved solute particles).\n\n(ii) Factors that affect the solubility of a solid in a liquid: –Temperature. –Nature of the solute. --Nature of the solvent.\n\n(iii) 15.4 cm\\(^3\\) of water dissolves 10.2 g of Z.\n\n1000 cm\\(^3\\) of water dissolves \\(\\frac{10.2 \\times 1000}{15.4}\\)\n\n= 662.34 g\n\nSolubility in mol dm\\(^{-3}\\) = \\(\\frac{662.34}{331}\\)\n\n= 2.0 mol dm\\(^{-3}\\)",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "c175a02a668c6eb9",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "c175a02a668c6eb9",
+"new": "On evaporation to dryness, 350 cm\\(^3\\) of saturated solution of salt Z gave 55.5 g of salt. What is the solubility of the salt? [Z = 101]",
+"ofp": "b9a6edaf85742c78"
+},
+{
+"fp": "c175a02a668c6eb9",
+"field": "option_a",
+"set": true,
+"format_only": true,
+"was": "5abce3cee54d2b0d",
+"new": "1.57 mol dm⁻³",
+"ofp": "b9a6edaf85742c78"
+},
+{
+"fp": "c175a02a668c6eb9",
+"field": "option_b",
+"set": true,
+"format_only": true,
+"was": "7a65c1cc06717b79",
+"new": "3.14 mol dm⁻³",
+"ofp": "b9a6edaf85742c78"
+},
+{
+"fp": "c175a02a668c6eb9",
+"field": "option_c",
+"set": true,
+"format_only": true,
+"was": "b1457818887a62d6",
+"new": "6.28 mol dm⁻³",
+"ofp": "b9a6edaf85742c78"
+},
+{
+"fp": "c175a02a668c6eb9",
+"field": "option_d",
+"set": true,
+"format_only": true,
+"was": "c66736ec15c19ec3",
+"new": "12.56 mol dm⁻³",
+"ofp": "b9a6edaf85742c78"
+},
+{
+"fp": "658f5960dd57998a",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "658f5960dd57998a",
+"new": "If 0.2 g of a salt is required to saturate 200 cm\\(^{3}\\) of water at room temperature, what is the solubility of the salt?",
+"ofp": "d8c429b2289e68fe"
+},
+{
+"fp": "658f5960dd57998a",
+"field": "option_a",
+"set": true,
+"format_only": true,
+"was": "d1a3c9974a0d5b13",
+"new": "0.2 g dm\\(^{-3}\\)",
+"ofp": "d8c429b2289e68fe"
+},
+{
+"fp": "658f5960dd57998a",
+"field": "option_b",
+"set": true,
+"format_only": true,
+"was": "d19cdf696f4f1ea5",
+"new": "1.0 g dm\\(^{-3}\\)",
+"ofp": "d8c429b2289e68fe"
+},
+{
+"fp": "658f5960dd57998a",
+"field": "option_c",
+"set": true,
+"format_only": true,
+"was": "dace40e1bbcb560a",
+"new": "2.0 g dm\\(^{-3}\\)",
+"ofp": "d8c429b2289e68fe"
+},
+{
+"fp": "658f5960dd57998a",
+"field": "option_d",
+"set": true,
+"format_only": true,
+"was": "56409eef5d5ea70d",
+"new": "5.0 g dm\\(^{-3}\\)",
+"ofp": "d8c429b2289e68fe"
+},
+{
+"fp": "9fa11e8dbad959ef",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "9fa11e8dbad959ef",
+"new": "What is the solubility of a salt if 0.4 g of it is obtained on evaporating 200 cm\\(^{3}\\) of its saturated solution to dryness?",
+"ofp": "90dd68081d495460"
+},
+{
+"fp": "9fa11e8dbad959ef",
+"field": "option_a",
+"set": true,
+"format_only": true,
+"was": "c05fc3efe51c0680",
+"new": "0.08 g dm\\(^{-3}\\)",
+"ofp": "90dd68081d495460"
+},
+{
+"fp": "9fa11e8dbad959ef",
+"field": "option_b",
+"set": true,
+"format_only": true,
+"was": "8a96e250ce6f442e",
+"new": "2.00 g dm\\(^{-3}\\)",
+"ofp": "90dd68081d495460"
+},
+{
+"fp": "9fa11e8dbad959ef",
+"field": "option_c",
+"set": true,
+"format_only": true,
+"was": "1c52835cace426ad",
+"new": "8.00 g dm\\(^{-3}\\)",
+"ofp": "90dd68081d495460"
+},
+{
+"fp": "9fa11e8dbad959ef",
+"field": "option_d",
+"set": true,
+"format_only": true,
+"was": "04c8f11203438665",
+"new": "80.00 g dm\\(^{-3}\\)",
+"ofp": "90dd68081d495460"
+},
+{
+"fp": "3905997002f9a035",
+"field": "option_a",
+"set": true,
+"format_only": true,
+"was": "ccb7ed57731ba424",
+"new": "0 °C",
+"ofp": "fecbb586503d3aba"
+},
+{
+"fp": "3905997002f9a035",
+"field": "option_b",
+"set": true,
+"format_only": true,
+"was": "4e3f2b8c9e774823",
+"new": "20 °C",
+"ofp": "fecbb586503d3aba"
+},
+{
+"fp": "3905997002f9a035",
+"field": "option_c",
+"set": true,
+"format_only": true,
+"was": "830ad271c118d7db",
+"new": "30 °C",
+"ofp": "fecbb586503d3aba"
+},
+{
+"fp": "3905997002f9a035",
+"field": "option_d",
+"set": true,
+"format_only": true,
+"was": "ff24867ba8e7a13f",
+"new": "40 °C",
+"ofp": "fecbb586503d3aba"
+},
+{
+"fp": "3905997002f9a035",
+"field": "explanation",
+"set": true,
+"format_only": true,
+"was": "29d85d82cebda9fc",
+"new": "[b]Key idea:[/b] Solubility equality is shown where the two solubility curves cross, so read the temperature under that crossing point on the graph.[br][b]Why the answer is right:[/b][ul][*]The solubility curves of KNO₃ and NaNO₃ meet at one point.[*]A dashed line drops from that meeting point to the temperature axis.[*]The dashed line meets the axis at 20 °C, so the two solubilities are equal at 20 °C.[/ul][b]Why the others are wrong:[/b][ul][*]0 °C: At 0 °C the two curves start at different heights, so their solubilities are not equal there.[*]30 °C: Past 20 °C the NaNO₃ curve lies above the KNO₃ curve, so they are not equal at 30 °C.[*]40 °C: At 40 °C the curves are clearly apart, with NaNO₃ above KNO₃, so they are not equal.[/ul][b]Answer:[/b] 20 °C[br][b]Watch out:[/b] Reading the temperature of a point on the graph that is not where the two curves actually cross, such as 30 °C or 40 °C.",
+"ofp": "fecbb586503d3aba"
+},
+{
+"fp": "fc8c4403896890ad",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "38d343367c5caa24",
+"new": "What is the solubility, in mol dm\\(^{-3}\\), of a salt X at 25 °C if its saturated solution contains 0.28 g in 100 cm\\(^3\\) of solution? [X = 56.0]",
+"ofp": "3b4c5a05480b25dc"
+},
+{
+"fp": "38d343367c5caa24",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "38d343367c5caa24",
+"new": "What is the solubility, in mol dm\\(^{-3}\\), of a salt X at 25 °C if its saturated solution contains 0.28 g in 100 cm\\(^3\\) of solution? [X = 56.0]",
+"ofp": "3b4c5a05480b25dc"
+},
+{
+"fp": "74cdf49a75f60d90",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "74cdf49a75f60d90",
+"new": "When 250 cm³ of a saturated solution of CuSO\\(_4\\) at 30 °C was evaporated to dryness, 5.0 g of the salt was obtained. What is the solubility of the salt at 30 °C? [CuSO\\(_4\\) = 160]",
+"ofp": "bc8ee78d065a0428"
+},
+{
+"fp": "74cdf49a75f60d90",
+"field": "option_a",
+"set": true,
+"format_only": true,
+"was": "4105aca3f8a8f812",
+"new": "0.031 mol dm\\(^{-3}\\)",
+"ofp": "bc8ee78d065a0428"
+},
+{
+"fp": "74cdf49a75f60d90",
+"field": "option_b",
+"set": true,
+"format_only": true,
+"was": "6363e5d617ccb718",
+"new": "0.125 mol dm\\(^{-3}\\)",
+"ofp": "bc8ee78d065a0428"
+},
+{
+"fp": "74cdf49a75f60d90",
+"field": "option_c",
+"set": true,
+"format_only": true,
+"was": "15d298d3306055e4",
+"new": "0.640 mol dm\\(^{-3}\\)",
+"ofp": "bc8ee78d065a0428"
+},
+{
+"fp": "74cdf49a75f60d90",
+"field": "option_d",
+"set": true,
+"format_only": true,
+"was": "bb7cae50659ae84c",
+"new": "1.560 mol dm\\(^{-3}\\)",
+"ofp": "bc8ee78d065a0428"
+},
+{
+"fp": "538319e788d923da",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "538319e788d923da",
+"new": "Which of the following gases is highly soluble in water at room temperature?",
+"ofp": "21f46e0b77093e86"
+},
+{
+"fp": "e6ca8d13d0ff770f",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "e6ca8d13d0ff770f",
+"new": "Evaporating 100 cm\\(^{3}\\) of a saturated solution of K\\(_{2}\\)CO\\(_{3}\\) at 25 °C to dryness gave 14 g of the salt. What is the solubility of K\\(_{2}\\)CO\\(_{3}\\) at 25 °C? [K\\(_{2}\\)CO\\(_{3}\\) = 138]",
+"ofp": "539b23acb2e562e0"
+},
+{
+"fp": "e6ca8d13d0ff770f",
+"field": "option_c",
+"set": true,
+"format_only": true,
+"was": "a64b63c05eded51d",
+"new": "1.01 mol dm\\(^{-3}\\)",
+"ofp": "539b23acb2e562e0"
+},
+{
+"fp": "87625246a2c1b0c3",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "87625246a2c1b0c3",
+"new": "If 100 cm\\(^3\\) of a saturated solution of sodium tetraoxosulphate (VI) at 30 °C contains 10.5 g of the salt, what would be its solubility at this temperature? [Na\\(_2\\)SO\\(_4\\) = 142]",
+"ofp": "c4b884a8d7b01949"
+},
+{
+"fp": "87625246a2c1b0c3",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "87625246a2c1b0c3",
+"new": "If 100 cm\\(^3\\) of a saturated solution of sodium tetraoxosulphate (VI) at 30 °C contains 10.5 g of the salt, what would be its solubility at this temperature? [Na\\(_2\\)SO\\(_4\\) = 142]",
+"ofp": "b7409f98af9e8bef"
+},
+{
+"fp": "9922c4d97b98765e",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "cf28ead0104bfb4d",
+"new": "At 25 °C, the saturated solution of a salt in water was found to contain 0.24 g of the salt in 100 cm\\(^3\\). What is the solubility of the salt in g dm\\(^{-3}\\)?",
+"ofp": "a4f3aaa3e4fecadc"
+},
+{
+"fp": "cf28ead0104bfb4d",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "cf28ead0104bfb4d",
+"new": "At 25 °C, the saturated solution of a salt in water was found to contain 0.24 g of the salt in 100 cm\\(^3\\). What is the solubility of the salt in g dm\\(^{-3}\\)?",
+"ofp": "a4f3aaa3e4fecadc"
+},
+{
+"fp": "ab61eef35575ea60",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "ab61eef35575ea60",
+"new": "If 25 cm\\(^3\\) of a saturated solution contains 0.02 moles of the solute, determine the solubility of the solute.",
+"ofp": "9313ebb132be95cb"
+},
+{
+"fp": "ab61eef35575ea60",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "ab61eef35575ea60",
+"new": "If 25 cm\\(^3\\) of a saturated solution contains 0.02 moles of the solute, determine the solubility of the solute.",
+"ofp": "881f293f747f8a5e"
+},
+{
+"fp": "fdef2224d94c3a5e",
+"field": "flag",
+"new": "wrong_answer",
+"note": "Bank check: this question is in the bank twice with different keys (0.750 mole and 0.950 mole), because the two explanations read the solubility curve differently. Read the curve at 60 °C and 20 °C, take (S60 − S20) × 0.5 dm³, and set the same key on both copies.",
+"ofp": "fda92138fc100d6e"
+},
+{
+"fp": "19519c622349b51c",
+"field": "flag",
+"new": "wrong_answer",
+"note": "Bank check: the molar mass is printed as 111.0 g/mol, but NaCl is 58.5 g/mol (111 is CaCl2). With 58.5, 1 mol in 0.25 dm³ gives 4.0 mol dm⁻³, which is not an option. The key 2.0 only works with the misprinted 111. Check the source paper.",
+"ofp": "69d2298ca5f6e8bf"
+},
+{
+"fp": "1efc910001e52b36",
+"field": "flag",
+"new": "other",
+"note": "Bank check: this is an objective question saved with no options (the model answer only says 'Correct Optione'). Add the options and the key from the 1991 paper, or remove it.",
 "ofp": "da39a3ee5e6b4b0d"
 }
 ]
