@@ -280,6 +280,11 @@ N['Linear motion'] = r"""
 - **Acceleration a = (v − u) ÷ t**: 5 → 25 m/s in 4 s = **5 m/s²**.
 - **Average speed = total distance ÷ total time**: 180 km in 3 h = **60 km/h**.
 - Slowing down = negative acceleration (**retardation**).
+- **Key points:** speed = distance ÷ time (scalar); velocity = displacement ÷ time (vector); acceleration = change in velocity ÷ time (m/s²). Uniform speed = equal distances in equal times; uniform acceleration = equal changes of velocity in equal times.
+- A body accelerates when its **speed or its direction** changes.
+- ⚡ 120 km/h for 4 min → 120 × 4 ÷ 60 = **8 km**. km/h ÷ 3.6 → m/s: 90 km/h = **25 m/s**.
+- ⚡ v = 10 + 2t² → a = 4t = **20 m/s²** at t = 5 s.
+- **Watch out:** "rectilinear acceleration" = rate of increase of velocity along a straight line; the slope of a displacement–time graph is the **velocity**.
 
 === Step: The equations of motion ===
 ## The equations 🧠 "VUAT, SUT-half-AT-squared, V-squared U-squared 2AS"
@@ -287,6 +292,12 @@ N['Linear motion'] = r"""
 - From rest at 2 m/s² for 10 s → **20 m/s, 100 m**.
 - 20 m/s stopping in 40 m → a = **−5 m/s²**, t = 4 s.
 - Pick the equation that leaves out what you don't know.
+- **Pick by the missing quantity:** no s → v = u + at; no v → s = ut + ½at²; no t → v² = u² + 2as; no a → s = ½(u + v)t.
+- ⚡ 20 m/s braked at 2 m/s² → stops in **10 s**, after 20²/(2 × 2) = **100 m**.
+- ⚡ From rest, 3 m/s² over 24 m → v = √(2 × 3 × 24) = **12 m/s**.
+- ⚡ From rest, 40 m in 10 s → a = 2s/t² = **0.8 m/s²**.
+- ⚡ Distance in the 10th second from rest at 10 m/s²: ½ × 10 × (2 × 10 − 1) = **95 m**.
+- **Watch out:** a deceleration goes in as a negative a; average speed = (u + v)/2 only for uniform acceleration.
 
 === Step: Falling and throwing ===
 ## Gravity 🧠 "Up and down take the same time"
@@ -294,6 +305,11 @@ N['Linear motion'] = r"""
 - Dropped for 3 s: **h = ½gt² = 45 m**, v = **30 m/s**.
 - Thrown up at u: **t(top) = u/g, H = u²/2g, T = 2u/g**: 20 m/s → 2 s, **20 m**, 4 s.
 - At the top **v = 0, a = g**.
+- **Key points (g = 10 m/s²):** dropped → v = gt, h = ½gt², v = √(2gh). Thrown up at u → time to top u/g, height u²/2g, back down after 2u/g.
+- ⚡ Fruit falls 45 m → t = √(2 × 45 ÷ 10) = **3 s**; from 10 m it lands at √200 ≈ **14 m/s**.
+- ⚡ A bullet reaching 500 m left the gun at √(2 × 10 × 500) = **100 m/s**; reaching its top in 4 s → u = **40 m/s**.
+- At the top: **v = 0, a = g** (still pulled down). Potential energy is greatest there.
+- **Watch out:** thrown from a height above the ground, the time is longer than 2u/g: solve −h = ut − ½gt².
 
 === Step: Motion graphs ===
 ## Graphs 🧠 "s–t: Slope is Speed. v–t: Slope is Acceleration, Area is Distance"
@@ -301,12 +317,34 @@ N['Linear motion'] = r"""
 - v–t: flat = steady speed; straight slope = steady acceleration.
 - **Area under v–t = distance**: 0 → 20 m/s in 10 s, 20 s steady, stop in 5 s → **550 m**.
 - Ticker tape (50 Hz): **0.02 s** between dots.
+- **Key points:** s–t slope = velocity; v–t slope = acceleration (negative slope = retardation); v–t area = distance; a horizontal v–t line = constant velocity.
+- ⚡ Points (10 s, 15 m/s) and (20 s, 35 m/s) on a v–t line → a = 20 ÷ 10 = **2 m/s²**.
+- ⚡ A v–t trapezium: 0 → 20 m/s in 4 s, steady for 6 s, stops in 2 s → area = ½(12 + 6) × 20 = **180 m**.
+- **Average velocity** = total area ÷ total time.
+- **Watch out:** on a distance against t² graph (from rest) the slope is **½a**, not a.
 
 ## Quick summary
 - Speed, velocity, acceleration.
 - The equations of uniformly accelerated motion.
 - Motion under gravity.
 - Distance–time and velocity–time graphs.
+
+## Quick revision: memory hooks
+- 🧠 **"Missing letter, matching equation":** cross out the quantity you are not given and not asked for; use the equation without it.
+- 🧠 **"Slope speeds, Area goes":** the slope of a graph gives the rate (velocity on s–t, acceleration on v–t); the area under v–t gives the distance gone.
+- 🧠 **"Odd numbers from rest":** 1, 3, 5, 7 … metres-units in successive seconds.
+- 🧠 **"Top: stopped but still pulled":** at the highest point v = 0, while a = g downwards.
+- 🧠 **"Up time = down time"** (same level, no air resistance).
+- 🧠 **"Feather and hammer fall together"** in a vacuum: free fall doesn't depend on mass.
+- 🧠 **"Divide by 3.6 to go from km/h to m/s."**
+- 🧠 **"Double the speed, four times the stopping distance."**
+- 🧠 **Scalar vs vector: Speed has Size only; Velocity has a Vector (direction).** Distance is scalar, displacement is vector.
+
+## Quick revision: relationships
+- **v = u + at; s = ut + ½at²; v² = u² + 2as; s = ½(u + v)t.**
+- **Free fall: h = ½gt², v = √(2gh); thrown up: H = u²/2g, T = 2u/g.**
+- **nth second: sₙ = u + ½a(2n − 1).**
+- **Stopping distance = u²/2a.**
 """
 
 N['Projectiles'] = r"""

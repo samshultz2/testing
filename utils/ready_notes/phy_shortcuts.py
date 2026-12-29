@@ -109,22 +109,45 @@ S['Types and causes of motion'] = """
 """
 
 S['Linear motion'] = """
-## ⚡ Pick the equation by the missing quantity
-- No s: v = u + at · No v: s = ut + ½at² · No t: v² = u² + 2as · No a: s = ½(u + v)t.
+## ⚡ Units first
+- **km/h → m/s: ÷ 3.6 (× 5/18).** 90 km/h = **25 m/s**, 72 km/h = 20 m/s, 36 km/h = 10 m/s.
+- Distance at a steady speed: **s = speed × time** (keep the units matching). ⚡ 120 km/h for 4 min → 120 × 4/60 = **8 km**.
 
-## ⚡ From rest — ready answers
-- Distances in successive equal seconds go **1 : 3 : 5 : 7**; total distances 1 : 4 : 9 : 16.
-- Distance in the nth second: sₙ = u + ½a(2n − 1). ⚡ From rest, a = 4: 5th second → 2 × 9 = **18 m**.
+## ⚡ Pick the equation by the missing quantity
+- No s: **v = u + at** · No v: **s = ut + ½at²** · No t: **v² = u² + 2as** · No a: **s = ½(u + v)t**.
+- **Average speed = (u + v)/2 only when the acceleration is uniform.**
+- ⚡ 15 m/s, accelerating at 4 m/s² for 10 s → s = 150 + 200 = **350 m**.
+- ⚡ a = 4 m/s² covers 250 m in 10 s: 250 = 10u + 200 → **u = 5 m/s**.
+
+## ⚡ From rest: ready answers
+- **s = ½at², v = at, v² = 2as.** ⚡ 2 m/s² for 4 s → **16 m**. ⚡ 2 m/s² over 9 m → v = √36 = **6 m/s**. ⚡ 3 m/s² over 24 m → **12 m/s**.
+- **a = 2s/t².** ⚡ 40 m in 10 s from rest → a = 80 ÷ 100 = **0.8 m/s²**.
+- Distances in successive equal seconds go **1 : 3 : 5 : 7** (odd numbers); total distance ∝ t².
+- **Distance in the nth second: sₙ = u + ½a(2n − 1).** ⚡ From rest, a = 10 m/s², the 10th second → 5 × 19 = **95 m**.
+- Same distance, different accelerations from rest: **t ∝ 1/√a**. ⚡ X has twice Y's acceleration → t_X : t_Y = **1 : √2**.
+
+## ⚡ Stopping
+- **Time to stop = u ÷ deceleration.** ⚡ 20 m/s at 2 m/s² → **10 s**.
+- **Stopping distance = u² ÷ 2a = (u/2) × t.** ⚡ 90 km/h (25 m/s) stopped in 10 s → 12.5 × 10 = **125 m**.
+- Stopping distance ∝ u²: double the speed → **4 ×** the distance.
 
 ## ⚡ Graphs
-- v–t: slope = acceleration; area = distance. s–t: slope = velocity.
-- Triangle area = ½ × base × height; trapezium = average of parallel sides × width.
+- **s–t: slope = velocity** (a straight line = uniform velocity; flat = at rest). **v–t: slope = acceleration; area = distance.**
+- **Slope from two points:** a = (v₂ − v₁) ÷ (t₂ − t₁). ⚡ (10 s, 15 m/s) and (20 s, 35 m/s) → **2 m/s²**. ⚡ (5, 15) and (20, 60) → **3 m/s²**.
+- **Area:** triangle = ½ × base × height; trapezium = ½ × (sum of the parallel sides) × width. Add the pieces for the total distance.
+- **Average velocity from a v–t graph** = total area ÷ total time.
+- **s against t² graph** (from rest): a straight line with **slope = ½a**.
+- Two bodies on a distance–time graph meet where their lines cross.
+- **Velocity as a formula:** acceleration = rate of change. ⚡ v = 10 + 2t² → a = 4t → at t = 5 s, **20 m/s²**.
 
-## ⚡ Braking and free fall
-- Stopping distance ∝ u²: double speed → **4×** distance.
-- Dropped: v = gt, h = 5t² (g = 10). ⚡ 3 s → v = 30 m/s, h = **45 m**.
-- Thrown up at u: time to top u/g, max height u²/2g, time of flight 2u/g, returns at the same speed. ⚡ u = 20 → top in 2 s, height **20 m**, back in 4 s.
-- Dropped from h: v = √(2gh). ⚡ 20 m → **20 m/s**.
+## ⚡ Free fall (g = 10 m/s²)
+- **Dropped:** v = gt, h = 5t², v = √(2gh), t = √(2h/g).
+- ⚡ 3 s → **45 m**. ⚡ 45 m → **3 s**. ⚡ 10 m → v = √200 = **14.1 m/s**. ⚡ 25 m → v = **22.4 m/s**, t = **2.24 s**. ⚡ 50 m → t = √10 = **3.16 s**.
+- **Thrown up at u:** time to the top = u/g; maximum height = u²/2g; back to the start after 2u/g. **At the top v = 0, but a = g.**
+- ⚡ 15 m/s up → top after **1.5 s**. ⚡ Top after 4 s → u = **40 m/s**. ⚡ Reaches 500 m → u = √(2 × 10 × 500) = **100 m/s**.
+- **Thrown up from a height h above the ground:** use −h = ut − 5t² and take the positive root. ⚡ 10 m/s up from 2 m: 5t² − 10t − 2 = 0 → t ≈ **2.2 s**.
+- **Ball dropped from the top while another is thrown up from the bottom at u:** they meet after **t = h ÷ u**.
+- With no air resistance, a stone and a feather (or steel and wood) land **together**: g is the same for all.
 """
 
 S['Projectiles'] = """
@@ -351,14 +374,45 @@ S['Quantity of heat'] = """
 """
 
 S['Change of state'] = """
-## ⚡ Latent heat
-- Q = mL (no temperature change). ⚡ 0.5 kg ice, Lf = 3.36 × 10⁵ J/kg → **1.68 × 10⁵ J**.
-- **Ice at 0 °C to water at θ:** mLf + mcθ. Add every stage on a heating curve.
-- **Mixing ice and water:** heat to melt the ice comes from the water cooling — check whether all the ice melts.
+## ⚡ Latent heat: Q = mL (temperature stays the same)
+- Usual values: **Lf (ice) = 3.36 × 10⁵ J/kg = 336 J/g; Lv (water) = 2.26 × 10⁶ J/kg ≈ 2260 J/g; c (water) = 4200 J/kg K = 4.2 J/g K.** Always use the values the question gives.
+- "Lv of lead = 8.7 × 10⁵ J/kg" means **8.7 × 10⁵ J turns 1 kg of liquid lead at its boiling point into vapour**, with no change in temperature.
+- ⚡ 0.05 kg of ice melted by 70 % of the heat supplied → needed 0.05 × 3.36 × 10⁵ = 16 800 J → supplied = 16 800 ÷ 0.7 = **24 000 J**.
 
-## ⚡ Boiling and melting
-- Impurities: melting point down, boiling point up. Higher pressure: boiling point up (pressure cooker).
-- Flat parts of a heating graph = changes of state.
+## ⚡ Electrical heating: Pt = mL (or I²Rt = mL)
+- ⚡ 2 A through 5 Ω for 30 s → 2² × 5 × 30 = 600 J evaporates 5 g → L = 600 ÷ 0.005 = **1.2 × 10⁵ J/kg**.
+- ⚡ 100 g of ice at 0 °C melts in 60 s → P = 0.1 × 3.36 × 10⁵ ÷ 60 = **560 W**.
+- ⚡ A 1500 W kettle boils away 0.3 kg in 300 s → L = 1500 × 300 ÷ 0.3 = **1.5 × 10⁶ J/kg**.
+- **Time to boil off: t = mL ÷ P.** ⚡ 1000 W, 2 kg, L = 2.3 × 10⁶ J/kg → **4600 s**.
+
+## ⚡ Several stages: add one term per stage
+- **Warm (mcΔθ) → melt (mLf) → warm (mcΔθ) → boil (mLv).** Flat parts of a heating curve = changes of state.
+- ⚡ 50 g of water at 80 °C to steam (c = 4.2 J/g K, L = 2260 J/g): 50 × 4.2 × 20 + 50 × 2260 = 4200 + 113 000 = **117 200 J**.
+- ⚡ 2 kg of ice at −2 °C to water at 0 °C: 2 × 2090 × 2 + 2 × 3.36 × 10⁵ = 8360 + 672 000 = **680 360 J**.
+- Steam condensing and cooling: mLv + mcΔθ. ⚡ 0.02 kg condensing then cooling to 97 °C → 0.02 × Lv + 0.02 × 4200 × 3.
+
+## ⚡ Heat lost = heat gained (mixtures)
+- **Water needed to melt ice:** m_w × c × θ = m_ice × Lf. ⚡ 42 g of ice, water at 17 °C (c = 4.2, L = 336 J/g) → m = 42 × 336 ÷ (4.2 × 17) ≈ **198 g**.
+- **Hot metal on ice:** m_ice = m c Δθ ÷ Lf. ⚡ 1 kg of copper (c = 400 J/kg K) from boiling water (100 °C) → 40 000 ÷ 3.36 × 10⁵ ≈ **0.12 kg** of ice melts; 2 kg → **0.24 kg**.
+
+## ⚡ Why questions
+- **Steam scalds worse than boiling water:** it gives out its large **latent heat** as it condenses on the skin, then the heat of the hot water as well.
+- **Melting ice cools a drink better than ice-cold water:** it takes in latent heat of fusion as it melts.
+- **Petrol (or spirit) cools a finger more than water:** it evaporates faster and takes latent heat from the skin.
+- **A liquid cools as it evaporates:** the most energetic (fastest) molecules escape, so the average KE of those left falls.
+- While ice is melting (even half melted), **the temperature stays at 0 °C**.
+- **Melting point = freezing point** of the same substance. **Boiling point** = the steady temperature at which a liquid turns into vapour.
+- **Solid straight to gas = sublimation** (iodine, naphthalene, dry ice, ammonium chloride).
+- A red-hot metal dropped into boiling water makes it **boil more vigorously**, but the temperature stays **100 °C**.
+
+## ⚡ Evaporation vs boiling
+- **Evaporation:** at **any** temperature, from the **surface** only, quietly, causes cooling. **Boiling:** at **one** temperature (when SVP = external pressure), throughout the liquid, with bubbles.
+- **Faster evaporation:** higher temperature, larger surface, wind (draught), dry air, lower pressure, more volatile liquid. **Slower:** humid air, still air, small surface, cold.
+
+## ⚡ Pressure and impurities
+- **Impurities (salt): melting point down, boiling point up.** Salt on ice → it melts below 0 °C.
+- **More pressure: boiling point up** (pressure cooker cooks faster, saving time and fuel). **Less pressure: boiling point down** (water boils below 100 °C on a mountain, so food cooks slowly).
+- **More pressure lowers the melting point of ice → regelation:** a loaded wire cuts through a block of ice but the ice freezes again behind it; skating and snowballs work the same way.
 """
 
 S['Solids'] = """
@@ -569,16 +623,49 @@ S['Propagation of light'] = """
 """
 
 S['Reflection of light'] = """
-## ⚡ Plane mirrors
-- Images between two mirrors at angle θ: n = 360/θ − 1. ⚡ 60° → **5 images**.
-- Mirror turned through θ → reflected ray turns **2θ**.
-- Walk towards a mirror at v → you approach your image at **2v**.
-- Minimum mirror height to see yourself fully = half your height.
+## ⚡ Plane mirror angles
+- **Angle with the mirror = 90° − angle of incidence.** ⚡ i = 55° → the reflected ray makes **35°** with the mirror.
+- **Glancing angle g** (the angle between the ray and the mirror): **deviation = 2g**. ⚡ g = 60° → deviation **120°**.
+- **Deviation = 180° − 2i.** ⚡ To turn a ray through 120°: 180 − 2i = 120 → **i = 30°**.
+- **Mirror turned through θ → the reflected ray turns through 2θ.** ⚡ Mirror turned 30° → the ray turns **60°**.
+- **Two mirrors at 90°:** the ray comes back parallel to where it started (turned through 180°). Angle at M₂ = 90° − (angle at M₁).
+- Two mirrors at angle θ: the total deviation after reflecting once from each = **360° − 2θ**.
 
-## ⚡ Curved mirrors
-- f = r/2; 1/f = 1/u + 1/v; m = v/u.
-- Object at C (2f) → image at C, same size. Object at f → image at infinity.
-- Convex mirror: always virtual, upright, smaller (driving mirror). Concave: shaving, dentist, torch reflector (bulb at F).
+## ⚡ Plane mirror images
+- Image is as far **behind** the mirror as the object is in front. Object–image distance = **2 × object distance**. ⚡ 2 m in front → **4 m** apart.
+- Moving the object x further away: the image moves x further back too. ⚡ 10 cm, then 8 cm further → the object is 18 cm away, the image **36 cm** from the object.
+- **Speeds:** you move at v → your image moves at **v** (relative to the mirror) and at **2v** relative to you. ⚡ Walking at 4 m/s towards it → the gap closes at **8 m/s**. ⚡ Walking away at 3 m/s → the image moves at **3 m/s** away from the mirror (**6 m/s** relative to the boy).
+- **Magnification of a plane mirror = 1** (same size), so a 2 cm object gives a 2 cm image.
+- Number of images between two mirrors at θ: **n = 360/θ − 1**. ⚡ 60° → **5**; 90° → **3**; n = 7 → θ = 360/8 = **45°**. Parallel mirrors (0°) → infinitely many.
+- **Smallest mirror to see your whole height = half your height.**
+- Plane mirror image: virtual, upright, same size, same distance behind, **laterally inverted** (left–right swapped). It is never real and never magnified.
+
+## ⚡ Curved mirrors: the numbers
+- **f = r/2.** ⚡ r = 36 cm → f = 18 cm; r = 20 cm → f = 10 cm; r = 1 m → f = 0.5 m.
+- **1/f = 1/u + 1/v; m = v/u = image height ÷ object height.** (Real is positive: a convex mirror has a negative f and a virtual image a negative v.)
+- **Object at C (u = 2f) → image at C, real, inverted, same size, m = 1.** ⚡ u = 20 cm, f = 10 cm → m = **1**, a 2.5 cm object gives a **2.5 cm** image. ⚡ u = 1 m, r = 4 m (f = 2 m): the object is inside F → v = −2 m, virtual, **m = 2**.
+- **Real image the same size as the object → put the object at C (u = r).** ⚡ r = 36 cm → **36 cm**.
+- ⚡ u = 15 cm, f = 10 cm → v = 30 cm, **m = 2**.
+- ⚡ u = 10 cm, f = 5 cm → u = 2f → the image is at **10 cm**, real, inverted, same size.
+- **From m and v:** u = v/m, then f from the formula. ⚡ Real image 3 × size at 24 cm → u = 8 cm → 1/f = 1/8 + 1/24 = 4/24 → **f = 6 cm**.
+- **Dentist's mirror** (virtual, m = 4, u = 2 cm): v = −8 cm → 1/f = 1/2 − 1/8 = 3/8 → **f ≈ 2.67 cm**.
+- **Convex mirror** (f negative): ⚡ r = 1 m → f = −0.5 m; car 4 m away → 1/v = −2 − 0.25 → v = **−0.44 m** (behind the mirror). ⚡ u = 25 cm, v = −5 cm → 1/f = 1/25 − 1/5 → **f = −6.25 cm** (6.25 cm, virtual focus).
+
+## ⚡ Where to put the object (concave mirror)
+- **Beyond C** → real, inverted, smaller, between F and C.
+- **At C** → real, inverted, same size, at C.
+- **Between F and C** → real, inverted, **magnified**, beyond C.
+- **At F** → image at **infinity** (parallel beam: the lamp of a headlamp or torch sits at F).
+- **Between F and the pole** → **virtual, upright, magnified**, behind the mirror (shaving and make-up mirror; the boy whose face looked bigger).
+- A ray through **C** comes straight back along itself (it hits the mirror along a normal). A ray parallel to the axis goes through F; a ray through F comes out parallel.
+- Sun's rays converge at the **principal focus**.
+- **Convex mirror:** always virtual, upright, diminished, between the pole and F, whatever u is.
+
+## ⚡ Uses
+- **Concave:** shaving/make-up, dentist's mirror, reflector in headlamps, torches and searchlights (bulb at F), solar concentrators, telescopes.
+- **Convex:** driving (rear-view) mirror and shop-security mirror: upright image and a **wide field of view**. Its drawback: the image is **smaller**, so cars look farther away than they are.
+- **Plane:** periscope (two mirrors at 45°), kaleidoscope (mirrors usually at **60°**), looking-glass, sextant. Not a car headlamp (that is concave).
+- **Real image** → can be put on a screen; **virtual image** → cannot.
 """
 
 S['Refraction'] = """
@@ -637,16 +724,47 @@ S['Electromagnetic spectrum'] = """
 """
 
 S['Electrostatics'] = """
-## ⚡ Coulomb's law ratios
-- F ∝ q₁q₂/r²: distance doubled → F/4; both charges doubled → 4F.
-- **Touching identical spheres** share charge equally: +6 and −2 → each **+2**.
+## ⚡ Which charge?
+- **Rubbing:** ebonite (or polythene) with fur → **ebonite negative**, fur positive. Glass with silk → **glass positive**, silk negative. Only **electrons** move.
+- An atom that loses or gains electrons becomes an **ion**. Charge comes from moving electrons (electron theory), never from moving protons.
+- **Contact gives the same sign; induction gives the opposite sign.**
+- **Charging by induction:** bring the charged rod near → earth the far side (touch with a finger) → remove the finger → **then** remove the rod. A positive rod leaves the sphere **negative**.
+- A charged rod attracts an **uncharged** conductor (it induces the opposite charge on the near side). Only **repulsion** proves a body is charged.
+- A dry comb picks up paper because it was **charged by friction** and induces opposite charges on the paper.
+- Excess electrons = charge ÷ 1.6 × 10⁻¹⁹ C. ⚡ 4.0 × 10⁻¹⁸ C → **25 electrons**.
 
-## ⚡ Field and potential
-- E = F/q = kQ/r²; between plates E = V/d. ⚡ 100 V across 2 cm → **5000 V/m**.
-- Work moving charge: W = qV. Electron accelerated through V gains eV.
+## ⚡ The gold-leaf electroscope
+- **Same sign brought near → leaves diverge more; opposite sign → divergence falls.** ⚡ +rod near +electroscope → **increases**; −rod near +electroscope → **decreases**.
+- A **sharp pin** near the cap → the leaves **collapse** (action of points discharges it).
+- Earthing a positive conductor: **electrons flow up from the earth** to neutralise it.
+- A charged conductor on an insulating stand slowly loses charge to damp air: **leakage**.
 
-## ⚡ Facts
-- Induction gives the opposite charge; contact gives the same. Charge collects at sharp points. Repulsion is the only sure test of charge type.
+## ⚡ Where charges sit
+- On a conductor, charge lies on the **outer surface** and crowds at **sharp points** (highest surface density there).
+- **Action of points:** a sharp point ionises the air and discharges a body → **lightning conductor** (a pointed rod joined to an earthed copper strip).
+- **Petrol tanker chain:** it leads the charge built up by friction to **earth**, so no spark ignites the fuel.
+- Two connected conductors share charge until they reach the **same potential** (not the same charge).
+- **Electrophorus:** gives many similar charges by induction from one charged plate.
+
+## ⚡ Coulomb's law: F = kq₁q₂/r², k = 1/(4πε₀) = 9 × 10⁹
+- Distance doubled → **F/4**; tripled → F/9; halved → 4F. Both charges doubled → **4F**.
+- ⚡ Two 1.0 × 10⁻⁶ C charges 0.2 m apart: F = 9 × 10⁹ × 10⁻¹² ÷ 0.04 = **0.225 N**.
+- ⚡ 5 µC and 8 µC 0.02 m apart: F = 9 × 10⁹ × 40 × 10⁻¹² ÷ 4 × 10⁻⁴ = **900 N**.
+- **Touching identical spheres share equally:** +6 and −2 → each +2.
+
+## ⚡ Field: E = F/q = kQ/r² = V/d
+- ⚡ 4 N on 0.2 C → E = **20 N/C**. ⚡ 40 N on 1.0 × 10⁻⁵ C → **4 × 10⁶ N/C**.
+- ⚡ F = qE: 1.6 × 10⁻¹⁰ C in 2.0 × 10⁵ N/C → **3.2 × 10⁻⁵ N**; 1.6 × 10⁻⁸ C in 5 × 10⁵ N/C → **8 × 10⁻³ N**.
+- **Between plates: E = V/d.** ⚡ 6.5 V across 35 cm → 6.5 ÷ 0.35 ≈ **18.6 V/m**. ⚡ 600 V across 8.0 × 10⁻³ m → **7.5 × 10⁴ V/m**.
+- **E ∝ Q at the same point.** ⚡ 50 µC gives 360 N/C → 120 µC gives 360 × 120/50 = **864 N/C**.
+- **Acceleration of a charge: a = qE/m.** ⚡ An electron in 1200 V/m: 1.6 × 10⁻¹⁹ × 1200 ÷ 9.1 × 10⁻³¹ ≈ **2.1 × 10¹⁴ m/s²**.
+- Field lines go from **+ to −**. Lines leaving both charges and bending apart → **like charges**; lines joining them → **unlike**.
+
+## ⚡ Potential: V = W/q = kQ/r = Q/(4πε₀r)
+- ⚡ 8 × 10⁻² J moves 100 µC → V = 0.08 ÷ 10⁻⁴ = **800 V**.
+- **Electron accelerated through V gains KE = eV.** ⚡ 40 kV → 1.6 × 10⁻¹⁹ × 4 × 10⁴ = **6.4 × 10⁻¹⁵ J**. ⚡ KE 4.8 × 10⁻¹⁷ J → V = **300 V**.
+- **Speed: v = √(2eV/m).** ⚡ 70 kV → √(2 × 1.6 × 10⁻¹⁹ × 7 × 10⁴ ÷ 9.1 × 10⁻³¹) ≈ **1.6 × 10⁸ m/s**.
+- Potential is a **scalar** (add with signs); field is a **vector**. Potential falls as 1/r, field as 1/r².
 """
 
 S['Capacitors'] = """

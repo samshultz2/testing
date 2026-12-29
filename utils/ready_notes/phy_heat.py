@@ -308,6 +308,10 @@ N['Change of state'] = r"""
 - **Fusion (ice): 3.36 × 10⁵ J/kg**; **vaporization (water): 2.26 × 10⁶ J/kg**.
 - 2 kg of ice melted → **6.72 × 10⁵ J**.
 - **Steam scalds worse** than boiling water: it gives out its latent heat.
+- **Key points:** latent heat changes the state with no change of temperature. Specific latent heat L = Q/m (J/kg). Fusion: solid ↔ liquid; vaporisation: liquid ↔ vapour.
+- ⚡ A 1500 W kettle boils off 0.3 kg in 300 s → L = Pt/m = **1.5 × 10⁶ J/kg**.
+- ⚡ 600 J from a 5 Ω resistor (2 A, 30 s) boils off 5 g → **1.2 × 10⁵ J/kg**.
+- **Watch out:** change grams to kilograms when L is in J/kg.
 
 === Step: Multi-stage heat sums ===
 ## Heating curve 🧠 "Slope = mcΔθ, Flat = ml"
@@ -315,12 +319,19 @@ N['Change of state'] = r"""
 - 0.5 kg of ice at 0 °C → water at 30 °C: 168 000 + 63 000 = **231 kJ**.
 - 50 g of ice into 200 g of water at 40 °C → **16 °C**.
 - 500 W boils off 0.1 kg in 480 s → l_v ≈ **2.4 × 10⁶ J/kg**.
+- **Method:** list the stages, one term each, then add: mcΔθ for warming, mL for changing state.
+- ⚡ 50 g of water at 80 °C fully boiled away: 4200 J (to 100 °C) + 113 000 J (boiling) = **117 200 J** (c = 4.2 J/g K, L = 2260 J/g).
+- ⚡ Water at 17 °C needed to melt 42 g of ice: m × 4.2 × 17 = 42 × 336 → **≈ 198 g**.
+- **Watch out:** ice "at 2 °C" in a question means **−2 °C** below melting; there is no 2 °C ice.
 
 === Step: Evaporation and boiling ===
 ## Evaporation vs boiling 🧠 "Evaporation: Every temperature, Edge only, cools"
 - **Evaporation:** any temperature, **surface only**, causes **cooling**; faster with heat, wind, big area, dry air.
 - **Boiling:** fixed temperature, **throughout the liquid**, when **SVP = external pressure**.
 - Cooling by evaporation: **sweat, clay pots, ether on skin, fridges**.
+- **Key points:** evaporation is surface-only and happens at any temperature; boiling happens throughout the liquid at the boiling point, when the saturated vapour pressure equals the outside pressure.
+- Evaporation cools because the fastest molecules leave. More wind, heat, area, or drier air → faster.
+- **Watch out:** humid air **slows** evaporation (the air is already nearly saturated).
 
 === Step: Pressure, impurities and appliances ===
 ## Changing the points 🧠 "Pressure cooker cooks hotter; Salt melts the road"
@@ -328,12 +339,30 @@ N['Change of state'] = r"""
 - Pressure **lowers ice's melting point**: **regelation** (wire through ice), skating.
 - **Impurities: b.p. up, f.p. down**: salt on roads, **antifreeze**, ice–salt freezing mixture.
 - **Fridge:** refrigerant **evaporates inside** (takes heat), **condenses at the back** (gives it out).
+- **Key points:** impurities lower the melting point and raise the boiling point. Higher pressure raises the boiling point (pressure cooker) and lowers the melting point of ice (regelation). Low pressure on a mountain → water boils below 100 °C.
+- Refrigerator: the refrigerant **evaporates** inside (taking latent heat from the food) and **condenses** outside at the back (giving it out).
+- **Watch out:** a pressure cooker works because the water boils **hotter**, not because it boils faster.
 
 ## Quick summary
 - Latent heat of fusion and vaporization.
 - Heating curves and calculations.
 - Evaporation vs boiling.
 - Effects of pressure and impurities; refrigerators and pressure cookers.
+
+## Quick revision: memory hooks
+- 🧠 **"Latent = hidden":** heat goes in but the thermometer doesn't move; it breaks the bonds instead.
+- 🧠 **"Flat line, phase change"** on a heating curve.
+- 🧠 **"Climb, melt, climb, boil":** mcΔθ, mLf, mcΔθ, mLv: one term for each stage.
+- 🧠 **"Steam stings twice"** (latent heat, then hot water).
+- 🧠 **"Fast ones fly, the rest feel cold":** why evaporation cools.
+- 🧠 **"Salt Sinks the melting point, Salt Soars the boiling point."**
+- 🧠 **"Squeeze to boil higher, squeeze ice to melt lower":** pressure cooker vs regelation.
+- 🧠 **"Mountain = low pressure = low boiling point."**
+- 🧠 **"WASH" speeds evaporation:** Wind, Area, Sun (heat), Humidity low.
+
+## Quick revision: relationships
+- **Q = mL; Q = mcΔθ; electrical heat = Pt = IVt = I²Rt.**
+- **Heat lost by the hot body = heat gained by the cold body.**
 """
 
 N['Solids'] = r"""

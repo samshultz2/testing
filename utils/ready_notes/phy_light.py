@@ -299,6 +299,11 @@ N['Reflection of light'] = r"""
 - Image **as far behind** as the object is in front; "AMBULANCE" is written reversed.
 - **Rotate the mirror by θ → ray turns 2θ.**
 - **n = 360/θ − 1**: 90° → **3**, 60° → **5**; periscope = two mirrors at 45°.
+- **Key points:** i = r (measured from the **normal**); turning the mirror through θ turns the reflected ray through 2θ; the image is as far behind as the object is in front.
+- ⚡ i = 55° → the reflected ray makes **35°** with the mirror. ⚡ Glancing angle 60° → deviation **120°**.
+- ⚡ 2 m from a mirror → **4 m** from your image. ⚡ Walking towards it at 4 m/s → the gap shrinks at **8 m/s**.
+- ⚡ Mirrors at 60° → **5** images; 7 images → θ = **45°**.
+- **Watch out:** "angle with the mirror" is not the angle of incidence: subtract from 90°.
 
 === Step: Concave mirror images ===
 ## Concave 🧠 "Beyond C → small; At C → same; C–F → big; inside F → virtual big"
@@ -306,6 +311,11 @@ N['Reflection of light'] = r"""
 - **f = r/2.**
 - Object at C → real, inverted, **same size** at C.
 - Object inside F → **virtual, upright, magnified** (shaving mirror).
+- **Key points:** object beyond C → smaller; at C → same size at C; between F and C → bigger, beyond C; at F → at infinity; inside F → virtual, upright, magnified.
+- A ray through C returns along itself; parallel rays → through F; rays through F → parallel.
+- ⚡ To get a real image the same size from a mirror of r = 36 cm, place the object **36 cm** away (at C).
+- ⚡ To get a parallel beam, put the lamp at the **principal focus** (distance = f = r/2).
+- **Watch out:** a convex mirror's image is always virtual, upright and smaller.
 
 === Step: The mirror formula ===
 ## 1/f = 1/u + 1/v 🧠 "Real is Positive; Virtual is negative"
@@ -313,18 +323,42 @@ N['Reflection of light'] = r"""
 - u = 6, f = 12 → **v = −12 cm** (virtual), m = **2**.
 - Convex f = −20, u = 20 → **v = −10 cm**, m = 0.5.
 - **m = v/u = image height ÷ object height.**
+- **Formula:** 1/f = 1/u + 1/v, f = r/2, m = v/u.
+- ⚡ u = 20 cm, f = 10 cm → v = 20 cm, **m = 1**. ⚡ u = 15 cm, r = 20 cm → v = 30 cm, **m = 2**.
+- ⚡ Real image 3 × as big, 24 cm from the mirror → u = 8 cm → **f = 6 cm**.
+- ⚡ Convex: u = 25 cm, v = −5 cm (behind) → **f = −6.25 cm**.
+- **Watch out:** a virtual image has a negative v; a convex mirror has a negative f.
 
 === Step: Uses of curved mirrors ===
 ## Uses 🧠 "Concave Concentrates; Convex gives a Complete wide view"
 - **Concave:** shaving and dentists' mirrors, **torch and headlamp reflectors (bulb at F)**, telescopes, solar cookers.
 - **Convex:** **driving mirrors**, shop security mirrors, blind corners: **wide view**, upright, smaller.
 - Parabolic mirrors avoid **spherical aberration**.
+- **Key points:** concave → shaving, dentist's, make-up, headlamp and torch reflectors, solar furnaces; convex → driving and security mirrors (upright, wide view, but smaller); plane → periscope, kaleidoscope.
+- **Watch out:** a convex driving mirror makes vehicles look **farther away** than they are, because the image is smaller.
 
 ## Quick summary
 - Laws of reflection; plane mirrors and their images.
 - Concave and convex mirrors; ray diagrams.
 - Mirror formula and magnification.
 - Uses of curved mirrors.
+
+## Quick revision: memory hooks
+- 🧠 **"i equals r, all in one plane":** the angle of incidence equals the angle of reflection, and the incident ray, the reflected ray and the normal are in one plane.
+- 🧠 **"Turn the mirror θ, the ray turns 2θ."**
+- 🧠 **"Plane is VUSLE":** Virtual, Upright, Same size, Laterally inverted, Equally far behind.
+- 🧠 **"360 over θ, minus one"** for the number of images.
+- 🧠 **"Half your height"** is the smallest mirror for a full view.
+- 🧠 **"Concave Concentrates; conVEX gives a Very wide view"** (convex rear-view mirror).
+- 🧠 **"Far, smaller; C, same; between, bigger; F, forever; inside, virtual":** where the object sits in front of a concave mirror.
+- 🧠 **"Real is positive":** real distances count +; a virtual image and a convex mirror's f are −.
+- 🧠 **"Screen catches only real images."**
+- 🧠 **"Lamp at F, beam goes straight"** (headlamps, torches, searchlights).
+
+## Quick revision: relationships
+- **i = r; deviation = 180° − 2i = 2 × glancing angle.**
+- **n = 360/θ − 1.**
+- **f = r/2; 1/f = 1/u + 1/v; m = v/u = hᵢ/hₒ.**
 """
 
 N['Refraction'] = r"""

@@ -110,6 +110,10 @@ N['Electrostatics'] = r"""
 - **Glass + silk → glass +**; **ebonite/polythene + fur → ebonite −**.
 - **Contact → same sign; induction → opposite sign** (rod near, earth, remove earth, remove rod).
 - Like charges **repel**, unlike **attract**.
+- **Key points:** only electrons move; losing electrons → positive. Ebonite + fur → ebonite negative; glass + silk → glass positive. Contact → same sign; induction → opposite sign.
+- ⚡ 4.0 × 10⁻¹⁸ C of charge = 4.0 × 10⁻¹⁸ ÷ 1.6 × 10⁻¹⁹ = **25** extra electrons.
+- ⚡ +rod X near sphere Y, touch Y with a finger, take the finger away, then the rod → Y is **negative**.
+- **Watch out:** attraction does not prove a body is charged (an uncharged body is attracted too); repulsion does.
 
 === Step: The electroscope and the action of points ===
 ## Electroscope 🧠 "Increase = same; decrease = maybe opposite or neutral"
@@ -117,6 +121,9 @@ N['Electrostatics'] = r"""
 - On a charged electroscope: **bigger divergence → same sign** (the only sure test).
 - Fast collapse on touching → conductor; no collapse → insulator.
 - Charges live on the **outside** and crowd at **sharp points** → action of points.
+- **Key points:** same-sign rod near the cap → leaves open wider; opposite-sign → they close a little; a sharp pin nearby → they collapse. Charge sits on the outside and gathers at sharp points.
+- Uses: lightning conductor (pointed, earthed), the chain on a petrol tanker (earths the charge), the electrophorus (many charges by induction).
+- **Watch out:** joined conductors end at the **same potential**, not with the same charge.
 
 === Step: Coulomb's law and the field ===
 ## Coulomb 🧠 "Charges multiply, distance squared divides (like gravity)"
@@ -124,6 +131,10 @@ N['Electrostatics'] = r"""
 - Double r → **F/4**.
 - **E = F/q = kQ/r²** (N/C); uniform plates **E = V/d**: 200 V across 4 mm → **5 × 10⁴ V/m**.
 - Field lines run **from + to −**.
+- **Formula:** F = kq₁q₂/r², E = F/q, E = V/d for parallel plates.
+- ⚡ 1.0 µC and 1.0 µC, 0.2 m apart → **0.225 N**; double the gap → **0.056 N** (a quarter).
+- ⚡ 4 N on 0.2 C → **20 N/C**. ⚡ 600 V across 8 mm → **7.5 × 10⁴ V/m**.
+- **Watch out:** change µC to C (× 10⁻⁶) and cm to m before squaring.
 
 === Step: Potential and lightning ===
 ## Potential 🧠 "Volt = Joule per coulomb"
@@ -131,12 +142,32 @@ N['Electrostatics'] = r"""
 - Point charge: **V = kQ/r**; equipotentials ⟂ field lines.
 - **Lightning:** charged cloud → huge spark; air expands → **thunder**.
 - **Lightning conductor:** spikes on top, thick copper strip, plate in moist earth; earthing fuel tankers.
+- **Formula:** V = W/q; an electron through V gains eV joules; V = kQ/r.
+- ⚡ 0.08 J to move 100 µC → **800 V**. ⚡ Through 40 kV → **6.4 × 10⁻¹⁵ J**. ⚡ 4.8 × 10⁻¹⁷ J gained → **300 V**.
+- **Watch out:** 1 eV = 1.6 × 10⁻¹⁹ J; potential is a scalar, so add potentials with their signs.
 
 ## Quick summary
 - Charges; charging by friction, contact and induction.
 - The gold-leaf electroscope; action of points.
 - Coulomb's law; electric field and potential.
 - Lightning and the lightning conductor.
+
+## Quick revision: memory hooks
+- 🧠 **"Like charges repel, unlike attract; repulsion is the real test."**
+- 🧠 **"Ebonite Eats electrons (negative); Glass Gives them (positive)."**
+- 🧠 **"Contact copies, induction inverts":** contact gives the same sign, induction the opposite.
+- 🧠 **"Near, earth, finger off, rod off"** for charging by induction.
+- 🧠 **"Same sign swells the leaves; opposite sign shrinks them."**
+- 🧠 **"Charge lives Outside and crowds at Points"** (lightning conductor, the action of points).
+- 🧠 **"Chain to the ground keeps the tanker sound."**
+- 🧠 **Coulomb is an inverse-square law: "double the gap, quarter the force".**
+- 🧠 **"Field is Force per charge; Potential is work Per charge."**
+
+## Quick revision: relationships
+- **F = kq₁q₂/r², k = 9 × 10⁹ N m² C⁻².**
+- **E = F/q = kQ/r² = V/d.**
+- **V = W/q = kQ/r; KE gained = qV.**
+- **n = Q/e, e = 1.6 × 10⁻¹⁹ C.**
 """
 
 N['Capacitors'] = r"""
