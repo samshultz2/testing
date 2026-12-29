@@ -342,12 +342,14 @@ def _latest(student, qids):
 
 
 def _latest_ids(student, qids):
-    """As _latest, with each answer's id: [(question_id, right, answer_id)].
+    """As _latest, with each answer's id and whether it was right as marked:
+    [(question_id, counts_as_right, answer_id, right)].
 
     A right answer on the 3rd or later try at the same question doesn't count
     towards mastering a step (it may be remembered), unless it was on new
     numbers (a variant) or every question in the step has already been
-    answered at least twice (nothing fresh is left)."""
+    answered at least twice (nothing fresh is left). Such an answer is left out
+    of the step's last tries (see _verdict), not held against the student."""
     from models import StudyAnswer
     from utils import study_fresh as sf
     if not qids:
@@ -359,15 +361,31 @@ def _latest_ids(student, qids):
     count = {}
     for a, _b, _c in rows:
         count[a] = count.get(a, 0) + 1
-    exhausted = len(count) >= len(set(qids)) and min(count.values() or [0]) >= 2
+    exhausted = _fresh_left(count, qids) == 0
     variants = sf.variant_ids(student) if not exhausted and any(v >= 3 for v in count.values()) else set()
     nth, out = {}, []
     for a, b, c in rows:
         nth[a] = nth.get(a, 0) + 1
         ok = bool(b) and (nth[a] <= 2 or exhausted or c in variants)
-        out.append((a, ok, c))
+        out.append((a, ok, c, bool(b)))
     out.reverse()
     return out[:200]
+
+
+def _fresh_left(count, qids):
+    """Questions a right answer still fully counts on: answered under twice."""
+    return sum(1 for q in set(qids) if count.get(q, 0) < 2)
+
+
+def _tries_per_question(student, qids):
+    from models import db, StudyAnswer
+    if not qids:
+        return {}
+    rows = (db.session.query(StudyAnswer.question_id, db.func.count(StudyAnswer.id))
+            .filter(StudyAnswer.student_id == student.id, StudyAnswer.question_id.in_(list(qids)),
+                    StudyAnswer.mode != 'theory')
+            .group_by(StudyAnswer.question_id).all())
+    return {a: int(n) for a, n in rows}
 
 
 def _changed_after():
@@ -396,7 +414,8 @@ def _verdict(tries, size, of, right):
     need = min(of, size)
     if size == 0:
         return {'done': True, 'right': 0, 'of': 0, 'tried': 0}
-    last = tries[:need]
+    # a right answer that doesn't count (a remembered repeat) is skipped, not a miss
+    last = [t for t in tries if t[1] or len(t) < 4 or not t[3]][:need]
     got = sum(1 for t in last if t[1])
     want = _want(need, of, right)
     return {'done': len(last) >= need and got >= want, 'right': got, 'of': len(last), 'tried': len(tries),
@@ -452,8 +471,9 @@ def progress(student, subject_id, topic, note=None):
 
 
 def round_set(student, subject_id, topic, key, n=ROUND, rng=None):
-    """Questions for one round of a step: ones they got wrong last time first,
-    then ones never tried, then the longest ago."""
+    """Questions for one round of a step. Fresh ones first, those a right
+    answer fully counts on (answered under twice): missed last time, then never
+    tried, then right once. Only then repeats: missed, then the longest ago."""
     from utils import topic_notes as tn
     rng = rng or random.Random()
     note = tn.note_for(subject_id, topic, published_only=True)
@@ -469,13 +489,17 @@ def round_set(student, subject_id, topic, key, n=ROUND, rng=None):
     for qid, ok in _latest(student, ids):     # newest first: keep the newest try per question
         last.setdefault(qid, ok)
     order = {qid: i for i, (qid, _ok) in enumerate(_latest(student, ids))}
-    wrong = [q for q in ids if last.get(q) is False]
-    fresh = [q for q in ids if q not in last]
-    old = sorted([q for q in ids if last.get(q) is True], key=lambda q: -order.get(q, 0))
-    rng.shuffle(wrong)
-    rng.shuffle(fresh)
+    tries = _tries_per_question(student, ids)
+    counts = [q for q in ids if tries.get(q, 0) < 2]
+    wrong = [q for q in counts if last.get(q) is False]
+    fresh = [q for q in counts if q not in last]
+    once = [q for q in counts if last.get(q) is True]
+    rep_wrong = [q for q in ids if q not in counts and last.get(q) is False]
+    old = sorted([q for q in ids if q not in counts and last.get(q) is not False], key=lambda q: -order.get(q, 0))
+    for part in (wrong, fresh, once, rep_wrong):
+        rng.shuffle(part)
     size = (FINAL_OF if key == FINAL_KEY else n)
-    pick = (wrong + fresh + old)[:size]
+    pick = (wrong + fresh + once + rep_wrong + old)[:size]
     rng.shuffle(pick)
     by = {q.id: q for q in qs}
     return [by[i] for i in pick if i in by]
@@ -495,6 +519,39 @@ def step_info(student, subject_id, topic, key):
                     'need': need, 'want': want, 'last': key == pr['steps'][-1]['key'],
                     'total': pr['total']}
     return None
+
+
+def round_result(student, subject_id, topic, key, qids=None):
+    """After a round: is the step mastered now, how many of the latest tries
+    count, and how many right answers in this round were repeats that didn't
+    count (so the score screen can say why 9 of 10 may not open the next step).
+    None when there's no such step."""
+    from utils import topic_notes as tn
+    pr = progress(student, subject_id, topic)
+    s = next((x for x in (pr or {}).get('steps', []) if x['key'] == key), None)
+    if s is None:
+        return None
+    note = tn.note_for(subject_id, topic, published_only=True)
+    parsed = parse(note.body) if note is not None else None
+    smap = step_map(subject_id, topic, parsed, pool(subject_id, topic)) if parsed else {}
+    ids = list(smap) if key == FINAL_KEY else [q for q, k in smap.items() if k == key]
+    mine = set()
+    for v in (qids or []):
+        try:
+            mine.add(int(v))
+        except (TypeError, ValueError):
+            pass
+    repeats, seen = 0, set()
+    for qid, ok, _aid, right in _latest_ids(student, ids):    # newest first
+        if qid in mine and qid not in seen:
+            seen.add(qid)
+            if right and not ok:
+                repeats += 1
+    nxt = next((x for x in pr['steps'] if x['num'] == s['num'] + 1), None)
+    return {'key': key, 'done': s['state'] == 'done', 'right': s['right'], 'of': s['of'],
+            'want': s['want'], 'need': s['need'], 'repeats': repeats,
+            'fresh_left': _fresh_left(_tries_per_question(student, ids), ids),
+            'next_open': bool(nxt and nxt['state'] != 'locked'), 'last': nxt is None}
 
 
 def step_title(subject_id, topic, key):

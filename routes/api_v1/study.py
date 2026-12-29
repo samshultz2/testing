@@ -2,7 +2,7 @@
 progress — the same utils.study / study_coach logic as the website."""
 import datetime as _dt
 
-from flask import g, jsonify, request
+from flask import current_app, g, jsonify, request
 
 from routes.api_v1 import api_v1_bp, api_error, body, student_required
 
@@ -389,7 +389,22 @@ def study_round():
     if row is None:
         return jsonify(ok=False)
     db.session.commit()
-    return jsonify(ok=True, id=row.id, rounds=study.recent_rounds(g.api_student, row.subject_id, limit=8))
+    return jsonify(plain(dict(ok=True, id=row.id, rounds=study.recent_rounds(g.api_student, row.subject_id, limit=8),
+                              step=_step_result(g.api_student, row.subject_id, d))))
+
+
+def _step_result(student, subject_id, d):
+    """Learn in steps: what the finished round did to the step (see
+    topic_steps.round_result), so the score screen matches the steps page."""
+    if not (d.get('step_key') and d.get('topic') and subject_id):
+        return None
+    from utils import topic_steps as ts
+    try:
+        return ts.round_result(student, subject_id, str(d.get('topic')), str(d.get('step_key')),
+                               d.get('qids') if isinstance(d.get('qids'), list) else None)
+    except Exception:
+        current_app.logger.warning('step result failed', exc_info=True)
+        return None
 
 
 @api_v1_bp.route('/study/round/<int:round_id>')

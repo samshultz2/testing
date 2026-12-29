@@ -173,6 +173,9 @@ export default function PracticeScreen({ route, navigation }: any) {
   // steps), saved once when the results card first shows, for "Your recent scores".
   const roundSaved = useRef(false);
   const [roundMsg, setRoundMsg] = useState('');
+  // Learn in steps: the server's word on the step after this round (undefined while
+  // it's being saved, null when it couldn't say), so the card matches the steps page.
+  const [stepRes, setStepRes] = useState<any>(undefined);
   const answeredN = items.filter((x) => marks[x.id]).length;
   const resSeen = useRef(false);
   useEffect(() => {
@@ -183,9 +186,9 @@ export default function PracticeScreen({ route, navigation }: any) {
     if (!sid) return;
     api.post('/study/round', { subject_id: sid, mode: data?.step ? 'steps' : mode, correct: score, answered: answeredN,
       asked: items.length, topic: data?.topic || local?.topic || '', step: data?.step?.label || '',
-      qids: items.filter((x) => marks[x.id]).map((x) => x.id) })
-      .then((r: any) => { if (r?.ok) setRoundMsg('Score saved to your recent scores.'); })
-      .catch(() => setRoundMsg(''));
+      step_key: data?.step?.key || '', qids: items.filter((x) => marks[x.id]).map((x) => x.id) })
+      .then((r: any) => { if (r?.ok) setRoundMsg('Score saved to your recent scores.'); setStepRes(r?.step || null); })
+      .catch(() => { setRoundMsg(''); setStepRes(null); });
   }, [showRes]);
 
   const done = async () => {
@@ -279,7 +282,13 @@ export default function PracticeScreen({ route, navigation }: any) {
     const weakT = allT.filter((t) => t.ok / t.n < 0.65).sort((a, b) =>
       (+b.notes - +a.notes) || (+(b.n >= 2) - +(a.n >= 2)) || (a.ok / a.n - b.ok / b.n) || (b.n - a.n));
     const step = data?.step;            // Learn in steps: did this round open the next step?
-    const passed = !!step && score >= step.want && doneN >= step.need;
+    const sr = step ? stepRes : null;           // what the server says counted
+    const checking = !!step && stepRes === undefined;
+    const passed = !!step && (sr ? !!sr.done : score >= step.want && doneN >= step.need);
+    const stepWhy = !sr || passed ? '' : sr.repeats > 0
+      ? `${sr.repeats} of your right answers ${sr.repeats === 1 ? 'was on a question' : 'were on questions'} you had already answered twice, so ${sr.repeats === 1 ? "it was" : "they were"} left out: you may remember the answer rather than know the rule. The step looks at your last ${sr.need} answers that count.`
+        + (sr.fresh_left > 0 ? ' Your next round starts with questions you haven\'t answered twice yet.' : ' You have now answered every question in this step twice, so from your next round every right answer counts.')
+      : '';
     const focus = step ? null : weakT[0] || null;
     const wrong = doneN - score;
     const wrongIdx = items.map((x, k) => (marks[x.id] && marks[x.id].correct === false ? k : -1)).filter((k) => k >= 0);
@@ -353,10 +362,12 @@ export default function PracticeScreen({ route, navigation }: any) {
               <View style={{ marginTop: 16, borderRadius: 16, padding: 14, borderWidth: 1,
                 backgroundColor: tbg(passed ? '#ecfdf5' : '#fff7ed'), borderColor: tbd(passed ? '#a7f3d0' : '#fed7aa') }}>
                 <Text style={{ fontWeight: '800', fontSize: 16, color: tfg(passed ? '#065f46' : '#9a3412') }}>
-                  {passed ? (step.last ? '🎉 Topic mastered!' : '🎉 Step mastered! The next step is open.') : `Almost there: you need ${step.want} of ${step.need} right.`}</Text>
-                <Text style={{ marginTop: 4, fontSize: 13.5, lineHeight: 19, color: tfg(passed ? '#065f46' : '#9a3412') }}>
+                  {checking ? 'Checking your step…' : passed ? (step.last ? '🎉 Topic mastered!' : '🎉 Step mastered! The next step is open.')
+                    : sr && sr.repeats > 0 ? `${score} right, but ${sr.repeats} ${sr.repeats === 1 ? 'was a repeat' : 'were repeats'}. Counting: ${sr.right} of ${sr.of}, you need ${sr.want}.`
+                    : `Almost there: you need ${step.want} of ${step.need} right.`}</Text>
+                {checking ? null : <Text style={{ marginTop: 4, fontSize: 13.5, lineHeight: 19, color: tfg(passed ? '#065f46' : '#9a3412') }}>
                   {passed ? (step.last ? 'You can answer every kind of question on this topic. Come back in a few days to keep it fresh.' : 'Well done. Go back to your steps for the next small piece.')
-                    : 'Read the step again (check the ones you missed), then try a new round. Questions you missed come back.'}</Text>
+                    : stepWhy || 'Read the step again (check the ones you missed), then try a new round. Questions you missed come back.'}</Text>}
               </View>
             ) : null}
             {step ? (

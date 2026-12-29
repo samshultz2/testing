@@ -303,13 +303,13 @@
       if (STEP) {
         // Learn in steps: did this round open the next step?
         var passed = ok >= STEP.want && done >= STEP.need;
-        h += '<div class="sx-stepres ' + (passed ? 'good' : 'bad') + '"><b>' + (passed
+        h += '<div id="sxStepRes" class="sx-stepres ' + (passed ? 'good' : 'bad') + '"><b>' + (passed
             ? (STEP.last ? '🎉 Topic mastered!' : '🎉 Step mastered! The next step is open.')
             : 'Almost there: you need ' + STEP.want + ' of ' + STEP.need + ' right.') + '</b><small>' + (passed
             ? (STEP.last ? 'You can answer every kind of question on this topic. Come back in a few days to keep it fresh.' : 'Well done. Go back to your steps for the next small piece.')
             : 'Read the step again (look at the ones you missed below), then try a new round. Questions you missed come back.') + '</small></div>'
           + '<div class="sx-acts"><a class="p-btn" data-nav="back" href="' + esc(STEP.url) + '"><i class="fas fa-stairs"></i> ' + (passed ? 'Back to my steps' : 'Read the step again') + '</a>'
-          + (passed ? '' : '<a class="p-btn ghost" data-nav="replace" href="' + esc(U.again) + '"><i class="fas fa-rotate"></i> Try a new round</a>')
+          + '<a id="sxStepAgain" class="p-btn ghost" data-nav="replace" href="' + esc(U.again) + '"' + (passed ? ' hidden' : '') + '><i class="fas fa-rotate"></i> Try a new round</a>'
           + '<a class="p-btn ghost" data-nav="back" href="' + esc(U.home) + '"><i class="fas fa-house"></i> Back to study</a></div>';
       }
       if (focus && U.notes && MODE !== 'offline' && !STEP) {
@@ -382,7 +382,7 @@
       if (roundSent || !U.round || !done) return;
       roundSent = true;
       var row = {subject_id: cfg.subject_id, mode: cfg.step ? 'steps' : MODE, correct: ok, answered: done, asked: ITEMS.length,
-                 topic: cfg.topic || '', step: cfg.step ? (cfg.step.label || '') : '',
+                 topic: cfg.topic || '', step: cfg.step ? (cfg.step.label || '') : '', step_key: cfg.step ? (cfg.step.key || '') : '',
                  qids: ITEMS.filter(function (q, k) { return state[k] && state[k].done; }).map(function (q) { return q.id; })};
       var note = function (t) { var el = app.querySelector('.sx-res'); if (el) { var p = document.createElement('p'); p.className = 'p-muted sx-saved'; p.style.fontSize = '.85rem'; p.innerHTML = t; el.appendChild(p); } };
       if (offline || !online()) {
@@ -391,9 +391,33 @@
       }
       send(U.round, row).then(function (r) {
         if (r && r.ok) note('<i class="fas fa-circle-check"></i> Score saved to your recent scores.');
+        if (r && r.step) stepVerdict(r.step, ok);
       }).catch(function () {
         try { var l = JSON.parse(localStorage.getItem(RKEY) || '[]') || []; l.push(row); localStorage.setItem(RKEY, JSON.stringify(l.slice(-50))); } catch (e) { /* blocked */ }
       });
+    }
+    // Learn in steps: the server's word on the step after this round, so the card
+    // matches the steps page (right answers on questions already answered twice
+    // don't count towards a step while fresh ones are left).
+    function stepVerdict(sr, ok) {
+      var el = document.getElementById('sxStepRes'), again = document.getElementById('sxStepAgain');
+      if (!el || !cfg.step) return;
+      var last = cfg.step.last, title, small;
+      if (sr.done) {
+        title = last ? '🎉 Topic mastered!' : '🎉 Step mastered! The next step is open.';
+        small = last ? 'You can answer every kind of question on this topic. Come back in a few days to keep it fresh.' : 'Well done. Go back to your steps for the next small piece.';
+      } else if (sr.repeats > 0) {
+        title = ok + ' right, but ' + sr.repeats + (sr.repeats === 1 ? ' was a repeat' : ' were repeats') + '. Counting: ' + sr.right + ' of ' + sr.of + ', you need ' + sr.want + '.';
+        small = sr.repeats + ' of your right answers ' + (sr.repeats === 1 ? 'was on a question' : 'were on questions')
+          + ' you had already answered twice, so ' + (sr.repeats === 1 ? 'it was' : 'they were') + ' left out: you may remember the answer rather than know the rule. The step looks at your last ' + sr.need + ' answers that count.'
+          + (sr.fresh_left > 0 ? ' Your next round starts with questions you haven\'t answered twice yet.' : ' You have now answered every question in this step twice, so from your next round every right answer counts.');
+      } else {
+        title = 'Almost there: you need ' + sr.want + ' of ' + sr.need + ' right.';
+        small = 'Read the step again (look at the ones you missed below), then try a new round. Questions you missed come back.';
+      }
+      el.className = 'sx-stepres ' + (sr.done ? 'good' : 'bad');
+      el.innerHTML = '<b>' + esc(title) + '</b><small>' + esc(small) + '</small>';
+      if (again) again.hidden = !!sr.done;
     }
     window.addEventListener('online', sendRounds);
     sendRounds();

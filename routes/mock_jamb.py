@@ -5127,7 +5127,8 @@ def study_round():
         if row is None:
             return jsonify({'ok': False})
         db.session.commit()
-        return jsonify({'ok': True, 'id': row.id})
+        from routes.api_v1.study import _step_result
+        return jsonify({'ok': True, 'id': row.id, 'step': _step_result(student, row.subject_id, d)})
     return _inner()
 
 

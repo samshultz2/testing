@@ -338,3 +338,61 @@ def test_put_it_all_together_is_20_questions(app, four):
         assert ts.progress(st, sid, 'T1')['steps'][-1]['state'] == 'done'
     page = c.get('/exam/mock-jamb/study/%d/steps?topic=T1' % sid).get_data(as_text=True)
     assert '20 of your last 20 right' in page
+
+
+def test_repeats_are_left_out_fresh_questions_come_first_and_the_card_says_why(app, four):
+    """A right answer on a 3rd try is left out of a step's last 10 (not held
+    against the student); a round gives questions answered under twice first;
+    the round's score says how many right answers were repeats; and once every
+    question has been answered twice, every right answer counts again."""
+    from models import SchoolSettings, Student, StudyRound
+    from utils import topic_steps as ts
+    c, sids, stid = four
+    sid = sids[0]
+    with app.app_context():
+        for i in range(12):
+            db.session.add(MockJAMBQuestion(subject_id=sid, question_text='Rep Q%d' % i, option_a='a', option_b='b',
+                                            option_c='c', option_d='d', correct_option='A', marks=1, exam_body='JAMB',
+                                            topic='TR', exam_year='2021'))
+        db.session.add(TopicNote(subject_id=sid, topic='TR', body=NOTE, status='published', source='staff'))
+        db.session.commit()
+        qids = [q.id for q in MockJAMBQuestion.query.filter_by(subject_id=sid, topic='TR').order_by(MockJAMBQuestion.id)]
+        k1 = ts.parse(NOTE)['steps'][0]['key']
+        for q in qids:
+            ts.set_step(sid, 'TR', q, k1)
+        st = db.session.get(Student, stid)
+        SchoolSettings.set(ts.SINCE_KEY, '0'); db.session.commit()
+
+        def answer(ids, right):
+            for n, q in enumerate(ids):
+                db.session.add(StudyAnswer(student_id=stid, question_id=q, subject_id=sid, is_correct=n < right, mode='practice'))
+            db.session.commit()
+
+        first10 = qids[:10]
+        answer(first10, 2)                     # round 1: 2 of 10
+        answer(first10, 3)                     # round 2: 3 of 10
+        answer(first10, 10)                    # round 3: all right, but every one a 3rd try
+        s1 = ts.progress(st, sid, 'TR')['steps'][0]
+        assert s1['state'] == 'open' and (s1['right'], s1['of']) == (3, 10)     # round 2 still decides, not 0 of 10
+        rr = ts.round_result(st, sid, 'TR', k1, first10)
+        assert rr['repeats'] == 10 and not rr['done'] and rr['fresh_left'] == 2 and (rr['want'], rr['need']) == (8, 10)
+
+        assert set(q.id for q in ts.round_set(st, sid, 'TR', k1)[:10]) >= set(qids[10:])   # fresh ones come first
+
+        answer(qids[10:] + first10[:8], 10)    # 2 fresh right + 8 repeats right
+        assert ts.progress(st, sid, 'TR')['steps'][0]['state'] == 'open'
+        answer(qids[10:] + first10[:8], 10)    # now every question has 2+ tries: everything counts
+        rr = ts.round_result(st, sid, 'TR', k1, qids[10:] + first10[:8])
+        assert rr['done'] and rr['repeats'] == 0 and rr['next_open']
+
+    # the website's round save returns the step's verdict for the score card
+    with c.session_transaction() as sess:
+        sess['_csrf_token'] = 'tok'
+    r = c.post('/exam/mock-jamb/study/round', headers={'X-CSRFToken': 'tok'},
+               json={'subject_id': sid, 'mode': 'steps', 'correct': 10, 'answered': 10, 'asked': 10,
+                      'topic': 'TR', 'step': 'Step 1: Adding', 'step_key': k1, 'qids': qids[:10]})
+    j = r.get_json()
+    assert j['ok'] and j['step']['done'] is True and j['step']['key'] == k1
+    with app.app_context():
+        StudyRound.query.filter_by(student_id=stid).delete()
+        db.session.commit()
