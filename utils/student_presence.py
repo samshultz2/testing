@@ -101,6 +101,17 @@ _APP_POSTS = {
 }
 
 
+def _sync_label(d):
+    """'App: Sent 12 answers done offline', or None when nothing was sent."""
+    d = d if isinstance(d, dict) else {}
+    n = len(d.get('answers') or []) if isinstance(d.get('answers'), list) else 0
+    if n:
+        return 'study', 'App: Sent %d answer%s done offline' % (n, '' if n == 1 else 's')
+    if d.get('daily') or d.get('reports'):
+        return 'study', 'App: Sent offline study'
+    return None
+
+
 def _label(endpoint, args, view_args, labels=None):
     from models import db, Subject, CBTExam, MockJAMBExam
     area, tpl = (labels or _LABELS)[endpoint]
@@ -215,6 +226,11 @@ def touch_app(student_id, token=None):
         labels = _APP_POSTS if request.method == 'POST' else _APP_LABELS
         page = ep in labels
         label = _label(ep, request.args, request.view_args, labels) if page else None
+        if page and ep.endswith('study_offline_sync'):
+            # The app checks in every few minutes even with nothing to send: only
+            # answers made with no data count as an activity of their own.
+            label = _sync_label(request.get_json(silent=True))
+            page = label is not None
         row = StudentPresence.query.filter_by(student_id=student_id).first()
         fresh = row is not None and row.last_seen and (now - row.last_seen).total_seconds() < WRITE_EVERY
         if fresh and (not page or label == (row.area, row.activity)):

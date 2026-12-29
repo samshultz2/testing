@@ -127,6 +127,29 @@ def test_app_use_shows_on_student_activity(app, client, four):
         StudentPresence.query.filter_by(student_id=stid).delete(); db.session.commit()
 
 
+def test_empty_offline_check_in_keeps_the_screen_label(app, client, four):
+    """The app syncs every few minutes; with nothing to send it must not show
+    'Sent offline study' over what the student is really doing."""
+    from models import StudentPresence
+    _c, sids, stid = four
+    tok = _tok(app, client, stid)
+    client.get('/api/v1/study/daily', headers=_h(tok))
+    client.post('/api/v1/study/offline/sync', headers=_h(tok), json={'sent_at': _ms(_now()), 'answers': [], 'have': {}})
+    with app.app_context():
+        assert StudentPresence.query.filter_by(student_id=stid).one().activity == 'App: Daily mix'
+    ids = [x['id'] for x in client.get('/api/v1/study/offline/pack/%d' % sids[2], headers=_h(tok)).get_json()['items']]
+    at = _ms(_now())
+    try:
+        client.post('/api/v1/study/offline/sync', headers=_h(tok), json={
+            'sent_at': at, 'answers': [{'qid': i, 'selected': 'A', 'at': at} for i in ids[:3]], 'have': {}})
+        with app.app_context():
+            assert StudentPresence.query.filter_by(student_id=stid).one().activity == 'App: Sent 3 answers done offline'
+    finally:
+        with app.app_context():
+            StudyAnswer.query.filter_by(student_id=stid).delete()
+            db.session.commit()
+
+
 def test_saved_subject_updates_only_what_changed(app, client, four):
     _c, sids, stid = four
     tok = _tok(app, client, stid)
