@@ -49,6 +49,15 @@ N['Elementary modern physics'] = r"""
 - **Applications:** **photocells (photoemissive cells)** in **burglar alarms**, **automatic doors**, counting objects on conveyor belts, **sound tracks of films**, light meters in cameras, **solar cells** (photovoltaic), smoke detectors, street lights that switch on at dusk, television camera tubes, photomultipliers.
 - **Wave–particle duality:** light behaves as **waves** (interference, diffraction) and as **particles** (photoelectric effect). **De Broglie** (1924): particles (e.g. electrons) also have wave properties, with wavelength **λ = h ÷ p = h ÷ (mv)** (electron diffraction confirms it; used in **electron microscopes**). E.g. an electron (m = 9.1 × 10⁻³¹ kg) moving at 10⁶ m/s: λ = 6.63 × 10⁻³⁴ ÷ 9.1 × 10⁻²⁵ = **7.3 × 10⁻¹⁰ m**.
 
+## Wave–particle duality and the uncertainty principle
+- **Light behaves as both a wave and a particle.** Interference and diffraction show it is a wave; the **photoelectric effect** shows it comes in particles (photons, E = hf).
+- **Matter behaves as both too (de Broglie):** a particle of momentum p has a wavelength **λ = h/p = h/mv**. **Electron diffraction** by a crystal proves electrons behave as waves.
+  - For a kinetic energy E: λ = h ÷ √(2mE). For an electron accelerated through V volts: E = eV.
+  - ⚡ An electron (9.1 × 10⁻³¹ kg) at 2.0 × 10⁶ m/s: λ = 6.6 × 10⁻³⁴ ÷ (9.1 × 10⁻³¹ × 2.0 × 10⁶) = **3.6 × 10⁻¹⁰ m**.
+- **Heisenberg's uncertainty principle:** the position and momentum of a particle cannot both be known exactly at the same time: **Δx × Δp ≥ h/4π**. The same holds for energy and time: ΔE × Δt ≥ h/4π. These pairs are called **complementary variables**.
+  - ⚡ Δx = 2.0 × 10⁻¹⁰ m → Δp ≥ 6.63 × 10⁻³⁴ ÷ (4π × 2.0 × 10⁻¹⁰) = **2.6 × 10⁻²⁵ kg m/s**.
+- The more exactly you fix one, the less exactly you can know the other.
+
 ## Thermionic emission and X-rays
 - **Thermionic emission:** the **emission of electrons from the surface of a heated metal** (e.g. a hot tungsten filament or an oxide-coated cathode). Heating gives the free electrons enough energy to escape. Used in the **cathode-ray tube (CRT)**, **X-ray tubes**, the thermionic diode and old radio valves, electron microscopes.
 - **Cathode-ray oscilloscope (CRO):** an **electron gun** (heated cathode, control grid, accelerating anodes) produces a narrow beam of electrons that is deflected by **X-plates** (horizontal, with the time base) and **Y-plates** (vertical, the signal) onto a **fluorescent screen**; used to display waveforms, measure voltages and frequencies, in ECGs, radar.
@@ -59,6 +68,11 @@ N['Elementary modern physics'] = r"""
   - **Properties:** travel in straight lines at the speed of light; **not deflected** by electric or magnetic fields (no charge); highly **penetrating** (pass through flesh but are absorbed by bones and dense metals like lead); **ionise gases**; affect **photographic plates**; cause **fluorescence**; can be **diffracted by crystals**; **damage living cells** (can cause cancer).
   - **Uses:** **medical radiography** (photographing bones, detecting fractures, teeth, swallowed objects, lung disease), **radiotherapy** (destroying cancer cells), **CT scans**; **industry**: detecting flaws/cracks in metal castings and welds; **security**: checking luggage at airports; **crystallography** (studying crystal structures by X-ray diffraction); detecting forged paintings and art.
   - **Safety:** workers wear **lead aprons** and use **lead screens**; limit exposure time; film badges monitor doses; pregnant women avoid X-rays.
+
+## Cathode rays
+- **Cathode rays are streams of fast electrons** given off by the cathode of a discharge tube at low pressure, or by a hot filament (thermionic emission).
+- Their properties: they travel in **straight lines** (they cast sharp shadows); they are **deflected by electric and magnetic fields** (towards the positive plate, which shows they are negative); they carry **momentum and energy** (they can turn a small paddle wheel and heat the target); they make some substances **fluoresce**; and they **produce X-rays** when they hit a hard metal target.
+- J. J. Thomson measured their charge-to-mass ratio (e/m) and showed they were the same particles from every metal: the **electron**.
 
 ## Radioactivity
 - **Radioactivity (radioactive decay)** is the **spontaneous disintegration of the nuclei of unstable atoms**, with the emission of **alpha particles, beta particles and/or gamma rays** (discovered by **Henri Becquerel**, 1896, with uranium salts; studied by **Marie and Pierre Curie**, who discovered polonium and radium). It is a **random**, spontaneous **nuclear** process, **not affected** by physical or chemical conditions (temperature, pressure, chemical combination).
@@ -92,6 +106,11 @@ N['Elementary modern physics'] = r"""
   - ²³⁸₉₂U decays by emitting **one alpha and two beta particles**: A = 238 − 4 = **234**; Z = 92 − 2 + 2 = **92** (an isotope of uranium: ²³⁴₉₂U);
   - a nucleus ²²⁸₉₀X emits **3 alpha and 2 beta** particles: A = 228 − 12 = **216**; Z = 90 − 6 + 2 = **86**;
   - **finding the numbers of α and β:** ²³²₉₀Th decays to ²⁰⁸₈₂Pb: the mass number falls by 24 → **6 alpha** particles (24/4); Z would fall by 12 (to 78) but it falls only by 8, so **4 beta** particles are emitted.
+
+## Isotopes, isotones and isobars
+- **Isotopes:** same proton number Z, different neutron number (e.g. ²³⁵U and ²³⁸U, ¹²C and ¹⁴C). Same chemistry, different mass.
+- **Isotones:** same neutron number. **Isobars:** same nucleon (mass) number A.
+- The nuclide ᴬ_Z X has Z protons, (A − Z) neutrons and, as a neutral atom, Z electrons. ⚡ 28 electrons and 30 neutrons → **⁵⁸₂₈X**.
 
 ## Half-life and the decay law
 - Radioactive decay is **random**: the rate of decay (activity) is proportional to the number of undecayed nuclei N: **dN/dt = −λN**, where **λ = the decay constant** (the probability per second that a nucleus decays). This gives the **exponential decay law: N = N₀e^(−λt)**.
@@ -183,6 +202,10 @@ N['Elementary modern physics'] = r"""
 - 10-day half-life, 40 days → **1/16** left.
 - 800 → 100 counts in 24 h → 3 half-lives → **T½ = 8 h**.
 - **Carbon dating:** 1/4 activity → 2 × 5730 = **11 460 years**.
+- ⚡ **Count the halvings:** 64 g → 2 g is 64 → 32 → 16 → 8 → 4 → 2, five halvings; in 24 days → T½ = **4.8 days**.
+- ⚡ **"How much has decayed?"** 1 kg, T½ = 6 h, 24 h later: ¹⁄₁₆ kg is left, so **¹⁵⁄₁₆ kg (0.94 kg)** has decayed.
+- **Decay constant λ = 0.693 ÷ T½.** ⚡ λ = 0.231 s⁻¹ → T½ = **3 s**.
+- **Watch out:** read whether the question asks for the amount **left** or the amount **decayed**.
 
 === Step: Uses, dangers and nuclear energy ===
 ## Nuclear energy 🧠 "Fission = Fracture heavy; Fusion = Fuse light"
@@ -196,6 +219,28 @@ N['Elementary modern physics'] = r"""
 - Photoelectric effect, thermionic emission and X-rays.
 - Radioactivity: radiations, decay equations, half-life.
 - Uses and dangers; fission and fusion.
+
+## Quick revision: memory hooks
+- 🧠 **"PAL stops them": Paper stops α, Aluminium stops β, Lead slows γ.**
+- 🧠 **"Big bully, short reach":** α ionises most and penetrates least; γ ionises least and penetrates most. Ionising order: γ < β < α.
+- 🧠 **"No charge, no bend":** γ-rays (and neutrons, X-rays) are not deflected by electric or magnetic fields; α bends a little (heavy, +), β bends a lot the other way (light, −).
+- 🧠 **"Alpha takes 4 off the top and 2 off the bottom; Beta adds 1 to the bottom."**
+- 🧠 **"isotoPes share Protons, isotoNes share Neutrons, isobArs share A."**
+- 🧠 **"Colour decides IF, brightness decides HOW MANY":** frequency decides whether electrons come out (and their energy); intensity decides how many.
+- 🧠 **"Fission = Fracture a heavy nucleus; Fusion = Fuse light ones"** (the sun runs on fusion).
+- 🧠 **Reactor: "the Moderator Mellows, the Control rods Catch":** graphite or heavy water slows neutrons; boron or cadmium rods absorb them.
+- 🧠 **Discoverers: "Thomson's Tiny electron, Rutherford's dense nucleus, Chadwick's Chargeless neutron."**
+- 🧠 **"Gamma from the Guts, X from eXternal electrons":** same kind of wave; γ comes from the nucleus, X-rays from electrons hitting a target.
+- 🧠 **Duality: "Diffraction proves the Wave, Photoelectric proves the Particle."**
+- 🧠 **Rutherford: "Most went through (empty space), a few bounced back (a tiny, dense, positive nucleus)."**
+
+## Quick revision: relationships
+- **T½ = 0.693 ÷ λ**; left = N₀(½)ⁿ, n = t ÷ T½.
+- **E = hf = hc ÷ λ**; E (eV) ≈ 1240 ÷ λ (nm).
+- **KEmax = hf − W₀; W₀ = hf₀; eV₀ = KEmax.**
+- **ΔE = hf** between energy levels; hydrogen Eₙ = −13.6/n² eV.
+- **E = mc²**; 1 u = 931 MeV.
+- **λ = h/mv**; Δx Δp ≥ h/4π.
 """
 
 N['Introductory electronics'] = r"""

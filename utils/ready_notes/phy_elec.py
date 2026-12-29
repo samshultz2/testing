@@ -468,12 +468,22 @@ N['Current electricity'] = r"""
 - **E.m.f.** = energy given per coulomb by the source; **p.d.** = energy used per coulomb in a component.
 - **Ammeter in series** (low R); **voltmeter in parallel** (high R).
 - Conventional current flows **+ → −**.
+- **Key points:** current I = Q/t (ampere = coulomb per second); e.m.f. = energy given to each coulomb by the source; p.d. = energy used per coulomb between two points (volt = joule per coulomb).
+- ⚡ 100 mA for 2 minutes → Q = 0.1 × 120 = **12 C**; 16 mA for 1 s carries 0.016 ÷ 1.6 × 10⁻¹⁹ = **1 × 10¹⁷ electrons**.
+- The e.m.f. is the terminal p.d. on **open circuit** (no current).
+- **Watch out:** convert mA → A and minutes → s before using Q = It.
 
 === Step: Ohm's law and internal resistance ===
 ## Ohm 🧠 "V = IR; E = I(R + r)"
 - **V = IR** at constant temperature (straight-line graph); filament lamp, diode, thermistor are **non-ohmic**.
 - **E = V + Ir**: 1.5 V, r = 0.5 Ω, R = 2.5 Ω → **0.5 A**, terminal p.d. **1.25 V**, lost volts **0.25 V**.
 - Open circuit 6 V, 5 V at 2 A → **r = 0.5 Ω**.
+- **Key points:** E = I(R + r); terminal p.d. V = IR = E − Ir; lost volts = Ir; efficiency = V/E = R/(R + r).
+- ⚡ 3.0 V on open circuit and 2.6 V with load → lost volts = **0.4 V**.
+- ⚡ Ammeter reads 5 A with 8 Ω and 7 A with 5 Ω: 5(8 + x) = 7(5 + x) → **x = 2.5 Ω**.
+- ⚡ r = 2 Ω, efficiency 75% → R/(R + 2) = 0.75 → **R = 6 Ω**.
+- **Cells:** n in series → nE and nr; n identical in parallel → E and r/n. ⚡ Two 1.5 V, 1 Ω cells in parallel with 2 Ω → I = 1.5 ÷ 2.5 = **0.6 A**.
+- **Watch out:** R halved and V tripled → I becomes **6 times** as large.
 
 === Step: Resistivity ===
 ## R = ρl/A 🧠 "Long and thin = high resistance"
@@ -481,6 +491,11 @@ N['Current electricity'] = r"""
 - Nichrome 2 m, 10⁻⁷ m² → **22 Ω**.
 - **Stretch to double length → 4R**; double the diameter → R/4.
 - Metals' R **rises** with temperature; thermistors' **falls**.
+- **Key points:** R = ρL/A, so ρ = RA/L (Ω m) and conductivity σ = 1/ρ = L/(RA) (S/m). ρ depends only on the material and temperature.
+- ⚡ 10 Ω, 100 cm long, 0.005 cm² → ρ = 10 × 5 × 10⁻⁷ ÷ 1 = **5 × 10⁻⁶ Ω m**.
+- ⚡ 10 Ω, 5 m, 4.0 × 10⁻³ m² → σ = 5 ÷ (10 × 4 × 10⁻³) = **125 S/m**.
+- Stretched to twice the length (same volume) → **4R**. Melted and recast as a cube → R changes, ρ stays.
+- **Watch out:** cm² × 10⁻⁴ = m²; mm² × 10⁻⁶ = m².
 
 === Step: Series, parallel and bridges ===
 ## Networks 🧠 "Series Sums; Parallel = Product over Sum"
@@ -501,6 +516,25 @@ N['Current electricity'] = r"""
 - Ohm's law; resistivity and conductivity.
 - Measuring resistance; metre bridge.
 - Series and parallel resistors; potentiometer; Kirchhoff's rules.
+
+## Quick revision: memory hooks
+- 🧠 **VIR triangle:** V on top, I × R below. Cover what you want: V = IR, I = V/R, R = V/I.
+- 🧠 **"Series: Same current, Shared voltage. Parallel: same Potential, Portioned current."**
+- 🧠 **"Parallel is always smaller than the smallest."** Two in parallel: product over sum.
+- 🧠 **"Ammeter Along, Voltmeter Across":** the ammeter goes in series (very low resistance), the voltmeter in parallel (very high resistance).
+- 🧠 **"Shunt is Small and Side-by-side; Multiplier is Massive and in line."**
+- 🧠 **"e.m.f. is what the cell Makes; terminal p.d. is what it Gives; Ir is what it Keeps."**
+- 🧠 **"Rho is the Recipe, R is the wire":** resistivity depends on the material (and temperature); resistance also depends on length and area.
+- 🧠 **"Stretch it n times, resistance n² times."**
+- 🧠 **"Cells in series: add the volts. Cells in parallel: keep the volts, share the r."**
+- 🧠 **Ohmic or not:** metals at a steady temperature obey Ohm's law (a straight V–I line through the origin); filament lamps, diodes and gas tubes don't.
+
+## Quick revision: relationships
+- **Q = It; V = IR; E = I(R + r); V = E − Ir.**
+- **Series R = R₁ + R₂ + …; parallel 1/R = 1/R₁ + 1/R₂ + ….**
+- **R = ρL/A; σ = 1/ρ.**
+- **Efficiency = V/E = R/(R + r).**
+- **Metre bridge: R₁/R₂ = l/(100 − l). Potentiometer: E₁/E₂ = l₁/l₂.**
 """
 
 N['Electrical energy and power'] = r"""
@@ -609,6 +643,11 @@ N['Electrical energy and power'] = r"""
 - "240 V, 60 W" → **0.25 A, 960 Ω**; on 120 V → **15 W**.
 - 2 kW kettle on 240 V → **8.3 A**.
 - In series, the **lower-wattage lamp glows brighter**; in parallel, the higher-wattage one.
+- **Key points:** E = IVt = I²Rt = V²t/R (J); P = E/t = IV = I²R = V²/R (W). The rating "240 V, 60 W" gives R = V²/P = **960 Ω**.
+- ⚡ 500 W oven on 220 V → I = P/V = **2.27 A**. ⚡ 1500 W, 375 Ω → I = √(P/R) = **2 A**.
+- **Heating water:** IVt = mcΔθ. ⚡ 3.5 A from 200 V for 2 min on 2 kg of water → Δθ = 84 000 ÷ (2 × 4200) = **10 °C**.
+- In parallel, power ∝ 1/R (6 Ω : 3 Ω → 1 : 2); in series, power ∝ R.
+- **Watch out:** the "kilowatt-hour" is a unit of **energy**; the watt is power; J/s = W, and V A = W, but **kWh is not** a unit of power.
 
 === Step: Paying for electricity ===
 ## kWh 🧠 "Kilo-Watts × Hours = units on the bill"
@@ -616,6 +655,11 @@ N['Electrical energy and power'] = r"""
 - 2 kW for 3 h → **6 kWh**; at ₦50 → **₦300**.
 - Five 60 W lamps 6 h + 1 kW iron 1 h + 100 W TV 5 h → **3.3 kWh a day**.
 - Change **W to kW** and **minutes to hours** first.
+- **Key points:** cost = power (kW) × time (h) × price per kWh; 1 kWh = 3.6 × 10⁶ J; house meters read kWh.
+- ⚡ 200 W fridge for 20 days at 5 k per kWh: 0.2 kW × 480 h = 96 kWh → **480 k (N4.80)**.
+- ⚡ Five 60 W and four 100 W lamps for 20 h at N10/kWh: 700 W × 20 h = 14 kWh → **N140**.
+- ⚡ 1000 W cooker for 5 h → **5 kWh** (1.8 × 10⁷ J).
+- **Watch out:** days → hours (× 24) and W → kW (÷ 1000) before multiplying.
 
 === Step: Heating and transmission ===
 ## Heat and the grid 🧠 "High voltage, Low current, Little loss"
@@ -636,6 +680,24 @@ N['Electrical energy and power'] = r"""
 - The kilowatt-hour and electricity bills.
 - Heating effect; power transmission.
 - House wiring, earthing and fuses.
+
+## Quick revision: memory hooks
+- 🧠 **"P = IV, and the I²R and V²/R twins":** use V²/R for fixed-voltage appliances, I²R for cables carrying a known current.
+- 🧠 **"kWh is energy, not power":** kilowatts × hours. Cost = kW × h × rate.
+- 🧠 **"Watts per Volt gives the Amps"** (I = P/V) → choose the fuse just above it.
+- 🧠 **"High Volts, Low Losses":** power lines carry a high voltage so the current, and the I²R heating, stay small.
+- 🧠 **"Fuse and switch sit on the Live wire"**, so switching off or blowing the fuse makes the appliance safe.
+- 🧠 **Wire colours: BRown = BuRning (live), BLue = BLank (neutral), Green-yellow goes to Ground (earth).**
+- 🧠 **"Earth takes the danger to the ground":** a fault current flows to earth and blows the fuse instead of passing through you.
+- 🧠 **Bulb: "Tungsten Tolerates heat, Argon Avoids rust":** a tungsten filament (very high melting point) in an inert gas (argon or nitrogen) so it doesn't oxidise.
+- 🧠 **"Series bulbs: the Weak one Wins"** (the lower-watt, higher-resistance bulb is brighter).
+
+## Quick revision: relationships
+- **E = IVt = I²Rt = V²t/R; P = E/t.**
+- **Heat from a heater = mcΔθ = IVt.**
+- **1 kWh = 3.6 × 10⁶ J.**
+- **Line loss = I²R, I = P/V.**
+- **Appliance resistance R = V²/P.**
 """
 
 N['Conduction of electricity through liquids'] = r"""

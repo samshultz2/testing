@@ -676,34 +676,86 @@ S['Electric cells'] = """
 """
 
 S['Current electricity'] = """
-## ⚡ Resistors fast
-- Two in parallel: **product ÷ sum**. ⚡ 6 Ω ∥ 3 Ω = **2 Ω**. n equal R in parallel: R/n. Parallel total is smaller than the smallest.
-- Series: add.
-- **Current divides inversely:** in 6 Ω ∥ 3 Ω, the 3 Ω takes ⅔ of the current.
-
-## ⚡ Resistivity
-- R = ρL/A: wire stretched to twice the length (same volume) → **4R**; double the diameter → R/4.
-
-## ⚡ Bridges and meters
-- Metre bridge balance: R₁/R₂ = l/(100 − l). Potentiometer: E₁/E₂ = l₁/l₂.
-- **Shunt** for an ammeter: S = IgRg/(I − Ig). **Multiplier** for a voltmeter: R = V/Ig − Rg.
-
 ## ⚡ Charge and electrons
-- Q = It. Number of electrons = Q ÷ (1.6 × 10⁻¹⁹). ⚡ 1 A for 1 s → 6.25 × 10¹⁸ electrons.
+- **Q = It** (I in A, t in s). ⚡ 100 mA for 2 min = 0.1 × 120 = **12 C**.
+- Number of electrons = Q ÷ 1.6 × 10⁻¹⁹. ⚡ 16 mA for 1 s → 0.016 ÷ 1.6 × 10⁻¹⁹ = **1 × 10¹⁷**.
+- **Ratio questions:** I = V/R. R halved and V tripled → I × 3 ÷ ½ = **6 times**.
+
+## ⚡ Resistors fast
+- Series: add. Two in parallel: **product ÷ sum**. ⚡ 6 Ω ∥ 3 Ω = **2 Ω**. n equal resistors R in parallel → **R/n** (three 3 Ω → 1 Ω).
+- Parallel: **1/R = 1/R₁ + 1/R₂ + …**, always less than the smallest. ⚡ 2, 4 and 12 Ω → 1/R = 6/12 + 3/12 + 1/12 = 10/12 → **1.2 Ω**; on 12 V, I = **10 A**.
+- **What to add to get a smaller total:** a resistor X in **parallel**, with 1/X = 1/R_new − 1/R_old. ⚡ 200 Ω → 40 Ω: 1/X = 1/40 − 1/200 = 4/200 → **50 Ω in parallel**. 200 → 120 Ω needs **300 Ω in parallel**.
+- **Current divides inversely:** in 6 Ω ∥ 3 Ω the 3 Ω takes ⅔. The p.d. is the same across parallel branches.
+
+## ⚡ e.m.f. and internal resistance
+- **E = I(R + r)**; terminal p.d. **V = E − Ir = IR**; lost volts = Ir.
+- **Open-circuit reading = E.** ⚡ 3.0 V open, 2.6 V with load R → lost volts 0.4 V; **r = R × (E − V) ÷ V**.
+- **Efficiency = V ÷ E = R ÷ (R + r).** ⚡ r = 2 Ω, 75% → R ÷ (R + 2) = 0.75 → **R = 6 Ω**.
+- **Two readings, one unknown:** write E = I(R + x) twice and equate. ⚡ 5 A with 8 Ω, 7 A with 5 Ω: 5(8 + x) = 7(5 + x) → **x = 2.5 Ω**. ⚡ 3 A with 5 Ω, 6 A with 2 Ω → 15 + 3x = 12 + 6x → **x = 1 Ω**.
+- ⚡ A cell gives 0.4 A through 4 Ω and 0.2 A through 10 Ω: 0.4(4 + r) = 0.2(10 + r) → **r = 2 Ω** (E = 2.4 V).
+- ⚡ 1.5 V, r = 1 Ω, with 2 Ω and 3 Ω in series: I = 1.5 ÷ 6 = **0.25 A**.
+
+## ⚡ Cells together
+- **n identical cells in series:** e.m.f. nE, internal resistance nr.
+- **n identical cells in parallel:** e.m.f. **E (unchanged)**, internal resistance **r/n**.
+- ⚡ Two 1.5 V, 1 Ω cells in parallel with 2 Ω: I = 1.5 ÷ (2 + 0.5) = **0.6 A**. ⚡ Three 1.5 V, 1 Ω cells in parallel with 2.67 Ω: I = 1.5 ÷ (2.67 + 0.33) = **0.5 A**.
+- Cells facing opposite ways in series: e.m.f.s subtract.
+
+## ⚡ Resistivity and conductivity
+- **R = ρL ÷ A → ρ = RA ÷ L, A = ρL ÷ R, L = RA ÷ ρ.** Convert cm² → m² (× 10⁻⁴) and mm² → m² (× 10⁻⁶).
+- ⚡ 10 Ω, 100 cm, 0.005 cm² → ρ = 10 × 5 × 10⁻⁷ ÷ 1 = **5 × 10⁻⁶ Ω m**. ⚡ 15 m, ρ = 1.8 × 10⁻⁶ Ω m, R = 0.27 Ω → A = **1 × 10⁻⁴ m²**.
+- **Conductivity σ = 1/ρ = L ÷ (RA)** (S/m). ⚡ 10 Ω, 5 m, 4.0 × 10⁻³ m² → σ = 5 ÷ 0.04 = **125 S/m**. ⚡ 0.1 Ω, 1.0 m, 2.0 × 10⁻⁷ m² → **5 × 10⁷ S/m**.
+- Stretched to n × the length (same volume) → **n² × R**. Recast into another shape → R changes, **ρ does not** (it belongs to the material and the temperature).
+
+## ⚡ Bridges and potentiometers
+- **Metre bridge:** R_left ÷ R_right = l ÷ (100 − l), l measured from the left. ⚡ 4 Ω on the left, balance at 40 cm → R = 4 × 60 ÷ 40 = **6 Ω**.
+- **Wheatstone bridge (null galvanometer):** P/Q = R/S; no current flows through G.
+- **Potentiometer:** E₁ ÷ E₂ = l₁ ÷ l₂. ⚡ 3.06 V at 75 cm → 2.295 V balances at 75 × 2.295 ÷ 3.06 = **56.25 cm**.
+- With a potential gradient k (V/cm): **E = k × l**. ⚡ 0.02 V/cm × 75 cm = **1.5 V**.
+- Shunt for an ammeter (low, in parallel): S = IgRg ÷ (I − Ig). Multiplier for a voltmeter (high, in series): R = V/Ig − Rg.
+
+## ⚡ Fuse resistance and house circuits
+- R = V/I. ⚡ 3 A fuse on 12 V → **4 Ω**.
+- Lamps at home are in **parallel**: each gets the full mains voltage and works on its own.
 """
 
 S['Electrical energy and power'] = """
 ## ⚡ Power three ways
-- P = IV = I²R = V²/R. Pick the one with the two quantities you know.
-- **Resistance of an appliance** = V²/P. ⚡ 240 V, 60 W bulb → **960 Ω**.
-- **Same appliance on half the voltage** → quarter of the power.
+- **P = IV = I²R = V²/R.** Pick the one with the two quantities you know.
+- **Resistance of an appliance = V² ÷ P.** ⚡ 240 V, 60 W → **960 Ω**; 240 V, 40 W → **1440 Ω**; 1000 W, 230 V → **52.9 Ω**.
+- **Current = P ÷ V.** ⚡ 500 W on 220 V → **2.27 A**. ⚡ Three 100 W lamps in parallel on 250 V → 300 ÷ 250 = **1.2 A**.
+- **Current from P and R: I = √(P/R).** ⚡ 1500 W, 375 Ω → **2 A**. 1000 W, 250 V → I = 4 A, R = **62.5 Ω**.
+- ⚡ 50 Ω heater drawing 4 A → P = I²R = **800 W**. 12 V across 6 Ω for 10 min → P = 24 W, heat = **14 400 J**.
+- **Same appliance on half the voltage** → quarter of the power (P ∝ V²).
+- **Heat rate against current:** H ∝ I² (a parabola through the origin).
 
-## ⚡ Cost and fuses
-- Cost = kW × hours × rate. ⚡ 2 kW for 5 h at ₦50/kWh → **₦500**.
-- Fuse just above I = P/V. ⚡ 3 kW on 240 V → 12.5 A → 13 A fuse.
+## ⚡ Ratios between resistors
+- **Parallel (same V): P ∝ 1/R.** ⚡ 6 Ω and 3 Ω in parallel → **1 : 2**.
+- **Series (same I): P ∝ R.** ⚡ 6 Ω and 3 Ω in series → **2 : 1**. The lower-watt bulb is brighter in series.
 
-## ⚡ Brightness
-- Series bulbs: higher-resistance (lower-watt) bulb is brighter. Parallel: higher-watt bulb is brighter.
+## ⚡ Cost
+- **Cost = kW × hours × rate.** Change W to kW (÷ 1000) and days to hours (× 24).
+- ⚡ 200 W fridge for 20 days at 5 k/kWh: 0.2 × 480 = 96 kWh → **480 k = N4.80**.
+- ⚡ 40 W lamp for 72 h at N2.50 → 2.88 kWh → **N7.20**. ⚡ 100 W for 5 h at N5 → **N2.50**.
+- **Many appliances:** add the powers first. ⚡ Five 60 W + four 100 W = 700 W for 20 h at N10 → 14 kWh → **N140**. Five 50 W + four 100 W for 10 h at 2 k → **13 k**.
+- **1 kWh = 3.6 × 10⁶ J.** The house meter counts **kWh**.
+
+## ⚡ Heating water
+- **IVt = mcΔθ** (c = 4200 J kg⁻¹ K⁻¹). Solve for whichever is missing.
+- **Time:** t = mcΔθ ÷ P. ⚡ 4 kg from 30 °C to 65 °C on 5 A, 240 V: 4 × 4200 × 35 ÷ 1200 = **490 s**. ⚡ 750 W heater, 1 kg, 20 → 50 °C → **168 s**.
+- **Power:** P = mcΔθ ÷ t. ⚡ 10 kg warmed 15 K in 10 min → 630 000 ÷ 600 = **1050 W**.
+- **Temperature rise:** Δθ = IVt ÷ mc. ⚡ 3.5 A, 200 V, 2 min, 2 kg → 84 000 ÷ 8400 = **10 °C**.
+- **Same water, coils changed (fixed V):** time ∝ R. Two equal coils in series → twice the time; in parallel → half the time.
+- ⚡ Kettle gives 6.0 × 10⁵ J in 5 min on 240 V → P = **2000 W**, I = 8.3 A, R = V²/P = **28.8 Ω**.
+
+## ⚡ Transmission loss
+- **Loss = I²R, with I = P ÷ V of the line.** ⚡ 12 kW at 2 kV through 20 Ω: I = 6 A → loss = **720 W**. ⚡ 40 kW at 800 V through 2 Ω: I = 50 A → **5 kW**. ⚡ 3.0 kW at 1.5 kV through 20 Ω → I = 2 A → **80 W**.
+- Higher voltage → smaller current → much smaller I²R loss. That is why power is sent at **high tension** and stepped down near homes.
+- **Generator with internal resistance:** terminal V = E − Ir. ⚡ 240 V, 1 Ω, 20 A → **220 V**; power delivered 4400 W, 400 W lost inside.
+
+## ⚡ Fuses
+- **Fuse rating: just above I = P ÷ V.** ⚡ 1.06 kW kettle on 220 V → 4.8 A → **5 A fuse**. 3 kW on 240 V → 12.5 A → **13 A fuse**.
+- The fuse (and the switch) go in the **live** wire. Fuse wire has a **low melting point** (tin–lead alloy).
 """
 
 S['Conduction of electricity through liquids'] = """
@@ -785,19 +837,48 @@ S['Simple a.c. circuits'] = """
 """
 
 S['Elementary modern physics'] = """
-## ⚡ Decay bookkeeping
-- α: A − 4, Z − 2. β⁻: A same, Z + 1. γ: no change.
-- **Count α and β from A and Z:** number of α = ΔA ÷ 4; number of β = 2 × (number of α) − ΔZ.
-- ⚡ U-238 (92) → Pb-206 (82): α = 32 ÷ 4 = **8**; β = 16 − 10 = **6**.
+## ⚡ Nuclide arithmetic
+- **A (top) = protons + neutrons; Z (bottom) = protons.** Neutrons = A − Z; electrons in a neutral atom = Z.
+- **Balance any nuclear equation:** tops add up on both sides, bottoms add up on both sides. ⚡ ²⁷₁₃Al + ¹₀n → ²⁴₁₁Na + X: top 28 − 24 = 4, bottom 13 − 11 = 2 → X = ⁴₂He, an **α-particle**.
+- α: A − 4, Z − 2. β⁻: A same, Z + 1. γ: no change. ⚡ β emission from proton number X gives **Y = X + 1**.
+- **Count α and β from A and Z:** α = ΔA ÷ 4; β = 2α − ΔZ. ⚡ U-238 (92) → Pb-206 (82): α = 8, β = 16 − 10 = **6**.
+- **Final product from given α and β:** A = A₀ − 4α; Z = Z₀ − 2α + β. ⚡ ²³⁸₉₂U, 8α and 6β → A = 206, Z = 82 → **²⁰⁶₈₂Pb** (nucleon number 206).
+- **Name the particle in a chain:** A same and Z same → γ; A − 4, Z − 2 → α; A same, Z + 1 → β. ⚡ ²³⁵₉₂ → ²³⁵₉₂ → ²³¹₉₀ → ²³¹₉₁ is **γ, α, β**.
 
 ## ⚡ Half-life
-- Fraction left = (½)ⁿ where n = time ÷ half-life. ⚡ 3 half-lives → ⅛ left, ⅞ decayed.
-- 1/16 left → **4** half-lives.
+- **Fraction left = (½)ⁿ, n = time ÷ half-life.** Fraction decayed = 1 − (½)ⁿ. ⚡ 3 half-lives → ⅛ left, **⅞ decayed**.
+- **Count the halvings:** 64 g → 32 → 16 → 8 → 4 → 2 is 5 halvings in 24 days → T½ = 24 ÷ 5 = **4.8 days**.
+- ⚡ 1 kg, T½ = 6 h, after 24 h (4 halvings) → 1/16 kg left → **15/16 kg = 0.94 kg decayed**.
+- ⚡ 4 g, T½ = 10 days: to lose 3.5 g, 0.5 g must remain = ⅛ → 3 half-lives = **30 days**.
+- **Decay constant: λ = 0.693 ÷ T½** (and T½ = 0.693 ÷ λ). ⚡ T½ = 2 s → λ = **0.35 s⁻¹**; λ = 0.231 s⁻¹ → T½ = **3 s**; λ = 0.077 s⁻¹ → **9 s**.
+- **Two samples, equal start:** after time t, ratio left = (½)^(t/T₁) ÷ (½)^(t/T₂). ⚡ T = 100 y and 50 y, after 200 y → ¼ : 1/16 = **4 : 1**.
+- Count rates halve the same way (subtract background count first).
 
-## ⚡ Photoelectric and energy levels
-- hf = W₀ + KEmax; threshold f₀ = W₀/h; stopping potential eV = KEmax.
-- Photon energy E = hc/λ; quick: E (eV) ≈ 1240 ÷ λ (nm). ⚡ 620 nm → **2 eV**.
-- Energy-level jump: hf = E₂ − E₁. de Broglie: λ = h/mv. E = mc².
+## ⚡ Photoelectric effect
+- **KEmax = hf − W₀ = photon energy − work function.** ⚡ 6.88 eV photon, KE 1.50 eV → W₀ = **5.38 eV**. ⚡ W₀ = 4.65 eV, photon 6.86 eV → KE = **2.21 eV**.
+- **Threshold frequency f₀ = W₀ ÷ h** (work function in joules: eV × 1.6 × 10⁻¹⁹). Below f₀, no electrons however bright the light.
+- **Stopping potential: eV₀ = KEmax**, so V₀ in volts = KE in eV. ⚡ KE 2 eV → V₀ = **2 V**.
+- Graph of V₀ (or KE) against f: a straight line; **slope = h/e** (or h); it cuts the f-axis at **f₀**.
+- **Number of electrons per second depends on intensity; their energy depends on frequency.** f₀ depends on the metal only.
+- **Photon energy in eV ≈ 1240 ÷ λ in nm.** ⚡ 620 nm → **2 eV**.
+
+## ⚡ Energy levels
+- **hf = E_high − E_low**, λ = hc ÷ ΔE. Hydrogen: **Eₙ = −13.6 ÷ n² eV** (−13.6, −3.4, −1.51, −0.85 …).
+- The biggest jump (largest energy, shortest λ) ends on the lowest level. ⚡ n = 2 → n = 1 gives **10.2 eV**.
+- Ionisation energy of hydrogen from the ground state = **13.6 eV**. The minimum energy to remove an electron = the ionisation energy (for a metal surface: the work function).
+
+## ⚡ Mass and energy
+- **E = mc²**, with m in kg. ⚡ 0.5 kg → 0.5 × 9 × 10¹⁶ = **4.5 × 10¹⁶ J**.
+- **Percentage mass loss:** m = % × mass. ⚡ 0.1% of 0.1 g = 1 × 10⁻⁷ kg → E = **9 × 10⁹ J**. ⚡ 0.02% of 1.0 × 10⁻² kg = 2 × 10⁻⁶ kg → **1.8 × 10¹¹ J**.
+- **Binding energy:** mass defect = (Z × m_p + N × m_n) − mass of nucleus; **1 u ≡ 931 MeV**. ⚡ Defect 0.0304 u → **28.3 MeV** (helium-4).
+- Fusion of four protons into X: energy = (4m_p − m_X)c².
+
+## ⚡ Matter waves and uncertainty
+- **λ = h ÷ mv = h ÷ √(2mE).** For an electron accelerated through V volts: **λ ≈ 1.23 ÷ √V nm**. ⚡ 100 eV → λ ≈ 0.123 nm = **1.2 × 10⁻¹⁰ m**.
+- **Δx Δp ≥ h ÷ 4π** → Δp = h ÷ (4πΔx). Complementary pairs: **position & momentum**, **energy & time**.
+
+## ⚡ X-rays
+- Shortest wavelength: **λ_min = hc ÷ eV** (V = tube voltage). Higher voltage → harder (more penetrating) X-rays; hotter filament → more X-rays (intensity).
 """
 
 S['Introductory electronics'] = """
