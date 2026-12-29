@@ -66,7 +66,11 @@ def facts(subject_id, topic, limit=FACTS_LIMIT):
         right = dict(q.options).get((q.correct_option or '').upper())
         if not right:
             continue
-        out.append({'id': q.id, 'html': str(question_html(q.question_text)),
+        opts = [(L, v) for L, v in q.options if v]
+        opts_html = ''.join('<div class="pq-opt"><b>%s.</b> %s</div>' % (L, question_html(v)) for L, v in opts)
+        out.append({'id': q.id, 'html': str(question_html(q.question_text)) + (
+                        '<div class="pq-opts" style="margin:6px 0 2px">%s</div>' % opts_html if opts_html else ''),
+                    'options': [{'letter': L, 'html': str(question_html(v))} for L, v in opts],
                     'answer': str(question_html(right)), 'letter': (q.correct_option or '').upper(),
                     'why': str(question_html(q.explanation)) if q.explanation else '',
                     'image': q.image_url or '', 'year': q.exam_year or '', 'body': q.exam_body or ''})

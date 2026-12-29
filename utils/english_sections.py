@@ -67,6 +67,16 @@ def novel_source(text):
 
 RULES = [
     ('novel', NOVEL_CUE),
+    # a capitalised WORD inside a sentence ("My father READ the newspaper") is emphatic
+    # stress even when the instruction says "syllables … in capital letters"
+    ('emphatic_stress', re.compile(r"(?i:capital letter)[\s\S]*\b[a-z]+ [A-Z]{2,}[A-Z']* [a-z]+")),
+    # word stress written as capitals ("the stressed syllable is in capital letters",
+    # "choose the correct stress: CAL-cu-la-tor"): before emphatic stress, whose
+    # instructions also mention capital letters
+    ('word_stress', re.compile(
+        r"syllables? (?:is|are|on which|that)[^.?]{0,40}capital|capital letters?[^.?]{0,60}syllable|"
+        r"(?:correct|appropriate) (?:emphatic )?stress(?: pattern)?(?: from| indicated|\.|\s*$)|"
+        r"most appropriate stress pattern", _I)),
     ('emphatic_stress', re.compile(
         r"emphatic(?:ally)?\s+stress|emphatically stressed|in capital letters[^.?]{0,80}(?:stress|emphas|relates|answer)|"
         r"(?:stress|emphasis)[^.?]{0,60}in capital letters|carries the (?:emphatic|main) stress|"

@@ -13,7 +13,7 @@ from __future__ import annotations
 
 import re
 
-VERSION = '14'
+VERSION = '15'
 SETTING = 'english_notes_installed'
 
 # note title -> the English sections whose questions it covers
@@ -157,6 +157,19 @@ for _t, _fp in (
 # version 13: before the word stress quick method and all its past questions
 for _t, _fp in (
         ('Word Stress', '3dd91f02a6789623df541daeab9e1499e0403aac'),):
+    OLD_BODIES[_t] = OLD_BODIES.get(_t, ()) + (_fp,)
+# version 14: past questions before options-first layout and the Solution heading
+for _t, _fp in (
+        ('Vowels', '3d3782cf5eeefbe59e1e9e6fe0dae54ffe73acba'),
+        ('Consonants', '00f4a0c8a1229769549b31bc862626afab58edba'),
+        ('Rhymes', '4d789bff91dc5b3e4f2ff4765a5766af97fcc80e'),
+        ('Word Stress', '12c3c241810f4bf899ec38207b0ebfa0b66c15f9'),
+        ('Emphatic Stress', '487c379405d87c0946c72470f5df34fb42cf0b57'),
+        ('Basic Grammar', '47e0463b10871b5030cd717befd6d609ff5cebee'),
+        ('Concord', '034d530715c9652bdd565ddebdc6286bd9f0dcc3'),
+        ('Sentence Interpretation', '55039a1bcfff5f33e104bba3550e457682a0cf37'),
+        ('Synonyms', '8586b1534f411e55120a79e1ca691263e8584901'),
+        ('Antonyms', '05239848fcdaa5ebc42270c3244af64e9f597cce'),):
     OLD_BODIES[_t] = OLD_BODIES.get(_t, ()) + (_fp,)
 
 

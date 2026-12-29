@@ -321,3 +321,23 @@ def test_1978_80_wordings():
     assert r('Choosing the word or phrase from A to E which has the same meaning as the underlined word or words in each sen') == 'synonyms'
     assert r('Substitute for the underlined word in the following sentence the word that most closely expresses the opposite') == 'antonyms'
     assert r('If my father had not arrived, I would have starved. This sentence means') == 'sentence_interpretation'
+
+
+def test_word_stress_written_in_capitals_is_not_emphatic_stress():
+    from utils.english_sections import rule_section as r
+    # word stress: the stressed SYLLABLE is shown in capitals (bank questions that used to land in emphatic stress)
+    for t in ('The main/primary stress is indicated by writing the syllable on which it occurs in capital letters. '
+              'From the words lettered A to D, choose the one that has the correct stress. calculator',
+              'Choose the most appropriate stress pattern from the options. The stressed syllable are written in capital letters(s). political',
+              'Choose the appropriate stress from the options. The stressed syllable is written in capital letters. dedication',
+              'choose the option with the correct emphatic stress indicated in capital letters from the options lettered A-D Biography',
+              'For this question, choose the most appropriate stress pattern from the options written in capital letters. Serendipity'):
+        assert r(t) == 'word_stress', t
+    # emphatic stress: a WORD of a sentence is in capitals
+    for t in ('In each of the following sentences, the word in capital letters has the emphatic stress. Choose the option to '
+              'which the given sentence relates. His reign was noted for PEACE.',
+              'Choose the option to which the given sentence relates. All the EMPLOYEES rejected him.',
+              'The word in capital letters has the emphatic stress. Choose the option that best fits the expression. YOUR sister should come.'):
+        assert r(t) == 'emphatic_stress', t
+    assert r('Choose the most appropriate stress pattern from the options. The syllables are written in capital '
+             'letters. My father READ the newspaper.') == 'emphatic_stress'

@@ -464,19 +464,54 @@ _Q['Antonyms'] = [
 ]
 
 
+def _caps(q):
+    """The capitalised (stressed) word(s) of an emphatic stress sentence."""
+    import re as _re
+    return [w for w in _re.findall(r"\b[A-Z][A-Z']+\b", q)]
+
+
+def _emphatic(items):
+    """Say WHY options are crossed out: they keep the capitalised word."""
+    import re as _re
+    out = []
+    for exam, q, step, opts in items:
+        caps = _caps(q)
+        w = ' '.join(caps) or 'the word in capitals'
+        lead = ('**%s** is in capitals, so it is the stressed word: the speaker means "%s, not something else". '
+                'The right option replaces %s and keeps everything else. ' % (w, w.lower(), w))
+        new = []
+        for text, ok, why in opts:
+            if not ok and 'means the same as' in why:
+                why = why.replace(': crossed out', '').rstrip('.') + ', so it keeps the meaning of the capitalised word: wrong'
+            elif not ok and 'still has' in why:
+                why = why.rstrip('.') + ', the capitalised word, so it has not changed the stressed word: wrong'
+            new.append((text, ok, why))
+        out.append((exam, q, lead + step, new))
+    return out
+
+
 def _md(items):
     out = ['## Past questions, step by step']
     for exam, q, step, opts in items:
         out.append('- %s: %s' % (exam, q))
-        out.append('  - **Step 1:** %s' % step)
-        out.append('  - **The options:**')
+        out.append('  - **Options:**')
         for text, ok, why in opts:
-            out.append('    - %s **%s**: %s.' % ('✓' if ok else '✗', text, why))
-        out.append('  - **Answer:** **%s**.' % next(t for t, ok, _ in opts if ok))
+            out.append('    - %s' % text)
+        out.append('  - **Solution**')
+        out.append('  - **Step 1:** %s' % step)
+        out.append('  - **Step 2, check each option:**')
+        for text, ok, why in opts:
+            out.append('    - %s **%s** %s.' % ('✓' if ok else '✗', text, '→ ' + why.rstrip('.')))
+        ans = next(t for t, ok, _ in opts if ok)
+        out.append('  - **Answer:** **%s**%s' % (ans, '' if ans[-1:] in '?.!' else '.'))
     return '\n'.join(out) + '\n'
 
 
-PQ = {t: _md(items) for t, items in _Q.items()}
+def _pq_all():
+    return {t: _md(_emphatic(items) if t == 'Emphatic Stress' else items) for t, items in _Q.items()}
+
+
+PQ = _pq_all()
 
 
 # ---- Word Stress: the rest of the bank's past questions (repeats left out) ----
@@ -715,5 +750,189 @@ def _ws_items(rows):
     return out
 
 
-_Q['Word Stress'] = sorted(_Q['Word Stress'] + _ws_items(_WS_MORE), key=lambda x: -int(x[0].split()[1]))
-PQ = {t: _md(items) for t, items in _Q.items()}
+# "Choose the correct stress" questions: (exam, the right form, which syllables the four
+# options stress, the rule that finds it). Built into options by _cap_items().
+_WS_CAPS = [
+    ('JAMB 2026', 'ser-en-DIP-i-ty', '0124', '-ity pulls the stress to the syllable just before it.'),
+    ('JAMB 2025', 'SIM-i-lar-ly', '0123', 'Base word first: SIM-i-lar keeps its stress, and -ly never moves it.'),
+    ('JAMB 2025', 'con-va-LES-cent', '0123', '-escent words stress -ES-, like ad-o-LES-cent.'),
+    ('JAMB 2025', 'gram-MAR-i-an', '0123', '-ian pulls the stress to the syllable just before it.'),
+    ('JAMB 2025', 'hos-pi-TAL-i-ty', '0123', '-ity pulls the stress to the syllable just before it.'),
+    ('WAEC 2025', 'CU-mu-la-tive', '0123', 'Base word first: CU-mu-late, and -ative does not move the stress.'),
+    ('WAEC 2025', 'con-ces-sion-AIRE', '0123', 'French -aire takes the stress itself, like mil-lion-AIRE.'),
+    ('WAEC 2025', 'ap-a-THET-ic', '0123', '-ic pulls the stress to the syllable just before it.'),
+    ('JAMB 2024', 'pro-duc-TIV-i-ty', '0123', '-ity pulls the stress to the syllable just before it.'),
+    ('JAMB 2024', 'im-MU-ni-ty', '0123', '-ity pulls the stress to the syllable just before it.'),
+    ('JAMB 2024', 'ra-di-o-AC-tive', '0134', 'The main stress follows AC-tive; ra-di-o- only adds weak syllables in front.'),
+    ('JAMB 2024', 'em-BOD-i-ment', '0123', 'Base word first: em-BOD-y; em- is a weak prefix and -ment never moves the stress.'),
+    ('JAMB 2024', 'dec-la-MA-tion', '0123', '-tion pulls the stress to the syllable just before it.'),
+    ('JAMB 2024', 'ded-i-CA-tion', '0123', '-tion pulls the stress to the syllable just before it.'),
+    ('JAMB 2024', 'in-FOR-ma-tive', '0123', 'Base word first: in-FORM; in- is weak and -ative does not move the stress.'),
+    ('WAEC 2024', 'le-GU-mi-nous', '0123', '-inous counts back: the stress sits just before -i-nous.'),
+    ('WAEC 2024', 'man-i-FES-to', '0123', 'A heavy middle (s + t) holds the stress.'),
+    ('WAEC 2024', 'col-lo-CA-tion', '0123', '-tion pulls the stress to the syllable just before it.'),
+    ('WAEC 2024', 'de-PEN-da-ble', '0123', 'Base word first: de-PEND; -able never takes the stress.'),
+    ('JAMB 2023', 'FLU-en-cy', '012', 'Base word first: FLU-ent; -cy never takes the stress.'),
+    ('JAMB 2023', 'CAT-e-go-ry', '0123', 'Four-syllable -ory nouns usually stress the front: CAT-e-go-ry, TER-ri-to-ry.'),
+    ('JAMB 2023', 'PRES-i-den-cy', '0123', 'Base word first: PRES-i-dent; -cy never takes the stress.'),
+    ('JAMB 2021', 'bi-OG-ra-phy', '0123', '-graphy pulls the stress to the syllable just before it.'),
+    ('JAMB 2021', 'suc-CESS-ful', '012', 'suc- is a weak prefix and -ful never takes the stress.'),
+    ('JAMB 2021', 'de-MOC-ra-cy', '0123', '-cracy, like -graphy, pulls the stress to the syllable just before it.'),
+    ('JAMB 2021', 'con-VEN-tion-al', '0123', 'Base word first: con-VEN-tion; -al does not move it here.'),
+    ('WAEC 2021', 'AC-cu-ra-cy', '0123', 'Base word first: AC-cu-rate; -cy never takes the stress.'),
+    ('WAEC 2021', 'con-se-QUEN-tial', '0123', '-tial pulls the stress to the syllable just before it.'),
+    ('WAEC 2021', 'in-SEN-si-tive', '0123', 'Base word first: SEN-si-tive; in- is a weak prefix.'),
+    ('WAEC 2021', 'bru-TAL-i-ty', '0123', '-ity pulls the stress to the syllable just before it.'),
+    ('JAMB 2020', 'CAL-cu-la-tor', '0123', 'Base word first: CAL-cu-late; -or never takes the stress.'),
+    ('JAMB 2020', 'ex-PEN-di-ture', '0123', 'Base word first: ex-PEND; ex- is a weak prefix.'),
+    ('WAEC 2020', 'MEL-an-chol-y', '0123', 'A trick word with front stress: learn it as MEL-an-chol-y.'),
+    ('WAEC 2020', 'in-flam-MA-tion', '0123', '-tion pulls the stress to the syllable just before it.'),
+    ('WAEC 2020', 'cal-cu-LA-tion', '0123', '-tion pulls the stress to the syllable just before it.'),
+    ('WAEC 2019', 'con-sti-TU-tion', '0123', '-tion pulls the stress to the syllable just before it.'),
+    ('WAEC 2019', 'ex-TRAV-a-gant', '0123', 'ex- is a weak prefix; the stress falls on -TRAV-.'),
+    ('WAEC 2019', 'in-TER-ro-gate', '0123', '-ate counts back three syllables: in-TER-ro-gate.'),
+    ('WAEC 2019', 'cat-a-STROPH-ic', '0123', '-ic pulls the stress to the syllable just before it.'),
+    ('WAEC 2019', 'pop-u-LA-tion', '0123', '-tion pulls the stress to the syllable just before it.'),
+    ('WAEC 2018', 'in-stal-LA-tion', '0123', '-tion pulls the stress to the syllable just before it.'),
+    ('WAEC 2018', 'un-WIL-ling-ness', '0123', 'Base word first: WIL-ling; un- and -ness are weak.'),
+    ('WAEC 2018', 'ma-NIP-u-late', '0123', '-ate counts back three syllables: ma-NIP-u-late.'),
+    ('JAMB 2017', 'PAL-a-ta-ble', '0123', 'Base word first: PAL-ate; -able never takes the stress.'),
+    ('JAMB 2017', 'de-part-MEN-tal', '0123', 'Adding -al moves the stress: de-PART-ment becomes de-part-MEN-tal.'),
+    ('WAEC 2017', 'in-sti-TU-tion', '0123', '-tion pulls the stress to the syllable just before it.'),
+    ('WAEC 2017', 'in-DOC-tri-nate', '0123', '-ate counts back three syllables: in-DOC-tri-nate.'),
+    ('JAMB 2016', 'in-of-FEN-sive', '0123', 'Base word first: of-FEN-sive; in- is a weak prefix.'),
+    ('JAMB 2016', 'ob-li-GA-tion', '0123', '-tion pulls the stress to the syllable just before it.'),
+    ('JAMB 2014', 'val-e-DIC-to-ry', '0123', 'A heavy syllable (c + t) before -tory holds the stress.'),
+    ('JAMB 2014', 'con-grat-u-LA-tion', '0123', '-tion pulls the stress to the syllable just before it.'),
+    ('JAMB 2014', 'con-SPIR-a-cy', '0123', 'Base word first: con-SPIRE; -acy does not move it.'),
+    ('WAEC 2014', 'con-GLOM-er-ate', '0123', '-ate counts back three syllables: con-GLOM-er-ate.'),
+    ('WAEC 2014', 'de-FEN-si-ble', '0123', 'Base word first: de-FEND; -ible never takes the stress.'),
+    ('WAEC 2014', 'su-per-STI-tious', '0123', '-ious pulls the stress to the syllable just before it.'),
+    ('WAEC 2014', 'bi-LAT-er-al', '0123', 'Base word first: LAT-er-al, with bi- added in front.'),
+    ('WAEC 2014', 'GEN-er-al-ly', '0123', 'Base word first: GEN-er-al; -ly never moves the stress.'),
+    ('JAMB 2012', 'de-mar-CA-tion', '0123', '-tion pulls the stress to the syllable just before it.'),
+    ('JAMB 2011', 'ter-mi-NA-tion', '0123', '-tion pulls the stress to the syllable just before it.'),
+    ('JAMB 2011', 'MED-i-ta-tive', '0123', 'Base word first: MED-i-tate; -ive does not move the stress.'),
+    ('JAMB 2011', 'sug-GES-ti-ble', '0123', 'Base word first: sug-GEST; -ible never takes the stress.'),
+    ('JAMB 2010', 'po-LIT-i-cal', '0123', '-ical pulls the stress to the syllable just before it.'),
+    ('JAMB 2010', 'sat-is-FAC-to-ry', '0123', 'A heavy syllable (c + t) before -tory holds the stress.'),
+    ('JAMB 2010', 'cap-TIV-i-ty', '0123', '-ity pulls the stress to the syllable just before it.'),
+    ('JAMB 2009', 'cer-e-MO-ni-ous-ly', '0123', '-ious pulls the stress to the syllable just before it; -ly does not move it.'),
+    ('JAMB 2009', 'un-der-STAND-a-ble', '0123', 'Base word first: un-der-STAND; -able never takes the stress.'),
+    ('JAMB 2009', 'MAN-age-ment', '012', 'Base word first: MAN-age; -age and -ment never take the stress.'),
+    ('JAMB 2008', 'xen-o-PHO-bi-a', '0123', '-ia pulls the stress to the syllable just before it.'),
+    ('JAMB 2008', 'pho-TOG-ra-phy', '0123', '-graphy pulls the stress to the syllable just before it.'),
+    ('JAMB 2007', 'as-so-ci-A-tion', '0134', '-tion pulls the stress to the syllable just before it: here that is the -a-.'),
+    ('JAMB 2007', 'CAP-i-tal-ism', '0123', 'Base word first: CAP-i-tal; -ism never takes the stress.'),
+    ('JAMB 2007', 'ad-VER-tise-ment', '0123', 'British stress is ad-VER-tise-ment (American English says AD-ver-tise-ment).'),
+    ('JAMB 2006', 'ge-ne-AL-o-gy', '0123', '-logy pulls the stress to the syllable just before it.'),
+    ('JAMB 2006', 'ca-THOL-i-cism', '0123', '-icism moves the stress one syllable on: CATH-o-lic becomes ca-THOL-i-cism.'),
+    ('JAMB 2005', 'su-BUR-ban-ite', '0123', 'Base word first: su-BUR-ban; -ite never takes the stress.'),
+    ('JAMB 2005', 'de-part-MEN-tal-ize', '0123', 'Base word first: de-part-MEN-tal; -ize does not move it.'),
+    ('JAMB 2004', 'ex-POS-tu-late', '0123', '-ate counts back three syllables: ex-POS-tu-late.'),
+    ('JAMB 2004', 'suf-FI-cien-cy', '0123', 'Base word first: suf-FI-cient; -cy never takes the stress.'),
+    ('WAEC 1991', 'ec-o-NOM-ics', '0123', '-ic(s) pulls the stress to the syllable just before it.'),
+    ('WAEC 1991', 'pho-TOG-ra-pher', '0123', 'Base word first: pho-TOG-ra-phy; -er never takes the stress.'),
+    ('WAEC 2025', 'ef-FEM-i-nate', '0123', '-ate counts back three syllables: ef-FEM-i-nate.'),
+    ('WAEC 2020', 'o-ver-WHELM-ing', '0123', 'Base word first: o-ver-WHELM; -ing never takes the stress.'),
+    ('WAEC 2018', 'CIR-cum-stan-ces', '0123', 'Base word first: CIR-cum-stance; the plural ending never takes the stress.'),
+    ('WAEC 2018', 'a-POL-o-gize', '0123', '-ise/-ize counts back three syllables: a-POL-o-gize.'),
+    ('JAMB 2017', 'ju-DI-cia-ry', '0123', 'The stress sits just before -cia-ry, as in ju-DI-cial.'),
+    ('WAEC 2017', 'cir-cum-STAN-tial', '0123', '-tial pulls the stress to the syllable just before it.'),
+    ('JAMB 2016', 'dis-a-GREE-ment', '0123', 'Base word first: a-GREE; dis- is weak and -ment never moves the stress.'),
+    ('JAMB 2015', 'ed-u-CA-tion', '0123', '-tion pulls the stress to the syllable just before it.'),
+    ('JAMB 2005', 'ju-ris-PRU-dence', '0123', 'Base word first: PRU-dence; ju-ris- only adds weak syllables in front.'),
+]
+
+_SAME = 'Choose the word with the same stress pattern as'
+_WS_MORE2 = [
+    ('JAMB 2026', 'Which of these words is stressed on the second syllable', 'Two-syllable verbs stress the back; nouns stress the front.', 'require',
+     [('require', 're-QUIRE, oO', 'a verb after the weak prefix re-'), ('table', 'TA-ble, Oo', 'a noun, front stress'),
+      ('document', 'DOC-u-ment, Ooo', 'front stress'), ('window', 'WIN-dow, Oo', 'a noun, front stress')]),
+    ('JAMB 2026', 'Which of these words has its main stress on the third syllable', 'Look for an ending that pulls the stress: -tion.', 'satisfaction',
+     [('politics', 'POL-i-tics, Ooo', 'front stress (only po-LIT-i-cal moves it)'), ('excellent', 'EX-cel-lent, Ooo', 'front stress'),
+      ('interesting', 'IN-ter-est-ing, Oooo', 'front stress'), ('satisfaction', 'sat-is-FAC-tion, ooOo', '-tion pulls the stress to the third syllable')]),
+    ('JAMB 2026', _FIRST, 'Check the endings: -ic pulls the stress; -eer takes it.', 'citizen',
+     [('citizen', 'CIT-i-zen, Ooo', 'no pulling ending, so the front keeps the stress'), ('economic', 'ec-o-NOM-ic, ooOo', '-ic pulls the stress'),
+      ('engineer', 'en-gi-NEER, ooO', '-eer takes the stress'), ('volunteer', 'vol-un-TEER, ooO', '-eer takes the stress')]),
+    ('JAMB 2026', _FIRST, 'One family, different endings: the stress moves with the ending.', 'photograph',
+     [('photograph', 'PHO-to-graph, Ooo', 'the base word: front stress'), ('photographic', 'pho-to-GRAPH-ic, ooOo', '-ic pulls the stress'),
+      ('photographer', 'pho-TOG-ra-pher, oOoo', 'like pho-TOG-ra-phy'), ('geography', 'ge-OG-ra-phy, oOoo', '-graphy pulls the stress')]),
+    ('JAMB 2023', 'Identify the option with a different stress pattern', 'Three of them start with a weak prefix.', 'reservoir',
+     [('reservoir', 'RES-er-voir, Ooo', 'the only one with front stress'), ('contribute', 'con-TRIB-ute, oOo', 'the usual British stress'),
+      ('importance', 'im-POR-tance, oOo', 'weak im-'), ('deposit', 'de-POS-it, oOo', 'weak de-')]),
+    ('JAMB 2022', 'Identify the word that has the stress on the first syllable', 'Two syllables each: find the plain English noun.', 'table',
+     [('hotel', 'ho-TEL, oO', 'a French word keeps its end stress'), ('esteem', 'es-TEEM, oO', 'the long "ee" at the end holds the stress'),
+      ('police', 'po-LICE, oO', 'a French word keeps its end stress'), ('table', 'TA-ble, Oo', 'a plain noun, front stress')]),
+    ('JAMB 2020', _DIFF, 'Three verbs start with com-, a weak prefix; find the noun.', 'column',
+     [('commit', 'com-MIT, oO', 'a verb'), ('compare', 'com-PARE, oO', 'a verb'), ('complete', 'com-PLETE, oO', 'weak com-'),
+      ('column', 'COL-umn, Oo', 'the only noun, front stress')]),
+    ('WAEC 2017', _DIFF, 'Three of them start with a weak prefix.', 'interesting',
+     [('conducive', 'con-DU-cive, oOo', 'weak con-'), ('impressive', 'im-PRES-sive, oOo', 'weak im-'), ('committee', 'com-MIT-tee, oOo', 'weak com-'),
+      ('interesting', 'IN-ter-est-ing, Oooo', 'the only one with front stress')]),
+    ('WAEC 2017', _DIFF, 'Three of them start with a weak prefix.', 'implement',
+     [('important', 'im-POR-tant, oOo', 'weak im-'), ('rehearsal', 're-HEAR-sal, oOo', 'weak re-'),
+      ('implement', 'IM-ple-ment, Ooo', 'the only one with front stress (the noun and the verb both start with IM-)'),
+      ('condition', 'con-DI-tion, oOo', '-tion pulls the stress')]),
+    ('WAEC 2014', _DIFF, 'Two syllables each. Look out for the trick spelling.', 'colonel',
+     [('colonel', 'COL-onel, Oo', 'said "KER-nel": front stress'), ('routine', 'rou-TINE, oO', 'a French word keeps its end stress'),
+      ('connive', 'con-NIVE, oO', 'a verb'), ('balloon', 'bal-LOON, oO', '-oon takes the stress')]),
+    ('JAMB 2006', _SAME + ' apparent (ap-PAR-ent, oOo)', 'Find another oOo word.', 'arrested',
+     [('arrested', 'ar-REST-ed, oOo', 'the same: the verb ar-REST plus -ed'), ('telephone', 'TEL-e-phone, Ooo', 'front stress'),
+      ('paragraph', 'PAR-a-graph, Ooo', 'front stress'), ('appetite', 'AP-pe-tite, Ooo', 'front stress')]),
+    ('JAMB 2006', _SAME + ' dovetail (DOVE-tail, Oo)', 'Find the other two-syllable word stressed at the front.', 'jargon',
+     [('proviso', 'pro-VI-so, oOo', 'three syllables'), ('simplicity', 'sim-PLIC-i-ty, oOoo', '-ity pulls the stress'),
+      ('jargon', 'JAR-gon, Oo', 'the same: a noun with front stress'), ('psychiatry', 'psy-CHI-a-try, oOoo', 'second-syllable stress')]),
+    ('JAMB 2006', 'Choose the option that has stress on the first syllable', 'The noun of a noun-verb pair stresses the front.', 'insult (noun)',
+     [('insult (noun)', 'IN-sult, Oo', 'a noun: front stress'), ('prepare', 'pre-PARE, oO', 'a verb'), ('provoke', 'pro-VOKE, oO', 'a verb'),
+      ('pronounce', 'pro-NOUNCE, oO', 'a verb')]),
+    ('JAMB 2006', 'Choose the option that has the stress on the first syllable', 'Verbs stress the back; find the noun.', 'madam',
+     [('frequent (verb)', 'fre-QUENT, oO', 'the verb stresses the back'), ('mature', 'ma-TURE, oO', 'the long ending holds the stress'),
+      ('madam', 'MAD-am, Oo', 'a noun: front stress'), ('convict (verb)', 'con-VICT, oO', 'the verb stresses the back')]),
+    ('JAMB 2005', _SAME + ' refuse (noun: REF-use, Oo)', 'Find the other noun stressed at the front.', 'phantom',
+     [('reform', 're-FORM, oO', 'weak re-'), ('intact', 'in-TACT, oO', 'weak in-'), ('obscure', 'ob-SCURE, oO', 'the long ending holds the stress'),
+      ('phantom', 'PHAN-tom, Oo', 'the same: a noun with front stress')]),
+    ('JAMB 2005', _SAME + ' downtrodden (DOWN-trod-den, Ooo)', 'Find the other Ooo word.', 'functional',
+     [('downgrading', 'down-GRAD-ing, oOo', 'follows down-GRADE'), ('prescribing', 'pre-SCRIB-ing, oOo', 'weak pre-'),
+      ('functional', 'FUNC-tion-al, Ooo', 'the same: follows FUNC-tion'), ('internal', 'in-TER-nal, oOo', 'weak in-')]),
+    ('JAMB 2000', _SAME + ' enormous (e-NOR-mous, oOo)', 'Find the other oOo word.', 'solution',
+     [('interest', 'IN-ter-est, Ooo', 'front stress'), ('solution', 'so-LU-tion, oOo', 'the same: -tion pulls the stress to the middle'),
+      ('stupidly', 'STU-pid-ly, Ooo', 'front stress'), ('character', 'CHAR-ac-ter, Ooo', 'front stress')]),
+    ('JAMB 2000', _SAME + ' honour (HON-our, Oo)', 'Find the other two-syllable word stressed at the front.', 'human',
+     [('hotel', 'ho-TEL, oO', 'a French word keeps its end stress'), ('hyena', 'hy-E-na, oOo', 'three syllables'),
+      ('human', 'HU-man, Oo', 'the same'), ('humane', 'hu-MANE, oO', 'the adjective with the long ending stresses the back')]),
+    ('JAMB 2000', _SAME + ' quality (QUAL-i-ty, Ooo)', 'Find the other Ooo word.', 'bachelor',
+     [('guarantee', 'guar-an-TEE, ooO', '-ee takes the stress'), ('accepted', 'ac-CEPT-ed, oOo', 'weak ac-'),
+      ('bachelor', 'BACH-e-lor, Ooo', 'the same'), ('related', 're-LAT-ed, oOo', 'weak re-')]),
+    ('JAMB 2000', _SAME + ' education (ed-u-CA-tion, ooOo)', 'Find the other ooOo word: an ending that pulls the stress to the third syllable.', 'economics',
+     [('duplicity', 'du-PLIC-i-ty, oOoo', '-ity pulls the stress to the second'), ('economics', 'ec-o-NOM-ics, ooOo', 'the same: -ic pulls the stress'),
+      ('elaborate', 'e-LAB-o-rate, oOoo', 'second-syllable stress'), ('conjectural', 'con-JEC-tur-al, oOoo', 'follows con-JEC-ture')]),
+    ('JAMB 2000', 'Identify the word that has the stress on the second syllable', 'Find the two-syllable verb.', 'result',
+     [('reproduce', 're-pro-DUCE, ooO', 'third-syllable stress'), ('always', 'AL-ways, Oo', 'front stress'),
+      ('result', 're-SULT, oO', 'weak re-, stress on the second'), ('understand', 'un-der-STAND, ooO', 'third-syllable stress')]),
+]
+
+
+def _cap_items(rows):
+    out = []
+    for exam, form, pos, rule in rows:
+        syl = form.split('-')
+        ok = [n for n, x in enumerate(syl) if x.isupper()][0]
+        opts = []
+        for k in map(int, pos):
+            f = '-'.join(x.upper() if n == k else x.lower() for n, x in enumerate(syl))
+            box = ''.join('O' if n == k else 'o' for n in range(len(syl)))
+            if k == ok:
+                why = '%s: the main stress falls here.' % box
+            elif k == len(syl) - 1:
+                why = '%s: the ending -%s does not take the main stress.' % (box, syl[k].lower())
+            else:
+                why = '%s: the main stress is not on %s.' % (box, syl[k].upper())
+            opts.append((f, k == ok, why))
+        out.append((exam, 'Choose the correct stress for **%s**.' % ''.join(syl).lower(), rule, opts))
+    return out
+
+
+_Q['Word Stress'] = sorted(_Q['Word Stress'] + _ws_items(_WS_MORE) + _ws_items(_WS_MORE2) + _cap_items(_WS_CAPS),
+                           key=lambda x: -int(x[0].split()[1]))
+PQ = _pq_all()

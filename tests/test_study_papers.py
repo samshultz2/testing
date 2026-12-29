@@ -450,6 +450,8 @@ def test_ready_made_english_notes(app, cleanup):
             ws = next(r for r in rows if r.topic == 'Word Stress')
             assert 'Nouns in front, verbs at the back' in ws.body and '🧠' in ws.body and '## Answers' in ws.body
             assert [f['id'] for f in tn.facts(sids[0], 'Word Stress')] == [qids[0]]
+            f0 = tn.facts(sids[0], 'Word Stress')[0]          # the Past questions tab shows the options too
+            assert len(f0['options']) >= 2 and 'pq-opts' in f0['html'] and f0['options'][0]['letter'] == 'A'
             assert [f['id'] for f in tn.facts(sids[0], 'Concord')] == [qids[1]]
             items = {i['id']: i for i in study.serialize([db.session.get(MockJAMBQuestion, i) for i in qids[:3]],
                                                         db.session.get(Student, stid))}
