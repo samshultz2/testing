@@ -46,7 +46,20 @@
 .tg-list summary .fa-chevron-down{color:var(--px,#4f46e5);transition:transform .15s}
 .tg-list details[open]>summary .fa-chevron-down{transform:rotate(180deg)}
 .tg-list details[open]>summary{background:#f8f7ff}
-.tg-sub{padding-left:1.1rem;background:#fcfcff}.tg-sub .tg-n{background:none;color:#6d28d9;min-width:1.1rem}
+/* an opened topic is one panel: its subtopics sit indented on a guide line
+   that runs down from the topic's number, each labelled 20a, 20b, … */
+.tg-list details{border-top:1px solid #eef2f7}
+.tg-list details>summary{border-top:0}
+.tg-list>details:first-child{border-top:0}
+.tg-list details[open]{background:#f5f3ff;border:1px solid #ddd6fe;border-radius:14px;margin:.35rem 0;padding-bottom:.35rem}
+.tg-list details[open]+*,.tg-list details[open]+details{border-top-color:transparent}
+.tg-list details[open]>summary{background:none;padding-left:.55rem;padding-right:.55rem}
+.tg-kids{position:relative;margin:0 .55rem 0 1.5rem;padding-left:1rem;border-left:2px solid #c4b5fd}
+.tg-kids .tg-sub{position:relative;border-top:0;background:#fff;border-radius:10px;margin:.3rem 0;padding:.55rem .6rem;box-shadow:0 1px 2px rgba(76,29,149,.06)}
+.tg-kids .tg-sub::before{content:'';position:absolute;left:-1rem;top:50%;width:.8rem;border-top:2px solid #c4b5fd}
+.tg-sub .tg-n{min-width:2.3rem;height:1.6rem;border-radius:999px;background:#ede9fe;color:#6d28d9;font-size:.74rem}
+.tg-sub .tg-t b{font-size:.92rem;color:#0f172a}
+.tg-kids-h{display:block;margin:.1rem .55rem .1rem 2.5rem;font-size:.7rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#7c3aed}
 .tg-row .fa-chevron-right{color:#94a3b8;font-size:.8rem}
 .ss-nb{display:inline-block;margin-left:.35rem;font-size:.66rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;background:#dcfce7;color:#166534;border-radius:6px;padding:.05rem .35rem;vertical-align:middle}
 .ss-t b{font-size:.9rem;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -204,7 +217,10 @@
     {% for g in noted_groups %}
       {% if g.topics|length == 1 and g.n %}{{ tgrow(g.topics[0], g.n) }}
       {% else %}<details><summary><span class="tg-n">{{ g.n or '•' }}</span><span class="tg-t"><b>{{ g.name }}</b><small>{{ g.topics|length }} subtopic{{ '' if g.topics|length == 1 else 's' }}</small></span><i class="fas fa-chevron-down" aria-hidden="true"></i></summary>
-        {% for t in g.topics %}{{ tgrow(t, ('abcdefghijklmnopqrstuvwxyz'[loop.index0] if g.n else '·'), True) }}{% endfor %}
+        <span class="tg-kids-h">Subtopics in {{ g.name }}</span>
+        <div class="tg-kids" role="group" aria-label="Subtopics of {{ g.name }}">
+        {% for t in g.topics %}{{ tgrow(t, ((g.n ~ 'abcdefghijklmnopqrstuvwxyz'[loop.index0]) if g.n else '·'), True) }}{% endfor %}
+        </div>
       </details>{% endif %}
     {% endfor %}
   </div>

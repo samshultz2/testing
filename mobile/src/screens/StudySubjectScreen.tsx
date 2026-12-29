@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Pressable, View } from 'react-native';
 import { useSavedLoad, fetchAhead } from '../useSaved';
 import { Button, C, Card, ErrorBox, H1, H2, Icon, Loading, P, Row, Screen, Text } from '../ui';
-import { tfg } from '../theme';
+import { DARK, tfg } from '../theme';
 
 const MODE_LABEL: Record<string, string> = { practice: 'Practice (see answers as you go)', quiz: 'Timed quiz (JAMB pace)', drill: 'Quick drill' };
 const PICK_LABEL: Record<string, string> = { all: 'Any', new: 'New to me', due: 'Due for review', mistakes: 'My mistakes', bookmarks: 'Bookmarked', weak: 'Weak topics', repeats: 'Often repeated' };
@@ -70,11 +70,14 @@ export function GroupedTopics({ groups, flat, onOpen }: { groups: any[] | null; 
               return <Row key={g.name} lead={<Num n={g.n} />} title={t} sub={NOTE_SUB} onPress={() => onOpen(t)} />;
             }
             const isOpen = !!open[g.name];
+            // An opened topic becomes one tinted panel; its subtopics sit indented on a
+            // guide line running down from the topic's number, labelled 20a, 20b, …
             return (
-              <View key={g.name}>
+              <View key={g.name} style={isOpen ? { backgroundColor: DARK ? '#1d1838' : '#f5f3ff', borderRadius: 14, borderWidth: 1,
+                borderColor: DARK ? '#3b3170' : '#ddd6fe', marginVertical: 6, paddingHorizontal: 8, paddingBottom: 8 } : null}>
                 <Pressable onPress={() => setOpen({ ...open, [g.name]: !isOpen })} accessibilityRole="button"
                   accessibilityState={{ expanded: isOpen }} accessibilityLabel={`${g.name}, ${g.topics.length} subtopics`}
-                  style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 13, borderBottomWidth: 1, borderBottomColor: C.line }}>
+                  style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 13, borderBottomWidth: isOpen ? 0 : 1, borderBottomColor: C.line }}>
                   <View style={{ marginRight: 14 }}><Num n={g.n} /></View>
                   <View style={{ flex: 1 }}>
                     <Text style={{ fontSize: 16.5, fontWeight: '800', color: C.ink }}>{g.name}</Text>
@@ -82,12 +85,34 @@ export function GroupedTopics({ groups, flat, onOpen }: { groups: any[] | null; 
                   </View>
                   <Icon name={isOpen ? 'chevron-up' : 'chevron-down'} size={20} color={C.brandDark} />
                 </Pressable>
-                {isOpen ? g.topics.map((t: string, i: number) => (
-                  <View key={t} style={{ paddingLeft: 12 }}>
-                    <Row lead={<Text style={{ color: tfg(C.violet), fontWeight: '800', width: 18 }}>{g.n == null ? '·' : LETTERS[i] || '·'}</Text>}
-                      title={t} sub={NOTE_SUB} onPress={() => onOpen(t)} />
+                {isOpen ? (
+                  <View accessibilityLabel={`Subtopics of ${g.name}`}>
+                    <Text style={{ marginLeft: 44, marginBottom: 4, fontSize: 11, fontWeight: '800', letterSpacing: 0.6, color: tfg(C.violet) }}>
+                      {`SUBTOPICS IN ${String(g.name).toUpperCase()}`}
+                    </Text>
+                    <View style={{ marginLeft: 14, paddingLeft: 14, borderLeftWidth: 2, borderLeftColor: DARK ? '#5b4bb0' : '#c4b5fd' }}>
+                      {g.topics.map((t: string, i: number) => (
+                        <View key={t} style={{ marginVertical: 3 }}>
+                          <View style={{ position: 'absolute', left: -14, top: '50%', width: 11, borderTopWidth: 2, borderTopColor: DARK ? '#5b4bb0' : '#c4b5fd' }} />
+                          <Pressable onPress={() => onOpen(t)} accessibilityRole="button"
+                            accessibilityLabel={`${g.n == null ? '' : `${g.n}${LETTERS[i] || ''} `}${t}`}
+                            style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', backgroundColor: pressed ? C.soft : C.card,
+                              borderRadius: 10, paddingVertical: 10, paddingHorizontal: 10 })}>
+                            <View style={{ minWidth: 38, height: 24, borderRadius: 999, backgroundColor: DARK ? '#2e2560' : '#ede9fe',
+                              alignItems: 'center', justifyContent: 'center', marginRight: 10, paddingHorizontal: 6 }}>
+                              <Text style={{ color: tfg(C.violet), fontWeight: '800', fontSize: 12 }}>{g.n == null ? '·' : `${g.n}${LETTERS[i] || ''}`}</Text>
+                            </View>
+                            <View style={{ flex: 1 }}>
+                              <Text style={{ fontSize: 15, fontWeight: '700', color: C.ink }}>{t}</Text>
+                              <Text style={{ fontSize: 12.5, color: C.muted, marginTop: 1 }}>{NOTE_SUB}</Text>
+                            </View>
+                            <Icon name="chevron-forward" size={16} color={C.faint} />
+                          </Pressable>
+                        </View>
+                      ))}
+                    </View>
                   </View>
-                )) : null}
+                ) : null}
               </View>
             );
           })}
