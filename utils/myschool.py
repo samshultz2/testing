@@ -56,12 +56,27 @@ SUBJECT_SLUGS = {
     "civic education": "civic-education", "civics": "civic-education",
     "further mathematics": "further-mathematics",
     "computer studies": "computer-studies", "computer science": "computer-studies",
+    "digital technologies": "digital-technologies", "digital technology": "digital-technologies",
     "data processing": "data-processing", "history": "history",
     "fine art": "fine-arts", "fine arts": "fine-arts",
     "home economics": "home-economics", "physical education": "physical-education",
     "marketing": "marketing", "insurance": "insurance",
     "book keeping": "book-keeping", "office practice": "office-practice",
 }
+
+
+# A subject whose own myschool list is still empty borrows another subject's
+# questions until it has some: myschool has a Digital Technologies page but no
+# questions on it yet, so Digital Technologies downloads Computer Studies
+# questions (into Digital Technologies) and switches to its own list by itself
+# once myschool fills it. Question pages open under either name (myschool's
+# question numbers are site-wide), so saved links keep working.
+STAND_IN_SLUGS = {"digital-technologies": "computer-studies"}
+
+
+def listing_slugs(slug):
+    """The slugs to try for a subject's question list, its own first."""
+    return [slug] + ([STAND_IN_SLUGS[slug]] if slug in STAND_IN_SLUGS else [])
 
 
 def subject_slug(name):

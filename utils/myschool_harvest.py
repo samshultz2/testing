@@ -387,9 +387,18 @@ def harvest_step(max_questions=6):
                         cell['slug'], state['exam'], cell['year'], session,
                         max_pages=state.get('max_pages', 60), delay=0.3)
                 else:
-                    state['ids'] = ms.list_question_ids(
-                        cell['slug'], state['exam'], cell['year'], session,
-                        max_pages=state.get('max_pages', 60), delay=0.3, kind=kind)
+                    # the subject's own list first; while myschool's list for it is
+                    # empty, a stand-in subject's (Digital Technologies → Computer
+                    # Studies), still saved under this subject
+                    for slug in ms.listing_slugs(cell['slug']):
+                        state['ids'] = ms.list_question_ids(
+                            slug, state['exam'], cell['year'], session,
+                            max_pages=state.get('max_pages', 60), delay=0.3, kind=kind)
+                        if state['ids']:
+                            if slug != cell['slug']:
+                                cell['from_slug'] = slug
+                            cell['slug'] = slug
+                            break
                 found = state.setdefault('found', {})
                 found[cell['subject']] = found.get(cell['subject'], 0) + len(state['ids'])
                 state['cell_total'] = len(state['ids'])       # for a bar that moves per question

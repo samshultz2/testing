@@ -267,6 +267,34 @@ def test_subject_slugs_match_myschool():
     assert ms.subject_slug('Fine Art') == 'fine-arts'
 
 
+def test_digital_technologies_borrows_computer_studies_until_myschool_has_its_own():
+    """myschool's Digital Technologies list is empty for now: the download tries it
+    first, then lists Computer Studies, and saves those under Digital Technologies."""
+    from unittest import mock
+    from utils import myschool as ms, myschool_harvest as mh
+    assert ms.subject_slug('Digital Technologies') == 'digital-technologies'
+    assert ms.listing_slugs('digital-technologies') == ['digital-technologies', 'computer-studies']
+    assert ms.listing_slugs('physics') == ['physics']
+    asked = []
+
+    def fake_list(slug, *a, **k):
+        asked.append(slug)
+        return ['57672'] if slug == 'computer-studies' else []
+    state = {'status': 'running', 'exam': 'waec', 'kinds': ['objective'], 'ci': 0, 'ids': None,
+             'cells': [{'subject_id': 1, 'subject': 'Digital Technologies',
+                        'slug': 'digital-technologies', 'year': 2014, 'kind': 'objective'}]}
+    got = {}
+    with mock.patch.object(ms, 'list_question_ids', side_effect=fake_list), \
+            mock.patch.object(ms, '_session', return_value=None), \
+            mock.patch.object(mh, 'get_state', return_value=state), \
+            mock.patch.object(mh, 'save_state'), \
+            mock.patch.object(mh, '_process_one', side_effect=lambda cell, qid, *a, **k: got.update(cell=dict(cell), qid=qid)):
+        mh.harvest_step(max_questions=1)
+    assert asked == ['digital-technologies', 'computer-studies']
+    assert got['qid'] == '57672' and got['cell']['subject'] == 'Digital Technologies'
+    assert got['cell']['slug'] == 'computer-studies' and got['cell']['from_slug'] == 'computer-studies'
+
+
 def test_literature_sections_including_novels():
     """JAMB Literature is a blueprint subject with genre sections; its novel/prose
     questions land in the Prose section (drama→drama, poetry→poetry)."""

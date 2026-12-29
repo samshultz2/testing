@@ -101,7 +101,7 @@ def find_question_page(q, session=None, budget_s=20):
         return None, 'not_found'
     session = session or ms._session()
     deadline = time.monotonic() + budget_s
-    for exam in exams:
+    for exam, slug in [(x, sl) for x in exams for sl in ms.listing_slugs(slug)]:
         e = _entry((slug, exam, year))
         _listing(slug, exam, year, session, e, deadline)
         if e['ids'] is None:
