@@ -524,8 +524,62 @@ def _md(items):
     return '\n'.join(out) + '\n'
 
 
+_ORD = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth']
+_BOX = re.compile(r'(?:,\s*|\s*\(|\b)[oO]{2,6}\b\)?:?')
+_FORM = re.compile(r"\b[A-Za-z]+(?:-[A-Za-z]+)+\b")
+
+
+def _stressed(form):
+    """'Re-QUIRE' -> ('re-QUIRE', 2); None when no one syllable is in capitals."""
+    segs = form.split('-')
+    up = [i for i, x in enumerate(segs) if x.isupper() and (len(x) > 1 or i > 0)]
+    if not up and segs[0].isupper() and all(x.islower() for x in segs[1:]):
+        up = [0]
+    if len(up) != 1:
+        return None
+    i = up[0]
+    return '-'.join(x.upper() if k == i else x.lower() for k, x in enumerate(segs)), i + 1
+
+
+def _caps_part(opt):
+    """The capitalised syllable of an option such as 'ser-en-DIP-i-ty' or 'meloDRAmatic'."""
+    if '-' in opt:
+        r = _stressed(opt)
+        return r and r[0].split('-')[r[1] - 1]
+    m = re.findall(r'[A-Z]{2,}', opt)
+    return m[0] if len(m) == 1 else None
+
+
+def _short_stress(items):
+    """Word Stress past questions in a few words: where each option's strong syllable is."""
+    out = []
+    for exam, q, step, opts in items:
+        q = re.sub(r',\s*[oO]{2,6}\)', ')', q)
+        step = (step if isinstance(step, str) else ' '.join(step))
+        step = re.sub(r'\s*Draw the boxes\.?', '', step).replace('Find where the big O falls.', 'Say each word and find its strong syllable.')
+        step = _BOX.sub('', step).strip() or 'Say each word and find its strong syllable.'
+        forms = all(_caps_part(t) for t, _, _ in opts)
+        new = []
+        for text, ok, why in opts:
+            if forms:
+                c = _caps_part(text)
+                why = 'in **%s** the stress is on %s%s' % (text, c, ', as Step 1 says' if ok else '')
+            else:
+                m = next((r for r in (_stressed(f) for f in _FORM.findall(why)) if r), None)
+                word = re.sub(r'\[/?u\]', '', text)
+                if m:
+                    why = '**%s** (%s) is stressed on the %s syllable%s' % (
+                        word, m[0], _ORD[min(m[1], 6) - 1], ': the odd one out' if ok and 'different stress' in q else '')
+                else:
+                    why = '**%s**: %s' % (word, _BOX.sub('', why).strip(' :,'))
+            new.append((text, ok, why))
+        out.append((exam, q, step, new))
+    return out
+
+
 def _pq_all():
-    return {t: _md(_emphatic(items) if t == 'Emphatic Stress' else items) for t, items in _Q.items()}
+    return {t: _md(_emphatic(items) if t == 'Emphatic Stress' else _short_stress(items) if t == 'Word Stress' else items)
+            for t, items in _Q.items()}
 
 
 PQ = _pq_all()

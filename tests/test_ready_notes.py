@@ -1179,7 +1179,7 @@ def test_english_notes_have_strong_weak_syllables_past_questions_and_shortcuts()
     from utils.ready_notes import shortcuts_for
     ws = en.NOTES['Word Stress']
     for bit in ('## Strong and weak syllables', '## Stress patterns as boxes', '## Strong and weak forms of small words',
-                '/bəˈnɑːnə/', 'The only verb: ex-TRUDE, oO', '### Strong and weak beats'):
+                '/bəˈnɑːnə/', '**extrude** (ex-TRUDE) is stressed on the second syllable', '### Strong and weak beats'):
         assert bit in ws, bit
     assert ws.index('## Strong and weak syllables') < ws.index('## Rule 1')
     eng = Subject(name='English Language')
