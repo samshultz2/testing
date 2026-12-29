@@ -6,12 +6,23 @@ from utils.ready_notes import (agr_general, agr_general2, agr_soil, agr_crops, a
                                agr_animals, agr_animals2, agr_econ, agr_tech)
 from utils.ready_notes.compose import compose
 
-VERSION = '1'
+VERSION = '2'
 
 _PARTS = {}
 for _m in (agr_general, agr_general2, agr_soil, agr_crops, agr_crops2, agr_protect,
            agr_animals, agr_animals2, agr_econ, agr_tech):
     _PARTS.update(_m.N)
+
+# memory lines (mnemonics, phrases) at the end of the section they help recall,
+# then real past questions worked step by step (in the notes) and answered in
+# seconds (in Shortcuts), from the question bank
+from utils.ready_notes import agr_mn as _mn, agr_pq as _pq  # noqa: E402
+from utils.ready_notes.compose import add_facts as _add_mn, add_past_questions as _add_pq, shortcuts_with as _with  # noqa: E402
+from utils.topic_notes import TRICKS as _TRICKS  # noqa: E402
+for _part, _adds in _mn.MN.items():
+    _PARTS[_part] = _add_mn(_PARTS[_part], _adds, _TRICKS)
+_add_pq(_PARTS, _pq.PQ, _TRICKS)
+SHORTCUTS = _with({}, _pq.FAST, _pq.NEW)
 
 _TOPICS = [
     # General Agriculture

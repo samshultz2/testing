@@ -1116,8 +1116,8 @@ def test_biology_commerce_notes_have_worked_past_questions_and_quick_routes():
     step in its notes, and a Shortcuts entry ending with the same kind of
     questions answered in seconds."""
     import re
-    from utils.ready_notes import biology, geography
-    mods = [biology, geography]
+    from utils.ready_notes import agricultural_science, biology, geography
+    mods = [agricultural_science, biology, geography]
     try:
         from utils.ready_notes import com_pq  # noqa: F401
         from utils.ready_notes import commerce
@@ -1145,9 +1145,13 @@ def test_biology_commerce_notes_have_worked_past_questions_and_quick_routes():
     # Geography: the halved-map scale is the corrected one, worked step by step
     sc = geography._PARTS['Scale and Measurement']
     assert '**1:100,000**' in sc and '50,000 × 2 = 100,000' in sc
+    # Agric: plant population worked one step per line
+    pp = agricultural_science._PARTS['Cropping Systems, Planting Patterns and Plant Densities']
+    assert '7,200 ÷ 0.36 = 20,000' in pp
     # memory lines sit inside the full notes, beside the list they help with
     for m, part, hook in ((biology, 'Excretion', 'Kids Use Big Umbrellas'),
-                          (geography, 'The Earth as a Planet', 'My Very Educated Mother')):
+                          (geography, 'The Earth as a Planet', 'My Very Educated Mother'),
+                          (agricultural_science, 'Anatomy and Physiology of Farm Animals', 'Real Rabbits Only Act')):
         full = m._PARTS[part].split('## Past questions, step by step')[0]
         assert hook in full, part
 
