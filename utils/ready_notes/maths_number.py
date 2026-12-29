@@ -55,6 +55,24 @@ N['Number bases / Modular Arithmetic'] = r"""
 - **Clock arithmetic:** a 12-hour clock is mod 12: 9 o'clock + 7 hours = 16 mod 12 = **4 o'clock**.
 - **Modular tables:** a multiplication table in mod m shows each product reduced; the **identity** is 1 and the **inverse** of a is the number b with \( ab \equiv 1 \).
 
+## Past questions, step by step
+- JAMB 2018: Add \( 54_8 \) and \( 67_8 \), giving your answer in base eight.
+  - **Method:** add column by column from the right; every 8 you make carries 1.
+  - **Solution:** units: \( 4 + 7 = 11 = 1 \times 8 + 3 \) → write 3, carry 1; eights: \( 5 + 6 + 1 = 12 = 1 \times 8 + 4 \) → write 4, carry 1; write the last carry 1
+  - **Answer:** \( 143_8 \)
+  - **Check:** \( 54_8 = 44 \), \( 67_8 = 55 \), \( 44 + 55 = 99 \), and \( 143_8 = 64 + 32 + 3 = 99 \).
+- JAMB 2011: If \( 2q3_5 = 77_8 \), find q.
+  - **Method:** change both sides to base ten, then solve.
+  - **Solution:** \( 77_8 = 7 \times 8 + 7 = 63 \); \( 2q3_5 = 2 \times 25 + 5q + 3 = 53 + 5q \); \( 53 + 5q = 63 \Rightarrow 5q = 10 \Rightarrow q = 2 \)
+  - **Answer:** q = 2
+- JAMB 1996: Convert \( 2232_4 \) to base six.
+  - **Method:** base 4 → base 10 (multiply by place values), then base 10 → base 6 (divide by 6, read the remainders upwards).
+  - **Solution:** \( 2 \times 64 + 2 \times 16 + 3 \times 4 + 2 = 128 + 32 + 12 + 2 = 174 \); \( 174 \div 6 = 29 \) r 0; \( 29 \div 6 = 4 \) r 5; \( 4 \div 6 = 0 \) r 4
+  - **Answer:** \( 450_6 \)
+- JAMB 2026: Convert \( 111.101_2 \) to base 10.
+  - **Solution:** whole part \( 4 + 2 + 1 = 7 \); after the point the place values are \( \tfrac12, \tfrac14, \tfrac18 \): \( \tfrac12 + 0 + \tfrac18 = \tfrac58 \)
+  - **Answer:** \( 7\tfrac58 \)
+
 ## Common traps
 - **Remainders are read from the bottom up** for whole numbers; **whole parts are read from the top down** for fractions.
 - **The base must be bigger than every digit** in the number; reject a solution that is too small or negative.
@@ -110,6 +128,14 @@ N['Number bases / Modular Arithmetic'] = r"""
 - Divide-and-read-up conversions.
 - Carrying and borrowing a whole base.
 - Remainders in modular arithmetic.
+
+## Quick revision: memory hooks
+- 🧠 **"Up by multiplying, down by dividing":** to base 10 you **multiply** by powers of the base; from base 10 you **divide** by the base.
+- 🧠 **"Remainders read from the roof":** after repeated division, read the remainders from the **bottom up**.
+- 🧠 **"No digit reaches the base":** base 5 uses only 0–4; a 5 in a base-5 number means the question (or your working) is wrong. The **smallest possible base is one more than the biggest digit**.
+- 🧠 **Place values are the base's powers:** base 2 → 1, 2, 4, 8, 16, 32…; base 8 → 1, 8, 64, 512. After the point: \( \tfrac12, \tfrac14, \tfrac18 \) in base 2.
+- 🧠 **Binary ↔ octal by threes:** group binary digits in **threes** from the point (101 110 → 56₈).
+- 🧠 **Clock arithmetic:** "mod n" keeps only the **remainder** after dividing by n; a negative answer gets n added until it is between 0 and n − 1.
 """
 
 N['Fractions, Decimals, Approximations and Percentages'] = r"""
@@ -188,6 +214,26 @@ N['Fractions, Decimals, Approximations and Percentages'] = r"""
 - **VAT (value added tax)** is a tax added to the price of goods and services: **price with VAT = price × (1 + VAT rate)**. With 7.5% VAT, an item of ₦4 000 costs \( 4000 \times 1.075 = ₦4\,300 \).
 - **Removing VAT:** price before VAT = price with VAT ÷ 1.075.
 
+## Past questions, step by step
+- JAMB 2020: Find the simple interest rate per annum at which N1000 amounts to N1240 in 3 years.
+  - **Formula:** \( I = \dfrac{PRT}{100} \Rightarrow R = \dfrac{100I}{PT} \)
+  - **Given:** P = N1000, A = N1240, T = 3 years
+  - **Solution:** \( I = 1240 - 1000 = 240 \); \( R = \dfrac{100 \times 240}{1000 \times 3} = \dfrac{24000}{3000} = 8 \)
+  - **Answer:** 8%
+- JAMB 1985: Money invested at 8% simple interest amounts to N330 after 4 years. Find the amount invested.
+  - **Formula:** \( A = P\left(1 + \dfrac{RT}{100}\right) \)
+  - **Solution:** \( 1 + \dfrac{8 \times 4}{100} = 1.32 \); \( P = \dfrac{330}{1.32} = 250 \)
+  - **Answer:** N250
+  - **Watch out:** N330 is the **amount** (principal + interest), not the interest.
+- JAMB 2022: A dress is sold for N3800 at a 20% discount. What was its original price?
+  - **Method:** after a 20% discount the buyer pays 80% of the price.
+  - **Solution:** \( 0.8 \times \text{price} = 3800 \); \( \text{price} = \dfrac{3800}{0.8} = 4750 \)
+  - **Answer:** N4750
+  - **Watch out:** adding 20% of N3800 (N4560) is wrong: the 20% was taken from the **original** price.
+- JAMB 2018: Write 0.04945 to two significant figures.
+  - **Solution:** the first significant figure is the 4 (leading zeros don't count); keep 4 and 9; the next digit is 4, less than 5, so round down
+  - **Answer:** 0.049
+
 ## Common traps
 - **Profit or loss per cent is always on the cost price**, not the selling price.
 - **Reverse percentage: divide**, don't subtract the percentage of the new value.
@@ -244,6 +290,15 @@ N['Fractions, Decimals, Approximations and Percentages'] = r"""
 - Decimal places, significant figures, percentage error.
 - Percentages, simple interest, profit and loss.
 - Ratio, proportion, rate, shares, VAT.
+
+## Quick revision: memory hooks
+- 🧠 **"PRT over a hundred":** \( I = \dfrac{PRT}{100} \); **Amount = Principal + Interest**.
+- 🧠 **"Percent = per hundred":** turn every % into a **multiplier**: up 20% → × 1.2, down 20% → × 0.8, VAT 7.5% → × 1.075.
+- 🧠 **Reverse percentage: divide by the multiplier**, never take the % of the new price.
+- 🧠 **Compound interest grows on itself:** \( A = P\left(1 + \tfrac{r}{100}\right)^n \); depreciation uses \( \left(1 - \tfrac{r}{100}\right)^n \).
+- 🧠 **"Zeros in front never count":** in 0.00305, significant figures start at 3; zeros **between** non-zero digits always count.
+- 🧠 **BODMAS for fractions:** "of" means multiply, and it comes before ÷: \( 2 \div \tfrac14 \text{ of } 28 = 2 \div 7 \).
+- 🧠 **Percentage error** = \( \dfrac{\text{error}}{\text{true value}} \times 100 \) (true value at the bottom).
 """
 
 N['Indices, Logarithms and Surds'] = r"""
@@ -315,6 +370,22 @@ N['Indices, Logarithms and Surds'] = r"""
   - **Example:** rationalise \( \dfrac{1}{\sqrt5 - \sqrt3} \). **Solution:** multiply by \( \dfrac{\sqrt5 + \sqrt3}{\sqrt5 + \sqrt3} \): \( \dfrac{\sqrt5 + \sqrt3}{5 - 3} \). **Answer:** \( \dfrac{\sqrt5 + \sqrt3}{2} \).
 - **Equality of surds:** if \( a + b\sqrt3 = 4 + 5\sqrt3 \) (a, b rational) then a = 4 and b = 5.
 
+## Past questions, step by step
+- JAMB 1996: Calculate \( \log_9 \left(3^{-4} \times 9^2 \times 81^{-1}\right) \).
+  - **Method:** write everything as a power of 3, then change to base 9.
+  - **Solution:** \( 9^2 = 3^4 \) and \( 81^{-1} = 3^{-4} \); \( 3^{-4} \times 3^4 \times 3^{-4} = 3^{-4} \); \( 3^{-4} = 9^{-2} \); \( \log_9 9^{-2} = -2 \)
+  - **Answer:** −2
+- JAMB 1989: Solve \( 9^y - 4 \times 3^y + 3 = 0 \).
+  - **Method:** \( 9^y = (3^y)^2 \), so let \( p = 3^y \): the equation becomes a quadratic.
+  - **Solution:** \( p^2 - 4p + 3 = 0 \); \( (p - 1)(p - 3) = 0 \); \( p = 1 \) or \( p = 3 \); \( 3^y = 1 \Rightarrow y = 0 \); \( 3^y = 3 \Rightarrow y = 1 \)
+  - **Answer:** y = 0 or 1
+- JAMB 1989: Find p in terms of q if \( \log_3 p + 3\log_3 q = 3 \).
+  - **Solution:** \( 3\log_3 q = \log_3 q^3 \); \( \log_3 (pq^3) = 3 \); \( pq^3 = 3^3 = 27 \); \( p = \dfrac{27}{q^3} = \left(\dfrac{3}{q}\right)^3 \)
+  - **Answer:** \( p = \left(\dfrac{3}{q}\right)^3 \)
+- JAMB 2016: Simplify \( \dfrac{0.026 \times 0.36}{0.69} \) in standard form.
+  - **Solution:** \( 0.026 \times 0.36 = 0.00936 \); \( 0.00936 \div 0.69 = 0.013565\ldots \); \( 0.0136 = 1.36 \times 10^{-2} \)
+  - **Answer:** \( 1.36 \times 10^{-2} \)
+
 ## Common traps
 - \( a^m \times a^n \) adds powers — it does **not** multiply them. \( 2^3 \times 3^2 \) can't be combined (different bases).
 - \( a^0 = 1 \), not 0. \( a^{-2} = \tfrac{1}{a^2} \), not \( -a^2 \).
@@ -364,6 +435,15 @@ N['Indices, Logarithms and Surds'] = r"""
 - Standard form.
 - Log laws, change of base, log tables.
 - Surds: simplifying and rationalising.
+
+## Quick revision: memory hooks
+- 🧠 **"Multiply → add, divide → subtract, power of a power → multiply":** \( a^m \times a^n = a^{m+n} \), \( a^m \div a^n = a^{m-n} \), \( (a^m)^n = a^{mn} \).
+- 🧠 **"Root first, power next":** \( 8^{2/3} = (\sqrt[3]{8})^2 = 4 \). The **bottom** of the fraction is the root.
+- 🧠 **"Negative index = flip it":** \( a^{-n} = \dfrac{1}{a^n} \); anything (not 0) to the power 0 is 1.
+- 🧠 **A log is an index:** \( \log_a b = c \iff a^c = b \). "The log asks: **what power?**"
+- 🧠 **Log laws copy the index laws:** log of a product = sum of logs; quotient = difference; \( \log a^n = n \log a \); \( \log_a a = 1 \), \( \log 1 = 0 \).
+- 🧠 **Same base trick:** write both sides as powers of the **same base**, then equate the indices.
+- 🧠 **Surds: "conjugate kills the root":** multiply by \( a - \sqrt b \) to clear \( a + \sqrt b \) from the bottom, because \( (a + \sqrt b)(a - \sqrt b) = a^2 - b \).
 """
 
 N['Sets'] = r"""
@@ -412,6 +492,19 @@ N['Sets'] = r"""
   - **Answer:** x = 2.
 - **Shading:** \( A \cap B' \) is "A only"; \( (A \cup B)' \) is outside both circles; \( A' \cap B' \) is the same region (De Morgan).
 
+## Past questions, step by step
+- JAMB 2020: In a class of 40 students, 32 offer Mathematics, 24 offer Physics and 4 offer neither. How many offer both?
+  - **Formula:** \( n(M \cup P) = n(M) + n(P) - n(M \cap P) \)
+  - **Given:** total 40, neither 4, so \( n(M \cup P) = 36 \)
+  - **Solution:** \( 36 = 32 + 24 - x \); \( x = 56 - 36 = 20 \)
+  - **Answer:** 20
+- JAMB 2005: U = {positive integers less than 10}, P = {prime factors of 30}. Find P′.
+  - **Solution:** U = {1, 2, 3, 4, 5, 6, 7, 8, 9}; \( 30 = 2 \times 3 \times 5 \), so P = {2, 3, 5}; P′ = everything in U not in P
+  - **Answer:** {1, 4, 6, 7, 8, 9}
+- JAMB 1996: In a village of 500 people, 350 speak the local language and 200 speak pidgin. What percentage speak both?
+  - **Solution:** \( 350 + 200 = 550 \); 550 − 500 = 50 people are counted twice, so 50 speak both; \( \dfrac{50}{500} \times 100 = 10 \)
+  - **Answer:** 10%
+
 ## Common traps
 - \( \{0\} \) is not empty; \( \varnothing \) has 0 elements.
 - **Subsets \( 2^n \), proper subsets \( 2^n - 1 \)** (all except the set itself).
@@ -457,4 +550,12 @@ N['Sets'] = r"""
 - Set notation and types.
 - Operations and De Morgan's laws.
 - Venn diagrams for two and three sets.
+
+## Quick revision: memory hooks
+- 🧠 **"Add, then take off the double count":** \( n(A \cup B) = n(A) + n(B) - n(A \cap B) \).
+- 🧠 **"U for Union = Unite (OR); ∩ looks like n for 'aNd'":** union = in either; intersection = in both.
+- 🧠 **"Fill Venn diagrams from the middle out":** all three first, then the pairs, then the singles, then "neither" outside.
+- 🧠 **"Two to the n":** n elements → \( 2^n \) subsets (every element is either in or out); proper subsets \( 2^n - 1 \).
+- 🧠 **De Morgan — "break the bar, change the sign":** \( (A \cup B)' = A' \cap B' \), \( (A \cap B)' = A' \cup B' \).
+- 🧠 **"Neither" lives outside both circles:** neither = total − \( n(A \cup B) \).
 """

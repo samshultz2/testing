@@ -44,6 +44,23 @@ N['Differentiation'] = r"""
 - **Tangent** at \( (x_1, y_1) \): \( y - y_1 = m(x - x_1) \) with \( m = \dfrac{dy}{dx} \) there. **Normal:** perpendicular to the tangent, gradient \( -\dfrac1m \).
 - **Second derivative** \( \dfrac{d^2y}{dx^2} \): differentiate again. For \( y = x^3 \), \( \dfrac{dy}{dx} = 3x^2 \), \( \dfrac{d^2y}{dx^2} = 6x \).
 
+## Past questions, step by step
+- JAMB 2014: If \( y = 4x^3 - 2x^2 + x \), find \( \dfrac{dy}{dx} \).
+  - **Formula:** \( \dfrac{d}{dx}x^n = nx^{n-1} \), term by term
+  - **Solution:** \( 4x^3 \to 12x^2 \); \( -2x^2 \to -4x \); \( x \to 1 \)
+  - **Answer:** \( 12x^2 - 4x + 1 \)
+- JAMB 2011: Differentiate \( (2x + 1)(3x + 1) \).
+  - **Method:** expand first (quicker than the product rule here).
+  - **Solution:** \( (2x + 1)(3x + 1) = 6x^2 + 5x + 1 \); \( \dfrac{dy}{dx} = 12x + 5 \)
+  - **Answer:** 12x + 5
+- JAMB 1996: If \( y = 3\cos\left(\tfrac{x}{3}\right) \), find \( \dfrac{dy}{dx} \) at \( x = \tfrac{3\pi}{2} \).
+  - **Formula (chain rule):** \( \dfrac{d}{dx}\cos(ax) = -a\sin(ax) \)
+  - **Solution:** \( \dfrac{dy}{dx} = 3 \times \left(-\tfrac13\right)\sin\tfrac{x}{3} = -\sin\tfrac{x}{3} \); at \( x = \tfrac{3\pi}{2} \): \( -\sin\tfrac{\pi}{2} = -1 \)
+  - **Answer:** −1
+- JAMB 2012: If \( y = x^2 - \dfrac1x \), find \( \dfrac{dy}{dx} \).
+  - **Solution:** write \( \tfrac1x = x^{-1} \); \( y = x^2 - x^{-1} \); \( \dfrac{dy}{dx} = 2x + x^{-2} = 2x + \dfrac{1}{x^2} \)
+  - **Answer:** \( 2x + \dfrac{1}{x^2} \)
+
 ## Common traps
 - **Bring the power down, then subtract one** — \( \dfrac{d}{dx}x^{-2} = -2x^{-3} \), not \( -2x^{-1} \).
 - **A constant differentiates to 0**; \( \dfrac{d}{dx}(5x) = 5 \).
@@ -89,6 +106,14 @@ N['Differentiation'] = r"""
 - Limits and first principles.
 - The rules of differentiation.
 - Trigonometric derivatives and tangents.
+
+## Quick revision: memory hooks
+- 🧠 **"Bring the power down, take one off":** \( x^n \to nx^{n-1} \). Constants vanish.
+- 🧠 **"Roots and fractions become powers first":** \( \sqrt x = x^{1/2} \), \( \tfrac{1}{x^2} = x^{-2} \).
+- 🧠 **Trig cycle "sin → cos → −sin → −cos → sin":** each derivative is the next one round.
+- 🧠 **Chain rule "outside, then inside":** derivative of the outside × derivative of the inside.
+- 🧠 **Product rule "first d-second plus second d-first":** \( uv' + vu' \).
+- 🧠 **Quotient rule "low d-high minus high d-low, over low squared":** \( \dfrac{vu' - uv'}{v^2} \).
 """
 
 N['Application of differentiation'] = r"""
@@ -131,6 +156,22 @@ N['Application of differentiation'] = r"""
   - **Answer:** 25 m × 50 m, area 1 250 m².
 - **Example:** an open box is made from a 12 cm square sheet by cutting squares of side x from each corner. \( V = x(12 - 2x)^2 \); \( \dfrac{dV}{dx} = (12 - 2x)(12 - 6x) = 0 \Rightarrow x = 2 \) (x = 6 gives no box). **Maximum volume** = 2 × 8² = 128 cm³.
 - **Maximum height of a projectile:** if \( h = 30t - 5t^2 \), \( \dfrac{dh}{dt} = 30 - 10t = 0 \Rightarrow t = 3 \) s, h = 45 m.
+
+## Past questions, step by step
+- JAMB 1996: Find the maximum value of \( f(x) = 2 + x - x^2 \).
+  - **Method:** set f′(x) = 0 to find x, then put that x back into f(x).
+  - **Solution:** \( f'(x) = 1 - 2x = 0 \Rightarrow x = \tfrac12 \); \( f\left(\tfrac12\right) = 2 + \tfrac12 - \tfrac14 = \tfrac94 \)
+  - **Answer:** \( \tfrac94 \)
+- JAMB 1978: Find the minimum point of \( y = x^2 - 6x + 5 \).
+  - **Solution:** \( \dfrac{dy}{dx} = 2x - 6 = 0 \Rightarrow x = 3 \); \( y = 9 - 18 + 5 = -4 \); \( \dfrac{d^2y}{dx^2} = 2 > 0 \), so it is a minimum
+  - **Answer:** (3, −4)
+- JAMB 2009: A particle's distance from a fixed point is \( s = t^3 - t^2 - t + 5 \) cm. Find the minimum distance.
+  - **Solution:** \( \dfrac{ds}{dt} = 3t^2 - 2t - 1 = (3t + 1)(t - 1) = 0 \); time is positive, so t = 1; \( \dfrac{d^2s}{dt^2} = 6t - 2 = 4 > 0 \) → minimum; \( s = 1 - 1 - 1 + 5 = 4 \)
+  - **Answer:** 4.0 cm
+- JAMB 1996: Find the rate of change of the volume of a hemisphere with respect to its radius when r = 2.
+  - **Formula:** \( V = \tfrac23\pi r^3 \)
+  - **Solution:** \( \dfrac{dV}{dr} = 2\pi r^2 \); at r = 2: \( 2\pi \times 4 = 8\pi \)
+  - **Answer:** 8π
 
 ## Common traps
 - At a turning point **dy/dx = 0**, not y = 0.
@@ -177,6 +218,13 @@ N['Application of differentiation'] = r"""
 - Rates of change, motion and connected rates.
 - Turning points and their nature.
 - Maximum and minimum problems.
+
+## Quick revision: memory hooks
+- 🧠 **"Flat at the top and the bottom":** at a turning point the gradient is 0 → set \( \tfrac{dy}{dx} = 0 \).
+- 🧠 **"Second derivative: negative frowns (max), positive smiles (min)."**
+- 🧠 **"Find x, then go back for y":** the question may want the point, the x-value, or the maximum **value** (y).
+- 🧠 **Motion chain "s → v → a":** differentiate distance for velocity, velocity for acceleration.
+- 🧠 **Quadratic shortcut:** \( ax^2 + bx + c \) turns at \( x = -\tfrac{b}{2a} \).
 """
 
 N['Integration'] = r"""
@@ -220,6 +268,22 @@ N['Integration'] = r"""
 - **Between two curves:** \( \int_a^b (\text{upper} - \text{lower})\,dx \), with a and b where the curves meet. Area between \( y = x \) and \( y = x^2 \) (meeting at 0 and 1): \( \int_0^1 (x - x^2)\,dx = \tfrac12 - \tfrac13 = \tfrac16 \).
 - **Area between the curve and the y-axis:** \( \int x\,dy \).
 - **Volume of revolution** (about the x-axis): \( V = \pi\int_a^b y^2\,dx \).
+
+## Past questions, step by step
+- JAMB 2008: Evaluate \( \int_1^2 (6x^2 - 2x)\,dx \).
+  - **Formula:** \( \int x^n\,dx = \dfrac{x^{n+1}}{n + 1} \); then [top] − [bottom]
+  - **Solution:** \( \int (6x^2 - 2x)\,dx = 2x^3 - x^2 \); at 2: \( 16 - 4 = 12 \); at 1: \( 2 - 1 = 1 \); \( 12 - 1 = 11 \)
+  - **Answer:** 11
+- JAMB 1996: Evaluate \( \int_0^{\pi/2} \sin 2x\,dx \).
+  - **Formula:** \( \int \sin ax\,dx = -\tfrac1a\cos ax \)
+  - **Solution:** \( \left[-\tfrac12\cos 2x\right]_0^{\pi/2} \); at \( \tfrac{\pi}{2} \): \( -\tfrac12\cos\pi = \tfrac12 \); at 0: \( -\tfrac12\cos 0 = -\tfrac12 \); \( \tfrac12 - \left(-\tfrac12\right) = 1 \)
+  - **Answer:** 1
+- JAMB 1995: \( \dfrac{dy}{dx} = 4x - 3 \) and y = 5 when x = 2. Find y.
+  - **Solution:** \( y = 2x^2 - 3x + c \); \( 5 = 8 - 6 + c \Rightarrow c = 3 \)
+  - **Answer:** \( y = 2x^2 - 3x + 3 \)
+- JAMB 1996: Find the area enclosed by \( y = x^2 - x + 3 \) and y = 3.
+  - **Solution:** meet where \( x^2 - x + 3 = 3 \Rightarrow x(x - 1) = 0 \): x = 0 and 1; the line is on top, so area \( = \int_0^1 \left[3 - (x^2 - x + 3)\right]dx = \int_0^1 (x - x^2)\,dx \); \( = \tfrac12 - \tfrac13 = \tfrac16 \)
+  - **Answer:** \( \tfrac16 \) square unit
 
 ## Common traps
 - **Add one to the power, then divide by the new power** — \( \int x^{-2}dx = \dfrac{x^{-1}}{-1} = -\dfrac1x \).
@@ -268,6 +332,13 @@ N['Integration'] = r"""
 - Integration as anti-differentiation.
 - Trig and definite integrals.
 - Areas under and between curves.
+
+## Quick revision: memory hooks
+- 🧠 **"Add one to the power, divide by the new power"** — the reverse of differentiating.
+- 🧠 **"Don't forget + c"** for indefinite integrals; use a given point to find c.
+- 🧠 **Definite integral: "top minus bottom"** — [value at the upper limit] − [value at the lower limit]; no + c needed.
+- 🧠 **Trig reverse cycle:** \( \int \cos x = \sin x \), \( \int \sin x = -\cos x \), \( \int \sec^2 x = \tan x \).
+- 🧠 **Area between curves: "upper minus lower", between where they meet.**
 """
 
 N['Representation of data'] = r"""
@@ -311,6 +382,21 @@ N['Representation of data'] = r"""
 - **Pictograms:** symbols represent a fixed number of items (a key is essential).
 - **Line graphs** show changes over time (temperature through the day).
 - **Stem-and-leaf plots** keep the actual values: stems are the tens, leaves the units.
+
+## Past questions, step by step
+- JAMB 1993: Quantities in the proportions 1, 4, 6, 7 are shown on a pie chart. Find the angle for 7.
+  - **Formula:** angle = \( \dfrac{\text{part}}{\text{total}} \times 360° \)
+  - **Solution:** total \( = 1 + 4 + 6 + 7 = 18 \); \( \dfrac{7}{18} \times 360° = 7 \times 20° = 140° \)
+  - **Answer:** 140°
+- JAMB 2020: In a class of 150, the physics sector of a pie chart is 12°. How many offer physics?
+  - **Solution:** \( \dfrac{12}{360} \times 150 = \dfrac{150}{30} = 5 \)
+  - **Answer:** 5
+- JAMB 1984: Production costs are Labour N70, Power N15, Materials N30, Miscellaneous N5. Find the labour angle.
+  - **Solution:** total \( = 70 + 15 + 30 + 5 = 120 \); \( \dfrac{70}{120} \times 360° = 70 \times 3° = 210° \)
+  - **Answer:** 210°
+- JAMB 2020: A cook used 75 g rice, 40 g margarine, 105 g meat and 20 g bread crumbs. Find the meat angle.
+  - **Solution:** total \( = 240 \) g; \( \dfrac{105}{240} \times 360° = 105 \times 1.5° = 157.5° \)
+  - **Answer:** 157.5°
 
 ## Common traps
 - **Histogram: no gaps, class boundaries, area for unequal widths; bar chart: gaps.**
@@ -356,6 +442,13 @@ N['Representation of data'] = r"""
 - Frequency tables and classes.
 - Bar charts and histograms.
 - Pie charts.
+
+## Quick revision: memory hooks
+- 🧠 **"360 over the total" = degrees for one item**; then multiply each frequency by it.
+- 🧠 **"Angles share like the frequencies":** ratio of angles = ratio of quantities.
+- 🧠 **Histogram "area is frequency":** height = frequency ÷ class width when widths differ.
+- 🧠 **Class boundaries "step half the gap":** 10–19, 20–29 → 9.5–19.5, 19.5–29.5.
+- 🧠 **Ogive "cumulative, plotted at the upper boundary".**
 """
 
 N['Measures of Location'] = r"""
@@ -398,6 +491,22 @@ N['Measures of Location'] = r"""
 - **Mean:** uses every value but is pulled by **extreme values (outliers)**.
 - **Median:** not affected by extreme values — best for skewed data such as salaries.
 - **Mode:** the only average for **categorical** data (most popular shoe size or colour).
+
+## Past questions, step by step
+- JAMB 2020: The mean age of some students is 15. When a 45-year-old teacher is added, the mean becomes 18. How many students?
+  - **Formula:** total = mean × number
+  - **Solution:** students' total \( = 15n \); with the teacher: \( 15n + 45 = 18(n + 1) \); \( 15n + 45 = 18n + 18 \); \( 3n = 27 \Rightarrow n = 9 \)
+  - **Answer:** 9 students
+- JAMB 2020: Find the median of 89, 141, 130, 161, 120, 131, 131, 100, 108, 119.
+  - **Solution:** in order: 89, 100, 108, 119, **120, 130**, 131, 131, 141, 161; 10 numbers → the middle two are the 5th and 6th; \( \dfrac{120 + 130}{2} = 125 \)
+  - **Answer:** 125
+- JAMB 1996: Scores 4, 7, 8, 11, 13, 8 have frequencies 3, 5, 2, 7, 2, 1. Find the mean.
+  - **Formula:** \( \bar x = \dfrac{\sum fx}{\sum f} \)
+  - **Solution:** \( \sum f = 20 \); \( \sum fx = 12 + 35 + 16 + 77 + 26 + 8 = 174 \); \( \bar x = 174 \div 20 = 8.7 \)
+  - **Answer:** 8.7
+- JAMB 2016: Find the mean of 2 − t, 4 + t, 3 − 2t, 2 + t and t − 1.
+  - **Solution:** numbers: \( 2 + 4 + 3 + 2 - 1 = 10 \); t-terms: \( -t + t - 2t + t + t = 0 \); \( 10 \div 5 = 2 \)
+  - **Answer:** 2
 
 ## Common traps
 - **Arrange the data in order** before finding the median.
@@ -444,6 +553,13 @@ N['Measures of Location'] = r"""
 - Mean in all its forms.
 - Median and mode.
 - Cumulative frequency, quartiles and percentiles.
+
+## Quick revision: memory hooks
+- 🧠 **"Mean is fair sharing":** total ÷ number. **Total = mean × number** is the key to "a number is added/removed" questions.
+- 🧠 **"Median is the middle — after you sort."** Position \( \tfrac{n + 1}{2} \); with an even count, average the middle two.
+- 🧠 **"Mode is the most" (MOde = MOst often).**
+- 🧠 **Frequency table: "multiply across, add down, divide":** \( \tfrac{\sum fx}{\sum f} \).
+- 🧠 **Assumed mean saves work:** \( \bar x = A + \tfrac{\sum fd}{\sum f} \).
 """
 
 N['Measures of Dispersion'] = r"""
@@ -485,6 +601,18 @@ N['Measures of Dispersion'] = r"""
 ## Interpreting dispersion
 - Of two classes with the same mean mark, the one with the **smaller standard deviation** performed **more consistently**.
 - In a roughly symmetrical (normal) distribution, about **68%** of values lie within one standard deviation of the mean and about **95%** within two.
+
+## Past questions, step by step
+- JAMB 2008: Find the mean deviation of 2, 4, 5 and 9.
+  - **Formula:** \( \text{M.D.} = \dfrac{\sum |x - \bar x|}{n} \)
+  - **Solution:** mean \( = 20 \div 4 = 5 \); distances: 3, 1, 0, 4; \( (3 + 1 + 0 + 4) \div 4 = 2 \)
+  - **Answer:** 2
+- JAMB 2003: The mean of 3, 6, 4, x and 7 is 5. Find the standard deviation.
+  - **Solution:** \( 3 + 6 + 4 + x + 7 = 25 \Rightarrow x = 5 \); deviations from 5: −2, 1, −1, 0, 2; squares: 4, 1, 1, 0, 4 → 10; variance \( = 10 \div 5 = 2 \); SD \( = \sqrt2 \)
+  - **Answer:** \( \sqrt2 \)
+- JAMB 1996: The standard deviation of 2t, 3t, 4t, 5t and 6t is \( \sqrt2 \). Find t.
+  - **Solution:** mean = 4t; deviations: −2t, −t, 0, t, 2t; squares add to \( 10t^2 \); variance \( = 2t^2 \); SD \( = t\sqrt2 = \sqrt2 \Rightarrow t = 1 \)
+  - **Answer:** t = 1
 
 ## Common traps
 - **Standard deviation is the square root of the variance** — don't stop at the variance when σ is asked.
@@ -530,6 +658,13 @@ N['Measures of Dispersion'] = r"""
 - Range and mean deviation.
 - Variance and standard deviation.
 - Interpreting and transforming spread.
+
+## Quick revision: memory hooks
+- 🧠 **"Range = roof minus floor"** (highest − lowest).
+- 🧠 **Variance "mean of the squares minus the square of the mean":** \( \tfrac{\sum x^2}{n} - \bar x^2 \).
+- 🧠 **"SD is the square root of variance"** — same units as the data.
+- 🧠 **Mean deviation "ignores the signs"** (absolute distances); variance "squares the signs away".
+- 🧠 **"Adding shifts, multiplying stretches":** adding k changes nothing in spread; multiplying by k multiplies SD by k.
 """
 
 N['Permutation and Combination'] = r"""
@@ -572,6 +707,24 @@ N['Permutation and Combination'] = r"""
 ## Permutation or combination?
 - **Arrange, order, line up, positions, ranks, codes, words, numbers → permutation.**
 - **Choose, select, committee, team, group, hand → combination.**
+
+## Past questions, step by step
+- JAMB 2013: In how many ways can 3 seats be occupied if 5 people are willing to sit?
+  - **Formula (order matters):** \( ^nP_r = \dfrac{n!}{(n - r)!} \)
+  - **Solution:** \( ^5P_3 = 5 \times 4 \times 3 = 60 \)
+  - **Answer:** 60
+- JAMB 1996: How many committees of 2 men and 1 woman can be formed from 4 men and 3 women?
+  - **Formula (order does not matter):** \( ^nC_r = \dfrac{n!}{r!(n - r)!} \); "and" → multiply
+  - **Solution:** men: \( ^4C_2 = 6 \); women: \( ^3C_1 = 3 \); \( 6 \times 3 = 18 \)
+  - **Answer:** 18
+- JAMB 1996: A delegation of 3 is chosen from 5 men and 3 women, with at least one man and one woman. How many ways?
+  - **Method:** all choices minus the ones that break the rule.
+  - **Solution:** all: \( ^8C_3 = 56 \); all men: \( ^5C_3 = 10 \); all women: \( ^3C_3 = 1 \); \( 56 - 10 - 1 = 45 \)
+  - **Answer:** 45
+- JAMB 1996: In how many ways can 7 people sit at a circular table?
+  - **Formula:** around a circle, (n − 1)!
+  - **Solution:** \( 6! = 720 \)
+  - **Answer:** 720
 
 ## Common traps
 - **0! = 1.**
@@ -619,6 +772,14 @@ N['Permutation and Combination'] = r"""
 - Counting principles and factorials.
 - Permutations, repeats and circles.
 - Combinations and mixed selections.
+
+## Quick revision: memory hooks
+- 🧠 **"Permutation = Position (order matters); Combination = Committee (order doesn't)."**
+- 🧠 **"AND multiplies, OR adds."**
+- 🧠 **"At least one" → total minus none.**
+- 🧠 **Repeated letters "divide by their factorials":** EXCELLENCE → \( \dfrac{10!}{4!\,2!\,2!} \).
+- 🧠 **"Round tables lose one":** (n − 1)! for a circle.
+- 🧠 **Symmetry:** \( ^nC_r = {^nC_{n-r}} \) — \( ^{10}C_8 = {^{10}C_2} = 45 \).
 """
 
 N['Probability'] = r"""
@@ -657,6 +818,21 @@ N['Probability'] = r"""
 - **Tree diagrams:** **multiply along the branches** (AND), **add the end results** (OR). Each set of branches from a point adds to 1.
 - **"At least one" = 1 − P(none).** P(at least one six in two throws) = \( 1 - \left(\tfrac56\right)^2 = \tfrac{11}{36} \).
 - **Using combinations:** P(2 red from 5 red and 3 blue when 2 are chosen) = \( \dfrac{^5C_2}{^8C_2} = \dfrac{10}{28} = \dfrac{5}{14} \).
+
+## Past questions, step by step
+- JAMB 1996: A student's chance of passing any exam is \( \tfrac23 \). In three exams, what is the probability of passing none?
+  - **Formula:** P(not A) = 1 − P(A); independent events multiply
+  - **Solution:** P(fail one) \( = 1 - \tfrac23 = \tfrac13 \); \( \left(\tfrac13\right)^3 = \tfrac{1}{27} \)
+  - **Answer:** \( \tfrac{1}{27} \)
+- JAMB 2019: A number is chosen at random from 21 to 34. Find the probability that it is a multiple of 3.
+  - **Solution:** count: 34 − 21 + 1 = 14 numbers; multiples of 3: 21, 24, 27, 30, 33 → 5; \( \tfrac{5}{14} \)
+  - **Answer:** \( \tfrac{5}{14} \)
+- JAMB 2018: A box has 2 red and 4 blue balls. A ball is drawn and replaced, then a second is drawn. Find P(two reds).
+  - **Solution:** P(red) \( = \tfrac26 = \tfrac13 \) both times (replaced); \( \tfrac13 \times \tfrac13 = \tfrac19 \)
+  - **Answer:** \( \tfrac19 \)
+- JAMB 1991: A crate has 10 Coca-Cola, 8 Fanta and 6 Sprite. Find P(not Coca-Cola).
+  - **Solution:** total 24; not Coca-Cola: 8 + 6 = 14; \( \tfrac{14}{24} = \tfrac{7}{12} \)
+  - **Answer:** \( \tfrac{7}{12} \)
 
 ## Common traps
 - **OR → add (if exclusive); AND → multiply (if independent).**
@@ -705,4 +881,12 @@ N['Probability'] = r"""
 - Simple and experimental probability.
 - Coins, dice and cards.
 - Addition and multiplication rules; tree diagrams.
+
+## Quick revision: memory hooks
+- 🧠 **"Wanted over everything":** P = favourable outcomes ÷ all possible outcomes; always between 0 and 1.
+- 🧠 **"AND multiplies, OR adds"** (for independent / mutually exclusive events).
+- 🧠 **"NOT is one minus":** P(not A) = 1 − P(A); "at least one" = 1 − P(none).
+- 🧠 **Overlap "add, then take off the both":** P(A or B) = P(A) + P(B) − P(A and B).
+- 🧠 **"Without replacement, the bottom drops":** 5/10 then 4/9.
+- 🧠 **Two dice → 36 outcomes; a coin three times → 8.** Count inclusive ranges with b − a + 1.
 """

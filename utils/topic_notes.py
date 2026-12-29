@@ -184,6 +184,7 @@ NOTES_CSS = (
     '.tn-doc li.tn-warn{list-style:none;margin-left:-1.25rem;padding:.55rem .75rem;border-radius:10px;'
     'background:rgba(245,158,11,.12);border-left:3px solid #f59e0b}'
     '.tn-lbl{margin:1rem 0 .35rem;font-weight:800;font-size:.9em;letter-spacing:.03em;color:#6366f1}'
+    '.tn-ln{display:block;margin-top:.3rem;padding-left:.9rem}'
     '.tn-doc li.tn-exli{list-style:none;margin-left:-1.25rem;padding:.55rem .75rem;border-radius:10px;'
     'background:rgba(249,115,22,.09);border-left:3px solid #f97316}'
     '</style>')
@@ -192,15 +193,104 @@ _EX_SPLIT = re.compile(r"\s*⚡\s*")
 _PQ = re.compile(r"^\(?((?:JAMB|UTME|WAEC|NECO|SSCE|GCE|PUTME|Post-UTME)[^):]{0,24})\)?\s*[:·-]\s*", re.I)
 
 
-def _item(text):
+_UNITS = {"kg", "cm", "mm", "km", "ms", "kw", "kwh", "mol", "dm", "hz", "kj", "mg", "ml", "min"}
+_CALC = re.compile(r"^\*\*(solution|working|steps?|method|answer)\b", re.I)
+
+
+def _math_steps(m):
+    """\\( a = b = c \\Rightarrow d \\) → ['\\( a = b \\)', '\\( = c \\)', '\\( \\Rightarrow d \\)']"""
+    inner = m[2:-2]
+    cuts, depth, eq, i = [], 0, False, 0
+    while i < len(inner):
+        c = inner[i]
+        if c in '{([':
+            depth += 1
+        elif c in '})]':
+            depth -= 1
+        elif depth == 0:
+            if inner.startswith('\\Rightarrow', i) or inner.startswith('\\implies', i):
+                cuts.append((i, i)); eq = False
+                i += 8
+                continue
+            if c == ';':
+                cuts.append((i, i + 1)); eq = False
+            elif c == ',':
+                eq = False
+            elif c == '=' and inner[i - 1:i] not in ('<', '>', '!', '\\'):
+                if eq:
+                    cuts.append((i, i))
+                eq = True
+        i += 1
+    if not cuts:
+        return [m]
+    out, last = [], 0
+    for a, b in cuts:
+        out.append(inner[last:a]); last = b
+    out.append(inner[last:])
+    return ['\\(%s\\)' % x.strip() for x in out if x.strip()]
+
+
+def _steps(text):
+    """One line of working → its steps, each to go on its own line. It breaks
+    at → ⇒ and ; and before each further = of a chain, never inside **bold**
+    or a bracket, and splits \\( maths \\) the same way."""
+    lines, cur = [], ''
+    eq = False
+    for k, seg in enumerate(_MATHS.split(text)):
+        if k % 2:
+            parts = _math_steps(seg) if seg.startswith('\\(') else [seg]
+            for j, x in enumerate(parts):
+                if j:
+                    lines.append(cur); cur = ''
+                cur += x
+            eq = eq or '=' in parts[-1]
+            continue
+        i, depth = 0, 0
+        while i < len(seg):
+            bold_open = (cur.count('**') % 2) == 1
+            c = seg[i]
+            if c in '([':
+                depth += 1
+            elif c in ')]':
+                depth = max(0, depth - 1)
+            if not bold_open and depth == 0:
+                if c in '→⇒' and cur.strip():
+                    lines.append(cur); cur = c; eq = False; i += 1; continue
+                if c == ';' and seg[i + 1:i + 2] == ' ':
+                    lines.append(cur); cur = ''; eq = False; i += 2; continue
+                if c == ',':
+                    eq = False
+                if not seg[i - 1:i].isalpha() and re.match(r"[a-z]{2}", seg[i:i + 2]):
+                    w = re.match(r"[A-Za-z]+", seg[i:]).group(0)
+                    if w.islower() and w not in _UNITS:
+                        eq = False                   # "P = 27 at Q = 36": a word ends the chain
+                if c in '=≈' and seg[i - 1:i] == ' ' and seg[i + 1:i + 2] == ' ':
+                    if eq and cur.strip():
+                        lines.append(cur.rstrip()); cur = c; i += 1; continue
+                    eq = True
+            cur += c
+            i += 1
+    lines.append(cur)
+    return [x.strip() for x in lines if x.strip()]
+
+
+def _lines(text):
+    parts = _steps(text)
+    return _inline(parts[0]) + ''.join('<span class="tn-ln">%s</span>' % _inline(x) for x in parts[1:])
+
+
+def _item(text, calc=False):
     """A list item: its point, then each ⚡ example on its own tinted card. An
     example that starts with "JAMB 2015:" (any exam and year) is a real past
-    question and says so."""
+    question and says so. In working (an example, or a "Solution:" line) each
+    step goes on its own line."""
     parts = _EX_SPLIT.split(text)
     head, exs = parts[0].strip(), [x.strip() for x in parts[1:] if x.strip()]
+    calc = calc or bool(_CALC.match(head))
+    show = _lines if calc else _inline
     m = _PQ.match(head)
-    out = ('<span class="tn-ex-t pq">%s</span>' % escape(m.group(1).strip()) + _inline(head[m.end():])) if m \
-        else _inline(head) if head else ''
+    out = ('<span class="tn-ex-t pq">%s</span>' % escape(m.group(1).strip()) + show(head[m.end():])) if m \
+        else show(head) if head else ''
     for x in exs:
         m = _PQ.match(x)
         if m:
@@ -208,7 +298,7 @@ def _item(text):
             x = x[m.end():]
         else:
             tag = '<span class="tn-ex-t">Example</span>'
-        out += '<span class="tn-ex">%s%s</span>' % (tag, _inline(x))
+        out += '<span class="tn-ex">%s%s</span>' % (tag, _lines(x))
     return out
 
 
@@ -315,7 +405,7 @@ def _render(body):
             cls = ' class="tn-exli"' if examples and not stack[:-1] and '⚡' not in low else \
                 ' class="tn-memli"' if low.startswith('🧠') else \
                 ' class="tn-warn"' if re.match(r"^\*\*(watch out|careful|common mistake|trap)", low, re.I) else ''
-            out.append('<li%s>%s' % (cls, _item(text)))
+            out.append('<li%s>%s' % (cls, _item(text, calc='tn-exli' in cls)))
             continue
         close_list()
         para.append(s)

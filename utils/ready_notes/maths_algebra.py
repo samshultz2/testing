@@ -58,6 +58,24 @@ N['Polynomials'] = r"""
 - **Cubic** \( y = ax^3 + \dots \): an S-shape with up to two turning points and up to three roots.
 - **Reading graphs:** the roots of f(x) = 0 are where the curve **crosses the x-axis**; the roots of f(x) = k are where it meets the line **y = k**; to solve f(x) = g(x) find where the two graphs **intersect**.
 
+## Past questions, step by step
+- JAMB 2023: Find the remainder when \( -2x^3 + 6x^2 + 17x - 21 \) is divided by \( x + 1 \).
+  - **Formula (remainder theorem):** dividing f(x) by \( x - a \) leaves remainder f(a); here \( x + 1 = x - (-1) \), so a = −1.
+  - **Solution:** \( f(-1) = -2(-1)^3 + 6(-1)^2 + 17(-1) - 21 \); \( = 2 + 6 - 17 - 21 \); \( = -30 \)
+  - **Answer:** −30
+- JAMB 2024: Find the roots of \( x^3 - 19x - 30 = 0 \).
+  - **Method:** try factors of 30 (±1, ±2, ±3, ±5…) until f(x) = 0.
+  - **Solution:** \( f(5) = 125 - 95 - 30 = 0 \) ✓; \( f(-2) = -8 + 38 - 30 = 0 \) ✓; \( f(-3) = -27 + 57 - 30 = 0 \) ✓
+  - **Answer:** 5, −3 and −2
+  - **Check:** the roots of \( x^3 + 0x^2 + \ldots \) add up to 0: 5 − 3 − 2 = 0 ✓.
+- JAMB 2023: One side of a rectangle is 6 cm shorter than the other. Adding 2 cm to each side increases the area by 68 cm². Find the shorter side.
+  - **Given:** sides x and x + 6
+  - **Solution:** new area \( (x + 2)(x + 8) = x^2 + 10x + 16 \); old area \( x(x + 6) = x^2 + 6x \); difference \( 4x + 16 = 68 \Rightarrow 4x = 52 \Rightarrow x = 13 \)
+  - **Answer:** 13 cm
+- JAMB 2014: If \( gt^2 - k - w = 0 \), make g the subject.
+  - **Solution:** \( gt^2 = k + w \); \( g = \dfrac{k + w}{t^2} \)
+  - **Answer:** \( g = \dfrac{k + w}{t^2} \)
+
 ## Common traps
 - Sum of roots is \( -\tfrac ba \) (note the minus); product is \( \tfrac ca \).
 - f(a) gives the remainder for **(x − a)**: for (x + 2) substitute **x = −2**.
@@ -105,6 +123,15 @@ N['Polynomials'] = r"""
 - Polynomial operations and factorisation.
 - Quadratic roots and their sum and product.
 - Factor and remainder theorems; graphs.
+
+## Quick revision: memory hooks
+- 🧠 **"Plug in the opposite":** the remainder for \( x - a \) is f(a); for \( x + 2 \), use f(−2); for \( 2x - 1 \), use \( f(\tfrac12) \).
+- 🧠 **"Remainder zero = a factor":** f(a) = 0 ⟺ \( x - a \) is a factor.
+- 🧠 **Sum and product of roots — "minus b over a, c over a":** \( \alpha + \beta = -\tfrac{b}{a} \), \( \alpha\beta = \tfrac{c}{a} \).
+- 🧠 **Build the equation:** \( x^2 - (\text{sum})x + (\text{product}) = 0 \).
+- 🧠 **Discriminant \( b^2 - 4ac \): "positive → two, zero → one (equal), negative → none (real)".**
+- 🧠 **Quadratic formula song:** "x equals minus b, plus or minus root of b squared minus 4ac, all over 2a."
+- 🧠 **Change of subject — "undo in reverse order":** the last thing done to the letter is the first thing you undo.
 """
 
 N['Variation'] = r"""
@@ -157,6 +184,25 @@ N['Variation'] = r"""
 - If \( \dfrac{y}{x} \) is constant → direct variation; if **xy** is constant → inverse; if \( \dfrac{y}{x^2} \) is constant → y ∝ x².
 - **Example:** x: 1, 2, 3; y: 3, 12, 27 → \( y/x^2 = 3 \) each time, so \( y = 3x^2 \).
 
+## Past questions, step by step
+- JAMB 2010: y varies directly as the square root of x, and y = 3 when x = 16. Find y when x = 64.
+  - **Formula:** \( y = k\sqrt{x} \)
+  - **Given:** y = 3, x = 16
+  - **Solution:** \( 3 = k\sqrt{16} = 4k \Rightarrow k = \tfrac34 \); \( y = \tfrac34\sqrt{64} = \tfrac34 \times 8 = 6 \)
+  - **Answer:** y = 6
+- JAMB 1996: The length L of a pendulum varies directly as the square of its period T. A pendulum of period 4 s is 64 cm long. Find the length when the period is 9 s.
+  - **Formula:** \( L = kT^2 \)
+  - **Solution:** \( 64 = k \times 16 \Rightarrow k = 4 \); \( L = 4 \times 9^2 = 4 \times 81 = 324 \)
+  - **Answer:** 324 cm
+- JAMB 1979: x is directly proportional to y and inversely proportional to z; x = 9 when y = 24 and z = 8. Find x when y = 5 and z = 6.
+  - **Formula:** \( x = \dfrac{ky}{z} \)
+  - **Solution:** \( 9 = \dfrac{24k}{8} = 3k \Rightarrow k = 3 \); \( x = \dfrac{3 \times 5}{6} = \dfrac{15}{6} = 2\tfrac12 \)
+  - **Answer:** \( 2\tfrac12 \)
+- JAMB 1979: 12 men complete a job in 9 days. How many men are needed to finish it in 6 days?
+  - **Method:** men and days vary inversely, so men × days stays the same.
+  - **Solution:** \( 12 \times 9 = 108 \) man-days; \( 108 \div 6 = 18 \)
+  - **Answer:** 18 men
+
 ## Common traps
 - **Inverse: multiply to find k** (k = xy), don't divide.
 - **Partial variation needs two equations** (two constants).
@@ -201,6 +247,14 @@ N['Variation'] = r"""
 - Direct, inverse, joint and partial variation.
 - Finding k and using it.
 - Effects of percentage changes.
+
+## Quick revision: memory hooks
+- 🧠 **"Directly: together up; inversely: see-saw."** Direct \( y = kx \) — both rise; inverse \( y = \tfrac{k}{x} \) — one up, one down.
+- 🧠 **"Write it, find k, use k":** the three steps of every variation question.
+- 🧠 **"Inverse? Multiply":** k = xy (men × days, speed × time).
+- 🧠 **"Partial has a partner":** \( y = a + kx \) has **two** constants → two pairs of values → two equations.
+- 🧠 **"Powers punish changes":** if y ∝ x², doubling x makes y **4 times**; if y ∝ x³, **8 times**.
+- 🧠 **Read the sentence left to right:** "directly as … and inversely as the square of …" → \( \dfrac{k \times \text{direct}}{\text{inverse}^2} \).
 """
 
 N['Inequalities'] = r"""
@@ -239,6 +293,22 @@ N['Inequalities'] = r"""
 - **Sign table:** check the sign of each factor in each interval; the product's sign follows.
 - **Why "between" for < 0:** the parabola \( y = x^2 + bx + c \) opens upwards, so it is **below the x-axis between its roots**.
 - If the \( x^2 \) term is negative, multiply through by −1 first (and reverse the sign): \( -x^2 + 5x - 6 > 0 \Rightarrow x^2 - 5x + 6 < 0 \Rightarrow 2 < x < 3 \).
+
+## Past questions, step by step
+- JAMB 1986: Find all real x for which \( \tfrac13(x + 1) - 1 > \tfrac15(x + 4) \).
+  - **Method:** clear the fractions by multiplying every term by 15 (positive, so the sign stays).
+  - **Solution:** \( 5(x + 1) - 15 > 3(x + 4) \); \( 5x - 10 > 3x + 12 \); \( 2x > 22 \); \( x > 11 \)
+  - **Answer:** x > 11
+- JAMB 1996: Solve \( 2 - x > x^2 \).
+  - **Method:** bring everything to one side and factorise.
+  - **Solution:** \( x^2 + x - 2 < 0 \); \( (x + 2)(x - 1) < 0 \); roots −2 and 1; "< 0" means **between** the roots
+  - **Answer:** \( -2 < x < 1 \)
+- JAMB 2009: Find the range of x for which \( 3x - 7 \le 0 \) and \( x + 5 > 0 \).
+  - **Solution:** \( 3x \le 7 \Rightarrow x \le \tfrac73 \); \( x > -5 \); put both together
+  - **Answer:** \( -5 < x \le \tfrac73 \)
+- JAMB 2022: Three times a number, minus 2, is less than the number minus 6. Find the possible values.
+  - **Solution:** \( 3x - 2 < x - 6 \); \( 2x < -4 \); \( x < -2 \)
+  - **Answer:** x < −2
 
 ## Common traps
 - **Multiply or divide by a negative → flip the sign.**
@@ -284,6 +354,13 @@ N['Inequalities'] = r"""
 - Linear and double inequalities.
 - Graphical regions.
 - Quadratic inequalities.
+
+## Quick revision: memory hooks
+- 🧠 **"Negative flips it":** multiply or divide by a negative number → turn the sign round.
+- 🧠 **"Less is inside, greater goes outside":** \( (x - p)(x - q) < 0 \) → p < x < q; \( > 0 \) → x < p or x > q.
+- 🧠 **"Solid means equal":** a solid line or filled dot = ≤ / ≥; a broken line or open dot = < / >.
+- 🧠 **"Test the origin":** put (0, 0) into the inequality to see which side of a line to shade.
+- 🧠 **Count whole numbers from a to b (both included): b − a + 1.**
 """
 
 N['Progression'] = r"""
@@ -326,6 +403,25 @@ N['Progression'] = r"""
 - 2, 4, 6, 8 is an AP (d = 2); 2, 4, 8, 16 is a GP (r = 2).
 - If x, 2x + 1, 5x − 4 are in **AP**: \( (2x + 1) - x = (5x - 4) - (2x + 1) \Rightarrow x + 1 = 3x - 5 \Rightarrow x = 3 \).
 - If x, x + 2, x + 6 are in **GP**: \( (x + 2)^2 = x(x + 6) \Rightarrow 4x + 4 = 6x \Rightarrow x = 2 \).
+
+## Past questions, step by step
+- JAMB 1995: The 4th term of an A.P. is 13 and the 10th term is 31. Find the 21st term.
+  - **Formula:** \( T_n = a + (n - 1)d \)
+  - **Given:** \( a + 3d = 13 \), \( a + 9d = 31 \)
+  - **Solution:** subtract: \( 6d = 18 \Rightarrow d = 3 \); \( a = 13 - 9 = 4 \); \( T_{21} = 4 + 20 \times 3 = 64 \)
+  - **Answer:** 64
+- JAMB 1981: The first term of an A.P. is 3 and the fifth term is 9. How many terms give a sum of 81?
+  - **Formula:** \( S_n = \tfrac{n}{2}[2a + (n - 1)d] \)
+  - **Solution:** \( 3 + 4d = 9 \Rightarrow d = \tfrac32 \); \( 81 = \tfrac{n}{2}\left[6 + \tfrac32(n - 1)\right] \); multiply by 4: \( 324 = n(12 + 3n - 3) = 3n^2 + 9n \); \( n^2 + 3n - 108 = 0 \); \( (n + 12)(n - 9) = 0 \Rightarrow n = 9 \)
+  - **Answer:** 9 terms
+- JAMB 2009: Find the sum to infinity of \( 1, \tfrac{9}{10}, \left(\tfrac{9}{10}\right)^2, \ldots \)
+  - **Formula:** \( S_\infty = \dfrac{a}{1 - r} \) (only when −1 < r < 1)
+  - **Solution:** \( a = 1 \), \( r = \tfrac{9}{10} \); \( S_\infty = \dfrac{1}{1 - 0.9} = \dfrac{1}{0.1} = 10 \)
+  - **Answer:** 10
+- JAMB 2023: Find the general term of 3, 8, 13, 18, …
+  - **Solution:** a = 3, d = 5; \( T_n = 3 + (n - 1)5 = 5n - 2 \)
+  - **Answer:** \( 5n - 2 \)
+  - **Check:** n = 1 gives 3 ✓, n = 2 gives 8 ✓.
 
 ## Common traps
 - \( T_n = a + (n - 1)d \): it's **n − 1** differences to get from the 1st term to the nth.
@@ -371,6 +467,14 @@ N['Progression'] = r"""
 - AP nth term and sum.
 - GP nth term, sum and sum to infinity.
 - Arithmetic and geometric means.
+
+## Quick revision: memory hooks
+- 🧠 **"A.P. Adds, G.P. Grows by multiplying":** A.P. → common **difference** d; G.P. → common **ratio** r.
+- 🧠 **"n − 1 steps to the nth term":** \( T_n = a + (n - 1)d \) and \( T_n = ar^{n-1} \) — the first term has taken no steps yet.
+- 🧠 **"Two terms given? Subtract them":** \( T_{10} - T_4 = 6d \); for a G.P., divide: \( \tfrac{T_6}{T_3} = r^3 \).
+- 🧠 **A.P. sum — "average of first and last, times how many":** \( S_n = \tfrac{n}{2}(a + l) \).
+- 🧠 **Sum to infinity needs a shrinking ratio:** \( S_\infty = \tfrac{a}{1 - r} \) only when \( |r| < 1 \).
+- 🧠 **Middle term means:** arithmetic mean of a, b = \( \tfrac{a + b}{2} \); geometric mean = \( \sqrt{ab} \).
 """
 
 N['Binary Operations'] = r"""
@@ -424,6 +528,22 @@ N['Binary Operations'] = r"""
 - **In a table:** the inverse of a is the element in a's row under which the **identity** appears.
 - Under + the inverse of a is −a; under × it is \( \tfrac1a \) (a ≠ 0).
 
+## Past questions, step by step
+- JAMB 1996: \( p \ast q = pq + p + q \). Find \( 2 \ast (3 \ast 4) \).
+  - **Method:** work out the bracket first, then use the answer.
+  - **Solution:** \( 3 \ast 4 = 12 + 3 + 4 = 19 \); \( 2 \ast 19 = 38 + 2 + 19 = 59 \)
+  - **Answer:** 59
+- JAMB 1992: \( m \ast n = mn + m + n \). Find the identity element.
+  - **Formula:** e is the identity when \( m \ast e = m \) for every m.
+  - **Solution:** \( me + m + e = m \); \( me + e = 0 \); \( e(m + 1) = 0 \Rightarrow e = 0 \)
+  - **Answer:** e = 0
+- JAMB 1997: \( m \ast n = mn - n - 1 \) and \( m \oplus n = mn + n - 2 \). Find \( 3 \oplus (4 \ast 5) \).
+  - **Solution:** \( 4 \ast 5 = 20 - 5 - 1 = 14 \); \( 3 \oplus 14 = 42 + 14 - 2 = 54 \)
+  - **Answer:** 54
+- JAMB 2006: \( x \ast y = \dfrac{x^2 - y^2}{2xy} \). Find \( -5 \ast 3 \).
+  - **Solution:** top: \( 25 - 9 = 16 \); bottom: \( 2 \times (-5) \times 3 = -30 \); \( \dfrac{16}{-30} = -\dfrac{8}{15} \)
+  - **Answer:** \( -\dfrac{8}{15} \)
+
 ## Common traps
 - \( a \ast b \) and \( b \ast a \) can differ — keep the order.
 - **Inverse needs the identity first.**
@@ -467,6 +587,13 @@ N['Binary Operations'] = r"""
 - Evaluating binary operations.
 - Closure, commutative, associative, distributive.
 - Identity and inverse elements.
+
+## Quick revision: memory hooks
+- 🧠 **"Replace the letters, don't invent rules":** copy the definition exactly, swapping in the numbers in the **same order**.
+- 🧠 **"Brackets first":** \( a \ast (b \ast c) \) → do \( b \ast c \) first.
+- 🧠 **Identity "does nothing":** \( a \ast e = a \). **Inverse "takes you back to e":** \( a \ast a^{-1} = e \). Find e **before** the inverse.
+- 🧠 **Commutative = "order doesn't matter":** check whether \( a \ast b = b \ast a \) by swapping the letters in the rule.
+- 🧠 **Closed = "you never leave the set":** one counter-example (a fraction, a negative) proves it is **not** closed.
 """
 
 N['Matrices and Determinants'] = r"""
@@ -516,6 +643,22 @@ N['Matrices and Determinants'] = r"""
 - **Cramer's rule:** \( x = \dfrac{\begin{vmatrix} p & b \\ q & d \end{vmatrix}}{|A|} \), \( y = \dfrac{\begin{vmatrix} a & p \\ c & q \end{vmatrix}}{|A|} \). Here \( x = \dfrac{52 - 50}{2} = 1 \), \( y = \dfrac{30 - 26}{2} = 2 \).
 - If |A| = 0 the equations have **no unique solution**.
 
+## Past questions, step by step
+- JAMB 2004: Find the inverse of \( \begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix} \).
+  - **Formula:** \( \begin{pmatrix} a & b \\ c & d \end{pmatrix}^{-1} = \dfrac{1}{ad - bc}\begin{pmatrix} d & -b \\ -c & a \end{pmatrix} \)
+  - **Solution:** \( \det = 2 \times 1 - 1 \times 1 = 1 \); swap 2 and 1 on the leading diagonal, change the signs of the other two
+  - **Answer:** \( \begin{pmatrix} 1 & -1 \\ -1 & 2 \end{pmatrix} \)
+- JAMB 2009: \( P = \begin{pmatrix} x + 3 & x + 2 \\ x + 1 & x - 1 \end{pmatrix} \). Find x if |P| = −10.
+  - **Solution:** \( |P| = (x + 3)(x - 1) - (x + 2)(x + 1) \); \( = (x^2 + 2x - 3) - (x^2 + 3x + 2) \); \( = -x - 5 \); \( -x - 5 = -10 \Rightarrow x = 5 \)
+  - **Answer:** x = 5
+- JAMB 2012: If \( \begin{vmatrix} 5 & 3 \\ x & 2 \end{vmatrix} = \begin{vmatrix} 3 & 5 \\ 4 & 5 \end{vmatrix} \), find x.
+  - **Solution:** left: \( 10 - 3x \); right: \( 15 - 20 = -5 \); \( 10 - 3x = -5 \Rightarrow 3x = 15 \Rightarrow x = 5 \)
+  - **Answer:** x = 5
+- JAMB 1992: \( P = \begin{pmatrix} x & 3 & 0 \\ 2 & y & 3 \\ 4 & 2 & 4 \end{pmatrix} \). Find \( |P^T| \) when x = 0 and y = 1.
+  - **Fact:** a matrix and its transpose have the **same** determinant.
+  - **Solution:** expand along the top row: \( 0(1 \times 4 - 3 \times 2) - 3(2 \times 4 - 3 \times 4) + 0 \); \( = -3(8 - 12) \); \( = 12 \)
+  - **Answer:** 12
+
 ## Common traps
 - **Multiply rows by columns**, and check the orders first: (2 × 3)(3 × 1) works; (2 × 3)(2 × 3) does not.
 - **AB is usually not BA.**
@@ -560,4 +703,13 @@ N['Matrices and Determinants'] = r"""
 - Matrix types and operations.
 - Determinants of 2 × 2 and 3 × 3 matrices.
 - The inverse of a 2 × 2 matrix and solving equations.
+
+## Quick revision: memory hooks
+- 🧠 **2 × 2 inverse — "swap the leaders, negate the others, divide by the determinant".**
+- 🧠 **Determinant "down minus up":** \( ad - bc \) (leading diagonal minus the other).
+- 🧠 **3 × 3 signs go like a chessboard:** \( + \; - \; + \) along the top row.
+- 🧠 **Multiplying matrices — "row into column":** each entry = row of the first × column of the second, added. Order matters: AB ≠ BA usually.
+- 🧠 **"Inside numbers must match":** (2 × **3**) × (**3** × 1) works and gives 2 × 1.
+- 🧠 **Determinant 0 → "singular": no inverse.**
+- 🧠 **Transpose "turns rows into columns"; its determinant is unchanged.**
 """

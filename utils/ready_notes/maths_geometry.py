@@ -67,6 +67,21 @@ N['Euclidean Geometry'] = r"""
   - triangles from given sides and angles; the **circumcircle** (centre where perpendicular bisectors of the sides meet) and the **incircle** (centre where angle bisectors meet).
 - Leave construction arcs visible — they show the method.
 
+## Past questions, step by step
+- JAMB 2017: Each interior angle of a regular polygon is double its exterior angle. Find the number of sides.
+  - **Formula:** interior + exterior = 180°; exterior = \( \dfrac{360°}{n} \)
+  - **Solution:** \( 2e + e = 180° \Rightarrow e = 60° \); \( n = \dfrac{360°}{60°} = 6 \)
+  - **Answer:** 6 sides
+- JAMB 2019: Each interior angle of a regular polygon is 140°. Find the sum of its interior angles.
+  - **Solution:** exterior \( = 180° - 140° = 40° \); \( n = \dfrac{360°}{40°} = 9 \); sum \( = (9 - 2) \times 180° = 1260° \)
+  - **Answer:** 1260°
+- JAMB 1987: Three angles of a nonagon are equal and the other six add up to 1110°. Find one of the equal angles.
+  - **Solution:** sum for 9 sides \( = (9 - 2) \times 180° = 1260° \); the three equal angles \( = 1260° - 1110° = 150° \); one \( = 150° \div 3 = 50° \)
+  - **Answer:** 50°
+- JAMB 2010: The angles of a quadrilateral are \( (x + 15)° \), \( (2x - 45)° \), \( (x - 30)° \) and \( (x + 10)° \). Find the smallest angle.
+  - **Solution:** \( 5x - 50 = 360 \); \( 5x = 410 \Rightarrow x = 82 \); smallest is \( x - 30 = 52 \)
+  - **Answer:** 52°
+
 ## Common traps
 - **Co-interior angles add to 180°; alternate and corresponding are equal.**
 - The angle at the centre is **twice**, not half, the angle at the circumference.
@@ -115,6 +130,18 @@ N['Euclidean Geometry'] = r"""
 - Angles, triangles and parallel lines.
 - Quadrilaterals and polygons.
 - Circle theorems and constructions.
+
+## Quick revision: memory hooks
+- 🧠 **"Exterior angles always make a full turn":** they add up to 360° for **every** polygon → \( n = \tfrac{360}{\text{exterior}} \).
+- 🧠 **"Take two, times 180":** sum of interior angles = (n − 2) × 180°.
+- 🧠 **Parallel lines — "F, Z and C":** **F**-angles corresponding (equal), **Z**-angles alternate (equal), **C**-angles co-interior (add to 180°).
+- 🧠 **Circle theorems:**
+  - "Centre is double": the angle at the centre = 2 × the angle at the circumference.
+  - "Semicircle sits square": the angle in a semicircle = 90°.
+  - "Same segment, same angle".
+  - "Cyclic opposites make 180".
+  - "Tangent meets radius at 90°".
+- 🧠 **Congruent tests:** SSS, SAS, ASA, RHS — "**angle-angle-angle only proves similar**, not congruent".
 """
 
 N['Mensuration'] = r"""
@@ -171,6 +198,24 @@ N['Mensuration'] = r"""
 - **Nautical miles:** 1 nautical mile is the distance along a great circle subtending **1 minute (1/60°)** at the centre; distance along a great circle = **60 × angle in degrees** nautical miles; along latitude θ: \( 60\alpha\cos\theta \) nautical miles.
 - **Time and longitude:** the earth turns 360° in 24 hours, so **15° of longitude = 1 hour** (1° = 4 minutes); places **east are ahead** in time.
 
+## Past questions, step by step
+- JAMB 2021: A sector of radius 10.5 cm has angle 48°. Find its perimeter. (π = 22/7)
+  - **Formula:** arc \( = \dfrac{\theta}{360} \times 2\pi r \); perimeter = arc + 2 radii
+  - **Solution:** \( 2\pi r = 2 \times \tfrac{22}{7} \times 10.5 = 66 \); arc \( = \tfrac{48}{360} \times 66 = 8.8 \); perimeter \( = 8.8 + 2 \times 10.5 = 29.8 \)
+  - **Answer:** 29.8 cm
+  - **Watch out:** 8.8 cm (the arc alone) is one of the options.
+- JAMB 2017: A cylindrical tank holds 3080 m³. Its base diameter is 14 m. Find its depth. (π = 22/7)
+  - **Formula:** \( V = \pi r^2 h \)
+  - **Solution:** r = 7; base area \( = \tfrac{22}{7} \times 49 = 154 \); \( h = 3080 \div 154 = 20 \)
+  - **Answer:** 20 m
+- JAMB 2021: The lengths of two similar blocks are in the ratio 2 : 3. The larger has volume 351 cm³. Find the smaller volume.
+  - **Formula:** volume ratio = (length ratio)³
+  - **Solution:** \( 2^3 : 3^3 = 8 : 27 \); \( 351 \times \tfrac{8}{27} = 13 \times 8 = 104 \)
+  - **Answer:** 104 cm³
+- JAMB 1996: An arc of length 22 cm subtends \( 3x° \) at the centre of a circle of diameter 14 cm. Find x.
+  - **Solution:** circumference \( = \tfrac{22}{7} \times 14 = 44 \); \( \tfrac{3x}{360} \times 44 = 22 \); \( 3x = 180 \Rightarrow x = 60 \)
+  - **Answer:** 60°
+
 ## Common traps
 - **Arc and sector use θ/360**; the full circle is 2πr (length) or πr² (area).
 - Cone: **curved surface uses the slant height l**, volume uses the vertical height h.
@@ -217,6 +262,15 @@ N['Mensuration'] = r"""
 - Plane areas, arcs and sectors.
 - Volumes and surface areas of solids.
 - Distances on the earth.
+
+## Quick revision: memory hooks
+- 🧠 **"Sector = slice of the whole":** arc and sector area are the fraction \( \tfrac{\theta}{360} \) of the circumference and the area.
+- 🧠 **"Prism = base × height":** cylinder \( \pi r^2 h \), cuboid lwh, triangular prism (½bh) × length.
+- 🧠 **"Pointy things take a third":** cone \( \tfrac13\pi r^2 h \), pyramid \( \tfrac13 \) base × height.
+- 🧠 **Sphere "four-thirds pi r cubed", surface "four pi r squared".**
+- 🧠 **Similar shapes: length k → area k² → volume k³.**
+- 🧠 **Curved surface of a cylinder = "open the label": \( 2\pi r h \)**; of a cone \( \pi r l \) (l = slant height).
+- 🧠 **Use π = 22/7 when r is a multiple of 7** — the 7s cancel.
 """
 
 N['Loci'] = r"""
@@ -248,6 +302,20 @@ N['Loci'] = r"""
 - **Example:** a goat tied by a 4 m rope to a post in an open field can graze within a **circle of radius 4 m**; tied to a ring sliding along a straight rail, it grazes within a band either side of the rail.
 - **Treasure problems:** "the treasure is equidistant from two trees and 10 m from the well" — intersect the perpendicular bisector with the circle.
 - **Construction of loci:** use compasses for circles and perpendicular bisectors and for angle bisectors; leave arcs visible; shade regions when inequalities are involved ("nearer to A than to B" is the side of the perpendicular bisector containing A).
+
+## Past questions, step by step
+- JAMB 1996: Find the equation of the locus of P(x, y) such that PV = PW, where V = (1, 1) and W = (3, 5).
+  - **Method:** equal distances → equal squared distances (no square roots).
+  - **Solution:** \( (x - 1)^2 + (y - 1)^2 = (x - 3)^2 + (y - 5)^2 \); expand and cancel \( x^2 \), \( y^2 \): \( -2x + 1 - 2y + 1 = -6x + 9 - 10y + 25 \); \( 4x + 8y = 32 \); \( x + 2y = 8 \)
+  - **Answer:** x + 2y = 8
+  - **Check:** the mid-point (2, 3) must lie on it: 2 + 6 = 8 ✓.
+- JAMB 1997: P is equidistant from L and M, and LM = 16 cm. Find the distance of P from LM when P is 10 cm from L.
+  - **Fact:** P lies on the perpendicular bisector of LM, so it is above the mid-point.
+  - **Solution:** half of LM = 8 cm; Pythagoras: \( d = \sqrt{10^2 - 8^2} = \sqrt{36} = 6 \)
+  - **Answer:** 6 cm
+- JAMB 1986: U and V are fixed; W moves so that angle UWV is a right angle. What is the locus of W?
+  - **Fact:** the angle in a semicircle is 90°.
+  - **Answer:** a circle with UV as diameter
 
 ## Common traps
 - **Equidistant from two points → perpendicular bisector**, not the line through them.
@@ -296,6 +364,13 @@ N['Loci'] = r"""
 - The standard loci.
 - Loci involving angles and regions.
 - Loci as equations; intersecting loci.
+
+## Quick revision: memory hooks
+- 🧠 **"One point → circle; two points → perpendicular bisector."**
+- 🧠 **"One line → two parallel lines; two lines → angle bisector."**
+- 🧠 **"Right angle on AB → circle on AB as diameter"** (angle in a semicircle).
+- 🧠 **Coordinate loci: "square both distances and cancel x² and y²"** — what remains is a straight line.
+- 🧠 **Check any answer with the mid-point:** the perpendicular bisector always passes through it.
 """
 
 N['Coordinate Geometry'] = r"""
@@ -342,6 +417,23 @@ N['Coordinate Geometry'] = r"""
 - **Angle between two lines:** \( \tan\theta = \left|\dfrac{m_1 - m_2}{1 + m_1 m_2}\right| \).
 - **Area of a triangle** with vertices \( (x_1, y_1), (x_2, y_2), (x_3, y_3) \): \( \tfrac12\left|x_1(y_2 - y_3) + x_2(y_3 - y_1) + x_3(y_1 - y_2)\right| \).
 
+## Past questions, step by step
+- JAMB 2018: Find the equation of the line through (5, 7) parallel to 7x + 5y = 12.
+  - **Fact:** parallel lines keep the same x and y coefficients; only the number changes.
+  - **Solution:** the line is \( 7x + 5y = c \); put in (5, 7): \( c = 35 + 35 = 70 \)
+  - **Answer:** 7x + 5y = 70
+- JAMB 1992: Find the perpendicular distance of (2, 3) from 2x − 4y + 3 = 0.
+  - **Formula:** \( d = \dfrac{|ax_1 + by_1 + c|}{\sqrt{a^2 + b^2}} \)
+  - **Solution:** top: \( |4 - 12 + 3| = 5 \); bottom: \( \sqrt{4 + 16} = \sqrt{20} = 2\sqrt5 \); \( d = \dfrac{5}{2\sqrt5} = \dfrac{\sqrt5}{2} \)
+  - **Answer:** \( \dfrac{\sqrt5}{2} \)
+- JAMB 2026: Find the gradient and y-intercept of 2x − 3y = 4.
+  - **Method:** make y the subject: y = mx + c.
+  - **Solution:** \( -3y = -2x + 4 \); \( y = \tfrac23 x - \tfrac43 \)
+  - **Answer:** gradient \( \tfrac23 \), intercept \( -\tfrac43 \)
+- JAMB 2021: Find p if the line through (−1, −p) and (−2, 2) is parallel to 2y + 8x − 17 = 0.
+  - **Solution:** gradient of the given line: \( y = -4x + \tfrac{17}{2} \), so m = −4; gradient through the points: \( \dfrac{2 - (-p)}{-2 - (-1)} = \dfrac{2 + p}{-1} \); \( \dfrac{2 + p}{-1} = -4 \Rightarrow 2 + p = 4 \Rightarrow p = 2 \)
+  - **Answer:** p = 2
+
 ## Common traps
 - **Perpendicular: negative reciprocal** (flip and change sign); parallel: same gradient.
 - In \( m = \dfrac{y_2 - y_1}{x_2 - x_1} \), keep the **same order** top and bottom.
@@ -387,6 +479,14 @@ N['Coordinate Geometry'] = r"""
 - Mid-point and distance.
 - Gradient, parallel and perpendicular lines.
 - Equations of straight lines.
+
+## Quick revision: memory hooks
+- 🧠 **Gradient "rise over run":** \( m = \dfrac{y_2 - y_1}{x_2 - x_1} \) — keep the **same order** top and bottom.
+- 🧠 **"Parallel: same slope; perpendicular: flip and change sign"** (\( m_1 m_2 = -1 \)).
+- 🧠 **Mid-point "average the x's, average the y's".** Distance "Pythagoras in disguise": \( \sqrt{(\Delta x)^2 + (\Delta y)^2} \).
+- 🧠 **"Make y the subject to read m and c":** y = mx + c.
+- 🧠 **Line through a point:** \( y - y_1 = m(x - x_1) \).
+- 🧠 **ax + by + c = 0 → gradient \( -\tfrac{a}{b} \)** ("minus x-number over y-number").
 """
 
 N['Trigonometry'] = r"""
@@ -443,6 +543,23 @@ N['Trigonometry'] = r"""
 - **Using the graphs:** read the angles where the curve meets a horizontal line \( y = k \) to solve \( \sin x = k \); the curves of sin x and cos x cross at 45° and 225°.
 - **Tan graph:** period 180°, undefined (asymptotes) at 90° and 270°.
 
+## Past questions, step by step
+- JAMB 1985: In triangle XYZ, XY = 13 cm, YZ = 9 cm, XZ = 11 cm and angle XYZ = θ. Find cos θ.
+  - **Formula (cosine rule):** \( \cos Y = \dfrac{x^2 + z^2 - y^2}{2xz} \) — the side **opposite** the angle is subtracted.
+  - **Given:** the sides next to Y are 13 and 9; the side opposite Y is XZ = 11
+  - **Solution:** \( \cos\theta = \dfrac{13^2 + 9^2 - 11^2}{2 \times 13 \times 9} \); \( = \dfrac{169 + 81 - 121}{234} \); \( = \dfrac{129}{234} = \dfrac{43}{78} \)
+  - **Answer:** \( \dfrac{43}{78} \)
+- JAMB 2026: A triangle has sides 13 cm, 14 cm and 15 cm. Find its area and the height onto the 14 cm side.
+  - **Formula (Heron):** \( s = \tfrac{a + b + c}{2} \), area \( = \sqrt{s(s - a)(s - b)(s - c)} \)
+  - **Solution:** \( s = 21 \); area \( = \sqrt{21 \times 8 \times 7 \times 6} = \sqrt{7056} = 84 \); height \( = \dfrac{2 \times 84}{14} = 12 \)
+  - **Answer:** 84 cm² and 12 cm
+- JAMB 2020: A surveyor walks 500 m up a hill sloping at 30°. Find the height he rises.
+  - **Solution:** the slope is the hypotenuse; height is opposite 30°; \( h = 500 \sin 30° = 500 \times \tfrac12 = 250 \)
+  - **Answer:** 250 m
+- JAMB 1992: X is due east of Y; Z is \( 6\sqrt3 \) km due south of Y, and XZ = 12 km. Find the bearing of Z from X.
+  - **Solution:** right angle at Y; \( \sin \angle YXZ = \dfrac{6\sqrt3}{12} = \dfrac{\sqrt3}{2} \Rightarrow \angle YXZ = 60° \); from X, west is 270°, and Z is 60° south of west; bearing \( = 270° - 60° = 210° \)
+  - **Answer:** 210°
+
 ## Common traps
 - **Label the sides from the angle you are using.**
 - ASTC: sine is positive in the 2nd quadrant, so \( \sin 150^\circ \) is positive, but \( \cos 150^\circ \) is negative.
@@ -492,4 +609,13 @@ N['Trigonometry'] = r"""
 - Angles of any size.
 - Elevation, depression and bearings.
 - Sine and cosine rules; graphs.
+
+## Quick revision: memory hooks
+- 🧠 **SOH CAH TOA:** Sine = Opposite/Hypotenuse, Cosine = Adjacent/Hypotenuse, Tangent = Opposite/Adjacent.
+- 🧠 **"All Students Take Chemistry"** (ASTC) for the quadrants from 0° anticlockwise: **A**ll positive, then **S**ine, then **T**an, then **C**os.
+- 🧠 **Triples to know:** 3-4-5, 5-12-13, 8-15-17, 7-24-25. ⚡ sin θ = 3/5 → tan θ = 3/4 at once.
+- 🧠 **Special angles:** sin 30° = ½, sin 60° = \( \tfrac{\sqrt3}{2} \), sin 45° = \( \tfrac{1}{\sqrt2} \); cos is the same list **backwards**.
+- 🧠 **Sine rule for "pairs", cosine rule for "three sides or two sides and the angle between".**
+- 🧠 **Bearings: "North, clockwise, three figures"** (045°, not 45°).
+- 🧠 **Elevation looks up, depression looks down, and they are equal** (alternate angles).
 """

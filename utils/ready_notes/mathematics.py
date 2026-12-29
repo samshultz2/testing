@@ -7,7 +7,7 @@ with its own notes (further_mathematics.py).
 from utils.ready_notes import maths_number, maths_algebra, maths_geometry, maths_calcstat
 from utils.ready_notes.compose import compose
 
-VERSION = '3'
+VERSION = '4'
 
 _PARTS = {}
 for _m in (maths_number, maths_algebra, maths_geometry, maths_calcstat):

@@ -34,6 +34,11 @@ S['Number bases / Modular Arithmetic'] = r"""
 - **Last digit of a power** = the power mod 10: last digits of \( 7^n \) cycle 7, 9, 3, 1 → \( 7^{23} \) (23 = 4×5 + 3) ends in **3**.
 - **Days of the week:** today Monday, in 100 days: 100 mod 7 = 2 → **Wednesday**.
 - **Solving** \( 3x \equiv 2 \pmod 5 \): try x = 0 to 4: 3×4 = 12 ≡ 2 → **x = 4**.
+
+## ⚡ Real past questions in seconds
+- ⚡ JAMB 2009: \( 55_x + 52_x = 77_{10} \) → \( (5x + 5) + (5x + 2) = 77 \) → 10x = 70 → **x = 7**.
+- ⚡ JAMB 1996: \( 13_m + 24_m = 41_m \) → \( (m + 3) + (2m + 4) = 4m + 1 \) → **m = 6**.
+- ⚡ JAMB 1980: 39 to base 2 → 32 + 4 + 2 + 1 → **100111₂** (place values beat long division).
 """
 
 S['Fractions, Decimals, Approximations and Percentages'] = r"""
@@ -74,6 +79,12 @@ S['Fractions, Decimals, Approximations and Percentages'] = r"""
 - **Compare fractions:** cross-multiply: \( \tfrac58 \) vs \( \tfrac35 \): 25 vs 24 → \( \tfrac58 \) is bigger.
 - **Know the decimals:** ⅛ = 0.125, ⅜ = 0.375, ⅝ = 0.625, ⅞ = 0.875, ⅓ = 0.333…, ⅙ = 0.1666…
 - **Recurring decimal to fraction:** \( 0.\dot{4} = \tfrac49 \); \( 0.\dot{2}\dot{7} = \tfrac{27}{99} = \tfrac{3}{11} \).
+
+## ⚡ Real past questions in seconds
+- ⚡ JAMB 1986: smallest multiplier to make 252 a perfect square → \( 252 = 2^2 \times 3^2 \times 7 \) → the 7 has no partner → **7**.
+- ⚡ JAMB 1986: pencils shared 2 : 3 : 5, Bisi (2 parts) got 5 → 1 part = 2.5 → 10 parts = **25**.
+- ⚡ JAMB 1979: \( 3.2^2 - 1.8^2 = (3.2 + 1.8)(3.2 - 1.8) = 5 \times 1.4 \) = **7.0** (difference of two squares).
+- ⚡ JAMB 1990: N100 for 5 years earns N7.50 → \( R = \tfrac{100 \times 7.5}{100 \times 5} \) = **1.5%**.
 """
 
 S['Indices, Logarithms and Surds'] = r"""
@@ -106,6 +117,10 @@ S['Indices, Logarithms and Surds'] = r"""
 - **Rationalise:** multiply top and bottom by the **conjugate** (change the sign): \( \dfrac{2}{\sqrt5 - \sqrt3} = \dfrac{2(\sqrt5 + \sqrt3)}{5 - 3} = \sqrt5 + \sqrt3 \).
 - **Difference of squares:** \( (\sqrt7 + 2)(\sqrt7 - 2) = 7 - 4 = 3 \).
 - **Expand:** \( (\sqrt3 + 1)^2 = 3 + 2\sqrt3 + 1 = 4 + 2\sqrt3 \).
+
+## ⚡ Real past questions in seconds
+- ⚡ JAMB 1989: \( 9^y - 4 \cdot 3^y + 3 = 0 \) → test the options: y = 0 gives 1 − 4 + 3 = 0 ✓, y = 1 gives 9 − 12 + 3 = 0 ✓ → **0 and 1**.
+- ⚡ JAMB 1982: \( 2\log_2 x - x\log_2(1 + y) = 3 \) → \( \log_2 \dfrac{x^2}{(1 + y)^x} = 3 \) → \( x^2 = 8(1 + y)^x \).
 """
 
 S['Sets'] = r"""
@@ -128,6 +143,11 @@ S['Sets'] = r"""
 - **De Morgan:** \( (A \cup B)' = A' \cap B' \); \( (A \cap B)' = A' \cup B' \).
 - \( A \cap A' = \varnothing \), \( A \cup A' = U \).
 - **Shaded region questions:** test one point in each region of the Venn against each option.
+
+## ⚡ Real past questions in seconds
+- ⚡ JAMB 2023: 500 people, 350 English, 400 French → both = 350 + 400 − 500 = **250**.
+- ⚡ JAMB 2012: prime factors of 30 = {2, 3, 5}; factors of 18 below 10 = {1, 2, 3, 6, 9} → P ∩ Q = **{2, 3}**.
+- ⚡ JAMB 2007: perfect squares below 40 = {1, 4, 9, 16, 25, 36}; odd numbers 1–15 → common: **{1, 9}** (25 is above 15).
 """
 
 S['Polynomials'] = r"""
@@ -170,6 +190,11 @@ S['Polynomials'] = r"""
 ## ⚡ Graphs
 - **y-intercept** = the constant term; **roots** = where the curve cuts the x-axis.
 - **Line of symmetry** \( x = -\tfrac{b}{2a} \); minimum (a > 0) or maximum (a < 0) value = f of that x.
+
+## ⚡ Real past questions in seconds
+- ⚡ JAMB 1996: \( x^3 - 5x^2 - x + 5 = 0 \) → group: \( x^2(x - 5) - (x - 5) = (x - 5)(x - 1)(x + 1) \) → **1, −1, 5**.
+- ⚡ JAMB 2017: \( (4x^3 - 3x + 1) \div (2x - 1) \) → test the options by multiplying back: \( (2x - 1)(2x^2 + x - 1) = 4x^3 - 3x + 1 \) ✓ → **\( 2x^2 + x - 1 \)**.
+- ⚡ JAMB 1988: the roots of \( px^2 + qx + b = 0 \) → in the formula a = p, b = q, c = b → \( \dfrac{-q \pm \sqrt{q^2 - 4pb}}{2p} \).
 """
 
 S['Variation'] = r"""
@@ -195,6 +220,10 @@ S['Variation'] = r"""
 ## ⚡ Percentage change
 - Turn % into a factor and raise it to the power: y ∝ x³, x up 10% → 1.1³ = 1.331 → **33.1% up**.
 - y ∝ 1/x, x up 25% → y × \( \tfrac{1}{1.25} = 0.8 \) → **20% down**.
+
+## ⚡ Real past questions in seconds
+- ⚡ JAMB 2014: P ∝ Q/R; P = 27 at Q = 36, R = 16 → k = 27 × 16 ÷ 36 = **12** → \( P = \tfrac{12Q}{R} \).
+- ⚡ JAMB 1996: L ∝ T²; T from 4 to 9 → L × \( \left(\tfrac94\right)^2 \) = 64 × \( \tfrac{81}{16} \) = **324 cm** (ratio method, no k).
 """
 
 S['Inequalities'] = r"""
@@ -218,6 +247,11 @@ S['Inequalities'] = r"""
 - Broken line: < or >; solid line: ≤ or ≥.
 - **Find the inequality of a shaded region:** get the boundary line, then test a point inside.
 - **Max or min of ax + by:** test only the corners of the region.
+
+## ⚡ Real past questions in seconds
+- ⚡ JAMB 1995: \( (x - 3)(x - 4) \le 0 \) → "≤ 0 → between, ends included" → **3 ≤ x ≤ 4**.
+- ⚡ JAMB 1994: \( \tfrac1x > 2 \) → x must be positive (else 1/x is negative), then 1 > 2x → **0 < x < ½**.
+- ⚡ JAMB 2008: \( 4x - 7 \le 3x \) → x ≤ 7; \( 3x - 4 \le 4x \) → x ≥ −4 → **−4 ≤ x ≤ 7**.
 """
 
 S['Progression'] = r"""
@@ -275,6 +309,11 @@ S['Progression'] = r"""
 
 ## ⚡ AP or GP? (one glance)
 - Same **difference** → AP; same **ratio** → GP. Interest, growth, depreciation, "halves each time" → GP.
+
+## ⚡ Real past questions in seconds
+- ⚡ JAMB 2012: \( T_n = n^2 - 6n - 4 \) → \( T_3 = -13 \), \( T_4 = -12 \) → sum **−25**.
+- ⚡ JAMB 1996: \( 1 + \tfrac13 + \tfrac19 + \ldots \) → \( \dfrac{1}{1 - \frac13} \) = **\( \tfrac32 \)**.
+- ⚡ JAMB 2014: G.P. \( (\sqrt{10} + \sqrt5) + (\sqrt{10} + 2\sqrt5) + \ldots \) → r = \( \dfrac{\sqrt{10} + 2\sqrt5}{\sqrt{10} + \sqrt5} = \dfrac{\sqrt5(\sqrt2 + 2)}{\sqrt5(\sqrt2 + 1)} \) = **\( \sqrt2 \)** (as \( \sqrt2(\sqrt2 + 1) = 2 + \sqrt2 \)).
 """
 
 S['Binary Operations'] = r"""
@@ -304,6 +343,11 @@ S['Binary Operations'] = r"""
 - **Identity:** the row that copies the header row.
 - **Inverse of x:** go along x's row to the identity; read the column header.
 - **Commutative:** table symmetric about the leading diagonal.
+
+## ⚡ Real past questions in seconds
+- ⚡ JAMB 2025: \( a \ast b = ab + a + b \) → \( 1 \ast 3 = 3 + 1 + 3 \) = **7**.
+- ⚡ JAMB 2022: \( a \ast b = a - b + (ab)^2 \) → \( 3 \ast 5 = -2 + 225 \) = **223**.
+- ⚡ JAMB 2008: \( x \ast y = 2x - 3y + 2 \) → \( 1 \ast 2 = -2 \) (not a positive integer → **not closed**); \( 1 \ast 2 \ne 2 \ast 1 \) → **not commutative**.
 """
 
 S['Matrices and Determinants'] = r"""
@@ -332,6 +376,11 @@ S['Matrices and Determinants'] = r"""
 ## ⚡ Simultaneous equations by Cramer
 - \( x = \dfrac{D_x}{D} \), \( y = \dfrac{D_y}{D} \) — replace the x or y column with the answers.
 - **Or just test the options** in both equations.
+
+## ⚡ Real past questions in seconds
+- ⚡ JAMB 2011: inverse of \( \begin{pmatrix} 2 & 3 \\ 1 & 4 \end{pmatrix} \) → det 8 − 3 = 5 → \( \tfrac15\begin{pmatrix} 4 & -3 \\ -1 & 2 \end{pmatrix} \).
+- ⚡ JAMB 2013: \( 2P + Q \) with \( P = \begin{pmatrix} 5 & 3 \\ 2 & 1 \end{pmatrix} \), \( Q = \begin{pmatrix} 4 & 2 \\ 3 & 5 \end{pmatrix} \) → \( \begin{pmatrix} 14 & 8 \\ 7 & 7 \end{pmatrix} \).
+- ⚡ JAMB 2006: \( \begin{pmatrix} 2p & 8 \\ 3 & -5q \end{pmatrix}\begin{pmatrix} 1 \\ 2 \end{pmatrix} = \begin{pmatrix} 24 \\ -17 \end{pmatrix} \) → 2p + 16 = 24 → **p = 4**; 3 − 10q = −17 → **q = 2**.
 """
 
 S['Euclidean Geometry'] = r"""
@@ -362,6 +411,11 @@ S['Euclidean Geometry'] = r"""
 ## ⚡ Similar figures
 - Lengths × k → areas × \( k^2 \) → volumes × \( k^3 \).
 - ⚡ Similar triangles with sides 3 : 5 → areas 9 : 25. Area 18 on the small one → **50** on the big one.
+
+## ⚡ Real past questions in seconds
+- ⚡ JAMB 2008: exterior angle of a 12-sided regular polygon → 360 ÷ 12 = **30°**.
+- ⚡ JAMB 1983: regular hexagon → exterior 60° → interior **120°**.
+- ⚡ JAMB 1982: rhombus side 2 cm with a 60° angle → the diagonal facing 60° cuts off an equilateral triangle → **2 cm**.
 """
 
 S['Mensuration'] = r"""
@@ -399,6 +453,11 @@ S['Mensuration'] = r"""
 - **Same side subtract, opposite sides add.**
 - **Nautical miles along a great circle** = 60 × angle. Along latitude θ: 60 × angle × cos θ.
 - **Time:** 15° = 1 hour, 1° = 4 minutes; east is ahead.
+
+## ⚡ Real past questions in seconds
+- ⚡ JAMB 2007: arc of a 14 cm diameter circle at 90° → a quarter of 14π = **\( \tfrac{7\pi}{2} \) cm**.
+- ⚡ JAMB 1985: sphere r = 4 has mass 64 kg → mass ∝ r³ → shell 3³ − 2³ = 19 against 4³ = 64 → **19 kg**.
+- ⚡ JAMB 1983: right triangle sides 3x + 1, 3x − 1, x → \( (3x + 1)^2 - (3x - 1)^2 = x^2 \) → 12x = x² → **x = 12**.
 """
 
 S['Loci'] = r"""
@@ -414,6 +473,11 @@ S['Loci'] = r"""
 - **Fixed distance r from (a, b):** \( (x - a)^2 + (y - b)^2 = r^2 \). Read centre and radius off at once: \( x^2 + y^2 - 4x + 6y = 12 \) → centre (2, −3), \( r^2 = 4 + 9 + 12 = 25 \), r = **5**.
 - **Equidistant from P and Q:** the line through the mid-point of PQ with gradient \( -\tfrac{1}{m_{PQ}} \). Test the mid-point in each option.
 - **Equidistant from both axes:** y = x and y = −x.
+
+## ⚡ Real past questions in seconds
+- ⚡ JAMB 2008: equidistant from (6, 2) and (4, 2) → the mid-point **(5, 2)** is on the bisector.
+- ⚡ JAMB 2010: equidistant from (1, 3) and (3, 5) → mid-point (2, 4), PQ gradient 1 → bisector gradient −1 → **y = −x + 6**.
+- ⚡ JAMB 2019: equidistant from (0, 2) and (2, 1) → mid-point (1, 1.5) must satisfy the answer → 4 − 3 = 1 → **4x − 2y = 1**.
 """
 
 S['Coordinate Geometry'] = r"""
@@ -442,6 +506,12 @@ S['Coordinate Geometry'] = r"""
 - **Collinear points:** equal gradients (or triangle area 0).
 - **Intersection of two lines:** test the options in both equations.
 - **Distance from (x₁, y₁) to ax + by + c = 0:** \( \dfrac{|ax_1 + by_1 + c|}{\sqrt{a^2 + b^2}} \).
+
+## ⚡ Real past questions in seconds
+- ⚡ JAMB 2017: gradient through (3, 2) and (1, 4) → \( \tfrac{4 - 2}{1 - 3} \) = **−1**.
+- ⚡ JAMB 2010: parallel to y = −4x + 2 through (2, 3) → y = −4x + 11 → **y + 4x − 11 = 0**.
+- ⚡ JAMB 2003: mid-points of P(−1, 6), Q(−3, −4) → **(−2, 1)**; Q, R(1, −4) → **(−1, −4)**.
+- ⚡ JAMB 1996: 30° to the x-axis, y-intercept 5 → m = tan 30° = \( \tfrac{1}{\sqrt3} \) → \( \sqrt3 y = x + 5\sqrt3 \).
 """
 
 S['Trigonometry'] = r"""
@@ -476,6 +546,11 @@ S['Trigonometry'] = r"""
 
 ## ⚡ Graphs
 - \( y = a\sin bx \): amplitude |a|, period \( \tfrac{360}{b} \). ⚡ \( 3\sin 2x \): amplitude 3, period **180°**.
+
+## ⚡ Real past questions in seconds
+- ⚡ JAMB 2008: sin θ = 3/5 → 3-4-5 → **tan θ = 3/4**.
+- ⚡ JAMB 2025: cos θ = x/y → opposite = \( \sqrt{y^2 - x^2} \) → **tan θ = \( \tfrac{\sqrt{y^2 - x^2}}{x} \)**.
+- ⚡ JAMB 1991: tops at 64° and 62° from 60 m → flagstaff = **60 (tan 64° − tan 62°)**.
 """
 
 S['Differentiation'] = r"""
@@ -507,6 +582,11 @@ S['Differentiation'] = r"""
 
 ## ⚡ Check an option
 - Differentiate each option is slow; instead **put x = 1** into the question's derivative and each option — only matching values survive.
+
+## ⚡ Real past questions in seconds
+- ⚡ JAMB 2009: y = 3 cos 4x → **−12 sin 4x** (3 × 4, and cos → −sin).
+- ⚡ JAMB 2011: \( \tfrac{\sin\theta}{\cos\theta} = \tan\theta \) → derivative **sec²θ**.
+- ⚡ JAMB 1997: \( \dfrac{6x^3 - 5x^2 + 1}{3x^2} = 2x - \tfrac53 + \tfrac13 x^{-2} \) → **\( 2 - \dfrac{2}{3x^3} \)** (divide first, then differentiate).
 """
 
 S['Application of differentiation'] = r"""
@@ -530,6 +610,10 @@ S['Application of differentiation'] = r"""
 ## ⚡ Rates of change
 - **Chain:** \( \tfrac{dA}{dt} = \tfrac{dA}{dr} \cdot \tfrac{dr}{dt} \). Circle: \( 2\pi r \tfrac{dr}{dt} \); sphere volume: \( 4\pi r^2 \tfrac{dr}{dt} \); cube volume: \( 3x^2 \tfrac{dx}{dt} \).
 - **Small change:** \( \delta y \approx \tfrac{dy}{dx}\,\delta x \); **percentage change** in \( y = x^n \) ≈ n × % change in x (x up 1% → x³ up about 3%).
+
+## ⚡ Real past questions in seconds
+- ⚡ JAMB 1991: y = x² − 2x − 3 is least at x = \( -\tfrac{-2}{2} \) = **1**.
+- ⚡ JAMB 1996: y = 1 − 2x − 3x² → turns at \( x = -\tfrac13 \) → y = 1 + \( \tfrac23 - \tfrac13 \) = **\( \tfrac43 \)** (maximum, since −3x²).
 """
 
 S['Integration'] = r"""
@@ -557,6 +641,11 @@ S['Integration'] = r"""
 ## ⚡ Trig and others
 - \( \int \cos kx = \tfrac1k \sin kx \); \( \int \sin kx = -\tfrac1k \cos kx \); \( \int e^{kx} = \tfrac1k e^{kx} \); \( \int \tfrac1x = \ln|x| \).
 - **Motion backwards:** v = ∫a dt, s = ∫v dt; distance = area under the v–t graph.
+
+## ⚡ Real past questions in seconds
+- ⚡ JAMB 2012: \( \int_0^{\pi/4}\sec^2\theta\,d\theta = \tan\tfrac{\pi}{4} - \tan 0 \) = **1**.
+- ⚡ JAMB 2007: \( \int_0^{\pi/2}(-2\cos x)\,dx = -2[\sin x]_0^{\pi/2} \) = **−2**.
+- ⚡ JAMB 1996: \( \int_2^3 (x^2 - 2x)\,dx = \left[\tfrac{x^3}{3} - x^2\right]_2^3 = 0 - \left(-\tfrac43\right) \) = **\( \tfrac43 \)**.
 """
 
 S['Representation of data'] = r"""
@@ -574,6 +663,11 @@ S['Representation of data'] = r"""
 - **Frequency density** = frequency ÷ class width (unequal widths).
 - **Class boundaries:** subtract and add half the gap (10–19 → 9.5–19.5); **class mark** = average of the limits.
 - **Frequency from a histogram** = height × width.
+
+## ⚡ Real past questions in seconds
+- ⚡ JAMB 1996: acres 2, 5, 3, 11, 9 (total 30 → 12° each) → cassava 3 × 12 = **36°**.
+- ⚡ JAMB 1992: commodities total 630 → H = \( \tfrac{108}{630} \times 360 \) ≈ **62°**.
+- ⚡ JAMB 2010: frequencies 2, 2, 8, 4, 4 → **20** students took the test (add the frequencies, not the marks).
 """
 
 S['Measures of Location'] = r"""
@@ -603,6 +697,10 @@ S['Measures of Location'] = r"""
 
 ## ⚡ Ogive
 - Median at N/2, Q₁ at N/4, Q₃ at 3N/4; **semi-interquartile range** = (Q₃ − Q₁) ÷ 2.
+
+## ⚡ Real past questions in seconds
+- ⚡ JAMB 1984: 30 boys (mean 6) and x girls (mean 8) total 468 → 180 + 8x = 468 → **x = 36**.
+- ⚡ JAMB 1988: 11, 12, …, 19, 21 → mean 15.6, median 15.5 → ratio ≈ **1.0**.
 """
 
 S['Measures of Dispersion'] = r"""
@@ -626,6 +724,11 @@ S['Measures of Dispersion'] = r"""
 
 ## ⚡ Mean deviation
 - \( \tfrac{\sum |x - \bar x|}{n} \). For symmetric sets, pair values around the mean: 2, 4, 6, 8, 10 → (4 + 2 + 0 + 2 + 4) ÷ 5 = **2.4**.
+
+## ⚡ Real past questions in seconds
+- ⚡ JAMB 1995: variance of 1, 2, 3, 4, 5 → \( \tfrac{n^2 - 1}{12} = \tfrac{24}{12} \) = **2**.
+- ⚡ JAMB 1996: variance of 2x − 1, 2x, 2x + 1 → deviations −1, 0, 1 → **\( \tfrac23 \)**.
+- ⚡ JAMB 1994: mean deviation of 4, 5, 9 → mean 6 → (2 + 1 + 3) ÷ 3 = **2**.
 """
 
 S['Permutation and Combination'] = r"""
@@ -655,6 +758,11 @@ S['Permutation and Combination'] = r"""
 - **Mixed:** multiply. 2 boys from 6 and 3 girls from 5: 15 × 10 = **150**.
 - **At least one:** total − none.
 - **Particular person must be included:** \( ^{n-1}C_{r-1} \); **excluded:** \( ^{n-1}C_r \).
+
+## ⚡ Real past questions in seconds
+- ⚡ JAMB 1996: 3-digit numbers from 3, 2, 5, 6, 4 with no repeats → 5 × 4 × 3 = **60**.
+- ⚡ JAMB 1996: choose 2 of 5 debaters → \( ^5C_2 \) = **10**.
+- ⚡ JAMB 2012: \( ^{n+1}C_{n-2} \) at n = 15 → \( ^{16}C_{13} = {^{16}C_3} = \tfrac{16 \times 15 \times 14}{6} \) = **560**.
 """
 
 S['Probability'] = r"""
@@ -685,4 +793,9 @@ S['Probability'] = r"""
 
 ## ⚡ Missing probability
 - All probabilities add to 1. Expected number = probability × trials.
+
+## ⚡ Real past questions in seconds
+- ⚡ JAMB 1997: 10 to 20 inclusive (11 numbers), evens 10, 12, …, 20 (6) → **\( \tfrac{6}{11} \)**.
+- ⚡ JAMB 1983: MATRICULATION has 13 letters; vowels A, A, I, I, U, O → **\( \tfrac{6}{13} \)**.
+- ⚡ JAMB 1996: 1 to 20, multiples of 4 → 5 of them → not a multiple of 4: **\( \tfrac{15}{20} = \tfrac34 \)**.
 """
