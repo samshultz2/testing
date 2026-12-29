@@ -13,7 +13,7 @@ from __future__ import annotations
 
 import re
 
-VERSION = '15'
+VERSION = '16'
 SETTING = 'english_notes_installed'
 
 # note title -> the English sections whose questions it covers
@@ -170,6 +170,17 @@ for _t, _fp in (
         ('Sentence Interpretation', '55039a1bcfff5f33e104bba3550e457682a0cf37'),
         ('Synonyms', '8586b1534f411e55120a79e1ca691263e8584901'),
         ('Antonyms', '05239848fcdaa5ebc42270c3244af64e9f597cce'),):
+    OLD_BODIES[_t] = OLD_BODIES.get(_t, ()) + (_fp,)
+# version 15: before every vowel, consonant and rhyme past question, and the grammar sets
+for _t, _fp in (
+        ('Vowels', 'bae4252d731b6500eb3c8edcdd4a887f56b0e9c7'),
+        ('Consonants', '92fea53cc3132de8a708cc882d2eb23eb4f07783'),
+        ('Rhymes', '84d4d367dda28f2056c695251982529f80379659'),
+        ('Basic Grammar', 'eb12fd25c633f4ae333a40e0c97de69eb951bf0b'),
+        ('Concord', '9f87aff4460c511b36fb1e9a9c297b4c344960f6'),
+        ('Sentence Interpretation', '99ac60cb863882ea30a05c91ad5809c87f1ba382'),
+        ('Synonyms', '59ea9be25778eadf451a8b713811019d4c882f86'),
+        ('Antonyms', 'e4fedb088873a746be2165784b33f71366bbecb6'),):
     OLD_BODIES[_t] = OLD_BODIES.get(_t, ()) + (_fp,)
 
 

@@ -498,10 +498,14 @@ def _md(items):
         for text, ok, why in opts:
             out.append('    - %s' % text)
         out.append('  - **Solution**')
-        out.append('  - **Step 1:** %s' % step)
-        out.append('  - **Step 2, check each option:**')
-        for text, ok, why in opts:
-            out.append('    - %s **%s** %s.' % ('✓' if ok else '✗', text, '→ ' + why.rstrip('.')))
+        if isinstance(step, (list, tuple)):         # several worked steps (bank explanation)
+            for n, st in enumerate(step, 1):
+                out.append('  - **Step %d:** %s' % (n, st))
+        else:
+            out.append('  - **Step 1:** %s' % step)
+            out.append('  - **Step 2, check each option:**')
+            for text, ok, why in opts:
+                out.append('    - %s **%s** %s.' % ('✓' if ok else '✗', text, '→ ' + why.rstrip('.')))
         ans = next(t for t, ok, _ in opts if ok)
         out.append('  - **Answer:** **%s**%s' % (ans, '' if ans[-1:] in '?.!' else '.'))
     return '\n'.join(out) + '\n'
@@ -935,4 +939,89 @@ def _cap_items(rows):
 
 _Q['Word Stress'] = sorted(_Q['Word Stress'] + _ws_items(_WS_MORE) + _ws_items(_WS_MORE2) + _cap_items(_WS_CAPS),
                            key=lambda x: -int(x[0].split()[1]))
+# ---- Vowels, Consonants, Rhymes: every past question in the bank ----------------
+_AS_IN = {'iː': 'see', 'ɪ': 'sit', 'i': 'happy', 'e': 'bed', 'æ': 'cat', 'ʌ': 'cup', 'ɑː': 'car', 'ɒ': 'hot',
+          'ɔː': 'law', 'ʊ': 'book', 'uː': 'food', 'ɜː': 'bird', 'ə': 'about', 'eɪ': 'day', 'aɪ': 'my',
+          'ɔɪ': 'boy', 'aʊ': 'now', 'əʊ': 'go', 'ɪə': 'ear', 'eə': 'air', 'ʊə': 'tour', 'aʊə': 'flower',
+          'aɪə': 'fire', 'p': 'pen', 'b': 'bat', 't': 'top', 'd': 'dog', 'k': 'kit', 'g': 'go', 'f': 'fan',
+          'v': 'van', 'θ': 'thin', 'ð': 'this', 's': 'sun', 'z': 'zoo', 'ʃ': 'shoe', 'ʒ': 'measure',
+          'tʃ': 'chin', 'dʒ': 'jam', 'h': 'hat', 'm': 'man', 'n': 'no', 'ŋ': 'sing', 'l': 'leg', 'r': 'red',
+          'w': 'wet', 'j': 'yes', 'x': 'Scottish loch'}
+
+
+def _snd(c):
+    if c == 'ph':
+        return '/p/ + /h/'
+    if c == 's-k':
+        return '/s/ and /k/ in separate syllables'
+    return '/%s/%s' % (c, ' (as in %s)' % _AS_IN[c] if c in _AS_IN else '')
+
+
+def _sound_items(rows, title):
+    kind = {'Vowels': 'vowel', 'Consonants': 'consonant'}.get(title)
+    out = []
+    for exam, sec, given, t, opts, cs, note in rows:
+        if sec != title:
+            continue
+        odd = t.startswith('=')
+        t = t.lstrip('=')
+        tip = (' Watch out: %s.' % note.rstrip('.')) if note else ''
+        if sec == 'Rhymes':
+            if odd:
+                q = 'Choose the word that does not rhyme with the others.'
+                step = 'A rhyme is the same sound from the last strong vowel to the end. Three end in /%s/; find the one that does not.' % t
+            else:
+                q = 'Choose the word that rhymes with **%s**.' % given
+                step = ('A rhyme is the same sound from the last strong vowel to the end, whatever the spelling. '
+                        '**%s** ends in /%s/: listen for that ending.' % (given, t))
+        elif odd:
+            q = 'Choose the word with a different %s sound from the others.' % kind
+            step = 'Say all four aloud. Three share %s; find the one that does not. Ignore the spelling.' % _snd(t)
+        elif given:
+            q = 'Choose the word with the same %s sound as the underlined letter(s) in **%s**.' % (kind, given)
+            step = ('Say **%s** aloud: the underlined letters say %s. Now say each option and listen for that sound, '
+                    'not the spelling.' % (given, _snd(t)))
+        else:
+            q = 'Choose the word that contains the %s sound **/%s/**.' % (kind, t)
+            step = '/%s/ is the sound in "%s". Say each option aloud and listen for it, not the spelling.' % (t, _AS_IN.get(t, t))
+        items = []
+        for o, c in zip(opts, cs):
+            star = c.endswith('*')
+            c = c.rstrip('*')
+            if sec == 'Rhymes':
+                if c == '-':
+                    ok, why = False, 'not a word: never the answer'
+                elif odd:
+                    ok = c != t
+                    why = 'ends in /%s/%s' % (c, ': the odd one out' if ok else ', like the others')
+                elif star:
+                    ok, why = False, 'ends in /%s/ too, but see the tip in Step 1' % c
+                else:
+                    ok = c == t
+                    why = ('ends in /%s/: it rhymes' % c) if ok else ('ends in /%s/, not /%s/: no rhyme' % (c, t))
+            else:
+                if odd:
+                    ok = c != t
+                    why = ('has %s: the odd one out' % _snd(c)) if ok else ('has %s, like the others' % _snd(c))
+                else:
+                    ok = c == t
+                    if c == '0':
+                        why = 'the letter there is silent: no sound to match'
+                    elif ok:
+                        why = 'has %s: the same sound' % _snd(c)
+                    else:
+                        why = 'has %s, not %s' % (_snd(c), _snd(t).split(' (as in')[0])
+            items.append((o, ok, why))
+        out.append((exam, q, step + tip, items))
+    return out
+
+
+from utils.english_sounds_pq import ROWS as _SOUND_ROWS  # noqa: E402
+for _t in ('Vowels', 'Consonants', 'Rhymes'):
+    _Q[_t] = sorted(_Q[_t] + _sound_items(_SOUND_ROWS, _t), key=lambda x: -int(x[0].split()[1]))
+from utils.english_bank_pq import ROWS as _BANK_ROWS  # noqa: E402
+for _exam, _t, _q, _opts, _ok, _steps in _BANK_ROWS:
+    _Q[_t].append((_exam, _q, list(_steps), [(o, n == _ok, '') for n, o in enumerate(_opts)]))
+for _t in ('Concord', 'Basic Grammar', 'Synonyms', 'Antonyms', 'Sentence Interpretation'):
+    _Q[_t] = sorted(_Q[_t], key=lambda x: -int(x[0].split()[1]))
 PQ = _pq_all()

@@ -148,6 +148,7 @@ def _subs(t):
 def _inline(text):
     t = _subs(str(escape(text)))
     t = _BOLD.sub(r"<b>\1</b>", t)
+    t = t.replace('[u]', '<u>').replace('[/u]', '</u>')
     return _ITAL.sub(r"<i>\1</i>", t)
 
 

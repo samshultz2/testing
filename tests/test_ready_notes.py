@@ -1205,6 +1205,12 @@ def test_english_notes_have_strong_weak_syllables_past_questions_and_shortcuts()
         assert not re.search(r'\(([A-D])\)|option [A-D]\b', pq.split('## Try these')[0]), t
     assert ws.count('\n- JAMB ') + ws.count('\n- WAEC ') >= 80 and 'Boxes, Job, Ending, Prefix' in ws
     assert ws.index('## The quick method') < ws.index('## Strong and weak syllables') < ws.index('## Rule 1')
+    count = lambda t: en.NOTES[t].count('\n- JAMB ') + en.NOTES[t].count('\n- WAEC ')
+    assert count('Vowels') >= 200 and count('Consonants') >= 200 and count('Rhymes') >= 80
+    assert all(count(t) >= 25 for t in ('Basic Grammar', 'Concord', 'Synonyms', 'Antonyms', 'Sentence Interpretation'))
+    assert 'Watch out: in upholstery the p and h are separate sounds' in en.NOTES['Consonants']
+    from utils import topic_notes as _tn
+    assert '<u>o</u>' in _tn.render('- the underlined letters in **l[u]o[/u]ck**')
     emph = en.NOTES['Emphatic Stress']
     first = emph[emph.index('## Past questions'):]
     assert first.index('**Options:**') < first.index('**Solution**') < first.index('**Step 1:**') < first.index('✓ **')
