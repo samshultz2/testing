@@ -285,7 +285,11 @@ def _q_back(q):
 
 def _add_new_cards(student, subjects, today):
     """Make today's new cards (up to NEW_PER_DAY a day): recent mistakes first,
-    then facts from published notes (weak topics first), then English vocab."""
+    then facts from published notes (weak topics first), then English vocab.
+    Topics the student has studied on purpose (study_review) come first; the
+    rest is filled as before, so a student who hasn't studied much still gets
+    cards."""
+    from utils import study_review as sr
     from models import db, StudyCard, StudyAnswer, TopicNote, MockJAMBQuestion as Q
     from utils import study
     from datetime import datetime, time
@@ -308,6 +312,7 @@ def _add_new_cards(student, subjects, today):
             StudyAnswer.student_id == student.id, StudyAnswer.question_id.in_(list(wrong)))
             .order_by(StudyAnswer.id.desc()).limit(200).all()]
         seen = set()
+        recent.sort(key=lambda qid: not sr.studied(student, qid))      # studied topics first (stable)
         for qid in recent:
             if qid in seen or qid in have_q:
                 continue
@@ -324,10 +329,12 @@ def _add_new_cards(student, subjects, today):
     # b) facts from published notes, weak topics first
     if len(new) < room and sub_ids:
         notes = TopicNote.query.filter(TopicNote.subject_id.in_(sub_ids), TopicNote.status == 'published').all()
+        learnt = sr.studied_labels(student, sub_ids)
         weak = set()
         for sid in sub_ids:
             weak |= {(sid, r['topic']) for r in study.topic_stats(student, sid) if r['weak']}
-        notes.sort(key=lambda n: ((n.subject_id, n.topic) not in weak, n.subject_id, n.topic))
+        notes.sort(key=lambda n: ((n.topic or '').strip().lower() not in learnt.get(n.subject_id, ()),
+                                  (n.subject_id, n.topic) not in weak, n.subject_id, n.topic))
         for n in notes:
             for f in _fact_cards(n.subject_id, n.topic, n.body):
                 if f['key'] in have_f:
@@ -342,9 +349,14 @@ def _add_new_cards(student, subjects, today):
     # c) English vocabulary (synonyms / antonyms) not yet carded
     eng = study.english_subject()
     if len(new) < room and eng is not None and eng.id in sub_ids:
-        pool = (study.usable(eng.id).filter(Q.section.in_(('synonyms', 'antonyms')), Q.question_type != 'theory',
-                                            Q.passage_id.is_(None), ~Q.id.in_(list(have_q) or [-1]))
-                .order_by(db.func.random()).limit(room - len(new)).all())
+        base = study.usable(eng.id).filter(Q.section.in_(('synonyms', 'antonyms')), Q.question_type != 'theory',
+                                           Q.passage_id.is_(None), ~Q.id.in_(list(have_q) or [-1]))
+        mine = sr.studied_query(student, eng.id, base)
+        pool = mine.order_by(db.func.random()).limit(room - len(new)).all() if mine is not None else []
+        if len(pool) < room - len(new):                    # Synonyms/Antonyms not studied enough: any
+            got = {q.id for q in pool}
+            pool += [q for q in base.order_by(db.func.random()).limit(room - len(new)).all()
+                     if q.id not in got][:room - len(new) - len(pool)]
         for q in pool:
             if not q.correct_option:
                 continue
@@ -373,7 +385,9 @@ def deck(student, subject_id=None, today=None, make_new=True):
     keep = _focus_ids(student)
     if keep is not None:                        # until JAMB is over: JAMB subjects only
         q = q.filter(StudyCard.subject_id.in_(keep or [-1]))
-    cards = q.order_by(StudyCard.box, StudyCard.due, StudyCard.id).limit(DECK_MAX).all()
+    cards = q.order_by(StudyCard.box, StudyCard.due, StudyCard.id).limit(DECK_MAX * 4).all()
+    cards.sort(key=lambda c: not _learnt(student, c))      # studied topics first, then the rest as before
+    cards = cards[:DECK_MAX]
     bad = [c for c in cards if not _fact_ok(c)]
     if bad:                                     # practice-question / answer lines from notes: not facts
         from models import db
@@ -382,6 +396,14 @@ def deck(student, subject_id=None, today=None, make_new=True):
         db.session.commit()
         cards = [c for c in cards if c not in bad]
     return cards
+
+
+def _learnt(student, card):
+    """A card from a topic the student has studied on purpose."""
+    from utils import study_review as sr
+    if card.question_id:
+        return card.question_id in sr.studied_ids(student, card.subject_id)
+    return (card.topic or '').strip().lower() in sr.studied_labels(student).get(card.subject_id, ())
 
 
 def _focus_ids(student):

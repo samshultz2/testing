@@ -307,3 +307,53 @@ def test_any_mixes_every_kind_of_question(app, setup):
             assert len(got) == 4 and ids['CHQ0'] in got and ids['CHQ7'] in got
             assert ids['HELDQ'] not in got
         assert len(study.build_set(st, sid, n=50, pick='all')) == 13     # everything it can show, no repeats
+
+
+def test_daily_mix_uses_studied_topics_first_then_the_rest(app, four):
+    """Topics studied on purpose fill the Daily mix first; a subject not studied
+    yet still gets its questions from the whole bank."""
+    from utils import study
+    from models import local_now
+    c, sids, stid = four
+    maths = sids[1]
+    with app.app_context():
+        extra = [MockJAMBQuestion(subject_id=maths, question_text='Math extra %d' % i, option_a='a', option_b='b',
+                                  correct_option='A', marks=1, topic='T1', exam_year='2021') for i in range(6)]
+        db.session.add_all(extra); db.session.flush()
+        t1 = [q.id for q in MockJAMBQuestion.query.filter_by(subject_id=maths, topic='T1').order_by(MockJAMBQuestion.id)]
+        for qid in t1[:5]:                              # five topic-practice answers: T1 is studied
+            db.session.add(StudyAnswer(student_id=stid, question_id=qid, subject_id=maths, selected='A',
+                                       is_correct=True, mode='practice', created_at=local_now()))
+        db.session.commit()
+        st = db.session.get(Student, stid)
+        ids = study._pick_daily(st, local_now().date())
+        got = MockJAMBQuestion.query.filter(MockJAMBQuestion.id.in_(ids)).all()
+        per = {}
+        for q in got:
+            per.setdefault(q.subject_id, []).append(q.topic)
+        assert per[maths] == ['T1'] * len(per[maths]) and len(per[maths]) == 3   # only the studied topic
+        assert all(len(per[s]) == 3 for s in sids)                               # unstudied subjects still filled
+        MockJAMBQuestion.query.filter(MockJAMBQuestion.id.in_([q.id for q in extra])).delete(synchronize_session=False)
+        db.session.commit()
+
+
+def test_flashcards_put_studied_topics_first(app, four):
+    from utils import study_coach as sc
+    from models import local_now, StudyCard
+    c, sids, stid = four
+    bio = sids[3]
+    with app.app_context():
+        st = db.session.get(Student, stid)
+        qs = MockJAMBQuestion.query.filter_by(subject_id=bio).order_by(MockJAMBQuestion.id).all()
+        for q in qs[:4]:                                # all of T1 (4 questions): studied
+            db.session.add(StudyAnswer(student_id=stid, question_id=q.id, subject_id=bio, selected='A',
+                                       is_correct=True, mode='practice', created_at=local_now()))
+        today = local_now().date()
+        for q in (qs[5], qs[1]):                        # an unstudied-topic card made first, a studied one after
+            db.session.add(StudyCard(student_id=stid, subject_id=bio, kind='q', source='mistake', question_id=q.id,
+                                     topic=q.topic, front=q.question_text, back='A', box=1, due=today, reps=0, lapses=0))
+        db.session.commit()
+        deck = [cd.question_id for cd in sc.deck(st, subject_id=bio, make_new=False)]
+        assert deck == [qs[1].id, qs[5].id]             # studied first, the other still there
+        StudyCard.query.filter_by(student_id=stid).delete()
+        db.session.commit()

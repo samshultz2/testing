@@ -753,18 +753,73 @@ def daily_per_subject(today=None):
     return 5 if left <= 30 else (4 if left <= 60 else DAILY_PER_SUBJECT)
 
 
+def _daily_fill(student, sid, pool, picks, per, rng, due_all, tried_q, studied, english, last):
+    """Add up to ``per`` of one subject's Daily mix questions from ``pool`` to
+    ``picks``: due reviews, weak topics (only ``studied`` ones, when given), new
+    ones; English always gets an oral-forms and a novel question. ``last``: the
+    final pass, which takes any question when nothing else is left."""
+    from models import MockJAMBQuestion as Q
+    from sqlalchemy import func
+    from routes.mock_jamb import _bank_query_filter
+    from utils.study_paper import mock_wrong_ids
+
+    def in_pool(ids):
+        if not ids:
+            return []
+        ok = {i for (i,) in pool.filter(Q.id.in_(ids)).with_entities(Q.id).all()}
+        return [i for i in ids if i in ok]
+
+    def sample(q, n):
+        return [i for (i,) in q.with_entities(Q.id).order_by(func.random()).limit(n).all()]
+
+    due = in_pool(due_all[:200])
+    due += [q for q in in_pool(list(mock_wrong_ids(student, sid))[:200]) if q not in due]
+    weak_topics = [r['topic'] for r in topic_stats(student, sid)
+                   if r['weak'] and (studied is None or r['topic'] in studied)]
+    rng.shuffle(weak_topics)
+    weak = [sample(_bank_query_filter(sid, topic=t)(pool), per) for t in weak_topics[:3]]
+    new = sample(pool.filter(~Q.id.in_(tried_q)), per * 2)
+    k = 0
+    from utils import english_revision as er
+    if english and er.is_english(sid) and not picks:     # always one oral-forms and one novel question
+        ok_ids = {i for (i,) in pool.with_entities(Q.id).all()}
+        picks += er.daily_picks(student, sid, ok_ids, rng)[:max(0, per - 1)]
+
+    def take(lst):
+        while lst:
+            x = lst.pop(0)
+            if x not in picks:
+                picks.append(x)
+                return True
+        return False
+
+    while len(picks) < per and (due or new or any(weak)):
+        kind = k % 3
+        k += 1
+        if kind == 0 and take(due):
+            continue
+        if kind == 1 and weak:
+            lst = weak[(k // 3) % len(weak)]
+            if take(lst):
+                continue
+        take(new) or take(due) or any(take(w) for w in weak)
+    if len(picks) < per and last:                          # everything tried, nothing due: any
+        rest = [i for i in sample(pool, per * 3) if i not in picks]
+        picks += rest[:per - len(picks)]
+
+
 def _pick_daily(student, today):
     """Choose today's questions: per subject one due review, one from a weak
     topic, one new (repeating that pattern when the mix is bigger near the
-    exam) — topped up with new questions when there's nothing due or weak.
-    Objective only (marked instantly).
+    exam), first from the topics the student has studied on purpose
+    (study_review.studied_topics); a student who hasn't studied enough yet
+    gets the rest from the whole bank as before. Objective only (marked
+    instantly).
 
     Asks the database for a handful of random candidates instead of loading
     every question id of a subject (a big bank made this take a second)."""
     from models import MockJAMBQuestion as Q, StudyAnswer
-    from sqlalchemy import func
-    from routes.mock_jamb import _bank_query_filter
-    from utils.study_paper import mock_wrong_ids
+    from utils import study_review as _sr
     rng = random.Random('%s-%s' % (student.id, today.isoformat()))
     sched = review_schedule(student)
     due_all = [qid for _d, qid in sorted((d, q) for q, (d, _s) in sched.items() if d and d <= today)]
@@ -773,50 +828,14 @@ def _pick_daily(student, today):
     chosen = []
     for sub in daily_subjects(student):
         sid = sub['id']
-        pool = usable(sid).filter((Q.question_type.is_(None)) | (Q.question_type != 'theory'))
-
-        def in_pool(ids):
-            if not ids:
-                return []
-            ok = {i for (i,) in pool.filter(Q.id.in_(ids)).with_entities(Q.id).all()}
-            return [i for i in ids if i in ok]
-
-        def sample(q, n):
-            return [i for (i,) in q.with_entities(Q.id).order_by(func.random()).limit(n).all()]
-
-        due = in_pool(due_all[:200])
-        due += [q for q in in_pool(list(mock_wrong_ids(student, sid))[:200]) if q not in due]
-        weak_topics = [r['topic'] for r in topic_stats(student, sid) if r['weak']]
-        rng.shuffle(weak_topics)
-        weak = [sample(_bank_query_filter(sid, topic=t)(pool), per) for t in weak_topics[:3]]
-        new = sample(pool.filter(~Q.id.in_(tried_q)), per * 2)
-        picks, k = [], 0
-        from utils import english_revision as er
-        if er.is_english(sid):                 # always one oral-forms and one novel question
-            ok_ids = {i for (i,) in pool.with_entities(Q.id).all()}
-            picks += er.daily_picks(student, sid, ok_ids, rng)[:max(0, per - 1)]
-
-        def take(lst):
-            while lst:
-                x = lst.pop(0)
-                if x not in picks:
-                    picks.append(x)
-                    return True
-            return False
-
-        while len(picks) < per and (due or new or any(weak)):
-            kind = k % 3
-            k += 1
-            if kind == 0 and take(due):
-                continue
-            if kind == 1 and weak:
-                lst = weak[(k // 3) % len(weak)]
-                if take(lst):
-                    continue
-            take(new) or take(due) or any(take(w) for w in weak)
-        if len(picks) < per:                                   # everything tried, nothing due: any
-            rest = [i for i in sample(pool, per * 3) if i not in picks]
-            picks += rest[:per - len(picks)]
+        full = usable(sid).filter((Q.question_type.is_(None)) | (Q.question_type != 'theory'))
+        mine = _sr.studied_query(student, sid, full)
+        studied = {t for _s, t in _sr.studied_topics(student, [sid])}
+        picks = []
+        if mine is not None:                       # first: topics the student has studied
+            _daily_fill(student, sid, mine, picks, per, rng, due_all, tried_q, studied, english=True, last=False)
+        if len(picks) < per:                       # not studied (enough) yet: the usual mix tops it up
+            _daily_fill(student, sid, full, picks, per, rng, due_all, tried_q, None, english=True, last=True)
         chosen += picks[:per]
     return chosen
 

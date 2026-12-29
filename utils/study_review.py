@@ -132,6 +132,49 @@ def studied_topics(student, subject_ids=None):
     return _studied(_tries(student, subs))
 
 
+def studied_query(student, subject_id, query):
+    """``query`` (MockJAMBQuestion) cut to the topics this student has studied on
+    purpose in this subject, or None when they have studied none of them yet.
+    The Daily mix and flashcards use these topics first."""
+    from sqlalchemy import or_
+    from routes.mock_jamb import _bank_query_filter
+    from models import MockJAMBQuestion as Q
+    topics = sorted(t for s, t in studied_topics(student, [subject_id]) if s == subject_id)
+    if not topics:
+        return None
+    parts = []
+    for t in topics:                       # each topic's own filter (codes, English sections, plain names)
+        sub = _bank_query_filter(subject_id, topic=t)(Q.query.with_entities(Q.id)).subquery()
+        parts.append(Q.id.in_(sub.select()))
+    return query.filter(or_(*parts))
+
+
+def studied_ids(student, subject_id):
+    """Ids of every question in the topics this student has studied (one subject)."""
+    from utils import study
+    from models import MockJAMBQuestion as Q
+
+    def read():
+        q = studied_query(student, subject_id, Q.query.filter(Q.subject_id == subject_id))
+        return frozenset(i for (i,) in q.with_entities(Q.id).all()) if q is not None else frozenset()
+    return study._req_memo('studied_ids', (student.id, subject_id), read)
+
+
+def studied(student, question_id):
+    """True when this question is in a topic the student has studied."""
+    from models import db, MockJAMBQuestion as Q
+    q = db.session.get(Q, question_id)
+    return bool(q) and question_id in studied_ids(student, q.subject_id)
+
+
+def studied_labels(student, subject_ids=None):
+    """{subject_id: {topic names studied, lower case}}."""
+    out = {}
+    for s, t in studied_topics(student, subject_ids):
+        out.setdefault(s, set()).add(t.strip().lower())
+    return out
+
+
 def not_learnt(student, today=None, limit=NOT_LEARNT_SHOWN):
     """Topics met only in papers, mixes and the like (or practised fewer than
     STUDIED_MIN times): most missed first. {subject_id, subject, topic,
