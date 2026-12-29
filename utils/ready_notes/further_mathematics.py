@@ -6,7 +6,7 @@ layout of the bank's explanations.
 from utils.ready_notes import fm_pure1, fm_pure2, fm_pure3, fm_stat_mech
 from utils.ready_notes.compose import compose
 
-VERSION = '1'
+VERSION = '2'
 
 _PARTS = {}
 for _m in (fm_pure1, fm_pure2, fm_pure3, fm_stat_mech):

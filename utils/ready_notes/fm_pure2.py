@@ -40,6 +40,12 @@ N['Rational Functions'] = r"""
   - **Answer:** \( -\dfrac{18}{5(2x + 1)} + \dfrac{9x + 18}{5(x^2 + 1)} \)
 - **By substitution:** with \( u = x - 2 \), \( \dfrac{x^3 + 5}{(x - 2)^4} = \dfrac{(u + 2)^3 + 5}{u^4} = \dfrac{u^3 + 6u^2 + 12u + 13}{u^4} = \dfrac1u + \dfrac6{u^2} + \dfrac{12}{u^3} + \dfrac{13}{u^4} \), then put \( u = x - 2 \) back.
 
+## Past questions, step by step
+- WAEC 2013: Express \( \dfrac{x^2 + x + 4}{(1 - x)(x^2 + 1)} \) in partial fractions.
+  - **Form:** a linear factor gets a number on top; a quadratic factor gets \( Bx + C \): \( \dfrac{A}{1 - x} + \dfrac{Bx + C}{x^2 + 1} \)
+  - **Solution:** \( x^2 + x + 4 = A(x^2 + 1) + (Bx + C)(1 - x) \); put x = 1: \( 6 = 2A \Rightarrow A = 3 \); compare \( x^2 \): \( 1 = A - B \Rightarrow B = 2 \); compare constants: \( 4 = A + C \Rightarrow C = 1 \)
+  - **Answer:** \( \dfrac{3}{1 - x} + \dfrac{2x + 1}{x^2 + 1} \)
+
 ## Common traps
 - Divide first when the fraction is improper.
 - A repeated factor needs **every power** up to the highest.
@@ -83,6 +89,13 @@ N['Rational Functions'] = r"""
 - Domains and zeros of rational functions.
 - Proper and improper fractions.
 - Partial fractions with distinct, repeated and quadratic factors.
+
+## Quick revision: memory hooks
+- 🧠 **"Linear gets a number, quadratic gets a line":** \( \tfrac{A}{x - a} \); \( \tfrac{Bx + C}{x^2 + k} \).
+- 🧠 **"Repeated factor? Climb the powers":** \( \tfrac{A}{x - 2} + \tfrac{B}{(x - 2)^2} \).
+- 🧠 **Cover-up: "kill a bracket with its root"** — put x = 1 to find the constant over (1 − x).
+- 🧠 **Top as big as the bottom? Divide first** (improper fraction).
+- 🧠 **Check any option by putting x = 0** into both the question and the option.
 """
 
 N['Indices and Logarithmic Functions'] = r"""
@@ -128,6 +141,22 @@ N['Indices and Logarithmic Functions'] = r"""
 - \( y = ab^x \): \( \log y = \log a + x\log b \) — plot \( \log y \) against x.
 - The graph of \( y = \log_a x \) (a > 1) passes through (1, 0), rises slowly, and exists only for \( x > 0 \); it is the reflection of \( y = a^x \) in \( y = x \).
 
+## Past questions, step by step
+- WAEC 2021: Simplify \( \tfrac13\log 8 + \tfrac13\log 64 - 2\log 6 \).
+  - **Formula:** \( n\log a = \log a^n \); \( \log a + \log b = \log ab \); \( \log a - \log b = \log\tfrac{a}{b} \)
+  - **Solution:** \( \tfrac13\log 8 = \log 2 \); \( \tfrac13\log 64 = \log 4 \); \( 2\log 6 = \log 36 \); \( \log\dfrac{2 \times 4}{36} = \log\dfrac{8}{36} = \log\dfrac29 \)
+  - **Answer:** \( \log\tfrac29 \)
+- WAEC 2024: Solve \( 2^{2x} - 5(2^x) + 4 = 0 \).
+  - **Method:** let \( p = 2^x \), so \( 2^{2x} = p^2 \).
+  - **Solution:** \( p^2 - 5p + 4 = 0 \); \( (p - 1)(p - 4) = 0 \); \( 2^x = 1 \Rightarrow x = 0 \); \( 2^x = 4 \Rightarrow x = 2 \)
+  - **Answer:** x = 0 and 2
+- WAEC 2025: Evaluate \( \log_{0.25} 8 \).
+  - **Solution:** \( 0.25 = 2^{-2} \) and \( 8 = 2^3 \); \( (2^{-2})^k = 2^3 \Rightarrow -2k = 3 \); \( k = -\tfrac32 \)
+  - **Answer:** \( -\tfrac32 \)
+- WAEC 2020: If \( V = p\log_x(M + N) \), express N in terms of x, p, M and V.
+  - **Solution:** \( \log_x(M + N) = \tfrac{V}{p} \); change to index form: \( M + N = x^{V/p} \); \( N = x^{V/p} - M \)
+  - **Answer:** \( N = x^{V/p} - M \)
+
 ## Common traps
 - \( \log(x + y) \ne \log x + \log y \).
 - \( (\log x)^2 \ne 2\log x \), but \( \log x^2 = 2\log x \).
@@ -171,6 +200,13 @@ N['Indices and Logarithmic Functions'] = r"""
 - Laws of indices and exponential equations.
 - Laws of logarithms and change of base.
 - Log equations and reduction to linear form.
+
+## Quick revision: memory hooks
+- 🧠 **"A log is a power":** \( \log_a b = c \iff a^c = b \) — "base to the answer gives the number".
+- 🧠 **"Product adds, quotient subtracts, power comes to the front."**
+- 🧠 **"Same base, compare powers":** write both sides as powers of 2, 3 or 10.
+- 🧠 **Hidden quadratic: \( a^{2x} = (a^x)^2 \)** — substitute \( p = a^x \).
+- 🧠 **Change of base:** \( \log_a b = \dfrac{\log b}{\log a} \); \( \log_a a = 1 \), \( \log 1 = 0 \).
 """
 
 N['Permutation and Combinations'] = r"""
@@ -213,6 +249,21 @@ N['Permutation and Combinations'] = r"""
 
 ## Probability with selections
 - \( P = \dfrac{\text{favourable selections}}{\text{total selections}} \). From 8 boys and 6 girls choose 2: P(same sex) \( = \dfrac{{}^8C_2 + {}^6C_2}{{}^{14}C_2} = \dfrac{28 + 15}{91} = \dfrac{43}{91} \).
+
+## Past questions, step by step
+- WAEC 2023: How many committees of 3 women and 2 men can be chosen from 7 men and 5 women?
+  - **Formula:** \( ^nC_r = \dfrac{n!}{r!(n - r)!} \); "and" → multiply
+  - **Solution:** women: \( ^5C_3 = 10 \); men: \( ^7C_2 = 21 \); \( 10 \times 21 = 210 \)
+  - **Answer:** 210
+- WAEC 2008: A test has 12 questions; candidates answer 10, and the first 6 are compulsory. How many ways can a candidate choose?
+  - **Solution:** 6 are already fixed; choose the other 4 from the remaining 6; \( ^6C_4 = 15 \)
+  - **Answer:** 15
+- WAEC 2018: In how many ways can the letters of ELECTIVE be arranged?
+  - **Solution:** 8 letters; E appears 3 times; \( \dfrac{8!}{3!} = \dfrac{40320}{6} = 6720 \)
+  - **Answer:** 6720
+- WAEC 2019: If \( ^nC_2 = 15 \), find n.
+  - **Solution:** \( \dfrac{n(n - 1)}{2} = 15 \); \( n(n - 1) = 30 = 6 \times 5 \); n = 6
+  - **Answer:** 6
 
 ## Common traps
 - Arrangement (order matters) → P; selection (committee, team, hand) → C.
@@ -257,6 +308,13 @@ N['Permutation and Combinations'] = r"""
 - Factorials and the counting principle.
 - Permutations, including identical items and restrictions.
 - Combinations and their use in probability.
+
+## Quick revision: memory hooks
+- 🧠 **"Permutation = Position; Combination = Committee."**
+- 🧠 **"AND multiplies, OR adds."**
+- 🧠 **"Compulsory items are already chosen"** — only choose the rest from the rest.
+- 🧠 **Repeated letters: divide by each repeat's factorial.**
+- 🧠 **\( ^nC_2 = \tfrac{n(n - 1)}{2} \)** — the handshake count.
 """
 
 N['Binomial Theorem'] = r"""
@@ -306,6 +364,21 @@ N['Binomial Theorem'] = r"""
 ## Binomial theorem and probability
 - The terms of \( (q + p)^n \) give binomial probabilities: \( P(X = r) = {}^nC_r\, p^r q^{n - r} \) (see Probability).
 
+## Past questions, step by step
+- WAEC 2012: Find the constant term in \( \left(2x - \dfrac3x\right)^8 \).
+  - **Formula:** general term \( T_{r+1} = {^nC_r}\,a^{n-r}b^r \)
+  - **Solution:** \( {^8C_r}(2x)^{8-r}\left(-\tfrac3x\right)^r \); power of x: \( (8 - r) - r = 0 \Rightarrow r = 4 \); \( {^8C_4} \times 2^4 \times (-3)^4 \); \( = 70 \times 16 \times 81 = 90720 \)
+  - **Answer:** 90720
+- WAEC 2022: Find the coefficient of \( x^3y^2 \) in \( (x - 2y)^5 \).
+  - **Solution:** \( y^2 \) means r = 2; \( {^5C_2}\,x^3(-2y)^2 \); \( = 10 \times 4\,x^3y^2 \)
+  - **Answer:** 40
+- WAEC 2021: \( (1 - 2x)^4 = 1 + px + qx^2 - 32x^3 + 16x^4 \). Find q − p.
+  - **Solution:** \( p = 4 \times (-2) = -8 \); \( q = 6 \times (-2)^2 = 24 \); \( q - p = 24 + 8 = 32 \)
+  - **Answer:** 32
+- WAEC 2016: Find the coefficient of \( x^3 \) in \( \left[\tfrac13(2 + x)\right]^6 \).
+  - **Solution:** \( \tfrac{1}{3^6}(2 + x)^6 \); the \( x^3 \) term of \( (2 + x)^6 \) is \( {^6C_3} \times 2^3 = 20 \times 8 = 160 \); \( \tfrac{160}{729} \)
+  - **Answer:** \( \tfrac{160}{729} \)
+
 ## Common traps
 - Keep the sign with b: in \( (2 - x)^5 \) the odd powers of x are negative.
 - \( (2x)^3 = 8x^3 \), not \( 2x^3 \).
@@ -349,6 +422,13 @@ N['Binomial Theorem'] = r"""
 - The binomial expansion and the general term.
 - Finding particular terms and coefficients.
 - Approximations with small x.
+
+## Quick revision: memory hooks
+- 🧠 **Pascal's triangle "add the two above":** 1, 4, 6, 4, 1 for n = 4; 1, 5, 10, 10, 5, 1 for n = 5.
+- 🧠 **"Powers see-saw":** the first term's power falls as the second's rises; they always add to n.
+- 🧠 **General term "nCr, first to (n − r), second to r".**
+- 🧠 **Constant term: "make the x-powers cancel"** — solve for r.
+- 🧠 **"Carry the sign inside":** in \( (a - b)^n \), use \( (-b)^r \) — odd r gives a negative.
 """
 
 N['Sequences and Series'] = r"""
@@ -388,6 +468,22 @@ N['Sequences and Series'] = r"""
   - **Solution:** \( T_2 = 4T_1 - 3 \), \( T_3 = 16T_1 - 15 \); \( 2(16T_1 - 15) = 5(4T_1 - 3) \Rightarrow 12T_1 = 15 \)
   - **Answer:** \( T_1 = \tfrac54 \), \( T_2 = 2 \), \( T_3 = 5 \)
 - **Sigma notation:** \( \sum_{r = 1}^{n} r = \tfrac{n(n + 1)}{2} \), \( \sum r^2 = \tfrac{n(n + 1)(2n + 1)}{6} \).
+
+## Past questions, step by step
+- WAEC 2024: Find the sum of the first 20 terms of −7, −3, 1, …
+  - **Formula:** \( S_n = \tfrac{n}{2}[2a + (n - 1)d] \)
+  - **Solution:** a = −7, d = 4; \( S_{20} = 10[-14 + 19 \times 4] \); \( = 10 \times 62 = 620 \)
+  - **Answer:** 620
+- WAEC 2013: The 4th term of a G.P. is 192 and the 9th is 6. Find the common ratio.
+  - **Solution:** \( \dfrac{T_9}{T_4} = r^5 \); \( r^5 = \dfrac{6}{192} = \dfrac{1}{32} \); \( r = \tfrac12 \)
+  - **Answer:** \( \tfrac12 \)
+- WAEC 2014: 2, k + 1, 8 form a G.P. Find k.
+  - **Fact:** the middle term of three G.P. terms squared = product of the outer two.
+  - **Solution:** \( (k + 1)^2 = 16 \); \( k + 1 = \pm 4 \); k = 3 or k = −5
+  - **Answer:** 3 and −5
+- WAEC 2016: −6, \( -2\tfrac12 \), …, 71 is a linear sequence. How many terms?
+  - **Solution:** d = 3.5; \( 71 = -6 + (n - 1)(3.5) \); \( 77 = 3.5(n - 1) \); \( n - 1 = 22 \Rightarrow n = 23 \)
+  - **Answer:** 23
 
 ## Common traps
 - \( T_n \) uses \( n - 1 \), not n.
@@ -432,6 +528,13 @@ N['Sequences and Series'] = r"""
 - A.P. and G.P. terms and sums.
 - Sum to infinity and applications.
 - Linked sequences and recurrence relations.
+
+## Quick revision: memory hooks
+- 🧠 **"Linear sequence = A.P. (adds); exponential sequence = G.P. (multiplies)."** WAEC uses both names.
+- 🧠 **"n − 1 steps":** \( T_n = a + (n - 1)d \), \( T_n = ar^{n-1} \).
+- 🧠 **Two G.P. terms → divide; two A.P. terms → subtract.** The gap in positions is the power or the multiple.
+- 🧠 **Middle of three:** A.P. → \( 2b = a + c \); G.P. → \( b^2 = ac \).
+- 🧠 **Sum to infinity "only if it shrinks":** \( \tfrac{a}{1 - r} \), with \( |r| < 1 \).
 """
 
 N['Matrices and Linear Transformation'] = r"""
@@ -475,6 +578,22 @@ N['Matrices and Linear Transformation'] = r"""
 - **Point whose image is given:** \( X = A^{-1}(\text{image}) \).
 - **Area:** the area of the image = |det A| × the original area.
 - **Standard transformations:** reflection in the x-axis \( \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix} \); in \( y = x \) \( \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} \); rotation through θ anticlockwise about O \( \begin{pmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{pmatrix} \); enlargement scale k \( \begin{pmatrix} k & 0 \\ 0 & k \end{pmatrix} \).
+
+## Past questions, step by step
+- WAEC 2013: \( P = \begin{pmatrix} y - 2 & y - 1 \\ y - 4 & y + 2 \end{pmatrix} \) and |P| = −23. Find y.
+  - **Formula:** \( \begin{vmatrix} a & b \\ c & d \end{vmatrix} = ad - bc \)
+  - **Solution:** \( (y - 2)(y + 2) - (y - 1)(y - 4) \); \( = (y^2 - 4) - (y^2 - 5y + 4) \); \( = 5y - 8 \); \( 5y - 8 = -23 \Rightarrow 5y = -15 \Rightarrow y = -3 \)
+  - **Answer:** y = −3
+- WAEC 2025: \( \begin{pmatrix} 2 & -3 \\ 1 & 4 \end{pmatrix}\begin{pmatrix} -6 \\ p \end{pmatrix} = \begin{pmatrix} 3 \\ -26 \end{pmatrix} \). Find p.
+  - **Method:** multiply row by column, then compare entries.
+  - **Solution:** top row: \( -12 - 3p = 3 \Rightarrow p = -5 \); check the bottom row: \( -6 + 4(-5) = -26 \) ✓
+  - **Answer:** p = −5
+- WAEC 2022: T: (x, y) → (3x − y, x + 4y). Find the image of (2, −1).
+  - **Solution:** \( 3(2) - (-1) = 7 \); \( 2 + 4(-1) = -2 \)
+  - **Answer:** (7, −2)
+- WAEC 2021: \( M = \begin{pmatrix} 3 & 2 \\ -1 & 4 \end{pmatrix} \), \( N = \begin{pmatrix} 5 & 6 \\ -2 & -3 \end{pmatrix} \). Find 3M − 2N.
+  - **Solution:** \( 3M = \begin{pmatrix} 9 & 6 \\ -3 & 12 \end{pmatrix} \); \( 2N = \begin{pmatrix} 10 & 12 \\ -4 & -6 \end{pmatrix} \); subtract entry by entry
+  - **Answer:** \( \begin{pmatrix} -1 & -6 \\ 1 & 18 \end{pmatrix} \)
 
 ## Common traps
 - Matrix multiplication is row × column and not commutative.
@@ -520,4 +639,11 @@ N['Matrices and Linear Transformation'] = r"""
 - Matrix operations and determinants.
 - Inverses and solving simultaneous equations.
 - Linear transformations and their matrices.
+
+## Quick revision: memory hooks
+- 🧠 **Determinant "down minus up":** \( ad - bc \).
+- 🧠 **2 × 2 inverse "swap the leaders, negate the others, divide by the determinant".**
+- 🧠 **Multiplying "row into column", and the inside sizes must match.**
+- 🧠 **A transformation acts on the point like a machine:** put x and y into each rule; as a matrix, the columns are the images of (1, 0) and (0, 1).
+- 🧠 **Area scale factor = |determinant|**; determinant 0 → singular (no inverse).
 """

@@ -16,6 +16,10 @@ S['Sets'] = r"""
 ## ⚡ De Morgan in one move
 - Complement of a union = intersection of complements: shade "outside both". ⚡ \( n((A \cup B)') = n(U) - n(A \cup B) \).
 - \( A \cap B' \) = "A only" = \( n(A) - n(A \cap B) \).
+
+## ⚡ Real past questions in seconds
+- ⚡ WAEC 2018: 70 schools, 42 take boys, 35 take girls → mixed = 42 + 35 − 70 = 7 → P(mixed) = **\( \tfrac{1}{10} \)**.
+- ⚡ WAEC 2022: in \( (P \cup Q) \cap R \) with R the odd numbers, drop every even number straight away — only odd multiples of 3 or 5 survive.
 """
 
 S['Surds'] = r"""
@@ -29,6 +33,11 @@ S['Surds'] = r"""
 
 ## ⚡ Option check
 - Square the options instead of the question, or compare decimals: \( \sqrt2 \approx 1.414 \), \( \sqrt3 \approx 1.732 \), \( \sqrt5 \approx 2.236 \).
+
+## ⚡ Real past questions in seconds
+- ⚡ WAEC 2019: \( \dfrac{1}{\sqrt2 + 1} \times \dfrac{\sqrt2 - 1}{\sqrt2 - 1} = \dfrac{\sqrt2 - 1}{2 - 1} \) = **\( \sqrt2 - 1 \)**.
+- ⚡ WAEC 2025: cos 165° = −cos 15° = **\( -\tfrac14(\sqrt6 + \sqrt2) \)** (second quadrant → negative).
+- ⚡ WAEC 2017: cos 150° = −cos 30° = **\( -\tfrac{\sqrt3}{2} \)**.
 """
 
 S['Binary Operations'] = r"""
@@ -41,6 +50,11 @@ S['Binary Operations'] = r"""
 - A rule symmetric in a and b (swapping changes nothing) is **commutative** at a glance.
 - Rules built only from + and × of a and b with constants added (like a + b + k, a + b + kab) are **associative**; anything with a − b or a/b usually is not — test one triple, e.g. (1, 2, 3).
 - Tables: symmetric about the diagonal ⇔ commutative.
+
+## ⚡ Real past questions in seconds
+- ⚡ WAEC 2012: \( a \,\Delta\, b = a + b + 4 \) → \( a + e + 4 = a \) → **e = −4**.
+- ⚡ WAEC 2017: \( a \,\Delta\, b = \dfrac{a + b}{\sqrt{ab}} \) → \( (-3)\,\Delta\,(-1) = \dfrac{-4}{\sqrt3} \) = **\( \dfrac{-4\sqrt3}{3} \)**.
+- ⚡ WAEC 2020: \( x \ast y = x^2 - y^2 + xy \) → \( \sqrt3 \ast \sqrt2 = 3 - 2 + \sqrt6 \) = **\( 1 + \sqrt6 \)**.
 """
 
 S['Logical Reasoning'] = r"""
@@ -56,6 +70,11 @@ S['Logical Reasoning'] = r"""
 - Valid patterns: p ⇒ q with p gives q; p ⇒ q with not q gives not p; chains p ⇒ q ⇒ r.
 - "q, so p" and "not p, so not q" are the two classic fallacies — eliminate those options first.
 - Truth table rows: \( 2^n \) for n statements (3 statements → 8 rows).
+
+## ⚡ Real past questions in seconds
+- ⚡ WAEC 2015: "**Although** the subject is difficult, I will do my best" → **\( p \wedge q \)** (although = and).
+- ⚡ WAEC 2008: "He is regular in class **but** dull" (p: brilliant) → **\( q \wedge \sim p \)**.
+- ⚡ WAEC 2023: \( y \Rightarrow x \) with y: walked, x: bus late → "walked **because** the bus was late".
 """
 
 S['Functions'] = r"""
@@ -70,6 +89,12 @@ S['Functions'] = r"""
 
 ## ⚡ Domain at a glance
 - Excluded value of \( \tfrac{px + q}{cx + d} \) is \( x = -\tfrac dc \); the excluded value of its inverse is \( x = \tfrac pc \).
+
+## ⚡ Real past questions in seconds
+- ⚡ WAEC 2018: \( f(x) = x^2 + 1 \), \( g(x) = x - 2 \) → \( f \circ g = (x - 2)^2 + 1 \) = **\( x^2 - 4x + 5 \)**.
+- ⚡ WAEC 2017: \( g \circ f = (2x^2 - 3) + 1 \) = **\( 2(x^2 - 1) \)**.
+- ⚡ WAEC 2010: domain of \( \dfrac{x}{3 - x} \) → bottom ≠ 0 → **x ≠ 3**.
+- ⚡ WAEC 2011: \( f^{-1}(x) = \tfrac{x + 1}{4} \) → undo it: **f(x) = 4x − 1**.
 """
 
 S['Polynomial Functions'] = r"""
@@ -88,6 +113,10 @@ S['Polynomial Functions'] = r"""
 
 ## ⚡ Inequalities
 - \( (x - a)(x - b) < 0 \) → between; \( > 0 \) → outside. Real roots: \( b^2 \ge 4ac \).
+
+## ⚡ Real past questions in seconds
+- ⚡ WAEC 2024: \( x^2 + px + 2 \) ÷ (x + 3) leaves 5 → 9 − 3p + 2 = 5 → **p = 2**.
+- ⚡ WAEC 2011: \( 5x^3 + 2x^2 - 7x - 5 \) ÷ (x − 2) → f(2) = 40 + 8 − 14 − 5 = **29**.
 """
 
 S['Rational Functions'] = r"""
@@ -102,6 +131,9 @@ S['Rational Functions'] = r"""
 ## ⚡ Improper fractions
 - Same degree top and bottom: the whole-number part is (leading top) ÷ (leading bottom). ⚡ \( \tfrac{3x^2 + \dots}{x^2 - 1} \): P = **3**.
 - Check any answer by putting x = 0 into both sides.
+
+## ⚡ Real past questions in seconds
+- ⚡ WAEC 2018: \( \dfrac{3x - 1}{(x - 2)^2} = \dfrac{3}{x - 2} + \dfrac{5}{(x - 2)^2} \). The options were written in an odd form, so test x = 0: the question gives \( -\tfrac14 \); the keyed option \( \tfrac{1}{2(x - 2)} + \tfrac{5x}{2(x - 2)^2} \) also gives \( -\tfrac14 \) ✓.
 """
 
 S['Indices and Logarithmic Functions'] = r"""
@@ -117,6 +149,11 @@ S['Indices and Logarithmic Functions'] = r"""
 ## ⚡ Same-base equations
 - Write everything as powers of the smallest base (2, 3 or 5), then equate indices.
 - \( \log_y x = 2 \Rightarrow x = y^2 \): substitute straight into the other equation.
+
+## ⚡ Real past questions in seconds
+- ⚡ WAEC 2013: \( \log\tfrac18 + \log\tfrac12 = -3\log 2 - \log 2 \) = **−4 log 2**.
+- ⚡ WAEC 2009: \( 2\log_3 8 - 3\log_3 2 = 6\log_3 2 - 3\log_3 2 \) = **\( 3\log_3 2 \)**.
+- ⚡ WAEC 2011: \( \log_9 3 + 2x = 1 \) → \( \tfrac12 + 2x = 1 \) → **\( x = \tfrac14 \)**.
 """
 
 S['Permutation and Combinations'] = r"""
@@ -132,6 +169,11 @@ S['Permutation and Combinations'] = r"""
 - Two people together in a row of n: \( 2(n - 1)! \); apart: \( n! - 2(n - 1)! = (n - 2)(n - 1)! \). ⚡ Family of 6, parents apart: 4 × 120 = **480**.
 - Circle of n: \( (n - 1)! \); necklace (can flip): \( \tfrac{(n - 1)!}{2} \).
 - Points, no three collinear: lines \( {}^nC_2 \), triangles \( {}^nC_3 \), diagonals of an n-gon \( {}^nC_2 - n \).
+
+## ⚡ Real past questions in seconds
+- ⚡ WAEC 2021: 8 people, 3 seats → \( ^8P_3 = 8 \times 7 \times 6 \) = **336**.
+- ⚡ WAEC 2022: \( ^4P_2 + {^4C_2} - {^4P_3} = 12 + 6 - 24 \) = **−6**.
+- ⚡ WAEC 2011: \( ^{3x}C_2 = 15 \) → 3x = 6 → **x = 2**.
 """
 
 S['Binomial Theorem'] = r"""
@@ -146,6 +188,10 @@ S['Binomial Theorem'] = r"""
 ## ⚡ Approximations
 - \( (1 + x)^n \approx 1 + nx \): 2% on a length → about \( 2 \times 2\% = 4\% \) on an area, 6% on a volume.
 - \( (2 - 0.02)^5 \): take the first three terms of the expansion with x = 0.02: 32 − 1.6 + 0.032 ≈ 30.432.
+
+## ⚡ Real past questions in seconds
+- ⚡ WAEC 2020: (0.97)⁶ from \( (1 + 3x)^6 \) → 1 + 3x = 0.97 → **x = −0.01**.
+- ⚡ WAEC 2018: constant in \( \left(2x^2 + \tfrac1x\right)^9 \) → 2(9 − r) − r = 0 → r = 6 → \( {^9C_6} \times 2^3 \) = **672**.
 """
 
 S['Sequences and Series'] = r"""
@@ -162,6 +208,12 @@ S['Sequences and Series'] = r"""
 
 ## ⚡ A.P. terms forming a G.P.
 - \( T_1, T_3, T_7 \) in G.P. ⇒ a = 2d, ratio 2. \( T_1, T_2, T_5 \) ⇒ d = 2a, ratio 3. \( T_2, T_4, T_8 \) ⇒ a = d, ratio 2.
+
+## ⚡ Real past questions in seconds
+- ⚡ WAEC 2025: 96 + 24 + 6 + … → r = ¼ → \( \tfrac{96}{3/4} \) = **128**.
+- ⚡ WAEC 2010: \( T_3 = 10 \), \( T_6 = 80 \) → \( r^3 = 8 \) → **r = 2**.
+- ⚡ WAEC 2017: −4, −1.5, 1, … → \( T_{21} = -4 + 20 \times 2.5 \) = **46**.
+- ⚡ WAEC 2020: \( S = \tfrac{a}{1 - r} \) works only for 128 + 64 + 32 + … (r = ½); the other series grow.
 """
 
 S['Matrices and Linear Transformation'] = r"""
@@ -177,6 +229,11 @@ S['Matrices and Linear Transformation'] = r"""
 - Images of i and j are the **columns** of the matrix: (1, 0) → (a, c), (0, 1) → (b, d).
 - "P followed by Q" = QP. Area scale factor = |det|. ⚡ \( \begin{pmatrix} 2 & -1 \\ -5 & 3 \end{pmatrix} \) has det 1: areas unchanged.
 - Point with a given image: \( A^{-1} \times \) image — or solve the two linear equations directly.
+
+## ⚡ Real past questions in seconds
+- ⚡ WAEC 2019: T: (x, y) → (−x + y, −4y); Q(−3, 2) → (3 + 2, −8) = **(5, −8)**.
+- ⚡ WAEC 2009: \( \begin{pmatrix} 2 & 3 \\ 4 & 1 \end{pmatrix}\begin{pmatrix} 2 \\ 3 \end{pmatrix} = \begin{pmatrix} 4 + 9 \\ 8 + 3 \end{pmatrix} \) = **\( \begin{pmatrix} 13 \\ 11 \end{pmatrix} \)** (a column stays a column).
+- ⚡ WAEC 2012: \( 2P - Q \) → double every entry of P first, then subtract Q entry by entry.
 """
 
 S['Trigonometry'] = r"""
@@ -192,6 +249,10 @@ S['Trigonometry'] = r"""
 - \( \sin\theta = k \) (k > 0): θ and 180° − θ. \( \cos\theta = k \): θ and 360° − θ. \( \tan\theta = k \): θ and 180° + θ.
 - For \( \sin 2x \), \( \tan(2x - 15°) \): solve for the inside angle over a doubled range, then halve.
 - Quick check: substitute the options into the equation instead of solving.
+
+## ⚡ Real past questions in seconds
+- ⚡ WAEC 2017: cos 150° = −cos 30° = **\( -\tfrac{\sqrt3}{2} \)**.
+- ⚡ WAEC 2016: cos 75° = cos(45° + 30°) = **\( \tfrac{\sqrt2}{4}(\sqrt3 - 1) \)**.
 """
 
 S['Co-ordinate Geometry'] = r"""
@@ -208,6 +269,11 @@ S['Co-ordinate Geometry'] = r"""
 ## ⚡ Division
 - Internal m : n: weights go crosswise — \( \tfrac{n \cdot P + m \cdot Q}{m + n} \). External: \( \tfrac{mQ - nP}{m - n} \).
 - Fourth vertex of a parallelogram ABCD: D = A + C − B.
+
+## ⚡ Real past questions in seconds
+- ⚡ WAEC 2022: \( 2x^2 + 2y^2 - x - 3y - 41 = 0 \) → divide by 2 → centre **\( \left(\tfrac14, \tfrac34\right) \)**.
+- ⚡ WAEC 2011: \( 3x^2 + 3y^2 + 6x - 12y + 6 = 0 \) → \( x^2 + y^2 + 2x - 4y + 2 = 0 \) → r = √(1 + 4 − 2) = **√3**.
+- ⚡ WAEC 2006: through (0, −1) parallel to the y-axis → a vertical line through x = 0 → **x = 0**.
 """
 
 S['Differentiation'] = r"""
@@ -223,6 +289,11 @@ S['Differentiation'] = r"""
 - Cube side x, volume rate R: \( \tfrac{dx}{dt} = \tfrac{R}{3x^2} \). Circle radius r, area rate R: \( \tfrac{dr}{dt} = \tfrac{R}{2\pi r} \). ⚡ r = 6, R = 20: \( \tfrac{20}{12\pi} = \tfrac{5}{3\pi} \).
 - Percentage change: \( y = kx^n \) → % change in y ≈ n × % change in x.
 - Implicit gradient: \( \tfrac{dy}{dx} = -\tfrac{F_x}{F_y} \) (differentiate in x holding y, then in y holding x).
+
+## ⚡ Real past questions in seconds
+- ⚡ WAEC 2021: \( y = 3x^2(2x + 1) = 6x^3 + 3x^2 \) → \( 18x^2 + 6x \) at x = 2 → **84**.
+- ⚡ WAEC 2017: \( \tfrac{5x^3 + x^2}{x} = 5x^2 + x \) → **10x + 1**.
+- ⚡ WAEC 2023: \( y^2 + xy = 5 \) → \( 2yy' + y + xy' = 0 \) → **\( y' = \tfrac{-y}{2y + x} \)**.
 """
 
 S['Integration'] = r"""
@@ -238,6 +309,11 @@ S['Integration'] = r"""
 
 ## ⚡ Trapezium rule
 - \( \tfrac h2[\text{first} + \text{last} + 2 \times \text{rest}] \); n ordinates → n − 1 strips, \( h = \tfrac{b - a}{n - 1} \).
+
+## ⚡ Real past questions in seconds
+- ⚡ WAEC 2023: \( \int(2x + 1)^3\,dx = \dfrac{(2x + 1)^4}{2 \times 4} \) = **\( \tfrac18(2x + 1)^4 + k \)**.
+- ⚡ WAEC 2018: \( \int_{-1}^{1}(x + 1)^2\,dx = \left[\tfrac{(x + 1)^3}{3}\right]_{-1}^{1} = \tfrac83 - 0 \) = **\( \tfrac83 \)**.
+- ⚡ WAEC 2013: \( \int_0^2 (8x - 4x^2)\,dx = 16 - \tfrac{32}{3} \) = **\( \tfrac{16}{3} \)**.
 """
 
 S['Statistics'] = r"""
@@ -255,6 +331,11 @@ S['Statistics'] = r"""
 - \( \rho = 1 - \tfrac{6\sum d^2}{n(n^2 - 1)} \); useful denominators: n = 5 → 120, n = 6 → 210, n = 8 → 504, n = 10 → 990.
 - Same ranks → ρ = 1; exactly reversed ranks → ρ = −1.
 - Median from an ogive: read at \( \tfrac N2 \); 50th percentile = median, \( Q_1 \) = 25th, \( Q_3 \) = 75th.
+
+## ⚡ Real past questions in seconds
+- ⚡ WAEC 2023: 83, 84, 85, 86, 87 → five consecutive → variance \( \tfrac{25 - 1}{12} = 2 \) → SD = √2 ≈ **1.4**.
+- ⚡ WAEC 2010: 15 pupils, mean 14.2 (total 213); 16 pupils, mean 14.1 (total 225.6) → new pupil **12.6 years**.
+- ⚡ WAEC 2012: correlation coefficient → **\( -1 \le r \le 1 \)**.
 """
 
 S['Probability'] = r"""
@@ -270,6 +351,12 @@ S['Probability'] = r"""
 - P(all n succeed) = \( p^n \); P(none) = \( q^n \); P(at most n − 1) = \( 1 - p^n \).
 - Mean np, variance npq — "mean 4, variance 3" gives \( q = \tfrac34 \), \( p = \tfrac14 \), n = 16.
 - Without replacement from a bag: \( \tfrac{{}^aC_x \cdot {}^bC_y}{{}^{a + b}C_{x + y}} \).
+
+## ⚡ Real past questions in seconds
+- ⚡ WAEC 2013: 2 winning tickets of 10; buy 2 → \( \tfrac{2}{10} \times \tfrac19 \) = **\( \tfrac{1}{45} \)**.
+- ⚡ WAEC 2009: two dice both even → \( \tfrac12 \times \tfrac12 \) = **\( \tfrac14 \)**.
+- ⚡ WAEC 2016: 6 black, 14 white; black then white → \( \tfrac{6}{20} \times \tfrac{14}{19} \) ≈ **0.22**.
+- ⚡ WAEC 2010: 4 seats labelled in one exact order → \( \tfrac{1}{4!} \) = **\( \tfrac{1}{24} \)**.
 """
 
 S['Vectors'] = r"""
@@ -284,6 +371,11 @@ S['Vectors'] = r"""
 ## ⚡ Bearings to components
 - (r, θ) → \( (r\sin\theta, r\cos\theta) \). 090° → (r, 0); 180° → (0, −r); 270° → (−r, 0); 030° → (r/2, r√3/2).
 - Mid-point position vector \( \tfrac{a + b}{2} \); ratio m : n gives \( \tfrac{nA + mB}{m + n} \).
+
+## ⚡ Real past questions in seconds
+- ⚡ WAEC 2020: \( (\mathbf i + 5\mathbf j)\cdot(5\mathbf i - \mathbf j) = 5 - 5 = 0 \) → **90°**.
+- ⚡ WAEC 2016: unit vector along −2i + 5j → **\( \tfrac{1}{\sqrt{29}}(-2\mathbf i + 5\mathbf j) \)**.
+- ⚡ WAEC 2025: 4a + 3c = b → \( 3\mathbf c = \begin{pmatrix} -3 - 12 \\ 5 - 8 \end{pmatrix} \) → **\( \mathbf c = \begin{pmatrix} -5 \\ -1 \end{pmatrix} \)**.
 """
 
 S['Statics'] = r"""
@@ -299,6 +391,10 @@ S['Statics'] = r"""
 - Uniform beam on two end supports with a load W at distance x from A (length L): \( R_B = \tfrac{Wx + \frac{wL}{2}}{L} \), the rest at A.
 - Smooth plane: holding force along the slope \( mg\sin\theta \); horizontal holding force \( mg\tan\theta \).
 - Rough plane, about to slip down with no push: \( \mu = \tan\theta \).
+
+## ⚡ Real past questions in seconds
+- ⚡ WAEC 2025: two 16 N forces at 60° → \( R = 2 \times 16 \times \cos 30° \) = **\( 16\sqrt3 \) N**.
+- ⚡ WAEC 2013: 6 N and 3 N at 120° → \( R^2 = 36 + 9 - 18 = 27 \) → **\( 3\sqrt3 \) N**.
 """
 
 S['Dynamics'] = r"""
@@ -315,4 +411,10 @@ S['Dynamics'] = r"""
 - Coalescing bodies: \( v = \tfrac{m_1u_1 + m_2u_2}{m_1 + m_2} \). ⚡ 20 kg at 80 and 30 kg at 50, same way: \( \tfrac{1600 + 1500}{50} = 62 \) m s⁻¹.
 - Change in momentum for perpendicular velocities: \( m\sqrt{u^2 + v^2} \). ⚡ 0.1 kg, 40j → 30i: **5 N s**.
 - Projectile: range \( \tfrac{u^2\sin 2\alpha}{g} \) is the same for α and 90° − α.
+
+## ⚡ Real past questions in seconds
+- ⚡ WAEC 2022: u = 5, a = 2, t = 4 → s = 20 + 16 = **36 m**.
+- ⚡ WAEC 2006: 2.5 kg at 12 m/s, 10 N against → a = −4 → t = 12 ÷ 4 = **3 s**.
+- ⚡ WAEC 2018: 28 g from rest to 5.4 m/s in 18 s → a = 0.3 → F = 0.028 × 0.3 = **0.0084 N**.
+- ⚡ WAEC 2015: 75 kg in a lift at constant velocity → R = mg = 75 × 9.8 = **735 N**.
 """

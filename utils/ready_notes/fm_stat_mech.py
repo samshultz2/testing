@@ -39,6 +39,22 @@ N['Statistics'] = r"""
   - **Answer:** \( \rho = 0.5 \) — a moderate positive agreement
 - **Regression line of y on x:** \( y - \bar y = b(x - \bar x) \) with \( b = \dfrac{\sum (x - \bar x)(y - \bar y)}{\sum (x - \bar x)^2} \). Use it to estimate y for a given x (best within the range of the data).
 
+## Past questions, step by step
+- WAEC 2022: Groups of 20, 16 and 14 students have mean heights 1.67 m, 1.50 m and 1.40 m. Find the mean of all.
+  - **Formula:** combined mean = total ÷ total number = \( \dfrac{\sum n\bar x}{\sum n} \)
+  - **Solution:** \( 20 \times 1.67 = 33.4 \); \( 16 \times 1.50 = 24 \); \( 14 \times 1.40 = 19.6 \); \( \dfrac{33.4 + 24 + 19.6}{50} = \dfrac{77}{50} = 1.54 \)
+  - **Answer:** 1.54 m
+  - **Watch out:** averaging 1.67, 1.50 and 1.40 directly (1.52) ignores the group sizes.
+- WAEC 2015: A boy found the mean of 8 numbers as 20, but used 17 instead of 25. Find the correct mean.
+  - **Solution:** wrong total \( = 8 \times 20 = 160 \); correct total \( = 160 - 17 + 25 = 168 \); \( 168 \div 8 = 21 \)
+  - **Answer:** 21
+- WAEC 2006: The mean age of n men is 50. Two men aged 55 and 63 leave, and the mean falls by 1. Find n.
+  - **Solution:** \( 50n - 118 = 49(n - 2) \); \( 50n - 118 = 49n - 98 \); \( n = 20 \)
+  - **Answer:** 20
+- WAEC 2012: Find the variance of 3, 7, 6, 2, 8, 5, 9, 1, 4, 10.
+  - **Solution:** these are 1 to 10 in a different order; mean 5.5; \( \dfrac{\sum x^2}{n} - \bar x^2 = \dfrac{385}{10} - 30.25 = 8.25 \)
+  - **Answer:** 8.25
+
 ## Common traps
 - Use class **marks** for the mean and **upper boundaries** for the ogive.
 - Unequal widths: plot frequency density, not frequency.
@@ -82,6 +98,13 @@ N['Statistics'] = r"""
 - Frequency tables, histograms and ogives.
 - Mean, median, mode, quartiles, variance and standard deviation.
 - Scatter diagrams, Spearman's rank correlation and regression.
+
+## Quick revision: memory hooks
+- 🧠 **"Total = mean × number"** — the key to every "added, removed, mistaken" question.
+- 🧠 **"Combined mean weighs the groups"** — never average the averages.
+- 🧠 **Variance "mean of squares minus square of mean"; SD is its square root.**
+- 🧠 **Consecutive whole numbers: variance \( \tfrac{n^2 - 1}{12} \)** — for 1 to 10: \( \tfrac{99}{12} = 8.25 \).
+- 🧠 **Correlation r is always between −1 and 1**: +1 perfect rise, −1 perfect fall, 0 no link.
 """
 
 N['Probability'] = r"""
@@ -120,6 +143,22 @@ N['Probability'] = r"""
 ## The Poisson distribution
 - For rare events with mean λ in an interval: \( P(X = r) = \dfrac{e^{-\lambda}\lambda^r}{r!} \); mean = variance = λ.
 - It approximates the binomial when n is large and p small, with \( \lambda = np \).
+
+## Past questions, step by step
+- WAEC 2009: P, Q and R hit a target with probabilities \( \tfrac12 \), \( \tfrac13 \) and \( \tfrac34 \). Find P(exactly two hit).
+  - **Method:** list each way, multiply along it, then add the ways.
+  - **Solution:** P, Q hit, R misses: \( \tfrac12 \times \tfrac13 \times \tfrac14 = \tfrac{1}{24} \); P, R hit, Q misses: \( \tfrac12 \times \tfrac23 \times \tfrac34 = \tfrac{6}{24} \); Q, R hit, P misses: \( \tfrac12 \times \tfrac13 \times \tfrac34 = \tfrac{3}{24} \); total \( = \tfrac{10}{24} = \tfrac{5}{12} \)
+  - **Answer:** \( \tfrac{5}{12} \)
+- WAEC 2012: A box has 4 red and 3 blue balls. Two are picked without replacement. Find P(one red and one blue).
+  - **Solution:** red then blue: \( \tfrac47 \times \tfrac36 = \tfrac{12}{42} \); blue then red: \( \tfrac37 \times \tfrac46 = \tfrac{12}{42} \); total \( = \tfrac{24}{42} = \tfrac47 \)
+  - **Answer:** \( \tfrac47 \)
+- WAEC 2009: 3 defective bulbs are mixed with 7 good ones. Two are chosen. Find P(both good).
+  - **Solution:** \( \tfrac{7}{10} \times \tfrac69 = \tfrac{42}{90} = \tfrac{7}{15} \)
+  - **Answer:** \( \tfrac{7}{15} \)
+- WAEC 2024: The parents of 7 in every 10 students are farmers. If 12 students are chosen, find P(exactly 8 have farmer parents).
+  - **Formula (binomial):** \( P(X = r) = {^nC_r}\,p^r q^{n-r} \)
+  - **Solution:** n = 12, r = 8, p = 0.7, q = 0.3; \( {^{12}C_8} = 495 \); \( 495 \times 0.7^8 \times 0.3^4 \); \( = 495 \times 0.05765 \times 0.0081 \approx 0.2311 \)
+  - **Answer:** 0.2311
 
 ## Common traps
 - Add for "or" (mutually exclusive), multiply for "and" (independent).
@@ -165,6 +204,13 @@ N['Probability'] = r"""
 - Probability, sample spaces and relative frequency.
 - Addition, multiplication and conditional probability.
 - Binomial and Poisson distributions.
+
+## Quick revision: memory hooks
+- 🧠 **"Along the branch multiply, across the branches add."**
+- 🧠 **"Without replacement the bottom drops by one"** (and the top too if it's the same colour).
+- 🧠 **"Either order counts":** one red and one blue = RB + BR.
+- 🧠 **Binomial "choose, success to r, failure to the rest":** \( {^nC_r}p^r q^{n-r} \), with q = 1 − p.
+- 🧠 **"Certain = 1":** "white or red" from a bag of only white and red balls → probability 1.
 """
 
 N['Vectors'] = r"""
@@ -210,6 +256,21 @@ N['Vectors'] = r"""
 - \( a \times b \) has size \( |a||b|\sin\theta \) and is perpendicular to both. In the plane, with \( a = a_1\mathbf i + a_2\mathbf j \), \( b = b_1\mathbf i + b_2\mathbf j \): \( |a \times b| = |a_1b_2 - a_2b_1| \).
 - **Area of a parallelogram** with sides a and b \( = |a \times b| \); triangle: half of it.
 
+## Past questions, step by step
+- WAEC 2009: A and B have position vectors 2i + j and −i + 4j. Find |AB|.
+  - **Formula:** \( \overrightarrow{AB} = \mathbf{b} - \mathbf{a} \) ("end minus start")
+  - **Solution:** \( \overrightarrow{AB} = (-1 - 2)\mathbf{i} + (4 - 1)\mathbf{j} = -3\mathbf{i} + 3\mathbf{j} \); \( |AB| = \sqrt{9 + 9} = \sqrt{18} = 3\sqrt2 \)
+  - **Answer:** \( 3\sqrt2 \)
+- WAEC 2024: \( \mathbf p = \begin{pmatrix} 2 \\ 4 \end{pmatrix} \), \( \mathbf q = \begin{pmatrix} 10 \\ -1 \end{pmatrix} \). Find r such that 2p − 3r = q.
+  - **Solution:** \( 3\mathbf r = 2\mathbf p - \mathbf q \); \( = \begin{pmatrix} 4 - 10 \\ 8 + 1 \end{pmatrix} = \begin{pmatrix} -6 \\ 9 \end{pmatrix} \); \( \mathbf r = \begin{pmatrix} -2 \\ 3 \end{pmatrix} \)
+  - **Answer:** \( \begin{pmatrix} -2 \\ 3 \end{pmatrix} \)
+- WAEC 2020: Find the unit vector opposite to the resultant of \( F_1 = -2\mathbf i - 3\mathbf j \) and \( F_2 = 5\mathbf i - \mathbf j \).
+  - **Solution:** resultant \( = 3\mathbf i - 4\mathbf j \); magnitude \( = \sqrt{9 + 16} = 5 \); opposite direction: change both signs
+  - **Answer:** \( \tfrac15(-3\mathbf i + 4\mathbf j) \)
+- WAEC 2017: Find the magnitude and direction (bearing) of \( \mathbf p = 5\mathbf i - 12\mathbf j \).
+  - **Solution:** \( |\mathbf p| = \sqrt{25 + 144} = 13 \); the vector points east 5 and south 12; angle below east \( = \tan^{-1}\tfrac{12}{5} = 67.38° \); bearing \( = 90° + 67.38° = 157.38° \)
+  - **Answer:** (13, 157.38°)
+
 ## Common traps
 - \( \overrightarrow{AB} = \mathbf b - \mathbf a \), not \( \mathbf a - \mathbf b \).
 - Bearings: i-component uses sin, j-component uses cos.
@@ -253,6 +314,13 @@ N['Vectors'] = r"""
 - Scalars, vectors and their representation.
 - Vector algebra, unit and position vectors, resolution.
 - Scalar and vector products.
+
+## Quick revision: memory hooks
+- 🧠 **"End minus start":** \( \overrightarrow{AB} = \mathbf b - \mathbf a \).
+- 🧠 **Magnitude "Pythagoras":** \( |a\mathbf i + b\mathbf j| = \sqrt{a^2 + b^2} \). Unit vector = vector ÷ its magnitude.
+- 🧠 **Dot product zero → perpendicular:** \( a_1b_1 + a_2b_2 = 0 \).
+- 🧠 **Angle between: \( \cos\theta = \dfrac{\mathbf a \cdot \mathbf b}{|\mathbf a||\mathbf b|} \).**
+- 🧠 **Bearings start at north and turn clockwise**; check which convention the question uses before resolving.
 """
 
 N['Statics'] = r"""
@@ -293,6 +361,23 @@ N['Statics'] = r"""
 - **Example:** A 40 kg body on a rough plane inclined at 30° is pushed by 420 N up the slope. Weight component down the slope \( = 400\sin 30° = 200 \) N (g = 10); \( R = 400\cos 30° = 346.4 \) N. If it is about to move up, friction acts down: \( 420 = 200 + F \Rightarrow F = 220 \) N, so \( \mu = \tfrac{220}{346.4} \approx 0.64 \).
 - **Smooth plane:** no friction; the force along the slope needed to hold a mass m is \( mg\sin\theta \) (5 kg on 30°: 25 N with g = 10).
 - **Angle of friction** λ: \( \tan\lambda = \mu \); a body rests on a rough incline when \( \tan\theta \le \mu \).
+
+## Past questions, step by step
+- WAEC 2011: Forces of 10 N and 15 N act at 120° to each other. Find the resultant.
+  - **Formula:** \( R^2 = P^2 + Q^2 + 2PQ\cos\theta \) (θ = angle **between** the forces)
+  - **Solution:** \( R^2 = 100 + 225 + 2(10)(15)\cos 120° \); \( = 325 - 150 = 175 \); \( R = \sqrt{175} = 5\sqrt7 \)
+  - **Answer:** \( 5\sqrt7 \) N
+- WAEC 2020: F = 3i − 12j, R = 7i + 5j and N = pi + qj keep a body in equilibrium. Find p and q.
+  - **Fact:** in equilibrium the forces add up to zero.
+  - **Solution:** i: \( 3 + 7 + p = 0 \Rightarrow p = -10 \); j: \( -12 + 5 + q = 0 \Rightarrow q = 7 \)
+  - **Answer:** p = −10, q = 7
+- WAEC 2023: A uniform beam PQ, 80 cm long and weighing 60 N, rests on a support X with PX = 30 cm. A mass m kg at P keeps it level. Find m (g = 10).
+  - **Method:** take moments about the support.
+  - **Solution:** the weight acts at the middle, 40 cm from P, so 10 cm beyond X; clockwise: \( 60 \times 10 = 600 \); anticlockwise: \( mg \times 30 \); \( 30mg = 600 \Rightarrow mg = 20 \) N; \( m = 2 \) kg
+  - **Answer:** 2.0 kg
+- WAEC 2009: Forces (10 N, 090°) and (6 N, 180°) act on a body. Find the resultant.
+  - **Solution:** 090° is east and 180° is south, so the forces are at right angles; \( R = \sqrt{10^2 + 6^2} = \sqrt{136} \approx 11.66 \)
+  - **Answer:** 11.7 N
 
 ## Common traps
 - In Lami's theorem use the angle **between the other two forces**, not the angle with the vertical.
@@ -337,6 +422,13 @@ N['Statics'] = r"""
 - Forces, resultants and equilibrium.
 - Lami's theorem and strings.
 - Moments and friction.
+
+## Quick revision: memory hooks
+- 🧠 **"Equilibrium = everything cancels":** sum of i-parts 0, sum of j-parts 0, and (for a beam) clockwise moments = anticlockwise moments.
+- 🧠 **Moment = force × perpendicular distance** from the pivot.
+- 🧠 **"Uniform beam weighs in the middle."**
+- 🧠 **Two forces: \( R^2 = P^2 + Q^2 + 2PQ\cos\theta \)** — 90° → Pythagoras; equal forces at θ → \( R = 2P\cos\tfrac{\theta}{2} \).
+- 🧠 **Friction "μR at most":** limiting friction \( F = \mu R \).
 """
 
 N['Dynamics'] = r"""
@@ -382,6 +474,21 @@ N['Dynamics'] = r"""
 - **Time of flight** \( \dfrac{2u\sin\alpha}{g} \); **greatest height** \( \dfrac{u^2\sin^2\alpha}{2g} \); **range** \( \dfrac{u^2\sin 2\alpha}{g} \) (greatest at 45°).
 - **Thrown horizontally** from a height h: time from \( h = \tfrac12 gt^2 \); distance = ut. A stone thrown at 30 m s⁻¹ from a 50 m cliff (g = 10): \( t = \sqrt{10} \approx 3.16 \) s, distance ≈ 94.9 m.
 
+## Past questions, step by step
+- WAEC 2009: A force F raises the speed of a 12 kg body from 5 m/s to 35 m/s in 5 s. Find F.
+  - **Formula:** \( a = \dfrac{v - u}{t} \); \( F = ma \)
+  - **Solution:** \( a = \dfrac{35 - 5}{5} = 6 \); \( F = 12 \times 6 = 72 \)
+  - **Answer:** 72 N
+- WAEC 2009: \( v = 3t^2 - 2t + 1 \). Find the acceleration at t = 3 s.
+  - **Solution:** \( a = \dfrac{dv}{dt} = 6t - 2 \); at t = 3: \( 18 - 2 = 16 \)
+  - **Answer:** 16 m/s²
+- WAEC 2010: Two particles start together with speeds 4 m/s and 5 m/s at 60° to each other. Find the distance between them after 2 s.
+  - **Solution:** distances 8 m and 10 m; cosine rule: \( d^2 = 64 + 100 - 2(8)(10)\cos 60° \); \( = 164 - 80 = 84 \); \( d = \sqrt{84} = 2\sqrt{21} \)
+  - **Answer:** \( 2\sqrt{21} \) m
+- WAEC 2008: A 5 kg body's velocity changes from \( \begin{pmatrix} 1 \\ 3 \end{pmatrix} \) to \( \begin{pmatrix} 4 \\ 7 \end{pmatrix} \). Find the size of its change in momentum.
+  - **Solution:** \( \Delta\mathbf v = \begin{pmatrix} 3 \\ 4 \end{pmatrix} \); \( |\Delta\mathbf v| = 5 \); \( m|\Delta\mathbf v| = 5 \times 5 = 25 \)
+  - **Answer:** 25 Ns
+
 ## Common traps
 - Choose a positive direction and keep the signs consistent (retardation is negative a).
 - F in F = ma is the **resultant** force.
@@ -426,4 +533,12 @@ N['Dynamics'] = r"""
 - Displacement, velocity, acceleration and their graphs.
 - Equations of motion and Newton's laws.
 - Impulse, momentum, collisions and projectiles.
+
+## Quick revision: memory hooks
+- 🧠 **"SUVAT — pick the equation without the letter you don't know":** \( v = u + at \), \( s = ut + \tfrac12at^2 \), \( v^2 = u^2 + 2as \), \( s = \tfrac{(u + v)}{2}t \).
+- 🧠 **"F = ma links forces to motion"**; resisting forces make a negative.
+- 🧠 **Calculus chain "s → v → a" (differentiate) and back "a → v → s" (integrate).**
+- 🧠 **Impulse = change in momentum = Ft = m(v − u).**
+- 🧠 **Grams to kilograms first:** 28 g = 0.028 kg.
+- 🧠 **Lift at constant velocity: reaction = weight** (no acceleration → forces balance).
 """

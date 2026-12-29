@@ -54,6 +54,15 @@ N['Sets'] = r"""
   - **Answer:** \( 50 - 50 = 0 \) like none.
 - **Probability from a Venn diagram:** \( P(A) = \dfrac{n(A)}{n(U)} \). If 25 guests chose from yam or plantain and x had both, find x from the total, then any probability is region ÷ 25.
 
+## Past questions, step by step
+- WAEC 2022: P = {multiples of 5}, Q = {multiples of 3} and R = {odd numbers} are subsets of \( \mu = \{x : 20 \le x \le 35\} \). Find \( (P \cup Q) \cap R \).
+  - **Method:** list each set inside the universal set first, then do the bracket.
+  - **Solution:** P = {20, 25, 30, 35}; Q = {21, 24, 27, 30, 33}; \( P \cup Q \) = {20, 21, 24, 25, 27, 30, 33, 35}; keep only the odd ones
+  - **Answer:** {21, 25, 27, 33, 35}
+- WAEC 2021: P = {factors of 36 divisible by 3} and Q = {even perfect squares from 0 to 36}. Find \( P \cap Q \).
+  - **Solution:** factors of 36: 1, 2, 3, 4, 6, 9, 12, 18, 36; divisible by 3: P = {3, 6, 9, 12, 18, 36}; even perfect squares: Q = {0, 4, 16, 36}; common element: 36
+  - **Answer:** {36}
+
 ## Common traps
 - Do not count the intersection twice: subtract it once in \( n(A \cup B) \).
 - "Only A" is not the same as "A": take away the overlaps.
@@ -99,6 +108,13 @@ N['Sets'] = r"""
 - Notation, subsets and power sets.
 - Union, intersection, complement and the laws of sets.
 - Two- and three-set Venn diagram problems.
+
+## Quick revision: memory hooks
+- 🧠 **"List first, combine later":** write out every set inside the universal set before using ∪, ∩ or ′.
+- 🧠 **"Cup collects (∪), cap catches only the common (∩)."**
+- 🧠 **De Morgan — "break the bar, change the sign":** \( (A \cup B)' = A' \cap B' \).
+- 🧠 **\( n(A \cup B) = n(A) + n(B) - n(A \cap B) \)** — "add, then take off the double count".
+- 🧠 **A set with n elements has \( 2^n \) subsets** — each element is either in or out.
 """
 
 N['Surds'] = r"""
@@ -141,6 +157,22 @@ N['Surds'] = r"""
 - **Example:** Solve \( \sqrt{4x - 3} - \sqrt{2x - 5} = 2 \).
   - **Solution:** \( \sqrt{4x - 3} = 2 + \sqrt{2x - 5} \Rightarrow 4x - 3 = 4 + 4\sqrt{2x - 5} + 2x - 5 \Rightarrow 2x - 2 = 4\sqrt{2x - 5} \Rightarrow (x - 1)^2 = 4(2x - 5) \Rightarrow x^2 - 10x + 21 = 0 \)
   - **Answer:** \( x = 3 \) or \( x = 7 \) (both check).
+
+## Past questions, step by step
+- WAEC 2008: Simplify \( \dfrac{\sqrt3 + \sqrt{48}}{\sqrt6} \).
+  - **Method:** simplify each surd (take out square factors), collect like surds, then rationalise.
+  - **Solution:** \( \sqrt{48} = \sqrt{16 \times 3} = 4\sqrt3 \); top \( = 5\sqrt3 \); \( \dfrac{5\sqrt3}{\sqrt6} = \dfrac{5}{\sqrt2} \); \( = \dfrac{5\sqrt2}{2} \)
+  - **Answer:** \( \dfrac{5\sqrt2}{2} \)
+- WAEC 2011: Evaluate \( \dfrac{1}{1 - \sin 60°} \) in surd form.
+  - **Solution:** \( \sin 60° = \tfrac{\sqrt3}{2} \); \( \dfrac{1}{1 - \frac{\sqrt3}{2}} = \dfrac{2}{2 - \sqrt3} \); multiply top and bottom by \( 2 + \sqrt3 \): \( \dfrac{2(2 + \sqrt3)}{4 - 3} \); \( = 4 + 2\sqrt3 \)
+  - **Answer:** \( 4 + 2\sqrt3 \)
+- WAEC 2006: \( (\sqrt3 - 5\sqrt2)(\sqrt3 + \sqrt2) = p + q\sqrt6 \). Find q.
+  - **Solution:** expand: \( 3 + \sqrt6 - 5\sqrt6 - 10 \); \( = -7 - 4\sqrt6 \)
+  - **Answer:** q = −4
+- WAEC 2016: Find cos 75° in surd form.
+  - **Formula:** \( \cos(A + B) = \cos A\cos B - \sin A\sin B \)
+  - **Solution:** \( \cos(45° + 30°) = \tfrac{\sqrt2}{2} \cdot \tfrac{\sqrt3}{2} - \tfrac{\sqrt2}{2} \cdot \tfrac12 \); \( = \tfrac{\sqrt2}{4}(\sqrt3 - 1) \)
+  - **Answer:** \( \dfrac{\sqrt2}{4}(\sqrt3 - 1) \)
 
 ## Common traps
 - \( \sqrt{a + b} \ne \sqrt a + \sqrt b \).
@@ -186,6 +218,12 @@ N['Surds'] = r"""
 - Simplifying and combining surds.
 - Rationalising denominators with the conjugate.
 - Equal surds and equations with roots.
+
+## Quick revision: memory hooks
+- 🧠 **"Hunt the biggest square":** \( \sqrt{48} = \sqrt{16 \times 3} = 4\sqrt3 \); only **like surds** add.
+- 🧠 **"Conjugate kills the root":** \( (a + \sqrt b)(a - \sqrt b) = a^2 - b \) — change the middle sign to rationalise.
+- 🧠 **FOIL for surd brackets:** First, Outer, Inner, Last; \( \sqrt a \times \sqrt a = a \).
+- 🧠 **Exact trig values become surds:** 30°, 45°, 60° and their sums (75° = 45° + 30°, 15° = 45° − 30°).
 """
 
 N['Binary Operations'] = r"""
@@ -231,6 +269,22 @@ N['Binary Operations'] = r"""
 - **Reading a table:** commutative if the table is symmetric about the leading diagonal; the identity is the element whose row repeats the column headings; a is its own inverse where e appears on the diagonal.
 - **Truth sets:** solve equations such as \( m \ast 7 = m \ast 4 \) by writing both sides with the rule.
 
+## Past questions, step by step
+- WAEC 2008: \( a \ast b = a^2 + b + ab \). Find x if \( 5 \ast x = 37 \).
+  - **Solution:** \( 5 \ast x = 25 + x + 5x \); \( 25 + 6x = 37 \); \( 6x = 12 \Rightarrow x = 2 \)
+  - **Answer:** x = 2
+- WAEC 2007: \( x \ast y = 3x + 3y - xy \). Find the identity element in terms of x.
+  - **Formula:** e is the identity when \( x \ast e = x \)
+  - **Solution:** \( 3x + 3e - xe = x \); \( 3e - xe = -2x \); \( e(3 - x) = -2x \); \( e = \dfrac{-2x}{3 - x} = \dfrac{2x}{x - 3} \)
+  - **Answer:** \( e = \dfrac{2x}{x - 3},\ x \ne 3 \)
+- WAEC 2022: \( x \,\Delta\, y = \sqrt{x + y - \tfrac{xy}{4}} \). Find \( 4 \,\Delta\, 3 \).
+  - **Solution:** \( \sqrt{4 + 3 - \tfrac{12}{4}} = \sqrt{7 - 3} = \sqrt4 = 2 \)
+  - **Answer:** 2
+- WAEC 2024: \( x \ast y = \dfrac{y^2 - x^2}{2xy} \). Evaluate \( -3 \ast 2 \).
+  - **Solution:** top: \( 4 - 9 = -5 \); bottom: \( 2(-3)(2) = -12 \); \( \dfrac{-5}{-12} = \dfrac{5}{12} \)
+  - **Answer:** \( \dfrac{5}{12} \)
+  - **Watch out:** here it is \( y^2 - x^2 \) (second minus first) — copy the order exactly.
+
 ## Common traps
 - Order matters: \( a \ast b \) puts a first in the formula.
 - An identity that depends on a is not an identity.
@@ -274,6 +328,13 @@ N['Binary Operations'] = r"""
 - Evaluating binary operations.
 - Closure, commutative, associative and distributive properties.
 - Identity elements, inverses and operation tables.
+
+## Quick revision: memory hooks
+- 🧠 **"Copy the rule, swap the letters":** first number for the first letter, second for the second.
+- 🧠 **Identity "changes nothing":** solve \( a \ast e = a \) for e. **Inverse "returns to e":** solve \( a \ast a^{-1} = e \).
+- 🧠 **"Find e before the inverse"** — the inverse equation needs e.
+- 🧠 **Commutative test: swap a and b in the rule** — same expression → commutative.
+- 🧠 **Negatives in brackets:** \( (-3)^2 = 9 \), but \( -3^2 = -9 \).
 """
 
 N['Logical Reasoning'] = r"""
@@ -314,6 +375,22 @@ N['Logical Reasoning'] = r"""
 ## Sets and logic
 - Logic matches sets: \( \wedge \leftrightarrow \cap \), \( \vee \leftrightarrow \cup \), \( \sim \leftrightarrow ' \), \( p \Rightarrow q \leftrightarrow P \subseteq Q \).
 - "All A are B" is drawn as A inside B; "No A is B" as two separate circles; "Some A are B" as overlapping circles.
+
+## Past questions, step by step
+- WAEC 2024: p is true and q is false. Which is false: \( [(p \Rightarrow q) \wedge q] \) joined to q by ⇒, ⇔, ∧ or ∨ with ~q?
+  - **Method:** work out the inside bracket once, then test each option.
+  - **Solution:** \( p \Rightarrow q \): T ⇒ F = **F**; \( F \wedge q = F \wedge F = F \); call it B = F; \( B \Rightarrow q \): F ⇒ F = T; \( B \Leftrightarrow q \): F ⇔ F = T; \( B \wedge q \): F ∧ F = **F**; \( B \vee \sim q \): F ∨ T = T
+  - **Answer:** \( [(p \Rightarrow q) \wedge q] \wedge q \)
+- WAEC 2009: \( p \Rightarrow q \). Which is a valid conclusion?
+  - **Fact:** a statement and its **contrapositive** always say the same thing.
+  - **Answer:** \( \sim q \Rightarrow \sim p \)
+  - **Watch out:** the converse (\( q \Rightarrow p \)) and the inverse (\( \sim p \Rightarrow \sim q \)) are **not** valid.
+- WAEC 2021: x: Benita is polite; y: she is neat; z: she is intelligent. Symbolise "Benita is neat if and only if she is neither polite nor intelligent".
+  - **Solution:** "if and only if" → ⇔; "neither x nor z" → \( \sim x \wedge \sim z \)
+  - **Answer:** \( y \Leftrightarrow (\sim x \wedge \sim z) \)
+- WAEC 2019: p: birds fly; q: the sky is blue; r: the grass is green. Symbolise "If the grass is green and the sky is not blue, then the birds do not fly".
+  - **Solution:** the "if" part: \( r \wedge \sim q \); the "then" part: \( \sim p \)
+  - **Answer:** \( (r \wedge \sim q) \to \sim p \)
 
 ## Common traps
 - \( p \Rightarrow q \) is **true** when p is false, whatever q is.
@@ -358,6 +435,13 @@ N['Logical Reasoning'] = r"""
 - Statements, negation and connectives.
 - Truth tables, tautologies and equivalences.
 - Converse, contrapositive and valid deductions.
+
+## Quick revision: memory hooks
+- 🧠 **"An arrow only fails when True leads to False":** T ⇒ F is the **only** false implication.
+- 🧠 **"AND needs both, OR needs one":** ∧ is true only when both are true; ∨ is false only when both are false.
+- 🧠 **"If and only if = same truth":** ⇔ is true when both sides match.
+- 🧠 **"Contrapositive: flip AND negate"** — \( \sim q \Rightarrow \sim p \) is the same as \( p \Rightarrow q \).
+- 🧠 **Words to symbols:** "but", "although", "and" → ∧; "neither … nor" → \( \sim \cdot \wedge \sim \cdot \); "unless" → ∨.
 """
 
 N['Functions'] = r"""
@@ -397,6 +481,23 @@ N['Functions'] = r"""
   - **Solution:** \( g(f(x)) = \dfrac{\frac{x - 3}{2x - 1} - 1}{\frac{x - 3}{2x - 1} + 1} = \dfrac{x - 3 - 2x + 1}{x - 3 + 2x - 1} \)
   - **Answer:** \( g \circ f(x) = \dfrac{-x - 2}{3x - 4} \)
 - \( (f \circ g)^{-1} = g^{-1} \circ f^{-1} \) (undo in reverse order).
+
+## Past questions, step by step
+- WAEC 2008: \( f : x \to \dfrac{x + 3}{x - 2},\ x \ne 2 \). Find \( f^{-1} \).
+  - **Method:** write y = f(x), swap to make x the subject, then rename.
+  - **Solution:** \( y = \dfrac{x + 3}{x - 2} \); \( xy - 2y = x + 3 \); \( xy - x = 2y + 3 \); \( x(y - 1) = 2y + 3 \); \( x = \dfrac{2y + 3}{y - 1} \)
+  - **Answer:** \( f^{-1} : x \to \dfrac{2x + 3}{x - 1},\ x \ne 1 \)
+- WAEC 2011: \( f : x \to x^2 - x - 6 \) and \( g : x \to x - 1 \). Find \( f \circ g(3) \).
+  - **Method:** \( f \circ g \) means g first, then f.
+  - **Solution:** \( g(3) = 2 \); \( f(2) = 4 - 2 - 6 = -4 \)
+  - **Answer:** −4
+- WAEC 2025: \( f(x) = \dfrac{1}{2 - x} \). Find \( f^{-1}\left(-\tfrac12\right) \).
+  - **Shortcut:** \( f^{-1}(a) \) is the x that makes f(x) = a.
+  - **Solution:** \( \dfrac{1}{2 - x} = -\dfrac12 \); \( 2 - x = -2 \); \( x = 4 \)
+  - **Answer:** 4
+- WAEC 2010: The domain of \( g(x) = x^2 + 3x - 5 \) is {factors of 6}. Find the range.
+  - **Solution:** domain {1, 2, 3, 6}; g(1) = −1; g(2) = 5; g(3) = 13; g(6) = 49
+  - **Answer:** {−1, 5, 13, 49}
 
 ## Common traps
 - \( f^{-1}(x) \) is not \( \dfrac{1}{f(x)} \).
@@ -441,6 +542,13 @@ N['Functions'] = r"""
 - Domain, co-domain, range and types of mappings.
 - Inverse functions and how to find them.
 - Composite functions.
+
+## Quick revision: memory hooks
+- 🧠 **"f∘g: read right to left"** — g acts first, then f.
+- 🧠 **Inverse "swap and solve":** y = f(x), make x the subject, then rename y as x.
+- 🧠 **"Inverse at a number? Don't find the formula"** — solve f(x) = that number.
+- 🧠 **Domain = what may go in; range = what comes out.** Forbidden inputs: a zero bottom, a negative under a square root.
+- 🧠 **One-to-one = "no two inputs share an output"** (horizontal-line test).
 """
 
 N['Polynomial Functions'] = r"""
@@ -492,6 +600,22 @@ N['Polynomial Functions'] = r"""
 - **Divisible by a quadratic:** if \( x^2 + x - 6 = (x + 3)(x - 2) \) divides f(x), then \( f(-3) = 0 \) and \( f(2) = 0 \).
 - **Identity method:** compare coefficients. If \( 2x^3 + mx^2 + nx + 11 = (x^2 + 5x + 1)(2x - 5) + 30x + 16 \), expand and compare: \( m = 5 \), \( n = 7 \).
 
+## Past questions, step by step
+- WAEC 2009: (x + 3) is a factor of \( x^3 + 3x^2 + nx - 12 \). Find n.
+  - **Formula (factor theorem):** \( x - a \) is a factor when f(a) = 0; here a = −3.
+  - **Solution:** \( f(-3) = -27 + 27 - 3n - 12 \); \( -3n - 12 = 0 \); \( n = -4 \)
+  - **Answer:** n = −4
+- WAEC 2016: The remainder when \( x^3 - 2x + m \) is divided by x − 1 equals the remainder when \( 2x^3 + x - m \) is divided by 2x + 1. Find m.
+  - **Solution:** first: \( f(1) = 1 - 2 + m = m - 1 \); second, use \( x = -\tfrac12 \): \( 2\left(-\tfrac18\right) - \tfrac12 - m = -\tfrac34 - m \); \( m - 1 = -\tfrac34 - m \); \( 2m = \tfrac14 \Rightarrow m = \tfrac18 \)
+  - **Answer:** \( m = \tfrac18 \)
+- WAEC 2017: α and β are the roots of \( 2x^2 - 3x + 4 = 0 \). Find \( \dfrac{\alpha}{\beta} + \dfrac{\beta}{\alpha} \).
+  - **Formula:** \( \alpha + \beta = -\tfrac{b}{a} \), \( \alpha\beta = \tfrac{c}{a} \), \( \alpha^2 + \beta^2 = (\alpha + \beta)^2 - 2\alpha\beta \)
+  - **Solution:** \( \alpha + \beta = \tfrac32 \); \( \alpha\beta = 2 \); \( \alpha^2 + \beta^2 = \tfrac94 - 4 = -\tfrac74 \); \( \dfrac{\alpha^2 + \beta^2}{\alpha\beta} = -\tfrac74 \div 2 = -\tfrac78 \)
+  - **Answer:** \( -\tfrac78 \)
+- WAEC 2010: The roots of a quadratic are \( 3 - \sqrt3 \) and \( 3 + \sqrt3 \). Find the equation.
+  - **Solution:** sum = 6; product \( = 9 - 3 = 6 \); \( x^2 - (\text{sum})x + \text{product} = 0 \)
+  - **Answer:** \( x^2 - 6x + 6 = 0 \)
+
 ## Common traps
 - Divide by \( (x + 2) \) means substitute \( x = -2 \).
 - Reverse the inequality sign when dividing by a negative number.
@@ -537,4 +661,11 @@ N['Polynomial Functions'] = r"""
 - Linear and quadratic functions, completing the square and the discriminant.
 - Sum and product of roots.
 - Remainder and factor theorems, cubics and inequalities.
+
+## Quick revision: memory hooks
+- 🧠 **"Plug in the opposite":** divisor x − a → f(a); x + 3 → f(−3); 2x + 1 → \( f(-\tfrac12) \).
+- 🧠 **"Remainder 0 ⟺ factor."**
+- 🧠 **Roots: "minus b over a, c over a"** — sum \( -\tfrac{b}{a} \), product \( \tfrac{c}{a} \).
+- 🧠 **Symmetric expressions go back to sum and product:** \( \alpha^2 + \beta^2 = (\alpha + \beta)^2 - 2\alpha\beta \).
+- 🧠 **Build an equation: "x² − sum x + product".**
 """

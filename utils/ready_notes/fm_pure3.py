@@ -48,6 +48,19 @@ N['Trigonometry'] = r"""
 - **Multiple angles:** for \( \tan(2x - 15°) = 1 \), \( 2x - 15° = 45°, 225°, 405°, 585° \), so \( x = 30°, 120°, 210°, 300° \) — widen the range for the inside angle.
 - **Graphs:** \( y = \sin x \) and \( y = \cos x \) have period 360° and amplitude 1; \( y = \sin 2x \) has period 180°; \( y = a\cos x + b\sin x \) has maximum \( \sqrt{a^2 + b^2} \). Roots of \( f(x) = g(x) \) are the x-values where the two graphs cross.
 
+## Past questions, step by step
+- WAEC 2009: An arc of length 10.8 cm subtends 1.2 radians at the centre. Find the radius.
+  - **Formula:** \( s = r\theta \) (θ in radians)
+  - **Solution:** \( r = \dfrac{s}{\theta} = \dfrac{10.8}{1.2} = 9 \)
+  - **Answer:** 9.0 cm
+- WAEC 2006: A sector of area 3 cm² subtends 1.5 radians. Find the radius.
+  - **Formula:** \( A = \tfrac12 r^2\theta \)
+  - **Solution:** \( 3 = \tfrac12 r^2 (1.5) \); \( 3 = 0.75r^2 \); \( r^2 = 4 \Rightarrow r = 2 \)
+  - **Answer:** 2 cm
+- WAEC 2025: Find cos 165° in surd form.
+  - **Solution:** 165° is in the second quadrant, where cos is negative; \( \cos 165° = -\cos 15° \); \( \cos 15° = \cos(45° - 30°) = \tfrac{\sqrt2}{2}\cdot\tfrac{\sqrt3}{2} + \tfrac{\sqrt2}{2}\cdot\tfrac12 \); \( = \tfrac{\sqrt6 + \sqrt2}{4} \)
+  - **Answer:** \( -\tfrac14(\sqrt6 + \sqrt2) \)
+
 ## Common traps
 - \( \sin 2A \ne 2\sin A \).
 - Reject \( \cos\theta = 3 \) or \( \sin\theta = -2 \): sine and cosine lie between −1 and 1.
@@ -91,6 +104,13 @@ N['Trigonometry'] = r"""
 - Ratios, special angles, radians and identities.
 - Sine and cosine rules, bearings.
 - Compound angles, trig equations and graphs.
+
+## Quick revision: memory hooks
+- 🧠 **"All Students Take Chemistry"** — positive ratios in quadrants 1 to 4: All, Sin, Tan, Cos.
+- 🧠 **Radian formulas are clean:** arc \( s = r\theta \), sector \( A = \tfrac12 r^2\theta \). Change degrees with \( \times \tfrac{\pi}{180} \).
+- 🧠 **Compound angles:** "sin keeps the sign, cos changes it": \( \sin(A \pm B) = \sin A\cos B \pm \cos A\sin B \), \( \cos(A \pm B) = \cos A\cos B \mp \sin A\sin B \).
+- 🧠 **Double angle:** \( \sin 2A = 2\sin A\cos A \); \( \cos 2A = 1 - 2\sin^2 A = 2\cos^2 A - 1 \).
+- 🧠 **\( \sin^2 + \cos^2 = 1 \)** — divide by \( \cos^2 \) for \( 1 + \tan^2 = \sec^2 \).
 """
 
 N['Co-ordinate Geometry'] = r"""
@@ -131,6 +151,24 @@ N['Co-ordinate Geometry'] = r"""
 ## The parabola
 - \( y^2 = 4ax \): vertex (0, 0), focus (a, 0), directrix \( x = -a \). Every point is equidistant from the focus and the directrix.
 - \( y = ax^2 + bx + c \) is a parabola with axis \( x = -\tfrac{b}{2a} \).
+
+## Past questions, step by step
+- WAEC 2016: E(−2, −1) and F(3, 2) are the ends of a diameter. Find the equation of the circle.
+  - **Formula (diameter form):** \( (x - x_1)(x - x_2) + (y - y_1)(y - y_2) = 0 \)
+  - **Solution:** \( (x + 2)(x - 3) + (y + 1)(y - 2) = 0 \); \( x^2 - x - 6 + y^2 - y - 2 = 0 \)
+  - **Answer:** \( x^2 + y^2 - x - y - 8 = 0 \)
+- WAEC 2021: Find the radius of \( 2x^2 - 4x + 2y^2 - 6y - 2 = 0 \).
+  - **Method:** make the \( x^2 \) and \( y^2 \) coefficients 1 first.
+  - **Solution:** divide by 2: \( x^2 + y^2 - 2x - 3y - 1 = 0 \); centre \( \left(1, \tfrac32\right) \); \( r^2 = 1 + \tfrac94 + 1 = \tfrac{17}{4} \); \( r = \tfrac{\sqrt{17}}{2} \)
+  - **Answer:** \( \dfrac{\sqrt{17}}{2} \)
+- WAEC 2018: Find the tangent to \( x^2 + y^2 - 4x - 2y = 0 \) at (1, 3).
+  - **Fact:** the tangent is perpendicular to the radius at the point of contact.
+  - **Solution:** centre (2, 1); radius gradient \( \dfrac{3 - 1}{1 - 2} = -2 \); tangent gradient \( \tfrac12 \); \( y - 3 = \tfrac12(x - 1) \); \( 2y - 6 = x - 1 \)
+  - **Answer:** \( 2y - x - 5 = 0 \)
+- WAEC 2017: Find the line of symmetry of \( y = 5 - x - 2x^2 \).
+  - **Formula:** \( x = -\dfrac{b}{2a} \)
+  - **Solution:** a = −2, b = −1; \( x = -\dfrac{-1}{2(-2)} = -\tfrac14 \)
+  - **Answer:** \( x = -\tfrac14 \)
 
 ## Common traps
 - Perpendicular gradients multiply to −1: \( 2 \) and \( -\tfrac12 \).
@@ -175,6 +213,13 @@ N['Co-ordinate Geometry'] = r"""
 - Distance, mid-point, division and straight lines.
 - Circles, tangents and loci.
 - The parabola.
+
+## Quick revision: memory hooks
+- 🧠 **Circle \( x^2 + y^2 + 2gx + 2fy + c = 0 \): "centre is minus half the x and y numbers"** → (−g, −f); \( r = \sqrt{g^2 + f^2 - c} \).
+- 🧠 **"Divide first":** the \( x^2 \) and \( y^2 \) coefficients must both be 1 before reading the centre.
+- 🧠 **"Tangent meets radius at 90°"** → tangent gradient = negative reciprocal of the radius gradient.
+- 🧠 **Diameter ends known? Use \( (x - x_1)(x - x_2) + (y - y_1)(y - y_2) = 0 \)** — no centre needed.
+- 🧠 **Parabola turns at \( x = -\tfrac{b}{2a} \)** — its line of symmetry.
 """
 
 N['Differentiation'] = r"""
@@ -227,6 +272,23 @@ N['Differentiation'] = r"""
 - **Motion:** \( v = \dfrac{ds}{dt} \), \( a = \dfrac{dv}{dt} = \dfrac{d^2s}{dt^2} \); at rest when v = 0.
 - **Max/min problems:** write the quantity in one variable, differentiate, set to 0, and check the nature.
 
+## Past questions, step by step
+- WAEC 2010: A stone's height is \( h = 45t - 9t^2 \). Find the maximum height.
+  - **Solution:** \( \dfrac{dh}{dt} = 45 - 18t = 0 \Rightarrow t = 2.5 \); \( h = 45(2.5) - 9(2.5)^2 \); \( = 112.5 - 56.25 = 56.25 \)
+  - **Answer:** 56.25 m
+- WAEC 2013: Given \( x^2 + xy - 5 = 0 \), find \( \dfrac{dy}{dx} \).
+  - **Method (implicit):** differentiate every term in x; xy needs the product rule.
+  - **Solution:** \( 2x + \left(y + x\dfrac{dy}{dx}\right) = 0 \); \( x\dfrac{dy}{dx} = -(2x + y) \); \( \dfrac{dy}{dx} = -\dfrac{2x + y}{x} \)
+  - **Answer:** \( \dfrac{-(2x + y)}{x} \)
+- WAEC 2012: Differentiate \( \dfrac{x}{x + 1} \).
+  - **Formula (quotient rule):** \( \dfrac{vu' - uv'}{v^2} \)
+  - **Solution:** u = x, v = x + 1; \( \dfrac{(x + 1)(1) - x(1)}{(x + 1)^2} = \dfrac{1}{(x + 1)^2} \)
+  - **Answer:** \( \dfrac{1}{(x + 1)^2} \)
+- WAEC 2014: Differentiate \( \sqrt[3]{3x^3 + 1} \).
+  - **Formula (chain rule):** \( \dfrac{d}{dx}u^n = nu^{n-1}\dfrac{du}{dx} \)
+  - **Solution:** \( (3x^3 + 1)^{1/3} \); \( \tfrac13(3x^3 + 1)^{-2/3} \times 9x^2 \); \( = \dfrac{3x^2}{\sqrt[3]{(3x^3 + 1)^2}} \)
+  - **Answer:** \( \dfrac{3x^2}{\sqrt[3]{(3x^3 + 1)^2}} \)
+
 ## Common traps
 - Differentiate the inside too (chain rule).
 - In the quotient rule the order is \( v u' - u v' \) on top.
@@ -271,6 +333,13 @@ N['Differentiation'] = r"""
 - Limits and first principles.
 - Rules for polynomials, products, quotients, chains, trig, exponential and log functions.
 - Tangents, normals, stationary points, rates and small changes.
+
+## Quick revision: memory hooks
+- 🧠 **"Power down, one off":** \( x^n \to nx^{n-1} \).
+- 🧠 **Chain "outside, then inside".** Product "first d-second + second d-first". Quotient "low d-high minus high d-low, over low squared".
+- 🧠 **Implicit: "every y gets a dy/dx tag"** when you differentiate it; then collect the dy/dx terms.
+- 🧠 **Max/min: "flat top, flat bottom"** → derivative 0; second derivative negative = maximum.
+- 🧠 **"Divide before you differentiate"** when the bottom is a single term: \( \tfrac{5x^3 + x^2}{x} = 5x^2 + x \).
 """
 
 N['Integration'] = r"""
@@ -318,6 +387,21 @@ N['Integration'] = r"""
   - **Solution:** \( 0.125[3 + 1.5 + 2(2.8235 + 2.4 + 1.92)] = 0.125(18.787) \)
   - **Answer:** \( \approx 2.348 \) (the exact value is \( \tfrac{3\pi}{4} \approx 2.356 \))
 
+## Past questions, step by step
+- WAEC 2012: Evaluate \( \int_{-2}^{3}(3x^2 - 2x - 12)\,dx \).
+  - **Solution:** \( [x^3 - x^2 - 12x]_{-2}^{3} \); at 3: \( 27 - 9 - 36 = -18 \); at −2: \( -8 - 4 + 24 = 12 \); \( -18 - 12 = -30 \)
+  - **Answer:** −30
+- WAEC 2022: Evaluate \( \int_0^1 x^2(x^3 + 2)^3\,dx \).
+  - **Method (substitution):** let \( u = x^3 + 2 \), so \( du = 3x^2\,dx \); the limits become 2 and 3.
+  - **Solution:** \( \tfrac13\int_2^3 u^3\,du \); \( = \tfrac13\left[\tfrac{u^4}{4}\right]_2^3 \); \( = \tfrac{1}{12}(81 - 16) = \tfrac{65}{12} \)
+  - **Answer:** \( \tfrac{65}{12} \)
+- WAEC 2020: If \( \int_0^3 (px^2 + 16)\,dx = 129 \), find p.
+  - **Solution:** \( \left[\tfrac{px^3}{3} + 16x\right]_0^3 = 9p + 48 \); \( 9p + 48 = 129 \); \( 9p = 81 \Rightarrow p = 9 \)
+  - **Answer:** 9
+- WAEC 2017: Evaluate \( \int_{-1}^{0}(x + 1)(x - 2)\,dx \).
+  - **Solution:** expand: \( x^2 - x - 2 \); \( \left[\tfrac{x^3}{3} - \tfrac{x^2}{2} - 2x\right]_{-1}^{0} \); at 0: 0; at −1: \( -\tfrac13 - \tfrac12 + 2 = \tfrac76 \); \( 0 - \tfrac76 = -\tfrac76 \)
+  - **Answer:** \( -\tfrac76 \)
+
 ## Common traps
 - Add c to every indefinite integral.
 - \( \int x^{-1}\,dx = \ln|x| \), not \( \tfrac{x^0}{0} \).
@@ -362,4 +446,11 @@ N['Integration'] = r"""
 - Indefinite and definite integrals.
 - Substitution, trigonometric and partial-fraction integrals.
 - Areas, volumes, kinematics and the trapezium rule.
+
+## Quick revision: memory hooks
+- 🧠 **"Up one, divide by the new power"** — and "+ c" for indefinite integrals.
+- 🧠 **"Top minus bottom"** for limits — work each value in brackets to save the signs.
+- 🧠 **Bracket to a power, linear inside: "divide by the inside's x-number too":** \( \int (ax + b)^n dx = \dfrac{(ax + b)^{n+1}}{a(n + 1)} \).
+- 🧠 **Spot the derivative outside:** \( x^2 \) outside \( (x^3 + 2)^3 \) → substitute \( u = x^3 + 2 \).
+- 🧠 **"Expand or split first":** brackets multiplied out; fractions over a single term divided out.
 """
