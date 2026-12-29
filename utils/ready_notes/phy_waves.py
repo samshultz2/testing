@@ -487,6 +487,9 @@ N['Propagation of sound waves'] = r"""
 - Sound = **longitudinal mechanical waves** from vibrating objects.
 - **Bell jar:** pump out the air → bell fades; light still passes.
 - Hearing range **20 Hz – 20 kHz**; above = **ultrasound**, below = **infrasound**.
+- **Key points:** sound is a longitudinal mechanical wave; it needs particles to pass it on.
+- ⚡ A bell in a jar fades as the air is pumped out: **no medium, no sound** (you still see the hammer move).
+- **Watch out:** light and radio waves cross a vacuum; sound cannot.
 
 === Step: Speed of sound ===
 ## Speed 🧠 "Steel 5000, Water 1500, Air 340"
@@ -501,6 +504,9 @@ N['Propagation of sound waves'] = r"""
 - Needs ≥ **0.1 s** delay → wall at least **17 m** away.
 - Between two cliffs: echoes at 2 s and 3 s → cliffs **825 m** apart.
 - **SONAR:** 0.8 s in water at 1500 m/s → depth **600 m**.
+- **Formula:** 2d = vt.
+- ⚡ Echo from the sea bed after 4 s at 1500 m/s → **3000 m**. ⚡ Echo from a cliff after 2 s at 330 m/s → **330 m**.
+- **Watch out:** never forget to halve the time (or double the distance).
 
 === Step: Reverberation and uses ===
 ## Reverberation 🧠 "Too many echoes Blur the words"
@@ -514,6 +520,18 @@ N['Propagation of sound waves'] = r"""
 - Speed of sound in different media and factors affecting it.
 - Echoes and their calculations.
 - Reverberation; uses and drawbacks.
+
+## Quick revision: memory hooks
+- 🧠 **"In space no one can hear you scream":** sound needs a medium.
+- 🧠 **"Steel 5000, Water 1500, Air 330."**
+- 🧠 **"Heat speeds it, pressure doesn't."** v ∝ √T.
+- 🧠 **"There and back: divide by two"** for echoes (2d = vt).
+- 🧠 **"Echo is One clear repeat; Reverberation Rolls on."**
+- 🧠 **"Pads on the walls kill the reverb."**
+
+## Quick revision: relationships
+- **v = d/t; echo 2d = vt; v = fλ.**
+- **v₂/v₁ = √(T₂/T₁) (kelvin); in a solid v = √(E/ρ).**
 """
 
 N['Characteristics of sound waves'] = r"""

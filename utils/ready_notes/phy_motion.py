@@ -648,12 +648,18 @@ N['Simple harmonic motion (S.H.M)'] = r"""
 - Examples: **pendulum, mass on a spring, tuning fork, bobbing test tube, U-tube liquid**.
 - **Amplitude** = max displacement; **period T** = time for one oscillation; **f = 1/T**; **ω = 2πf**.
 - 20 swings in 40 s → T = **2 s**, f = **0.5 Hz**.
+- **Key points:** in S.H.M. the acceleration is proportional to the displacement and points back to the centre. Amplitude = the largest displacement; period = time for one full swing.
+- ⚡ 10 oscillations in 8.0 s → T = **0.8 s**, f = **1.25 Hz**.
+- **Watch out:** one oscillation is there **and back**, not just from one end to the other.
 
 === Step: Speed and acceleration ===
 ## Where things peak 🧠 "Speed Centre, Acceleration Ends"
 - **v = ω√(A² − x²)**; **v_max = ωA** at the centre; **v = 0** at the ends.
 - **a = −ω²x**; **a_max = ω²A** at the ends; **a = 0** at the centre.
 - A = 0.1 m, T = 2 s → ω = π, v_max = **0.314 m/s**, a_max = **0.99 m/s²**.
+- **Formula:** v_max = ωA at the centre; a_max = ω²A at the ends; ω = 2π/T.
+- ⚡ T = 0.02 s, A = 0.25 m → **≈ 78.5 m/s** at the centre.
+- **Watch out:** at the ends the speed is zero but the acceleration is greatest.
 
 === Step: Pendulums and springs ===
 ## Periods 🧠 "Pendulum: Length over g. Spring: Mass over k"
@@ -661,6 +667,9 @@ N['Simple harmonic motion (S.H.M)'] = r"""
 - **4 × length → 2 × period**; plot **T² vs l**, g = 4π²/slope.
 - **Spring T = 2π√(m/k)**: 0.4 kg, 40 N/m → **0.63 s**.
 - Clock slow in heat (longer l), at the equator or on the moon (smaller g).
+- **Formula:** T = 2π√(L/g); T = 2π√(m/k).
+- ⚡ Length doubled → 2.0 s becomes **2.83 s**. ⚡ 17.0 s → 8.5 s after shortening 1.5 m → L = **2 m**.
+- **Watch out:** the bob's mass does not change a pendulum's period.
 
 === Step: Energy and resonance ===
 ## Energy and resonance 🧠 "KE in the middle, PE at the ends; Match the frequency, Max the amplitude"
@@ -674,6 +683,18 @@ N['Simple harmonic motion (S.H.M)'] = r"""
 - Velocity and acceleration; v_max and a_max.
 - Pendulum and spring periods.
 - Energy, damping, forced vibration and resonance.
+
+## Quick revision: memory hooks
+- 🧠 **"Always pulled home, harder the further":** a = −ω²x.
+- 🧠 **"Speed at the Centre, Stop at the ends; Acceleration at the ends."**
+- 🧠 **"Pendulum: Length Leads, mass doesn't matter."** T = 2π√(L/g).
+- 🧠 **"Four times the length, twice the period."**
+- 🧠 **"Same length, same swing"** (Barton's pendulums resonate).
+- 🧠 **"Break step on the bridge."**
+
+## Quick revision: relationships
+- **T = 1/f; ω = 2π/T; a = −ω²x; v_max = ωA; a_max = ω²A.**
+- **Pendulum T = 2π√(L/g); spring T = 2π√(m/k).**
 """
 
 N['Gravitational field'] = r"""

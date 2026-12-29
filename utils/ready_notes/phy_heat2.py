@@ -239,6 +239,16 @@ N['Molecular nature of matter'] = r"""
 - Brownian motion and diffusion.
 - Cohesion, adhesion, angle of contact, surface tension.
 - Capillarity and its applications.
+
+## Quick revision: memory hooks
+- 🧠 **"Pollen dances = molecules move"** (Brownian motion).
+- 🧠 **"Smell travels by diffusion; light ones and hot ones are faster."**
+- 🧠 **"Solids Shake, Liquids Slide, Gases Go anywhere."**
+- 🧠 **"Cohesion = Co-workers (same kind); Adhesion = Add-on (different kinds)."**
+- 🧠 **"Water Wets: Adhesion wins; Mercury Marbles: cohesion wins."**
+- 🧠 **"Heat or soap cuts surface tension."**
+- 🧠 **"Thin tube, tall rise"** (capillarity).
+- 🧠 **"A straw isn't capillarity, it's air pressure."**
 """
 
 N['Kinetic theory'] = r"""

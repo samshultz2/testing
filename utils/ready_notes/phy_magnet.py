@@ -421,6 +421,9 @@ N['Electromagnetic induction'] = r"""
 - **Ideal: VₚIₚ = VₛIₛ**: 24 W at 12 V → primary **0.1 A**.
 - **Step-up** at power stations; **step-down** in chargers. **Need a.c.**
 - Losses: **copper (thick wire), eddy currents (laminate), hysteresis (soft iron), leakage (wind together)**.
+- **Formula:** Vs/Vp = Ns/Np = Ip/Is.
+- ⚡ 240 V with 3000 : 500 turns → **40 V**. ⚡ 2.2 kV → 110 V, 25 secondary turns → **500** primary turns.
+- **Watch out:** stepping the voltage down steps the current **up** by the same factor.
 
 === Step: The induction coil ===
 ## Induction coil 🧠 "Make-and-break makes a big spark"
@@ -434,6 +437,19 @@ N['Electromagnetic induction'] = r"""
 - Factors affecting induced e.m.f.; Fleming's right-hand rule.
 - A.c. and d.c. generators.
 - Transformers and the induction coil.
+
+## Quick revision: memory hooks
+- 🧠 **"No change, no current":** flux must change (move it, or switch it).
+- 🧠 **"Lenz Leans against the change"** (energy is conserved).
+- 🧠 **Right hand for geneRators, Left hand for motors.**
+- 🧠 **"Slip rings Supply a.c.; Split ring Straightens to d.c."**
+- 🧠 **"Volts follow turns; amps go the other way."**
+- 🧠 **"Laminate to kill eddies."**
+- 🧠 **"Capacitor Calms the sparks"** on an induction coil.
+
+## Quick revision: relationships
+- **E = NΔΦ/Δt; E = BLv.**
+- **Vs/Vp = Ns/Np = Ip/Is; efficiency = VsIs/VpIp × 100 %.**
 """
 
 N['Inductance'] = r"""

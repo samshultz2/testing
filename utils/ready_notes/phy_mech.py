@@ -621,6 +621,9 @@ N['Elasticity'] = r"""
 - 2 N stretches 4 cm → k = **50 N/m**; 5 N → **10 cm**.
 - Always use **extension = new length − natural length**: 20 cm → 24 cm under 6 N, so 9 N → **26 cm**.
 - **Series:** k/2 (stretch more). **Parallel:** 2k (stretch less).
+- **Formula:** F = ke; k = F/e (N/m).
+- ⚡ 10 g → 5 cm, so 15 g → **7.5 cm**. ⚡ 20 g → 14 cm, 30 g → 16 cm → natural length **10 cm**.
+- **Watch out:** e is the **extension** (new length − natural length), not the total length.
 
 === Step: Loading to breaking point ===
 ## The graph 🧠 "Proportional, Elastic, Yield, Break: PEYB"
@@ -635,6 +638,9 @@ N['Elasticity'] = r"""
 - **E = stress/strain = Fl/(Ae)**.
 - Steel: 100 N, 10⁻⁶ m², 2 m, 1 mm → stress 10⁸, strain 5 × 10⁻⁴, **E = 2 × 10¹¹ Pa**.
 - Measured with **Searle's apparatus** (long thin wire, reference wire).
+- **Formula:** E = stress/strain = FL/(Ae).
+- ⚡ Stress 10⁷ Pa, strain 0.005 → **2 × 10⁹ Pa**. ⚡ 0.3 cm radius wire with 15 N → **≈ 5.3 × 10⁵ Pa**.
+- **Watch out:** use the cross-sectional area πr², with r in metres.
 
 === Step: Spring balance and energy stored ===
 ## Energy 🧠 "Half F times e"
@@ -642,10 +648,25 @@ N['Elasticity'] = r"""
 - **Work done = ½Fe = ½ke²** = area under the graph: k = 200, e = 0.1 m → **1 J**.
 - **Per unit volume = ½ × stress × strain** (J/m³).
 - Uses: suspensions, mattresses, catapults, trampolines.
+- **Formula:** energy = ½Fe = ½ke².
+- ⚡ k = 500 N/m, 5 cm → **0.625 J**. ⚡ 200 N stores 0.16 J → 400 N stores **0.64 J**.
+- **Watch out:** change cm to m before squaring.
 
 ## Quick summary
 - Elasticity; Hooke's law; spring constant.
 - Elastic limit, yield point, breaking point.
 - Stress, strain, Young's modulus.
 - Spring balance; energy stored in a stretched spring.
+
+## Quick revision: memory hooks
+- 🧠 **"F equals K E":** Force = k × Extension (only until the elastic limit).
+- 🧠 **"Two lengths? Difference gives k, then step back to natural."**
+- 🧠 **"Proportional, Elastic, Yield, Break" — "Please Eat Your Breakfast"** for the graph in order.
+- 🧠 **"Stress is Force per Area, Strain is Stretch per Length."**
+- 🧠 **"Half F times e"** for the energy stored.
+- 🧠 **"Double the force, four times the energy."**
+
+## Quick revision: relationships
+- **F = ke; stress = F/A; strain = e/L; E = (F/A)/(e/L) = FL/(Ae).**
+- **Energy = ½Fe = ½ke².**
 """

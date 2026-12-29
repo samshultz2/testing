@@ -599,12 +599,29 @@ N['Glass prism and lenses'] = r"""
 - u = 5, f = 10 → **v = −10** (virtual), m = 2.
 - **Newton: xy = f²**; real image 3× on a screen 40 cm away → f = **7.5 cm**.
 - Object–real-image distance is at least **4f**.
+- **Formula:** 1/f = 1/u + 1/v; m = v/u.
+- ⚡ f = 15 cm, real image 3 × → u = **20 cm**. ⚡ f = 15 cm, upright image 3 × → u = **10 cm**.
+- ⚡ Camera f = 20 cm, object 1 m → film **25 cm** behind the lens.
+- **Watch out:** an upright image from a convex lens is virtual, so v is negative.
 
 ## Quick summary
 - The triangular prism and minimum deviation.
 - Types of lenses; power.
 - Images formed by converging and diverging lenses.
 - Lens formula, magnification, Newton's formula.
+
+## Quick revision: memory hooks
+- 🧠 **"Bends to the Base"** (prisms) and **"Violet Veers most."**
+- 🧠 **"60° prism: sin of half (60 + D) = n ÷ 2."**
+- 🧠 **"One over f = one over u + one over v; real is positive."**
+- 🧠 **"Real n×: u = f(n+1)/n. Virtual n×: u = f(n−1)/n."**
+- 🧠 **Converging lens: "Camera beyond 2F, Copier at 2F, Projector between, Magnifier inside F."**
+- 🧠 **"Concave lens: always Virtual, Upright, Small."**
+- 🧠 **"Centre ray goes straight."**
+
+## Quick revision: relationships
+- **Prism: n = sin((A + D)/2)/sin(A/2).**
+- **Lens: 1/f = 1/u + 1/v; m = v/u = hᵢ/hₒ; P = 1/f.**
 """
 
 N['Optical instruments'] = r"""

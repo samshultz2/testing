@@ -211,18 +211,32 @@ S['Motion in a circle'] = """
 """
 
 S['Simple harmonic motion (S.H.M)'] = """
-## ⚡ Speeds and accelerations
-- v max = ωA (at the centre); a max = ω²A (at the ends); v at x = ω√(A² − x²); a = −ω²x.
-- ⚡ A = 0.1 m, ω = 10 rad/s → v max **1 m/s**, a max **10 m/s²**.
+## ⚡ What S.H.M. is
+- **Acceleration ∝ displacement and always directed towards the equilibrium (rest) position: a = −ω²x.**
+- A displaced pendulum or spring swings back because a **restoring force** (a component of its weight, or the spring's tension) pulls it towards the rest position.
+- **Period = time for one complete oscillation; f = 1/T; ω = 2πf = 2π/T.**
+- ⚡ 10 oscillations in 8.0 s → T = 0.8 s → **f = 1.25 Hz**. ⚡ 20 in 38 s → **T = 1.9 s**.
+- ⚡ 30 oscillations timed as 70 s, 72 s, 67 s → mean 69.67 s → **T ≈ 2.32 s**.
 
-## ⚡ Periods — ratio answers
-- Pendulum T = 2π√(l/g): l × 4 → T × 2; mass and amplitude don't matter; on the Moon (g ÷ 6) T × √6.
-- Spring T = 2π√(m/k): m × 4 → T × 2.
-- **Seconds pendulum** (T = 2 s) has l ≈ **1 m**.
-- From a reading: f = oscillations ÷ time; T = time ÷ oscillations.
+## ⚡ Where things peak
+- **Speed and KE are greatest at the centre (the lowest point of a pendulum); zero at the ends.** **Acceleration and PE are greatest at the ends; zero at the centre.**
+- Between the centre and an end the body has **both KE and PE**; the total stays the same.
+- **v_max = ωA; a_max = ω²A; v at x = ω√(A² − x²).** ⚡ T = 0.02 s, A = 0.25 m → ω = 100π → v_max = **25π ≈ 78.5 m/s**.
+- KE against displacement is an **upside-down parabola** (greatest at x = 0); PE is a U-shaped parabola.
+- Displacement and acceleration are always in **opposite** directions (antiphase).
 
-## ⚡ Energy
-- Total E = ½kA² = ½mω²A²; KE = PE when x = A/√2.
+## ⚡ Pendulums and springs
+- **Simple pendulum: T = 2π√(L/g)** (it does not depend on the mass or, for small swings, the amplitude). **Spring: T = 2π√(m/k).**
+- **T ∝ √L:** length doubled → T × √2. ⚡ 2.0 s → **2.83 s**. Length × 4 → T doubles.
+- ⚡ L = 120 cm, g = 10 → T = 2 × 22/7 × √0.12 ≈ 2.18 s → **f ≈ 0.46 Hz**.
+- **Two pendulums in the same time:** T ∝ 1/(number of swings). ⚡ 400 and 500 swings, T_x = 1.5 s → T_y = 1.5 × 400/500 = **1.2 s**.
+- **Shortened pendulum:** (T₁/T₂)² = L/(L − d). ⚡ 17.0 s → 8.5 s when 1.5 m shorter → 4 = L/(L − 1.5) → **L = 2 m**. ⚡ 5.77 s → 4.60 s when 3 m shorter → L ≈ 8.23 m, new length **≈ 5.23 m**.
+- **Assumptions:** a light, inextensible string; a small (point-like) bob; small swings (under about 10°); no air resistance.
+
+## ⚡ Resonance
+- **Resonance:** a body forced to vibrate at its **own natural frequency** swings with a large amplitude.
+- **Barton's pendulums:** the one with the **same length** as the driver P resonates.
+- **Soldiers break step on a bridge** so their marching does not match the bridge's natural frequency (resonance could damage it). Other examples: tuning a radio, a wine glass shattered by a note, the resonance tube.
 """
 
 S['Gravitational field'] = """
@@ -326,14 +340,35 @@ S['Simple machines'] = """
 """
 
 S['Elasticity'] = """
-## ⚡ Hooke's law
-- F = ke. ⚡ 4 N stretches 2 cm → k = 200 N/m; 10 N stretches **5 cm**.
-- **Energy stored** = ½Fe = ½ke².
-- **Springs:** n equal springs in series → k/n (extension × n); in parallel → nk (extension ÷ n).
+## ⚡ Hooke's law: F = ke (within the elastic limit)
+- **Extension ∝ load.** ⚡ 10 g gives 5 cm → 15 g gives **7.5 cm**. ⚡ 50 N stretches a 20 m wire by 0.01 m → 0.02 m needs **100 N**.
+- ⚡ 10 N extends a 1 m spring by 0.02 m → 40 N extends it 0.08 m → length **1.08 m**.
+- **Natural length from two total lengths:** find k from the differences, then subtract the first extension.
+  - ⚡ 20 g → 14 cm, 30 g → 16 cm: 10 g per 2 cm → 20 g gives 4 cm → natural **10 cm**.
+  - ⚡ 100 N → 20 cm, 200 N → 25 cm: 100 N per 5 cm → natural **15 cm**.
+  - ⚡ 15 N → 30 cm, 25 N → 35 cm: 2 N/cm → natural 30 − 7.5 = **22.5 cm**.
+  - ⚡ 40 N → 36 cm, 60 N → 45 cm: 20 N per 9 cm → natural 36 − 18 = **18 cm**.
+- On a load–extension graph, **k = slope** (F against e), and the line is straight only up to the **proportional limit**.
 
-## ⚡ Young's modulus
-- E = FL ÷ (Ae). **Ratio answers:** same load and material, double the length → double extension; double the diameter → extension ÷ 4.
-- Stress = F/A (Pa); strain = e/L (no unit).
+## ⚡ The graph in order
+- **Proportional limit → elastic limit → yield point → (maximum stress / breaking stress) → breaking point.** Beyond the elastic limit the wire is **permanently** stretched (plastic).
+- **Elastic** materials return to their shape when the stress is removed. A **rigid body** does not deform at all under a force.
+
+## ⚡ Stress, strain, Young's modulus
+- **Stress = F/A (N/m² = Pa); strain = e/L (no unit); Young's modulus E = stress ÷ strain.**
+- ⚡ 500 N on 0.2 m² → **2500 Pa**.
+- ⚡ Wire of radius 0.3 cm (A = π × 0.003² ≈ 2.83 × 10⁻⁵ m²) holds 1.5 kg (15 N) → stress ≈ **5.3 × 10⁵ Pa**.
+- ⚡ Tendon 0.01 m long stretched 2.0 × 10⁻⁵ m → strain = **2 × 10⁻³**.
+- ⚡ Stress 10⁷ Pa, 10.00 → 10.05 (cm or m: the ratio is the same) → strain 0.005 → E = **2 × 10⁹ Pa**.
+- An elastic modulus in general = **stress ÷ strain**.
+
+## ⚡ Energy stored = ½Fe = ½ke² = F²/2k
+- ⚡ k = 500 N/m compressed 5 cm → ½ × 500 × 0.05² = **0.625 J**. ⚡ k = 2000 N/m, 4 cm → **1.6 J**.
+- ⚡ k = 1500 N/m with 75 N → e = 0.05 m → ½ × 75 × 0.05 = **1.875 J**.
+- ⚡ 300 N stretches 30 cm to 30.5 cm → ½ × 300 × 0.005 = **0.75 J**.
+- ⚡ Spring of 30.0 cm, k = 20 N/m, squeezed to 20.0 cm → ½ × 20 × 0.1² = **0.1 J**.
+- **Energy ∝ F² (and ∝ e²):** ⚡ 200 N stores 0.16 J → 400 N stores **0.64 J**.
+- Area under the force–extension graph = energy stored.
 """
 
 S['Work, energy and power'] = """
@@ -609,13 +644,28 @@ S['Vapours'] = """
 """
 
 S['Molecular nature of matter'] = """
-## ⚡ Meniscus and capillarity
-- Water: adhesion > cohesion → concave, rises. Mercury: cohesion > adhesion → convex, falls.
-- Capillary rise h ∝ 1/r: half the radius → twice the rise.
+## ⚡ Evidence that matter is particles in motion
+- **Brownian motion** (smoke or pollen jiggling under a microscope) is the direct evidence that molecules **keep moving at random**.
+- **Diffusion** = molecules of different substances spreading and mixing by their random motion. A leaking gas is smelt far away because of **diffusion**.
+- **Diffusion is faster** for lighter (less massive, less dense) molecules and at **higher temperature**; it depends on the nature of the substance too.
+- Evidence of the particle nature: diffusion, Brownian motion, melting, boiling, evaporation, conduction, crushing a solid (cassava) into powder, dissolving. **Not evidence:** refraction or reflection of light.
+- **States:** solids – particles close, fixed places, vibrate (strong forces); liquids – close, slide past each other; gases – far apart, fast, random (weak forces). The differences come from the **spacing and forces between the molecules**.
+- **Crystalline solids** have a **regular arrangement** and a **sharp melting point**; **amorphous** solids (glass, wax, rubber) have no regular pattern and soften over a range.
+- A molecule of table salt (NaCl) has **2 atoms**.
+- **Size of a molecule (oil film):** thickness = volume ÷ area. ⚡ 1000 drops weigh 5 × 10⁻⁴ kg (density 500 kg/m³) → one drop 5 × 10⁻⁷ kg → V = 10⁻⁹ m³ → on 0.5 m², thickness **2 × 10⁻⁹ m**.
 
-## ⚡ Surface tension
-- Lowered by soap, detergent and heating. Explains floating needles, spherical drops, insects walking on water.
-- Brownian motion (smoke, pollen) proves molecules move.
+## ⚡ Cohesion, adhesion, surface tension
+- **Cohesion:** attraction between **like** molecules. **Adhesion:** between **unlike** molecules (a liquid and a solid).
+- **Water wets glass** (spreads, concave meniscus, rises in a tube): **adhesion > cohesion**. **Mercury** doesn't wet glass (convex meniscus, falls): **cohesion > adhesion**.
+- **Surface tension:** the surface acts like a stretched skin. A greased needle, a razor blade or a **wire gauze** floats; insects walk on water; drops are round.
+- **Surface tension falls** when the liquid is **heated** or when **soap/detergent** is added → hot soapy water spreads into the oil and cleans better.
+- **Mercury** has the highest surface tension of the usual liquids.
+- A thin liquid film between two glass plates: it is harder to pull them apart when the **film is thinner** or the **area wetted is bigger**.
+
+## ⚡ Capillarity
+- **The rise (or fall) of a liquid in a narrow tube**, caused by **surface tension** (adhesion vs cohesion). A **narrower** tube → a **higher** rise; hot water rises less.
+- **Applications:** a lamp wick, blotting paper, a towel drying you, water rising in soil and plant stems, a sponge. **Not capillarity:** drinking through a straw (air pressure), a siphon.
+- **Angle of contact:** the angle between the tube wall and the **tangent to the liquid surface** where it meets the wall (water ≈ 0°, mercury ≈ 140°).
 """
 
 S['Kinetic theory'] = """
@@ -732,14 +782,31 @@ S['Characteristics/properties'] = """
 """
 
 S['Propagation of sound waves'] = """
-## ⚡ Echoes
-- 2d = vt. ⚡ Echo after 2 s, v = 330 m/s → cliff **330 m** away.
-- **Between two cliffs:** first echo t₁, second t₂ → distance between cliffs = v(t₁ + t₂)/2.
-- Thunder: distance ≈ 330 × delay (3 s ≈ 1 km).
+## ⚡ Sound needs a medium
+- Sound is a **mechanical, longitudinal** wave: it passes through solids, liquids and gases but **not a vacuum**. A bell in a jar fades as the air is pumped out.
+- **Fastest in solids, then liquids, slowest in gases** (steel ≈ 5000 m/s, water ≈ 1400–1500 m/s, air ≈ 330–340 m/s).
+- **In a solid rod: v = √(E/ρ).** ⚡ Aluminium, E = 7.0 × 10¹⁰ Pa, ρ = 2.7 × 10³ kg/m³ → v ≈ **5.1 × 10³ m/s**.
 
-## ⚡ Speed of sound
-- Solids > liquids > gases; no sound in a vacuum.
-- v ∝ √T (kelvin): 0 °C → 331 m/s, rises about 0.6 m/s per °C. Pressure has no effect.
+## ⚡ What changes the speed in air
+- **Changes it:** temperature (hotter → faster), humidity (damper → faster), wind.
+- **Does not change it:** pressure (at a constant temperature), pitch/frequency, loudness/amplitude.
+- **v ∝ √T (kelvin).** ⚡ 340 m/s at 16 °C (289 K), heated to 127 °C (400 K), pressure doubled → 340 × √(400/289) = 340 × 20/17 = **400 m/s**.
+- ⚡ At −10 °C: v ≈ 331√(263/273) ≈ 325 m/s → sound from 312 m up takes **≈ 0.96 s**.
+
+## ⚡ Distance = speed × time (one way)
+- ⚡ 4.95 km at 330 m/s → **15 s**. ⚡ Thunder 4 s after the flash at 330 m/s → **1320 m** (light arrives almost at once, so you see lightning first).
+- **Echo: 2d = vt** (the sound goes there and back).
+- ⚡ Sea: echo after 4 s at 1500 m/s → **3000 m** deep. ⚡ 2.5 s at 1400 m/s → **1750 m**. ⚡ Echo after 1 s → depth = **v/2**.
+- ⚡ Echo after 2 s, v = 330 m/s → cliff **330 m** away.
+- **Clapping in time with the echo:** the gap between claps t = 2d/v. ⚡ Cliff 165 m away, v = 330 m/s → t = 330 ÷ 330 = **1 s** between claps (60 claps a minute).
+- **Two cliffs:** standing between them, the echoes come at t₁ and t₂ → distance apart = v(t₁ + t₂)/2.
+- **Layers in the earth:** echoes at t₁ and t₂ → the layers are **v(t₂ − t₁)/2** apart.
+
+## ⚡ Echo vs reverberation
+- **Echo:** a **separate**, distinct repeat of a sound, heard at least ~0.1 s later (reflector at least ~17 m away).
+- **Reverberation:** many quick reflections **blend** and the sound **persists** after the source stops.
+- Concert halls and auditoriums line the walls and ceilings with **perforated, absorbent** pads to **cut reverberation** (and echoes).
+- **Uses of echoes:** depth sounding (sonar, echo sounder), finding fish shoals, ultrasound scans, oil prospecting, bats and dolphins finding their way.
 """
 
 S['Characteristics of sound waves'] = """
@@ -879,19 +946,29 @@ S['Refraction'] = """
 """
 
 S['Glass prism and lenses'] = """
-## ⚡ Lens formula fast
-- 1/f = 1/u + 1/v (real positive); m = v/u.
-- **Object at 2f → image at 2f, same size.** ⚡ f = 10 cm, u = 20 cm → v = 20 cm, m = 1.
-- **u = 15, f = 10:** 1/v = 1/10 − 1/15 = 1/30 → v = **30 cm**, m = 2.
-- **Power** = 1/f in metres: 25 cm → **4 D**; −50 cm → −2 D. Lenses in contact: add powers.
+## ⚡ Prisms
+- **Minimum deviation:** n = sin((A + D)/2) ÷ sin(A/2). For a 60° prism: **sin((60 + D)/2) = n/2**.
+- ⚡ n = 1.5 → sin((60 + D)/2) = 0.75 → (60 + D)/2 = 49° → **D = 38°**. ⚡ n = 1.4 → 0.7 → 44.4° → **D ≈ 29°**.
+- Minimum deviation happens when the ray passes through **symmetrically** (angle of incidence = angle of emergence; inside an equilateral prism the ray runs **parallel to the base**).
+- A prism bends light **towards its base**. **Angular dispersion** depends on the **material** (how n differs between colours) and the prism's angle; violet is deviated most, red least.
 
-## ⚡ Image types
-- Convex: object beyond F → real, inverted; inside F → virtual, upright, magnified (magnifier).
-- Concave: always virtual, upright, diminished.
-- **Minimum distance** between object and real image = 4f.
+## ⚡ Lens formula: 1/f = 1/u + 1/v, m = v/u (real is positive)
+- Convex (converging) f is **+**; concave (diverging) f is **−**; a virtual image has a **−** v.
+- ⚡ f = 20 cm camera, object 100 cm → v = **25 cm** from the film. ⚡ Object at **2f** → image at **2f**, same size.
+- ⚡ 3.0 cm object 60 cm from f = 20 cm → v = 30 cm, m = 0.5 → **1.5 cm** image.
+- ⚡ Object 20 cm from the lens, screen 80 cm from the object → v = 60 cm → 1/f = 1/20 + 1/60 → **f = 15 cm**.
+- **Real image n times bigger: v = nu, so u = f(n + 1)/n.** ⚡ f = 15 cm, 3 × → u = **20 cm**, v = 60 cm. ⚡ f = 10 cm, 2 × → u = 15 cm, v = **30 cm**.
+- **Virtual (upright) image n times bigger: v = −nu, so u = f(n − 1)/n.** ⚡ f = 15 cm, 3 × → u = **10 cm**. ⚡ f = 20 cm, 2 × → u = **10 cm**. ⚡ f = 12 cm, 3 × → u = 8 cm, v = −24 cm → object and image **16 cm** apart (same side).
+- ⚡ Object 10 cm from f = 15 cm → v = −30 cm, **m = 3** (virtual). ⚡ Virtual image 3 × with u = 10 cm → **f = 15 cm**.
+- **Magnifier:** ⚡ image 5 × the size at 20 cm (virtual) → u = 20/5 = **4 cm**.
+- **Projector:** m = image size ÷ slide size, u = v/m. ⚡ 3 m picture from a 7.62 cm slide on a screen 10 m away → m ≈ 39.4 → u ≈ 25.4 cm → **f ≈ 24.8 cm**.
+- **Graph of 1/v against 1/u:** a straight line whose intercepts on both axes are **1/f**.
 
-## ⚡ Prism
-- n = sin((A + D)/2) ÷ sin(A/2). ⚡ A = 60°, D = 30° → n = sin 45°/sin 30° = **√2**.
+## ⚡ Images
+- **Converging lens:** beyond 2F → smaller, real, inverted (camera); at 2F → same size; between F and 2F → bigger, real (projector); at F → at infinity; **inside F → virtual, upright, magnified** (magnifying glass).
+- **Diverging lens:** always **virtual, upright, diminished**, between F and the lens. ⚡ u = 4 cm, f = 12 cm → v = −3 cm, m = 0.75. A concave lens **cannot** give a real image of a real object.
+- A ray through the **optical centre** goes straight on, **undeviated**.
+- Power **P = 1/f (m)**; lenses in contact add their powers.
 """
 
 S['Optical instruments'] = """
@@ -1193,15 +1270,34 @@ S['Force on a current-carrying conductor'] = """
 """
 
 S['Electromagnetic induction'] = """
-## ⚡ Transformers
-- Vs/Vp = Ns/Np = Ip/Is. ⚡ 240 V to 12 V with 2000 primary turns → **100 secondary turns**.
-- Efficiency = VsIs/VpIp × 100%. Works only on a.c.
-- High-voltage transmission: same power at higher V → lower I → I²R loss falls with the square.
+## ⚡ Faraday and Lenz
+- **An e.m.f. is induced whenever the magnetic flux linking a circuit changes** (relative motion, or a changing current nearby). A magnet **at rest** beside a coil → **no deflection**.
+- **Faraday: E = N ΔΦ/Δt = N A ΔB/Δt.** ⚡ 500 loops of 20 cm × 20 cm (0.04 m²), B falls from 1.0 T to 0.4 T in t seconds → E = 500 × 0.04 × 0.6 ÷ t = **12/t volts**.
+- **Moving wire: E = BLv.**
+- **More e.m.f.:** faster motion, more turns, stronger magnet, soft-iron core, bigger coil area.
+- **Lenz: the induced current flows so as to oppose the change causing it** → a statement of **conservation of energy**.
+- What is generated is an **induced e.m.f.** (a voltage); a current flows only if the circuit is closed.
+- **A.c. can induce a voltage** because it gives a **changing** magnetic field; steady d.c. cannot (except when switched on or off).
 
-## ⚡ Induced e.m.f.
-- E = BLv for a moving rod; E = NΔΦ/Δt for a coil. Generator peak e.m.f. = NBAω.
-- **Fleming's right-hand rule** (generators). Lenz: opposes the change.
-- a.c. generator: slip rings; d.c. generator: split ring.
+## ⚡ Generators
+- **A generator (dynamo) changes mechanical energy into electrical energy** (motion + a magnetic field).
+- **A.c. generator: slip rings. D.c. generator: split-ring commutator.** To turn an a.c. dynamo into a d.c. one (or back), **swap the slip rings for a split ring** (or the other way).
+- E.m.f. is greatest when the coil's plane is **parallel** to the field (cutting fastest), zero when it is ⟂ to it.
+
+## ⚡ Transformers: Vs/Vp = Ns/Np = Ip/Is
+- ⚡ 240 V, 3000 : 500 turns → **40 V**. ⚡ 300 : 30, 100 V in → **10 V**. ⚡ 240 V → 12 V with 4000 primary turns → **200** secondary turns.
+- ⚡ 2.2 kV → 110 V with 25 secondary turns → 25 × 20 = **500** primary turns.
+- ⚡ 400 : 200 turns → the secondary current is **twice** the primary current.
+- **Ns < Np → step-down** (voltage down, current up). ⚡ 50 primary, 20 secondary → a **step-down transformer**.
+- **100 % efficient: VpIp = VsIs. Efficiency = VsIs ÷ VpIp × 100 %** (power out ÷ power in).
+- **Cutting losses:** **laminated** soft-iron core (eddy currents), **soft iron** (hysteresis), **thick copper** wire (heating, I²R), the secondary wound on the primary (flux leakage).
+- A transformer works only on **a.c.** In a radio it **steps the mains voltage down**.
+
+## ⚡ The induction coil
+- Works by **mutual induction**: a few primary turns, very many secondary turns, a make-and-break → a very high e.m.f. from a low d.c. supply.
+- Its core is a **bundle of soft-iron wires**.
+- A **capacitor** across the make-and-break stops sparking (saving the contacts) and makes the break quicker, reducing the back e.m.f.'s effect.
+- Uses: car ignition (spark plugs), gas lighters, X-ray and discharge tubes.
 """
 
 S['Inductance'] = """
