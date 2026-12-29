@@ -184,15 +184,18 @@
   // read on earlier visits. Reaching the end after about half the chapter's reading
   // time finishes it at once; a skip to the bottom still waits for the last page,
   // and a button can finish it once some real time has been spent.
-  var ss=0, act2=Date.now(), startP=(spot&&spot.pct&&!spot.done)?Math.min(1,spot.pct):0, forced=false;
+  var ss=0, act2=Date.now(), startP=(spot&&spot.pct&&!spot.done)?Math.min(1,spot.pct):0, forced=false, finUntil=0;
   function expect(){return total*60/wpm;}
   function credit(){return ss+startP*expect();}
   ['scroll','keydown','pointerdown','touchstart'].forEach(function(e){window.addEventListener(e,function(){act2=Date.now();},{passive:true});});
-  setInterval(function(){if(document.visibilityState==='visible'&&Date.now()-act2<90000)ss++;},1000);
+  setInterval(function(){if(document.visibilityState==='visible'&&Date.now()-act2<90000)ss++;
+    var f=document.getElementById('nrFin');if(f&&!f.hidden){finMsg();if(credit()>=0.3*expect())document.getElementById('nrFinBtn').hidden=false;}},1000);
+  function finMsg(){var s=Math.max(1,Math.ceil((finUntil-Date.now())/1000));
+    document.getElementById('nrFinMsg').textContent='Finishing the last page\u2026 keep it open for about '+s+' second'+(s===1?'':'s')+'.';}
   text.insertAdjacentHTML('afterend','<div id="nrFin" hidden style="margin:1rem 0;padding:.8rem 1rem;border-radius:12px;background:#eef2ff;color:#3730a3">'
     +'<span id="nrFinMsg"></span> <button type="button" id="nrFinBtn" class="p-btn" hidden style="margin-top:.5rem"><i class="fas fa-check"></i> Mark chapter as finished</button></div>');
   function fin(on,wait){var f=document.getElementById('nrFin');if(!f)return;f.hidden=!on;if(!on)return;
-    document.getElementById('nrFinMsg').textContent='Finishing the last page\u2026 keep it open for about '+Math.max(1,Math.ceil(wait/1000))+' seconds.';
+    finUntil=Date.now()+wait;finMsg();
     document.getElementById('nrFinBtn').hidden=!(credit()>=0.3*expect());}
   function prog(){
     var r=text.getBoundingClientRect();
