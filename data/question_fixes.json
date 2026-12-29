@@ -292297,5 +292297,1335 @@
 "new": "other",
 "note": "Bank check: the Wanja dialogue was attached to this question about national development but is unrelated; it has been removed from the question text.",
 "ofp": "16992e583133d909"
+},
+{
+"fp": "1622ea26e6bc70ff",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "fb7c2a833f3bf7fd",
+"new": "[b](a)[/b][br][ul][*]Values are the beliefs, principles and standards of behaviour that a society considers good, right and worth keeping.[*]They guide how people think, act and judge what is acceptable.[/ul][b]Key words:[/b] beliefs; standards; worth[br][b](b)[/b][br][ul][*]Values guide human behaviour and decisions.[*]They promote peace, unity and harmony in society.[*]They build good relationships and trust among people.[*]They give purpose and direction to life.[*]They help people resist negative peer pressure.[*]They serve as a standard for judging right and wrong actions.[*]They promote national development, because honest, hardworking citizens build the nation.[/ul][b]Key words:[/b] guide behaviour; unity; standard[br][b]How to score full marks:[/b][ul][*]Give a clear definition for (a).[*]Six distinct importance points for (b); repeating one idea in different words earns one mark only.[/ul][b]Common mistakes to avoid:[/b][ul][*]Listing types of values (honesty, integrity) instead of their importance.[/ul][b]Examiner's tip:[/b] Start each point with a verb: \"Values guide...\", \"Values promote...\".",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "b810165ea449540d",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "264cebf2c5ad022e",
+"new": "[b](a)[/b][br][ul][*]Citizenship education is the teaching of the knowledge, skills, values and attitudes that make a person a good, active and responsible citizen.[*]It teaches people their rights and duties and how government works.[/ul][b]Key words:[/b] knowledge; rights and duties; responsible citizen[br][b](b)[/b][br][ul][*]It makes youths aware of their rights and duties.[*]It prepares them for future leadership.[*]It builds patriotism and national unity.[*]It teaches respect for constituted authority and the rule of law.[*]It encourages active participation in politics and community development.[*]It helps youths avoid social vices such as cultism and drug abuse.[/ul][b]Key words:[/b] rights and duties; leadership; patriotism; participation[br][b]How to score full marks:[/b][ul][*]One mark for each correct, distinct point; a short explanation sentence earns the second mark where the question says \"explain\".[/ul][b]Common mistakes to avoid:[/b][ul][*]Defining \"citizenship\" instead of \"citizenship education\".[/ul][b]Examiner's tip:[/b] Use the words \"knowledge, values and skills\" in the definition.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "ecc4808de122ea14",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "e3f0c87fa8b0d1a8",
+"new": "[b](a)[/b][br][ul][*]The UDHR is a document adopted by the United Nations General Assembly on 10 December 1948.[*]It sets out the basic rights and freedoms that every human being is entitled to, as a common standard for all nations.[/ul][b]Key words:[/b] United Nations; 10 December 1948; common standard[br][b](b)[/b][br][ul][*]Right to life, liberty and security of person.[*]Freedom from slavery and servitude.[*]Freedom from torture and degrading treatment.[*]Equality before the law and freedom from discrimination.[*]Freedom of thought, conscience and religion.[*]Freedom of opinion and expression.[*]Freedom of peaceful assembly and association.[*]Right to education.[*]Right to work and to fair pay.[/ul][b]Key words:[/b] life; expression; equality; religion[br][b]How to score full marks:[/b][ul][*]Name the UN and the year 1948 in (a).[*]Six distinct rights for (b).[/ul][b]Common mistakes to avoid:[/b][ul][*]Confusing the UDHR (1948, UN) with the African Charter (1981, OAU).[/ul][b]Examiner's tip:[/b] Memory hook: \"UN 1948, 30 articles, 10 December is Human Rights Day.\"",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "da26673417a741f6",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "6192c093d5a1ff0d",
+"new": "[b](a)[/b][br][ul][*]Human trafficking is the recruitment, transport, transfer, harbouring or receipt of people by force, fraud or deception for the purpose of exploiting them.[*]Exploitation includes forced labour, prostitution, slavery and removal of organs.[/ul][b]Key words:[/b] force, fraud or deception; exploitation[br][b](b)[/b][br][ul][*]Poverty, which makes people accept dangerous offers.[*]Unemployment among youths.[*]Ignorance and illiteracy about the dangers.[*]Greed and the desire for quick wealth.[*]Large family size, so parents give children out.[*]Weak law enforcement and corrupt officials.[*]Broken homes and parental neglect.[*]Demand for cheap labour and commercial sex abroad.[/ul][b]Key words:[/b] poverty; unemployment; ignorance; greed[br][b]How to score full marks:[/b][ul][*]One mark for each correct, distinct point; a short explanation sentence earns the second mark where the question says \"explain\".[/ul][b]Common mistakes to avoid:[/b][ul][*]Giving effects of trafficking instead of causes.[/ul][b]Examiner's tip:[/b] Causes come BEFORE trafficking (why it happens); effects come AFTER.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "e0ab5c46b9d7223e",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "8d0e367c22074881",
+"new": "[b](a)[/b][br][ul][*]Drug abuse is the use of a drug without a doctor's prescription, in excess, or for purposes other than those it was made for, in a way that harms the user.[*]It includes taking illegal drugs such as cannabis and cocaine.[/ul][b]Key words:[/b] without prescription; excess; harm[br][b](b)[/b][br][ul][*]Public enlightenment campaigns on the dangers of drugs.[*]Strict enforcement of drug laws by the NDLEA.[*]Good parental care and supervision of children.[*]Teaching drug education in schools.[*]Counselling and rehabilitation of addicts.[*]Control of the sale of drugs so they are sold only with a prescription (NAFDAC).[*]Youth empowerment to keep young people busy.[*]Religious and moral teaching.[/ul][b]Key words:[/b] enlightenment; NDLEA; rehabilitation; parental care[br][b]How to score full marks:[/b][ul][*]One mark for each correct, distinct point; a short explanation sentence earns the second mark where the question says \"explain\".[/ul][b]Common mistakes to avoid:[/b][ul][*]Writing \"drug misuse\" points (wrong dosage) without the harm idea.[/ul][b]Examiner's tip:[/b] Name the agencies (NDLEA, NAFDAC) to show depth.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "31ff432fcb3a0c04",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "5e3811749bf32349",
+"new": "[b](a)[/b][br][ul][*]Death or injury of members and innocent people.[*]Expulsion or rustication from school.[*]Disruption of the academic calendar and closure of schools.[*]Poor academic performance.[*]Fear and insecurity on campus.[*]Imprisonment of members.[*]Destruction of property.[/ul][b]Key words:[/b] death; expulsion; insecurity[br][b](b)[/b][br][ul][*]Enlightenment campaigns on the dangers of cultism.[*]Good parental upbringing and monitoring.[*]Strict punishment of cultists by school authorities and the law.[*]Encouraging students to join lawful clubs and societies.[*]Guidance and counselling services in schools.[*]Amnesty and rehabilitation for members who renounce cultism.[*]Good examples from leaders and lecturers.[/ul][b]Key words:[/b] enlightenment; punishment; counselling[br][b]How to score full marks:[/b][ul][*]Five consequences and five prevention points; one mark each.[/ul][b]Common mistakes to avoid:[/b][ul][*]Mixing causes (peer pressure) with consequences.[/ul][b]Examiner's tip:[/b] Write \"Cultism leads to...\" for (a) and \"Cultism can be prevented by...\" for (b).",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "8e0c7d6fcc1d7cfa",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "7b475f47c09c4bcf",
+"new": "[b](a)[/b][br][ul][*]Free, fair and periodic elections.[*]Rule of law.[*]Fundamental human rights are respected.[*]Multi-party system and an opposition.[*]Independent judiciary.[*]Majority rule with respect for minority rights.[*]Freedom of the press.[*]Separation of powers.[/ul][b]Key words:[/b] elections; rule of law; rights[br][b](b)[/b][br][ul][*]Accountable leaders use public funds for development projects.[*]Peace and stability attract local and foreign investors.[*]Citizens take part in decisions, so projects meet their needs.[*]Respect for rights frees people to be creative and productive.[*]Free press exposes corruption and waste.[*]Peaceful change of government avoids wars that destroy development.[/ul][b]Key words:[/b] accountability; stability; investment; participation[br][b]How to score full marks:[/b][ul][*]One mark for each correct, distinct point; a short explanation sentence earns the second mark where the question says \"explain\".[/ul][b]Common mistakes to avoid:[/b][ul][*]Repeating (a) points in (b): (b) must show HOW democracy leads to development.[/ul][b]Examiner's tip:[/b] Link each (b) point to a development result: jobs, roads, investment.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "313adf0941379eff",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "b66c879a1fe208c9",
+"new": "[b](a)[/b][br][ul][*]Political apathy is the lack of interest in, or indifference to, political activities such as voting, joining parties and contesting elections.[/ul][b]Key words:[/b] lack of interest; indifference; voting[br][b](b)[/b][br][ul][*]Low voter turnout.[*]Bad or unpopular leaders are elected.[*]Leaders are not held accountable.[*]Government lacks legitimacy.[*]Rigging becomes easier.[/ul][b]Key words:[/b] low turnout; bad leaders; legitimacy[br][b](c)[/b][br][ul][*]Credible, free and fair elections.[*]Political education and voter enlightenment.[*]Leaders keeping their campaign promises.[*]Ending electoral violence.[*]Improving security at polling units.[/ul][b]Key words:[/b] credible elections; education; promises[br][b]How to score full marks:[/b][ul][*]A definition, three consequences and three ways; one mark each.[/ul][b]Common mistakes to avoid:[/b][ul][*]Defining apathy as \"hatred of politics\": it is lack of interest.[/ul][b]Examiner's tip:[/b] Apathy: Ballot left Alone. Cure: \"TEACH\" (Trust, Education, Accountability, Credible elections, Healthy security).",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "8f108fff142c62f9",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "a046419fda9ea006",
+"new": "[b](a)[/b][br][ul][*]Popular participation is the active involvement of citizens in the political and governmental activities of their country,[*]such as voting, contesting elections, joining parties and expressing opinions on policies.[/ul][b]Key words:[/b] active involvement; citizens; voting[br][b](b)[/b][br][ul][*]It gives government legitimacy.[*]It helps citizens choose good leaders.[*]It makes leaders accountable.[*]It is a sign of democracy.[*]It educates citizens politically.[*]It helps protect citizens' rights.[*]It ensures that policies reflect the wishes of the people.[*]It promotes national unity and a sense of belonging.[/ul][b]Key words:[/b] legitimacy; accountability; good leaders[br][b]How to score full marks:[/b][ul][*]One mark for each correct, distinct point; a short explanation sentence earns the second mark where the question says \"explain\".[/ul][b]Common mistakes to avoid:[/b][ul][*]Listing ways of participating instead of reasons for it.[/ul][b]Examiner's tip:[/b] Reasons answer \"Why participate?\"",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "62acd4bc1900816e",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "9e05ae33e1396a98",
+"new": "[b](a)[/b][br][ul][*]Obedience to laws.[*]Respect for constituted authority.[*]Peace and security.[*]Orderliness, for example queuing.[*]Respect for the rights of others.[*]Justice and fairness.[*]Low crime rate.[/ul][b]Key words:[/b] obedience; peace; orderliness[br][b](b)[/b][br][ul][*]Obedience to laws: citizens keep rules such as traffic laws without being forced.[*]Peace and security: people move and work freely without fear.[*]Respect for constituted authority: citizens obey lawful leaders and the police.[/ul][b]Key words:[/b] explain[br][b]How to score full marks:[/b][ul][*]Six features in (a); in (b), each explained point earns two marks: name plus explanation.[/ul][b]Common mistakes to avoid:[/b][ul][*]Explaining features you did not list in (a).[/ul][b]Examiner's tip:[/b] Pick the three features you can explain best.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "794d362910645c88",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "691b2d4cd317d344",
+"new": "[b](a)[/b][br][ul][*]National integration is the process of bringing the different ethnic, religious and cultural groups in a country together[*]so that they live as one united nation with a common identity.[/ul][b]Key words:[/b] unity; different groups; one nation[br][b](b)[/b][br][ul][*]The National Youth Service Corps (NYSC) scheme.[*]Federal Unity Colleges.[*]Federal character principle in appointments.[*]Inter-ethnic marriages.[*]National symbols such as the anthem, pledge and flag.[*]Sports and cultural festivals.[*]Fair distribution of resources.[/ul][b]Key words:[/b] NYSC; unity schools; federal character[br][b]How to score full marks:[/b][ul][*]One mark for each correct, distinct point; a short explanation sentence earns the second mark where the question says \"explain\".[/ul][b]Common mistakes to avoid:[/b][ul][*]Defining nationalism instead of integration.[/ul][b]Examiner's tip:[/b] NYSC, Unity schools, Federal character, Festivals: \"NUFF\".",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "72cd1ed4222646a5",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "b12cb983027729f6",
+"new": "[b](a)[/b][br][ul][*]Corruption.[*]Cultism.[*]Drug abuse.[*]Human trafficking.[*]Examination malpractice.[*]Environmental pollution and poor sanitation.[*]Insecurity and armed robbery.[*]HIV/AIDS.[/ul][b]Key words:[/b] civic problems[br][b](b)[/b][br][ul][*]Reporting crimes and suspicious people to the police.[*]Obeying laws and paying taxes.[*]Taking part in community development and sanitation.[*]Joining enlightenment campaigns.[*]Voting for honest leaders.[/ul][b]Key words:[/b] reporting; participation[br][b]How to score full marks:[/b][ul][*]One mark for each correct, distinct point; a short explanation sentence earns the second mark where the question says \"explain\".[/ul][b]Common mistakes to avoid:[/b][ul][*]Naming problems that are not civic problems (e.g. natural events like rainfall).[/ul][b]Examiner's tip:[/b] Civic problems are man-made social problems.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "4bbf0c549a75a1e6",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "ad02b3897c0b0dc8",
+"new": "[b](a)[/b][br][ul][*]Forced labour and slavery.[*]Prostitution and sexual exploitation.[*]Spread of HIV/AIDS and other diseases.[*]Death of victims.[*]Psychological trauma.[*]Loss of manpower to the nation.[*]Bad image for the country.[/ul][b]Key words:[/b] forced labour; prostitution; death[br][b](b)(i)[/b][br][ul][*]WOTCLEF stands for Women Trafficking and Child Labour Eradication Foundation.[*]It was founded in 1999 by Mrs Amina Titi Atiku Abubakar.[/ul][b]Key words:[/b] Women Trafficking and Child Labour Eradication Foundation[br][b](b)(ii)[/b][br][ul][*]Public enlightenment on the dangers of trafficking.[*]Rehabilitation and resettlement of victims.[*]Advocacy that led to the anti-trafficking law and NAPTIP (2003).[*]Skills training for victims.[/ul][b]Key words:[/b] enlightenment; rehabilitation; advocacy[br][b]How to score full marks:[/b][ul][*]Five effects; the full name of WOTCLEF; three activities.[/ul][b]Common mistakes to avoid:[/b][ul][*]Mixing WOTCLEF (an NGO) with NAPTIP (a government agency).[/ul][b]Examiner's tip:[/b] WOTCLEF: an NGO (1999); NAPTIP: government agency (2003).",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "dfff6c81301c0db2",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "1499a0dccc268f91",
+"new": "[b](a)[/b][br][ul][*]Drug trafficking is the illegal production, transport, sale or distribution of banned or controlled drugs[*]such as cocaine, heroin and cannabis.[/ul][b]Key words:[/b] illegal; sale; banned drugs[br][b](b)[/b][br][ul][*]Crime, such as armed robbery and theft.[*]Broken homes and family conflict.[*]Mental illness.[*]School dropout.[*]Cultism and violence.[*]Rape and immoral behaviour.[/ul][b]Key words:[/b] crime; broken homes; mental illness[br][b]How to score full marks:[/b][ul][*]One mark for each correct, distinct point; a short explanation sentence earns the second mark where the question says \"explain\".[/ul][b]Common mistakes to avoid:[/b][ul][*]Defining drug abuse instead of trafficking.[/ul][b]Examiner's tip:[/b] Abuse = use; trafficking = trade.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "b3c0ab9b30aa53ed",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "7aa946ea43131839",
+"new": "[b](a)[/b][br][ul][*]Peer pressure: friends persuade them to join.[*]Search for protection: some join to be protected from bullies or rival cults.[*]Desire for power and popularity on campus.[*]Lack of parental care, leading them to seek belonging elsewhere.[*]Desire to pass examinations through intimidation.[/ul][b]Key words:[/b] peer pressure; protection; power[br][b](b)[/b][br][ul][*]Decree 33 of 1999, which bans secret cults in tertiary institutions.[*]Expulsion of students found to be cultists.[*]Students sign an undertaking not to join cults at admission.[*]Prosecution of cultists in court.[*]Amnesty for cultists who renounce membership.[/ul][b]Key words:[/b] ban; expulsion; undertaking[br][b]How to score full marks:[/b][ul][*]In (a), name each reason and explain it in one sentence.[/ul][b]Common mistakes to avoid:[/b][ul][*]Listing school rules that are not government policies.[/ul][b]Examiner's tip:[/b] \"Explain\" needs a reason and a sentence on how it works.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "69042f72909f59d9",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "6757151ffffbb7fb",
+"new": "[ul][*]Political education and voter enlightenment.[*]Monitoring elections to ensure they are free and fair.[*]Defending human rights.[*]Speaking for the people and holding government accountable.[*]Mobilising citizens to register and vote.[*]Organising public debates among candidates.[*]Training leaders and citizens.[/ul][b]Key words:[/b] enlightenment; monitoring; accountability[br][b]How to score full marks:[/b][ul][*]Five distinct roles; one or two marks each.[/ul][b]Common mistakes to avoid:[/b][ul][*]Calling civil society a political party.[/ul][b]Examiner's tip:[/b] Civil society: Educate, Monitor, Defend, Mobilise.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "e918f75c3a9eab31",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "1811556849225394",
+"new": "[ul][*]Good leaders are elected, because citizens choose carefully.[*]Government becomes legitimate and stable.[*]Leaders are held accountable, which reduces corruption.[*]Policies reflect the needs of the people.[*]Citizens' rights are better protected.[*]National unity and a sense of belonging grow.[/ul][b]Key words:[/b] good leaders; legitimacy; accountability[br][b]How to score full marks:[/b][ul][*]\"Describe\" needs a point and a sentence on how it benefits society.[/ul][b]Common mistakes to avoid:[/b][ul][*]Listing ways to participate rather than benefits.[/ul][b]Examiner's tip:[/b] Start each point with \"Society benefits because...\".",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "6b024674306c5ae1",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "7377986dc8a0b41a",
+"new": "[b](a)[/b][br][ul][*]National development is the steady improvement in the economic, social and political life of a country and its people,[*]shown in better living standards, infrastructure, education and health.[/ul][b]Key words:[/b] improvement; living standards[br][b](b)[/b][br][ul][*]Public funds meant for projects are stolen, so roads, hospitals and schools are not built.[*]Contracts are inflated or abandoned, wasting money.[*]Foreign investors are discouraged by bribery demands.[*]Unqualified people are appointed through favouritism, lowering efficiency.[*]Poverty and unemployment rise because resources do not reach the people.[*]It damages the country's image abroad.[/ul][b]Key words:[/b] stolen funds; abandoned projects; investors[br][b]How to score full marks:[/b][ul][*]Four explained ways; name and explanation for each.[/ul][b]Common mistakes to avoid:[/b][ul][*]Defining growth (only income) instead of development (all-round improvement).[/ul][b]Examiner's tip:[/b] Development = growth + welfare.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "525a4763040428e6",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "bb74cb6246abef61",
+"new": "[b](a)[/b][br][ul][*]It reduces corruption and stealing.[*]It promotes peace and harmony.[*]It reduces crime.[*]It encourages hard work and honest living.[*]It promotes good relationships among people.[*]It reduces stress and envy.[/ul][b]Key words:[/b] contentment; less corruption; peace[br][b](b)[/b][br][ul][*]Corruption and embezzlement.[*]Crimes such as armed robbery and fraud.[*]Envy, hatred and conflict.[*]Ritual killings and money rituals.[/ul][b]Key words:[/b] corruption; crime; envy[br][b]How to score full marks:[/b][ul][*]One mark for each correct, distinct point; a short explanation sentence earns the second mark where the question says \"explain\".[/ul][b]Common mistakes to avoid:[/b][ul][*]Defining contentment instead of giving its significance.[/ul][b]Examiner's tip:[/b] Contentment = being satisfied with what you have legally earned.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "3ce8e07312e1d5db",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "6eff34e32599e36a",
+"new": "[ul][*]Obeying the laws of the country.[*]Paying taxes promptly.[*]Voting in elections.[*]Defending the country when needed.[*]Respecting national symbols such as the flag and anthem.[*]Protecting public property.[*]Promoting national unity and avoiding tribalism.[*]Reporting crimes to the police.[/ul][b]Key words:[/b] obey laws; pay taxes; defend[br][b]How to score full marks:[/b][ul][*]Five explained roles.[/ul][b]Common mistakes to avoid:[/b][ul][*]Listing rights instead of duties or roles.[/ul][b]Examiner's tip:[/b] Nationalistic roles are what YOU do for Nigeria.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "baf5442a65002a63",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "f4b2756d74abecde",
+"new": "[b](a)[/b][br][ul][*]National consciousness is the awareness and pride of citizens in belonging to their nation,[*]putting national interest above ethnic or personal interest.[/ul][b]Key words:[/b] awareness; national interest[br][b](b)[/b][br][ul][*]Teaching civic education in schools.[*]Respect for national symbols.[*]NYSC and Federal Unity Colleges.[*]Fair treatment of all groups by government.[*]Good leadership by example.[*]National sports and festivals.[/ul][b]Key words:[/b] civic education; NYSC; symbols[br][b]How to score full marks:[/b][ul][*]One mark for each correct, distinct point; a short explanation sentence earns the second mark where the question says \"explain\".[/ul][b]Common mistakes to avoid:[/b][ul][*]Confusing consciousness with integration.[/ul][b]Examiner's tip:[/b] Consciousness = \"I am Nigerian first\".",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "c8bf0a93400f5303",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "a1941056fa7fd39d",
+"new": "[b](a)[/b][br][ul][*]Youth empowerment is giving young people the skills, knowledge, resources and opportunities to become self-reliant[*]and to contribute to national development.[/ul][b]Key words:[/b] skills; self-reliant[br][b](b)[/b][br][ul][*]Tailoring and fashion design.[*]Computer and ICT skills.[*]Hairdressing and barbing.[*]Carpentry and welding.[*]Farming and poultry.[*]Catering.[/ul][b]Key words:[/b] vocational skills[br][b](c)[/b][br][ul][*]National Directorate of Employment (NDE) training schemes.[*]N-Power programme.[*]SURE-P and YouWiN grants.[*]Skill acquisition centres.[*]Soft loans through the Bank of Industry.[/ul][b]Key words:[/b] NDE; N-Power; loans[br][b]How to score full marks:[/b][ul][*]Definition, three skills and three government efforts.[/ul][b]Common mistakes to avoid:[/b][ul][*]Naming NGO efforts in (c).[/ul][b]Examiner's tip:[/b] Name real schemes: NDE, N-Power, YouWiN.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "66a2745fd19c1324",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "2ac84bd70f1b09b5",
+"new": "[b](a)[/b][br][ul][*]Abstinence from sex.[*]Faithfulness to one uninfected partner.[*]Correct use of condoms.[*]Screening of blood before transfusion.[*]Use of sterilised needles and blades.[*]Preventing mother-to-child transmission with drugs.[/ul][b]Key words:[/b] abstain; faithful; condom; screen[br][b](b)[/b][br][ul][*]Taking antiretroviral drugs (ARVs) as prescribed.[*]Good nutrition.[*]Regular medical check-ups.[*]Counselling and emotional support.[*]Avoiding stigma and discrimination.[/ul][b]Key words:[/b] ARVs; nutrition; counselling[br][b]How to score full marks:[/b][ul][*]One mark for each correct, distinct point; a short explanation sentence earns the second mark where the question says \"explain\".[/ul][b]Common mistakes to avoid:[/b][ul][*]Saying HIV can be cured.[/ul][b]Examiner's tip:[/b] Prevention: ABC + screening; management: ARVs + care.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "baa92e6f4cbe44b6",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "30b497663feb3d69",
+"new": "[b](a)[/b][br][ul][*]Arresting and prosecuting drug traffickers.[*]Seizing and destroying illegal drugs.[*]Destroying cannabis farms.[*]Public enlightenment on drug abuse.[*]Counselling and rehabilitating addicts.[/ul][b]Key words:[/b] arrest; seize; destroy[br][b](b)[/b][br][ul][*]Regulating the manufacture, import and sale of food and drugs.[*]Registering approved drugs and food.[*]Fighting fake and expired drugs.[*]Inspecting factories.[*]Public enlightenment on safe food and drugs.[/ul][b]Key words:[/b] regulate; register; fake drugs[br][b]How to score full marks:[/b][ul][*]One mark for each correct, distinct point; a short explanation sentence earns the second mark where the question says \"explain\".[/ul][b]Common mistakes to avoid:[/b][ul][*]Mixing the roles: NDLEA = illegal drugs; NAFDAC = legal drugs and food.[/ul][b]Examiner's tip:[/b] NDLEA fights hard drugs; NAFDAC checks the quality of what we eat and take.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "5dc62dad7145ded5",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "4b149815c4cc1634",
+"new": "[b](a)[/b][br][ul][*]It provides for a federal system with three tiers.[*]It provides for a presidential system of government.[*]Separation of powers among the three arms.[*]A bicameral National Assembly.[*]Fundamental human rights in Chapter IV.[*]Supremacy of the constitution.[/ul][b]Key words:[/b] federal; presidential; rights[br][b](b)[/b][br][ul][*]It is the supreme law of the land.[*]It protects citizens' rights.[*]It limits the powers of government.[*]It shares powers among the tiers.[*]It provides for the structure of government.[/ul][b]Key words:[/b] supreme law; rights; limits power[br][b]How to score full marks:[/b][ul][*]One mark for each correct, distinct point; a short explanation sentence earns the second mark where the question says \"explain\".[/ul][b]Common mistakes to avoid:[/b][ul][*]Naming features of the 1979 Constitution only.[/ul][b]Examiner's tip:[/b] The 1999 Constitution: federal + presidential + Chapter IV rights.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "a4cf4b4a63eba244",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "2bc21fbea2a4c4ab",
+"new": "[b](a)[/b][br][ul][*]Representative democracy is a system in which citizens elect representatives who make laws and decisions on their behalf.[/ul][b]Key words:[/b] elect representatives; on their behalf[br][b](b)[/b][br][ul][*]The population is too large for everyone to meet.[*]The country is too big in size.[*]Most citizens lack time and expertise.[*]It allows all groups to be represented.[/ul][b]Key words:[/b] large population; size[br][b](c)[/b][br][ul][*]Election rigging.[*]Corruption.[*]Political violence.[*]Poverty and illiteracy.[*]Military interventions.[/ul][b]Key words:[/b] rigging; corruption; violence[br][b]How to score full marks:[/b][ul][*]One mark for each correct, distinct point; a short explanation sentence earns the second mark where the question says \"explain\".[/ul][b]Common mistakes to avoid:[/b][ul][*]Describing direct democracy.[/ul][b]Examiner's tip:[/b] Too many people, too big a land = representatives.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "ed835588441f24d0",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "cadd206e112b1e4e",
+"new": "[b](a)[/b][br][ul][*]It carries out government policies.[*]It advises government on policy.[*]It provides continuity when governments change.[*]It delivers public services.[*]It keeps government records.[/ul][b]Key words:[/b] implement policy; advise; continuity[br][b](b)[/b][br][ul][*]Training and retraining of staff.[*]Good pay and prompt payment of salaries.[*]Promotion based on merit.[*]Punishing corrupt officials.[*]Use of modern technology.[/ul][b]Key words:[/b] training; merit; pay[br][b]How to score full marks:[/b][ul][*]One mark for each correct, distinct point; a short explanation sentence earns the second mark where the question says \"explain\".[/ul][b]Common mistakes to avoid:[/b][ul][*]Confusing public service (permanent staff) with politicians.[/ul][b]Examiner's tip:[/b] Civil servants: implement, advise, continue.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "046393bbd6d201ad",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "e237ac7c82af4bc3",
+"new": "[b](a)[/b][br][ul][*]Interpersonal relationship is the association or interaction between two or more people,[*]based on feelings such as love, friendship, business or work.[/ul][b]Key words:[/b] interaction; two or more people[br][b](b)[/b][br][ul][*]Helping people in need builds trust.[*]Kind words reduce conflicts.[*]Sharing builds friendship.[*]Visiting the sick shows love.[*]Forgiveness restores relationships.[/ul][b]Key words:[/b] trust; sharing; forgiveness[br][b]How to score full marks:[/b][ul][*]One mark for each correct, distinct point; a short explanation sentence earns the second mark where the question says \"explain\".[/ul][b]Common mistakes to avoid:[/b][ul][*]Defining inter-communal relationship instead.[/ul][b]Examiner's tip:[/b] Inter-personal = between persons.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "4d1119355890d97c",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "c764274da03117f5",
+"new": "[b](a)[/b][br][ul][*]Traffic regulations are the rules and laws that control the movement of vehicles, cyclists and pedestrians on the road[*]to ensure safety and order.[/ul][b]Key words:[/b] rules; safety; road users[br][b](b)[/b][br][ul][*]To confirm the vehicle is roadworthy.[*]To confirm the driver is licensed.[*]To detect stolen vehicles.[*]To ensure the vehicle is insured.[*]To check that taxes are paid.[*]To reduce road accidents.[*]To identify criminals.[/ul][b]Key words:[/b] roadworthy; licence; stolen; insurance[br][b]How to score full marks:[/b][ul][*]One mark for each correct, distinct point; a short explanation sentence earns the second mark where the question says \"explain\".[/ul][b]Common mistakes to avoid:[/b][ul][*]Listing traffic signs instead of reasons.[/ul][b]Examiner's tip:[/b] Documents: licence, insurance, roadworthiness, vehicle papers.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "61431510880a34da",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "eb6079f7c39a632b",
+"new": "[b](a)[/b][br][ul][*]Responsible parenthood is the ability of parents to meet the physical, emotional, educational and moral needs of their children[*]and to bring them up as useful citizens.[/ul][b]Key words:[/b] needs; useful citizens[br][b](b)[/b][br][ul][*]It produces disciplined citizens.[*]It reduces crime and social vices.[*]It provides educated manpower.[*]It promotes family planning and controls population.[*]It produces healthy citizens.[/ul][b]Key words:[/b] disciplined; less crime; manpower[br][b]How to score full marks:[/b][ul][*]One mark for each correct, distinct point; a short explanation sentence earns the second mark where the question says \"explain\".[/ul][b]Common mistakes to avoid:[/b][ul][*]Listing roles of parents in (b) instead of importance to the nation.[/ul][b]Examiner's tip:[/b] Good homes make a good nation.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "56d755ec4db49ffd",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "56d755ec4db49ffd",
+"new": "List five functions of the National Agency for the Prohibition of Trafficking in Persons (NAPTIP).",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "56d755ec4db49ffd",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "39cc60c5beaf511a",
+"new": "[ul][*]Investigating and prosecuting traffickers.[*]Rescuing victims.[*]Rehabilitating and counselling victims.[*]Public enlightenment on trafficking.[*]Working with international agencies.[*]Enforcing anti-trafficking laws.[/ul][b]Key words:[/b] investigate; prosecute; rescue; rehabilitate[br][b]How to score full marks:[/b][ul][*]Five functions; one mark each.[/ul][b]Common mistakes to avoid:[/b][ul][*]Confusing NAPTIP with WOTCLEF.[/ul][b]Examiner's tip:[/b] NAPTIP was created in 2003.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "00cee67978dd14e1",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "e179f9b7f32af37a",
+"new": "[b](a)[/b][br][ul][*]It causes death and insecurity.[*]It disrupts the academic calendar.[*]It promotes crime in the wider society.[/ul][b]Key words:[/b] insecurity; disruption[br][b](b)[/b][br][ul][*]Peaceful campuses support learning.[*]Better academic performance.[*]Stable academic calendar.[*]Fewer lives lost.[*]Graduates of good character.[/ul][b]Key words:[/b] peace; performance; character[br][b](c)[/b][br][ul][*]Some influential people protect cultists.[*]Fear of reprisals.[*]Weak enforcement of laws.[/ul][b]Key words:[/b] protection; fear[br][b]How to score full marks:[/b][ul][*]One mark for each correct, distinct point; a short explanation sentence earns the second mark where the question says \"explain\".[/ul][b]Common mistakes to avoid:[/b][ul][*]Repeating the same idea across parts.[/ul][b]Examiner's tip:[/b] Keep each part focused on its own question.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "a01f812d3baddf6c",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "a01f812d3baddf6c",
+"new": "Explain at least five pillars of democracy.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "a01f812d3baddf6c",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "a1684ea04e1d4a77",
+"new": "[ul][*]Rule of law: everybody is equal before the law.[*]Free and fair elections: leaders are chosen by the people.[*]Independent judiciary: courts judge cases without pressure.[*]Free press: the media inform and expose wrongs.[*]Respect for human rights.[*]Multi-party system: citizens have choices.[*]Separation of powers.[/ul][b]Key words:[/b] rule of law; elections; judiciary; press[br][b]How to score full marks:[/b][ul][*]Five pillars, each named and explained.[/ul][b]Common mistakes to avoid:[/b][ul][*]Naming without explaining.[/ul][b]Examiner's tip:[/b] Pillars: \"Rule, Elections, Judiciary, Press, Rights\".",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "037d7f72a719cd63",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "903c860b567ee90f",
+"new": "[ul][*]Teaching the dangers of drugs.[*]Building good values such as self-control.[*]Teaching how to resist peer pressure.[*]Making youths know the drug laws and punishments.[*]Encouraging healthy activities and skills.[/ul][b]Key words:[/b] dangers; values; peer pressure[br][b]How to score full marks:[/b][ul][*]Five points; one mark each.[/ul][b]Common mistakes to avoid:[/b][ul][*]Listing NDLEA functions instead of civic education.[/ul][b]Examiner's tip:[/b] Civic education teaches, builds and prepares.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "0feffb2f9cd9cd06",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "ce6a34597a02a24e",
+"new": "[b](a)[/b][br][ul][*]It implements government policies.[*]It advises government.[*]It provides continuity.[/ul][b]Key words:[/b] implement; advise; continuity[br][b](b)[/b][br][ul][*]It appoints civil servants on merit.[*]It promotes and disciplines staff.[*]It organises training.[/ul][b]Key words:[/b] appointment; discipline; training[br][b]How to score full marks:[/b][ul][*]One mark for each correct, distinct point; a short explanation sentence earns the second mark where the question says \"explain\".[/ul][b]Common mistakes to avoid:[/b][ul][*]Saying the commission makes laws.[/ul][b]Examiner's tip:[/b] Civil Service Commission: appoint, promote, discipline.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "419bd04d5ff57f8a",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "893bac3a38da18b0",
+"new": "[ul][*]It brings government closer to the people.[*]It prevents concentration of power at the centre.[*]It promotes efficiency through division of labour.[*]It protects minority interests.[*]It promotes local development.[/ul][b]Key words:[/b] closer to people; prevents concentration; efficiency[br][b]How to score full marks:[/b][ul][*]Five reasons; one mark each.[/ul][b]Common mistakes to avoid:[/b][ul][*]Listing the three tiers instead of reasons.[/ul][b]Examiner's tip:[/b] Federalism shares power vertically.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "7dbc9a2089529c68",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "117637851167b51b",
+"new": "[b](a)[/b][br][ul][*]Orderliness is behaving in a calm, organised and law-abiding way, following rules and respecting others.[/ul][b]Key words:[/b] organised; rules[br][b](b)[/b][br][ul][*]Queuing for services.[*]Obeying traffic rules.[*]Keeping the environment clean.[*]Respecting elders and authority.[/ul][b]Key words:[/b] queuing; traffic; clean[br][b]How to score full marks:[/b][ul][*]One mark for each correct, distinct point; a short explanation sentence earns the second mark where the question says \"explain\".[/ul][b]Common mistakes to avoid:[/b][ul][*]Giving the importance of orderliness instead of ways of showing it.[/ul][b]Examiner's tip:[/b] Show orderliness by actions.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "0b796cf835508784",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "29b9dc80ce7383a1",
+"new": "[ul][*]Dialogue between the parties.[*]Negotiation.[*]Mediation by a neutral person.[*]Arbitration.[*]Reconciliation.[*]Tolerance and compromise.[/ul][b]Key words:[/b] dialogue; mediation; arbitration[br][b]How to score full marks:[/b][ul][*]One mark per skill; explain where asked.[/ul][b]Common mistakes to avoid:[/b][ul][*]Suggesting violence or court only.[/ul][b]Examiner's tip:[/b] Peaceful skills: \"Dialogue, Negotiate, Mediate, Arbitrate\".",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "e9a16745d80af2af",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "bb7f24959da91f09",
+"new": "[b](a)[/b][br][ul][*]Constituted authority is the legal power given to a person or institution by the constitution or law to make decisions and enforce them.[/ul][b]Key words:[/b] legal power; constitution[br][b](b)[/b][br][ul][*]It maintains law and order.[*]It protects lives and property.[*]It provides leadership.[*]It settles disputes.[*]It promotes development.[/ul][b]Key words:[/b] order; protection; leadership[br][b]How to score full marks:[/b][ul][*]One mark for each correct, distinct point; a short explanation sentence earns the second mark where the question says \"explain\".[/ul][b]Common mistakes to avoid:[/b][ul][*]Defining power without \"legal\".[/ul][b]Examiner's tip:[/b] Constituted = set up by law.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "d86049056f432d94",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "d48db02a2df8e43f",
+"new": "[b](a)[/b][br][ul][*]Orderliness is behaving in a calm, organised and law-abiding way, following rules and respecting others.[/ul][b]Key words:[/b] organised; rules[br][b](b)[/b][br][ul][*]Queuing for services.[*]Obeying traffic rules.[*]Keeping the environment clean.[*]Respecting elders and authority.[*]Keeping to time.[*]Waiting your turn to speak.[/ul][b]Key words:[/b] queuing; traffic; clean[br][b]How to score full marks:[/b][ul][*]One mark per way.[/ul][b]Common mistakes to avoid:[/b][ul][*]Repeating the same idea.[/ul][b]Examiner's tip:[/b] Show orderliness by actions.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "fca2e92b1a78ec0b",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "e3e51aa71e0cd6e4",
+"new": "[ul][*]Dialogue: the parties talk directly to understand each other.[*]Negotiation: each side gives up something to reach agreement.[*]Mediation: a neutral third party helps the sides agree.[*]Arbitration: a neutral person or body hears both sides and gives a decision.[*]Reconciliation: restoring friendship after the conflict.[*]Tolerance and compromise.[/ul][b]Key words:[/b] dialogue; negotiation; mediation; arbitration[br][b]How to score full marks:[/b][ul][*]Five skills; one mark each.[/ul][b]Common mistakes to avoid:[/b][ul][*]Suggesting force or reprisals.[/ul][b]Examiner's tip:[/b] \"DNA-MR\": Dialogue, Negotiation, Arbitration, Mediation, Reconciliation.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "6cd028281586782c",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "1d3e1ecdba3abad1",
+"new": "[b](a)[/b][br][ul][*]Constituted authority is the legal power given to a person or institution by the constitution or law[*]to make decisions, give orders and enforce them, e.g. the President, governors, the police and the courts.[/ul][b]Key words:[/b] legal power; constitution; enforce[br][b](b)[/b][br][ul][*]It maintains law and order.[*]It protects lives and property.[*]It provides leadership and direction.[*]It settles disputes through the courts.[*]It makes and enforces laws.[*]It defends the country from external attack.[*]It promotes national development.[*]It protects citizens' rights.[/ul][b]Key words:[/b] order; protection; leadership[br][b]How to score full marks:[/b][ul][*]One mark for each correct, distinct point; \"explain\" needs the point plus a sentence on it.[/ul][b]Common mistakes to avoid:[/b][ul][*]Leaving \"legal\" or \"lawful\" out of the definition.[/ul][b]Examiner's tip:[/b] Constituted = set up by law.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "ed14f31038b07a13",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "d7f4f437723157f7",
+"new": "[b](a)[/b][br][ul][*]Cannabis (Indian hemp, marijuana).[*]Cocaine.[*]Heroin.[*]Codeine syrup.[*]Tramadol.[*]Alcohol.[*]Tobacco.[/ul][b]Key words:[/b] cannabis; cocaine; heroin[br][b](b)[/b][br][ul][*]Red eyes.[*]Aggressive or violent behaviour.[*]Talking to oneself.[*]Poor personal hygiene.[*]Staggering or unsteady walking.[*]Withdrawal from family and friends.[*]Stealing.[*]Truancy and lateness.[/ul][b]Key words:[/b] red eyes; aggression; withdrawal[br][b](c)[/b][br][ul][*]Crime and violence.[*]Broken homes.[*]Mental illness.[*]School dropout.[/ul][b]Key words:[/b] crime; broken homes[br][b]How to score full marks:[/b][ul][*]One mark for each correct, distinct point; \"explain\" needs the point plus a sentence on it.[/ul][b]Common mistakes to avoid:[/b][ul][*]Listing medicines without the idea of abuse.[/ul][b]Examiner's tip:[/b] Visible behaviour = what you can see.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "5ef4807e4b0eb7a8",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "5ef4807e4b0eb7a8",
+"new": "(a) Identify three ways people living with HIV/AIDS (PLWHA) are discriminated against. (b) Explain three reasons why stigmatisation of PLWHA should be discouraged.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "5ef4807e4b0eb7a8",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "c4a6b35f2a001a87",
+"new": "[b](a)[/b][br][ul][*]Denial of jobs or dismissal from work.[*]Rejection by family and friends.[*]Refusal to share food, plates or toilets with them.[*]Denial of admission to schools.[*]Insults and name-calling.[/ul][b]Key words:[/b] dismissal; rejection; isolation[br][b](b)[/b][br][ul][*]It makes people afraid to test and know their status, so HIV spreads further.[*]It denies PLWHA their fundamental human rights.[*]It causes depression and early death.[*]PLWHA can still be productive and contribute to development.[*]HIV is not spread by casual contact.[/ul][b]Key words:[/b] testing; rights; productive[br][b]How to score full marks:[/b][ul][*]One mark for each correct, distinct point; \"explain\" needs the point plus a sentence on it.[/ul][b]Common mistakes to avoid:[/b][ul][*]Saying HIV spreads by shaking hands.[/ul][b]Examiner's tip:[/b] Stigma drives HIV underground.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "d2a45de55885957e",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "f9c59272e5482f3b",
+"new": "[b](a)[/b][br][ul][*]Skills acquisition training.[*]Soft loans and grants for small businesses.[*]Job creation schemes such as N-Power.[*]Free and quality education.[*]Agricultural support schemes.[/ul][b]Key words:[/b] skills; loans; N-Power[br][b](b)[/b][br][ul][*]Increase in crime such as armed robbery and kidnapping.[*]Drug abuse.[*]Prostitution.[*]Political thuggery.[*]Poverty.[/ul][b]Key words:[/b] crime; drug abuse; thuggery[br][b]How to score full marks:[/b][ul][*]One mark for each correct, distinct point; \"explain\" needs the point plus a sentence on it.[/ul][b]Common mistakes to avoid:[/b][ul][*]Listing economic effects in (b), which asks for social consequences.[/ul][b]Examiner's tip:[/b] An idle mind is the devil's workshop.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "abed2fbb24657463",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "f52bde0b8f9443dc",
+"new": "[b](a)[/b][br][ul][*]Not registering to vote.[*]Not voting on election day.[*]Not joining political parties.[*]Not attending political rallies.[*]Not contesting for office.[*]Not following political news.[/ul][b]Key words:[/b] not voting; not registering[br][b](b)[/b][br][ul][*]Election rigging.[*]Electoral violence.[*]Failure of leaders to keep promises.[*]Poverty and hunger.[*]Illiteracy and ignorance.[*]Religious beliefs.[*]Money politics.[/ul][b]Key words:[/b] rigging; violence; unfulfilled promises[br][b]How to score full marks:[/b][ul][*]One mark for each correct, distinct point; \"explain\" needs the point plus a sentence on it.[/ul][b]Common mistakes to avoid:[/b][ul][*]Mixing the signs (a) with the causes (b).[/ul][b]Examiner's tip:[/b] Signs: what people do NOT do. Causes: why.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "fc9ebb75364faddc",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "88c47df47f308c20",
+"new": "[ul][*]Illiterate people may not understand the electoral process.[*]They cannot read manifestos and campaign materials.[*]They are easily manipulated by politicians.[*]They may sell their votes.[*]They cannot follow political news in the print media.[*]They may not know their rights and duties.[/ul][b]Key words:[/b] ignorance; manipulation; vote selling[br][b]How to score full marks:[/b][ul][*]Five ways; one mark each.[/ul][b]Common mistakes to avoid:[/b][ul][*]Giving general causes of apathy.[/ul][b]Examiner's tip:[/b] Illiteracy = cannot read, cannot know, easily fooled.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "2b30d91195373f64",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "2b30d91195373f64",
+"new": "Explain five reasons why accountability should be the watchword of public servants.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "2b30d91195373f64",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "7217f07492365587",
+"new": "[ul][*]It reduces corruption and misuse of public funds.[*]It builds public trust in government.[*]It improves efficiency in service delivery.[*]It ensures public resources are used for development.[*]It makes officials responsible for their actions.[*]It improves the image of the country.[/ul][b]Key words:[/b] corruption; trust; efficiency[br][b]How to score full marks:[/b][ul][*]Five explained reasons.[/ul][b]Common mistakes to avoid:[/b][ul][*]Defining accountability only.[/ul][b]Examiner's tip:[/b] Accountability = answerable for public money and duty.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "521e0b62c90ba4dd",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "521e0b62c90ba4dd",
+"new": "(a) Explain law and order. (b) Highlight four effects of law and order on Nigerians. (c) Highlight four achievements of Nigerian nationalists before independence.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "521e0b62c90ba4dd",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "96818e1d189a1083",
+"new": "[b](a)[/b][br][ul][*]Law and order is a situation in which citizens obey the laws of the land and there is peace, safety and orderliness in society.[/ul][b]Key words:[/b] obey laws; peace; order[br][b](b)[/b][br][ul][*]Peace and security.[*]Protection of lives and property.[*]Economic growth and investment.[*]Respect for rights.[*]Low crime.[/ul][b]Key words:[/b] peace; security; growth[br][b](c)[/b][br][ul][*]They won independence for Nigeria in 1960.[*]They formed political parties such as the NNDP, NCNC and AG.[*]They founded newspapers that awakened national consciousness.[*]They fought for constitutional reforms.[*]They created awareness among Nigerians about colonial exploitation.[/ul][b]Key words:[/b] independence; parties; newspapers[br][b]How to score full marks:[/b][ul][*]One mark for each correct, distinct point; \"explain\" needs the point plus a sentence on it.[/ul][b]Common mistakes to avoid:[/b][ul][*]Leaving out part (c).[/ul][b]Examiner's tip:[/b] Nationalists: Macaulay, Azikiwe, Awolowo, Ahmadu Bello.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "4902691b415e57a7",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "97fa02c6b779dded",
+"new": "[b](a)[/b][br][ul][*]Traffic regulations are the rules and laws that control the movement of vehicles, cyclists and pedestrians on the road to ensure safety and order.[/ul][b]Key words:[/b] rules; safety; road users[br][b](b)[/b][br][ul][*]Obeying traffic lights and signs.[*]Keeping to speed limits.[*]Using the zebra crossing.[*]Not drinking and driving.[*]Wearing seat belts and helmets.[*]Keeping vehicles roadworthy.[*]Not using phones while driving.[*]Reporting traffic offenders.[/ul][b]Key words:[/b] traffic lights; speed limit; seat belt[br][b]How to score full marks:[/b][ul][*]One mark for each correct, distinct point; \"explain\" needs the point plus a sentence on it.[/ul][b]Common mistakes to avoid:[/b][ul][*]Listing the roles of the FRSC instead of individuals.[/ul][b]Examiner's tip:[/b] Individuals obey; government enforces.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "5e2e7260a8e46673",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "d86d2d2d18e9c05d",
+"new": "[b](a)[/b][br][ul][*]Cultism is the activity of a secret group whose members are bound by oaths, secret rituals and symbols,[*]often using violence and intimidation against others.[/ul][b]Key words:[/b] secret; oath; violence[br][b](b)[/b][br][ul][*]Peer pressure.[*]Search for protection.[*]Desire for power and popularity.[*]Lack of parental care.[*]Desire to pass examinations without effort.[*]Revenge.[*]Search for financial support.[*]Influence of drugs.[/ul][b]Key words:[/b] peer pressure; protection; power[br][b]How to score full marks:[/b][ul][*]One mark for each correct, distinct point; \"explain\" needs the point plus a sentence on it.[/ul][b]Common mistakes to avoid:[/b][ul][*]Confusing cults with legal clubs.[/ul][b]Examiner's tip:[/b] Cult: Secrecy, Oath, Violence.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "21c87a47f4aa4c9f",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "75333d79824e8407",
+"new": "[ul][*]Reporting suspected traffickers to NAPTIP or the police.[*]Educating people on the dangers of trafficking.[*]Not giving children out to strangers.[*]Checking job offers before accepting them.[*]Supporting victims to return to normal life.[*]Parents providing for their children.[/ul][b]Key words:[/b] report; educate; verify offers[br][b]How to score full marks:[/b][ul][*]Five ways; one mark each.[/ul][b]Common mistakes to avoid:[/b][ul][*]Listing government efforts.[/ul][b]Examiner's tip:[/b] Citizens: watch, report, educate.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "a64373477b440a00",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "e7cc874e64bcb3ce",
+"new": "[b](a)[/b][br][ul][*]HIV (Human Immunodeficiency Virus) is the virus that attacks the body's immune system (CD4 T-cells).[*]AIDS (Acquired Immune Deficiency Syndrome) is the late stage of HIV infection, when the immune system is so weak that the body cannot fight common infections.[/ul][b]Key words:[/b] virus; immune system; late stage[br][b](b)[/b][br][ul][*]Unprotected sex with an infected person.[*]Transfusion of unscreened infected blood.[*]Sharing of needles, razors and sharp objects.[*]Mother-to-child transmission during pregnancy, birth or breastfeeding.[/ul][b]Key words:[/b] sex; blood; needles; mother-to-child[br][b]How to score full marks:[/b][ul][*]Define both HIV and AIDS; two causes (modes of transmission).[/ul][b]Common mistakes to avoid:[/b][ul][*]Saying mosquitoes spread HIV.[/ul][b]Examiner's tip:[/b] Body fluids: blood, semen, vaginal fluid, breast milk.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "65e2edf290190b0f",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "95aa23274a46fe3f",
+"new": "[b](a)[/b][br][ul][*]Federal government.[*]State government.[*]Local government.[/ul][b]Key words:[/b] federal; state; local[br][b](b)[/b][br][ul][*]Maintaining law and order.[*]Defending the country.[*]Providing social services such as education and health.[*]Building infrastructure.[*]Protecting citizens' rights.[*]Making and enforcing laws.[*]Managing the economy.[/ul][b]Key words:[/b] law and order; defence; social services[br][b]How to score full marks:[/b][ul][*]One mark for each correct, distinct point; \"explain\" needs the point plus a sentence on it.[/ul][b]Common mistakes to avoid:[/b][ul][*]Listing arms of government instead of tiers.[/ul][b]Examiner's tip:[/b] Tiers are levels (F-S-L); arms are branches (E-L-J).",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "e1afa794600a00dd",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "58f974c87d49a6f2",
+"new": "[b](a)[/b][br][ul][*]Supremacy of the law: the law is above everyone.[*]Equality before the law: everyone is treated the same by the law.[*]Respect for fundamental human rights of citizens.[/ul][b]Key words:[/b] supremacy; equality; rights[br][b](b)[/b][br][ul][*]It prevents abuse of power by leaders.[*]It protects citizens' rights.[*]It promotes peace and stability.[*]It ensures justice and fairness.[*]It attracts investment.[/ul][b]Key words:[/b] limits power; rights; justice[br][b]How to score full marks:[/b][ul][*]One mark for each correct, distinct point; \"explain\" needs the point plus a sentence on it.[/ul][b]Common mistakes to avoid:[/b][ul][*]Omitting A. V. Dicey's three principles.[/ul][b]Examiner's tip:[/b] Dicey: Supremacy, Equality, Rights.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "6e92f324ed89cd8f",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "3668a18993a16352",
+"new": "[ul][*]Keeping campaign promises.[*]Accountability and transparency in managing public funds.[*]Providing social amenities.[*]Creating jobs.[*]Ensuring security.[*]Consulting followers before decisions.[*]Respecting the rule of law and human rights.[/ul][b]Key words:[/b] promises; accountability; amenities[br][b]How to score full marks:[/b][ul][*]Five explained ways.[/ul][b]Common mistakes to avoid:[/b][ul][*]Listing followers' duties.[/ul][b]Examiner's tip:[/b] Leaders serve; they do not rule for themselves.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "58fd6b7fd78b4964",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "df33113b957b04a8",
+"new": "[b](a)[/b][br][ul][*]Justice is fairness: giving each person what is due to them and treating everyone equally under the law.[/ul][b]Key words:[/b] fairness; equality[br][b](b)[/b][br][ul][*]The scale: balance and fairness; both sides of a case are weighed equally.[*]The sword: the power and authority of the law to punish wrongdoers.[*]The blindfold: impartiality; justice is given without fear or favour, regardless of who the person is.[/ul][b]Key words:[/b] scale = balance; sword = power; blindfold = impartiality[br][b]How to score full marks:[/b][ul][*]One definition; each symbol named and its meaning given.[/ul][b]Common mistakes to avoid:[/b][ul][*]Swapping the meanings of the symbols.[/ul][b]Examiner's tip:[/b] Scale weighs, sword enforces, blindfold ignores status.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "38786a3b2b99d0f1",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "4fde778b1d86a69c",
+"new": "[b](a)[/b][br][ul][*]It led to Nigeria's independence in 1960.[*]It led to the formation of political parties.[*]It created national consciousness.[*]It led to constitutional developments.[*]It produced leaders who governed after independence.[/ul][b]Key words:[/b] independence; parties; consciousness[br][b](b)[/b][br][ul][*]He led Ghana (Gold Coast) to independence in 1957, the first in sub-Saharan Africa.[*]He founded the Convention People's Party (CPP).[*]He promoted Pan-Africanism and was a founding father of the OAU (1963).[*]He supported other African liberation movements.[/ul][b]Key words:[/b] Ghana 1957; CPP; Pan-Africanism; OAU[br][b]How to score full marks:[/b][ul][*]One mark for each correct, distinct point; \"explain\" needs the point plus a sentence on it.[/ul][b]Common mistakes to avoid:[/b][ul][*]Attributing Nigerian events to Nkrumah.[/ul][b]Examiner's tip:[/b] Nkrumah: Ghana 1957, CPP, OAU.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "6bc724541d285ebe",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "6bc724541d285ebe",
+"new": "Explain five roles of the Federal Road Safety Corps (FRSC) in curbing accidents in Nigeria.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "6bc724541d285ebe",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "7d65869d60bf5d43",
+"new": "[ul][*]Enforcing traffic laws and arresting offenders.[*]Educating road users on safety.[*]Issuing driver's licences and number plates.[*]Checking vehicle roadworthiness.[*]Rescuing accident victims.[*]Removing obstructions from highways.[*]Controlling speed with speed limiters.[/ul][b]Key words:[/b] enforce; educate; licences; rescue[br][b]How to score full marks:[/b][ul][*]Five explained roles.[/ul][b]Common mistakes to avoid:[/b][ul][*]Confusing FRSC with the police.[/ul][b]Examiner's tip:[/b] FRSC was established in 1988.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "7029d40e10ee2f2f",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "b735e2bb87af23ff",
+"new": "[ul][*]Aggressiveness and violence.[*]Withdrawal from family.[*]Stealing.[*]Lying.[*]Poor hygiene.[*]Truancy.[*]Mood swings.[/ul][b]Key words:[/b] aggression; withdrawal; stealing[br][b]How to score full marks:[/b][ul][*]Five behaviours; one mark each.[/ul][b]Common mistakes to avoid:[/b][ul][*]Listing drugs instead of behaviours.[/ul][b]Examiner's tip:[/b] Behaviour = what the addict does.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "9925abc0f0cb02cd",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "9925abc0f0cb02cd",
+"new": "State five hardships that victims of human trafficking may experience in the hands of human traffickers.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "9925abc0f0cb02cd",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "45900bd375c6793a",
+"new": "[ul][*]Forced labour without pay.[*]Sexual exploitation and forced prostitution.[*]Physical abuse and torture.[*]Seizure of travel documents.[*]Denial of food and medical care.[*]Imprisonment or death.[*]Removal of organs.[/ul][b]Key words:[/b] forced labour; prostitution; torture[br][b]How to score full marks:[/b][ul][*]Five hardships; one mark each.[/ul][b]Common mistakes to avoid:[/b][ul][*]Listing causes.[/ul][b]Examiner's tip:[/b] Hardships happen to the victim.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "389499357de6fc0b",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "b05562c5a9e69ff2",
+"new": "[b](a)[/b][br][ul][*]HIV (Human Immunodeficiency Virus) is the virus that attacks the body's immune system (CD4 T-cells).[*]AIDS (Acquired Immune Deficiency Syndrome) is the late stage of HIV infection, when the immune system is so weak that the body cannot fight common infections.[/ul][b]Key words:[/b] virus; immune system[br][b](b)[/b][br][ul][*]Rapid weight loss.[*]Persistent fever.[*]Chronic diarrhoea.[*]Persistent cough.[*]Skin rashes.[*]Swollen lymph glands.[*]Night sweats.[*]Extreme tiredness.[*]Mouth sores.[*]Loss of memory.[/ul][b]Key words:[/b] weight loss; fever; diarrhoea[br][b]How to score full marks:[/b][ul][*]Nine symptoms: one mark each.[/ul][b]Common mistakes to avoid:[/b][ul][*]Giving modes of transmission.[/ul][b]Examiner's tip:[/b] Remember \"slim disease\": weight loss.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "61901f4fba88821b",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "b7f13f27fe036c28",
+"new": "[b](a)[/b][br][ul][*]Supremacy of the law: the law is above everyone.[*]Equality before the law: everyone is treated the same by the law.[*]Respect for fundamental human rights of citizens.[/ul][b]Key words:[/b] supremacy; equality; rights[br][b](b)[/b][br][ul][*]Immunity clause for some officials.[*]Military rule.[*]Corruption in the judiciary.[*]Illiteracy and ignorance of rights.[*]Poverty.[*]State of emergency.[/ul][b]Key words:[/b] immunity; military; corruption[br][b]How to score full marks:[/b][ul][*]One mark for each correct, distinct point; \"explain\" needs the point plus a sentence on it.[/ul][b]Common mistakes to avoid:[/b][ul][*]Missing \"supremacy\".[/ul][b]Examiner's tip:[/b] Dicey: Supremacy, Equality, Rights.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "4b91cac4cd6e3def",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "60d592335086918d",
+"new": "[b](a)[/b][br][ul][*]Political apathy is the lack of interest in, or indifference to, political activities such as voting and joining parties.[/ul][b]Key words:[/b] lack of interest[br][b](b)[/b][br][ul][*]Bad leaders get into power.[*]Low legitimacy of government.[*]Rigging becomes easier.[/ul][b]Key words:[/b] bad leaders; legitimacy[br][b](c)[/b][br][ul][*]Credible elections.[*]Political education.[*]Leaders keeping promises.[*]Ending electoral violence.[*]Good governance.[/ul][b]Key words:[/b] credible elections; education[br][b]How to score full marks:[/b][ul][*]One mark for each correct, distinct point; \"explain\" needs the point plus a sentence on it.[/ul][b]Common mistakes to avoid:[/b][ul][*]Confusing apathy with opposition.[/ul][b]Examiner's tip:[/b] Apathy = \"I don't care\".",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "15e1ed723f6f0169",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "81da9736d93f23ee",
+"new": "[b](a)[/b][br][ul][*]Civil society is the body of non-governmental, non-profit organisations and groups formed voluntarily by citizens[*]to promote common interests and influence government, e.g. NGOs, trade unions and professional bodies.[/ul][b]Key words:[/b] non-governmental; voluntary; non-profit[br][b](b)[/b][br][ul][*]Poor funding.[*]Government hostility and harassment.[*]Internal division and leadership tussles.[*]Corruption of some members.[*]Lack of public support.[*]Dependence on foreign donors.[*]Illiteracy of members.[/ul][b]Key words:[/b] funding; hostility; division[br][b]How to score full marks:[/b][ul][*]One mark for each correct, distinct point; \"explain\" needs the point plus a sentence on it.[/ul][b]Common mistakes to avoid:[/b][ul][*]Calling political parties civil society.[/ul][b]Examiner's tip:[/b] Civil society stands between citizens and the state.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "f2b467d5fa654454",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "166711c11e875479",
+"new": "[b](a)[/b][br][ul][*]Citizenship education is the teaching of the knowledge, skills, values and attitudes that make a person a good, active and responsible citizen.[/ul][b]Key words:[/b] knowledge; values; responsible citizen[br][b](b)[/b][br][ul][*]Citizens are more aware of their rights and duties.[*]More people take part in elections.[*]Greater respect for authority and law.[*]Better awareness of social vices like drug abuse and cultism.[*]Promotion of national unity.[*]Increased patriotism.[/ul][b]Key words:[/b] awareness; participation; unity[br][b]How to score full marks:[/b][ul][*]One mark for each correct, distinct point; \"explain\" needs the point plus a sentence on it.[/ul][b]Common mistakes to avoid:[/b][ul][*]Writing aims instead of impact.[/ul][b]Examiner's tip:[/b] Impact = what has actually improved.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "7037c2a3b08b2dab",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "06d2fbeed0fb1348",
+"new": "[b](a)[/b][br][ul][*]Human rights are the basic rights and freedoms that every person is entitled to simply because they are human beings,[*]such as the right to life, liberty and dignity.[/ul][b]Key words:[/b] basic rights; human beings[br][b](b)[/b][br][ul][*]Including fundamental rights in Chapter IV of the constitution.[*]Establishing the National Human Rights Commission.[*]Courts enforcing rights.[*]Signing international human rights treaties.[*]Setting up the Legal Aid Council.[*]Public enlightenment on rights.[*]Passing laws such as the Child Rights Act.[/ul][b]Key words:[/b] Chapter IV; NHRC; courts[br][b]How to score full marks:[/b][ul][*]One mark for each correct, distinct point; \"explain\" needs the point plus a sentence on it.[/ul][b]Common mistakes to avoid:[/b][ul][*]Listing individual roles.[/ul][b]Examiner's tip:[/b] Government: constitution, commission, courts.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "6bf127841bb90b6a",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "238ac629268fe40a",
+"new": "[ul][*]It produces disciplined, law-abiding citizens.[*]It reduces crime and social vices.[*]It provides educated manpower.[*]It helps control population growth.[*]It produces healthy citizens.[*]It promotes good values.[/ul][b]Key words:[/b] disciplined; less crime; manpower[br][b]How to score full marks:[/b][ul][*]Five points; one mark each.[/ul][b]Common mistakes to avoid:[/b][ul][*]Listing roles of parents.[/ul][b]Examiner's tip:[/b] Good homes make a good nation.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "26c62af7fd22ffc4",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "0d77f5ff61dd0c44",
+"new": "[ul][*]Peer pressure: friends pressure students to join.[*]Poor parental care.[*]Weak school discipline.[*]Protection by influential people.[*]Drug abuse.[*]Desire for power and protection.[*]Lack of lawful recreation.[/ul][b]Key words:[/b] peer pressure; parental care; discipline[br][b]How to score full marks:[/b][ul][*]Five expatiated factors.[/ul][b]Common mistakes to avoid:[/b][ul][*]Listing consequences.[/ul][b]Examiner's tip:[/b] \"Expatiate\" means explain in detail.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "a2f1a80f5995d411",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "38206d40ff8d7258",
+"new": "[ul][*]Poverty.[*]Unemployment.[*]Weak law enforcement and corruption.[*]Ignorance of the dangers.[*]Greed for quick wealth.[*]Porous borders.[*]Demand for cheap labour abroad.[/ul][b]Key words:[/b] poverty; corruption; borders[br][b]How to score full marks:[/b][ul][*]Five explained factors.[/ul][b]Common mistakes to avoid:[/b][ul][*]Listing effects.[/ul][b]Examiner's tip:[/b] Persistence = why it continues.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "6beac04c05e6fac2",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "7c8bcf2d971e7bca",
+"new": "[ul][*]Skills acquisition centres.[*]Access to soft loans.[*]Quality education.[*]Job creation.[*]Mentorship programmes.[*]Agricultural support.[/ul][b]Key words:[/b] skills; loans; education[br][b]How to score full marks:[/b][ul][*]Five ways; one mark each.[/ul][b]Common mistakes to avoid:[/b][ul][*]Giving one point repeatedly.[/ul][b]Examiner's tip:[/b] Empower: train, fund, mentor.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "023e4e8b6816bd6b",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "004104ea08cdcca8",
+"new": "[b](a)[/b][br][ul][*]A constitution is the body of fundamental rules and principles by which a country is governed.[*]It sets out the structure, powers and functions of government and the rights of citizens.[/ul][b]Key words:[/b] fundamental rules; governed[br][b](b)[/b][br][ul][*]Ethnic diversity of the country.[*]Religious differences.[*]Fears of minority groups.[*]Distribution of power among the tiers.[*]Revenue allocation.[*]Fundamental human rights.[*]Size and population of the country.[/ul][b]Key words:[/b] diversity; minorities; revenue[br][b]How to score full marks:[/b][ul][*]One mark for each correct, distinct point; \"explain\" needs the point plus a sentence on it.[/ul][b]Common mistakes to avoid:[/b][ul][*]Listing types of constitution.[/ul][b]Examiner's tip:[/b] Diverse country = federal constitution.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "cbc92330d19b29a5",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "a5ffea722b3b0b63",
+"new": "[ul][*]They educate voters on political issues.[*]They field candidates for elections.[*]They mobilise people to vote.[*]They offer alternative policies.[*]They provide a platform for citizens to join politics.[*]They organise rallies and campaigns.[/ul][b]Key words:[/b] educate; candidates; mobilise[br][b]How to score full marks:[/b][ul][*]Five ways; one mark each.[/ul][b]Common mistakes to avoid:[/b][ul][*]Listing functions of INEC.[/ul][b]Examiner's tip:[/b] Parties: educate, mobilise, field.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "14b38275d8f1b5e8",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "b89ae59f56929ea2",
+"new": "[b](a)[/b][br][ul][*]Implementing government policies.[*]Advising government.[*]Providing continuity.[*]Keeping records.[*]Delivering public services.[/ul][b]Key words:[/b] implement; advise; continuity[br][b](b)[/b][br][ul][*]Corruption.[*]Red-tapism (bureaucracy).[*]Nepotism and favouritism.[*]Poor pay.[*]Political interference.[*]Lack of training.[/ul][b]Key words:[/b] corruption; red tape; nepotism[br][b]How to score full marks:[/b][ul][*]One mark for each correct, distinct point; \"explain\" needs the point plus a sentence on it.[/ul][b]Common mistakes to avoid:[/b][ul][*]Mixing functions and problems.[/ul][b]Examiner's tip:[/b] Problems: \"CRNP\": Corruption, Red tape, Nepotism, Poor pay.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "dfd6b98329180ddb",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "bd40c2dbf35b5ed2",
+"new": "[b](a)[/b][br][ul][*]Values are the beliefs, principles and standards of behaviour that a society considers good, right and worth keeping.[/ul][b]Key words:[/b] beliefs; standards[br][b](b)[/b][br][ul][*]Integrity builds trust among people.[*]It reduces corruption.[*]It promotes good governance.[*]It attracts investment.[*]It promotes justice and fairness.[*]It creates peace and stability.[/ul][b]Key words:[/b] trust; corruption; governance[br][b]How to score full marks:[/b][ul][*]One mark for each correct, distinct point; \"explain\" needs the point plus a sentence on it.[/ul][b]Common mistakes to avoid:[/b][ul][*]Defining integrity instead of explaining why it matters.[/ul][b]Examiner's tip:[/b] Integrity = doing right even when unseen.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "2d012a301c60dcf3",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "4e3fd17708c0cfe6",
+"new": "[b](a)[/b][br][ul][*]Freedom from discrimination.[*]Freedom from want.[*]Freedom to develop and realise one's human potential.[*]Freedom from fear.[*]Freedom from injustice.[*]Freedom of thought, speech and participation.[*]Freedom for decent work without exploitation.[/ul][b]Key words:[/b] discrimination; want; fear; injustice[br][b](b)[/b][br][ul][*]Respecting the rights of others.[*]Reporting violations.[*]NGOs running advocacy campaigns.[*]Educating people on their rights.[*]Providing legal aid to victims.[/ul][b]Key words:[/b] respect; report; advocacy[br][b]How to score full marks:[/b][ul][*]All seven freedoms; four contributions.[/ul][b]Common mistakes to avoid:[/b][ul][*]Listing Chapter IV rights instead of the seven freedoms.[/ul][b]Examiner's tip:[/b] \"D-W-P-F-I-S-W\": Discrimination, Want, Potential, Fear, Injustice, Speech, Work.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "73de8179dbcc0489",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "8c6a9be08630b06e",
+"new": "[b](a)[/b][br][ul][*]Over-speeding.[*]Drunk driving.[*]Using phones while driving.[*]Driving unroadworthy vehicles.[*]Overloading.[*]Disobeying traffic signs.[/ul][b]Key words:[/b] speeding; drunk driving; phones[br][b](b)[/b][br][ul][*]Making traffic laws.[*]Licensing drivers.[*]Setting up the FRSC.[*]Installing traffic lights and signs.[*]Punishing offenders.[/ul][b]Key words:[/b] laws; licensing; FRSC[br][b]How to score full marks:[/b][ul][*]One mark for each correct, distinct point; \"explain\" needs the point plus a sentence on it.[/ul][b]Common mistakes to avoid:[/b][ul][*]Listing bad roads in (a): that is not human negligence by the driver.[/ul][b]Examiner's tip:[/b] Negligence = carelessness.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "0f48d632facd5cca",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "f500888d20ac4c46",
+"new": "[b](a)[/b][br][ul][*]A secret cult group is an association whose membership, aims and activities are kept secret,[*]bound by oaths, and often violent.[/ul][b]Key words:[/b] secret; oaths; violent[br][b](b)[/b][br][ul][*]It teaches the dangers of cultism.[*]It builds good values.[*]It teaches respect for laws.[*]It encourages joining lawful clubs.[*]It teaches how to resist peer pressure.[/ul][b]Key words:[/b] dangers; values; peer pressure[br][b]How to score full marks:[/b][ul][*]One mark for each correct, distinct point; \"explain\" needs the point plus a sentence on it.[/ul][b]Common mistakes to avoid:[/b][ul][*]Listing government policies.[/ul][b]Examiner's tip:[/b] Civic education changes minds.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "3d7b3580525f64a8",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "96d8eccdfa28bed9",
+"new": "[b](a)[/b][br][ul][*]Rapid weight loss.[*]Persistent fever.[*]Chronic diarrhoea.[*]Skin rashes.[*]Persistent cough.[*]Night sweats.[/ul][b]Key words:[/b] weight loss; fever; diarrhoea[br][b](b)[/b][br][ul][*]Loss of manpower.[*]High medical costs.[*]Orphans.[*]Reduced productivity.[*]Poverty in families.[*]Stigma.[/ul][b]Key words:[/b] manpower; costs; orphans[br][b]How to score full marks:[/b][ul][*]Five each; one mark per point.[/ul][b]Common mistakes to avoid:[/b][ul][*]Mixing symptoms and effects.[/ul][b]Examiner's tip:[/b] Symptoms = body; effects = society and economy.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "af5b6a62cac02d6c",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "eba86400fe7ae96a",
+"new": "[b](a)[/b][br][ul][*]Youth empowerment is giving young people the skills, knowledge, resources and opportunities to become self-reliant.[/ul][b]Key words:[/b] skills; self-reliant[br][b](b)[/b][br][ul][*]Tailoring.[*]ICT skills.[*]Hairdressing.[*]Carpentry.[*]Farming.[*]Catering.[*]Welding.[/ul][b]Key words:[/b] vocational skills[br][b]How to score full marks:[/b][ul][*]Definition and six skills.[/ul][b]Common mistakes to avoid:[/b][ul][*]Listing schemes instead of skills.[/ul][b]Examiner's tip:[/b] Skills are what the youth can do.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "97f9e0e71ed98496",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "83dc3c4ad71da31c",
+"new": "[b](a)[/b][br][ul][*]Independent judiciary: courts decide cases without pressure from government, protecting rights and the rule of law.[*]Political parties: they offer candidates and policies to voters and form government or opposition.[*]Civil society organisations: they educate citizens and hold government accountable.[*]Free and independent press: it informs the public and exposes wrongdoing.[/ul][b]Key words:[/b] judiciary; parties; press[br][b](b)[/b][br][ul][*]Politics is seen as a quick way to wealth.[*]Weak institutions.[*]Ethnic and religious rivalry.[*]Winner-takes-all politics.[*]Poverty.[/ul][b]Key words:[/b] wealth; winner-takes-all[br][b]How to score full marks:[/b][ul][*]Three pillars explained; the military is not a pillar of democracy.[/ul][b]Common mistakes to avoid:[/b][ul][*]Choosing the military.[/ul][b]Examiner's tip:[/b] The military is NOT a pillar of democracy.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "592cf4c27189b868",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "56b04780d8d0b58d",
+"new": "[b](a)[/b][br][ul][*]The modern mode of popular participation is the involvement of citizens in government through modern institutions[*]such as elections, political parties, pressure groups, the media and referendums.[/ul][b]Key words:[/b] elections; parties; media[br][b](b)[/b][br][ul][*]Good leaders are chosen.[*]Leaders become accountable.[*]Policies reflect the people's needs.[*]Peace and stability.[*]Citizens' rights are protected.[*]National unity grows.[/ul][b]Key words:[/b] leaders; accountability; stability[br][b]How to score full marks:[/b][ul][*]One mark for each correct, distinct point; \"explain\" needs the point plus a sentence on it.[/ul][b]Common mistakes to avoid:[/b][ul][*]Describing traditional modes (village meetings).[/ul][b]Examiner's tip:[/b] Modern = elections, parties, media.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "e4c3400d8375468c",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "adcf0cdde1b49dbb",
+"new": "[b](a)[/b][br][ul][*]The civil service (ministries).[*]Public corporations and parastatals.[*]Local government service.[*]The armed forces.[*]The police.[*]The judicial service.[*]Commissions such as the Civil Service Commission.[/ul][b]Key words:[/b] civil service; parastatals; police[br][b](b)[/b][br][ul][*]Corruption.[*]Poor pay.[*]Political interference.[*]Nepotism in recruitment.[*]Lack of training.[*]Red-tapism.[*]Poor working tools.[/ul][b]Key words:[/b] corruption; pay; nepotism[br][b]How to score full marks:[/b][ul][*]One mark for each correct, distinct point; \"explain\" needs the point plus a sentence on it.[/ul][b]Common mistakes to avoid:[/b][ul][*]Listing functions.[/ul][b]Examiner's tip:[/b] Ineffective because of \"CPPN\": Corruption, Pay, Politics, Nepotism.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "f130c489e12b13fb",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "c22aec666b4533de",
+"new": "[b](a)[/b][br][ul][*]Human rights are the basic rights and freedoms that every person is entitled to because they are human beings.[/ul][b]Key words:[/b] basic rights[br][b](b)[/b][br][ul][*]During a state of emergency.[*]Under military rule.[*]During war.[*]When the rights of others are threatened.[*]In the interest of public health.[/ul][b]Key words:[/b] emergency; military rule; war[br][b](c)[/b][br][ul][*]To protect citizens from abuse by government.[*]To make rights enforceable in court.[*]To ensure equality of all citizens.[*]To promote democracy.[/ul][b]Key words:[/b] protection; enforceable[br][b]How to score full marks:[/b][ul][*]One mark for each correct, distinct point; \"explain\" needs the point plus a sentence on it.[/ul][b]Common mistakes to avoid:[/b][ul][*]Listing rights without conditions.[/ul][b]Examiner's tip:[/b] Entrenched rights are in Chapter IV.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "60f8df8e4b676b15",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "1f7e994d7552012b",
+"new": "[b](a)[/b][br][ul][*]Financial ability.[*]Emotional maturity.[*]Good character.[*]Education.[*]Patience.[*]Good health.[/ul][b]Key words:[/b] financial; maturity; character[br][b](b)[/b][br][ul][*]Teaching good values.[*]Disciplining children.[*]Providing education.[*]Setting good examples.[*]Meeting physical needs.[/ul][b]Key words:[/b] values; discipline; example[br][b]How to score full marks:[/b][ul][*]One mark for each correct, distinct point; \"explain\" needs the point plus a sentence on it.[/ul][b]Common mistakes to avoid:[/b][ul][*]Listing benefits to the nation.[/ul][b]Examiner's tip:[/b] Qualities are what the parent has.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "624faac14843fe3f",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "4fa4695465799c80",
+"new": "[b](a)[/b][br][ul][*]Bad roads.[*]Reckless driving.[*]Poor enforcement of traffic laws.[*]Unroadworthy vehicles.[*]Corruption in licensing.[*]Drunk driving.[/ul][b]Key words:[/b] bad roads; reckless driving; enforcement[br][b](b)[/b][br][ul][*]Repair roads.[*]Strict enforcement of traffic laws.[*]Proper testing before licensing.[*]Road safety education.[*]Vehicle inspection.[/ul][b]Key words:[/b] repair; enforcement; education[br][b]How to score full marks:[/b][ul][*]One mark for each correct, distinct point; \"explain\" needs the point plus a sentence on it.[/ul][b]Common mistakes to avoid:[/b][ul][*]Mixing causes and measures.[/ul][b]Examiner's tip:[/b] Measures: Engineering, Enforcement, Education.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "a2b74b6cd42d2d80",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "068b51bf76833382",
+"new": "[b](a)[/b][br][ul][*]Death.[*]Imprisonment.[*]Expulsion.[*]Injury.[*]Poor academic performance.[*]Psychological problems.[/ul][b]Key words:[/b] death; imprisonment[br][b](b)[/b][br][ul][*]Monitoring children's friends.[*]Teaching good values.[*]Providing needs.[*]Showing love.[*]Counselling children.[/ul][b]Key words:[/b] monitor; values; love[br][b]How to score full marks:[/b][ul][*]One mark for each correct, distinct point; \"explain\" needs the point plus a sentence on it.[/ul][b]Common mistakes to avoid:[/b][ul][*]Listing government roles.[/ul][b]Examiner's tip:[/b] Parents: watch, teach, provide.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "b90f042f3a0debe4",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "a495545df7cf8342",
+"new": "[b](a)[/b][br][ul][*]Ignorance about how HIV spreads.[*]Fear of infection.[*]Belief that it is caused by immorality.[*]Superstition.[*]Belief that it is incurable.[/ul][b]Key words:[/b] ignorance; fear; immorality[br][b](b)[/b][br][ul][*]Loss of job.[*]High medical cost.[*]Reduced productivity.[*]Isolation.[*]Poverty.[/ul][b]Key words:[/b] job loss; cost; productivity[br][b]How to score full marks:[/b][ul][*]One mark for each correct, distinct point; \"explain\" needs the point plus a sentence on it.[/ul][b]Common mistakes to avoid:[/b][ul][*]Listing symptoms.[/ul][b]Examiner's tip:[/b] Reasons are in the mind of others.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "8a6f974330fd7eb3",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "818f4a7d9c769c77",
+"new": "[b](a)[/b][br][ul][*]ICT.[*]Tailoring.[*]Farming.[*]Catering.[*]Carpentry.[*]Hairdressing.[/ul][b]Key words:[/b] vocational skills[br][b](b)[/b][br][ul][*]To promote national unity.[*]To develop graduates' skills.[*]To encourage inter-ethnic understanding.[*]To provide manpower to rural areas.[*]To promote patriotism.[/ul][b]Key words:[/b] unity; skills; patriotism[br][b]How to score full marks:[/b][ul][*]One mark for each correct, distinct point; \"explain\" needs the point plus a sentence on it.[/ul][b]Common mistakes to avoid:[/b][ul][*]Saying NYSC is military training only.[/ul][b]Examiner's tip:[/b] NYSC was established in 1973.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "e170ff238b712a8c",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "3f9d63cd093214ec",
+"new": "[b](a)[/b][br][ul][*]A political party is an organised group of people with similar ideas who seek to win elections and control government.[*]As a pillar of democracy, it gives voters choices and provides an opposition.[/ul][b]Key words:[/b] organised group; win elections[br][b](b)[/b][br][ul][*]An independent electoral body.[*]Universal adult suffrage.[*]Secret ballot.[*]Adequate security.[*]Voter education.[*]Impartial security agencies.[/ul][b]Key words:[/b] independent; secret ballot; security[br][b]How to score full marks:[/b][ul][*]One mark for each correct, distinct point; \"explain\" needs the point plus a sentence on it.[/ul][b]Common mistakes to avoid:[/b][ul][*]Defining a pressure group.[/ul][b]Examiner's tip:[/b] Parties seek power; pressure groups seek influence.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "14ab7f965b3f0d34",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "d9ff4f2a5481c43a",
+"new": "[b](a)[/b][br][ul][*]Pro-democracy groups campaign for democratic rule, free elections and good governance.[/ul][b]Key words:[/b] democracy[br][b](b)[/b][br][ul][*]Labour groups, such as the NLC, protect the interests and welfare of workers.[/ul][b]Key words:[/b] workers[br][b](c)[/b][br][ul][*]Professional groups, such as the NBA and NMA, protect the interests of members of a profession and their standards.[/ul][b]Key words:[/b] professions[br][b](d)[/b][br][ul][*]Religious groups, such as CAN and NSCIA, promote the interests of their faith and morality.[/ul][b]Key words:[/b] faith[br][b](e)[/b][br][ul][*]Student groups, such as NANS, protect students' welfare and rights.[/ul][b]Key words:[/b] students[br][b](f)[/b][br][ul][*]Gender groups, such as women's associations, promote the rights of women.[/ul][b]Key words:[/b] women[br][b](g)[/b][br][ul][*]Human rights groups, such as Amnesty International, defend human rights.[/ul][b]Key words:[/b] rights[br][b]How to score full marks:[/b][ul][*]Each form explained with an example.[/ul][b]Common mistakes to avoid:[/b][ul][*]Defining without an example.[/ul][b]Examiner's tip:[/b] An example per group earns full marks.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "6e5dce72877a3fbf",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "4928e8973f052583",
+"new": "[ul][*]Corruption.[*]Poor pay.[*]Political interference.[*]Nepotism.[*]Lack of training.[*]Red-tapism.[/ul][b]Key words:[/b] corruption; pay; nepotism[br][b]How to score full marks:[/b][ul][*]Five reasons; one mark each.[/ul][b]Common mistakes to avoid:[/b][ul][*]Listing functions.[/ul][b]Examiner's tip:[/b] Proficient = efficient.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "b281bb5510ac17d8",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "b281bb5510ac17d8",
+"new": "(a) Identify five values of civic education. (b) Explain any five ways citizenship education can contribute to nation building.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "b281bb5510ac17d8",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "cfc678724f9e0091",
+"new": "[b](a)[/b][br][ul][*]Honesty.[*]Integrity.[*]Discipline.[*]Patriotism.[*]Tolerance.[*]Respect for others.[*]Hard work.[*]Justice and fair play.[/ul][b]Key words:[/b] honesty; discipline; patriotism[br][b](b)[/b][br][ul][*]It makes citizens aware of their rights and duties, so they take part in governance.[*]It promotes patriotism and national unity.[*]It teaches respect for the rule of law and constituted authority.[*]It discourages social vices such as corruption, cultism and drug abuse.[*]It prepares youths for leadership.[*]It encourages participation in community development.[/ul][b]Key words:[/b] rights and duties; unity; leadership[br][b]How to score full marks:[/b][ul][*]One mark for each correct, distinct point; \"explain\" needs the point plus a sentence on it.[/ul][b]Common mistakes to avoid:[/b][ul][*]Giving the importance of values instead of naming values in (a).[/ul][b]Examiner's tip:[/b] Values are qualities: honesty, integrity, discipline.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "8519b411b776c349",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "8519b411b776c349",
+"new": "(a) Outline three factors that determine the legitimacy of a constituted authority in society. (b) Highlight six factors that encourage citizens' obedience to constituted authority in Nigeria.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "8519b411b776c349",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "6f37b71a4f7c291a",
+"new": "[b](a)[/b][br][ul][*]Coming to power through free and fair elections or a lawful process.[*]Acting within the constitution and the law.[*]Acceptance and support by the people.[*]Good performance and delivery of services.[/ul][b]Key words:[/b] lawful; constitution; acceptance[br][b](b)[/b][br][ul][*]Fear of punishment (sanctions).[*]Good governance and provision of welfare.[*]Political education.[*]Patriotism.[*]Religious and moral teaching.[*]Fair and just application of laws.[*]Legitimacy of the government.[*]Good examples by leaders.[/ul][b]Key words:[/b] sanctions; welfare; legitimacy[br][b]How to score full marks:[/b][ul][*]One mark for each correct, distinct point; \"explain\" needs the point plus a sentence on it.[/ul][b]Common mistakes to avoid:[/b][ul][*]Defining legitimacy without naming factors.[/ul][b]Examiner's tip:[/b] Legitimacy = the right to rule, accepted by the people.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "fa7785fc502ea058",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "fa7785fc502ea058",
+"new": "(a) Define inter-communal relationships. (b) Explain four ways by which inter-communal relationships promote community development in Nigeria.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "fa7785fc502ea058",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "a57b1f122b89709d",
+"new": "[b](a)[/b][br][ul][*]Inter-communal relationships are the peaceful interactions and cooperation between two or more communities,[*]through trade, marriage, festivals and joint projects.[/ul][b]Key words:[/b] between communities; cooperation[br][b](b)[/b][br][ul][*]Peace allows people to farm, trade and invest without fear.[*]Trade between communities increases income.[*]Joint projects such as roads and markets are built together.[*]Inter-marriage builds unity and trust.[*]Exchange of ideas and skills.[*]Shared security against common threats.[/ul][b]Key words:[/b] peace; trade; joint projects[br][b]How to score full marks:[/b][ul][*]One mark for each correct, distinct point; \"explain\" needs the point plus a sentence on it.[/ul][b]Common mistakes to avoid:[/b][ul][*]Defining interpersonal relationships.[/ul][b]Examiner's tip:[/b] Inter-communal = between communities.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "ab297cc716a69bd8",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "ab297cc716a69bd8",
+"new": "(a) List three government agencies that are empowered by law to arrest persons who commit drug-related offences in Nigeria. (b) In what six ways can failure to follow the medical advice of certified medical professionals threaten the survival of the sick and society?",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "ab297cc716a69bd8",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "eae414e438f44262",
+"new": "[b](a)[/b][br][ul][*]National Drug Law Enforcement Agency (NDLEA).[*]Nigeria Police Force.[*]Nigeria Customs Service.[*]National Agency for Food and Drug Administration and Control (NAFDAC).[/ul][b]Key words:[/b] NDLEA; Police; Customs; NAFDAC[br][b](b)[/b][br][ul][*]The illness may get worse.[*]Drug resistance develops, so drugs stop working.[*]Overdose can damage organs such as the liver and kidneys.[*]It can lead to addiction.[*]It can cause death.[*]Infectious diseases spread to others.[*]Treatment becomes more costly to families and the nation.[/ul][b]Key words:[/b] worse illness; drug resistance; death; spread[br][b]How to score full marks:[/b][ul][*]One mark for each correct, distinct point; \"explain\" needs the point plus a sentence on it.[/ul][b]Common mistakes to avoid:[/b][ul][*]Listing NGOs in (a).[/ul][b]Examiner's tip:[/b] NDLEA leads on hard drugs; NAFDAC on regulated drugs.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "2c1a81a22751560b",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "2c1a81a22751560b",
+"new": "(a) Highlight three major ways by which HIV/AIDS can be contracted. (b) State three reasons why the eradication of HIV/AIDS is still problematic in Nigeria.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "2c1a81a22751560b",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "dca4efe56a6ecd15",
+"new": "[b](a)[/b][br][ul][*]Unprotected sex with an infected person.[*]Transfusion of unscreened infected blood.[*]Sharing needles, razors and sharp objects.[*]Mother-to-child transmission.[/ul][b]Key words:[/b] sex; blood; needles; mother-to-child[br][b](b)[/b][br][ul][*]There is no cure or vaccine yet.[*]Stigma stops people from testing.[*]Ignorance and illiteracy.[*]Poverty, which pushes some into risky behaviour.[*]Poor health facilities in rural areas.[*]Cultural practices such as widow inheritance.[/ul][b]Key words:[/b] no cure; stigma; ignorance[br][b]How to score full marks:[/b][ul][*]One mark for each correct, distinct point; \"explain\" needs the point plus a sentence on it.[/ul][b]Common mistakes to avoid:[/b][ul][*]Saying HIV spreads through handshakes or mosquitoes.[/ul][b]Examiner's tip:[/b] Transmission needs body fluids.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "76645ff9d66bb1f0",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "76645ff9d66bb1f0",
+"new": "(a) Enumerate six consequences of cultism in society. (b) State three hindrances to the eradication of cultism in Nigeria.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "76645ff9d66bb1f0",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "a7474d2c4da2b264",
+"new": "[b](a)[/b][br][ul][*]Death and injury.[*]Insecurity and fear.[*]Disruption of the academic calendar.[*]Expulsion of students.[*]Destruction of property.[*]Poor academic performance.[*]Rise in crime such as robbery and rape.[/ul][b]Key words:[/b] death; insecurity; disruption[br][b](b)[/b][br][ul][*]Protection of cultists by influential people.[*]Fear of reprisal attacks.[*]Weak law enforcement.[*]Corruption.[*]Poor parental care.[/ul][b]Key words:[/b] protection; reprisal; weak enforcement[br][b]How to score full marks:[/b][ul][*]One mark for each correct, distinct point; \"explain\" needs the point plus a sentence on it.[/ul][b]Common mistakes to avoid:[/b][ul][*]Listing causes of cultism.[/ul][b]Examiner's tip:[/b] Hindrances = what stops the fight against cultism.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "23225c39c81ce086",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "23225c39c81ce086",
+"new": "Explain five functions of the public service in Nigeria.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "23225c39c81ce086",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "03dedbfde0edfde8",
+"new": "[ul][*]Implementing government policies and programmes.[*]Advising government on policy formulation.[*]Providing continuity when governments change.[*]Keeping government records.[*]Delivering public services such as health and education.[*]Collecting revenue.[*]Helping to draft laws (bills).[/ul][b]Key words:[/b] implement; advise; continuity; records[br][b]How to score full marks:[/b][ul][*]Five explained functions.[/ul][b]Common mistakes to avoid:[/b][ul][*]Listing problems of the public service.[/ul][b]Examiner's tip:[/b] Civil servants: Implement, Advise, Continue, Record.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "65067181993a7200",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "65067181993a7200",
+"new": "(a) Name five alternative strategies desperate politicians are likely to use to win elections. (b) Explain five effective measures that could be taken to stop desperate politicians from winning elections at all costs.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "65067181993a7200",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "2158f2e88380a7b3",
+"new": "[b](a)[/b][br][ul][*]Vote buying.[*]Ballot box snatching.[*]Thuggery and violence.[*]Rigging of results.[*]Bribing electoral officials.[*]Intimidation of voters.[*]Spreading false propaganda.[/ul][b]Key words:[/b] vote buying; rigging; thuggery[br][b](b)[/b][br][ul][*]Use of technology such as BVAS and electronic transmission of results.[*]Strict punishment of electoral offenders.[*]An independent and impartial INEC.[*]Voter education against vote selling.[*]Adequate security at polling units.[*]Monitoring by civil society and observers.[/ul][b]Key words:[/b] technology; punishment; independent INEC[br][b]How to score full marks:[/b][ul][*]One mark for each correct, distinct point; \"explain\" needs the point plus a sentence on it.[/ul][b]Common mistakes to avoid:[/b][ul][*]Listing legal campaign methods in (a).[/ul][b]Examiner's tip:[/b] Desperate = illegal means.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "f03aeaba87ca89f4",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "f03aeaba87ca89f4",
+"new": "(a) Explain the executive arm of government in Nigeria. (b) In what six ways do the constitutional roles of the executive arm of government promote democracy?",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "f03aeaba87ca89f4",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "4ba29f8745a00157",
+"new": "[b](a)[/b][br][ul][*]The executive is the arm of government that implements and enforces laws.[*]At the federal level it is headed by the President, with the Vice-President, ministers and the civil service; at the state level by the Governor.[/ul][b]Key words:[/b] implements laws; President; Governor[br][b](b)[/b][br][ul][*]Implementing laws passed by the legislature.[*]Providing security and maintaining law and order.[*]Conducting foreign relations.[*]Initiating budgets for development.[*]Appointing officials subject to Senate confirmation.[*]Protecting citizens' rights.[*]Assenting to bills.[/ul][b]Key words:[/b] implement; security; budget[br][b]How to score full marks:[/b][ul][*]One mark for each correct, distinct point; \"explain\" needs the point plus a sentence on it.[/ul][b]Common mistakes to avoid:[/b][ul][*]Describing the legislature.[/ul][b]Examiner's tip:[/b] Executive executes.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "e9cc94eba2d18c4c",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "e9cc94eba2d18c4c",
+"new": "Mention three bases on which constituted authority emerges in society.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "e9cc94eba2d18c4c",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "c3fec706ce57688f",
+"new": "[ul][*]Election by the people.[*]Appointment by a lawful authority.[*]Inheritance (hereditary, e.g. traditional rulers).[*]Constitution or law.[/ul][b]Key words:[/b] election; appointment; inheritance[br][b]How to score full marks:[/b][ul][*]Three bases; one mark each.[/ul][b]Common mistakes to avoid:[/b][ul][*]Listing types of authority.[/ul][b]Examiner's tip:[/b] How authority comes: elect, appoint, inherit.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "f42ddaee377cfb14",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "c2e14c75dc53be4b",
+"new": "[ul][*]Maintaining peace and settling disputes.[*]Preserving culture and traditions.[*]Mobilising people for development.[*]Linking government with the people.[*]Helping in security.[*]Enlightening people on government programmes.[/ul][b]Key words:[/b] peace; culture; mobilise[br][b]How to score full marks:[/b][ul][*]Six roles explained.[/ul][b]Common mistakes to avoid:[/b][ul][*]Saying they make laws.[/ul][b]Examiner's tip:[/b] Traditional rulers advise and mobilise.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "fb047fbd02555324",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "201e1e76e6b26d27",
+"new": "[b](a)[/b][br][ul][*]Community service is voluntary work done by individuals or groups for the benefit of the community without payment.[/ul][b]Key words:[/b] voluntary; without payment[br][b](b)[/b][br][ul][*]It promotes development.[*]It builds unity.[*]It keeps the environment clean.[*]It provides amenities.[*]It teaches skills.[*]It promotes patriotism.[/ul][b]Key words:[/b] development; unity; clean[br][b]How to score full marks:[/b][ul][*]One mark for each correct, distinct point; \"explain\" needs the point plus a sentence on it.[/ul][b]Common mistakes to avoid:[/b][ul][*]Confusing with paid employment.[/ul][b]Examiner's tip:[/b] Community service = selfless service.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "2481d0ab524f81ad",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "09b383d8ab701fb6",
+"new": "[b](a)[/b][br][ul][*]Drivers.[*]Pedestrians.[*]Cyclists and motorcyclists.[*]Passengers.[/ul][b]Key words:[/b] drivers; pedestrians[br][b](b)[/b][br][ul][*]Obeying traffic lights.[*]Wearing seat belts and helmets.[*]Keeping to speed limits.[*]Using zebra crossings.[*]Not drinking and driving.[*]Having valid licences.[/ul][b]Key words:[/b] lights; seat belts; speed[br][b]How to score full marks:[/b][ul][*]One mark for each correct, distinct point; \"explain\" needs the point plus a sentence on it.[/ul][b]Common mistakes to avoid:[/b][ul][*]Listing vehicle parts.[/ul][b]Examiner's tip:[/b] Users: drivers, pedestrians, cyclists.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "7f599961a107197b",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "3ca8d64ba36fe2d8",
+"new": "[ul][*]Drug education.[*]Counselling services.[*]Strict rules against drugs.[*]Recreational activities.[*]Parent-school cooperation.[/ul][b]Key words:[/b] education; counselling; rules[br][b]How to score full marks:[/b][ul][*]Five ways; one mark each.[/ul][b]Common mistakes to avoid:[/b][ul][*]Listing drugs.[/ul][b]Examiner's tip:[/b] Schools: teach, counsel, enforce.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "958aa8d69d2ab651",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "b37d8cf88dcfa4b5",
+"new": "[b](a)[/b][br][ul][*]Abstinence.[*]Faithfulness to one partner.[*]Condom use.[*]Screening blood.[*]Sterilised needles.[/ul][b]Key words:[/b] abstain; faithful; screen[br][b](b)[/b][br][ul][*]Weight loss.[*]Fever.[*]Diarrhoea.[*]Cough.[*]Skin rashes.[/ul][b]Key words:[/b] weight loss; fever[br][b]How to score full marks:[/b][ul][*]One mark for each correct, distinct point; \"explain\" needs the point plus a sentence on it.[/ul][b]Common mistakes to avoid:[/b][ul][*]Saying HIV can be cured.[/ul][b]Examiner's tip:[/b] ABC + screening.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "71eb7083fda12f75",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "54df74f07c510889",
+"new": "[b](a)[/b][br][ul][*]NAPTIP.[*]Nigeria Police Force.[*]Nigeria Immigration Service.[*]NDLEA (where drugs are involved).[/ul][b]Key words:[/b] NAPTIP; Police; Immigration[br][b](b)[/b][br][ul][*]Forced labour.[*]Prostitution.[*]Spread of HIV/AIDS.[*]Death.[*]Bad image of the country.[*]Loss of manpower.[/ul][b]Key words:[/b] forced labour; prostitution; HIV[br][b]How to score full marks:[/b][ul][*]One mark for each correct, distinct point; \"explain\" needs the point plus a sentence on it.[/ul][b]Common mistakes to avoid:[/b][ul][*]Naming NGOs in (a).[/ul][b]Examiner's tip:[/b] Lead agency: NAPTIP.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "f6b13f16d7727ee1",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "20755519f1b883cb",
+"new": "[b](a)[/b][br][ul][*]The rule of law is the principle that the law is supreme: everyone, including government, is subject to the law,[*]all are equal before it, and citizens' rights are protected.[/ul][b]Key words:[/b] supremacy; equality; rights[br][b](b)[/b][br][ul][*]An independent judiciary.[*]Free press.[*]Respect for human rights.[*]Political education.[*]Constitutional government.[/ul][b]Key words:[/b] judiciary; press; rights[br][b]How to score full marks:[/b][ul][*]One mark for each correct, distinct point; \"explain\" needs the point plus a sentence on it.[/ul][b]Common mistakes to avoid:[/b][ul][*]Leaving out supremacy.[/ul][b]Examiner's tip:[/b] Dicey: Supremacy, Equality, Rights.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "e6337ac6d2f1bff2",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "aea4f4c2cc490a32",
+"new": "[ul][*]Election rigging.[*]Corruption.[*]Military coups.[*]Ethnic conflicts.[*]Poverty.[*]Illiteracy.[*]Insecurity.[/ul][b]Key words:[/b] rigging; corruption; coups[br][b]How to score full marks:[/b][ul][*]Five challenges; one mark each.[/ul][b]Common mistakes to avoid:[/b][ul][*]Listing pillars.[/ul][b]Examiner's tip:[/b] Recent coups in West Africa are a strong example.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "a9838d4ec41217c6",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "a9838d4ec41217c6",
+"new": "Highlight five scopes (contents) of the constitution.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "a9838d4ec41217c6",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "385e649c398d42d3",
+"new": "[ul][*]Structure of government.[*]Powers and functions of each arm of government.[*]Fundamental human rights.[*]Citizenship.[*]Distribution of power among the tiers.[*]Procedure for amending the constitution.[/ul][b]Key words:[/b] structure; rights; amendment[br][b]How to score full marks:[/b][ul][*]Five contents; one mark each.[/ul][b]Common mistakes to avoid:[/b][ul][*]Listing types of constitution.[/ul][b]Examiner's tip:[/b] Scope = what is inside the constitution.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "76b0487090876e91",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "76b0487090876e91",
+"new": "(a) Identify five values of civic education. (b) Explain any five ways citizenship education can contribute to nation building.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "76b0487090876e91",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "ae6d8c7c9de5267c",
+"new": "[b](a)[/b][br][ul][*]Honesty.[*]Integrity.[*]Discipline.[*]Patriotism.[*]Tolerance.[*]Respect for others.[*]Hard work.[*]Justice and fair play.[/ul][b]Key words:[/b] honesty; discipline; patriotism[br][b](b)[/b][br][ul][*]It makes citizens aware of their rights and duties, so they take part in governance.[*]It promotes patriotism and national unity.[*]It teaches respect for the rule of law and constituted authority.[*]It discourages social vices such as corruption, cultism and drug abuse.[*]It prepares youths for leadership.[*]It encourages participation in community development.[/ul][b]Key words:[/b] rights and duties; unity; leadership[br][b]How to score full marks:[/b][ul][*]One mark for each correct, distinct point; \"explain\" needs the point plus a sentence on it.[/ul][b]Common mistakes to avoid:[/b][ul][*]Giving the importance of values instead of naming values in (a).[/ul][b]Examiner's tip:[/b] Values are qualities: honesty, integrity, discipline.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "733f6b67d96c3eb8",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "733f6b67d96c3eb8",
+"new": "(a) Outline three factors that determine the legitimacy of a constituted authority in society. (b) Highlight six factors that encourage citizens' obedience to constituted authority in Nigeria.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "733f6b67d96c3eb8",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "364b3b5170c70034",
+"new": "[b](a)[/b][br][ul][*]Coming to power through free and fair elections or a lawful process.[*]Acting within the constitution and the law.[*]Acceptance and support by the people.[*]Good performance and delivery of services.[/ul][b]Key words:[/b] lawful; constitution; acceptance[br][b](b)[/b][br][ul][*]Fear of punishment (sanctions).[*]Good governance and provision of welfare.[*]Political education.[*]Patriotism.[*]Religious and moral teaching.[*]Fair and just application of laws.[*]Legitimacy of the government.[*]Good examples by leaders.[/ul][b]Key words:[/b] sanctions; welfare; legitimacy[br][b]How to score full marks:[/b][ul][*]One mark for each correct, distinct point; \"explain\" needs the point plus a sentence on it.[/ul][b]Common mistakes to avoid:[/b][ul][*]Defining legitimacy without naming factors.[/ul][b]Examiner's tip:[/b] Legitimacy = the right to rule, accepted by the people.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "932387bf7e220e19",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "932387bf7e220e19",
+"new": "(a) Define inter-communal relationships. (b) Explain four ways by which inter-communal relationships promote community development in Nigeria.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "932387bf7e220e19",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "7929f3b942108946",
+"new": "[b](a)[/b][br][ul][*]Inter-communal relationships are the peaceful interactions and cooperation between two or more communities,[*]through trade, marriage, festivals and joint projects.[/ul][b]Key words:[/b] between communities; cooperation[br][b](b)[/b][br][ul][*]Peace allows people to farm, trade and invest without fear.[*]Trade between communities increases income.[*]Joint projects such as roads and markets are built together.[*]Inter-marriage builds unity and trust.[*]Exchange of ideas and skills.[*]Shared security against common threats.[/ul][b]Key words:[/b] peace; trade; joint projects[br][b]How to score full marks:[/b][ul][*]One mark for each correct, distinct point; \"explain\" needs the point plus a sentence on it.[/ul][b]Common mistakes to avoid:[/b][ul][*]Defining interpersonal relationships.[/ul][b]Examiner's tip:[/b] Inter-communal = between communities.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "677564f488c260fa",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "677564f488c260fa",
+"new": "(a) List three government agencies that are empowered by law to arrest persons who commit drug-related offences in Nigeria. (b) In what six ways can failure to follow the medical advice of certified medical professionals threaten the survival of the sick and society?",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "677564f488c260fa",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "bad3c04f996ad0b3",
+"new": "[b](a)[/b][br][ul][*]National Drug Law Enforcement Agency (NDLEA).[*]Nigeria Police Force.[*]Nigeria Customs Service.[*]National Agency for Food and Drug Administration and Control (NAFDAC).[/ul][b]Key words:[/b] NDLEA; Police; Customs; NAFDAC[br][b](b)[/b][br][ul][*]The illness may get worse.[*]Drug resistance develops, so drugs stop working.[*]Overdose can damage organs such as the liver and kidneys.[*]It can lead to addiction.[*]It can cause death.[*]Infectious diseases spread to others.[*]Treatment becomes more costly to families and the nation.[/ul][b]Key words:[/b] worse illness; drug resistance; death; spread[br][b]How to score full marks:[/b][ul][*]One mark for each correct, distinct point; \"explain\" needs the point plus a sentence on it.[/ul][b]Common mistakes to avoid:[/b][ul][*]Listing NGOs in (a).[/ul][b]Examiner's tip:[/b] NDLEA leads on hard drugs; NAFDAC on regulated drugs.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "4d3b4bf8338d26f7",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "4d3b4bf8338d26f7",
+"new": "(a) Highlight three major ways by which HIV/AIDS can be contracted. (b) State three reasons why the eradication of HIV/AIDS is still problematic in Nigeria.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "4d3b4bf8338d26f7",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "d79f114446993efb",
+"new": "[b](a)[/b][br][ul][*]Unprotected sex with an infected person.[*]Transfusion of unscreened infected blood.[*]Sharing needles, razors and sharp objects.[*]Mother-to-child transmission.[/ul][b]Key words:[/b] sex; blood; needles; mother-to-child[br][b](b)[/b][br][ul][*]There is no cure or vaccine yet.[*]Stigma stops people from testing.[*]Ignorance and illiteracy.[*]Poverty, which pushes some into risky behaviour.[*]Poor health facilities in rural areas.[*]Cultural practices such as widow inheritance.[/ul][b]Key words:[/b] no cure; stigma; ignorance[br][b]How to score full marks:[/b][ul][*]One mark for each correct, distinct point; \"explain\" needs the point plus a sentence on it.[/ul][b]Common mistakes to avoid:[/b][ul][*]Saying HIV spreads through handshakes or mosquitoes.[/ul][b]Examiner's tip:[/b] Transmission needs body fluids.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "3a530b0156de4a9f",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "3a530b0156de4a9f",
+"new": "(a) Enumerate six consequences of cultism in society. (b) State three hindrances to the eradication of cultism in Nigeria.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "3a530b0156de4a9f",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "a2f95717ef4cbdfb",
+"new": "[b](a)[/b][br][ul][*]Death and injury.[*]Insecurity and fear.[*]Disruption of the academic calendar.[*]Expulsion of students.[*]Destruction of property.[*]Poor academic performance.[*]Rise in crime such as robbery and rape.[/ul][b]Key words:[/b] death; insecurity; disruption[br][b](b)[/b][br][ul][*]Protection of cultists by influential people.[*]Fear of reprisal attacks.[*]Weak law enforcement.[*]Corruption.[*]Poor parental care.[/ul][b]Key words:[/b] protection; reprisal; weak enforcement[br][b]How to score full marks:[/b][ul][*]One mark for each correct, distinct point; \"explain\" needs the point plus a sentence on it.[/ul][b]Common mistakes to avoid:[/b][ul][*]Listing causes of cultism.[/ul][b]Examiner's tip:[/b] Hindrances = what stops the fight against cultism.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "04d79dcaf410b617",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "04d79dcaf410b617",
+"new": "Explain five functions of the public service in Nigeria.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "04d79dcaf410b617",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "e1c2676d8eff9980",
+"new": "[ul][*]Implementing government policies and programmes.[*]Advising government on policy formulation.[*]Providing continuity when governments change.[*]Keeping government records.[*]Delivering public services such as health and education.[*]Collecting revenue.[*]Helping to draft laws (bills).[/ul][b]Key words:[/b] implement; advise; continuity; records[br][b]How to score full marks:[/b][ul][*]Five explained functions.[/ul][b]Common mistakes to avoid:[/b][ul][*]Listing problems of the public service.[/ul][b]Examiner's tip:[/b] Civil servants: Implement, Advise, Continue, Record.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "2a63c2efadbe95d2",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "2a63c2efadbe95d2",
+"new": "(a) Name five alternative strategies desperate politicians are likely to use to win elections. (b) Explain five effective measures that could be taken to stop desperate politicians from winning elections at all costs.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "2a63c2efadbe95d2",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "b9be114589b99a99",
+"new": "[b](a)[/b][br][ul][*]Vote buying.[*]Ballot box snatching.[*]Thuggery and violence.[*]Rigging of results.[*]Bribing electoral officials.[*]Intimidation of voters.[*]Spreading false propaganda.[/ul][b]Key words:[/b] vote buying; rigging; thuggery[br][b](b)[/b][br][ul][*]Use of technology such as BVAS and electronic transmission of results.[*]Strict punishment of electoral offenders.[*]An independent and impartial INEC.[*]Voter education against vote selling.[*]Adequate security at polling units.[*]Monitoring by civil society and observers.[/ul][b]Key words:[/b] technology; punishment; independent INEC[br][b]How to score full marks:[/b][ul][*]One mark for each correct, distinct point; \"explain\" needs the point plus a sentence on it.[/ul][b]Common mistakes to avoid:[/b][ul][*]Listing legal campaign methods in (a).[/ul][b]Examiner's tip:[/b] Desperate = illegal means.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "81c7b62681e89bed",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "81c7b62681e89bed",
+"new": "(a) Explain the executive arm of government in Nigeria. (b) In what six ways do the constitutional roles of the executive arm of government promote democracy?",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "81c7b62681e89bed",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "fe9755f4fa355d69",
+"new": "[b](a)[/b][br][ul][*]The executive is the arm of government that implements and enforces laws.[*]At the federal level it is headed by the President, with the Vice-President, ministers and the civil service; at the state level by the Governor.[/ul][b]Key words:[/b] implements laws; President; Governor[br][b](b)[/b][br][ul][*]Implementing laws passed by the legislature.[*]Providing security and maintaining law and order.[*]Conducting foreign relations.[*]Initiating budgets for development.[*]Appointing officials subject to Senate confirmation.[*]Protecting citizens' rights.[*]Assenting to bills.[/ul][b]Key words:[/b] implement; security; budget[br][b]How to score full marks:[/b][ul][*]One mark for each correct, distinct point; \"explain\" needs the point plus a sentence on it.[/ul][b]Common mistakes to avoid:[/b][ul][*]Describing the legislature.[/ul][b]Examiner's tip:[/b] Executive executes.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "a01f812d3baddf6c",
+"field": "flag",
+"new": "other",
+"note": "Bank check: the question refers to \"the following pillars\" but the list is missing; reworded to \"at least five pillars of democracy\". Please check the original paper.",
+"ofp": "da39a3ee5e6b4b0d"
 }
 ]
