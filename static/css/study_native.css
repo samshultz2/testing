@@ -1,0 +1,72 @@
+/* Study pages on a phone: look and feel like the mobile app.
+   study_native.js adds an app bar (back + title) in place of the website's
+   header and a bottom tab bar (Home, Revise, Plan, Progress, Settings);
+   everything here only applies once it has done so (html.sn-app), and only
+   on phone-sized screens. */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: sn-out .14s ease-in both; }
+::view-transition-new(root) { animation: sn-in .2s ease-out both; }
+@keyframes sn-out { to { opacity: 0; transform: translateX(-12px); } }
+@keyframes sn-in { from { opacity: 0; transform: translateX(16px); } }
+
+html.sn-app { -webkit-tap-highlight-color: transparent; }
+html.sn-app body { overscroll-behavior-y: none; }
+
+/* the top bar shown while the next page loads */
+.sn-load { position: fixed; left: 0; top: 0; height: 3px; width: 0; z-index: 60; background: var(--px, #4f46e5);
+  box-shadow: 0 0 8px rgba(79, 70, 229, .5); transition: width 1.6s cubic-bezier(.1, .7, .2, 1); pointer-events: none; }
+.sn-load.go { width: 85%; }
+
+.sn-tabs { display: none; }
+
+@media (max-width: 959px) {
+  html.sn-app body::before { opacity: .05; }
+  html.sn-app .portal-wrap { padding-top: 0; padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
+  html.sn-app.sn-notabs .portal-wrap { padding-bottom: calc(1.5rem + env(safe-area-inset-bottom)); }
+
+  /* app bar */
+  html.sn-app .portal-top { position: sticky; top: 0; z-index: 40; margin: 0 -.8rem .8rem; padding: calc(.55rem + env(safe-area-inset-top)) .8rem .55rem;
+    min-height: 58px; box-sizing: border-box; display: flex; align-items: center; gap: .55rem;
+    background: rgba(238, 242, 247, .86); -webkit-backdrop-filter: saturate(1.6) blur(14px); backdrop-filter: saturate(1.6) blur(14px);
+    border-bottom: 1px solid transparent; transition: border-color .2s, box-shadow .2s; }
+  html.sn-app .portal-top.sn-scrolled { border-bottom-color: rgba(148, 163, 184, .28); box-shadow: 0 4px 14px rgba(15, 23, 42, .06); }
+  html.sn-app.sn-inner .portal-top .brand, html.sn-app .portal-top .p-user .nm { display: none; }
+  html.sn-app .portal-top .p-user { margin-left: auto; gap: .4rem; }
+  .sn-back { width: 42px; height: 42px; flex: none; border: 0; border-radius: 50%; background: transparent; color: #0f172a;
+    display: inline-flex; align-items: center; justify-content: center; font-size: 1.15rem; cursor: pointer; margin-left: -.35rem; }
+  .sn-back:active { background: rgba(79, 70, 229, .12); }
+  .sn-title { flex: 1; min-width: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.15rem; color: #0f172a;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  html.sn-app .sn-hidden-back { display: none !important; }
+  html.sn-app.sn-bigtitle .sn-title { opacity: 0; transform: translateY(6px); transition: opacity .18s, transform .18s; }
+  html.sn-app.sn-bigtitle .portal-top.sn-showtitle .sn-title { opacity: 1; transform: none; }
+  html.sn-app.sn-inner .portal-top .p-user { display: none; }
+  /* the study home's own Progress / Settings buttons: the tab bar has them */
+  html.sn-app .sa-bar a.ic-btn:has(.fa-chart-line), html.sn-app .sa-bar a.ic-btn:has(.fa-gear) { display: none; }
+
+  /* bottom tab bar, like the app's */
+  html.sn-app .sn-tabs { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 45; background: rgba(255, 255, 255, .96);
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-top: 1px solid #e2e8f0;
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); }
+  html.sn-app.sn-notabs .sn-tabs { display: none; }
+  .sn-tabs a { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; text-decoration: none; color: #64748b;
+    font-size: .7rem; font-weight: 700; padding: 2px 0; min-width: 0; }
+  .sn-tabs a i { width: 56px; height: 30px; border-radius: 999px; display: flex; align-items: center; justify-content: center; font-size: 1.05rem;
+    transition: background .2s, color .2s; }
+  .sn-tabs a[aria-current=page] { color: var(--px, #4f46e5); }
+  .sn-tabs a[aria-current=page] i { background: #e0e7ff; }
+
+  /* taps feel like taps */
+  html.sn-app a, html.sn-app button, html.sn-app summary, html.sn-app label { -webkit-user-select: none; user-select: none; }
+  html.sn-app .sa-row, html.sn-app .sa-tile, html.sn-app .ss-t, html.sn-app .ss-rep, html.sn-app .tg-row, html.sn-app .tg-list summary,
+  html.sn-app .p-btn, html.sn-app .sa-chip, html.sn-app .ss-card a { transition: transform .12s ease, background-color .12s ease; }
+  html.sn-app .sa-row:active, html.sn-app .tg-row:active, html.sn-app .tg-list summary:active { background: #eef2ff; }
+  html.sn-app .sa-tile:active, html.sn-app .ss-t:active, html.sn-app .ss-rep:active, html.sn-app .p-btn:active, html.sn-app .sa-chip:active { transform: scale(.97); }
+  /* cards go edge to edge less, read like app cards */
+  html.sn-app .p-hero { border-radius: 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+  .sn-load { transition: none; }
+}
+@media print { .sn-tabs, .sn-load { display: none !important; } }
