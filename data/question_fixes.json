@@ -226945,14 +226945,6 @@
 "new": "(a) The half-life of 56/25 Mn is \\(9.3 \\times 10^{3}\\)S. What does the statement mean?\n(b) Give the three types of radiation that are usually emitted by radioactive substances."
 },
 {
-"fp": "68918ff0a9dca5b4",
-"field": "answer_text",
-"set": true,
-"format_only": true,
-"was": "885fbeddc779f771",
-"new": "(a) The time taken for half amount of \\(^{56}Mn\\) to decompose is the half life which is \\(9.3 \\times 10^{3}\\)s\n\n(b) They are the Alpha, the Beta and Gamma particles."
-},
-{
 "fp": "ebb4426e45624941",
 "field": "answer_text",
 "set": true,
@@ -228593,14 +228585,6 @@
 "new": "[b]Key idea:[/b] Fehling's solution contains blue Cu²⁺ ions, which glucose (a reducing sugar) reduces on warming to Cu⁺ ions, forming a red precipitate of copper(I) oxide.[br][b]Why the answer is right:[/b][ul][*]Fehling's solution contains copper(II) ions, which are blue.[*]On warming with a reducing sugar such as glucose, the Cu²⁺ ions are reduced to Cu⁺ ions.[*]The Cu⁺ ions form insoluble copper(I) oxide, Cu₂O, which is a red precipitate.[/ul][b]Why the others are wrong:[/b][ul][*]copper (II) oxide: Copper(II) oxide is black and is not the red product formed in this reaction.[*]copper (I) chloride: Copper(I) chloride is not formed here, since the reagent contains no chloride ions to make it.[*]copper (II) hydroxide: Copper(II) hydroxide is a component of the blue reagent, not the product, since copper(II) is the ion that gets reduced.[/ul][b]Answer:[/b] Copper (I) oxide (\\(\\text{Cu}_2\\text{O}\\))[br][b]Remember:[/b] Reducing sugar + Fehling's on heating: blue solution turns brick-red precipitate, Cu₂O.[br][b]Watch out:[/b] Choosing copper (II) oxide or copper (II) hydroxide because copper(II) is in the blue reagent, forgetting that the copper is reduced to copper(I)."
 },
 {
-"fp": "5b40cc711b5ccd10",
-"field": "answer_text",
-"set": true,
-"format_only": true,
-"was": "38b7eee466d8acdf",
-"new": "(a) (i)\n\n\\(^{24}_{11}Na\\) \\(\\to\\) \\(^{24}_{12}Mg\\) + \\(_1\\beta\\)\n\n(ii) 2Na\\(_{(s)}\\) + 2H\\(_2\\)O\\(_{(l)}\\) \\(\\to\\) 2NaOH\\(_{(aq)}\\) + H\\(_{2(g)}\\)\n\n(b)\n\n[table: Reaction (i) | Reaction(i) ; Takes place in the nucleus or nucleus reaction | Takes place in the valence shell or chemical reaction ; Large amount of heat is released | Small amount of heat is released ; Involves proton, neutrons and electrons. | Involves valence electrons ; New nuclides are formed | Newxompounds are formed ; Not affected by external factors e.g temperature, pressure, catalyst. | Usually affected by external factors.]\n\n(ii) Sterilizing instruments\n\n-- treatment of cancer\n\n- carbon dating\n\n- pest control, etc.\n\n(c)(i) Displacement reaction.\n\n(ii) using Mg powder i.e increasing the surface area of Mg.\n\n- using higher concentration of HCl\n\n- increase temperature of the reaction mixture.\n\n(iii) 24g Mg = 22.4 dm\\(^3\\) of H\\(_2\\) gas\n\n6g Mg = \\(\\frac{6g \\times 22.4 dm^3}{24g}\\)\n\n= 5.6 dm\\(^3\\).\n\n(d)(i) An electrolyte is a compound which when molten or in aqueous solution will conduct electricity.\n\n(ii) Electrolysis is the decomposition of an electrolyte by the passage of an electric current.\n\n(e)(i) Aluminium\n\n(ii) Bauxite\n\n(iii) Cathode\n\n- Hydrogen Anoda\n\n- Oxygen\n\n(iv) In the liquid state the Na⁺ and Cl\\(^-\\) ions are mobile while in the solid state the ions ere in fixed position and cannot conduct electricity.\n\n(v) Industrial uses of NaCl In the manufacture of Cl\\(_{2(g)}\\)\n\n— Salting out in soap manufacture\n\n— Production of NaOH\n\n— Solvay process"
-},
-{
 "fp": "8c6939bdc2d8539c",
 "field": "question_text",
 "set": true,
@@ -228855,14 +228839,6 @@
 "format_only": true,
 "was": "2dfa6004fecf8892",
 "new": "(a) (i) Define nuclear fission.\n(ii) A certain natural decay series starts with \\(^{238}_{92}U\\) and ends with\\(^{230}_{90}Th\\). Each step involves the loss of an alpha or a beta particle. Using the given information, deduce how many alpha beta particpes were emitted.\n(b) Consider the equilibrium reaction represented by the following equation:\nA\\(_{2(9)}\\) + 3B\\(_{2(9)}\\) \\(\\rightleftharpoons\\) 2AB\\(_{3(g)}\\); \\(\\Delta\\)H = + xkJ mol\\(^{-1}\\)\nExplain briefly the effect of each of the following changes on the equilibrium composition: (i) increase in concentrat of B; (ii) decrease in pressure of the system; (iii) addition of catalyst.\n(c) The lattice energies of three sodium halides are as follows:\n[table: Compound | NaF | NaBr | Nal ; Lattice energy/kJmol\\(^{-1}\\) | 890 | 719 | 670]\nExplain briefly the trend.\n(d) State the property exhibited by nitrogen (IV) oxide in each of the following reactions:\n(i) 4Cu + 2NO\\(_2\\) \\(\\to\\) 4CuO + N\\(_2\\);\n(ii) H\\(_2\\)O + 2NO\\(_2\\) \\(\\to\\) HNO\\(_3\\) + HNO\\(_2\\).\n(e) Iron is manufacturcd in a blast furnace using iron ore (Fe\\(_2\\)O\\(_3\\)), coke and limestone. Write the equation for the reaction(s) at the: (i) top of the furnace; (ii) middle of the furnace; (iii) bottom of the furnace.\n(f) (i) Name two products of destructive distillation of coal. (ii) Give one use of each product in (f)(i)."
-},
-{
-"fp": "2dfa6004fecf8892",
-"field": "answer_text",
-"set": true,
-"format_only": true,
-"was": "dd151b08a8046e99",
-"new": "(a)(i) It is the splitting of a heavy nucleus into smaller nuclei accompanied by the release of large amount of energy.\n\n(ii)\\(^{238}_{92}U\\) and ends with\\(^{230}_{90}Th\\) + \\(2^{4}_{2}He\\) + \\(2^{o}_{-1e}Th\\)\n\n\\(\\alpha\\) [articles = 2\n\n\\(\\beta\\) particles = 2\n\n(b)(i) Equilibrium positicn shifts to the right and more of AB\\(_3\\) is formed or decrease in concentration of A\\(_2\\)\n\n(ii) Equilibrium shifts to the left and more of A\\(_2\\) and; B\\(_2\\) formed / decrease in concentration of AB\\(_3\\)\n\n(iii) No effect. Catalyst affects both forward and backward reactions equally.\n\n(c) For a constant cation Na\\(^+\\) lattice energy decreases with ircreases in size of the anion / decrease in electronegativity of the anion.\n\nF\\(^-\\), Br\\(^-\\), I\\(^-\\) increasing order of size. Hence the decreasing crder ofilattice energy.\n\n(d)(i) NO\\(_2\\) is an oxidizing agent\n\n(ii) NO\\(_2\\) is acting as an oxidizing as well as reducing agents OR acid anhydride.\n\n(e)(i) Fe\\(_2\\) O\\(_3\\) + 3CO --> 2Fe + 3CO\\(_2\\)\n\n(ii) CaCO\\(_3\\) —› CaO + CO\\(_2\\), CaO + SiO\\(_2\\) \\(\\to\\) CaSiO₃\n\n(iii) C + O\\(_2\\) —> CO\\(_2\\), CO\\(_2\\) + C \\(\\to\\) 2CO\n\n(f) Coke I Coal Tar / Coal Gas /Ammonical Liquor\n\n(ii) Coke — Solid fuels I production of water gas, extraction of ME Coal Tar — Synthesis of chemicals — perfumes, dyes, paints, drugs, plastic and explosives, etc. Coal Gas — as fuels in homes and industries\n\nAmmonical liquor — production of (NH\\(_4\\))\\(_2\\) SO\\(_4\\) for fertilizer"
 },
 {
 "fp": "448e1bb2c7c842ee",
@@ -295214,5 +295190,656 @@
 "new": "wrong_answer",
 "note": "Bank check: two options are nature miracles. Calming the storm (the key) and Feeding the five thousand are both miracles over nature, so the question has two correct answers. Please replace one option (for example with a healing such as cleansing a leper) or accept both.",
 "ofp": "0a01022b288e7bd1"
+},
+{
+"fp": "896b66927895613e",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "896b66927895613e",
+"new": "\\(^{23}_{11}\\text{Na} + {}^{1}_{0}\\text{n} \\to {}^{24}_{11}\\text{Na}\\). The reaction above is an example of",
+"ofp": "18a6597f7808b06e"
+},
+{
+"fp": "10c79b2c6ee28c23",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "10c79b2c6ee28c23",
+"new": "\\(^{2}_{1}\\text{D}\\) + \\(^{3}_{1}\\text{T}\\) → \\(^{4}_{2}\\text{He}\\) + \\(^{1}_{0}\\text{n}\\) + energy. The reaction above illustrates",
+"ofp": "26137500ec5d5e7b"
+},
+{
+"fp": "10c79b2c6ee28c23",
+"field": "option_c",
+"set": true,
+"format_only": true,
+"was": "6e5ba1c3db35b96a",
+"new": "nuclear fusion",
+"ofp": "26137500ec5d5e7b"
+},
+{
+"fp": "10c79b2c6ee28c23",
+"field": "explanation",
+"set": true,
+"format_only": true,
+"was": "0a32bfe9b59aa2a0",
+"new": "[b]Key idea:[/b] When two light nuclei join together to form a heavier nucleus, releasing energy, the process is nuclear fusion.[br][b]Why the answer is right:[/b][ul][*]Both reactants are light nuclei: deuterium (\\(^{2}_{1}\\text{D}\\)) and tritium (\\(^{3}_{1}\\text{T}\\)).[*]They join to form a single heavier nucleus, helium-4 (\\(^{4}_{2}\\text{He}\\)), plus a neutron, and energy is released.[*]Mass numbers balance: 2 + 3 = 5 = 4 + 1. Atomic numbers balance: 1 + 1 = 2 = 2 + 0.[/ul][b]Why the others are wrong:[/b][ul][*]alpha decay: Alpha decay is a single unstable nucleus emitting an alpha particle; here two nuclei combine.[*]artificial transmutation: Transmutation is a nucleus being bombarded by a particle to change its element; this reaction is two light nuclei joining.[*]nuclear fission: Fission is a heavy nucleus splitting into smaller nuclei, the opposite of what happens here.[/ul][b]Answer:[/b] nuclear fusion[br][b]Remember:[/b] Fusion = small nuclei join (like the Sun); fission = big nucleus splits.[br][b]Watch out:[/b] Choosing fission because a neutron is released; neutrons are also produced in fission, but there the nucleus splits rather than joins.",
+"ofp": "26137500ec5d5e7b"
+},
+{
+"fp": "731ce7480957f05f",
+"field": "option_a",
+"set": true,
+"format_only": true,
+"was": "592f763e48909c82",
+"new": "X-rays",
+"ofp": "c2bbe7d92aaa5096"
+},
+{
+"fp": "731ce7480957f05f",
+"field": "option_b",
+"set": true,
+"format_only": true,
+"was": "1f5899372ee33d4f",
+"new": "\\(\\gamma\\)-rays",
+"ofp": "c2bbe7d92aaa5096"
+},
+{
+"fp": "731ce7480957f05f",
+"field": "option_c",
+"set": true,
+"format_only": true,
+"was": "16e1c445ee201542",
+"new": "\\(\\alpha\\)-rays",
+"ofp": "c2bbe7d92aaa5096"
+},
+{
+"fp": "731ce7480957f05f",
+"field": "option_d",
+"set": true,
+"format_only": true,
+"was": "45b3894c576e5082",
+"new": "\\(\\beta\\)-rays",
+"ofp": "c2bbe7d92aaa5096"
+},
+{
+"fp": "51cb1c4bbeb3761a",
+"field": "option_a",
+"set": true,
+"format_only": true,
+"was": "a9d495df93bfb2e7",
+"new": "\\(\\alpha\\)-particles",
+"ofp": "29c97f0cf305a057"
+},
+{
+"fp": "51cb1c4bbeb3761a",
+"field": "option_c",
+"set": true,
+"format_only": true,
+"was": "6e05d89ca9eaec35",
+"new": "\\(\\gamma\\)-rays",
+"ofp": "29c97f0cf305a057"
+},
+{
+"fp": "51cb1c4bbeb3761a",
+"field": "option_d",
+"set": true,
+"format_only": true,
+"was": "24a16a7726623028",
+"new": "\\(\\beta\\)-rays",
+"ofp": "29c97f0cf305a057"
+},
+{
+"fp": "741105eeb7d381e2",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "741105eeb7d381e2",
+"new": "The radioactive radiation used in studying the arrangement of particles in giant organic molecules is",
+"ofp": "ea6a51653735ec8a"
+},
+{
+"fp": "741105eeb7d381e2",
+"field": "option_a",
+"set": true,
+"format_only": true,
+"was": "d61fea92b6d896c0",
+"new": "\\(\\gamma\\)-rays",
+"ofp": "ea6a51653735ec8a"
+},
+{
+"fp": "741105eeb7d381e2",
+"field": "option_b",
+"set": true,
+"format_only": true,
+"was": "696000d9dc2b1c5f",
+"new": "\\(\\alpha\\)-particles",
+"ofp": "ea6a51653735ec8a"
+},
+{
+"fp": "741105eeb7d381e2",
+"field": "option_d",
+"set": true,
+"format_only": true,
+"was": "a0c7c5f6e4300bd0",
+"new": "\\(\\beta\\)-particles",
+"ofp": "ea6a51653735ec8a"
+},
+{
+"fp": "852d54385ba958b9",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "852d54385ba958b9",
+"new": "\\(^{226}_{88}\\text{Ra}\\) → \\(^{x}_{86}\\text{Rn}\\) + alpha particle. What is the value of x?",
+"ofp": "d268cdf82e23be4f"
+},
+{
+"fp": "852d54385ba958b9",
+"field": "explanation",
+"set": true,
+"format_only": true,
+"was": "d110d1f461f99063",
+"new": "[b]Given:[/b][ul][*]\\(A(parent) = 226\\) (mass number of \\(^{226}_{88}\\text{Ra}\\))[*]\\(A(alpha) = 4\\) (an alpha particle is a helium nucleus, \\(^{4}_{2}\\text{He}\\))[/ul][b]Find:[/b] \\(x\\)[br][b]Solution:[/b][br]In a nuclear equation, the total mass number on the left must equal the total mass number on the right.[br]\\(226 = x + 4\\)[br]Make \\(x\\) the subject by subtracting 4 from both sides:[br]\\(x = 226 - 4\\)[br]Subtract:[br]\\(x = 222\\)[br]Check the atomic numbers: 88 = 86 + 2, which balances, so \\(x = 222\\).[br][b]Answer:[/b] \\(222\\)[br][b]Watch out:[/b] Choosing 226 means the alpha particle's mass number of 4 was never taken away from the parent's mass number.",
+"ofp": "d268cdf82e23be4f"
+},
+{
+"fp": "73607fad55b88a4f",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "73607fad55b88a4f",
+"new": "The radioisotope used in industrial radiography for the rapid checking of faults in welds and casting is",
+"ofp": "c7c3b09e930ea4cb"
+},
+{
+"fp": "279d0b2a0f08d98d",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "279d0b2a0f08d98d",
+"new": "The emission of two successive beta particles from the nucleus \\(^{32}_{15}\\text{P}\\) will produce",
+"ofp": "c237ccd53d44f35d"
+},
+{
+"fp": "279d0b2a0f08d98d",
+"field": "option_a",
+"set": true,
+"format_only": true,
+"was": "3c7b125a867ea59d",
+"new": "\\(^{30}_{14}\\text{Si}\\)",
+"ofp": "c237ccd53d44f35d"
+},
+{
+"fp": "279d0b2a0f08d98d",
+"field": "option_b",
+"set": true,
+"format_only": true,
+"was": "925bb627c1374933",
+"new": "\\(^{32}_{13}\\text{Al}\\)",
+"ofp": "c237ccd53d44f35d"
+},
+{
+"fp": "279d0b2a0f08d98d",
+"field": "option_c",
+"set": true,
+"format_only": true,
+"was": "c05ff1ef468ec778",
+"new": "\\(^{32}_{17}\\text{Cl}\\)",
+"ofp": "c237ccd53d44f35d"
+},
+{
+"fp": "279d0b2a0f08d98d",
+"field": "option_d",
+"set": true,
+"format_only": true,
+"was": "7e29bb61ecc53948",
+"new": "\\(^{32}_{16}\\text{S}\\)",
+"ofp": "c237ccd53d44f35d"
+},
+{
+"fp": "279d0b2a0f08d98d",
+"field": "explanation",
+"set": true,
+"format_only": true,
+"was": "a3b2ff75a54617bd",
+"new": "[b]Rule:[/b] In beta emission a neutron in the nucleus changes into a proton and an electron is emitted, so the mass number stays the same and the proton (atomic) number goes up by 1.[br][b]Applying it:[/b][ul][*]Each beta particle emitted raises the atomic number by 1 and leaves the mass number unchanged.[*]Starting from \\(^{32}_{15}\\text{P}\\), the mass number stays at 32.[*]Two successive beta emissions raise the atomic number by 2: 15 + 2 = 17.[*]The element with atomic number 17 is chlorine, so the product is \\(^{32}_{17}\\text{Cl}\\).[/ul][b]Why the others are wrong:[/b][ul][*]\\(^{30}_{14}\\text{Si}\\): The mass number has dropped by 2 and the atomic number has fallen, which does not happen in beta emission.[*]\\(^{32}_{13}\\text{Al}\\): The atomic number has gone down by 2, but beta emission increases it.[*]\\(^{32}_{16}\\text{S}\\): This would be the result of only one beta emission, since the atomic number rises by just 1.[/ul][b]Answer:[/b] \\(^{32}_{17}\\text{Cl}\\)[br][b]Remember:[/b] Beta emission: mass number stays the same, proton number goes UP by 1 for each beta.[br][b]Watch out:[/b] Emitting only one beta particle gives sulfur (atomic number 16), so the student stops one step short.",
+"ofp": "c237ccd53d44f35d"
+},
+{
+"fp": "2fc59692cd29d845",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "2fc59692cd29d845",
+"new": "How much of 5 g of radioactive element whose half life is 50 days remains after 200 days?",
+"ofp": "14ee4a9e2825f057"
+},
+{
+"fp": "5b7d5664c2954ba2",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "5b7d5664c2954ba2",
+"new": "\\(^{238}_{92}\\text{U}\\) + \\(^{1}_{0}\\text{n}\\) → \\(^{239}_{92}\\text{U}\\) The process above produces",
+"ofp": "75e9868379ea0cec"
+},
+{
+"fp": "5b7d5664c2954ba2",
+"field": "explanation",
+"set": true,
+"format_only": true,
+"was": "f90b96965256c0eb",
+"new": "[b]Key idea:[/b] When a nucleus captures a neutron, the new nucleus has the same atomic number but a bigger mass number, making it an isotope, and this isotope is often unstable and radioactive.[br][b]Why the answer is right:[/b][ul][*]The product, \\(^{239}_{92}\\text{U}\\), has the same atomic number (92) as the original uranium, so it is still uranium.[*]Its mass number (239) is one more than the original (238), so it is an isotope of uranium.[*]Uranium-239 is unstable and decays by emitting radiation, so it is a radioactive isotope.[/ul][b]Why the others are wrong:[/b][ul][*]atomic mutation: The atomic number does not change, so the element does not change, and the word 'mutation' is not used for this nuclear change.[*]other neutrons: A neutron is used up on the left side and no neutron appears on the right side of the equation.[*]radiations: The equation shows only the new uranium nucleus being formed; radiation comes later, when this isotope decays.[/ul][b]Answer:[/b] a radioactive isotope",
+"ofp": "75e9868379ea0cec"
+},
+{
+"fp": "73c356431f9975ae",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "73c356431f9975ae",
+"new": "\\(^{14}_{7}\\text{N}\\) + X → \\(^{14}_{6}\\text{C}\\) + \\(^{1}_{1}\\text{p}\\). In the reaction above, X is",
+"ofp": "6baa31fba26b9b2f"
+},
+{
+"fp": "73c356431f9975ae",
+"field": "explanation",
+"set": true,
+"format_only": true,
+"was": "c233e55b1663c59c",
+"new": "[b]Rule:[/b] In a nuclear equation, the total mass number and the total atomic number must be the same on both sides (conservation of mass number and charge), so the missing particle can be found by balancing.[br][b]Applying it:[/b][ul][*]Mass numbers must balance: \\(14 + A = 14 + 1\\), so \\(A = 1\\).[*]Atomic numbers must balance: \\(7 + Z = 6 + 1\\), so \\(Z = 0\\).[*]A particle with mass number 1 and atomic number 0 is a neutron, \\(^{1}_{0}\\text{n}\\).[/ul][b]Why the others are wrong:[/b][ul][*]a proton: A proton has atomic number 1, so the charges would be 8 on the left and 7 on the right. This does not balance.[*]an alpha particle: An alpha particle has mass number 4, so the mass numbers would be 18 on the left and 15 on the right.[*]a beta particle: A beta particle has mass number 0, so the mass numbers would be 14 on the left and 15 on the right. This does not balance.[/ul][b]Answer:[/b] a neutron[br][b]Remember:[/b] Balance the mass numbers (top) and the atomic numbers (bottom) separately; the particle is whatever makes both sides equal.[br][b]Watch out:[/b] Choosing a proton because it is the other particle shown in the equation, without checking the atomic numbers.",
+"ofp": "6baa31fba26b9b2f"
+},
+{
+"fp": "e268aa8fd784be53",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "f0edb571c7a73e8d",
+"new": "The disintegration of radioactive phosphorus to silicon follows the first order kinetics with rate constant k\\(_1\\) = \\(3.85 \\times 10^{-3}\\ \\text{s}^{-1}\\). Determine the half life of phosphorus.",
+"ofp": "70ca6695c5a0246c"
+},
+{
+"fp": "f0edb571c7a73e8d",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "f0edb571c7a73e8d",
+"new": "The disintegration of radioactive phosphorus to silicon follows the first order kinetics with rate constant k\\(_1\\) = \\(3.85 \\times 10^{-3}\\ \\text{s}^{-1}\\). Determine the half life of phosphorus.",
+"ofp": "70ca6695c5a0246c"
+},
+{
+"fp": "e268aa8fd784be53",
+"field": "explanation",
+"set": true,
+"format_only": true,
+"was": "6f30e42c6421e4d1",
+"new": "[b]Formula (Half-life of a first-order reaction):[/b] \\(t_{1/2} = \\frac{0.693}{k}\\)[br][b]Where:[/b][ul][*]\\(t_{1/2}\\) = half-life (in s)[*]\\(0.693\\) = the value of \\(\\ln 2\\)[*]\\(k\\) = rate constant (in s\\(^{-1}\\))[/ul][b]Given:[/b][ul][*]\\(k = 3.85\\times10^{-3}\\ \\text{s}^{-1}\\) (first-order rate constant from the question)[/ul][b]Find:[/b] \\(t_{1/2}\\)[br][b]Solution:[/b][br]The reaction is first order, so use the half-life formula for first-order reactions. The half-life \\(t_{1/2}\\) is the unknown and is already alone on one side.[br]\\(t_{1/2} = \\frac{0.693}{k}\\)[br]Substitute the given value of \\(k\\):[br]\\(t_{1/2} = \\frac{0.693}{3.85\\times10^{-3}}\\)[br]Divide 0.693 by 3.85 first:[br]\\(\\frac{0.693}{3.85} = 0.18\\)[br]Dividing by \\(10^{-3}\\) is the same as multiplying by \\(10^{3}\\):[br]\\(0.18\\times10^{3} = 180\\)[br]So the half-life is 180 s.[br]\\(t_{1/2} = 180\\ \\text{s}\\)[br][b]Answer:[/b] 180 s[br][b]Watch out:[/b] Getting the power of ten wrong when dividing by \\(3.85\\times10^{-3}\\) gives a value far from 180 s.",
+"ofp": "70ca6695c5a0246c"
+},
+{
+"fp": "f0edb571c7a73e8d",
+"field": "explanation",
+"set": true,
+"format_only": true,
+"was": "6f30e42c6421e4d1",
+"new": "[b]Formula (Half-life of a first-order reaction):[/b] \\(t_{1/2} = \\frac{0.693}{k}\\)[br][b]Where:[/b][ul][*]\\(t_{1/2}\\) = half-life (in s)[*]\\(0.693\\) = the value of \\(\\ln 2\\)[*]\\(k\\) = rate constant (in s\\(^{-1}\\))[/ul][b]Given:[/b][ul][*]\\(k = 3.85\\times10^{-3}\\ \\text{s}^{-1}\\) (first-order rate constant from the question)[/ul][b]Find:[/b] \\(t_{1/2}\\)[br][b]Solution:[/b][br]The reaction is first order, so use the half-life formula for first-order reactions. The half-life \\(t_{1/2}\\) is the unknown and is already alone on one side.[br]\\(t_{1/2} = \\frac{0.693}{k}\\)[br]Substitute the given value of \\(k\\):[br]\\(t_{1/2} = \\frac{0.693}{3.85\\times10^{-3}}\\)[br]Divide 0.693 by 3.85 first:[br]\\(\\frac{0.693}{3.85} = 0.18\\)[br]Dividing by \\(10^{-3}\\) is the same as multiplying by \\(10^{3}\\):[br]\\(0.18\\times10^{3} = 180\\)[br]So the half-life is 180 s.[br]\\(t_{1/2} = 180\\ \\text{s}\\)[br][b]Answer:[/b] 180 s[br][b]Watch out:[/b] Getting the power of ten wrong when dividing by \\(3.85\\times10^{-3}\\) gives a value far from 180 s.",
+"ofp": "70ca6695c5a0246c"
+},
+{
+"fp": "0e2279c48931ff18",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "86337db4cd9910de",
+"new": "(a) [u]Alpha particles, beta particles, gamma rays[/u]\n\nin order of increasing energy\n\nin terms of penetrating energy\n\n(b) Difference between nuclear fission and nuclear fusion\n\n[table: Nuclear fission | Nuclear fusion ; A heavy isotope of element is split into fragments of lighter elements by neutron bombardment of the heavy nucleus | Lighter isotopes combine to give a heavier isotope E.g \\(^{2}_{1}\\text{H} + {}^{3}_{1}\\text{H}\\) \\(\\to\\) \\(^{4}_{2}\\text{He}\\) + \\(^{1}_{0}\\text{n}\\)]",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "68918ff0a9dca5b4",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "5e301aac8c537c71",
+"new": "(a) The half-life of \\(^{56}_{25}\\text{Mn}\\) is \\(9.3 \\times 10^{3}\\) s. What does the statement mean?\n(b) Give the three types of radiation that are usually emitted by radioactive substances.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "5e301aac8c537c71",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "5e301aac8c537c71",
+"new": "(a) The half-life of \\(^{56}_{25}\\text{Mn}\\) is \\(9.3 \\times 10^{3}\\) s. What does the statement mean?\n(b) Give the three types of radiation that are usually emitted by radioactive substances.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "68918ff0a9dca5b4",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "885fbeddc779f771",
+"new": "(a) The time taken for half of the \\(^{56}_{25}\\text{Mn}\\) to decompose is the half life which is \\(9.3 \\times 10^{3}\\) s\n\n(b) They are the Alpha, the Beta and Gamma particles.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "5e301aac8c537c71",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "a5a3dc804c79750f",
+"new": "(a) The time taken for half of the \\(^{56}_{25}\\text{Mn}\\) to decompose is the half life which is \\(9.3 \\times 10^{3}\\) s\n\n(b) They are the Alpha, the Beta and Gamma particles.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "c6e9e21adcdd990e",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "c6e9e21adcdd990e",
+"new": "(a) Balance the nuclear equation below and hence identify Y.\n\\(^{238}_{92}\\text{U} \\to {}^{234}_{90}\\text{Th} + \\text{Y}\\)\n(b) In a tabular form, state two of the observations in the cathode ray experiment and the corresponding deductions.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "c6e9e21adcdd990e",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "b8074985b727e9cb",
+"new": "(a) \\(^{238}_{92}\\text{U} \\to {}^{234}_{90}\\text{Th} + {}^{4}_{2}\\text{Y}\\)\n\nMass number of Y = 238 − 234 = 4; atomic number of Y = 92 − 90 = 2.\n\nSo Y is \\(^{4}_{2}\\text{He}\\), an alpha particle.\n\n(b) Cathode ray experiment\n\n[table: Observations | Deductions ; The cathode rays throw a shadow at the anode. The rays will turn a light paddle wheel in the tube. | The rays are negatively charged and hence the attraction to the anode. The rays therefore have momentum and mass.]",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "cb0b52dab047eac1",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "cb0b52dab047eac1",
+"new": "What are the values of x and y in the following equation? \\(^{234}_{90}\\text{Th}\\) → \\(^{y}_{x}\\text{Pa}\\) + \\(\\beta\\)-particle",
+"ofp": "6fe1ea993ffc1768"
+},
+{
+"fp": "cb0b52dab047eac1",
+"field": "option_a",
+"set": true,
+"format_only": true,
+"was": "1fc4153a19254966",
+"new": "x = 91, y = 234",
+"ofp": "6fe1ea993ffc1768"
+},
+{
+"fp": "cb0b52dab047eac1",
+"field": "option_b",
+"set": true,
+"format_only": true,
+"was": "0cb502a354282399",
+"new": "x = 92, y = 235",
+"ofp": "6fe1ea993ffc1768"
+},
+{
+"fp": "cb0b52dab047eac1",
+"field": "option_c",
+"set": true,
+"format_only": true,
+"was": "a7d87609ce4e9c36",
+"new": "x = 89, y = 235",
+"ofp": "6fe1ea993ffc1768"
+},
+{
+"fp": "cb0b52dab047eac1",
+"field": "option_d",
+"set": true,
+"format_only": true,
+"was": "5f6fd6205046e260",
+"new": "x = 88, y = 238",
+"ofp": "6fe1ea993ffc1768"
+},
+{
+"fp": "cb0b52dab047eac1",
+"field": "explanation",
+"set": true,
+"format_only": true,
+"was": "91c7cfe71d253c62",
+"new": "[b]Step 1: Conservation of mass number[/b][br][b]Formula:[/b] \\(A_{\\text{Th}} = y + A_{\\beta}\\)[br][b]Where:[/b][ul][*]\\(A_{\\text{Th}}\\) = mass number of thorium-234[*]\\(y\\) = mass number of protactinium (Pa)[*]\\(A_{\\beta}\\) = mass number of the beta particle[/ul][b]Given:[/b][ul][*]\\(A_{\\text{Th}} = 234\\) (from the top of \\(^{234}_{90}\\text{Th}\\))[*]\\(A_{\\beta} = 0\\) (a beta particle has negligible mass, so its mass number is 0)[/ul][b]Find:[/b] \\(y\\)[br][b]Solution:[/b][br]The mass number is conserved, so the total on each side of the arrow must be equal.[br]Substitute the given values:[br]\\(234 = y + 0\\)[br]Add 0 to y, which leaves y unchanged:[br]\\(y = 234\\)[br][b]Step 2: Conservation of atomic number[/b][br][b]Formula:[/b] \\(Z_{\\text{Th}} = x + Z_{\\beta}\\)[br][b]Where:[/b][ul][*]\\(Z_{\\text{Th}}\\) = atomic number of thorium-234[*]\\(x\\) = atomic number of protactinium (Pa)[*]\\(Z_{\\beta}\\) = charge (atomic number) of the beta particle[/ul][b]Given:[/b][ul][*]\\(Z_{\\text{Th}} = 90\\) (from the bottom of \\(^{234}_{90}\\text{Th}\\))[*]\\(Z_{\\beta} = -1\\) (a beta-minus particle carries a charge of -1)[/ul][b]Find:[/b] \\(x\\)[br][b]Solution:[/b][br]The atomic number (charge) is also conserved.[br]Substitute the given values:[br]\\(90 = x + (-1)\\)[br]Make \\(x\\) the subject. Add 1 to both sides:[br]\\(90 + 1 = x\\)[br]Add the numbers:[br]\\(x = 91\\)[br][b]Answer:[/b] x = 91, y = 234[br][b]Watch out:[/b] x = 92, y = 235 comes from adding 1 to both numbers, as if the beta particle were a gain, instead of noting that its charge of -1 means the atomic number rises by 1 only through subtracting -1 from 90.",
+"ofp": "6fe1ea993ffc1768"
+},
+{
+"fp": "8ee3fcfb495bde72",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "8ee3fcfb495bde72",
+"new": "When a nuclide emits a beta particle, its atomic number",
+"ofp": "d67e721d1b54b19c"
+},
+{
+"fp": "8ee3fcfb495bde72",
+"field": "option_a",
+"set": true,
+"format_only": true,
+"was": "c05ab6fa1b8995ef",
+"new": "increases by 1 while the mass number remains constant",
+"ofp": "d67e721d1b54b19c"
+},
+{
+"fp": "0f00121f47e2cecc",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "0f00121f47e2cecc",
+"new": "An atom \\(^{238}_{92}\\text{X}\\) decays by alpha particle emission to give an atom Y. The atomic number and mass number of Y are",
+"ofp": "80861b01c1b38c8f"
+},
+{
+"fp": "82303d7aa1f1ac5f",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "82303d7aa1f1ac5f",
+"new": "a) Define each of the following terms and indicate one use of each:\n(i) Nuclear fission; (ii) Nuclear fusion.\n(b) Alpha particle emission by \\(^{235}_{92}\\text{U}\\) produces an element A. Beta particle emission by the particle A produces another element B. Element B also undergoes alpha particle emission to produce \\(^{227}_{89}\\text{Ac}\\). Write balanced equations to represent the above statement.\n(c) The models below represent the filling of orbitals in an atom.\nState which rule(s) is/are violated or obeyed by each model.\n(d) Explain why the boiling point of H\\(_2\\)S with relative molecular mass of 34 is lower than that of H\\(_2\\)O with relative molecular mass of 18.\n(e) HCl is passed into each of the following solvents:\n(i) water;\n(ii) methylbenzene. I. State the effect of each solution on blue litmus paper II. Compare the electrical conductivities of the two solutions.\n(f) Zinc dust is added to copper (II) tetraoxosulphate (VI) solution. State;\n(i) what is observed; (ii) the type of reaction that occurs.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "82303d7aa1f1ac5f",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "20827d004a124c0b",
+"new": "(a) (i) Nuclear fission: is the splitting of a heavy atomic nucleus into two approximately equal fragments, with evolution of large amount of energy. Use of nuclear fission: It is used for generating large amount of energy.\n\n(ii) Nuclear fusion: Is the process whereby two light nuclei combine to form a heavier nucleus with energy generated or released. Use of nuclear fusion: It is used for generated radioactive isotopes.\n\n(b) \\(^{235}_{92}\\text{U} \\to {}^{231}_{90}\\text{A} + {}^{4}_{2}\\alpha\\)\n\n\\(^{231}_{90}\\text{A} \\to {}^{231}_{91}\\text{B} + {}^{0}_{-1}\\beta\\)\n\n\\(^{231}_{91}\\text{B} \\to {}^{227}_{89}\\text{Ac} + {}^{4}_{2}\\alpha\\)\n\nAccept \\(^{4}_{2}\\text{He}\\) for the \\(\\alpha\\)-particle and \\(^{0}_{-1}\\text{e}\\) for the \\(\\beta\\)-particle.\n\n(c) Model I: Obeys Aufbaus and Hund's, violates Pauli's Exclusion Principle. Model II: Obeys all the three rules i.e Hund, Aufbaus and Pauli.\n\n(d) In general, the higher the molar mass, the higher the boiling point. Oxygen is more electronegative than sulphur. H\\(_{2}\\)O molecules are held together by stronger hydrogen bond than in H\\(_2\\)S. Hence, more energy is required to break the hydrogen bond in water.\n\n(e)(i)HCl in water turns blue litmus to red. HCl in methyl benzene has no effect on blue litmus paper.\n\n(ii) The methyl benzene solution does not conduct electricity while HCl in water conducts electricity.\n\n(f) (i) A brown deposit (copper) is observed and the blue colour fades\n\n(ii) The reaction is a redox or displacement reaction.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "5b40cc711b5ccd10",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "5b40cc711b5ccd10",
+"new": "(a) Write an equation in each case to represent the (i) \\(\\beta\\)-decay of \\(^{24}_{11}\\text{Na}\\) to give Mg.\nii) reaction of sodium with cold water.\nb)(i) State two differences between reaction (a)(i) and (ii)\nii) State two applications of the type of reaction represented in(a)(i)\n(c) Consider the reaction represented by the equation:\nMg\\(_{(s)}\\) + 2HCl\\(_{(aq)}\\) \\(\\to\\) MgCl\\(_{2(aq)}\\) + H\\(_{2(g)}\\)\n(i) Name the type of reaction involved\n(ii) Give two ways by which the reaction could be made faster.\n(iii) What volume of hydrogen gas would be produced from 6.0 g of the magnesium? [ Mg = 24; 1 mole of gas occupies 22.4 dm\\(^3\\) at s.t.p. ]\n(d) What is (i) an electrolyte?; (ii) electrolysis?\n(e)(i) Give one metal that is extracted using electrolytic process.\n(ii) Name the ore of the metal.\n(iii) What is the substance discharged at each electrode when dilute NaCl is electrolysed using graphite electrodes?\n(iv) Why would aqueous NaCl conduct electricity but solid NaCl would not?\n(v) Give one industrial use of NaCl.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "5b40cc711b5ccd10",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "38b7eee466d8acdf",
+"new": "(a) (i)\n\n\\(^{24}_{11}\\text{Na}\\) \\(\\to\\) \\(^{24}_{12}\\text{Mg}\\) + \\(^{0}_{-1}\\text{e}\\)\n\n(ii) 2Na\\(_{(s)}\\) + 2H\\(_2\\)O\\(_{(l)}\\) \\(\\to\\) 2NaOH\\(_{(aq)}\\) + H\\(_{2(g)}\\)\n\n(b)\n\n[table: Reaction (i) | Reaction (ii) ; Takes place in the nucleus or nucleus reaction | Takes place in the valence shell or chemical reaction ; Large amount of heat is released | Small amount of heat is released ; Involves proton, neutrons and electrons. | Involves valence electrons ; New nuclides are formed | New compounds are formed ; Not affected by external factors e.g temperature, pressure, catalyst. | Usually affected by external factors.]\n\n(ii) Sterilizing instruments\n\n-- treatment of cancer\n\n- carbon dating\n\n- pest control, etc.\n\n(c)(i) Displacement reaction.\n\n(ii) using Mg powder i.e increasing the surface area of Mg.\n\n- using higher concentration of HCl\n\n- increase temperature of the reaction mixture.\n\n(iii) 24g Mg = 22.4 dm\\(^3\\) of H\\(_2\\) gas\n\n6g Mg = \\(\\frac{6g \\times 22.4 dm^3}{24g}\\)\n\n= 5.6 dm\\(^3\\).\n\n(d)(i) An electrolyte is a compound which when molten or in aqueous solution will conduct electricity.\n\n(ii) Electrolysis is the decomposition of an electrolyte by the passage of an electric current.\n\n(e)(i) Aluminium\n\n(ii) Bauxite\n\n(iii) Cathode: hydrogen\n\nAnode: oxygen\n\n(iv) In the liquid state the Na⁺ and Cl\\(^-\\) ions are mobile while in the solid state the ions are in fixed position and cannot conduct electricity.\n\n(v) Industrial uses of NaCl In the manufacture of Cl\\(_{2(g)}\\)\n\n— Salting out in soap manufacture\n\n— Production of NaOH\n\n— Solvay process",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "5b40cc711b5ccd10",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "929492151d61fbaa",
+"new": "(a) (i)\n\n\\(^{24}_{11}\\text{Na}\\) \\(\\to\\) \\(^{24}_{12}\\text{Mg}\\) + \\(^{0}_{-1}\\text{e}\\)\n\n(ii) 2Na\\(_{(s)}\\) + 2H\\(_2\\)O\\(_{(l)}\\) \\(\\to\\) 2NaOH\\(_{(aq)}\\) + H\\(_{2(g)}\\)\n\n(b)\n\n[table: Reaction (i) | Reaction (ii) ; Takes place in the nucleus or nucleus reaction | Takes place in the valence shell or chemical reaction ; Large amount of heat is released | Small amount of heat is released ; Involves proton, neutrons and electrons. | Involves valence electrons ; New nuclides are formed | New compounds are formed ; Not affected by external factors e.g temperature, pressure, catalyst. | Usually affected by external factors.]\n\n(ii) Sterilizing instruments\n\n-- treatment of cancer\n\n- carbon dating\n\n- pest control, etc.\n\n(c)(i) Displacement reaction.\n\n(ii) using Mg powder i.e increasing the surface area of Mg.\n\n- using higher concentration of HCl\n\n- increase temperature of the reaction mixture.\n\n(iii) 24g Mg = 22.4 dm\\(^3\\) of H\\(_2\\) gas\n\n6g Mg = \\(\\frac{6g \\times 22.4 dm^3}{24g}\\)\n\n= 5.6 dm\\(^3\\).\n\n(d)(i) An electrolyte is a compound which when molten or in aqueous solution will conduct electricity.\n\n(ii) Electrolysis is the decomposition of an electrolyte by the passage of an electric current.\n\n(e)(i) Aluminium\n\n(ii) Bauxite\n\n(iii) Cathode: hydrogen\n\nAnode: oxygen\n\n(iv) In the liquid state the Na⁺ and Cl\\(^-\\) ions are mobile while in the solid state the ions are in fixed position and cannot conduct electricity.\n\n(v) Industrial uses of NaCl In the manufacture of Cl\\(_{2(g)}\\)\n\n— Salting out in soap manufacture\n\n— Production of NaOH\n\n— Solvay process",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "b8cf2c5ab114b960",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "b8cf2c5ab114b960",
+"new": "Atom \\(^{234}_{88}\\text{Q}\\) decays by alpha emission to give an atom R. The atomic number and mass number of atom R are respectively",
+"ofp": "78193f4038d3bbbc"
+},
+{
+"fp": "dc70ecf96db9b9e3",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "dc70ecf96db9b9e3",
+"new": "Consider the reaction represented by the equation: \\(^{235}_{92}\\text{U}\\) + \\(^{1}_{0}\\text{n}\\) → \\(^{139}_{56}\\text{Ba}\\) + \\(^{94}_{36}\\text{Kr}\\) + 3\\(^{1}_{0}\\text{n}\\). The reaction represents a",
+"ofp": "bdd919abb929ccbd"
+},
+{
+"fp": "dc70ecf96db9b9e3",
+"field": "explanation",
+"set": true,
+"format_only": true,
+"was": "0e216053e5ad87ff",
+"new": "[b]Key idea:[/b] Nuclear fission is when a heavy nucleus absorbs a neutron and splits into two smaller nuclei, releasing more neutrons and energy.[br][b]Why the answer is right:[/b][ul][*]The reactant is a heavy nucleus, uranium-235 (atomic number 92).[*]It absorbs a neutron (\\(^{1}_{0}\\text{n}\\)) and splits into two medium-sized nuclei, barium-139 and krypton-94.[*]Three neutrons are released, which is the signature of fission.[*]Mass numbers balance: 235 + 1 = 139 + 94 + 3 = 236. Atomic numbers balance: 92 + 0 = 56 + 36.[/ul][b]Why the others are wrong:[/b][ul][*]nuclear fusion: Fusion joins light nuclei together. Here a heavy nucleus is breaking apart.[*]radioactive decay: Decay is a single nucleus emitting a particle by itself. This reaction starts only after a neutron is absorbed, and the nucleus splits into two large pieces.[*]spontaneous disintegration: This reaction is triggered by a neutron, so it does not happen on its own.[/ul][b]Answer:[/b] nuclear fission[br][b]Remember:[/b] Fission = a Heavy nucleus is split by a neutron. Fusion = Light nuclei join together.[br][b]Watch out:[/b] Choosing radioactive decay because the nucleus breaks up, without noticing that a neutron starts the reaction and the nucleus splits into two large fragments.",
+"ofp": "bdd919abb929ccbd"
+},
+{
+"fp": "31d93f30c01f5af0",
+"field": "option_a",
+"set": true,
+"format_only": true,
+"was": "65cff64c3d3d8216",
+"new": "\\(^{14}_{7}\\text{N}\\) + \\(^{4}_{2}\\text{He}\\) → \\(^{17}_{8}\\text{O}\\) + \\(^{1}_{1}\\text{H}\\)",
+"ofp": "3482eb1abd09d70e"
+},
+{
+"fp": "31d93f30c01f5af0",
+"field": "option_b",
+"set": true,
+"format_only": true,
+"was": "69131d4b198c004a",
+"new": "\\(^{238}_{92}\\text{U}\\) → \\(^{234}_{90}\\text{Th}\\) + \\(^{4}_{2}\\text{He}\\)",
+"ofp": "3482eb1abd09d70e"
+},
+{
+"fp": "31d93f30c01f5af0",
+"field": "option_c",
+"set": true,
+"format_only": true,
+"was": "e24b66d4611c5b63",
+"new": "\\(^{239}_{92}\\text{U}\\) → \\(^{239}_{93}\\text{Np}\\) + \\(^{0}_{-1}\\text{e}\\)",
+"ofp": "3482eb1abd09d70e"
+},
+{
+"fp": "31d93f30c01f5af0",
+"field": "option_d",
+"set": true,
+"format_only": true,
+"was": "d351a20f90900231",
+"new": "\\(^{13}_{7}\\text{N}\\) + \\(^{4}_{2}\\text{He}\\) → \\(^{16}_{8}\\text{O}\\) + \\(^{1}_{1}\\text{H}\\)",
+"ofp": "3482eb1abd09d70e"
+},
+{
+"fp": "31d93f30c01f5af0",
+"field": "explanation",
+"set": true,
+"format_only": true,
+"was": "6dee80bfb7634cad",
+"new": "[b]Rule:[/b] In beta decay a nucleus emits an electron (\\(^{0}_{-1}\\text{e}\\)): the mass number stays the same and the atomic number goes up by 1.[br][b]Applying it:[/b][ul][*]Beta decay emits an electron, written \\(^{0}_{-1}\\text{e}\\), so the emitted particle must be an electron.[*]In the correct option, uranium (atomic number 92) becomes neptunium (atomic number 93), so the atomic number rises by 1, as beta decay requires.[*]The electron has charge -1, so the total charge is conserved: 92 = 93 + (-1).[*]The mass number stays at 239 on both sides, as beta decay requires.[/ul][b]Why the others are wrong:[/b][ul][*]\\(^{238}_{92}\\text{U}\\) → \\(^{234}_{90}\\text{Th}\\) + \\(^{4}_{2}\\text{He}\\): This emits a helium nucleus (alpha particle), so it is alpha decay, not beta decay.[*]\\(^{14}_{7}\\text{N}\\) + \\(^{4}_{2}\\text{He}\\) → \\(^{17}_{8}\\text{O}\\) + \\(^{1}_{1}\\text{H}\\): A helium nucleus hits a nitrogen nucleus and a proton comes out. This is a bombardment reaction, not a decay, and no electron is emitted.[*]\\(^{13}_{7}\\text{N}\\) + \\(^{4}_{2}\\text{He}\\) → \\(^{16}_{8}\\text{O}\\) + \\(^{1}_{1}\\text{H}\\): This is also a bombardment reaction in which a proton is produced, not a beta decay, because no electron is emitted.[/ul][b]Answer:[/b] \\(^{239}_{92}\\text{U}\\) → \\(^{239}_{93}\\text{Np}\\) + \\(^{0}_{-1}\\text{e}\\)[br][b]Remember:[/b] Beta emission: the electron is emitted, the mass number stays the same and the atomic number goes up by 1.[br][b]Watch out:[/b] Choosing the uranium option that emits helium (alpha decay) happens when a student confuses the helium particle with the electron emitted in beta decay.",
+"ofp": "3482eb1abd09d70e"
+},
+{
+"fp": "466ef8d715f9598b",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "466ef8d715f9598b",
+"new": "(a) i) Give the name and nature of the radiations that are emitted during radioactivity.\nii) State two differences between chemical reaction and nuclear reaction.\niii) Balance the following nuclear reactions and identify X and Y.\nI. \\(^{212}_{84}\\text{Po}\\) \\(\\to\\) \\(^{208}_{82}\\text{Pb}\\) + X\nII \\(^{137}_{55}\\text{Cs}\\) \\(\\to\\) \\(^{137}_{56}\\text{Ba}\\) + Y\n(b) The electron configuration of an element X is: 1s\\(^2\\) 2s\\(^2\\) 2p\\(^6\\) 3s\\(^2\\) 3p\\(^5\\)\n(i) Deduce the atomic number of X.\n(ii) To what group does X belong?\n(iii) Give two properties of the group to which the element X belong.\n(iv) Identify element X by name.\n(v) Write a balanced equation to represent the reaction between the element X and hot concentrated NaOH.\n(c)(i) Explain why: I. graphite is used as a lubricant; II. diamond is used as an industrial cutting tool.\n(ii) Write an equation to represent the reaction between aqueous HCl and NH\\(_3\\) solution.\n(iii) Name the type of reaction represented by the equation.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "466ef8d715f9598b",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "7addd17da61002f4",
+"new": "(a)(i)- alpha particle, (doubly charged) helium nucleus/high ionizing/low penetrating power/deflected towards negative plate.\n\n- beta particle, (fast moving) electron/moderate ionizing/moderate penetrating power/deflected towards positive plate.\n\n- gamma radiation, (high energy) electromagnetic radiation/low ionizing/high penetrating power effect in magnetic field.\n\n(ii)\n\n[table: Chemical Reaction | Nuclear Reaction ; - atoms are rearranged by the breaking and forming of chemical bonds/no new atom is formed/atomic number or mass number of each element does not change. - only (valence) electrons are involved. - reactions are accompanied by absorption /release of (relatively) small amount of energy. - rate of reaction is influenced by temperature, pressure, concentration and catalyst. | - elements are converted to other elements/new elements may be formed/atomic number or mass number of each element may change - protons, neutrons, electrons and other elementary particles may be involved. - reactions are accompanied by release of (relatively) large amount of energy. - rate of reaction normally is not affected by pressure, temperature and catalyst.]\n\n(iii) I. \\(^{212}_{84}\\text{Po}\\) \\(\\to\\) \\(^{208}_{82}\\text{Pb}\\) + \\(^{4}_{2}\\text{X}\\) (X is \\(\\alpha\\)-particle/helium nucleus/\\(^{4}_{2}\\text{He}\\))\n\nII. \\(^{137}_{55}\\text{Cs}\\) \\(\\to\\) \\(^{137}_{56}\\text{Ba}\\) + \\(^{0}_{-1}\\text{Y}\\) (Y is \\(\\beta\\)-particle/electron/ \\(^{0}_{-1}\\text{e}\\))\n\n(b).(i) atomic number = 17\n\n(ii) group 7\n\n(iii) - formation of diatomic molecules. - formation of monovalent ions/same valence electrons, - they are coloured substances. - they are oxidizing agents., - most electronegative in its period/smallest atomic size in its period. - they are non-metals.\n\n(iv) chlorine .\n\n(v) 3Cl\\(_2\\) +6NaOH ----> 5NaCl + NaClO\\(_3\\) + 3H\\(_2\\)O.\n\n(c)(i) I. Graphite consists of planar layers (in which all carbon-carbon bonds extend in two dimensions) which can slide over each other. Hence it is used as lubricant.\n\nII. Diamond consist of (large) three dimensinoal network of carbon-carbon bonds which Makes it hard hence, used as a cutting tool.\n\n(ii) HCl\\(_{aq}\\) + NH\\(_{3(aq)}\\) --> NH\\(_4\\)Cl\\(_{(aq)}\\)\n\nOR HCl\\(_{aq}\\) + NH\\(_4\\)HO\\(_{aq}\\) --> NH\\(_4\\)Cl\\(_{aq}\\) + H\\(_2\\)O\\(_{l}\\)\n\n(iii) Combination OR Neutralisation.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "f23221e531ac3067",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "f23221e531ac3067",
+"new": "What type of reaction is represented by the following equation? \\(^{2}_{1}\\text{D}\\) + \\(^{3}_{1}\\text{H}\\) → \\(^{4}_{2}\\text{He}\\) + \\(^{1}_{0}\\text{n}\\) + energy",
+"ofp": "35cf6031a57d4941"
+},
+{
+"fp": "f23221e531ac3067",
+"field": "explanation",
+"set": true,
+"format_only": true,
+"was": "435b90cdebc5d4a3",
+"new": "[b]Key idea:[/b] Nuclear fusion is the joining of two light nuclei to form a heavier nucleus, releasing a large amount of energy.[br][b]Why the answer is right:[/b][ul][*]The reactants are two light nuclei: deuterium (\\(^{2}_{1}\\text{D}\\)) and tritium (\\(^{3}_{1}\\text{H}\\)).[*]They combine to form one heavier nucleus, helium (\\(^{4}_{2}\\text{He}\\)), plus a neutron.[*]Two light nuclei joining together and releasing energy is the definition of nuclear fusion.[/ul][b]Why the others are wrong:[/b][ul][*]Nuclear fission: Fission is the splitting of a heavy nucleus into smaller ones. Here two light nuclei join, so it is the opposite process.[*]Radioactive decay: Radioactive decay is one unstable nucleus breaking up on its own. This equation starts with two nuclei that react together.[*]Spontaneous decay: Spontaneous decay is a single nucleus breaking down without any input. Here two nuclei collide and combine.[/ul][b]Answer:[/b] Nuclar fusion[br][b]Remember:[/b] Fusion joins light nuclei; fission splits heavy nuclei.[br][b]Watch out:[/b] Choosing nuclear fission because the question involves a nuclear change and energy, without checking whether nuclei are splitting or joining.",
+"ofp": "35cf6031a57d4941"
+},
+{
+"fp": "2dfa6004fecf8892",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "9e779b58f992f281",
+"new": "(a) (i) Define nuclear fission.\n(ii) A certain natural decay series starts with \\(^{238}_{92}\\text{U}\\) and ends with \\(^{230}_{90}\\text{Th}\\). Each step involves the loss of an alpha or a beta particle. Using the given information, deduce how many alpha and beta particles were emitted.\n(b) Consider the equilibrium reaction represented by the following equation:\nA\\(_{2(g)}\\) + 3B\\(_{2(g)}\\) \\(\\rightleftharpoons\\) 2AB\\(_{3(g)}\\); \\(\\Delta\\)H = + xkJ mol\\(^{-1}\\)\nExplain briefly the effect of each of the following changes on the equilibrium composition: (i) increase in concentration of B; (ii) decrease in pressure of the system; (iii) addition of catalyst.\n(c) The lattice energies of three sodium halides are as follows:\n[table: Compound | NaF | NaBr | NaI ; Lattice energy/kJmol\\(^{-1}\\) | 890 | 719 | 670]\nExplain briefly the trend.\n(d) State the property exhibited by nitrogen (IV) oxide in each of the following reactions:\n(i) 4Cu + 2NO\\(_2\\) \\(\\to\\) 4CuO + N\\(_2\\);\n(ii) H\\(_2\\)O + 2NO\\(_2\\) \\(\\to\\) HNO\\(_3\\) + HNO\\(_2\\).\n(e) Iron is manufactured in a blast furnace using iron ore (Fe\\(_2\\)O\\(_3\\)), coke and limestone. Write the equation for the reaction(s) at the: (i) top of the furnace; (ii) middle of the furnace; (iii) bottom of the furnace.\n(f) (i) Name two products of destructive distillation of coal. (ii) Give one use of each product in (f)(i).",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "9e779b58f992f281",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "9e779b58f992f281",
+"new": "(a) (i) Define nuclear fission.\n(ii) A certain natural decay series starts with \\(^{238}_{92}\\text{U}\\) and ends with \\(^{230}_{90}\\text{Th}\\). Each step involves the loss of an alpha or a beta particle. Using the given information, deduce how many alpha and beta particles were emitted.\n(b) Consider the equilibrium reaction represented by the following equation:\nA\\(_{2(g)}\\) + 3B\\(_{2(g)}\\) \\(\\rightleftharpoons\\) 2AB\\(_{3(g)}\\); \\(\\Delta\\)H = + xkJ mol\\(^{-1}\\)\nExplain briefly the effect of each of the following changes on the equilibrium composition: (i) increase in concentration of B; (ii) decrease in pressure of the system; (iii) addition of catalyst.\n(c) The lattice energies of three sodium halides are as follows:\n[table: Compound | NaF | NaBr | NaI ; Lattice energy/kJmol\\(^{-1}\\) | 890 | 719 | 670]\nExplain briefly the trend.\n(d) State the property exhibited by nitrogen (IV) oxide in each of the following reactions:\n(i) 4Cu + 2NO\\(_2\\) \\(\\to\\) 4CuO + N\\(_2\\);\n(ii) H\\(_2\\)O + 2NO\\(_2\\) \\(\\to\\) HNO\\(_3\\) + HNO\\(_2\\).\n(e) Iron is manufactured in a blast furnace using iron ore (Fe\\(_2\\)O\\(_3\\)), coke and limestone. Write the equation for the reaction(s) at the: (i) top of the furnace; (ii) middle of the furnace; (iii) bottom of the furnace.\n(f) (i) Name two products of destructive distillation of coal. (ii) Give one use of each product in (f)(i).",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "2dfa6004fecf8892",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "dd151b08a8046e99",
+"new": "(a)(i) It is the splitting of a heavy nucleus into smaller nuclei accompanied by the release of large amount of energy.\n\n(ii) \\(^{238}_{92}\\text{U} \\to {}^{230}_{90}\\text{Th} + 2\\,{}^{4}_{2}\\text{He} + 2\\,{}^{0}_{-1}\\text{e}\\)\n\n\\(\\alpha\\) particles = 2\n\n\\(\\beta\\) particles = 2\n\n(b)(i) Equilibrium position shifts to the right and more of AB\\(_3\\) is formed or decrease in concentration of A\\(_2\\)\n\n(ii) Equilibrium shifts to the left and more of A\\(_2\\) and; B\\(_2\\) formed / decrease in concentration of AB\\(_3\\)\n\n(iii) No effect. Catalyst affects both forward and backward reactions equally.\n\n(c) For a constant cation Na\\(^+\\) lattice energy decreases with increase in size of the anion / decrease in electronegativity of the anion.\n\nF\\(^-\\), Br\\(^-\\), I\\(^-\\) increasing order of size. Hence the decreasing order of lattice energy.\n\n(d)(i) NO\\(_2\\) is an oxidizing agent\n\n(ii) NO\\(_2\\) is acting as an oxidizing as well as reducing agents OR acid anhydride.\n\n(e)(i) Fe\\(_2\\) O\\(_3\\) + 3CO --> 2Fe + 3CO\\(_2\\)\n\n(ii) CaCO\\(_3\\) —› CaO + CO\\(_2\\), CaO + SiO\\(_2\\) \\(\\to\\) CaSiO₃\n\n(iii) C + O\\(_2\\) —> CO\\(_2\\), CO\\(_2\\) + C \\(\\to\\) 2CO\n\n(f) Coke I Coal Tar / Coal Gas /Ammonical Liquor\n\n(ii) Coke — Solid fuels I production of water gas, extraction of ME Coal Tar — Synthesis of chemicals — perfumes, dyes, paints, drugs, plastic and explosives, etc. Coal Gas — as fuels in homes and industries\n\nAmmonical liquor — production of (NH\\(_4\\))\\(_2\\) SO\\(_4\\) for fertilizer",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "9e779b58f992f281",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "720dfbc34b26d928",
+"new": "(a)(i) It is the splitting of a heavy nucleus into smaller nuclei accompanied by the release of large amount of energy.\n\n(ii) \\(^{238}_{92}\\text{U} \\to {}^{230}_{90}\\text{Th} + 2\\,{}^{4}_{2}\\text{He} + 2\\,{}^{0}_{-1}\\text{e}\\)\n\n\\(\\alpha\\) particles = 2\n\n\\(\\beta\\) particles = 2\n\n(b)(i) Equilibrium position shifts to the right and more of AB\\(_3\\) is formed or decrease in concentration of A\\(_2\\)\n\n(ii) Equilibrium shifts to the left and more of A\\(_2\\) and; B\\(_2\\) formed / decrease in concentration of AB\\(_3\\)\n\n(iii) No effect. Catalyst affects both forward and backward reactions equally.\n\n(c) For a constant cation Na\\(^+\\) lattice energy decreases with increase in size of the anion / decrease in electronegativity of the anion.\n\nF\\(^-\\), Br\\(^-\\), I\\(^-\\) increasing order of size. Hence the decreasing order of lattice energy.\n\n(d)(i) NO\\(_2\\) is an oxidizing agent\n\n(ii) NO\\(_2\\) is acting as an oxidizing as well as reducing agents OR acid anhydride.\n\n(e)(i) Fe\\(_2\\) O\\(_3\\) + 3CO --> 2Fe + 3CO\\(_2\\)\n\n(ii) CaCO\\(_3\\) —› CaO + CO\\(_2\\), CaO + SiO\\(_2\\) \\(\\to\\) CaSiO₃\n\n(iii) C + O\\(_2\\) —> CO\\(_2\\), CO\\(_2\\) + C \\(\\to\\) 2CO\n\n(f) Coke I Coal Tar / Coal Gas /Ammonical Liquor\n\n(ii) Coke — Solid fuels I production of water gas, extraction of ME Coal Tar — Synthesis of chemicals — perfumes, dyes, paints, drugs, plastic and explosives, etc. Coal Gas — as fuels in homes and industries\n\nAmmonical liquor — production of (NH\\(_4\\))\\(_2\\) SO\\(_4\\) for fertilizer",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "a4bf3c1d3b06e4d4",
+"field": "flag",
+"new": "wrong_answer",
+"note": "Bank check: 10 minutes is 5 half-lives, so 1/32 of the substance is left and 31/32 has disintegrated. The question asks what has disintegrated, but the key (1/32) is the fraction left, and 31/32 is not an option. Change 'disintegrated' to 'remain', or change the options.",
+"ofp": "d5bd1890abab5225"
+},
+{
+"fp": "6e2bbdeac6598cc4",
+"field": "flag",
+"new": "other",
+"note": "Bank check: this is an objective question with no options saved (the model answer only says 'Correct Optione'). Add the options and the key from the 1988 paper, or remove it.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "8b93a1fc417195f8",
+"field": "flag",
+"new": "other",
+"note": "Bank check: this is an objective question with no options saved (the model answer only says 'Correct Optione'). Add the options and the key from the 1990 paper, or remove it.",
+"ofp": "da39a3ee5e6b4b0d"
 }
 ]
