@@ -128,8 +128,8 @@ def test_app_use_shows_on_student_activity(app, client, four):
 
 
 def test_empty_offline_check_in_keeps_the_screen_label(app, client, four):
-    """The app syncs every few minutes; with nothing to send it must not show
-    'Sent offline study' over what the student is really doing."""
+    """The app syncs every few minutes; with nothing to send it must not
+    replace the label with a sync message over what the student is really doing."""
     from models import StudentPresence
     _c, sids, stid = four
     tok = _tok(app, client, stid)
@@ -140,10 +140,19 @@ def test_empty_offline_check_in_keeps_the_screen_label(app, client, four):
     ids = [x['id'] for x in client.get('/api/v1/study/offline/pack/%d' % sids[2], headers=_h(tok)).get_json()['items']]
     at = _ms(_now())
     try:
-        client.post('/api/v1/study/offline/sync', headers=_h(tok), json={
-            'sent_at': at, 'answers': [{'qid': i, 'selected': 'A', 'at': at} for i in ids[:3]], 'have': {}})
+        # answers made hours ago with no data say nothing about now
         with app.app_context():
-            assert StudentPresence.query.filter_by(student_id=stid).one().activity == 'App: Sent 3 answers done offline'
+            before = StudentPresence.query.filter_by(student_id=stid).one().activity
+        client.post('/api/v1/study/offline/sync', headers=_h(tok), json={
+            'sent_at': at, 'answers': [{'qid': ids[0], 'selected': 'A', 'at': at - 3 * 3600 * 1000}], 'have': {}})
+        with app.app_context():
+            assert StudentPresence.query.filter_by(student_id=stid).one().activity == before
+        # answers marked on the phone a moment ago: practising now
+        client.post('/api/v1/study/offline/sync', headers=_h(tok), json={
+            'sent_at': at, 'answers': [{'qid': i, 'selected': 'A', 'at': at - 2000} for i in ids[1:3]], 'have': {}})
+        with app.app_context():
+            name = db.session.get(MockJAMBQuestion, ids[2]).subject.name
+            assert StudentPresence.query.filter_by(student_id=stid).one().activity == 'App: Practising ' + name
     finally:
         with app.app_context():
             StudyAnswer.query.filter_by(student_id=stid).delete()

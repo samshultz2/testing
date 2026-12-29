@@ -96,20 +96,35 @@ _APP_LABELS = {_APP + k: v for k, v in {
 }.items()}
 # POSTs that are worth a label of their own.
 _APP_POSTS = {
-    _APP + 'study_offline_sync': ('study', 'App: Sent offline study'),
+    _APP + 'study_offline_sync': ('study', 'App: Practising'),
     _APP + 'study_paper_start': ('study', 'App: Sitting a practice paper'),
 }
 
 
 def _sync_label(d):
-    """'App: Sent 12 answers done offline', or None when nothing was sent."""
+    """Answers marked on the phone reach the server a moment later, even when
+    the student is online. Answers made in the last few minutes mean the
+    student is practising now ('App: Practising Chemistry'). Older ones were
+    made with no data earlier and say nothing about what they are doing now,
+    so they leave the label alone (None)."""
+    from models import db, Subject, MockJAMBQuestion as Q
     d = d if isinstance(d, dict) else {}
-    n = len(d.get('answers') or []) if isinstance(d.get('answers'), list) else 0
-    if n:
-        return 'study', 'App: Sent %d answer%s done offline' % (n, '' if n == 1 else 's')
-    if d.get('daily') or d.get('reports'):
-        return 'study', 'App: Sent offline study'
-    return None
+    rows = [r for r in (d.get('answers') or []) if isinstance(r, dict)] if isinstance(d.get('answers'), list) else []
+    try:
+        sent = int(d.get('sent_at'))
+        recent = [r for r in rows if 0 <= sent - int(r.get('at')) <= 5 * 60 * 1000]
+    except (TypeError, ValueError):
+        recent = []
+    if not recent:
+        return None
+    name = ''
+    try:
+        q = db.session.get(Q, int(recent[-1].get('qid')))
+        s = db.session.get(Subject, q.subject_id) if q is not None else None
+        name = s.name if s else ''
+    except Exception:
+        db.session.rollback()
+    return 'study', ('App: Practising ' + name) if name else 'App: Practising'
 
 
 def _label(endpoint, args, view_args, labels=None):
