@@ -18,6 +18,10 @@ N['Production and propagation'] = r"""
 | No net movement of particles | Energy is carried from place to place |
 | Speed of a particle varies (max at the centre) | Wave speed is constant in a given medium |
 
+## Waves as energy transfer
+- Waves carry **energy**: sea waves erode coasts and can drive wave-power machines; sound waves make eardrums vibrate and can shatter glass; **light and heat from the sun** reach the earth by electromagnetic waves; seismic waves destroy buildings; microwaves cook food; radio waves carry information.
+- The energy carried depends on the **amplitude** (∝ A²) and the frequency. As waves spread out from a point source, their intensity falls (∝ 1/r² for spherical waves).
+
 ## Terms used to describe waves
 - **Amplitude (A):** the **maximum displacement** of a particle from its rest position (m). The **energy (intensity) of a wave ∝ amplitude²**.
 - **Wavelength (λ, lambda):** the **distance between two successive particles in the same phase** (e.g. two neighbouring **crests** or two neighbouring **troughs**, or two compressions); unit **m**.
@@ -40,6 +44,13 @@ N['Production and propagation'] = r"""
 - **When a wave passes from one medium into another, its frequency stays the same** (set by the source), but its **speed and wavelength change** (refraction).
 - **Displacement–distance graph** (a snapshot of the wave at an instant) shows the **wavelength and amplitude**; a **displacement–time graph** (for one particle) shows the **period and amplitude**.
 
+## Reading wave graphs and counting waves
+- **Displacement–distance graph** (a snapshot): count complete cycles across the marked distance; **λ = distance ÷ cycles**, then f = v/λ (or in one step, **f = v × cycles ÷ distance**). The height of a crest above the centre line is the amplitude.
+- **Displacement–time graph** (one particle): the time for one cycle is the **period T**; f = 1/T = cycles ÷ time; λ = vT.
+- **n successive crests or troughs span (n − 1)λ**; crest to the next trough is λ/2.
+- **n waves pass a point in t seconds → f = n/t.** A boat: a crest arrives every T = λ/v seconds; it receives f = v/λ waves per second.
+- Two waves drawn on the same time axis: the one with more cycles across the same width has the higher frequency, in proportion.
+
 ## Phase difference, wave number, wave vector and the progressive wave equation
 - **Phase difference** between two points a distance x apart on the same wave: **φ = 2πx ÷ λ** (radians). E.g. points λ/4 apart differ in phase by **π/2 (90°)**; λ/2 apart, by **π (180°)**; λ apart, by **2π (in phase)**.
   - Example: on a wave of wavelength 2 m, two points 0.5 m apart have φ = 2π × 0.5 ÷ 2 = **π/2 rad**.
@@ -51,10 +62,6 @@ N['Production and propagation'] = r"""
   - for a wave moving in the −x direction: y = A sin(ωt + kx).
 - **Worked example:** a wave is described by **y = 0.05 sin(200πt − 0.5πx)** (SI units): amplitude A = **0.05 m**; ω = 200π → f = ω/2π = **100 Hz**; k = 0.5π → λ = 2π/k = **4 m**; speed v = fλ = ω/k = **400 m/s**; moving in the **+x** direction.
 - Another: y = 4 sin(2πt − πx/10) cm: A = 4 cm; f = 1 Hz; λ = 20 cm; v = 20 cm/s.
-
-## Waves as energy transfer
-- Waves carry **energy**: sea waves erode coasts and can drive wave-power machines; sound waves make eardrums vibrate and can shatter glass; **light and heat from the sun** reach the earth by electromagnetic waves; seismic waves destroy buildings; microwaves cook food; radio waves carry information.
-- The energy carried depends on the **amplitude** (∝ A²) and the frequency. As waves spread out from a point source, their intensity falls (∝ 1/r² for spherical waves).
 
 ## Common traps
 - **Waves transfer energy, not matter**; the medium only vibrates.
@@ -76,43 +83,92 @@ N['Production and propagation'] = r"""
 
 === Easy ways to remember ===
 ## In one minute
-- **A wave moves energy, not stuff**: the cork bobs, it doesn't travel.
-- **v = fλ** ("very fast lambda").
-- **y = A sin(ωt − kx)**: A is amplitude, ω gives f, k gives λ.
+- **A wave moves energy, not stuff:** the cork bobs up and down, the wave goes on.
+- **v = fλ** and **T = 1/f**. Entering a new medium, **f stays**; v and λ change together.
+- **Distance on the axis → wavelength; time on the axis → period.**
+- **y = A sin(ωt − kx): f = ω/2π, λ = 2π/k, v = ω/k.**
 
 === Step: What a wave is ===
 ## Waves 🧠 "The cork bobs, the wave goes"
-- A travelling **disturbance** that carries **energy**, not matter.
-- Made by **vibrating sources**: tuning forks, strings, speakers, aerials.
-- **Particles oscillate in place**; the **disturbance moves on**.
-- Energy ∝ **amplitude²**.
+- 🧠 **Energy, not stuff:** the disturbance travels; the medium only vibrates about its rest position.
+- 🧠 **No vibration, no wave:** every source vibrates: fork, string, speaker cone, stone in water, charges in an aerial, earthquakes.
+- Proof that matter doesn't travel: a **cork on a pond bobs up and down** but stays put; in a stadium "Mexican wave" each spectator stays in their seat.
+- **Energy carried ∝ amplitude²**: double the amplitude → 4 × the energy. Spreading from a point source, intensity falls with distance.
+- Waves do work: sea waves erode coasts, sound makes eardrums vibrate, sunlight reaches us as EM waves.
+- **Watch out:** "the property propagated by a wave" is **energy** (not frequency, amplitude or the particles).
 
 === Step: The words for waves ===
 ## Wave terms 🧠 "Amplitude = how High, Wavelength = how Long, Frequency = how Often"
-- **Amplitude:** max displacement. **Wavelength λ:** crest to crest.
-- **Period T:** time for one wave; **f = 1/T** (Hz).
-- **In phase:** λ apart; **antiphase:** λ/2 apart.
-- **Wavefronts** join points in step; **rays** are perpendicular to them.
+- **Amplitude (A):** maximum displacement from the rest (centre) line, in m. 🧠 Measured from the Axis; crest-to-trough = 2A.
+- **Wavelength (λ):** distance between two neighbouring particles **in the same phase**: crest to crest, trough to trough, compression to compression.
+- **Crest** = highest point; **trough** = lowest point. Crest to the next trough = **λ/2**.
+- 🧠 **Fence posts:** n successive crests (or troughs) span **(n − 1)λ**. ⚡ 3 successive troughs 15 m apart → λ = 7.5 m.
+- 🧠 **f and T are opposites:** f = 1/T. ⚡ T = 0.02 s → f = 50 Hz.
+- 🧠 **Whole wave = in step, half wave = opposite:** λ apart → in phase; λ/2 apart → antiphase (180°).
+- 🧠 **Fronts across, rays along:** wavefronts join points in step; rays point the way the wave travels, at 90° to the fronts.
+- **Watch out:** "maximum displacement" → amplitude; "inverse of the time for one cycle" → frequency; "distance between two successive troughs" → one wavelength.
 
 === Step: v = fλ ===
-## Wave equation 🧠 "Velocity = frequency × lambda"
-- **v = fλ**: 50 Hz × 4 m = **200 m/s**.
-- Radio at 100 MHz: λ = 3 × 10⁸/10⁸ = **3 m**.
-- 20 ripples in 4 s, 5 cm apart → **0.25 m/s**.
-- Entering a new medium: **f stays, v and λ change**.
+## The wave equation 🧠 Triangle: v on top, f × λ below
+- **v = fλ**, because a wave moves one wavelength in one period: v = λ/T.
+- Rearranged: **f = v/λ, λ = v/f, T = 1/f = λ/v**. ⚡ v = 360 m/s, λ = 60 m → T = 60 ÷ 360 = **0.17 s**.
+- **Units first:** cm → m, kHz × 10³, MHz × 10⁶. ⚡ crests 25 cm apart at 20 m/s → f = 20 ÷ 0.25 = **80 Hz**.
+- **Radio and light:** λ = 3 × 10⁸ ÷ f. ⚡ 800 kHz → **375 m**. Same speed: **λ ∝ 1/f**; ⚡ 1500 m at 200 kHz → at 1000 kHz, **300 m**.
+- **Counting waves:** n waves pass in t seconds → **f = n/t**. ⚡ 60 waves in 4 s → 15 Hz; λ = 7.5 m → v = **112.5 m/s**.
+- A cork making n complete up-and-down movements a second → that is f. ⚡ 4 a second, crests 0.25 m apart → v = **1 m/s**.
+- Wave travels d in t → v = d/t, then f = v/λ. ⚡ 50 cm in 2 s, crests 5 cm apart → f = **5 Hz**.
+- **Boat questions:** "how often does a crest arrive?" = **T = λ/v**; "at what rate are waves received?" = **f = v/λ**. ⚡ Crests 100 m apart at 25 m/s → every **4 s**.
+- 🧠 **The Source Sets f, the Medium Moves v and λ:** entering a slower medium, f stays the same while v and λ both fall.
+- **Octave:** one octave higher = 2f, lower = f/2. ⚡ An octave below 256 Hz is 128 Hz; at 352 m/s, λ = **2.75 m**.
+
+=== Step: Reading wave diagrams ===
+## Wave graphs 🧠 "Distance on the axis → λ; time on the axis → T"
+- **First look at the horizontal axis.** Distance (m, cm) → the graph is a snapshot and shows **λ and A**. Time (s) → it follows one particle and shows **T and A**.
+- **Count complete cycles** (one crest + one trough = 1 cycle; or crest to the next crest).
+- **Distance axis:** **λ = distance ÷ cycles**, then **f = v/λ**. Fast way: **f = (v × cycles) ÷ distance**. ⚡ 3 cycles across 3.6 m, v = 300 m/s → f = 300 × 3 ÷ 3.6 = **250 Hz**.
+- **Time axis:** **T = time ÷ cycles, f = cycles ÷ time**, then λ = v × T. ⚡ 5 cycles in 2.5 × 10⁻³ s → f = **2000 Hz**.
+- "Distance between two particles in phase" on a time graph = **λ = v × T**. ⚡ T = 0.02 s, v = 250 m/s → **5 m**.
+- **Two waves on the same axes:** compare the cycles over the same width; f_Y = f_X × (cycles of Y ÷ cycles of X). ⚡ X has 2 cycles, Y has 5, f_X = 30 Hz → f_Y = **75 Hz**.
+- **Amplitude** = centre line to crest (read the scale!). Crest-to-trough height is 2A.
+- **Points in phase:** same height **and** moving the same way, a whole λ apart (crest and next crest). **180° out of phase:** λ/2 apart (crest and trough).
+- **Watch out:** half cycles count: 2½ waves across 50 cm → λ = 50 ÷ 2.5 = **20 cm**.
 
 === Step: Phase and the progressive wave equation ===
-## y = A sin(ωt − kx) 🧠 "Omega for time, k for space"
-- **Phase difference φ = 2πx/λ**; λ/4 → π/2.
-- **k = 2π/λ** (wave number); **ω = 2πf**; **v = ω/k**.
-- y = 0.05 sin(200πt − 0.5πx): A **0.05 m**, f **100 Hz**, λ **4 m**, v **400 m/s**, moving +x.
-- The minus sign means it moves in the **+x** direction.
+## y = A sin(ωt − kx) 🧠 "v is OK" (v = ω/k)
+- **Read off:** A = number in front; ω = number with t; k = number with x.
+- **f = ω/2π, λ = 2π/k, v = ω/k.** ⚡ y = 4 sin(100πt − 50πx) → f = **50 Hz**, λ = **0.04 m**, v = **2 m/s**.
+- ⚡ y = 0.05 sin(200πt − 0.5πx) → A = 0.05 m, f = 100 Hz, λ = 4 m, v = 400 m/s.
+- **Other forms:** 🧠 "Under t sits T, under x sits λ": y = 2 sin 2π(t/0.01 − x/30) → T = **0.01 s**, λ = 30 cm. In y = 15 sin (2π/5)(60t − x), λ = **5 m** and v = 60 m/s.
+- **Wave number k = 2π/λ**; angular frequency ω = 2πf = 2π/T.
+- **Direction:** (ωt − kx) moves in **+x**; (ωt + kx) moves in **−x**.
+- **Phase difference φ = 2πx/λ** (= 360° × x/λ). 🧠 Phase follows the fraction. ⚡ λ = 50 cm, x = 20 cm → φ = **4π/5**.
+- From an equation, **φ = kx**, then remove whole 2π's. ⚡ k = π/34 per cm, x = 153 cm → 4.5π → same as **π/2 (90°)**.
+- **Writing an equation:** y = A sin 2π(ft − x/λ). ⚡ A = 0.15 m, f = 550 Hz, λ = 0.01 m → y = 0.15 sin 2π(550t − 100x).
 
 ## Quick summary
-- Wave motion and energy transfer.
-- Particle vs wave motion.
-- Wave terms and v = fλ.
-- Phase difference, wave number and the progressive wave equation.
+- A wave carries energy, not matter; particles vibrate in place.
+- Amplitude, wavelength, period, frequency, phase, wavefront; n crests span (n − 1)λ.
+- v = fλ, T = 1/f; frequency is fixed by the source.
+- Distance graph → λ; time graph → T; count cycles.
+- y = A sin(ωt − kx): f = ω/2π, λ = 2π/k, v = ω/k; φ = 2πx/λ.
+
+## Quick revision: memory hooks
+- 🧠 **"The cork bobs, the wave goes"**: particles vibrate in place; only the energy travels.
+- 🧠 **"The Source Sets f, the Medium Moves v and λ"**: a new medium never changes the frequency.
+- 🧠 **Triangle:** v on top, f × λ underneath. Cover the one you want: v = fλ, f = v/λ, λ = v/f.
+- 🧠 **"Fence posts"**: 5 crests are like 5 posts with **4 gaps**, so n crests span **(n − 1)λ**.
+- 🧠 **"Half-way, half a wave"**: crest to the next trough is **λ/2**; crest to crest is λ.
+- 🧠 **"A is measured from the Axis"**: amplitude is centre line to crest. Crest-to-trough is 2A.
+- 🧠 **"Double the shake, four times the energy"**: energy ∝ A².
+- 🧠 **"v is OK"**: v = **O**mega ÷ **K** (v = ω/k).
+- 🧠 **"Under t sits T, under x sits λ"**: in y = A sin 2π(t/T − x/λ), read T and λ straight off.
+- 🧠 **"Phase follows the fraction"**: φ = (x/λ) × 360°. A quarter wave → 90°, half → 180°, whole → 360° (in phase).
+
+## Quick revision: relationships
+- f and T: **f = 1/T** (bigger f, shorter T).
+- Same speed: **λ ∝ 1/f** (double f → half λ). Same frequency: **λ ∝ v**.
+- ω = 2πf, k = 2π/λ, v = fλ = ω/k.
+- Radio and light: λ × f = **3 × 10⁸ m/s**.
 """
 
 N['Classification'] = r"""

@@ -433,32 +433,96 @@ S['Heat transfer'] = """
 """
 
 S['Production and propagation'] = """
-## ⚡ Wave equation
-- v = fλ; T = 1/f. ⚡ 340 m/s, 170 Hz → λ = **2 m**.
-- **Counting waves:** n crests in distance d → λ = d ÷ (n − 1) for crest-to-crest; n waves in time t → f = n/t.
-- **New medium:** frequency stays the same; v and λ change in proportion.
-- Crest to next crest = λ; crest to next trough = λ/2.
+## ⚡ v = fλ in one line
+- Cover what you want: **v = fλ, f = v/λ, λ = v/f**, and **T = 1/f = λ/v**. ⚡ v = 360 m/s, λ = 60 m → T = 60/360 = **0.17 s**.
+- Change units first: cm → m, kHz × 10³, MHz × 10⁶.
+- Radio and light: λ = 3 × 10⁸ ÷ f. ⚡ 800 kHz → **375 m**; 600 kHz → **500 m**.
+- **Same speed, new frequency:** λ ∝ 1/f. ⚡ 1500 m at 200 kHz → at 1000 kHz (× 5) λ = 1500 ÷ 5 = **300 m**.
+
+## ⚡ Wave drawn against distance (find λ, then f or v)
+- Count **complete waves** (one crest + one trough = 1 cycle) across the marked distance: **λ = distance ÷ number of cycles**. ⚡ 2½ waves across 50 cm → λ = **20 cm**.
+- Straight to frequency: **f = (v × number of cycles) ÷ distance shown**. ⚡ 3 cycles in 3.6 m, v = 300 m/s → f = 300 × 3 ÷ 3.6 = **250 Hz**.
+- Straight to speed (f given): **v = f × distance ÷ cycles**.
+- Crest to next crest (or trough to trough) = λ; crest to the next trough = λ/2; one crossing of the centre line to the next = λ/2.
+- **n successive crests (or troughs) are (n − 1) wavelengths apart.** ⚡ 3 successive troughs 15 m apart → λ = 15 ÷ 2 = **7.5 m**.
+- Amplitude = centre line to the top of a crest. Crest-to-trough height is **2A** (halve it).
+
+## ⚡ Wave drawn against time (find T, then f or λ)
+- The length of one cycle on the time axis is the **period T**; f = 1/T. ⚡ one cycle takes 0.2 s → f = **5 Hz**.
+- n cycles shown in time t: **f = n ÷ t**. ⚡ 5 waves from A to B in 2.5 × 10⁻³ s → f = **2.0 × 10³ Hz**.
+- Speed given too: **λ = v × T** (λ is also "the distance between two particles in phase"). ⚡ T = 0.02 s, v = 330 m/s → λ = **6.6 m**.
+- **Two waves on the same axes:** count cycles of each over the same width; f_Y = f_X × (cycles of Y ÷ cycles of X). ⚡ X shows 2 cycles, Y shows 5, f_X = 30 Hz → f_Y = **75 Hz**.
+
+## ⚡ Waves passing a point or a boat
+- **n waves pass in t seconds → f = n/t.** ⚡ 60 waves in 4 s → f = 15 Hz; with λ = 7.5 m → v = 15 × 7.5 = **112.5 m/s**.
+- A particle (or cork) makes n full up-and-down movements a second → that is f. ⚡ 4 a second, crests 0.25 m apart → v = 4 × 0.25 = **1 m/s**.
+- Wave goes distance d in time t → v = d/t, then f = v/λ. ⚡ 50 cm in 2 s, crests 5 cm apart → v = 25 cm/s, f = **5 Hz**.
+- "How often does a crest hit the boat?" = **T = λ/v**. "At what rate does it receive waves?" = **f = v/λ**. ⚡ Crests 100 m apart at 25 m/s → every **4 s**; crests 10 m apart at 30 m/s → **3 per second**.
+
+## ⚡ Wave equation y = A sin(ωt − kx)
+- Read it off: **A** = number in front; **ω** = number with t; **k** = number with x.
+- **f = ω ÷ 2π, λ = 2π ÷ k, v = ω ÷ k** (v needs neither f nor λ). ⚡ y = 4 sin(100πt − 50πx): f = **50 Hz**, λ = **0.04 m**, v = 100π ÷ 50π = **2 m/s**.
+- Wave number k = 2π/λ. ⚡ f = 16 Hz, v = 20 m/s → λ = 1.25 m → k = 2π ÷ 1.25 ≈ **5**.
+- **Form y = A sin 2π(t/T − x/λ):** T and λ are read straight off. ⚡ y = 2 sin 2π(t/0.01 − x/30) → T = **0.01 s**, λ = 30 cm.
+- **Form y = A sin (2π/λ)(vt − x):** λ and v are read straight off. ⚡ y = 15 sin (2π/5)(60t − x) → λ = **5 m**, v = 60 m/s.
+- (ωt − kx) moves in the +x direction; (ωt + kx) moves in the −x direction.
+- **Writing the equation:** y = A sin 2π(ft − x/λ). ⚡ A = 0.15 m, f = 550 Hz, λ = 0.01 m → y = 0.15 sin 2π(550t − 100x).
+
+## ⚡ Phase difference
+- **φ = 2πx ÷ λ** radians (= 360° × x/λ). ⚡ λ = 50 cm, x = 20 cm → φ = **4π/5**. ⚡ x = 0.05 m, λ = 0.10 m → **π**.
+- From an equation: **φ = k × x** (then take away whole 2π's). ⚡ y = 10 sin(1000πt − πx/34), x = 153 cm → φ = 4.5π → same as 0.5π = **90°**.
+- In phase: a whole λ apart (crest and next crest). Half a λ apart (crest and trough) → **π, 180° out of phase**.
+
+## ⚡ What changes, what doesn't
+- **Frequency is fixed by the source**: entering a new medium, f stays; v and λ change together (λ ∝ v).
+- A wave carries **energy**, not the medium.
 """
 
 S['Classification'] = """
 ## ⚡ Transverse or longitudinal?
-- Transverse: light, all EM waves, water waves, string waves, S-waves. Longitudinal: sound, P-waves, spring compressions.
-- **Polarisation** happens only to transverse waves.
+- **Transverse:** light and all EM waves, water ripples, waves on a string, S-waves. **Longitudinal:** sound, P-waves, compressions on a slinky pushed along its length.
+- Slinky: displaced **sideways** → transverse; pushed **along its length** → longitudinal.
+- **Polarisation** tells them apart: only transverse waves can be polarised (sound and spring compressions cannot).
+- **Mechanical** waves need a medium (sound, water, string). **EM waves** travel through a vacuum at 3 × 10⁸ m/s. Transverse **and** mechanical → water waves, string waves.
+- Sound is **not** electromagnetic; radio, microwaves, infrared, light, UV, X-rays and γ-rays are.
 
-## ⚡ Stationary waves
-- Node to node = λ/2; node to antinode = λ/4.
-- String fixed at both ends: λₙ = 2L/n.
+## ⚡ Stationary (standing) waves
+- Made by **two equal waves travelling in opposite directions** (a wave and its reflection).
+- **Node to node = λ/2; node to antinode = λ/4; antinode to antinode = λ/2.** ⚡ f = 10 Hz, v = 20 cm/s → λ = 2 cm → nodes **1 cm** apart.
+- **From a diagram of a wire:** count the loops; each loop is λ/2 → λ = 2L ÷ loops. ⚡ 125 cm wire with 5 loops → λ = 50 cm; v = 120 m/s → f = 120 ÷ 0.5 = **240 Hz**.
+- String fixed at both ends: λₙ = 2L/n, fₙ = nv/2L. Air in a resonance tube forms stationary **longitudinal** waves.
+- Speed from node spacing: **v = f × 2 × (node gap)**. ⚡ 60 Hz, nodes 45 cm apart → v = 60 × 0.9 = **54 m/s**.
+
+## ⚡ Progressive wave graph (y against x)
+- Period given: f = 1/T, then λ from the graph and v = λ/T. ⚡ T = 0.125 s → f = **8 Hz**.
 """
 
 S['Characteristics/properties'] = """
+## ⚡ Which property?
+- **All waves:** reflection, refraction, diffraction, interference. **Only transverse:** polarisation (so longitudinal waves and sound don't polarise).
+- Depth of the sea (echo sounding) → **reflection**. Light bending round an edge (no sharp shadow) → **diffraction**. Colours in soap bubbles and oil films → **interference**.
+- Direction changes because the speed changes in a new medium → **refraction**.
+- Ripple tank shows reflection, refraction, diffraction and interference.
+- Interference needs **coherent** sources: same frequency, constant phase difference (and similar amplitude).
+
 ## ⚡ Interference
 - Bright (constructive): path difference nλ; dark (destructive): (n + ½)λ.
-- Young's fringe spacing y = λD/d: wider with longer λ (red), bigger D, smaller slit gap d.
-- ⚡ λ = 600 nm, D = 1 m, d = 0.5 mm → y = **1.2 mm**.
+- Young's fringe spacing **y = λD/d**: wider with longer λ (red), bigger D, smaller slit gap d. ⚡ λ = 600 nm, D = 1 m, d = 0.5 mm → y = **1.2 mm**.
 
-## ⚡ Diffraction and refraction
-- Most diffraction when the gap ≈ wavelength.
-- Water waves slow in shallow water: λ shortens, f stays, waves bend towards the normal.
+## ⚡ Refraction of water waves
+- Shallow water is slower: **f stays**, so v ∝ λ. ⚡ 3.6 cm at 18 cm/s, then λ = 2.0 cm → v = 18 × 2.0 ÷ 3.6 = **10 cm/s**.
+- Waves bend towards the normal going into shallow water.
+
+## ⚡ Diffraction
+- Most spreading when the gap ≈ the wavelength. Longer λ diffracts more (you hear round corners, you don't see round them).
+
+## ⚡ Beats
+- Beat frequency = |f₁ − f₂|; **beat period = 1 ÷ |f₁ − f₂|**. ⚡ 12 Hz and 10 Hz → 2 beats/s → period **0.5 s**.
+
+## ⚡ Doppler effect
+- **f' = f (v ± v_o) ÷ (v ∓ v_s)**. Top: **+** if the observer moves **towards** the source. Bottom: **−** if the source moves **towards** the observer.
+- ⚡ Horn 1200 Hz on a car at 20 m/s chasing a car at 15 m/s (v = 340 m/s): f' = 1200 × (340 − 15) ÷ (340 − 20) ≈ **1219 Hz**.
+- Approaching → higher pitch; moving away → lower pitch.
 """
 
 S['Propagation of sound waves'] = """
