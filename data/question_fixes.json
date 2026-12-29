@@ -223313,22 +223313,6 @@
 "new": "The electronic configuration of Mg²⁺ is"
 },
 {
-"fp": "629fba275dbdacda",
-"field": "option_d",
-"set": true,
-"format_only": true,
-"was": "4cb2373fe7022cc2",
-"new": "ls 2 2s 2 2P₄"
-},
-{
-"fp": "629fba275dbdacda",
-"field": "explanation",
-"set": true,
-"format_only": true,
-"was": "c2970974af1ad57e",
-"new": "[b]Rule:[/b] A positive ion forms when an atom loses electrons, and the electrons lost come from the outermost shell first.[br][b]Applying it:[/b][ul][*]Magnesium has atomic number 12, so a neutral Mg atom has 12 electrons: 1s\\(^2\\) 2s\\(^2\\) 2p\\(^6\\) 3s\\(^2\\).[*]Mg\\(^{2+}\\) has lost 2 electrons, and these come from the outer 3s shell.[*]So the 3s\\(^2\\) electrons are removed, leaving 1s\\(^2\\) 2s\\(^2\\) 2p\\(^6\\), which is 10 electrons and the same as neon.[/ul][b]Why the others are wrong:[/b][ul][*]ls 2 2s 2 2P 6 3s 2 3P 2: This has 3p electrons, which magnesium does not have, and it still contains the 3s electrons that the ion has lost.[*]ls 2 2s 2 2p 6 3s 2: This is the configuration of a neutral Mg atom with 12 electrons, not the Mg\\(^{2+}\\) ion.[*]ls 2 2s 2 2P₄: This has only 2p\\(^4\\) and no full 2p\\(^6\\) shell, so it does not match the magnesium ion.[/ul][b]Answer:[/b] \\(1s^{2}\\ 2s^{2}\\ 2p^{6}\\)[br][b]Remember:[/b] Positive ions lose electrons from the outermost shell first: Mg loses its two 3s electrons to become Mg\\(^{2+}\\).[br][b]Watch out:[/b] Choosing the configuration ending in 3s\\(^2\\) (10 + 2 = 12 electrons) forgets that the ion has lost its two outer electrons."
-},
-{
 "fp": "7959ae3798e86e77",
 "field": "option_d",
 "set": true,
@@ -226777,14 +226761,6 @@
 "new": "(a) An element X is represented as \\(^{40}_{20} X\\)\n(i) How many electrons and how many neutrons are present in the atom of X?\n(ii) Write the electronic configuration of the atom\n(b) Chlorine, whose atomic number is 17, reacts with the element X to form a compound.\n(i) What type of bond is formed between X and chlorine?\n(ii) Explain how the bond between X and chlorine is formed\n(iii) Write the formula of the compound formed and statelhree properties of the compound.\n(c) Chlorine has two isotopes of mass numbers 35 and 37 respectively. Suggest the possible relative molar masses of a chlorine molecule.\n(d) Calculate the mass of one atom of carbon, given that one mole of carbon weighs 12.0g. (L = \\(6.02 \\times 10^{23}\\))"
 },
 {
-"fp": "c83616d66dbff2f9",
-"field": "answer_text",
-"set": true,
-"format_only": true,
-"was": "71fbc9ab4e0d2cd2",
-"new": "(a)(i) 20 electrons and 20 neutrons\n\n(ii) 1s\\(_2\\), 2s\\(_2\\), 2p\\(_6\\), 3s\\(_2\\), 3p\\(_6\\), 4s\\(_2\\)\n\n(b)(i) Ionic bond\n\n(ii) Element X has valency electrons of 2 which it completely lost to two chlorine atoms which has valency electrons of 7 respectively. By the above event, each of the atoms involved in the bond completes its outermost octet electronic structure of stability as the noble elements. They then come together as aggregates of ions of opposite charges.\n\n(iii) XCl\\(_2\\) : It dissolves in water. It can conduct electricity. It has high boiling point\n\n(c) The relative molar mass of chlorine is 35.5\n\n(d) \\(6.02 \\times 10^{23}\\) atoms\n\nC = 12.0g\n\n1 atom C = \\(\\frac{12.}{6.02}\\) x 10\\(^{-23}\\)\n\n= \\(2.0 \\times 10^{-23}\\)g"
-},
-{
 "fp": "56c1c3818b4fa519",
 "field": "option_c",
 "set": true,
@@ -228081,14 +228057,6 @@
 "new": "(a) State three characteristic properties of\n(i) electrovalent compounds;\n(ii) alpha particles\n(iii) catalysts\n(b)(i) Write the electronic configuration of silicon (atomic number 14) and state the group to which it belongs in the Periodic Table.\n(ii) State the type of chemical bonding between silicon and oxygen in SiO\\(_2\\)\n(iii) A chip used in a microcomputer contains \\(5.72 \\times 10^{-3}\\)g of silicon, calculate the number of silicon atoms in the chip.\n[Si = 28; Avogadro constant = \\(6.02 \\times 10^{23}\\) mol\\(^{-1}\\)]\n(c) An element X belongs to the same group as sodium but is more reactive.\n(i) Suggest with reason whether X would be a reducing or oxidizing agent.\n(ii) What would be a suitable method of storing X in the laboratory?\n(iii) Describe briefly what would be observed if a small piece of X were dropped into a trough of cold water which had been coloured with red litmus.\n(iv) Write an equation to show how the oxide of X would react with dilute HCl.\n(v) Suggest the likely colour of the salts of X"
 },
 {
-"fp": "6ae04a1a7046a659",
-"field": "answer_text",
-"set": true,
-"format_only": true,
-"was": "6c13887e2441d513",
-"new": "(a)(i) Characteristic properties of electrovalent compounds.\n\n- They do not contain molecules\n\n- They dissolve in water to form electrolyte\n\n- They have high melting or boiling point\n\n- They are mostly inorganic compounds\n\n(ii) Alpha particles: They are positively charged\n\n- They have low penetrating power\n\n- They exert a very powerful ionizing effect upon any gas through which they pass.\n\n(iii) Catalysts : Catalysts remain unchanged in chemical nature and in mass at the end of a reaction.\n\n- Catalysts alter the rate of a chemical reaction\n\n- They are specific in action\n\n- Catalysts cannot initiate or start a reaction\n\n- They have no effect on the equilibrium of a reversible reaction.\n\n(b)(i) \\(_{14}\\)Si - 1S\\(^2\\)2S\\(^2\\) 2P\\(^6\\)3S\\(^2\\)3P\\(^2\\). Silicon belongs to group four in the periodic table.\n\n(ii) Bond between silicon and oxygen is covalent.\n\n(iii) 1 mole of silicon has a mass of 28 and \\(6.02 \\times 10^{23}\\) atom, in \\(5.72 \\times 10^{-3}\\) g.\n\n= \\(\\frac{5.72 \\times 10^{-3}}{28}\\) x \\(6.02 \\times 10^{23}\\)\n\n= \\(1.2298 \\times 10^{20}\\).\n\n(c)(i) X is a good reducing agent because it will react with water to liberate hydrogen.\n\n(ii) X is best stored under oil.\n\n(iii) X will react with cold water to liberate hydrogen gas. It is a violent reaction.\n\n(iv) X\\(_2\\)O + 2HCl \\(\\to\\) 2XCl + H\\(_2\\)O.\n\n(v) The likely colour of the salt of X is white."
-},
-{
 "fp": "4807c5cf157a826d",
 "field": "question_text",
 "set": true,
@@ -229055,14 +229023,6 @@
 "format_only": true,
 "was": "0d5836f60a0f31ae",
 "new": "[b]Given:[/b][ul][*]\\(n(H_2O) = 0.1\\ \\text{mol}\\) (moles of water produced)[*]\\(\\text{ratio} = C_2H_4 : H_2O = 1 : 2\\) (read from the balanced equation C₂H₄ + 3O₂ \\rightarrow 2CO₂ + 2H₂O)[/ul][b]Find:[/b] \\(n(C_2H_4)\\)[br][b]Solution:[/b][br]Read the mole ratio from the balanced equation. The coefficient of \\(C_2H_4\\) is 1 and the coefficient of \\(H_2O\\) is 2, so 1 mole of ethene gives 2 moles of water.[br]\\(C_2H_4 : H_2O = 1 : 2\\)[br]So 1 mole of water needs half a mole of ethene. Multiply the moles of water by \\(\\frac{1}{2}\\):[br]\\(n(C_2H_4) = 0.1 \\times \\frac{1}{2}\\)[br]Work out the multiplication:[br]\\(n(C_2H_4) = 0.05\\ \\text{mol}\\)[br][b]Answer:[/b] \\(0.05\\) mole[br][b]Watch out:[/b] Inverting the ratio (multiplying 0.1 by 2 to get 0.20 mole) gives the wrong answer, because the equation shows 1 mole of ethene makes 2 moles of water, so ethene is half the water."
-},
-{
-"fp": "56e6a2168d1ca81b",
-"field": "answer_text",
-"set": true,
-"format_only": true,
-"was": "6ac7bc4505035d7c",
-"new": "a)(i) Ion: (Electrically) charged atom or group of atoms formed from an atom by loss or gain of electron.\n\n(ii) Isotopes: Atoms of the same element with the same number of protons but different number of neutrons/Mass number\n\n(b)(i) I. \\(_{(12)}\\)Mg — 1s\\(^2\\)2s\\(^2\\)2p\\(^6\\)3s\\(^2\\)\n\n\\(_{(13)}\\)Al — 1s\\(^2\\)2s\\(^2\\)2p\\(^6\\)3s\\(^2\\)3p\\(^1\\)\n\nII. The 3p electron in Aluminium is slightly further away from the nucleus than the 3s electron of magnesium. The shielding / screening effect by the inner electrons is more in Al than in Mg. These two effects outweigh the increase in nuclear charge of Al, hence nuclear attraction for 3s is greater than the 3p.\n\nOR\n\nThe 3s outermost orbital in Mg is fully filled and is therefore more stable than the 3p orbital in Al which is neither completely filled nor half-filled and, hence less stable. OR\n\n3s orbital of Mg is close to the nucleus than the 3p orbital of Al, hence the nuclear attraction for the 3s is greater than the 3p.\n\n(ii) Na\\(_2\\)O, MgO, P\\(_4\\)O\\(_{(10)}\\), SO\\(_3\\), Cl\\(_2\\)O\\(_7\\), SO\\(_2\\), Na\\(_2\\)O\\(_2\\)\n\n(c)(i) Allotropes are different forms of the same element in the same physical state.\n\n(ii) Diamond and graphite.\n\n(iii) Diamond —For making jewellery.\n\n—For cutting hardly surface materials.\n\n—Making abrassives\n\n(ii) Graphite —As a lubricant.\n\n—For making pencals.\n\n—For making electrodes.\n\n—Neutron moderator.\n\n—Making crucibles.\n\nd)(i) —Colourless.\n\n—Has choking smell.\n\n—Denser than air.\n\n—Fumes in moist air.\n\n—Soluble in water.\n\n(ii) 2NaCl + H\\(_2\\)SO\\(_4\\) --> Na\\(_2\\)SO\\(_4\\) + 2HCl\n\nOR\n\nNaCl + H\\(_2\\)SO\\(_4\\) \\(\\to\\) NaHSO\\(_4\\) + HCl\n\ne) Mass of W = 5.68mg = \\(5.68 \\times 10^{-3}\\)g\n\nMoles of W = \\(\\frac{5.68 x 10^3}{28}\\)\n\n= \\(2.03 \\times 10^{-4}\\) moles"
 },
 {
 "fp": "036c4aa4d7ae17cb",
@@ -293636,5 +293596,1623 @@
 "was": "993b5b6a3b17323f",
 "new": "[b](a)[/b][br][ul][*]Peer pressure: friends persuade them to join.[*]Search for protection: some join to be protected from bullies or rival cults.[*]Desire for power and popularity on campus.[*]Lack of parental care, leading them to seek belonging elsewhere.[*]Desire to pass examinations through intimidation.[/ul][b]Key words:[/b] peer pressure; protection; power[br][b](b)[/b][br][ul][*]Laws banning secret cults in tertiary institutions, such as the Secret Cults and Secret Societies in Tertiary Institutions (Prohibition) Act.[*]Expulsion of students found to be cultists.[*]Students sign an undertaking not to join cults at admission.[*]Prosecution of cultists in court.[*]Amnesty for cultists who renounce membership.[/ul][b]Key words:[/b] ban; expulsion; undertaking[br][b]How to score full marks:[/b][ul][*]In (a), name each reason and explain it in one sentence.[/ul][b]Common mistakes to avoid:[/b][ul][*]Listing school rules that are not government policies.[/ul][b]Examiner's tip:[/b] \"Explain\" needs a reason and a sentence on how it works.",
 "ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "58b81062bbeefb8d",
+"field": "explanation",
+"set": true,
+"format_only": true,
+"was": "240c71311177ba81",
+"new": "[b]Key idea:[/b] Carbon forms four bonds because its 2s and 2p valence orbitals mix (hybridize) to give four equivalent orbitals, each holding one electron.[br][b]Why the answer is right:[/b][ul][*]Carbon's ground-state configuration is \\(1s^{2}\\,2s^{2}\\,2p^{2}\\), so it has only two unpaired electrons and would seem to form only two bonds.[*]The 2s and 2p orbitals mix (hybridize) to form four equal hybrid orbitals (sp³ in methane).[*]Each hybrid orbital holds one electron and forms one bond, so carbon has four bonds, which makes it tetravalent.[/ul][b]Why the others are wrong:[/b][ul][*]The electrons in both the 2s and 2p orbitals are equivalent: The 2s and 2p electrons are not equivalent in the ground state; it is the mixing of the orbitals that makes the bonds equal.[*]The electrons in all the orbitals of carbon are equivalent: Not all of carbon's electrons are equivalent (the 1s electrons are inner-shell and do not bond), and equivalence is not the reason for tetravalency.[*]All the atomic orbitals of carbon hybridize: The 1s orbital does not take part in bonding or hybridization; only the valence 2s and 2p orbitals do.[/ul][b]Answer:[/b] The 2s and 2p atomic orbitals hybridize",
+"ofp": "28e64bc3bf1a4943"
+},
+{
+"fp": "908ccdde152771b7",
+"field": "option_a",
+"set": true,
+"format_only": true,
+"was": "f60477995ed712e3",
+"new": "\\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{4}\\)",
+"ofp": "ae513a4748f7b10a"
+},
+{
+"fp": "908ccdde152771b7",
+"field": "option_b",
+"set": true,
+"format_only": true,
+"was": "155448c910fe23d5",
+"new": "\\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{5}\\)",
+"ofp": "ae513a4748f7b10a"
+},
+{
+"fp": "908ccdde152771b7",
+"field": "option_c",
+"set": true,
+"format_only": true,
+"was": "076d05fc5b1903c5",
+"new": "\\(2s^{2}\\,2p^{6}\\)",
+"ofp": "ae513a4748f7b10a"
+},
+{
+"fp": "908ccdde152771b7",
+"field": "option_d",
+"set": true,
+"format_only": true,
+"was": "c04d906eb858afe5",
+"new": "\\(3s^{2}\\,3p^{5}\\)",
+"ofp": "ae513a4748f7b10a"
+},
+{
+"fp": "908ccdde152771b7",
+"field": "explanation",
+"set": true,
+"format_only": true,
+"was": "bd859759cac5edbd",
+"new": "[b]Rule:[/b] Write the electron configuration by filling subshells in order, then take only the outermost shell (the valence shell) as the answer.[br][b]Applying it:[/b][ul][*]Atomic number 17 means a neutral chlorine atom has 17 electrons.[*]Filling in order gives 1s² (2), 2s² (4), 2p⁶ (10), 3s² (12), 3p⁵ (17).[*]The valence shell is the outermost shell, which is shell 3. Its part of the configuration is \\(3s^{2}\\,3p^{5}\\).[/ul][b]Why the others are wrong:[/b][ul][*]\\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{4}\\): This adds up to 16 electrons, which is sulfur, not chlorine.[*]\\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{5}\\): This is the full electron configuration, not just the valence shell.[*]\\(2s^{2}\\,2p^{6}\\): This is an inner shell, not the outermost (valence) shell of chlorine.[/ul][b]Answer:[/b] \\(3s^{2}\\,3p^{5}\\)[br][b]Remember:[/b] The valence shell is the highest-numbered shell. For chlorine that is \\(3s^{2}\\,3p^{5}\\), giving 7 valence electrons.[br][b]Watch out:[/b] Choosing \\(3s^{2}\\,3p^{4}\\) (16 electrons) comes from counting one electron too few, which gives sulfur.",
+"ofp": "ae513a4748f7b10a"
+},
+{
+"fp": "908ccdde152771b7",
+"field": "explanation",
+"set": true,
+"format_only": true,
+"was": "5e27eae2149a728c",
+"new": "[b]Key idea:[/b] The valence shell is the outermost occupied shell of an atom, and its configuration comes from the element's total electron count (equal to the atomic number in a neutral atom).[br][b]Why the answer is right:[/b][ul][*]Element 17 is chlorine, so a neutral atom has 17 electrons.[*]Filling in order gives \\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{5}\\), which uses 2 + 2 + 6 + 2 + 5 = 17 electrons.[*]The outermost shell is the third shell (n = 3), so the valence shell configuration is \\(3s^{2}\\,3p^{5}\\).[/ul][b]Why the others are wrong:[/b][ul][*]\\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{4}\\): This has only 16 electrons, which is the configuration of sulfur (atomic number 16), not chlorine.[*]\\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{5}\\): This is the full electron configuration, not just the valence shell, so it includes inner shells the question does not ask for.[*]\\(2s^{2}\\,2p^{6}\\): This is the second shell of a filled neon-type arrangement and does not belong to chlorine's outermost shell.[/ul][b]Answer:[/b] \\( 3s^{2}\\,3p^{5} \\)[br][b]Watch out:[/b] Choosing the full configuration because it includes the 3p⁵ part, forgetting that the valence shell is only the outermost shell.",
+"ofp": "ae513a4748f7b10a"
+},
+{
+"fp": "6ad88caeafa0f83d",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "6ad88caeafa0f83d",
+"new": "The element with the electron configuration \\(1s^{2}\\,2s^{2}\\,2p^{3}\\) is",
+"ofp": "9afed9220e2824fd"
+},
+{
+"fp": "bdf6fafd74feee9c",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "bdf6fafd74feee9c",
+"new": "If the electron configuration of an element is \\(1s^{2}\\,2s^{2}\\,2p^{5}\\), how many unpaired electron are there?",
+"ofp": "f2bf1b785511ab3e"
+},
+{
+"fp": "4ded04ab74d4d815",
+"field": "explanation",
+"set": true,
+"format_only": true,
+"was": "a7296c7ec991ff74",
+"new": "[b]Rule:[/b] Count the electrons shown in the diagram; the total equals the atomic number, which identifies the element.[br][b]Applying it:[/b][ul][*]The 1s sub-level has 2 arrows, so 2 electrons.[*]The 2s sub-level has 2 arrows, so 2 electrons.[*]The 2p sub-level has 4 arrows (one orbital with a pair, then two single arrows), so 4 electrons.[*]Total = 2 + 2 + 4 = 8 electrons. An neutral atom with 8 electrons has atomic number 8, which is oxygen (\\(1s^{2}\\,2s^{2}\\,2p^{4}\\)).[/ul][b]Why the others are wrong:[/b][ul][*]carbon: Carbon has 6 electrons (\\(1s^{2}\\,2s^{2}\\,2p^{2}\\)), two fewer than the diagram shows.[*]nitrogen: Nitrogen has 7 electrons (\\(1s^{2}\\,2s^{2}\\,2p^{3}\\)), one fewer than the diagram shows.[*]flourine: Fluorine has 9 electrons (\\(1s^{2}\\,2s^{2}\\,2p^{5}\\)), one more than the diagram shows.[/ul][b]Answer:[/b] oxygen[br][b]Watch out:[/b] Miscounting the 2p electrons as 3 instead of 4 gives 7 electrons, which points to nitrogen.",
+"ofp": "f26d897d8153cb37"
+},
+{
+"fp": "75f3171dce05c319",
+"field": "explanation",
+"set": true,
+"format_only": true,
+"was": "a5960c049aeda77d",
+"new": "[b]Rule:[/b] Hund's rule: electrons fill the orbitals of a sub-level singly, with the same spin, before any orbital gets a second electron.[br][b]Applying it:[/b][ul][*]Nitrogen has atomic number 7, so it has 7 electrons: \\(1s^{2}\\,2s^{2}\\,2p^{3}\\).[*]The 1s and 2s sub-levels are full pairs, so they have no unpaired electrons.[*]The 2p sub-level has 3 orbitals and 3 electrons. By Hund's rule, each orbital takes one electron first, so all 3 electrons are unpaired.[*]Therefore there are 3 unpaired electrons in nitrogen's sub-levels.[/ul][b]Why the others are wrong:[/b][ul][*]2: This would need two of the three 2p electrons to pair up, which Hund's rule does not allow while empty orbitals remain.[*]1: This ignores Hund's rule; the three 2p electrons go into three separate orbitals, not one.[*]none: Only completely filled sub-levels have no unpaired electrons, and the 2p sub-level of nitrogen is only half full.[/ul][b]Answer:[/b] 3[br][b]Remember:[/b] Half-filled p sub-level (p\\(^3\\)) = 3 unpaired electrons, one in each p orbital.[br][b]Watch out:[/b] Answering 2 usually comes from pairing two of the three 2p electrons, which Hund's rule forbids.",
+"ofp": "344eca6305d4edd1"
+},
+{
+"fp": "6d1d7b0b1015a0a5",
+"field": "explanation",
+"set": true,
+"format_only": true,
+"was": "55950b8362f339a5",
+"new": "[b]Rule:[/b] A metal combined with a non-metal forms an electrovalent (ionic) bond, in which electrons are transferred from the metal atom to the non-metal atom.[br][b]Applying it:[/b][ul][*]Element X has atomic number 12, so it is magnesium (electron arrangement 2, 8, 2). It is a metal and loses 2 electrons to form Mg²⁺.[*]Element Y has atomic number 17, so it is chlorine (electron arrangement 2, 8, 7). It is a non-metal and gains 1 electron per atom to form Cl⁻.[*]A metal and a non-metal transfer electrons, so the ions are held together by strong electrostatic attraction. This is an electrovalent bond, giving MgCl₂.[/ul][b]Why the others are wrong:[/b][ul][*]Metallic: Metallic bonding occurs only between metal atoms in a sea of electrons, but Y is a non-metal.[*]Covalent: Covalent bonds form by sharing electrons between two non-metal atoms, but X is a metal that gives up electrons rather than sharing them.[*]Dative: A dative (coordinate) bond needs one atom to supply both electrons of a shared pair, which is not what happens between Mg and Cl.[/ul][b]Answer:[/b] Electrovalent[br][b]Remember:[/b] Metal + non-metal = electrovalent (ionic); non-metal + non-metal = covalent; metal + metal = metallic.[br][b]Watch out:[/b] Choosing covalent because both elements are in the same period is a mistake; bond type depends on whether the elements are metals or non-metals, not their period.",
+"ofp": "9627526a2f87e06f"
+},
+{
+"fp": "3600a6bfc78f38ed",
+"field": "explanation",
+"set": true,
+"format_only": true,
+"was": "2c9077217d97e4f3",
+"new": "[b]Rule:[/b] A metal that has few outer electrons gives them to a non-metal that needs electrons, forming an ionic bond.[br][b]Applying it:[/b][ul][*]Atomic number 11 is sodium (Na). Its electron arrangement is 2, 8, 1, so it has one outer electron and is a metal.[*]Atomic number 17 is chlorine (Cl). Its electron arrangement is 2, 8, 7, so it has seven outer electrons and is a non-metal.[*]Sodium gives its one outer electron to chlorine. Na becomes Na⁺ and Cl becomes Cl⁻.[*]The oppositely charged ions attract each other strongly, and this attraction is an ionic bond.[/ul][b]Why the others are wrong:[/b][ul][*]Dative: A dative bond needs both shared electrons to come from one atom, which is not how sodium and chlorine bond.[*]Covalent: A covalent bond forms by sharing electrons between non-metals, but sodium is a metal and transfers its electron instead of sharing it.[*]Metallic: Metallic bonding holds metal atoms together in a metal, and chlorine is a non-metal.[/ul][b]Answer:[/b] Ionic[br][b]Remember:[/b] Metal + non-metal = ionic (transfer of electrons). Non-metal + non-metal = covalent (sharing).[br][b]Watch out:[/b] Choosing covalent because chlorine is a non-metal that forms Cl₂ by sharing, and forgetting that sodium, a metal, transfers its electron.",
+"ofp": "696aaeffaed12168"
+},
+{
+"fp": "629fba275dbdacda",
+"field": "option_a",
+"set": true,
+"format_only": true,
+"was": "d264a629a87060e0",
+"new": "\\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{2}\\)",
+"ofp": "f2e3e9221d09273f"
+},
+{
+"fp": "1c4980cca3532966",
+"field": "option_a",
+"set": true,
+"format_only": true,
+"was": "d264a629a87060e0",
+"new": "\\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{2}\\)",
+"ofp": "a2a385031d76aec2"
+},
+{
+"fp": "629fba275dbdacda",
+"field": "option_b",
+"set": true,
+"format_only": true,
+"was": "535940c44592010a",
+"new": "\\(1s^{2}\\,2s^{2}\\,2p^{6}\\)",
+"ofp": "f2e3e9221d09273f"
+},
+{
+"fp": "1c4980cca3532966",
+"field": "option_b",
+"set": true,
+"format_only": true,
+"was": "535940c44592010a",
+"new": "\\(1s^{2}\\,2s^{2}\\,2p^{6}\\)",
+"ofp": "a2a385031d76aec2"
+},
+{
+"fp": "629fba275dbdacda",
+"field": "option_c",
+"set": true,
+"format_only": true,
+"was": "f427eb5446518540",
+"new": "\\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\)",
+"ofp": "f2e3e9221d09273f"
+},
+{
+"fp": "1c4980cca3532966",
+"field": "option_c",
+"set": true,
+"format_only": true,
+"was": "f427eb5446518540",
+"new": "\\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\)",
+"ofp": "a2a385031d76aec2"
+},
+{
+"fp": "629fba275dbdacda",
+"field": "option_d",
+"set": true,
+"format_only": true,
+"was": "4cb2373fe7022cc2",
+"new": "\\(1s^{2}\\,2s^{2}\\,2p^{4}\\)",
+"ofp": "f2e3e9221d09273f"
+},
+{
+"fp": "1c4980cca3532966",
+"field": "option_d",
+"set": true,
+"format_only": true,
+"was": "09534f8208dbbd5d",
+"new": "\\(1s^{2}\\,2s^{2}\\,2p^{4}\\)",
+"ofp": "a2a385031d76aec2"
+},
+{
+"fp": "629fba275dbdacda",
+"field": "explanation",
+"set": true,
+"format_only": true,
+"was": "c2970974af1ad57e",
+"new": "[b]Rule:[/b] A positive ion forms when an atom loses electrons, and the electrons lost come from the outermost shell first.[br][b]Applying it:[/b][ul][*]Magnesium has atomic number 12, so a neutral Mg atom has 12 electrons: \\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\).[*]Mg\\(^{2+}\\) has lost 2 electrons, and these come from the outer 3s shell.[*]So the \\(3s^{2}\\) electrons are removed, leaving \\(1s^{2}\\,2s^{2}\\,2p^{6}\\), which is 10 electrons and the same as neon.[/ul][b]Why the others are wrong:[/b][ul][*]\\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{2}\\): This has 3p electrons, which magnesium does not have, and it still contains the 3s electrons that the ion has lost.[*]\\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\): This is the configuration of a neutral Mg atom with 12 electrons, not the Mg\\(^{2+}\\) ion.[*]\\(1s^{2}\\,2s^{2}\\,2p^{4}\\): This has only \\(2p^{4}\\) and no full \\(2p^{6}\\) shell, so it does not match the magnesium ion.[/ul][b]Answer:[/b] \\(1s^{2}\\ 2s^{2}\\ 2p^{6}\\)[br][b]Remember:[/b] Positive ions lose electrons from the outermost shell first: Mg loses its two 3s electrons to become Mg\\(^{2+}\\).[br][b]Watch out:[/b] Choosing the configuration ending in \\(3s^{2}\\) (10 + 2 = 12 electrons) forgets that the ion has lost its two outer electrons.",
+"ofp": "f2e3e9221d09273f"
+},
+{
+"fp": "1c4980cca3532966",
+"field": "explanation",
+"set": true,
+"format_only": true,
+"was": "9e856c7fcd3fd8eb",
+"new": "[b]Rule:[/b] A positive ion forms when an atom loses electrons, and the electrons lost come from the outermost shell first.[br][b]Applying it:[/b][ul][*]Magnesium has atomic number 12, so a neutral Mg atom has 12 electrons: \\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\).[*]Mg\\(^{2+}\\) has lost 2 electrons, and these come from the outer 3s shell.[*]So the \\(3s^{2}\\) electrons are removed, leaving \\(1s^{2}\\,2s^{2}\\,2p^{6}\\), which is 10 electrons and the same as neon.[/ul][b]Why the others are wrong:[/b][ul][*]\\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{2}\\): This has 3p electrons, which magnesium does not have, and it still contains the 3s electrons that the ion has lost.[*]\\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\): This is the configuration of a neutral Mg atom with 12 electrons, not the Mg\\(^{2+}\\) ion.[*]\\(1s^{2}\\,2s^{2}\\,2p^{4}\\): This has only \\(2p^{4}\\) and no full \\(2p^{6}\\) shell, so it does not match the magnesium ion.[/ul][b]Answer:[/b] \\(1s^{2}\\ 2s^{2}\\ 2p^{6}\\)[br][b]Remember:[/b] Positive ions lose electrons from the outermost shell first: Mg loses its two 3s electrons to become Mg\\(^{2+}\\).[br][b]Watch out:[/b] Choosing the configuration ending in \\(3s^{2}\\) (10 + 2 = 12 electrons) forgets that the ion has lost its two outer electrons.",
+"ofp": "a2a385031d76aec2"
+},
+{
+"fp": "d1cedede5bd8c0e9",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "d1cedede5bd8c0e9",
+"new": "The bond formed between two elements with electron configurations \\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\) and \\(1s^{2}\\,2s^{2}\\,2p^{4}\\) is",
+"ofp": "145a9f7350cff293"
+},
+{
+"fp": "d1cedede5bd8c0e9",
+"field": "explanation",
+"set": true,
+"format_only": true,
+"was": "807621c1638340ad",
+"new": "[b]Key idea:[/b] A metal combined with a non-metal forms an ionic bond, in which electrons are transferred from the metal atoms to the non-metal atoms.[br][b]Why the answer is right:[/b][ul][*]The first element has configuration \\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\), so its outer shell holds 2 electrons (it is magnesium, Mg). Losing these 2 electrons makes it a metal.[*]The second element has configuration \\(1s^{2}\\,2s^{2}\\,2p^{4}\\), so it has 6 outer electrons and needs 2 more to be full. It is oxygen (O), a non-metal.[*]Mg gives its 2 outer electrons to O, forming Mg²⁺ and O²⁻ ions. These opposite charges attract each other strongly, which is an ionic bond.[/ul][b]Why the others are wrong:[/b][ul][*]metallic: Metallic bonding happens between metal atoms only, where electrons are shared as a sea. Here one element is a non-metal.[*]covalent: Covalent bonds form by sharing electrons, usually between two non-metals. Here electrons are transferred from a metal to a non-metal.[*]dative: A dative (coordinate) bond is a special covalent bond in which one atom supplies both electrons of the shared pair. This does not involve electron transfer between a metal and a non-metal.[/ul][b]Answer:[/b] ionic[br][b]Remember:[/b] Metal + non-metal = ionic (electrons transferred). Non-metal + non-metal = covalent (electrons shared).[br][b]Watch out:[/b] Reading both configurations as non-metals (the 3s² shell is easy to miss) and choosing covalent.",
+"ofp": "145a9f7350cff293"
+},
+{
+"fp": "2c0dc21768a9d1cd",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "2c0dc21768a9d1cd",
+"new": "An element X has electron configuration \\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{5}\\). Which of the following statements is correct about the element?",
+"ofp": "35247351bf6977a6"
+},
+{
+"fp": "1f6394242e6c0bcc",
+"field": "explanation",
+"set": true,
+"format_only": true,
+"was": "3209417f858910e8",
+"new": "[b]Rule:[/b] Count the electrons shown in the orbital diagram and match the total to the atomic number of the element.[br][b]Applying it:[/b][ul][*]The 1s orbital holds 2 electrons (one pair) and the 2s orbital holds 2 electrons (one pair).[*]The 2p sub-level has three orbitals, each holding one electron (unpaired), so it contains 3 electrons.[*]Total electrons = 2 + 2 + 3 = 7, so the configuration is \\(1s^{2}\\,2s^{2}\\,2p^{3}\\).[*]An atom with 7 electrons has atomic number 7, which is nitrogen.[/ul][b]Why the others are wrong:[/b][ul][*]chlorine: Chlorine has 17 electrons, far more than the 7 shown in the diagram.[*]calcium: Calcium has 20 electrons, so its diagram would need many more filled orbitals.[*]neon: Neon has 10 electrons, and its 2p orbitals would each be full (paired), not half-filled as shown.[/ul][b]Answer:[/b] nitrogen[br][b]Remember:[/b] Electrons fill each orbital singly first (Hund's rule), so three electrons in three p-orbitals means each has one arrow.[br][b]Watch out:[/b] Choosing neon by mistake: neon has 10 electrons, and its 2p orbitals would all be paired, but the diagram shows only 3 electrons in 2p.",
+"ofp": "9931d25cb147f7f8"
+},
+{
+"fp": "68240969f4d41e71",
+"field": "option_a",
+"set": true,
+"format_only": true,
+"was": "95c77e94eceb6687",
+"new": "\\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{1}\\)",
+"ofp": "cce799f8c920c649"
+},
+{
+"fp": "68240969f4d41e71",
+"field": "option_b",
+"set": true,
+"format_only": true,
+"was": "2ec369ac49d244ab",
+"new": "\\(1s^{2}\\,2s^{2}\\,2p^{4}\\,3p^{1}\\,3s^{1}\\)",
+"ofp": "cce799f8c920c649"
+},
+{
+"fp": "68240969f4d41e71",
+"field": "option_c",
+"set": true,
+"format_only": true,
+"was": "94c5563573a9dbdf",
+"new": "\\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{3}\\)",
+"ofp": "cce799f8c920c649"
+},
+{
+"fp": "68240969f4d41e71",
+"field": "option_d",
+"set": true,
+"format_only": true,
+"was": "80d0882202376cd2",
+"new": "\\(1s^{1}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{4}\\)",
+"ofp": "cce799f8c920c649"
+},
+{
+"fp": "68240969f4d41e71",
+"field": "explanation",
+"set": true,
+"format_only": true,
+"was": "e43881f01271caf2",
+"new": "[b]Rule:[/b] The electrons of an atom fill the sub-levels in order of increasing energy (1s, 2s, 2p, 3s, 3p, ...), and the total number of electrons equals the atomic number.[br][b]Applying it:[/b][ul][*]Element 13 has atomic number 13, so a neutral atom has 13 electrons.[*]Fill the sub-levels in order: 1s² (2), 2s² (4), 2p⁶ (10), 3s² (12), 3p¹ (13).[*]The electrons add up to 13 and the order is correct, so the configuration is \\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{1}\\).[/ul][b]Why the others are wrong:[/b][ul][*]\\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{3}\\): This has 15 electrons, not 13, because the 3p sub-level holds only 1 electron here.[*]\\(1s^{1}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{4}\\): This has 15 electrons and starts 1s with only one electron, which breaks the rule that 1s holds two electrons first.[*]\\(1s^{2}\\,2s^{2}\\,2p^{4}\\,3p^{1}\\,3s^{1}\\): This has only 10 electrons, and 3p is written before 3s, which breaks the filling order.[/ul][b]Answer:[/b] \\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{1}\\)[br][b]Watch out:[/b] Choosing 3p³ or 3p⁴ means the electron count was not checked against the atomic number 13.",
+"ofp": "cce799f8c920c649"
+},
+{
+"fp": "e778da5381c11849",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "e778da5381c11849",
+"new": "The number of electronic shells contained in an atom with electron configuration \\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{6}\\,4s^{2}\\) is",
+"ofp": "a61e7fd9b4babd49"
+},
+{
+"fp": "618cfa74a0618938",
+"field": "explanation",
+"set": true,
+"format_only": true,
+"was": "68aaf0c725676045",
+"new": "[b]Rule:[/b] A metal that has 1 to 3 outer electrons loses them to a non-metal that needs electrons, forming an electrovalent (ionic) bond, while two non-metals share electrons in a covalent bond.[br][b]Applying it:[/b][ul][*]Q has 11 electrons, so its arrangement is 2,8,1. It has one outer electron, which it loses easily, so Q is a metal.[*]S has 17 electrons, so its arrangement is 2,8,7. It needs one more electron to fill its outer shell, so S is a non-metal that gains electrons.[*]Q gives its one outer electron to S. This transfer forms ions (Q⁺ and S⁻), which is an electrovalent bond, as in sodium chloride.[/ul][b]Why the others are wrong:[/b][ul][*]P will form an electrovalent bond with R: P (2,4) and R (2, 8, 5) are both non-metals, so they share electrons in a covalent bond, not an electrovalent one.[*]Q will form a covalent bond with S: Q is a metal and S is a non-metal, so Q transfers its electron to S. That makes the bond electrovalent, not covalent.[*]R will form an electrovalent bond with S: R (2, 8, 5) and S (2, 8, 7) are both non-metals, so they share electrons in a covalent bond.[/ul][b]Answer:[/b] Q will form an electrovalent bond with S[br][b]Remember:[/b] Metal + non-metal = electrovalent (ionic); non-metal + non-metal = covalent.[br][b]Watch out:[/b] Treating S as a metal, or thinking any bond involving a non-metal must be covalent, leads to choosing the covalent option for Q and S.",
+"ofp": "a4f5aa9a62fe60df"
+},
+{
+"fp": "58f31411f41edc9f",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "58f31411f41edc9f",
+"new": "Elements X and Y have electronic configurations \\(1s^{2}\\,2s^{2}\\,2p^{4}\\) and \\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{1}\\) respectively. When they combine, the formula of the compound formed is",
+"ofp": "ab4b1d20503ddf44"
+},
+{
+"fp": "58f31411f41edc9f",
+"field": "explanation",
+"set": true,
+"format_only": true,
+"was": "f75d87b803e207bb",
+"new": "[b]Rule:[/b] Atoms combine so that the positive and negative charges balance, and the subscripts come from the ion charges (the criss-cross rule).[br][b]Applying it:[/b][ul][*]Element X has 6 outer electrons (\\(2s^{2}\\,2p^{4}\\)), so it gains 2 electrons to form X²⁻.[*]Element Y has 3 outer electrons (\\(3s^{2}\\,3p^{1}\\)), so it loses 3 electrons to form Y³⁺.[*]To balance the charges, 2 Y³⁺ ions (+6) combine with 3 X²⁻ ions (−6).[*]So the formula is Y₂X₃.[/ul][b]Why the others are wrong:[/b][ul][*]\\(XY\\): The charges would be 2+ and 2− if combined 1:1 only if X and Y had equal charges, but X²⁻ and Y³⁺ do not balance in a 1:1 ratio.[*]\\(X_2Y\\): This ratio would need Y to carry a charge of 4+ to balance X²⁻ ions, which does not match Y's charge of 3+.[*]\\(X_2Y_3\\): This is the criss-cross result with the subscripts swapped; the correct subscripts go with the opposite ions, giving Y₂X₃.[/ul][b]Answer:[/b] \\(Y_2X_3\\)[br][b]Remember:[/b] Criss-cross the charges: the charge of X becomes the subscript of Y, and the charge of Y becomes the subscript of X.[br][b]Watch out:[/b] Swapping the subscripts when criss-crossing the charges gives X₂Y₃ instead of Y₂X₃.",
+"ofp": "ab4b1d20503ddf44"
+},
+{
+"fp": "3dfcaecf34267a6d",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "3dfcaecf34267a6d",
+"new": "The electronic configuration of an element is \\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{3}\\). How many unpaired electrons are there in the element?",
+"ofp": "983f18c80ca93fdd"
+},
+{
+"fp": "8b0f77478e1ade45",
+"field": "option_a",
+"set": true,
+"format_only": true,
+"was": "9d49f15df37433b5",
+"new": "\\(1s^{2}\\,2s^{2}\\,2p_{x}^{2}\\,2p_{y}^{2}\\,2p_{z}^{0}\\,3s^{0}\\)",
+"ofp": "9cb934dea3212a95"
+},
+{
+"fp": "8b0f77478e1ade45",
+"field": "option_b",
+"set": true,
+"format_only": true,
+"was": "0be45dd7b6f0f824",
+"new": "\\(1s^{2}\\,2s^{2}\\,2p_{x}^{2}\\,2p_{y}^{1}\\,2p_{z}^{1}\\,3s^{0}\\)",
+"ofp": "9cb934dea3212a95"
+},
+{
+"fp": "8b0f77478e1ade45",
+"field": "option_c",
+"set": true,
+"format_only": true,
+"was": "19b9a8f8007bb526",
+"new": "\\(1s^{2}\\,2s^{2}\\,2p_{x}^{1}\\,2p_{y}^{1}\\,2p_{z}^{1}\\,3s^{1}\\)",
+"ofp": "9cb934dea3212a95"
+},
+{
+"fp": "8b0f77478e1ade45",
+"field": "option_d",
+"set": true,
+"format_only": true,
+"was": "b939b0dd46ae0647",
+"new": "\\(1s^{2}\\,2s^{2}\\,2p_{x}^{2}\\,2p_{y}^{2}\\,2p_{z}^{0}\\,3s^{1}\\)",
+"ofp": "9cb934dea3212a95"
+},
+{
+"fp": "8b0f77478e1ade45",
+"field": "explanation",
+"set": true,
+"format_only": true,
+"was": "a34bcfc1aa1aa6d1",
+"new": "[b]Rule:[/b] Electrons fill orbitals in order of increasing energy (the Aufbau principle), so the 2p sub-level must be filled before the 3s electron is placed.[br][b]Applying it:[/b][ul][*]The 2p orbitals have lower energy than 3s, so they must receive electrons before 3s does.[*]In the correct option, 2p holds electrons (2 + 1 + 1 = 4 electrons) while 3s is empty (\\(3s^{0}\\)).[*]This matches the order of increasing energy, so this is the option that shows it.[/ul][b]Why the others are wrong:[/b][ul][*]\\(1s^{2}\\,2s^{2}\\,2p_{x}^{2}\\,2p_{y}^{2}\\,2p_{z}^{0}\\,3s^{0}\\): The 2py orbital is filled while 2pz is empty, which breaks Hund's rule: orbitals of equal energy are each singly filled before any is paired.[*]\\(1s^{2}\\,2s^{2}\\,2p_{x}^{1}\\,2p_{y}^{1}\\,2p_{z}^{1}\\,3s^{1}\\): An electron is in 3s while the 2p orbitals are only half-filled, so 3s is filled before 2p, which goes against increasing energy order.[*]\\(1s^{2}\\,2s^{2}\\,2p_{x}^{2}\\,2p_{y}^{2}\\,2p_{z}^{0}\\,3s^{1}\\): An electron is in 3s while 2pz is still empty, so 3s is filled before the 2p orbitals are complete.[/ul][b]Answer:[/b] \\(1S^2\\ 2S^2\\ 2PX^2\\ 2py^1\\ 2pz^1\\ 3s^0\\)[br][b]Remember:[/b] Fill in the order 1s, 2s, 2p, 3s, 3p, and so on, and fill orbitals of equal energy singly before pairing.[br][b]Watch out:[/b] Choosing the option that fills 2py completely, which ignores Hund's rule for equal-energy 2p orbitals.",
+"ofp": "9cb934dea3212a95"
+},
+{
+"fp": "df985fd9649f13e4",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "df985fd9649f13e4",
+"new": "The electronic configuration of an atom of Nitrogen is \\(1s^{2}\\,2s^{2}\\,2p_{x}^{1}\\,2p_{y}^{1}\\,2p_{z}^{1}\\) because the atom is",
+"ofp": "b6b52bb34f8371df"
+},
+{
+"fp": "77c8595bb3ef5328",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "77c8595bb3ef5328",
+"new": "An atom of element with the configuration \\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{5}\\) is likely to belong to",
+"ofp": "27ca1b4b1f37428f"
+},
+{
+"fp": "77c8595bb3ef5328",
+"field": "explanation",
+"set": true,
+"format_only": true,
+"was": "9279b69cbed1e89c",
+"new": "[b]Rule:[/b] For main-group elements, the group number equals the number of electrons in the outermost shell (the valence electrons).[br][b]Applying it:[/b][ul][*]Write the configuration in full: \\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{5}\\), which has 17 electrons in total.[*]The highest energy level is the third shell (n = 3), which holds 3s² and 3p⁵.[*]The outer shell therefore has 2 + 5 = 7 electrons.[*]7 valence electrons means the element is in Group 7.[/ul][b]Why the others are wrong:[/b][ul][*]group 5: This would need 5 outer-shell electrons; the 3p sub-shell has 5 electrons, but the 3s electrons must be added too.[*]group 2: This counts only the 3s² electrons and ignores the 3p⁵ electrons.[*]group 3: This matches no outer-shell count in the configuration, so it is not the group of this element.[/ul][b]Answer:[/b] group 7[br][b]Remember:[/b] Add the outermost s and p electrons together: that total is the group number (for Groups 1 to 7).[br][b]Watch out:[/b] Counting only the 3p electrons (5) and picking group 5 leaves out the two 3s electrons.",
+"ofp": "27ca1b4b1f37428f"
+},
+{
+"fp": "24e76814f3ad30e3",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "24e76814f3ad30e3",
+"new": "Atom with the electron configuration of \\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\) belongs to",
+"ofp": "36e8a1ae1da09390"
+},
+{
+"fp": "24e76814f3ad30e3",
+"field": "explanation",
+"set": true,
+"format_only": true,
+"was": "faff86edf0209dfb",
+"new": "[b]Rule:[/b] An element's period is the number of its highest occupied energy shell, and its group is found from the number of electrons in its outer s and p subshells.[br][b]Applying it:[/b][ul][*]The configuration is \\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\). It has 2 + 2 + 6 + 2 = 12 electrons, so the atom is magnesium.[*]The highest shell in use is n = 3, so the element is in Period 3.[*]The outer subshell is 3s², which holds 2 electrons, so the element is in Group 2.[/ul][b]Why the others are wrong:[/b][ul][*]Group 3 and Period 2: Period 2 would need the highest shell to be n = 2, but the 3s electrons are in shell 3, and Group 3 does not match 2 outer electrons.[*]Group 8 and Period 3: The period is right, but 8 outer electrons would need a filled p subshell, and this atom has only 3s² in its outer shell.[*]Group 2 and Period 6: The 6 in 2p⁶ is the number of electrons in that subshell, not the period; the highest shell is 3, so the period is 3.[/ul][b]Answer:[/b] Group 2 and Period 3[br][b]Remember:[/b] Period = highest shell number; for s-block elements, Group = number of outer s electrons.[br][b]Watch out:[/b] Taking the 6 in 2p⁶ as the period, which gives Group 2 and Period 6.",
+"ofp": "36e8a1ae1da09390"
+},
+{
+"fp": "e8dff8dfbfc64309",
+"field": "option_a",
+"set": true,
+"format_only": true,
+"was": "20ea65e626a9d8f3",
+"new": "\\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{5}\\)",
+"ofp": "dddce46c20369a0a"
+},
+{
+"fp": "e8dff8dfbfc64309",
+"field": "option_b",
+"set": true,
+"format_only": true,
+"was": "27b6f694595825a4",
+"new": "\\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{4}\\)",
+"ofp": "dddce46c20369a0a"
+},
+{
+"fp": "e8dff8dfbfc64309",
+"field": "option_c",
+"set": true,
+"format_only": true,
+"was": "d56dd4f76641d350",
+"new": "\\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{6}\\)",
+"ofp": "dddce46c20369a0a"
+},
+{
+"fp": "e8dff8dfbfc64309",
+"field": "option_d",
+"set": true,
+"format_only": true,
+"was": "0d5a8376d05f4285",
+"new": "\\(1s^{2}\\,2s^{2}\\,2p^{5}\\,3s^{2}\\,3p^{6}\\)",
+"ofp": "dddce46c20369a0a"
+},
+{
+"fp": "e8dff8dfbfc64309",
+"field": "explanation",
+"set": true,
+"format_only": true,
+"was": "0a5db00a9741ebc3",
+"new": "[b]Rule:[/b] Fill the sub-shells in order of increasing energy (Aufbau principle), with each sub-shell holding its maximum number of electrons, until the total equals the atom's number of electrons.[br][b]Applying it:[/b][ul][*]Chlorine has atomic number 17, so a neutral atom has 17 electrons.[*]Filling in order: 1s² (2), 2s² (4), 2p⁶ (10), 3s² (12), 3p⁵ (17).[*]The total is 17 and every sub-shell is within its maximum capacity, so the configuration is \\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{5}\\).[/ul][b]Why the others are wrong:[/b][ul][*]\\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{4}\\): This has only 16 electrons, which is the configuration of sulphur, not chlorine.[*]\\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{6}\\): This has 18 electrons, which is the configuration of argon, not chlorine.[*]\\(1s^{2}\\,2s^{2}\\,2p^{5}\\,3s^{2}\\,3p^{6}\\): It puts 5 electrons in 2p before the 2p sub-shell is full and places 6 electrons in 3p, which breaks the filling order.[/ul][b]Answer:[/b] \\(1s^2\\,2s^2\\,2p^6\\,3s^2\\,3p^5\\)[br][b]Watch out:[/b] Writing 3p⁴ (16 electrons, sulphur) by miscounting the electrons in the outer shell.",
+"ofp": "dddce46c20369a0a"
+},
+{
+"fp": "364daac6f121388e",
+"field": "option_a",
+"set": true,
+"format_only": true,
+"was": "61f3c37434022600",
+"new": "\\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{6}\\,4s^{2}\\,3d^{6}\\)",
+"ofp": "d6a11f12b5f5f161"
+},
+{
+"fp": "364daac6f121388e",
+"field": "option_b",
+"set": true,
+"format_only": true,
+"was": "b073a49e9d6f2b8f",
+"new": "\\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{6}\\,3d^{6}\\)",
+"ofp": "d6a11f12b5f5f161"
+},
+{
+"fp": "364daac6f121388e",
+"field": "option_c",
+"set": true,
+"format_only": true,
+"was": "6dc8ad29b0d9045c",
+"new": "\\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{6}\\,3d^{5}\\)",
+"ofp": "d6a11f12b5f5f161"
+},
+{
+"fp": "364daac6f121388e",
+"field": "option_d",
+"set": true,
+"format_only": true,
+"was": "d6014f4cffcb3eb2",
+"new": "\\(1s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{6}\\,3d^{6}\\)",
+"ofp": "d6a11f12b5f5f161"
+},
+{
+"fp": "364daac6f121388e",
+"field": "explanation",
+"set": true,
+"format_only": true,
+"was": "641e4fb49211beff",
+"new": "[b]Rule:[/b] A transition metal ion loses its outermost electrons first: the 4s electrons go before the 3d electrons, and the number of electrons removed equals the ion's positive charge.[br][b]Applying it:[/b][ul][*]Iron has atomic number 26, so a neutral Fe atom has 26 electrons: \\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{6}\\,3d^{6}\\,4s^{2}\\).[*]Fe³⁺ has lost 3 electrons, so it has 23 electrons left.[*]The 4s² electrons are removed first (2 electrons), leaving 3d⁶.[*]One more electron is removed from 3d, leaving 3d⁵. The result is \\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{6}\\,3d^{5}\\), which has 23 electrons.[/ul][b]Why the others are wrong:[/b][ul][*]\\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{6}\\,4s^{2}\\,3d^{6}\\): This is the configuration of a neutral iron atom with 26 electrons; the 3 electrons lost to form Fe³⁺ were not removed.[*]\\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{6}\\,3d^{6}\\): This has 24 electrons, which is the Fe²⁺ ion; only the 4s electrons were removed, so one electron is missing from the 3d subshell.[*]\\(1s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{6}\\,3d^{6}\\): The 2s² subshell is missing, so the total number of electrons is wrong and the configuration does not match the iron ion.[/ul][b]Answer:[/b] \\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{6}\\,3d^{5}\\)[br][b]Remember:[/b] For transition metals, electrons leave from 4s before 3d when forming positive ions.[br][b]Watch out:[/b] Removing the 3 electrons from the 3d subshell instead of the 4s subshell first, or forgetting to remove electrons at all, gives a wrong configuration.",
+"ofp": "d6a11f12b5f5f161"
+},
+{
+"fp": "278c07e8fca3765e",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "278c07e8fca3765e",
+"new": "Which of the following elements has the electronic configuration \\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{5}\\)?",
+"ofp": "77cf240ab74fa10a"
+},
+{
+"fp": "c83616d66dbff2f9",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "71fbc9ab4e0d2cd2",
+"new": "(a)(i) 20 electrons and 20 neutrons\n\n(ii) \\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{6}\\,4s^{2}\\)\n\n(b)(i) Ionic bond\n\n(ii) Element X has valency electrons of 2 which it completely lost to two chlorine atoms which has valency electrons of 7 respectively. By the above event, each of the atoms involved in the bond completes its outermost octet electronic structure of stability as the noble elements. They then come together as aggregates of ions of opposite charges.\n\n(iii) XCl\\(_2\\) : It dissolves in water. It can conduct electricity. It has high boiling point\n\n(c) The relative molar mass of chlorine is 35.5\n\n(d) \\(6.02 \\times 10^{23}\\) atoms\n\nC = 12.0g\n\n1 atom C = \\(\\frac{12.}{6.02}\\) x 10\\(^{-23}\\)\n\n= \\(2.0 \\times 10^{-23}\\)g",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "05a482c3c8c9cfae",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "73ff4b731a555adf",
+"new": "(a)(i) 20 electrons and 20 neutrons\n\n(ii) \\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{6}\\,4s^{2}\\)\n\n(b)(i) Ionic bond\n\n(ii) Element X has valency electrons of 2 which it completely lost to two chlorine atoms which has valency electrons of 7 respectively. By the above event, each of the atoms involved in the bond completes its outermost octet electronic structure of stability as the noble elements. They then come together as aggregates of ions of opposite charges.\n\n(iii) XCl\\(_2\\) : It dissolves in water. It can conduct electricity. It has high boiling point\n\n(c) The relative molar mass of chlorine is 35.5\n\n(d) \\(6.02 \\times 10^{23}\\) atoms\n\nC = 12.0g\n\n1 atom C = \\(\\frac{12.}{6.02}\\) x 10\\(^{-23}\\)\n\n= \\(2.0 \\times 10^{-23}\\)g",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "3b3d8e39a024f1e8",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "3b3d8e39a024f1e8",
+"new": "The electronic configuration of two atoms X and Y are as follows: X - \\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{1}\\), Y -\\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{6}\\,4s^{2}\\) which of the statements below is true of the position of X and Y in the Periodic Table?",
+"ofp": "148798a3ac236034"
+},
+{
+"fp": "3b3d8e39a024f1e8",
+"field": "explanation",
+"set": true,
+"format_only": true,
+"was": "d2fcd097c23d91dc",
+"new": "[b]Rule:[/b] The period of an element is the highest principal shell (n) its electrons occupy, and the group for s-block elements is the number of electrons in that outer s-subshell.[br][b]Applying it:[/b][ul][*]X has \\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{1}\\). Its outer electron is in the 3s subshell, with 1 electron there, so X is in group 1.[*]Y has \\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{6}\\,4s^{2}\\). Its highest shell is n = 4, so Y is in period 4.[*]So X is in group 1 and Y is in period 4, which matches this option.[/ul][b]Why the others are wrong:[/b][ul][*]x belongs to group 1, Y belongs to period 2,: Y's highest shell is 4 (4s²), so it is in period 4, not period 2.[*]x belongs to group 2, Y belongs to period 1: X has only one outer electron (3s¹), so it is group 1, and Y's highest shell is 4, not 1.[*]x belongs to group 3, Y belongs to period 2: X has one outer electron, so it is group 1, not group 3; Y is in period 4, not period 2.[*]x belongs to group 3, Y belongs to period 4: The period for Y is correct, but X has one outer electron (3s¹), so it is group 1, not group 3.[/ul][b]Answer:[/b] X belongs to group 1, Y belongs to period 4[br][b]Remember:[/b] Period = highest shell number; group = outer electrons for s-block elements.[br][b]Watch out:[/b] Mixing up group and period, for example reading the outer shell number (4) of Y as its group instead of its period.",
+"ofp": "148798a3ac236034"
+},
+{
+"fp": "f0e98e5139276feb",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "f0e98e5139276feb",
+"new": "The electronic configuration \\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{6}\\) is that of a",
+"ofp": "42efd5175bb2b4dc"
+},
+{
+"fp": "f0e98e5139276feb",
+"field": "explanation",
+"set": true,
+"format_only": true,
+"was": "56145a19a9cade89",
+"new": "[b]Key idea:[/b] A configuration that ends with a full outer shell of 8 electrons (s²p⁶) belongs to a noble gas.[br][b]Why the answer is right:[/b][ul][*]Add the electrons: 2 + 2 + 6 + 2 + 6 = 18 electrons in total.[*]An element with 18 electrons is argon, which is in Group 0 (Group VIII).[*]Its outer shell, \\(3s^{2}\\,3p^{6}\\), is full with 8 electrons, which is the stable arrangement of a noble gas.[/ul][b]Why the others are wrong:[/b][ul][*]Group II element: Group II elements end with only two outer electrons (ns²), not a full 3p⁶ shell.[*]Group III element: Group III elements have three outer electrons, so their configuration does not end in a full p⁶ shell.[*]Group V element: Group V elements have five outer electrons and are not left with a full outer shell.[*]Group VI element: Group VI elements have six outer electrons, so they are short of a full outer shell.[/ul][b]Answer:[/b] noble gas[br][b]Remember:[/b] A full outer shell of 8 electrons (s²p⁶) means a noble gas.[br][b]Watch out:[/b] Seeing the 3s² at the end and picking Group II, when the full 3p⁶ shell shows the element is a noble gas.",
+"ofp": "42efd5175bb2b4dc"
+},
+{
+"fp": "5a1a6bfbf744cfcb",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "cd600864fd5a24a7",
+"new": "(a) \\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{3}\\)\n\n(b) Cu\\(^2\\) + 4NH\\(_3\\) —> Cu(NH\\(_3)^{2+}_4\\)\n\n(Deep blue in colour)",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "e22e2cffe6fc4b75",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "e22e2cffe6fc4b75",
+"new": "How many principal electronic shells has an atom whose electronic configuration is shown below? \\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{1}\\)",
+"ofp": "46d3b0f812cbbd20"
+},
+{
+"fp": "e22e2cffe6fc4b75",
+"field": "explanation",
+"set": true,
+"format_only": true,
+"was": "db2b61f4bfd0fd1d",
+"new": "[b]Key idea:[/b] The principal shell is set by the main energy-level number in front of each orbital (1, 2, 3, ...), so you count the different main numbers, not the orbitals or electrons.[br][b]Why the answer is right:[/b][ul][*]The configuration \\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{1}\\) uses main energy-level numbers 1, 2 and 3.[*]The 1s orbital is in shell 1, the 2s and 2p orbitals are in shell 2, and the 3s orbital is in shell 3.[*]So there are three different principal shells, and the answer is 3.[/ul][b]Why the others are wrong:[/b][ul][*]1: Only the 1s part is in shell 1; the 2s, 2p and 3s orbitals are in higher shells.[*]2: This misses the third shell, which holds the single 3s electron.[*]4: This counts the sub-shells (1s, 2s, 2p, 3s) instead of the principal shells, but 2s and 2p share shell 2.[*]11: This is the total number of electrons (2 + 2 + 6 + 1), not the number of shells.[/ul][b]Answer:[/b] \\(3\\)[br][b]Remember:[/b] Count the different first numbers in the configuration: 1, 2, 3 gives three shells.[br][b]Watch out:[/b] Adding all the superscripts (2 + 2 + 6 + 1 = 11) gives the number of electrons, not the number of shells.",
+"ofp": "46d3b0f812cbbd20"
+},
+{
+"fp": "1c6957c397aa219e",
+"field": "option_a",
+"set": true,
+"format_only": true,
+"was": "4f6b0bd1adb57375",
+"new": "\\(1s^{2}\\,2s^{2}\\)",
+"ofp": "909bc18e12c88d68"
+},
+{
+"fp": "1c6957c397aa219e",
+"field": "option_b",
+"set": true,
+"format_only": true,
+"was": "4506c29f41483d0d",
+"new": "\\(1s^{2}\\,2s^{2}\\,2p^{4}\\)",
+"ofp": "909bc18e12c88d68"
+},
+{
+"fp": "1c6957c397aa219e",
+"field": "option_c",
+"set": true,
+"format_only": true,
+"was": "390a48bf1d8bed4b",
+"new": "\\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{6}\\)",
+"ofp": "909bc18e12c88d68"
+},
+{
+"fp": "1c6957c397aa219e",
+"field": "option_d",
+"set": true,
+"format_only": true,
+"was": "ff66bb73c998e9f6",
+"new": "\\(1s^{2}\\,2s^{2}\\,2p^{2}\\)",
+"ofp": "909bc18e12c88d68"
+},
+{
+"fp": "1c6957c397aa219e",
+"field": "option_e",
+"set": true,
+"format_only": true,
+"was": "3591d6c1f267afcc",
+"new": "\\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{3}\\)",
+"ofp": "909bc18e12c88d68"
+},
+{
+"fp": "1c6957c397aa219e",
+"field": "explanation",
+"set": true,
+"format_only": true,
+"was": "834fbf7103746d62",
+"new": "[b]Rule:[/b] A noble gas has a completely filled outer shell: 2 electrons for helium, or 8 electrons (an octet) for the others.[br][b]Applying it:[/b][ul][*]Count the electrons in the outermost shell of each structure.[*]The structure \\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{6}\\) has its outer shell (n = 3) full, with 2 + 6 = 8 electrons. This is the arrangement of argon, a noble gas.[*]The other structures have incomplete outer shells: 2 electrons in 2s only, 6 electrons (oxygen), 4 electrons (carbon), or 5 electrons (phosphorus).[/ul][b]Why the others are wrong:[/b][ul][*]\\(1s^{2}\\,2s^{2}\\): Its outer shell holds only 2 electrons and is not full, so it is beryllium, not a noble gas.[*]\\(1s^{2}\\,2s^{2}\\,2p^{4}\\): Its outer shell has 6 electrons, two short of a full octet, so it is oxygen.[*]\\(1s^{2}\\,2s^{2}\\,2p^{2}\\): Its outer shell has only 4 electrons, so it is carbon.[*]\\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{3}\\): Its outer shell has 5 electrons, so it is phosphorus, not a noble gas.[/ul][b]Answer:[/b] \\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{6}\\)[br][b]Remember:[/b] Noble gases have full outer shells: 2 electrons for helium, 8 for the rest.",
+"ofp": "909bc18e12c88d68"
+},
+{
+"fp": "6e871c170c327006",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "b0d23310559c0ec2",
+"new": "(a)(i) For M, n = 3. Substituting into 2n\\(^2\\), 2 x 3 x 3 = 18 is obtained.\n\n(ii)\n\n[table: Befor Combination | after Combination ; Sodium \\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{1}\\) (Na) Fluorine \\(1s^{2}\\,2s^{2}\\,2p^{5}\\) (F) | s\\(^2\\)\\(2s^{2}\\,2p^{6}\\) (Na\\(^+\\)) \\(1s^{2}\\,2s^{2}\\,2p^{6}\\) (F\\(^-\\))]\n\n(iii) (1) High melting and high boiling points.\n\n(2) Conduction of electricity in solution\n\n(3) Solubility in water\n\n(b) 4Na + O\\(_2\\) -> 2Na\\(_2\\)O\n\nNa\\(_2\\)O + H\\(_2\\)O -> 2NaOH\n\n(c) Place 100cm\\(^3\\) of each (or equal volumes) in separate identical beakers and connect as shown in the diagram below.\n\nRecord the ammeter reading using one solution as the test solution. Using one solution as the test solution, connect again as shown in the diagram and take the reading. The higher reading indicates the electrolyte which has the higher conductance.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "59238dcc9a0bff9e",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "0ada04390a48f32c",
+"new": "(a)(i) \\(1s^{2}\\,2s^{2}\\,2p^{5}\\) or 2,7\n\n(ii) Halogen\n\n(iii) Fluorine of F\n\n(b)(i) BCl\\(_4\\)\n\n(ii) Ionic or Electronic bonding\n\n(iii) ACl.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "15259d7dcc6e307e",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "15259d7dcc6e307e",
+"new": "How many unpaired electrons are there in an atom of an element with the following electronic configuration? \\(1s^{2}\\,2s^{2}\\,2p^{6}\\)",
+"ofp": "87f89453f21ea676"
+},
+{
+"fp": "15259d7dcc6e307e",
+"field": "explanation",
+"set": true,
+"format_only": true,
+"was": "9bd9eb5391408188",
+"new": "[b]Rule:[/b] An unpaired electron is one that is alone in its orbital, and a full subshell has every electron paired.[br][b]Applying it:[/b][ul][*]The configuration \\(1s^{2}\\,2s^{2}\\,2p^{6}\\) has 2 electrons in 1s, 2 in 2s and 6 in 2p, a total of 10 electrons.[*]An s orbital holds 2 electrons, and the three 2p orbitals together hold 6 electrons, 2 per orbital.[*]In each full orbital the two electrons are paired with opposite spins, so no electron is left alone.[*]So the number of unpaired electrons is 0 (the option written as 'o').[/ul][b]Why the others are wrong:[/b][ul][*]1: One unpaired electron would need an orbital holding a single electron, but every orbital here is full.[*]6: This counts all the electrons in the 2p subshell, but they are paired, not unpaired.[*]8: This adds the electrons in the 2s and 2p subshells, which are all paired, so it does not count unpaired electrons.[/ul][b]Answer:[/b] 0[br][b]Remember:[/b] A full subshell has no unpaired electrons, since every orbital holds two paired electrons.[br][b]Watch out:[/b] Counting all 6 electrons in the 2p subshell as unpaired gives 6, but they are paired in three full orbitals.",
+"ofp": "87f89453f21ea676"
+},
+{
+"fp": "234fa03f46a15015",
+"field": "explanation",
+"set": true,
+"format_only": true,
+"was": "db5edcff21a3bc69",
+"new": "[b]Key idea:[/b] A sodium ion forms when a sodium atom loses an electron, so only the electrons and charge change; the nucleus, and so the number of neutrons, stays the same.[br][b]Why the answer is right:[/b][ul][*]A sodium atom has 11 protons, 11 electrons and 12 neutrons.[*]To form the sodium ion, Na⁺, the atom loses one electron, leaving 10 electrons.[*]Neutrons sit in the nucleus, and losing an electron does not change the nucleus, so the atom and ion both have 12 neutrons.[/ul][b]Why the others are wrong:[/b][ul][*]number of electrons: The atom has 11 electrons but the ion has only 10, because one is lost.[*]electric charge: The atom is neutral, but the sodium ion carries a charge of +1.[*]electronic structure: The atom is 2, 8, 1 but the ion is 2,8, so the arrangement of electrons differs.[*]chemical properties: The sodium atom reacts vigorously, while the stable sodium ion does not behave the same way.[/ul][b]Answer:[/b] number of neutrons[br][b]Remember:[/b] Ions form only by gaining or losing electrons; the nucleus, with its protons and neutrons, is unchanged.[br][b]Watch out:[/b] Choosing number of electrons, since the ion has lost one electron compared with the atom.",
+"ofp": "d8f8b5677e2bafc1"
+},
+{
+"fp": "90368b464c864966",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "90368b464c864966",
+"new": "Copy and complete the following table\n[table: Element | Number of Neutrons | Electronic Configuration | Group in the periodic Table ; \\(^{23}_{11}Na\\) | --- | \\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{1}\\) | 1 ; \\(^4_2He\\) | 2 | ---- | --- ; ---- | 7 | \\(1s^{2}\\,2s^{2}\\,2p^{2}\\) | ----]",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "90368b464c864966",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "b15f00b91de06b4a",
+"new": "[table: Element | Number of Neutrons | Electronic Configuration | Group in the periodic Table ; \\(^{23}_{11}Na\\) | 12 | \\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{1}\\) | 1 ; \\(^4_2He\\) | 2 | \\(1s^{2}\\) | O or VIII or 8 ; \\(^{13}_6C\\) | 7 | \\(1s^{2}\\,2s^{2}\\,2p^{2}\\) | IV or 4]",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "259557da34ff0850",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "259557da34ff0850",
+"new": "(a)(i) List the quantum number that are assigned to an electron in an atom.\n(ii) What is the maximum number of electrons that can occupy the 3d orbital?\n(b) An element represented as P has the following electronic configuration: \\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\)\n(i) Write the electronic configuration of the ion of P.\n(ii) Without identifying P, write the likely formula of its chloride.\n(iii) State with reason, whether P will be a good oxidizing or reducing agent.\n(c)(i) What is electron affinity?\n(ii) Explain briefly why ammonia can precipitate in dative bonding.\n(d)(i) If an element in Group IV loses an alpha particle, to which group would the product belong?\n(ii) Two equally toxic substances X and Y which decay to non-toxic products, were absorbed through the skin. If their half-lives are 8 minutes and 2 months respectively, which of them constitutes the greater health hazard? Explain your answer",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "259557da34ff0850",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "9c9744f3135a7298",
+"new": "(a)(i) Quantum numbers assigned to an electron in an atom are\n\n9(i) n - (principal) quantum number\n\n(ii) L - (azimuthal) sub principal quantum number\n\n(iii) m - (magnetic quantum number) and (iv) s - (spin quantum number)\n\n(ii) The maximum number of electrons that can occupy the 3d orbital is 10.\n\n(b) The element p represented by the electronic configuration \\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\)\n\n(i) The electronic configuration of its ions is \\(1s^{2}\\,2s^{2}\\,2p^{6}\\) Most likely formula of the chloride of P is PCl₂\n\n(iii) P is a good reducing agent. Reducing agents are electron donors OR P would readily lose 2(two) electrons to form noble gas structure.\n\n(c)(i) Electron affinity is defined as the energy evolved or liberated when 1 mole of an element in form of gaseous atoms form negative ions OR The energy liberated or absorbed when one mole of electron is added to an element in form of gaseous atoms.\n\n(ii) Ammonia can participate in dative bonding because dative bonding involves the sharing of an electron pair donated by one atom. The nitrogen in ammonia has a lone pair of electrons which can be donated for sharing.\n\n(d)(i) if an element in group IV loses an alpha particle, the product would belong to group II.\n\n(ii) Since both X and Y are equally toxic, Y constitutes a greater health hazard than X which has a shorter half life because half life is the time taken to decay to half the initial value remains for a longer period in the body and being toxic causes damage for a longer period.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "a8f1b8832cbdc325",
+"field": "option_a",
+"set": true,
+"format_only": true,
+"was": "781444a17433a767",
+"new": "\\(1s^{2}\\,2s^{2}\\,2p^{5}\\)",
+"ofp": "cd0b9cc67d17e6bf"
+},
+{
+"fp": "a8f1b8832cbdc325",
+"field": "option_b",
+"set": true,
+"format_only": true,
+"was": "cd593b40fe32d9f2",
+"new": "\\(1s^{2}\\,2s^{2}\\,3s^{2}\\,3p^{3}\\)",
+"ofp": "cd0b9cc67d17e6bf"
+},
+{
+"fp": "a8f1b8832cbdc325",
+"field": "option_c",
+"set": true,
+"format_only": true,
+"was": "b9fc9358b881812f",
+"new": "\\(1s^{2}\\,2s^{2}\\,2p^{3}\\,3s^{2}\\)",
+"ofp": "cd0b9cc67d17e6bf"
+},
+{
+"fp": "a8f1b8832cbdc325",
+"field": "option_d",
+"set": true,
+"format_only": true,
+"was": "171d222211c2725f",
+"new": "\\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{6}\\,4s^{1}\\)",
+"ofp": "cd0b9cc67d17e6bf"
+},
+{
+"fp": "a8f1b8832cbdc325",
+"field": "explanation",
+"set": true,
+"format_only": true,
+"was": "54072412ab297a2f",
+"new": "[b]Rule:[/b] Electrons fill the orbitals in order of increasing energy (1s, 2s, 2p, 3s, 3p, 4s), and the number of electrons in a neutral atom equals its atomic number.[br][b]Applying it:[/b][ul][*]In \\(^{19}_{9}X\\), the subscript 9 is the atomic number, so the atom has 9 electrons.[*]Fill 1s first, which holds 2 electrons: 1s².[*]Fill 2s next, which holds 2 more electrons: 2s². That leaves 9 − 4 = 5 electrons.[*]Put the last 5 electrons in 2p, which holds up to 6: 2p⁵. The answer is \\(1s^{2}\\,2s^{2}\\,2p^{5}\\).[/ul][b]Why the others are wrong:[/b][ul][*]\\(1s^{2}\\,2s^{2}\\,3s^{2}\\,3p^{3}\\): It fills 3s before 2p, which breaks the filling order, and 2p is left empty.[*]\\(1s^{2}\\,2s^{2}\\,2p^{3}\\,3s^{2}\\): It puts 3s² after only 3 electrons in 2p, so 2p is not filled before 3s starts.[*]\\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{6}\\,4s^{1}\\): It has 19 electrons, which is the mass number, not the atomic number 9.[/ul][b]Answer:[/b] \\(1s^{2}\\,2s^{2}\\,2p^{5}\\)[br][b]Remember:[/b] Fill in the order 1s, 2s, 2p, 3s, 3p, 4s. An s orbital holds 2 electrons and a p subshell holds 6.[br][b]Watch out:[/b] Using the mass number 19 as the number of electrons gives the configuration ending in 4s¹, which is the wrong element.",
+"ofp": "cd0b9cc67d17e6bf"
+},
+{
+"fp": "1aaff24dc6046321",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "96effaee0ec68b5e",
+"new": "(a)(i) - Covalent compounds contain only molecules while electrovalent compounds do not contain molecules\n\n- Covalent compounds usually dissolve in covalent organic Products compounds but not in water but electrovalent compounds are soluble in water\n\n- Covalent compounds are usually volatile with low melting and boiling points but electrovalent compounds usually have high melting and boiling points.\n\n(ii) \\(_{12}\\)K has an electronic structure of \\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\); L has the structure of \\(1s^{2}\\,2s^{2}\\,2p^{4}\\); K belongs to group II and L to group VI\n\n(iii) Alkali metal M cannot be extracted by reduction of the oxide with oxide coke because of its high stability and reactivity.\n\n(b)(i) The half-life of a radioactive element is the time it takes for one half of any quantity of a radioactive molecule to decay. It is therefore also equal to the time for the amount of the radioactive nuclide present to fall from one half to one quarter, from one quarter to one eight, etc.\n\n(ii) The radioactive isotope normally used in dating archaelogical specimens is carbon - 14.\n\n(iii) \\(^{28}_{13}Al\\) -> \\(^{28}_{14} Si\\) + \\(^0_{-1}Q\\)\n\n(c)(i) - electropositive\n\n- form electrovalent chlorides\n\n- Replace the hydrogen in acid if more electropositive than hydrogen\n\n-Form metallic hydrides/ionic hydrides.\n\n(ii) Duralumin is preferred to steel in aircraft manufacture because duralumin is lighter and more resistant to corrosion.\n\n(iii) The ability of metals to be hammered into thin sheet is described as malleability.\n\n(iv) To calculate the number of mole of electrons involved in the oxidation of 2.8g of iron filing to Fe\\(^{2+}\\) + Fe —> Fe\\(^{2+}\\) + 2e\\(^{-}\\) ; 56g of Fe loses 2 mole of electrons.\n\n2.8 of Fe would lose \\(\\frac{2.8 \\times 2}{56}\\) = 0.10 mole",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "4d602f413c0ae9d0",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "4d602f413c0ae9d0",
+"new": "Given that the electronic configuration of an element X is \\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{4}\\), it can be deduced that X",
+"ofp": "f0030cb7aa275d1b"
+},
+{
+"fp": "4d602f413c0ae9d0",
+"field": "explanation",
+"set": true,
+"format_only": true,
+"was": "c3e0f8821ee23bdc",
+"new": "[b]Rule:[/b] The group of an element in the Periodic Table is set by the number of electrons in its outer (valence) shell, and the period by its highest occupied energy level.[br][b]Applying it:[/b][ul][*]Count the electrons: 2 + 2 + 6 + 2 + 4 = 16, so X has atomic number 16 (sulfur).[*]The highest energy level is 3 (the 3s and 3p electrons), so X is in period 3.[*]The outer shell is \\(3s^{2}\\,3p^{4}\\), which has 2 + 4 = 6 electrons. Six outer electrons means group VI.[/ul][b]Why the others are wrong:[/b][ul][*]belongs to periodic Table: This is not a complete statement. It does not say which group or period X belongs to, so it cannot be deduced as the answer.[*]contains 3 unpaired electrons in the ground state: In \\(3p^{4}\\) there are two unpaired electrons, not three. The first three p electrons go into separate orbitals, and the fourth pairs up with one of them.[*]has atomic number 27: The configuration has 16 electrons, so the atomic number is 16. Atomic number 27 belongs to cobalt.[/ul][b]Answer:[/b] belongs to group VI in the Periodic Table[br][b]Remember:[/b] Outer-shell electrons give the group: 1 or 2 means groups I or II, and 3 to 8 means groups III to 0 (VIII). Here \\(3s^{2}\\,3p^{4}\\) gives 6, which is group VI.[br][b]Watch out:[/b] Students who count all the 3p electrons as unpaired get 3 unpaired electrons, forgetting that the fourth p electron pairs up with another.",
+"ofp": "f0030cb7aa275d1b"
+},
+{
+"fp": "6ae04a1a7046a659",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "6c13887e2441d513",
+"new": "(a)(i) Characteristic properties of electrovalent compounds.\n\n- They do not contain molecules\n\n- They dissolve in water to form electrolyte\n\n- They have high melting or boiling point\n\n- They are mostly inorganic compounds\n\n(ii) Alpha particles: They are positively charged\n\n- They have low penetrating power\n\n- They exert a very powerful ionizing effect upon any gas through which they pass.\n\n(iii) Catalysts : Catalysts remain unchanged in chemical nature and in mass at the end of a reaction.\n\n- Catalysts alter the rate of a chemical reaction\n\n- They are specific in action\n\n- Catalysts cannot initiate or start a reaction\n\n- They have no effect on the equilibrium of a reversible reaction.\n\n(b)(i) \\(_{14}\\)Si - \\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{2}\\). Silicon belongs to group four in the periodic table.\n\n(ii) Bond between silicon and oxygen is covalent.\n\n(iii) 1 mole of silicon has a mass of 28 and \\(6.02 \\times 10^{23}\\) atom, in \\(5.72 \\times 10^{-3}\\) g.\n\n= \\(\\frac{5.72 \\times 10^{-3}}{28}\\) x \\(6.02 \\times 10^{23}\\)\n\n= \\(1.2298 \\times 10^{20}\\).\n\n(c)(i) X is a good reducing agent because it will react with water to liberate hydrogen.\n\n(ii) X is best stored under oil.\n\n(iii) X will react with cold water to liberate hydrogen gas. It is a violent reaction.\n\n(iv) X\\(_2\\)O + 2HCl \\(\\to\\) 2XCl + H\\(_2\\)O.\n\n(v) The likely colour of the salt of X is white.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "7cd27a0a05f89d57",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "a795ac2d0b84ad7b",
+"new": "(a)(i) Characteristic properties of electrovalent compounds.\n\n- They do not contain molecules\n\n- They dissolve in water to form electrolyte\n\n- They have high melting or boiling point\n\n- They are mostly inorganic compounds\n\n(ii) Alpha particles: They are positively charged\n\n- They have low penetrating power\n\n- They exert a very powerful ionizing effect upon any gas through which they pass.\n\n(iii) Catalysts : Catalysts remain unchanged in chemical nature and in mass at the end of a reaction.\n\n- Catalysts alter the rate of a chemical reaction\n\n- They are specific in action\n\n- Catalysts cannot initiate or start a reaction\n\n- They have no effect on the equilibrium of a reversible reaction.\n\n(b)(i) \\(_{14}\\)Si - \\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{2}\\). Silicon belongs to group four in the periodic table.\n\n(ii) Bond between silicon and oxygen is covalent.\n\n(iii) 1 mole of silicon has a mass of 28 and \\(6.02 \\times 10^{23}\\) atom, in \\(5.72 \\times 10^{-3}\\) g.\n\n= \\(\\frac{5.72 \\times 10^{-3}}{28}\\) x \\(6.02 \\times 10^{23}\\)\n\n= \\(1.2298 \\times 10^{20}\\).\n\n(c)(i) X is a good reducing agent because it will react with water to liberate hydrogen.\n\n(ii) X is best stored under oil.\n\n(iii) X will react with cold water to liberate hydrogen gas. It is a violent reaction.\n\n(iv) X\\(_2\\)O + 2HCl \\(\\to\\) 2XCl + H\\(_2\\)O.\n\n(v) The likely colour of the salt of X is white.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "2705f0993c07aef2",
+"field": "explanation",
+"set": true,
+"format_only": true,
+"was": "850baf535abf6770",
+"new": "[b]Key idea:[/b] The penultimate shell is the shell just below the outermost shell; it is incomplete when it holds fewer electrons than its full subshells allow, as happens when a d subshell is only partly filled.[br][b]Why the answer is right:[/b][ul][*]Iron (Z = 26) has the configuration 2, 8, 14, 2, or \\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{6}\\,3d^{6}\\,4s^{2}\\).[*]Its penultimate shell is the third shell, which holds 14 electrons, with the 3d subshell only partly filled (3d⁶).[*]So iron's penultimate shell is incomplete.[/ul][b]Why the others are wrong:[/b][ul][*]Sodium: Sodium is 2, 8, 1, so its penultimate shell holds a full 8 electrons.[*]Aluminium: Aluminium is 2, 8, 3, so its penultimate shell also holds a full 8 electrons.[*]Calcium: Calcium is 2, 8, 8, 2; its penultimate shell has 8 electrons, which is the complete arrangement used for this shell in JAMB, even though 3d is empty.[/ul][b]Answer:[/b] Iron",
+"ofp": "2e39677d6d0c163e"
+},
+{
+"fp": "f83179f6a3c785da",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "f83179f6a3c785da",
+"new": "An element Y has the electronic configuration \\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{4}\\). To what period does it belong in the periodic table?",
+"ofp": "448fc8e8d8abfe01"
+},
+{
+"fp": "f83179f6a3c785da",
+"field": "explanation",
+"set": true,
+"format_only": true,
+"was": "097ec69e79819d29",
+"new": "[b]Rule:[/b] The period of an element in the periodic table is the highest principal energy level (shell number n) that holds its electrons.[br][b]Applying it:[/b][ul][*]The configuration is \\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{4}\\).[*]The shells used are n = 1, 2 and 3. The highest is n = 3, in the 3s and 3p subshells.[*]The highest shell is 3, so the element is in period 3.[/ul][b]Why the others are wrong:[/b][ul][*]6: The 6 in 2p⁶ is a number of electrons, not a sixth shell.[*]4: The 4 in 3p⁴ is the number of electrons in the 3p subshell, not the period.[*]5: No shell with number 5 appears in the configuration, so 5 cannot be the period.[/ul][b]Answer:[/b] 3[br][b]Remember:[/b] The period number is the highest shell number (n) in the electron configuration.[br][b]Watch out:[/b] Reading the typed '6²' as the outer shell gives 6.",
+"ofp": "448fc8e8d8abfe01"
+},
+{
+"fp": "36cfc46c149af44f",
+"field": "explanation",
+"set": true,
+"format_only": true,
+"was": "7fa635d65d177c34",
+"new": "[b]Rule:[/b] The period is the highest principal shell number in the configuration, and the group comes from the number of valence electrons (outer s and p electrons).[br][b]Applying it:[/b][ul][*]The highest shell in the configuration is n = 3 (\\(3s^{2}\\,3p^{3}\\)), so the element is in period 3.[*]The outer electrons are 3s² (2 electrons) and 3p³ (3 electrons), giving 2 + 3 = 5 valence electrons.[*]An element with 5 valence electrons in the s and p block is in Group V, so the answer is Group V, period 3.[/ul][b]Why the others are wrong:[/b][ul][*]Group III, period 3: Only the 3 electrons in 3p³ were counted; the 2 electrons in 3s² were left out, so the group is wrong.[*]Group V, period 5: The period is not the number of valence electrons. The highest shell is 3, so the period is 3, not 5.[*]Group III, period 5: Both the group and the period are wrong: the group should be V (5 valence electrons) and the period should be 3.[/ul][b]Answer:[/b] Group V, period 3[br][b]Remember:[/b] Period = highest shell number; group = number of outer s and p electrons (for groups 1 to 2 and 13 to 18).[br][b]Watch out:[/b] Counting only the 3 electrons in 3p³ and ignoring the 3s² pair gives 3 valence electrons, which points to Group III.",
+"ofp": "df914c019aedc0f0"
+},
+{
+"fp": "a80bb478d2b11cd3",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "a80bb478d2b11cd3",
+"new": "An element X with electronic configuration \\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\) combines with another element Y with the configuration \\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{5}\\). What is the formula of the compound formed?",
+"ofp": "e0955a98089fca78"
+},
+{
+"fp": "a80bb478d2b11cd3",
+"field": "explanation",
+"set": true,
+"format_only": true,
+"was": "7817f4d20e2d7f78",
+"new": "[b]Rule:[/b] Atoms gain or lose electrons to reach a stable outer shell, and in an ionic compound the total positive and negative charges must balance.[br][b]Applying it:[/b][ul][*]X has 2 electrons in its outer shell (3s²), so it loses 2 electrons to form X²⁺.[*]Y's configuration is \\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{5}\\) (17 electrons, chlorine-type). Its outer shell has 7 electrons, so it gains 1 electron to form Y⁻.[*]Two Y⁻ ions (total −2) balance one X²⁺ ion (total +2), so the formula is XY₂.[/ul][b]Why the others are wrong:[/b][ul][*]X₂Y₅: This would need Y to gain 5 electrons (or X to lose 10), which does not fit Y's 7 outer electrons.[*]X₂Y₃: Y gains only 1 electron, so three Y⁻ ions cannot balance two X²⁺ ions.[*]XY₃: X loses only 2 electrons, so it forms X²⁺, and three Y⁻ ions (−3) would not balance +2.[/ul][b]Answer:[/b] XY₂[br][b]Remember:[/b] Find the charges first (metals lose, non-metals gain), then cross-balance them so the total charge is zero.[br][b]Watch out:[/b] Counting all electrons instead of only the outer-shell electrons, or ignoring that the charges must balance, gives a wrong formula such as XY₃.",
+"ofp": "e0955a98089fca78"
+},
+{
+"fp": "309e56f8fd52ff32",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "547a80b63233c1b7",
+"new": "(a)(i) Covalent bond and dative or co-ordinate covalent bond.\n\n(ii) The characteristics are:\n\n—They have high melting point or boiling point.\n\n—They conduct electricity when molten or in solution\n\n—They exist as aggregates of ions\n\n—They are soluble in polar solvent e.g water and insoluble in non-polar solvents\n\n(iii) State two differences between chemical reactions and .\n\n[table: Chemical reactions | Nuclear reactions ; It involves (orbiting) electrons | It involves nuclear particles ; It does not produce entities or there is no change in atomic number | It results in the production of new nuclides or there is a change in atomic number ; Is not accompanied with great heat changes. | It is accompanied with evolution of a lot of heat ; The rate is affected by external factors such as pressure, temperature, etc. Nuclear reactions | The rate is not affected by the external factors.]\n\nb)(i) \\(1s^{2}\\,2s^{2}\\,2p^{2}\\)\n\n(ii) Group (II) or alkaline earth metal\n\n(iii) YX\\(_2\\)\n\n(iv) X is a good oxidizing agent because its outer shell contains seven electrons, it therefore accepts one electron to form an octet structure. From the efinition of an oxidizing agent, oxidizing agents are good acceptors of electrons.\n\n(v) Y (\\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\)) would be expected to form a basic oxide because Y is a metal or Y is an electropositive element.\n\nc)(i) \\(^{14}_6C\\) \\(\\to\\) \\(^0_1X\\)+ \\(^{14}_7N\\)\n\nX is a beta particle\n\n(ii) \\(^{14}_7N\\) + \\(^4_{-1}Y\\) \\(\\to\\) \\(^1_1H\\) + \\(^{17}_8O\\)\n\nY is an alpha particle\n\nd)(i) Metals are zinc, potassium and mercury\n\n(ii) Compounds that are gases at room temperature are carbon (IV) oxide and methane\n\n(iii).Non-metal that is solid at room temperature is sulphur. ,",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "61f1257825f29666",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "61f1257825f29666",
+"new": "The electronic configuration of an element X is \\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{4}\\). It can be deduced that X",
+"ofp": "6fa48521ff6590c4"
+},
+{
+"fp": "61f1257825f29666",
+"field": "explanation",
+"set": true,
+"format_only": true,
+"was": "411bd9bd1adbc492",
+"new": "[b]Rule:[/b] An element's group number in the Periodic Table equals the number of electrons in its outermost shell (its valence electrons), which can be read from the electronic configuration.[br][b]Applying it:[/b][ul][*]The configuration \\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{4}\\) which has 16 electrons in total, so X is sulphur.[*]The outermost shell is the 3rd shell, with 3s² and 3p⁴, giving 2 + 4 = 6 valence electrons.[*]6 valence electrons means X is in group 6 of the Periodic Table.[/ul][b]Why the others are wrong:[/b][ul][*]Belongs to group IV of the Periodic Table: Group IV elements have 4 valence electrons, but X has 6 in its outer shell. The 4 in 3p⁴ is only the number of electrons in the 3p sub-shell.[*]has 3 unpaired electrons in its atom: In 3p⁴, the first three electrons go one into each p orbital, and the fourth pairs up with one of them, leaving only 2 unpaired electrons.[*]has relative molecular mass of 16: 16 is the atomic number (the number of protons and electrons), not the relative molecular mass. Sulphur's relative atomic mass is about 32, and it is an atom, not a molecule.[/ul][b]Answer:[/b] Belongs to group 6 of the Periodic Table[br][b]Remember:[/b] Valence electrons = group number for main-group elements (group IV has 4, group 6 has 6). Atomic number = number of electrons in a neutral atom.[br][b]Watch out:[/b] Reading the 4 electrons in 3p⁴ as the group number, which gives group IV instead of counting all 6 outer-shell electrons.",
+"ofp": "6fa48521ff6590c4"
+},
+{
+"fp": "2200a9c0159a9453",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "2200a9c0159a9453",
+"new": "(a) The electronic configurations of atoms of elements A, B, C and D are given as follows: A. \\(1s^{2}\\,2s^{2}\\,2p^{2}\\); B. \\(1s^{2}\\,2s^{1}\\) ; C. \\(1s^{2}\\,2s^{2}\\,2p^{1}\\) ; D. \\(1s^{2}\\,2s^{2}\\)\n(I) Arrange the elements in order of increasing atomic size, giving reasons\n(ii) State which of the elements I. is divalent II. contains atoms with two unpaired electrons in the grouped state. III, readily loses one electron from its atom during chemical bonding IV. belongs to group III in the Periodic Table.\n(b)(i) State one difference between electrovalent and covalent bonds.\n(ii) Name two other bonds apart from the ones in (b)(i) above which bind atoms and molecules together.\n(iii) State two characteristics of a covalent compound.\n(c)(i) What is isotopy?\n(ii) Illustrate with suitable example\n(iii) Two isotopes of Z with mass numbers 18 and 20 are in the ratio 1:2 Determine the relative atomic mass of Z.\n(d)(i) Which of the following elements: calcium, fluorine, iodine neon, magnesium and helium are I. halogens II. noble gases III. alkaline earth metals.\n(ii) Write a balanced equation for the bombardment of \\(^7_3Li\\) with protons to produce \\(^8_4\\beta\\) and \\(\\gamma\\)-rays\n(iii) State one use of radioactive isotopes.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "f14c25dd3294c077",
+"field": "explanation",
+"set": true,
+"format_only": true,
+"was": "5503484f6d259f3f",
+"new": "[b]Key idea:[/b] Valence electrons are the electrons in the outermost shell of an atom or ion, and for Cl⁻ that means the 3s and 3p electrons.[br][b]Why the answer is right:[/b][ul][*]Chlorine has atomic number 17, so its electron configuration is \\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{5}\\).[*]A chloride ion gains one electron, so Cl⁻ has 18 electrons: \\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{6}\\).[*]The outermost shell is the third shell (n = 3), which holds the 3s and 3p electrons: 8 electrons in total.[*]So the valence electrons are the 3s and 3p electrons only.[/ul][b]Why the others are wrong:[/b][ul][*]2p electrons only: The 2p electrons are in the second shell, which is inner to the outermost shell, so they are not valence electrons.[*]3p and 3d electrons only: A chloride ion has no 3d electrons, and the 3s electrons are left out, so this is wrong.[*]3p electrons only: This leaves out the two 3s electrons, which are also in the outermost shell.[/ul][b]Answer:[/b] 3s and 3p electrons only[br][b]Remember:[/b] Valence electrons are the electrons in the highest-numbered shell; for Cl⁻ that is the 3s and 3p electrons, which make 8.[br][b]Watch out:[/b] Choosing 3p electrons only forgets the two 3s electrons in the outermost shell.",
+"ofp": "25a79e7933164a92"
+},
+{
+"fp": "4078e20ffdb2e60e",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "4078e20ffdb2e60e",
+"new": "What is the atomic number of an element whose cation Y⁺ has the electronic configuration \\(1s^{2}\\,2s^{2}\\,2p^{6}\\)?",
+"ofp": "446abfd46d41062e"
+},
+{
+"fp": "2a5da652bb798ac1",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "2a5da652bb798ac1",
+"new": "Consider the following elements and their electronic configurations W: \\(1s^{2}\\,2s^{2}\\) X: \\(1s^{2}\\,2s^{2}\\,2p^{6}\\) Y: \\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\) Z: \\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{2}\\). Which of the elements belong to the same group in the periodic table?",
+"ofp": "2b1e4f6eb67da241"
+},
+{
+"fp": "2a5da652bb798ac1",
+"field": "explanation",
+"set": true,
+"format_only": true,
+"was": "0f09c3b2fb921a0d",
+"new": "[b]Key idea:[/b] Elements in the same group of the periodic table have the same number of valence (outer-shell) electrons, so the same outer electron configuration pattern.[br][b]Why the answer is right:[/b][ul][*]W (\\(1s^{2}\\,2s^{2}\\)) has 2 outer electrons, all in the 2s subshell, so it is in Group 2 (beryllium).[*]Y (...3s²) has 2 outer electrons, all in the 3s subshell, so it is in Group 2 (magnesium).[*]X (\\(1s^{2}\\,2s^{2}\\,2p^{6}\\)) has a full outer shell of 8 electrons, so it is a noble gas in Group 18 (neon), not Group 2.[*]Z (...\\(3s^{2}\\,3p^{2}\\)) has 4 outer electrons, so it is in Group 14 (silicon), not Group 2.[*]Only W and Y have the same number of outer electrons, so only W and Y belong to the same group.[/ul][b]Why the others are wrong:[/b][ul][*]W and X only: X has a full outer shell of 8 electrons, so it is a noble gas in Group 18, not Group 2 like W.[*]Y and Z only: Z has 4 outer electrons (\\(3s^{2}\\,3p^{2}\\)), so it is in Group 14, while Y has only 2 outer electrons.[*]W, Y and Z only: Z has 4 outer electrons, so it cannot be in the same group as W and Y, which each have 2.[/ul][b]Answer:[/b] W and Y only[br][b]Watch out:[/b] Counting the 3p² electrons as if they were outer s electrons makes Z look like Y, when Z really has 4 outer electrons.",
+"ofp": "2b1e4f6eb67da241"
+},
+{
+"fp": "9685c4284aa06fb3",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "5dee29ad36227ee9",
+"new": "(a)(i) State Pauli's exclusion principle: Pauli's exclusion principle states that two electrons in the same orbita of an atom cannot have same values for all four quantum numbers/no two electrons can have the same four quantum numbers/no two electrons in the same orbital if an atom can have the same spin.\n\n(ii) Hund's rule of maximum multiplicity. Hund's rule states that electrons occupy each orbital supply first before pairinc takes place in degenerate orbital/most stable arrangement of electrons in sunshells is the one with the greatest number of parallel spins.\n\n(b)(i) (a) Cu\\(^+\\) — \\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3p^{6}\\,3d^{10}\\)\n\n(b) Cu\\(^{2+}\\) --- \\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{6}\\,3d^{9}\\)\n\n(ii) i. Cu\\(^+\\) — no unpaired electron\n\nii. Cu\\(^{2+}\\) — one unpaired electron\n\niii. Redox/disproportional\n\niv. Cu\\(_2\\)O / CuCl / Cu\\(_2\\)Cl\\(_2\\)\n\n(c)(i) (a) gamma rays (b) alpha particles\n\n(ii) (a) gamma (y) - No charge/electrically neutral. (b) alpha \\(\\alpha\\)- positively charge.\n\n(iii) (i) Nuclear fusion (2) Nuclear fusion (3) half-life.\n\n(d) (i) Li\\(^+\\), Na\\(^+\\), K\\(^+\\), size increase down a group as more shells are being added.\n\n(ii) F, O\\(^{2-}\\), N\\(^{2-}\\), size increase as nuclear charge decrease in the same period/isoelectronic.\n\n(e) Phosphorus (V) oxide = P\\(_{4}\\)O\\(_{10}\\)/P\\(_{2}\\)Q\\(_{5}\\)\n\n= (31 x 4) + (16 x 10) or (31 x 2) + (16 x 5) = 124 + 160 or 62 + 80 = 284 or 142.\n\nTherefore % by mass of phosphorus = \\(\\frac{4P}{P_4Q_{10}}\\) x 100% or\n\n\\(\\frac{2P}{P_2Q_{5}}\\) x 100%\n\n\\(\\frac{124}{284}\\) x 100% or \\(\\frac{62}{142}\\) x 100%\n\n= 43.7%\n\nor 100 - 43.7 = 56.3% oxygen.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "9324bfe1da5f9b36",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "5dee29ad36227ee9",
+"new": "(a)(i) State Pauli's exclusion principle: Pauli's exclusion principle states that two electrons in the same orbita of an atom cannot have same values for all four quantum numbers/no two electrons can have the same four quantum numbers/no two electrons in the same orbital if an atom can have the same spin.\n\n(ii) Hund's rule of maximum multiplicity. Hund's rule states that electrons occupy each orbital supply first before pairinc takes place in degenerate orbital/most stable arrangement of electrons in sunshells is the one with the greatest number of parallel spins.\n\n(b)(i) (a) Cu\\(^+\\) — \\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3p^{6}\\,3d^{10}\\)\n\n(b) Cu\\(^{2+}\\) --- \\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{6}\\,3d^{9}\\)\n\n(ii) i. Cu\\(^+\\) — no unpaired electron\n\nii. Cu\\(^{2+}\\) — one unpaired electron\n\niii. Redox/disproportional\n\niv. Cu\\(_2\\)O / CuCl / Cu\\(_2\\)Cl\\(_2\\)\n\n(c)(i) (a) gamma rays (b) alpha particles\n\n(ii) (a) gamma (y) - No charge/electrically neutral. (b) alpha \\(\\alpha\\)- positively charge.\n\n(iii) (i) Nuclear fusion (2) Nuclear fusion (3) half-life.\n\n(d) (i) Li\\(^+\\), Na\\(^+\\), K\\(^+\\), size increase down a group as more shells are being added.\n\n(ii) F, O\\(^{2-}\\), N\\(^{2-}\\), size increase as nuclear charge decrease in the same period/isoelectronic.\n\n(e) Phosphorus (V) oxide = P\\(_{4}\\)O\\(_{10}\\)/P\\(_{2}\\)Q\\(_{5}\\)\n\n= (31 x 4) + (16 x 10) or (31 x 2) + (16 x 5) = 124 + 160 or 62 + 80 = 284 or 142.\n\nTherefore % by mass of phosphorus = \\(\\frac{4P}{P_4Q_{10}}\\) x 100% or\n\n\\(\\frac{2P}{P_2Q_{5}}\\) x 100%\n\n\\(\\frac{124}{284}\\) x 100% or \\(\\frac{62}{142}\\) x 100%\n\n= 43.7%\n\nor 100 - 43.7 = 56.3% oxygen.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "c8e47609a42eca91",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "c8e47609a42eca91",
+"new": "Which of the following elements has the electronic configuration: \\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{1}\\)? [₁₁Na, ₁₃Al, ₇N, ₁₆S]",
+"ofp": "86f7ecd14b302a44"
+},
+{
+"fp": "807cac17f4a949a9",
+"field": "option_a",
+"set": true,
+"format_only": true,
+"was": "9f846321d58e461a",
+"new": "\\(1s^{2}\\,2s^{2}\\,2p^{2}\\)",
+"ofp": "b7dd6d74f648c957"
+},
+{
+"fp": "807cac17f4a949a9",
+"field": "option_b",
+"set": true,
+"format_only": true,
+"was": "91d244f1b1ad19c5",
+"new": "\\(1s^{2}\\,2s^{2}\\,2p^{6}\\)",
+"ofp": "b7dd6d74f648c957"
+},
+{
+"fp": "807cac17f4a949a9",
+"field": "option_c",
+"set": true,
+"format_only": true,
+"was": "aed28df1af0cba79",
+"new": "\\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{4}\\)",
+"ofp": "b7dd6d74f648c957"
+},
+{
+"fp": "807cac17f4a949a9",
+"field": "option_d",
+"set": true,
+"format_only": true,
+"was": "11ab5da3bf2ce2b8",
+"new": "\\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{6}\\,4s^{1}\\)",
+"ofp": "b7dd6d74f648c957"
+},
+{
+"fp": "807cac17f4a949a9",
+"field": "explanation",
+"set": true,
+"format_only": true,
+"was": "c4d14071d55e6749",
+"new": "[b]Rule:[/b] The period number of an element equals the highest principal energy shell (n) that holds electrons in its electronic configuration.[br][b]Applying it:[/b][ul][*]Period 3 elements have their highest occupied shell at n = 3, so the configuration must end in 3s or 3p electrons.[*]In \\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{4}\\) the highest shell is n = 3 (3s and 3p), so this is a period 3 element (sulfur, 16 electrons).[*]This is the only option whose highest occupied shell is n = 3.[/ul][b]Why the others are wrong:[/b][ul][*]\\(1s^{2}\\,2s^{2}\\,2p^{2}\\): Its highest shell is n = 2, so it is a period 2 element (carbon).[*]\\(1s^{2}\\,2s^{2}\\,2p^{6}\\): Its highest shell is n = 2, so it is a period 2 element (neon).[*]\\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{6}\\,4s^{1}\\): The single 4s electron puts its highest shell at n = 4, so it is a period 4 element (potassium).[/ul][b]Answer:[/b] \\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{4}\\)[br][b]Remember:[/b] Period number = highest shell number in the configuration (the largest n).[br][b]Watch out:[/b] The option with \\(3s^{2}\\,3p^{6}\\,4s^{1}\\) is tempting because it has a full 3rd shell, but the extra 4s electron moves it to period 4.",
+"ofp": "b7dd6d74f648c957"
+},
+{
+"fp": "773971b030b8f697",
+"field": "option_a",
+"set": true,
+"format_only": true,
+"was": "c2bd6d2626b5e99c",
+"new": "\\(1s^{2}\\,2s^{2}\\,2p_{x}^{1}\\,2p_{y}^{1}\\)",
+"ofp": "0daf49641d6161c5"
+},
+{
+"fp": "773971b030b8f697",
+"field": "option_b",
+"set": true,
+"format_only": true,
+"was": "c207073988ed454c",
+"new": "\\(1s^{2}\\,2s^{2}\\,2p_{x}^{2}\\,2p_{y}^{0}\\)",
+"ofp": "0daf49641d6161c5"
+},
+{
+"fp": "773971b030b8f697",
+"field": "option_c",
+"set": true,
+"format_only": true,
+"was": "5ea5d83676ba139c",
+"new": "\\(1s^{1}\\,2s^{2}\\,2p_{x}^{1}\\,2p_{y}^{1}\\,2p_{z}^{1}\\)",
+"ofp": "0daf49641d6161c5"
+},
+{
+"fp": "773971b030b8f697",
+"field": "option_d",
+"set": true,
+"format_only": true,
+"was": "904f0af56c204fb0",
+"new": "\\(1s^{2}\\,2s^{1}\\,2p_{x}^{1}\\,2p_{y}^{1}\\,2p_{z}^{1}\\)",
+"ofp": "0daf49641d6161c5"
+},
+{
+"fp": "773971b030b8f697",
+"field": "explanation",
+"set": true,
+"format_only": true,
+"was": "c97dbd87e97a7c05",
+"new": "[b]Rule:[/b] In an excited carbon atom, one electron from the 2s orbital is promoted to an empty 2p orbital, giving four unpaired electrons, while the 1s orbital stays full.[br][b]Applying it:[/b][ul][*]Carbon has 6 electrons. In the ground state the configuration is \\(1s^{2}\\,2s^{2}\\,2p^{2}\\), with two electrons in 2p.[*]Excitation moves one 2s electron into an empty 2p orbital, leaving 2s¹ and filling 2p with one electron in each of px, py and pz.[*]That gives \\(1s^{2}\\,2s^{1}\\)2pₓ¹\\(2p_{y}^{1}\\,2p_{z}^{1}\\), which has 2 + 1 + 1 + 1 + 1 = 6 electrons and matches the correct answer.[/ul][b]Why the others are wrong:[/b][ul][*]\\(1s^{2}\\,2s^{2}\\,2p_{x}^{1}\\,2p_{y}^{1}\\): This is the ground-state configuration of carbon, not an excited state, because no electron has been promoted from 2s.[*]\\(1s^{2}\\,2s^{2}\\,2p_{x}^{2}\\,2p_{y}^{0}\\): Two electrons are paired in 2px, which breaks Hund's rule, and it is still a ground-state-type arrangement, not an excited one.[*]\\(1s^{1}\\,2s^{2}\\,2p_{x}^{1}\\,2p_{y}^{1}\\,2p_{z}^{1}\\): The 1s orbital holds only one electron, but 1s must hold two electrons before any electron moves to 2s.[/ul][b]Answer:[/b] \\(1s^{2}\\,2s^{1}\\,2p_{x}^{1}\\,2p_{y}^{1}\\,2p_{z}^{1}\\)[br][b]Remember:[/b] Excited means one electron jumps up to a higher orbital: here, 2s to 2p, so 2s has one electron and 2p has four orbitals each with one electron.[br][b]Watch out:[/b] Choosing the ground-state configuration, which looks correct but has 2s² full, not 2s¹ with the electron promoted to 2p.",
+"ofp": "0daf49641d6161c5"
+},
+{
+"fp": "13cad76503c86e87",
+"field": "option_a",
+"set": true,
+"format_only": true,
+"was": "c2bd6d2626b5e99c",
+"new": "\\(1s^{2}\\,2s^{2}\\,2p_{x}^{1}\\,2p_{y}^{1}\\)",
+"ofp": "0daf49641d6161c5"
+},
+{
+"fp": "13cad76503c86e87",
+"field": "option_b",
+"set": true,
+"format_only": true,
+"was": "c207073988ed454c",
+"new": "\\(1s^{2}\\,2s^{2}\\,2p_{x}^{2}\\,2p_{y}^{0}\\)",
+"ofp": "0daf49641d6161c5"
+},
+{
+"fp": "13cad76503c86e87",
+"field": "option_c",
+"set": true,
+"format_only": true,
+"was": "5ea5d83676ba139c",
+"new": "\\(1s^{1}\\,2s^{2}\\,2p_{x}^{1}\\,2p_{y}^{1}\\,2p_{z}^{1}\\)",
+"ofp": "0daf49641d6161c5"
+},
+{
+"fp": "13cad76503c86e87",
+"field": "option_d",
+"set": true,
+"format_only": true,
+"was": "904f0af56c204fb0",
+"new": "\\(1s^{2}\\,2s^{1}\\,2p_{x}^{1}\\,2p_{y}^{1}\\,2p_{z}^{1}\\)",
+"ofp": "0daf49641d6161c5"
+},
+{
+"fp": "13cad76503c86e87",
+"field": "explanation",
+"set": true,
+"format_only": true,
+"was": "280cbfe263187d4c",
+"new": "[b]Rule:[/b] In the excited state, one electron moves up from 2s into an empty 2p orbital, so carbon keeps 6 electrons but has four unpaired electrons instead of two.[br][b]Applying it:[/b][ul][*]Carbon has 6 electrons. Its ground state is \\(1s^{2}\\,2s^{2}\\,2p_{x}^{1}\\,2p_{y}^{1}\\), with two electrons in 2s and two unpaired electrons in 2p.[*]In the excited state, one 2s electron is promoted into the empty 2pz orbital, giving \\(1s^{2}\\,2s^{1}\\,2p_{x}^{1}\\,2p_{y}^{1}\\,2p_{z}^{1}\\).[*]This has 2 + 1 + 1 + 1 + 1 = 6 electrons, and it is the only option with four singly occupied orbitals, so it is the excited state.[/ul][b]Why the others are wrong:[/b][ul][*]\\(1s^{2}\\,2s^{2}\\,2p_{x}^{1}\\,2p_{y}^{1}\\): This is the ground state of carbon, not an excited state, because both 2s electrons are still paired.[*]\\(1s^{2}\\,2s^{2}\\,2p_{x}^{2}\\,2p_{y}^{0}\\): Two electrons are paired in 2px and 2py is empty, which is not an excited arrangement; it goes against Hund's rule of spreading electrons out first.[*]\\(1s^{1}\\,2s^{2}\\,2p_{x}^{1}\\,2p_{y}^{1}\\,2p_{z}^{1}\\): The 1s orbital can hold two electrons and must be filled before 2s, so 1s¹ with 2s² is impossible.[/ul][b]Answer:[/b] \\(1s^{2}\\,2s^{1}\\,2p_{x}^{1}\\,2p_{y}^{1}\\,2p_{z}^{1}\\)[br][b]Remember:[/b] Excited carbon: move one 2s electron into the empty 2p orbital, giving four unpaired electrons.[br][b]Watch out:[/b] Choosing \\(1s^{2}\\,2s^{2}\\,2p_{x}^{1}\\,2p_{y}^{1}\\) happens when the student forgets that promoting an electron is what makes the state excited.",
+"ofp": "0daf49641d6161c5"
+},
+{
+"fp": "ad5af3c55f9f024f",
+"field": "explanation",
+"set": true,
+"format_only": true,
+"was": "169c93ef0197eb88",
+"new": "[b]Rule:[/b] Nitrogen in NH₃ completes an octet of 8 outer-shell electrons, so the matching noble gas is the one with 8 outer electrons in the same shell arrangement, which is neon.[br][b]Applying it:[/b][ul][*]Nitrogen has atomic number 7, so it has 5 outer electrons.[*]In NH₃ it shares 3 electron pairs with hydrogen and keeps 1 lone pair, giving 8 electrons around it.[*]Eight outer electrons in the second shell gives the structure \\(1s^{2}\\,2s^{2}\\,2p^{6}\\), which is the electronic structure of neon (Ne, atomic number 10).[/ul][b]Why the others are wrong:[/b][ul][*]₂He: Helium has only 2 electrons (a duplet), not 8 electrons in its outer shell.[*]₁₁₁Ar: Argon also has 8 outer electrons, but they sit in the third shell, so its electronic structure is different from nitrogen's second-shell arrangement.[*]₃₆Kr: Krypton also has 8 outer electrons, but they are in the fourth shell, so its structure is not the same.[/ul][b]Answer:[/b] \\(_{10}\\text{Ne}\\)[br][b]Remember:[/b] Atoms in the second period that obey the octet rule (like N in NH₃) match neon, the noble gas of period 2.[br][b]Watch out:[/b] Choosing Ar because it also has 8 outer electrons, without noticing that its outer electrons are in a different shell.",
+"ofp": "c1b808512a209ed5"
+},
+{
+"fp": "4bcdcc3b19a58b74",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "56e680d74fd33773",
+"new": "(a) Atoms of four non-metallic elements in the same group of the periodic table are arranged in order of increasing atomic radius as R < T < W < X. Which of the elements\n(i) would readily lose electron(s) from the outermost shell;\n(ii) is most electronegative;\n(iii) would T displace from aqueous solution;\n(iv) is at the top of the group?\n(b) The following table shows the electronic configuration of two elements Y and Z.\n[table: Element | Electronic Configuration ; Y | \\(1s^{2}\\,2s^{2}\\,2p^{5}\\) ; Z | \\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{1}\\)]\n(i) Name the I. group to which Y belongs II. period to which Z belongs.\n(ii) What is the number of protons present in an atom of Z?\n(iii) How many unpaired electrons are in an atom of Y?\n(iv) Write the formula of the compound formed between Y and Z\n(c) Name the type of bond(s) that exist(s) in each of the following compounds.\n(i) CaCl\\(_2\\); (ii) NH\\(_4\\)Cl; CCl\\(_4\\)\n(d) Describe how the conductance of a molar solution of ammonia compares to that of sodium hydroxide solution.\n(e) State the type of reaction illustrated by each of the following equations:\n(i) CH\\(_3\\)CH\\(_2\\)OH\\(_{(l)}\\) + CH\\(_3\\)COOH\\(_{(aq)}\\) \\(\\rightleftharpoons\\) CH\\(_3\\)COOC\\(_2\\)H\\(_5\\)\\(_{(l)}\\) + H\\(_2\\)O\\(_{(l)}\\)\n(ii) H\\(^+_{(aq)}\\) + OH\\(^-_{(aq)}\\) \\(\\to\\) H\\(_2\\)O\n(f) Determine the volume of the residual gas when 20.0cm\\(^3\\) of hydrogen was sparked with 15.0cm\\(^3\\) of oxygen and the resulting mixture cooled to room temperature.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "56e680d74fd33773",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "56e680d74fd33773",
+"new": "(a) Atoms of four non-metallic elements in the same group of the periodic table are arranged in order of increasing atomic radius as R < T < W < X. Which of the elements\n(i) would readily lose electron(s) from the outermost shell;\n(ii) is most electronegative;\n(iii) would T displace from aqueous solution;\n(iv) is at the top of the group?\n(b) The following table shows the electronic configuration of two elements Y and Z.\n[table: Element | Electronic Configuration ; Y | \\(1s^{2}\\,2s^{2}\\,2p^{5}\\) ; Z | \\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{1}\\)]\n(i) Name the I. group to which Y belongs II. period to which Z belongs.\n(ii) What is the number of protons present in an atom of Z?\n(iii) How many unpaired electrons are in an atom of Y?\n(iv) Write the formula of the compound formed between Y and Z\n(c) Name the type of bond(s) that exist(s) in each of the following compounds.\n(i) CaCl\\(_2\\); (ii) NH\\(_4\\)Cl; CCl\\(_4\\)\n(d) Describe how the conductance of a molar solution of ammonia compares to that of sodium hydroxide solution.\n(e) State the type of reaction illustrated by each of the following equations:\n(i) CH\\(_3\\)CH\\(_2\\)OH\\(_{(l)}\\) + CH\\(_3\\)COOH\\(_{(aq)}\\) \\(\\rightleftharpoons\\) CH\\(_3\\)COOC\\(_2\\)H\\(_5\\)\\(_{(l)}\\) + H\\(_2\\)O\\(_{(l)}\\)\n(ii) H\\(^+_{(aq)}\\) + OH\\(^-_{(aq)}\\) \\(\\to\\) H\\(_2\\)O\n(f) Determine the volume of the residual gas when 20.0cm\\(^3\\) of hydrogen was sparked with 15.0cm\\(^3\\) of oxygen and the resulting mixture cooled to room temperature.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "c0fa2b30bb6fe5b1",
+"field": "explanation",
+"set": true,
+"format_only": true,
+"was": "f7268f63f218f87a",
+"new": "[b]Key idea:[/b] An element's block depends on which sub-shell its last or highest-energy electron enters: s-block (s), p-block (p), d-block (d) or f-block (f).[br][b]Why the answer is right:[/b][ul][*]Iron (Fe) has atomic number 26, with electron configuration \\([\\text{Ar}]\\,3d^{6}\\,4s^{2}\\).[*]Its last electron enters the 3d sub-shell, so it is a d-block element (a transition metal in Group 8).[/ul][b]Why the others are wrong:[/b][ul][*]Calcium: Calcium is an s-block element; its electron configuration ends in 4s², so its last electron enters an s sub-shell.[*]Lithium: Lithium is an s-block element; its outer electron is in the 2s sub-shell.[*]Silicon: Silicon is a p-block element; its outer electrons are in the 3p sub-shell.[/ul][b]Answer:[/b] lron[br][b]Watch out:[/b] Calcium is in the same period (period 4) as iron, so it may be picked by mistake, but period and block are different things; calcium's last electron goes into an s sub-shell.",
+"ofp": "bf7424ee12d237c8"
+},
+{
+"fp": "b6d5de30e8917609",
+"field": "option_a",
+"set": true,
+"format_only": true,
+"was": "ed176d3c7b353aee",
+"new": "\\(1s^{2}\\,2s^{2}\\,2p^{4}\\)",
+"ofp": "67bd99c16641f074"
+},
+{
+"fp": "b6d5de30e8917609",
+"field": "option_b",
+"set": true,
+"format_only": true,
+"was": "cfaafec655d0b286",
+"new": "\\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\)",
+"ofp": "67bd99c16641f074"
+},
+{
+"fp": "b6d5de30e8917609",
+"field": "option_c",
+"set": true,
+"format_only": true,
+"was": "72c770c8eaad888c",
+"new": "\\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{4}\\)",
+"ofp": "67bd99c16641f074"
+},
+{
+"fp": "b6d5de30e8917609",
+"field": "option_d",
+"set": true,
+"format_only": true,
+"was": "ff9721e571e366e7",
+"new": "\\(1s^{2}\\,2s^{2}\\,2p^{6}\\)",
+"ofp": "67bd99c16641f074"
+},
+{
+"fp": "b6d5de30e8917609",
+"field": "explanation",
+"set": true,
+"format_only": true,
+"was": "82f57d4bc13c0354",
+"new": "[b]Rule:[/b] An inert (noble) gas has a full outer shell of electrons, so its configuration ends in a full s and p subshell of the highest energy level.[br][b]Applying it:[/b][ul][*]Inert gases have a full outer shell: 2 electrons for helium, or 8 electrons (s² p⁶) for the others.[*]In \\(1s^{2}\\,2s^{2}\\,2p^{6}\\), the outer shell is the second shell, which holds 2s² and 2p⁶, a total of 8 electrons, so it is full.[*]This is the configuration of neon (atomic number 10), which is an inert gas.[/ul][b]Why the others are wrong:[/b][ul][*]\\(1s^{2}\\,2s^{2}\\,2p^{4}\\): The outer shell has only 6 electrons (\\(2s^{2}\\,2p^{4}\\)), so it is not full. This is oxygen, which is not inert.[*]\\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\): The outer shell is the third shell, which holds only 2 electrons (3s²). This is magnesium, which is not inert.[*]\\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{4}\\): The outer shell has only 6 electrons (\\(3s^{2}\\,3p^{4}\\)), so it is not full. This is sulphur, which is not inert.[/ul][b]Answer:[/b] \\(1s^{2}\\,2s^{2}\\,2p^{6}\\)[br][b]Remember:[/b] Find the outer shell first. Inert gases have 8 outer electrons (or 2 for helium), so look for a full outer s and p subshell.[br][b]Watch out:[/b] Choosing \\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\) because it contains a full 2p⁶ subshell, without noticing that the outermost shell holds only 2 electrons.",
+"ofp": "67bd99c16641f074"
+},
+{
+"fp": "3f4b53f8f3dab356",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "3f4b53f8f3dab356",
+"new": "Which of the following ions has the electron configuration 2, 8, 8?",
+"ofp": "1b97bfcfc6df02e7"
+},
+{
+"fp": "3f4b53f8f3dab356",
+"field": "explanation",
+"set": true,
+"format_only": true,
+"was": "c7c1a832450b8c9e",
+"new": "[b]Rule:[/b] For an ion, the number of electrons equals the atomic number minus the charge: a positive charge removes electrons and a negative charge adds them.[br][b]Applying it:[/b][ul][*]The configuration 2, 8, 8 has 2 + 8 + 8 = 18 electrons.[*]Chlorine has atomic number 17, so a chlorine atom has 17 electrons. Chloride, Cl⁻, gains one electron, giving 17 + 1 = 18 electrons.[*]So Cl⁻ has 2, 8, 8 and is the correct answer. (Cl⁻ in the question means Cl⁻.)[/ul][b]Why the others are wrong:[/b][ul][*]Na⁺: Sodium has 11 electrons; losing one gives 10 electrons, which is 2,8, not 2,8,8.[*]Mg²⁺: Magnesium has 12 electrons; losing two gives 10 electrons, which is 2,8, not 2,8,8.[*]F⁻: Fluorine has 9 electrons; gaining one gives 10 electrons, which is 2,8, not 2,8,8.[/ul][b]Answer:[/b] Cl⁻[br][b]Remember:[/b] Electrons in an ion = atomic number − charge. Check the total: 2, 8, 8 always adds up to 18.[br][b]Watch out:[/b] Choosing Na⁺, Mg²⁺ or F⁻ happens when the student finds the electron count (10) but forgets that the noble-gas arrangement 2, 8, 8 needs 18 electrons.",
+"ofp": "1b97bfcfc6df02e7"
+},
+{
+"fp": "1fc953d3edfe5c8f",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "1fc953d3edfe5c8f",
+"new": "An element with the electron configuration of \\(1s^{2}\\,2s^{2}\\,2p^{6}\\) would have a combining power of",
+"ofp": "5addf54be222c594"
+},
+{
+"fp": "1fc953d3edfe5c8f",
+"field": "explanation",
+"set": true,
+"format_only": true,
+"was": "13206e83ff7f4eba",
+"new": "[b]Rule:[/b] An element's combining power (valency) is the number of electrons it must lose, gain or share to get a full outer shell, so a full outer shell gives a combining power of zero.[br][b]Applying it:[/b][ul][*]The configuration \\(1s^{2}\\,2s^{2}\\,2p^{6}\\) has 2 + 2 + 6 = 10 electrons, so the element is neon.[*]The outer shell (second shell) is \\(2s^{2}\\,2p^{6}\\), which holds 8 electrons. That is a full octet.[*]An atom with a full outer shell does not need to lose, gain or share electrons, so its combining power is 0.[/ul][b]Why the others are wrong:[/b][ul][*]2: This is the number of electrons in the 1s or 2s subshell, but those are not the outer-shell electrons that take part in bonding.[*]6: This is only the number of 2p electrons. It ignores the rest of the outer shell and does not show how many electrons are needed for bonding.[*]8: This is the number of electrons in the full outer shell, but combining power counts electrons needed to bond, and a full shell needs none.[/ul][b]Answer:[/b] 0[br][b]Remember:[/b] Noble gases have full outer shells (8 electrons, or 2 for helium), so their combining power is zero.[br][b]Watch out:[/b] Choosing 8 counts the outer-shell electrons but forgets that a full shell needs no more electrons, so the combining power is 0.",
+"ofp": "5addf54be222c594"
+},
+{
+"fp": "64b32031a8eddb8d",
+"field": "explanation",
+"set": true,
+"format_only": true,
+"was": "376fe5d8b3591c7a",
+"new": "[b]Key idea:[/b] A metal combined with a non-metal forms an ionic compound, in which electrons are transferred so that both ions reach stable octets and the charges balance.[br][b]Why the answer is right:[/b][ul][*]Element 20 is calcium (2, 8, 8, 2). It is a metal and loses 2 electrons to form Ca²⁺.[*]Element 8 is oxygen (2,6). It is a non-metal and gains 2 electrons to form O²⁻.[*]A metal and a non-metal form an ionic bond by electron transfer, so the compound is ionic.[*]The charges of +2 and −2 balance in a 1:1 ratio, so the formula is AY (CaO).[/ul][b]Why the others are wrong:[/b][ul][*]a covalent compound, AY is formed: A metal and a non-metal bond ionically by transferring electrons, not by sharing them, so it cannot be covalent.[*]an ionic compound, A₂Y is formed: Calcium forms Ca²⁺, so one Ca balances one O²⁻, giving a 1:1 ratio, not 2:1.[*]a covalent compound, _AY₂ is formed: The bonding is ionic, not covalent, and the ratio is 1:1 rather than AY₂.[/ul][b]Answer:[/b] an ionic compound AY is formed[br][b]Remember:[/b] Metal + non-metal = ionic. Use the group numbers to find the ion charges, then balance them to get the formula.[br][b]Watch out:[/b] Choosing the covalent option because the elements are both common in everyday compounds; the metal–non-metal pair decides the bond type.",
+"ofp": "efec30a726680ebb"
+},
+{
+"fp": "2b687a28f2df3550",
+"field": "option_a",
+"set": true,
+"format_only": true,
+"was": "cdd207783a42c7d5",
+"new": "\\(1s^{2}\\,2s^{1}\\,2p^{1}\\)",
+"ofp": "f7d04a7d7498a85d"
+},
+{
+"fp": "2b687a28f2df3550",
+"field": "option_b",
+"set": true,
+"format_only": true,
+"was": "3de55f3d5fbebc01",
+"new": "\\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{1}\\,3p^{1}\\)",
+"ofp": "f7d04a7d7498a85d"
+},
+{
+"fp": "2b687a28f2df3550",
+"field": "option_c",
+"set": true,
+"format_only": true,
+"was": "62ad5b1c4d54cca2",
+"new": "\\(1s^{2}\\,2s^{1}\\,2p^{3}\\)",
+"ofp": "f7d04a7d7498a85d"
+},
+{
+"fp": "2b687a28f2df3550",
+"field": "option_d",
+"set": true,
+"format_only": true,
+"was": "a232a217a2c8f683",
+"new": "\\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{0}\\)",
+"ofp": "f7d04a7d7498a85d"
+},
+{
+"fp": "2b687a28f2df3550",
+"field": "explanation",
+"set": true,
+"format_only": true,
+"was": "7f8affb89f4c358f",
+"new": "[b]Key idea:[/b] In the ground state, electrons fill the lowest-energy orbitals first (Aufbau principle), so the 2s orbital is full before any electron enters 2p, and the 3s orbital is full before 3p.[br][b]Why the answer is right:[/b][ul][*]The ground state is the lowest-energy arrangement, so orbitals fill in order: 1s, then 2s, then 2p, then 3s, then 3p.[*]\\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{0}\\) fills 1s (2 electrons), 2s (2 electrons) and 2p (6 electrons) completely before anything else. It has 10 electrons in total, which is neon.[*]3s⁰ means the 3s orbital is empty, which is allowed because no electrons have been placed in higher orbitals. So this is the lowest-energy arrangement.[*]The other options each leave a lower orbital unfilled while a higher one has electrons, so they are excited states.[/ul][b]Why the others are wrong:[/b][ul][*]\\(1s^{2}\\,2s^{1}\\,2p^{1}\\): The 2s orbital has only one electron while 2p has one, so an electron has been moved up from 2s to 2p. This is an excited state.[*]\\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{1}\\,3p^{1}\\): The 3s orbital has one electron while 3p has one, so the 3s electron has been promoted to 3p. This is an excited state.[*]\\(1s^{2}\\,2s^{1}\\,2p^{3}\\): The 2s orbital has only one electron while 2p already has three. The 2s orbital should be filled first, so this is an excited state.[/ul][b]Answer:[/b] \\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{0}\\)[br][b]Remember:[/b] Fill orbitals in order (1s, 2s, 2p, 3s, 3p) and fill each one completely before moving to the next, as in a staircase.[br][b]Watch out:[/b] Choosing the option with a \\(3s^{1}\\,3p^{1}\\) or \\(2s^{1}\\,2p^{3}\\) pattern happens when students count the total electrons and forget that the lower sub-levels must be full before a higher one is used.",
+"ofp": "f7d04a7d7498a85d"
+},
+{
+"fp": "bddf20624a038ced",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "bddf20624a038ced",
+"new": "The element with electron configuration \\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{1}\\) belongs to",
+"ofp": "757c04a0965f91a2"
+},
+{
+"fp": "bddf20624a038ced",
+"field": "explanation",
+"set": true,
+"format_only": true,
+"was": "679100df7b532feb",
+"new": "[b]Rule:[/b] The block is set by the subshell that receives the last electron, the period by the highest energy level (main shell number), and the group by the number of valence electrons.[br][b]Applying it:[/b][ul][*]The highest main energy level is 3 (3s and 3p), so the element is in period 3.[*]The last electron enters a p subshell (\\(3p^{1}\\)), so the element is a p-block element.[*]Valence electrons are those in the outer shell: \\(3s^{2}\\) and \\(3p^{1}\\), giving 2 + 1 = 3 electrons. Three valence electrons means group 3 (group IIIA, also written 13).[*]So the element is p-block, period 3, group 3.[/ul][b]Why the others are wrong:[/b][ul][*]s-block period 3, group 1: Group 1 needs one outer electron in an s subshell, but this atom's last electron is in a p subshell, not an s subshell.[*]p-block, period 3, group 2: Group 2 would need only 2 valence electrons. This counts the \\(3s^{2}\\) pair and leaves out the \\(3p^{1}\\) electron.[*]s-block, period 3, group 3: There is no s-block group 3. The last electron is in a p subshell, so the element cannot be s-block.[/ul][b]Answer:[/b] p-block, period 3, group 3[br][b]Remember:[/b] Last subshell letter gives the block (s, p, d, f). Highest shell number gives the period. Outer s and p electrons added together give the group (for p-block, add 10 to get the group number, so 3 valence electrons gives group 13).[br][b]Watch out:[/b] Choosing group 2 comes from counting only the \\(3s^{2}\\) electrons and forgetting the single \\(3p^{1}\\) electron.",
+"ofp": "757c04a0965f91a2"
+},
+{
+"fp": "363ca2af7e187fbf",
+"field": "option_a",
+"set": true,
+"format_only": true,
+"was": "b7ab1b2742e483cc",
+"new": "\\([\\text{Ar}]\\,4s^{2}\\,3d^{6}\\)",
+"ofp": "54c5e3f63bdacb69"
+},
+{
+"fp": "363ca2af7e187fbf",
+"field": "option_b",
+"set": true,
+"format_only": true,
+"was": "6ffc89bd834c47d6",
+"new": "\\([\\text{Ar}]\\,4s^{2}\\,3d^{3}\\)",
+"ofp": "54c5e3f63bdacb69"
+},
+{
+"fp": "363ca2af7e187fbf",
+"field": "option_c",
+"set": true,
+"format_only": true,
+"was": "0321f26bf8197edb",
+"new": "\\([\\text{Ar}]\\,4s^{1}\\,3d^{4}\\)",
+"ofp": "54c5e3f63bdacb69"
+},
+{
+"fp": "363ca2af7e187fbf",
+"field": "option_d",
+"set": true,
+"format_only": true,
+"was": "48339512234ce415",
+"new": "\\([\\text{Ar}]\\,4s^{0}\\,3d^{5}\\)",
+"ofp": "54c5e3f63bdacb69"
+},
+{
+"fp": "363ca2af7e187fbf",
+"field": "explanation",
+"set": true,
+"format_only": true,
+"was": "2fd15cca6ed0f728",
+"new": "[b]Rule:[/b] When an atom loses electrons to form a positive ion, electrons are removed first from the outermost shell (4s) and then from the 3d subshell.[br][b]Applying it:[/b][ul][*]Iron has atomic number 26, so a neutral Fe atom has 26 electrons: \\([\\text{Ar}]\\,4s^{2}\\,3d^{6}\\).[*]Fe³⁺ has lost 3 electrons, so it has 26 − 3 = 23 electrons left in total.[*]The first 2 electrons are lost from the 4s subshell, leaving 4s⁰.[*]The third electron is lost from the 3d subshell, leaving 3d⁵. So the configuration is \\([\\text{Ar}]\\,4s^{0}\\,3d^{5}\\).[/ul][b]Why the others are wrong:[/b][ul][*]\\([\\text{Ar}]\\,4s^{2}\\,3d^{6}\\): This is the configuration of the neutral iron atom, which has not lost any electrons.[*]\\([\\text{Ar}]\\,4s^{2}\\,3d^{3}\\): This removes all 3 electrons from 3d, but the 4s electrons are lost first.[*]\\([\\text{Ar}]\\,4s^{1}\\,3d^{4}\\): The electron total is right, but the 4s electrons must be removed before any 3d electrons, so 4s should be empty.[/ul][b]Answer:[/b] \\([\\text{Ar}]\\,4s^{0}\\,3d^{5}\\)[br][b]Remember:[/b] Positive ions lose electrons from the highest energy level first: 4s before 3d.[br][b]Watch out:[/b] Removing the 3 electrons from 3d (giving 3d³ with 4s² kept) ignores that the 4s electrons are lost first.",
+"ofp": "54c5e3f63bdacb69"
+},
+{
+"fp": "56e6a2168d1ca81b",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "6ac7bc4505035d7c",
+"new": "a)(i) Ion: (Electrically) charged atom or group of atoms formed from an atom by loss or gain of electron.\n\n(ii) Isotopes: Atoms of the same element with the same number of protons but different number of neutrons/Mass number\n\n(b)(i) I. \\(_{(12)}\\)Mg — \\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\)\n\n\\(_{(13)}\\)Al — \\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{1}\\)\n\nII. The 3p electron in Aluminium is slightly further away from the nucleus than the 3s electron of magnesium. The shielding / screening effect by the inner electrons is more in Al than in Mg. These two effects outweigh the increase in nuclear charge of Al, hence nuclear attraction for 3s is greater than the 3p.\n\nOR\n\nThe 3s outermost orbital in Mg is fully filled and is therefore more stable than the 3p orbital in Al which is neither completely filled nor half-filled and, hence less stable. OR\n\n3s orbital of Mg is close to the nucleus than the 3p orbital of Al, hence the nuclear attraction for the 3s is greater than the 3p.\n\n(ii) Na\\(_2\\)O, MgO, P\\(_4\\)O\\(_{(10)}\\), SO\\(_3\\), Cl\\(_2\\)O\\(_7\\), SO\\(_2\\), Na\\(_2\\)O\\(_2\\)\n\n(c)(i) Allotropes are different forms of the same element in the same physical state.\n\n(ii) Diamond and graphite.\n\n(iii) Diamond —For making jewellery.\n\n—For cutting hardly surface materials.\n\n—Making abrassives\n\n(ii) Graphite —As a lubricant.\n\n—For making pencals.\n\n—For making electrodes.\n\n—Neutron moderator.\n\n—Making crucibles.\n\nd)(i) —Colourless.\n\n—Has choking smell.\n\n—Denser than air.\n\n—Fumes in moist air.\n\n—Soluble in water.\n\n(ii) 2NaCl + H\\(_2\\)SO\\(_4\\) --> Na\\(_2\\)SO\\(_4\\) + 2HCl\n\nOR\n\nNaCl + H\\(_2\\)SO\\(_4\\) \\(\\to\\) NaHSO\\(_4\\) + HCl\n\ne) Mass of W = 5.68mg = \\(5.68 \\times 10^{-3}\\)g\n\nMoles of W = \\(\\frac{5.68 x 10^3}{28}\\)\n\n= \\(2.03 \\times 10^{-4}\\) moles",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "56e6a2168d1ca81b",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "be7d8b3ecd892928",
+"new": "a)(i) Ion: (Electrically) charged atom or group of atoms formed from an atom by loss or gain of electron.\n\n(ii) Isotopes: Atoms of the same element with the same number of protons but different number of neutrons/Mass number\n\n(b)(i) I. \\(_{(12)}\\)Mg — \\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\)\n\n\\(_{(13)}\\)Al — \\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{1}\\)\n\nII. The 3p electron in Aluminium is slightly further away from the nucleus than the 3s electron of magnesium. The shielding / screening effect by the inner electrons is more in Al than in Mg. These two effects outweigh the increase in nuclear charge of Al, hence nuclear attraction for 3s is greater than the 3p.\n\nOR\n\nThe 3s outermost orbital in Mg is fully filled and is therefore more stable than the 3p orbital in Al which is neither completely filled nor half-filled and, hence less stable. OR\n\n3s orbital of Mg is close to the nucleus than the 3p orbital of Al, hence the nuclear attraction for the 3s is greater than the 3p.\n\n(ii) Na\\(_2\\)O, MgO, P\\(_4\\)O\\(_{(10)}\\), SO\\(_3\\), Cl\\(_2\\)O\\(_7\\), SO\\(_2\\), Na\\(_2\\)O\\(_2\\)\n\n(c)(i) Allotropes are different forms of the same element in the same physical state.\n\n(ii) Diamond and graphite.\n\n(iii) Diamond —For making jewellery.\n\n—For cutting hardly surface materials.\n\n—Making abrassives\n\n(ii) Graphite —As a lubricant.\n\n—For making pencals.\n\n—For making electrodes.\n\n—Neutron moderator.\n\n—Making crucibles.\n\nd)(i) —Colourless.\n\n—Has choking smell.\n\n—Denser than air.\n\n—Fumes in moist air.\n\n—Soluble in water.\n\n(ii) 2NaCl + H\\(_2\\)SO\\(_4\\) --> Na\\(_2\\)SO\\(_4\\) + 2HCl\n\nOR\n\nNaCl + H\\(_2\\)SO\\(_4\\) \\(\\to\\) NaHSO\\(_4\\) + HCl\n\ne) Mass of W = 5.68mg = \\(5.68 \\times 10^{-3}\\)g\n\nMoles of W = \\(\\frac{5.68 x 10^3}{28}\\)\n\n= \\(2.03 \\times 10^{-4}\\) moles",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "044df2af3d631876",
+"field": "explanation",
+"set": true,
+"format_only": true,
+"was": "86fd5e34ba6485ad",
+"new": "[b]Rule:[/b] Write the electron configuration of the element, then use Hund's rule to count the electrons that sit alone in their orbitals.[br][b]Applying it:[/b][ul][*]Atomic number 8 means the atom has 8 electrons, and the element is oxygen.[*]Its configuration is \\(1s^{2}\\,2s^{2}\\,2p^{4}\\).[*]The 2p sub-shell has three orbitals and four electrons. By Hund's rule, electrons fill each orbital singly before any pair forms, so the first three go into separate orbitals and the fourth pairs with one of them.[*]That leaves 2 orbitals with a single electron, so there are 2 unpaired electrons.[/ul][b]Why the others are wrong:[/b][ul][*]4: This counts all four 2p electrons as unpaired, but one 2p orbital holds a pair.[*]6: This wrongly counts every p-type electron or orbital as unpaired, ignoring pairing.[*]8: This is the total number of electrons in the atom, not the number that are unpaired.[/ul][b]Answer:[/b] 2[br][b]Remember:[/b] For p⁴, count unpaired electrons as 4 − 2 = 2, since the first three electrons take separate orbitals and the fourth pairs with one of them.[br][b]Watch out:[/b] Choosing 4 by counting all four 2p electrons as unpaired, when one orbital holds a pair.",
+"ofp": "8796c718b87ed9f8"
+},
+{
+"fp": "f0a1171f5a97c34d",
+"field": "explanation",
+"set": true,
+"format_only": true,
+"was": "9d049946d13e57e2",
+"new": "[b]Rule:[/b] A metal combined with a non-metal forms an ionic compound, in which the metal gives electrons to the non-metal, and the metal's symbol is written first.[br][b]Applying it:[/b][ul][*]Atomic number 20 is calcium (Y), a metal, with electron arrangement 2, 8, 8,2. It loses 2 electrons to form Ca\\(^{2+}\\).[*]Atomic number 8 is oxygen (Z), a non-metal, with electron arrangement 2,6. It gains 2 electrons to form O\\(^{2-}\\).[*]A metal with a non-metal gives an ionic compound, so the answer is ionic.[*]The ions combine in a 1:1 ratio, giving CaO, which is written as YZ.[/ul][b]Why the others are wrong:[/b][ul][*]A covalent compound , YZ is formed: Covalent bonding happens between non-metals sharing electrons, but calcium is a metal, so the bond is ionic.[*]A covalent compound, ZY is formed: This is wrong on the bond type and on the order of the symbols.[*]An ionic compound, ZY is formed: The bond type is right, but the metal symbol (Y) is written first, so the formula is YZ, not ZY.[/ul][b]Answer:[/b] An ionic compound, YZ is formed[br][b]Remember:[/b] Metal + non-metal = ionic; non-metal + non-metal = covalent. The metal's symbol is always written first.[br][b]Watch out:[/b] Writing the non-metal's symbol first, which gives ZY instead of YZ.",
+"ofp": "146c220b5a932128"
+},
+{
+"fp": "d5ef6f725a6f628f",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "70e44a39c6ab70bc",
+"new": "(a)(i) Isotopy\n\n(ii) They have different mass numbers or number of neutrons.\n\n(iii) —Hydrogen, —Chlorine. —Carbon, —Oxygen.\n\n(iv) \\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{5}\\)\n\n(b)(i) 1. DIFFERENCES IN PHYSICAL PROPERTIES\n\n[table: METALS | NON — METALS ; Good conductors of heat and electricity | Poor conductors of heat and electricity ; Malleable - can be beaten into thin sheets | Not malleable / brittle ; Ductile — can be stretched into wire | Non ductile / biittle ; Possess metallic luster | Do not possess metallic luster ; Are sonorous | Not sonorous ; Solid at room temperature except mercury / high melting point | Solids, liquids or gases at room temperature / low melting point]\n\n2. DIFFERENCES IN CHEMICAL PROPERTIES\n\n[table: METALS NON | METALS ; Lose their valence electrons easily / ionize by electron loss | Gain or share valence electrons easily / ionize by electron gain ; Form oxides that are basic / amphoteric | Form oxides that are acidic / neutral ; Are good reducing agents | Are good oxidizing agents ; Have lower electro negativities | Have higher electro negativities ; Have low ionization energy | Have high ionization energy ; (Some reactive metals) react with dilute acids to give off hydrogen | Do not react with dilute acids to give off hydrogen.]\n\n(ii) (l) BeO, Al\\(_2\\)O\\(_3\\), ZnO, SnO\\(_2\\), PbO, PbO\\(_2\\)\n\n(II) LiH, NaH, KH, CaCO\\(_3\\) MgH\\(_2\\)\n\n(III) Li\\(_2\\)CO\\(_3\\), BeCO\\(_3\\), MgCO\\(_3\\), CaCO\\(_3\\), ZnCO\\(_3\\), PbCO\\(_3\\)\n\n(IV) AlCl\\(_3\\), MgCl\\(_2\\), PCl\\(_3\\), SiCl\\(_4\\), NH\\(_4\\)Cl\n\n(c)(i) - form coloured compounds / ions, - exhibit variable oxidation states. - form complex compounds / ion. - have magnetic properties (paramagnetism). - have catalytic properties.\n\n(ii) —> \\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{6}\\,3d^{10}\\,4s^{2}\\) are fully filled\n\n(d) Mr(MgCO\\(_3\\)) = 24 + 12 + (16 x 3) 84\n\nMr(Na\\(_2\\)CO\\(_3\\)) = (23 x 2) +12 + (3 x 16) = 106\n\nmoles of MgCO\\(_3\\) = \\(\\frac{3.36}{84}\\) = 0.04\n\nmoles of Na\\(_2\\)CO\\(_3\\) = moles of MgCO\\(_3\\) = 0.04\n\nmass of NaCO\\(_3\\) = 0.04 x106 = 4.24g\n\nOR\n\nMr(MgCO\\(_3\\)) = 24 + 12 + (1 6 x 3) 84\n\nMr(Na\\(_2\\)CO\\(_3\\)) = (23 x 2) +12 + (3 x 16) = 106\n\n84g of MgCO\\(_3\\) produced from 10\\(^6\\)g Na\\(_2\\)CO\\(_3\\)\n\n3.36g of MgCO\\(_3\\) will be produced\n\nFrom 106 x \\(\\frac{3.36}{84}\\) = 4.24g",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "687c86472951de62",
+"field": "explanation",
+"set": true,
+"format_only": true,
+"was": "2eeb2480cb695386",
+"new": "[b]Rule:[/b] Electrons are removed from the 4s subshell before the 3d subshell when a transition metal forms a positive ion, so an ion with no 3d electrons must have lost all of its 3d electrons as well as its 4s electrons.[br][b]Applying it:[/b][ul][*]Scandium has atomic number 21, so its configuration is \\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{6}\\,3d^{1}\\,4s^{2}\\).[*]Sc³⁺ loses 3 electrons: first the two 4s electrons, then the single 3d electron.[*]This leaves \\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{6}\\), which is the argon configuration, with no electrons in the 3d subshell.[/ul][b]Why the others are wrong:[/b][ul][*]\\(Zn^{2+}\\): Zn²⁺ loses only its two 4s electrons, so its 3d subshell is still full with 10 electrons.[*]Cu: Copper atoms have a full 3d¹⁰ subshell and a single 4s electron, so they still have 3d electrons.[*]\\(Mn\\): Manganese has \\(3d^{5}\\,4s^{2}\\), so it still has five electrons in the 3d subshell.[/ul][b]Answer:[/b] \\(Sc^{3+}\\)[br][b]Remember:[/b] Ions lose 4s electrons before 3d electrons. Sc³⁺ is the only option that loses its one 3d electron too.[br][b]Watch out:[/b] Thinking Zn²⁺ has lost its 3d electrons, when only its two 4s electrons are removed and the full 3d¹⁰ subshell remains.",
+"ofp": "1734b9a01a6fd83c"
+},
+{
+"fp": "882c85e4a85493b1",
+"field": "explanation",
+"set": true,
+"format_only": true,
+"was": "9acd62eae461712e",
+"new": "[b]Rule:[/b] A metal's metallic bond gets stronger when it has more valence electrons to share in the sea of delocalised electrons and its ions are smaller and more highly charged.[br][b]Applying it:[/b][ul][*]Electron arrangements: Al is 2, 8, 3 (3 valence electrons); Mg is 2, 8, 2 (2); Na and K each have 1.[*]Al has the most valence electrons, so it contributes the most delocalised electrons to the metallic bond.[*]Al is also a small atom with a high charge (Al³⁺), so its positive ions pull harder on the electron sea.[*]So Al has the strongest metallic bond.[/ul][b]Why the others are wrong:[/b][ul][*]\\(_{12}Mg\\): Mg has only 2 valence electrons, fewer than Al's 3, so its metallic bond is weaker.[*]\\(_{11}Na\\): Na has only 1 valence electron and a larger atom than Mg, so its metallic bond is weaker.[*]\\(_{19}K\\): K has 1 valence electron and the largest atom here, so its metallic bond is the weakest.[/ul][b]Answer:[/b] \\(_{13}Al\\)[br][b]Remember:[/b] Stronger metallic bond = more valence electrons + smaller ion. Go across Period 3 and the bond gets stronger.[br][b]Watch out:[/b] Choosing Mg comes from counting only its 2 valence electrons and missing that Al has one more.",
+"ofp": "f46d49b8075aeda9"
+},
+{
+"fp": "00da9ceb2ee439d3",
+"field": "option_b",
+"set": true,
+"format_only": true,
+"was": "13d9df12604236e5",
+"new": "\\(2p_{x}\\)",
+"ofp": "e0701345c4f3426a"
+},
+{
+"fp": "00da9ceb2ee439d3",
+"field": "explanation",
+"set": true,
+"format_only": true,
+"was": "36179a5945fb0162",
+"new": "[b]Rule:[/b] Valence electrons are the electrons in the outermost occupied shell, and they fill the orbitals in the order given by the Aufbau principle.[br][b]Applying it:[/b][ul][*]Magnesium has atomic number 12, so it has 12 electrons.[*]Filling in order: 1s² (2 electrons), 2s² (2 more), 2p⁶ (6 more), 3s² (2 more). The total is 2 + 2 + 6 + 2 = 12.[*]The outermost occupied shell is n = 3, and its only electrons are the 2 in the 3s orbital. These are the valence electrons.[/ul][b]Why the others are wrong:[/b][ul][*]\\(2p_{x}\\): The 2p orbitals are full with inner-shell electrons, and they lie in the second shell, which is not the outermost.[*]2s orbital: The 2s orbital is filled and belongs to the second shell, so its electrons are inner electrons, not valence electrons.[*]1s orbital: The 1s orbital is the innermost orbital and is filled with core electrons, so it holds no valence electrons.[/ul][b]Answer:[/b] 3s orbital[br][b]Remember:[/b] Write the full electron configuration first; the valence electrons are the ones in the highest-numbered shell (here 3s²).[br][b]Watch out:[/b] Choosing \\(2p_{x}\\) or 2s happens when a student thinks the last orbital filled in the 2p or 2s set is the valence location, forgetting that Mg's highest shell is 3.",
+"ofp": "e0701345c4f3426a"
+},
+{
+"fp": "44134a91b2af702b",
+"field": "option_a",
+"set": true,
+"format_only": true,
+"was": "1adc08bf82be5894",
+"new": "\\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{6}\\,4s^{2}\\,3d^{4}\\)",
+"ofp": "233158782cce4f16"
+},
+{
+"fp": "44134a91b2af702b",
+"field": "option_b",
+"set": true,
+"format_only": true,
+"was": "482a2dab00044a2b",
+"new": "\\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{6}\\,3d^{6}\\)",
+"ofp": "233158782cce4f16"
+},
+{
+"fp": "44134a91b2af702b",
+"field": "option_c",
+"set": true,
+"format_only": true,
+"was": "0959f87c168d6b36",
+"new": "\\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3d^{4}\\,4s^{1}\\)",
+"ofp": "233158782cce4f16"
+},
+{
+"fp": "44134a91b2af702b",
+"field": "option_d",
+"set": true,
+"format_only": true,
+"was": "ff78a481e82393f4",
+"new": "\\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{6}\\,4s^{1}\\,3d^{5}\\)",
+"ofp": "233158782cce4f16"
+},
+{
+"fp": "44134a91b2af702b",
+"field": "explanation",
+"set": true,
+"format_only": true,
+"was": "4fcc38b3cdf4fe5a",
+"new": "[b]Rule:[/b] Chromium is an exception to the normal filling order: one 4s electron moves to 3d so that the 3d subshell is half-filled, which is more stable.[br][b]Applying it:[/b][ul][*]Chromium has 24 electrons, so its configuration must add up to 24.[*]The normal filling order would put 2 electrons in 4s and 4 in 3d, giving \\(3d^{4}\\,4s^{2}\\).[*]A half-filled d subshell (d⁵) is more stable, so one 4s electron moves into 3d. This gives \\(4s^{1}\\,3d^{5}\\).[*]The configuration \\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{6}\\,4s^{1}\\,3d^{5}\\) has 2+2+6+2+6+1+5 = 24 electrons and the half-filled 3d⁵, so it is correct.[/ul][b]Why the others are wrong:[/b][ul][*]\\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{6}\\,4s^{2}\\,3d^{4}\\): This follows the normal filling order, but it ignores the extra stability of a half-filled 3d subshell.[*]\\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{6}\\,3d^{6}\\): It has 24 electrons, but it has no 4s electrons and the 3d subshell is not the correct filling for chromium.[*]\\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3d^{4}\\,4s^{1}\\): It leaves out the 3p⁶ subshell and totals only 17 electrons, so it cannot be chromium.[/ul][b]Answer:[/b] \\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{6}\\,4s^{1}\\,3d^{5}\\)[br][b]Remember:[/b] Chromium and copper are the two exceptions: a half-filled (d⁵) or full (d¹⁰) d subshell is more stable, so one 4s electron moves into 3d.[br][b]Watch out:[/b] Writing the normal filling order (\\(3d^{4}\\,4s^{2}\\)) forgets that a half-filled 3d subshell is more stable for chromium.",
+"ofp": "233158782cce4f16"
+},
+{
+"fp": "fc3469a9ce91279d",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "fc3469a9ce91279d",
+"new": "The number of electrons in the 3d orbital of \\(_{24}\\)Cr is",
+"ofp": "b0982ad60d315a21"
+},
+{
+"fp": "fc3469a9ce91279d",
+"field": "explanation",
+"set": true,
+"format_only": true,
+"was": "1e8b6941ecb230a5",
+"new": "[b]Key idea:[/b] Chromium (Z = 24) is an exception to the normal filling order: one electron moves from 4s into 3d to give a half-filled 3d sub-shell, so 3d has 5 electrons.[br][b]Why the answer is right:[/b][ul][*]Chromium has 24 electrons in total.[*]Its electron configuration is \\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{6}\\,3d^{5}\\,4s^{1}\\), which is written as \\([\\text{Ar}]\\,3d^{5}\\,4s^{1}\\).[*]The 3d orbitals therefore hold 5 electrons.[/ul][b]Why the others are wrong:[/b][ul][*]4: This comes from the simple filling rule (\\(4s^{2}\\,3d^{4}\\)), but chromium moves one electron from 4s to 3d to get a half-filled d sub-shell.[/ul][b]Answer:[/b] \\(5\\)[br][b]Remember:[/b] Chromium and copper are the two common exceptions: move one electron from 4s into 3d to get a half-full (Cr) or full (Cu) d sub-shell.[br][b]Watch out:[/b] Using the normal filling order (4s² then 3d⁴) gives 4 electrons in 3d, which forgets the chromium exception.",
+"ofp": "b0982ad60d315a21"
+},
+{
+"fp": "599ffab6fecae22d",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "4b70fbce80a29247",
+"new": "(a) (i) - All elements consist of atoms which are indivisible\n\n- Atoms can neither be created nor destroyed\n\n- The atoms of an element are all alike but differ from those / atoms of other elements\n\n- When atoms combine with other atoms they do so in simple ratios\n\n[b]-[/b] All chemical changes result from the combination or separation of atoms\n\n(ii) If A and B form more than one compound, since the atoms are indivisible[b],[/b] combination will be in (simple) integral ratios[b],[/b] as mass of atom of each element is fixed.\n\n(b) (i) - soap\n\n- margarine\n\n- propan – 1, 2, 3 - triol / glycerine\n\n[img: /static/uploads/mock_jamb/a8064182436170fb.png]\n\nAlkaline hydrolysis gives soap / propan-1, 2, 3-triol\n\n(c) Atomic radii increases down the group and decreases across the period hence the size of Beryllium (Be) is about the same as the size of Aluminium (Al)[b].[/b] The charge densities of Be\\(^{2+}\\) and Al\\(^{3+}\\) cause almost the same effect.\n\n[b]OR[/b]\n\nPeriodic properties increase / decrease from left to right and decrease / increase down the group in the periodic table. A diagonal relationship [b]/[/b] similar properties exist between a pair of diagonally adjacent elements in the second and third periods of the periodic table as in the case of Be and Al.\n\n(d) I\\(_2\\) + 2Na\\(_2\\)S\\(_2\\)O\\(_3\\) → 2NaI + Na\\(_2\\)S\\(_4\\)O\\(_6\\)",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "5f9d2e4e2314a88a",
+"field": "answer_text",
+"set": true,
+"format_only": true,
+"was": "12f61a8f545bce4d",
+"new": "(a)(i) Is the energy required to remove one mole of an electron from a gaseous atom.\n\nOR\n\nIs the minimum energy required to convert one mole of a gas of atom into one mole of a gaseous plus 1 ions\n\n(ii) \\(_{4}\\)Be: \\(1s^{2}\\,2s^{2}\\)\n\n\\(_{5}\\)B :\\(1s^{2}\\,2s^{2}\\,2p^{1}\\)\n\nThe electron to be removed from Be is in the 2s orbital which is closer to the nucleus, nuclear attraction is greater hence first ionization energy is greater but the electron to be removed from B is in the 2p orbital which is farther away from the nucleus, hence nuclear attraction is weaker hence first ionization energy is smaller.\n\nOR\n\n2p has less energy than 2s\n\nSo it is easier to remove an electron from 2p as the nuclear charge is weaker in 2p because 2p is further away from the nucleus. Hence, first ionization energy is small.\n\n(b) Q - It\n\nQ = 0.12 x 500\n\n= 60 C\n\n96500 = 1F\n\n= 60 C liberates 0.015g\n\n\\(\\therefore\\) 96500 will liberate \\(\\frac{96500}{60}\\) x 0.015\n\n= 24 g\n\nn((T\\(_{1}\\)) = \\(\\frac{m}{M}\\)\n\n= \\(\\frac{24}{48}\\) = 0.5mol\n\n1F = 0.5mol\n\n2F = 1mol\n\nhence charge = +2\n\n[b][u]Alternative A[/u][/b]\n\nQ = lt\n\n= 0.12 x 500\n\n= 60 C\n\n0.015 g of Ti is deposited by 60 C .\n\n\\(\\therefore\\) 48 g will be deposited by = \\(\\frac{60}{0.015}\\) x 45\n\n= 1920000\n\n96500 C\\(\\equiv\\) i mole of electron\n\n\\(\\therefore\\) 192000 C \\(\\frac{1}{96500}\\) x 192\n\n= 1.989\n\n\\(\\approx\\) 2.0 moles of electron\n\n\\(\\therefore\\) charge on Ti ion is +2\n\n[u]Alternate B[/u]\n\n\\(\\frac{m}{M} = \\frac{It}{nF}\\)\n\nn = \\(\\frac{Mlt}{mF}\\)\n\n= \\(\\frac{48 \\times 0.12 \\times 500}{0.015 \\times 96500}\\)\n\n= 1.989 \\(\\equiv\\) 2\n\n\\(\\therefore\\) Change on Ti ion is +2\n\n(c)(i) Alumina (Al\\(_{2}\\)\\(_{3}\\)) mixed with molten cryolite (Na\\(_{3}\\)AlF\\(_{6}\\))\n\n(i) - abundant deposits of bauxite\n\n- cheap source of electricity\n\n(d)(i) Is the ability of a substance to be attracted strongly into a magnetic field.\n\n(ii) I. \\(_{24}\\)Cr\\(^{2+}\\) - \\(1s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{6}\\,3d^{4}\\)\n\nunpaired electrons = 4\n\n\\(_{24}\\)Cr\\(^{6}\\) - \\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3d^{6}\\)\n\nunpaired electrons = 0\n\n(II) \\(_{24}\\)Cr\\(^{2+}\\)\n\nIII. The greater the number of unpaired electrons in the 3d - orbital, the| greater-the paramagnetism.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "b85925be9b31099e",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "b85925be9b31099e",
+"new": "The atom with the electron configuration \\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{6}\\,3d^{10}\\,4s^{2}\\,4p^{4}\\) is in",
+"ofp": "4404c5b17c0e3820"
+},
+{
+"fp": "6e68ca9f0d58aacd",
+"field": "explanation",
+"set": true,
+"format_only": true,
+"was": "95ff4aefbba2b802",
+"new": "[b]Rule:[/b] Write the electron configuration of Fe, remove electrons to form Fe³⁺, then count unpaired electrons in the d-orbitals using Hund's rule.[br][b]Applying it:[/b][ul][*]Fe has atomic number 26, so its configuration is \\([\\text{Ar}]\\,3d^{6}\\,4s^{2}\\).[*]Fe³⁺ loses 3 electrons: the 2 from 4s first, then 1 from 3d.[*]This leaves 3d⁵. The five d-orbitals each take one electron before any pair forms (Hund's rule), so all 5 electrons are unpaired.[/ul][b]Why the others are wrong:[/b][ul][*]4: This is the count for Fe²⁺ (3d⁶), which has only one electron removed from the d-orbitals.[*]2: This does not match any stable configuration of Fe³⁺; the d-electrons are all unpaired in 3d⁵.[*]3: This would need 3d³, which is not the configuration of Fe³⁺.[/ul][b]Answer:[/b] 5[br][b]Remember:[/b] Remove 4s electrons before 3d electrons when forming positive ions of transition metals. Half-filled d⁵ has five unpaired electrons.[br][b]Watch out:[/b] Removing only the two 4s electrons gives Fe²⁺ (3d⁶), which has 4 unpaired electrons.",
+"ofp": "0707bb1cc1cbf068"
+},
+{
+"fp": "a790c10206412da4",
+"field": "explanation",
+"set": true,
+"format_only": true,
+"was": "9dc0eea6235e4c31",
+"new": "[b]Key idea:[/b] An element's valence electrons are in its outermost shell, and the question asks which element has all of them in an s-orbital, which depends on its electronic configuration.[br][b]Why the answer is right:[/b][ul][*]Sodium has the configuration \\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{1}\\).[*]Its outermost (valence) electron is in the 3s orbital, which is an s-orbital.[*]The other three elements have valence electrons in p-orbitals as well, so only sodium fits.[/ul][b]Why the others are wrong:[/b][ul][*]Aluminum: Its configuration is \\(3s^{2}\\,3p^{1}\\), so some valence electrons are in a p-orbital.[*]Phosphorus: Its configuration is \\(3s^{2}\\,3p^{3}\\), so its valence electrons are in p-orbitals.[*]Carbon: Its configuration is \\(2s^{2}\\,2p^{2}\\), so its valence electrons include p-orbital electrons.[/ul][b]Answer:[/b] Sodium[br][b]Remember:[/b] Group 1 and Group 2 elements have valence electrons only in s-orbitals; Groups 3 to 8 have some in p-orbitals.[br][b]Watch out:[/b] Carbon can look tempting because it has two electrons in 2s, but its other two valence electrons are in 2p.",
+"ofp": "c2d4aea50b21e153"
+},
+{
+"fp": "9bbb168497b4a381",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "9bbb168497b4a381",
+"new": "The electron configuration \\(1s^{2}\\,2s^{2}\\,2p_{x}^{2}\\) contravenes the",
+"ofp": "4a3a71f0c324f91e"
+},
+{
+"fp": "12acd60da707113e",
+"field": "option_a",
+"set": true,
+"format_only": true,
+"was": "4892370f00a02dfc",
+"new": "\\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{6}\\,4s^{1}\\,3d^{10}\\)",
+"ofp": "9fb87b602e528e61"
+},
+{
+"fp": "12acd60da707113e",
+"field": "option_b",
+"set": true,
+"format_only": true,
+"was": "0ee5b7a0738836e3",
+"new": "\\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{6}\\,4s^{3}\\,3d^{9}\\)",
+"ofp": "9fb87b602e528e61"
+},
+{
+"fp": "12acd60da707113e",
+"field": "option_c",
+"set": true,
+"format_only": true,
+"was": "03b4faa18f64b988",
+"new": "\\(1s^{2}\\,2s^{2}\\,2p^{5}\\,3s^{2}\\,3p^{6}\\,4s^{2}\\,3d^{10}\\)",
+"ofp": "9fb87b602e528e61"
+},
+{
+"fp": "12acd60da707113e",
+"field": "option_d",
+"set": true,
+"format_only": true,
+"was": "b0bbfc9e379c9699",
+"new": "\\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{2}\\,4s^{1}\\,3d^{10}\\)",
+"ofp": "9fb87b602e528e61"
+},
+{
+"fp": "12acd60da707113e",
+"field": "explanation",
+"set": true,
+"format_only": true,
+"was": "8830850bfc207460",
+"new": "[b]Rule:[/b] Fill subshells in order of increasing energy (Aufbau principle), with the known exception that copper moves one electron from 4s into 3d to give a full 3d subshell.[br][b]Applying it:[/b][ul][*]Copper has atomic number 29, so it has 29 electrons.[*]Filling in order gives \\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{6}\\,3d^{9}\\,4s^{2}\\), but copper is an exception: one 4s electron moves to 3d to make 3d¹⁰ (a full d subshell is more stable).[*]So the configuration is \\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{6}\\,4s^{1}\\,3d^{10}\\). Counting: 2 + 2 + 6 + 2 + 6 + 1 + 10 = 29 electrons, which matches.[*]The option with this configuration is the correct answer. The written order puts 4s before 3d, which is acceptable because the 4s electron is still in the 4s subshell.[/ul][b]Why the others are wrong:[/b][ul][*]\\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{6}\\,4s^{3}\\,3d^{9}\\): A 4s subshell can hold at most 2 electrons, so 4s³ is impossible; the total is also 30, not 29.[*]\\(1s^{2}\\,2s^{2}\\,2p^{5}\\,3s^{2}\\,3p^{6}\\,4s^{2}\\,3d^{10}\\): The 2p subshell must be full (2p⁶) before electrons go into 3s, so 2p⁵ is wrong.[*]\\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{2}\\,4s^{1}\\,3d^{10}\\): The 3p subshell must be full (3p⁶) before electrons go into 4s, and the total is only 25 electrons, not 29.[/ul][b]Answer:[/b] \\(1s^2\\ 2s^2\\ 2p^6\\ 3s^2\\ 3p^6\\ 4s^1\\ 3d^{10}\\)[br][b]Remember:[/b] Copper is one of the exceptions: its 4s electron moves to 3d so that 3d is full (3d¹⁰).[br][b]Watch out:[/b] Forgetting the copper exception and writing \\(4s^{2}\\,3d^{9}\\) (not an option), or miscounting the electrons in the options.",
+"ofp": "9fb87b602e528e61"
+},
+{
+"fp": "57ac75496a47a16a",
+"field": "question_text",
+"set": true,
+"format_only": true,
+"was": "57ac75496a47a16a",
+"new": "The electron configuration of element Y is \\(1s^{2}\\,2s^{2}\\,2p^{6}\\,3s^{2}\\,3p^{4}\\). Y, therefore,",
+"ofp": "8de6d84f770cdb68"
+},
+{
+"fp": "57ac75496a47a16a",
+"field": "explanation",
+"set": true,
+"format_only": true,
+"was": "fb971fb5998cd185",
+"new": "[b]Rule:[/b] The electron configuration shows the atomic number, the period (from the highest shell number) and the group (from the valence electrons).[br][b]Applying it:[/b][ul][*]Add the superscripts: 2 + 2 + 6 + 2 + 4 = 16 electrons, so the atomic number is 16. This element is sulfur.[*]The highest shell is 3 (\\(3s^{2}\\,3p^{4}\\)), so the element is in period 3, not period 4.[*]The outer shell has 2 + 4 = 6 valence electrons, so the element is in group VI.[*]The 3p⁴ subshell has 2 unpaired electrons, not 3.[/ul][b]Why the others are wrong:[/b][ul][*]has mass number of 16: The configuration gives the number of electrons (atomic number 16), not the mass number, which also needs the number of neutrons.[*]has three unpaired electron: In 3p⁴ the four electrons fill the three p orbitals with two singles and one pair, so there are only 2 unpaired electrons.[*]belongs to period 4: The highest occupied shell is 3, so the element is in period 3.[/ul][b]Answer:[/b] belongs to group VI[br][b]Remember:[/b] Valence electrons give the group (6 valence electrons gives group VI), and the highest shell number gives the period.[br][b]Watch out:[/b] Taking the total of 16 electrons as the mass number, which gives the wrong option \"has mass number of 16\".",
+"ofp": "8de6d84f770cdb68"
+},
+{
+"fp": "782cbc7f5a08fd54",
+"field": "flag",
+"new": "wrong_answer",
+"note": "Bank check: two options are nature miracles. Calming the storm (the key) and Feeding the five thousand are both miracles over nature, so the question has two correct answers. Please replace one option (for example with a healing such as cleansing a leper) or accept both.",
+"ofp": "0a01022b288e7bd1"
 }
 ]
