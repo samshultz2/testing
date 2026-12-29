@@ -130,6 +130,13 @@ N['Redox'] = r"""
 - Oxidising and reducing agents.
 - Oxidation-number rules; IUPAC names.
 - Balancing redox equations; tests with KMnO₄, K₂Cr₂O₇ and KI.
+
+## Quick revision: memory hooks
+- 🧠 **"OIL RIG": Oxidation Is Loss, Reduction Is Gain** (of electrons).
+- 🧠 **"Oxidation number Up = Oxidised."**
+- 🧠 **"The reducing agent gets oxidised" — it gives its electrons away.**
+- 🧠 **"Dichromate: Orange to Green; Permanganate: Purple to clear."**
+- 🧠 **"Free element is zero; a compound adds to zero."**
 """
 
 N['Electrolysis'] = r"""
@@ -292,6 +299,17 @@ N['Electrolysis'] = r"""
 - Faraday's laws: Q = It, 96 500 C per mole of electrons.
 - Uses; cells and the electrochemical series; E°cell.
 - Corrosion and its prevention.
+
+## Quick revision: memory hooks
+- 🧠 **"AN OX and RED CAT":** ANode = OXidation, REDuction at the CAThode.
+- 🧠 **"PANIC": Positive Anode, Negative Is Cathode** (electrolysis).
+- 🧠 **"One faraday, one mole of electrons."**
+- 🧠 **"Copper anode dissolves to purify."**
+- 🧠 **"Rust needs Rain and Air."**
+- 🧠 **Series: "Please Stop Calling Me A Zebra, I Like Her Calling Me Smart Goat" — K, Na, Ca, Mg, Al, Zn, Fe, Pb, H, Cu, Hg, Ag, Au.**
+
+## Quick revision: relationships
+- **Q = It; moles of element = Q ÷ (nF); F = 96 500 C mol⁻¹.**
 """
 
 N['Energy changes'] = r"""
@@ -389,6 +407,15 @@ N['Energy changes'] = r"""
 - ΔH of formation, combustion, neutralisation, solution.
 - Q = mcΔT; bond energies; Hess's law.
 - Entropy; ΔG = ΔH − TΔS.
+
+## Quick revision: memory hooks
+- 🧠 **"EXothermic = heat EXits (ΔH −); ENdothermic = heat ENters (ΔH +)."**
+- 🧠 **"Ammonium salts chill the tube; acid and caustic soda heat it."**
+- 🧠 **"Making bonds Makes heat; Breaking bonds takes heat."**
+- 🧠 **"Neutralisation = −57"** for strong acid + strong base.
+- 🧠 **"Products minus Reactants"** (Hess).
+- 🧠 **"Gibbs: ΔG = ΔH − TΔS; negative goes."**
+- 🧠 **"Fewer gas molecules = less disorder (ΔS −)."**
 """
 
 N['Rates of reaction'] = r"""
@@ -481,6 +508,13 @@ N['Rates of reaction'] = r"""
 - Collision theory and activation energy.
 - Concentration, pressure, temperature, surface area, light, nature.
 - Catalysts, inhibitors; Arrhenius equation.
+
+## Quick revision: memory hooks
+- 🧠 **"CATS speed reactions": Concentration, Area, Temperature, Speeders (catalysts)** — plus light.
+- 🧠 **"Collide, with Energy, the right Way."**
+- 🧠 **"Catalysts cut the hill, not the depth"** — lower Eₐ, same ΔH.
+- 🧠 **"Ten degrees, double speed."**
+- 🧠 **"Powder reacts faster than lumps."**
 """
 
 N['Chemical equilibria'] = r"""
@@ -600,4 +634,12 @@ N['Chemical equilibria'] = r"""
 - Le Chatelier: concentration, pressure, temperature; catalysts don't shift it.
 - Haber, Contact and Ostwald conditions.
 - Kc expression and meaning; only temperature changes K.
+
+## Quick revision: memory hooks
+- 🧠 **"Equilibrium = equal rates, not equal amounts."**
+- 🧠 **"Le Chatelier is a contrarian":** whatever you do, it does the opposite.
+- 🧠 **"Squeeze → fewer gas molecules."**
+- 🧠 **"Heat helps the endothermic side."**
+- 🧠 **"Catalyst: faster, not further."**
+- 🧠 **"K = Products over Reactants; solids sit out; only temperature changes K."**
 """

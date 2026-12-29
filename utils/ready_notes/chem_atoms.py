@@ -120,6 +120,15 @@ N['Atomic structure'] = r"""
 - Z, A, neutrons, ions, isotopes, Ar from abundance.
 - Aufbau, Pauli, Hund; 4s before 3d; Cr and Cu exceptions.
 - Quantum numbers; s spherical, p dumb-bell.
+
+## Quick revision: memory hooks
+- 🧠 **"Z = Zee protons; A − Z = neutrons."**
+- 🧠 **"Isotopes: same Place (Z), different weight (A)."**
+- 🧠 **"Valence electrons decide the chemistry."**
+- 🧠 **"Shells = period, outer electrons = group."**
+- 🧠 **"Hund: Hotel rooms — one each before sharing."**
+- 🧠 **"Have No Fear Of Ice Cold Beer" for the diatomics: H, N, F, O, I, Cl, Br.**
+- 🧠 **"Transition valence = (n−1)d + ns."**
 """
 
 N['Periodicity'] = r"""
@@ -208,6 +217,14 @@ N['Periodicity'] = r"""
 - Across: smaller, more electronegative; down: bigger, more metallic.
 - Period 3 oxides basic → amphoteric → acidic.
 - Group I, II, VII and noble-gas properties.
+
+## Quick revision: memory hooks
+- 🧠 **"Across: things get Tighter"** — radius falls; ionisation energy and electronegativity rise.
+- 🧠 **"Down: things get Bigger and looser"** — radius and metallic character rise.
+- 🧠 **"Fluorine is the Fiercest"** (most electronegative, most reactive halogen).
+- 🧠 **"Positive ions Pinch, Negative ions swell."**
+- 🧠 **"Bottom-left is most metallic; top-right is most non-metallic."**
+- 🧠 **Metalloids: "Big Sister Gets Alarm At Ten" — B, Si, Ge, As, Sb, Te.**
 """
 
 N['Chemical bonding'] = r"""
@@ -318,6 +335,14 @@ N['Chemical bonding'] = r"""
 - Ionic (transfer), covalent (sharing), dative (one-sided sharing), metallic (electron sea).
 - Hydrogen bonds and van der Waals forces.
 - VSEPR shapes and angles.
+
+## Quick revision: memory hooks
+- 🧠 **"Ionic = I give, Covalent = we share, Dative = one gives both."**
+- 🧠 **"Metal + non-metal → ionic; non-metal + non-metal → covalent."**
+- 🧠 **"N₂ and ethyne have three bonds."**
+- 🧠 **Shapes: "Tetra 109, Pyramid 107, Bent 104, Linear 180."**
+- 🧠 **"H-bonds need FON": H on F, O or N.**
+- 🧠 **"sp³ single, sp² double, sp triple."**
 """
 
 N['Radioactivity'] = r"""
@@ -453,4 +478,12 @@ N['Radioactivity'] = r"""
 - Nuclear equations: α (A − 4, Z − 2), β (Z + 1).
 - Half-life: N = N₀(½)ⁿ.
 - Artificial transmutation; fission vs fusion; E = mc²; uses and dangers.
+
+## Quick revision: memory hooks
+- 🧠 **"Alpha Away 4 and 2; Beta Bumps Z by 1; Gamma Gives nothing."**
+- 🧠 **"Top numbers add up, bottom numbers add up."**
+- 🧠 **"Halve, halve, halve"**: (½)ⁿ.
+- 🧠 **"Fusion Fuses light nuclei; Fission splits heavy."**
+- 🧠 **"Cobalt checks welds and kills cancer; Carbon dates; Iodine for the thyroid."**
+- 🧠 **"Geiger Goes click"** (detector).
 """

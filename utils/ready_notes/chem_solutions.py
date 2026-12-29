@@ -115,6 +115,14 @@ N['Solubility'] = r"""
 - Temperature and pressure effects; solubility curves.
 - Stain removers.
 - Solution, colloid (Tyndall effect), suspension.
+
+## Quick revision: memory hooks
+- 🧠 **"Saturated = full; Supersaturated = overfull and unstable."**
+- 🧠 **"Hot water holds more salt but less gas."**
+- 🧠 **"Cool it down, the difference falls out"** (crystals deposited on cooling).
+- 🧠 **"Tincture = iodine in alcohol."**
+- 🧠 **Colloids: "Sol solid-in-liquid, Gel liquid-in-solid, Emulsion liquid-in-liquid, Foam gas-in-liquid, Aerosol in-gas."**
+- 🧠 **"Ionic product beats Ksp → precipitate."**
 """
 
 N['Air'] = r"""
@@ -214,6 +222,13 @@ N['Air'] = r"""
 - Air is a mixture; tests for O₂, CO₂ and water vapour.
 - Fractional distillation of liquid air: N₂ first, O₂ last.
 - Noble gases and their uses.
+
+## Quick revision: memory hooks
+- 🧠 **"78–21–1": nitrogen, oxygen, the rest (mostly argon).**
+- 🧠 **"Potash takes CO₂, Pyrogallol takes O₂, Calcium chloride takes water."**
+- 🧠 **"Full shells, no deals"** — why noble gases don't react.
+- 🧠 **"He lifts, Ne shines, Ar protects bulbs, Rn treats cancer."**
+- 🧠 **"Argon is the Air's main noble gas."**
 """
 
 N['Pollution'] = r"""
@@ -304,6 +319,14 @@ N['Pollution'] = r"""
 - Air pollutants and their effects; acid rain, greenhouse effect, ozone layer.
 - Water: sewage, eutrophication, oil spills, heavy metals.
 - Soil pollution and waste management.
+
+## Quick revision: memory hooks
+- 🧠 **"SO₂ + NOₓ = acid rain."**
+- 🧠 **"CO Clings to haemoglobin."**
+- 🧠 **"Lead Leads to brain damage."**
+- 🧠 **"CFCs Chew the ozone; CO₂ Cooks the planet."**
+- 🧠 **"Too much food for algae → no oxygen for fish"** (eutrophication).
+- 🧠 **"Soot = not enough oxygen"** (incomplete combustion).
 """
 
 N['Acids, bases and salts'] = r"""
@@ -472,4 +495,15 @@ N['Acids, bases and salts'] = r"""
 - Salts, solubility rules, preparation, hydrates.
 - Titration: CₐVₐ/C_(b)V_(b) = nₐ/n_b.
 - Salt hydrolysis.
+
+## Quick revision: memory hooks
+- 🧠 **"Phenolphthalein is Pink in base; Methyl orange is Yellow in base."**
+- 🧠 **"Weak acid + strong base → Phenolphthalein; Strong acid + weak base → Methyl orange."**
+- 🧠 **"The salt takes the side of the strong parent"**: NH₄Cl is acidic, Na₂CO₃ is alkaline, NaCl neutral.
+- 🧠 **"Amphoteric: Zinc, Aluminium, Lead, Tin" — "ZALT".**
+- 🧠 **"Acid salt still has H to give"** (NaHSO₄, NaHCO₃).
+- 🧠 **"HF is the weak one."**
+
+## Quick revision: relationships
+- **C_A V_A / C_B V_B = n_A/n_B; pH = −log[H⁺]; pH + pOH = 14.**
 """

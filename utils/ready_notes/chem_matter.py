@@ -106,6 +106,14 @@ N['Separation and purification'] = r"""
 - Purity by melting and boiling points.
 - Filtration, evaporation, crystallisation, sublimation, centrifugation.
 - Simple and fractional distillation, separating funnel, chromatography (Rf).
+
+## Quick revision: memory hooks
+- 🧠 **"Sublimers: I Am Nice Cold" — Iodine, Ammonium chloride, Naphthalene, Camphor (and dry ice).**
+- 🧠 **"Fractional for Friends that mix"** (miscible liquids); **"Funnel for Foes"** (immiscible).
+- 🧠 **"Colours? Chromatography."**
+- 🧠 **"Pure = sharp point."** Impurity lowers the melting point, raises the boiling point.
+- 🧠 **"Chemical change = New stuff, hard to undo."**
+- 🧠 **"Sand-salt-sal ammoniac: Sublime, Solve, Strain, Steam off."**
 """
 
 N['Chemical combination'] = r"""
@@ -208,6 +216,13 @@ N['Chemical combination'] = r"""
 - Formulae from valencies; empirical and molecular formulae; % composition.
 - Mole = 6.02 × 10²³; n = m/M, V/22.4, C × V.
 - Stoichiometry, limiting reagent, % yield.
+
+## Quick revision: memory hooks
+- 🧠 **"Moles = Mass over Molar mass" — "n = m/M".**
+- 🧠 **"Gas: 22.4 per mole at s.t.p."**; **"Solution: moles = C × V (in dm³)"** — divide cm³ by 1000.
+- 🧠 **"Percent → divide by mass → divide by smallest"** for empirical formulae.
+- 🧠 **"Dilute: C₁V₁ = C₂V₂."**
+- 🧠 **Laws: "Conserve, Constant, Multiple, Reciprocal" — CCMR.**
 """
 
 N['Kinetic theory of matter'] = r"""
@@ -292,6 +307,13 @@ N['Kinetic theory of matter'] = r"""
 - Solid, liquid, gas.
 - Melting, boiling (constant temperature), evaporation (cooling), sublimation.
 - Brownian motion and diffusion as evidence.
+
+## Quick revision: memory hooks
+- 🧠 **"Solids vibrate, Liquids slide, Gases fly."**
+- 🧠 **"Brownian = Bumped by invisible molecules."**
+- 🧠 **"Hotter = faster = more KE."**
+- 🧠 **"Elastic collisions lose no KE."**
+- 🧠 **"Volatile = Very easily evaporates":** weak forces, low boiling point.
 """
 
 N['Gas laws'] = r"""
@@ -410,4 +432,15 @@ N['Gas laws'] = r"""
 - Boyle, Charles, pressure law, general equation, PV = nRT.
 - Avogadro, Gay-Lussac, Graham (1/√M), Dalton (partial pressures).
 - Mr = 2 VD; ideal vs real gases.
+
+## Quick revision: memory hooks
+- 🧠 **"Boyle: Pressure up, Volume down (PV fixed)."** **"Charles: Volume follows the kelvin."**
+- 🧠 **"Always Kelvin: add 273."**
+- 🧠 **"Graham: Light gases Leave first"** — rate ∝ 1/√M, time ∝ √M.
+- 🧠 **"Avogadro: Same volume, Same number."**
+- 🧠 **"VD is half of M."**
+- 🧠 **"Ideal when Hot and thin"** (high T, low P).
+
+## Quick revision: relationships
+- **P₁V₁/T₁ = P₂V₂/T₂; PV = nRT; r₁/r₂ = √(M₂/M₁) = t₂/t₁; M = 2 × VD; 1 mol = 22.4 dm³ at s.t.p.**
 """
