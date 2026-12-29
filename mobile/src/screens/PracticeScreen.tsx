@@ -162,6 +162,9 @@ export default function PracticeScreen({ route, navigation }: any) {
   const left = useCountdown(quiz && data && !handedIn ? (data.minutes || 10) * 60 : null, () => { handIn(); });
 
   const score = useMemo(() => Object.values(marks).filter((x) => x.correct).length, [marks]);
+  // Learn in steps: review questions (answered twice already) count neither way
+  const revN = useMemo(() => items.filter((x: any) => x.review).length, [items]);
+  const countRight = useMemo(() => items.filter((x: any) => !x.review && marks[x.id]?.correct).length, [items, marks]);
   const finishedAll = items.length > 0 && (quiz ? handedIn : items.every((x) => marks[x.id]));
 
   // practice: show the results card once the last question is answered
@@ -284,8 +287,11 @@ export default function PracticeScreen({ route, navigation }: any) {
     const step = data?.step;            // Learn in steps: did this round open the next step?
     const sr = step ? stepRes : null;           // what the server says counted
     const checking = !!step && stepRes === undefined;
-    const passed = !!step && (sr ? !!sr.done : score >= step.want && doneN >= step.need);
-    const stepWhy = !sr || passed ? '' : sr.repeats > 0
+    const passed = !!step && (sr ? !!sr.done : countRight >= step.want && doneN - revN >= step.need);
+    const stepWhy = !sr || passed ? '' : sr.review_of > 0
+      ? `Your last ${sr.of} counting answers: ${sr.right} right, you need ${sr.want}. Review questions (ones you had already answered twice) are practice only: they don't count for or against the step. `
+        + 'Read the step again, then try a new round. Questions you missed keep coming back.'
+      : sr.repeats > 0
       ? `${sr.repeats} of your right answers ${sr.repeats === 1 ? 'was on a question' : 'were on questions'} you had already answered twice, so ${sr.repeats === 1 ? "it was" : "they were"} left out: you may remember the answer rather than know the rule. The step looks at your last ${sr.need} answers that count.`
         + (sr.fresh_left > 0 ? ' Your next round starts with questions you haven\'t answered twice yet.' : ' You have now answered every question in this step twice, so from your next round every right answer counts.')
       : '';
@@ -363,6 +369,7 @@ export default function PracticeScreen({ route, navigation }: any) {
                 backgroundColor: tbg(passed ? '#ecfdf5' : '#fff7ed'), borderColor: tbd(passed ? '#a7f3d0' : '#fed7aa') }}>
                 <Text style={{ fontWeight: '800', fontSize: 16, color: tfg(passed ? '#065f46' : '#9a3412') }}>
                   {checking ? 'Checking your step…' : passed ? (step.last ? '🎉 Topic mastered!' : '🎉 Step mastered! The next step is open.')
+                    : sr && sr.review_of > 0 ? `${sr.counting_right} of ${sr.counting_of} counting questions right, plus ${sr.review_right} of ${sr.review_of} review.`
                     : sr && sr.repeats > 0 ? `${score} right, but ${sr.repeats} ${sr.repeats === 1 ? 'was a repeat' : 'were repeats'}. Counting: ${sr.right} of ${sr.of}, you need ${sr.want}.`
                     : `Almost there: you need ${step.want} of ${step.need} right.`}</Text>
                 {checking ? null : <Text style={{ marginTop: 4, fontSize: 13.5, lineHeight: 19, color: tfg(passed ? '#065f46' : '#9a3412') }}>
@@ -408,17 +415,20 @@ export default function PracticeScreen({ route, navigation }: any) {
           <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
             <Text style={{ fontWeight: '800', color: tfg('#4c1d95'), fontSize: 13 }}>
               {finishedAll ? `All ${items.length} answered` : `Question ${i + 1} of ${items.length} · ${items.length - items.filter((x) => marks[x.id]).length} left`}</Text>
-            <Text style={{ color: tfg('#047857'), fontWeight: '700', fontSize: 12.5 }}>{score} right · need {data.step.want}</Text>
+            <Text style={{ color: tfg('#047857'), fontWeight: '700', fontSize: 12.5 }}>{revN ? `${countRight} of ${items.length - revN} counting right` : `${score} right · need ${data.step.want}`}</Text>
           </View>
           <View style={{ flexDirection: 'row', gap: 3, marginTop: 6 }}>
             {items.map((x, n) => {
               const m = marks[x.id];
               return <View key={x.id} style={{ flex: 1, height: 6, borderRadius: 3,
-                backgroundColor: tbg(m ? (m.correct ? '#10b981' : '#ef4444') : n === i ? '#7c3aed' : '#ddd6fe') }} />;
+                backgroundColor: tbg(m ? (m.correct ? '#10b981' : '#ef4444') : n === i ? '#7c3aed' : '#ddd6fe'),
+                opacity: (x as any).review && !m && n !== i ? 0.5 : 1 }} />;
             })}
           </View>
           <Text style={{ color: tfg('#4c1d95'), fontSize: 12, marginTop: 6 }} numberOfLines={2}>
-            <Text style={{ fontWeight: '800', color: tfg('#4c1d95') }}>{data.step.label}</Text> · get {data.step.want} of {data.step.need} right to {data.step.last ? 'finish the topic' : 'open the next step'}</Text>
+            <Text style={{ fontWeight: '800', color: tfg('#4c1d95') }}>{data.step.label}</Text> · get {data.step.want} of your last {data.step.need} counting answers right to {data.step.last ? 'finish the topic' : 'open the next step'}{revN ? ` · ${revN} review` : ''}</Text>
+          {(q as any).review ? <Text style={{ color: tfg('#92400e'), backgroundColor: tbg('#fef3c7'), alignSelf: 'flex-start', marginTop: 6, paddingHorizontal: 8,
+            paddingVertical: 2, borderRadius: 8, fontSize: 12, fontWeight: '700' }}>Review question: practice only, doesn't count for or against this step</Text> : null}
         </View>) : null}
       {offline ? <Text style={{ backgroundColor: C.soft, color: C.brandDark, padding: 6, fontSize: 12, textAlign: 'center' }}>Kept on this phone — marked here, sent to your school when you are online</Text> : null}
       {err ? <Text style={{ backgroundColor: tbg('#fff6f5'), color: C.bad, padding: 8 }} onPress={() => setErr('')}>{err}</Text> : null}

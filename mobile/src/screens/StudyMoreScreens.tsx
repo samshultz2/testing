@@ -752,7 +752,7 @@ export function TopicStepsScreen({ route, navigation }: any) {
           <View style={{ width: `${pct}%`, height: '100%', borderRadius: 999, backgroundColor: tbg('#7c3aed') }} />
         </View>
         <P muted style={{ marginTop: 10, fontSize: 13.5 }}>
-          Read one small step, then answer real JAMB/WAEC questions on just that step. Each round is {data.master_of} questions (all of them when a step has fewer). Get {data.master_right} of {data.master_of} right and the next step opens. Missed ones come back until you get them.</P>
+          Read one small step, then answer real JAMB/WAEC questions on just that step. Each round is {data.master_of} questions (all of them when a step has fewer): most are fresh and count, and about 3 are review questions you have answered twice before, which are practice only. Get {data.master_right} of your last {data.master_of} counting answers right and the next step opens. Missed ones come back until you get them.</P>
       </Card>
       {data.steps.map((s: any) => {
         const fin = s.key === data.final_key;

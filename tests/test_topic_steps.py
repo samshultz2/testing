@@ -105,7 +105,7 @@ def test_learn_in_steps_round_trip(app, four):
         assert 'Step 1: Adding' in steps and 'Opens when you master the step above' in steps
         go = c.get('/exam/mock-jamb/study/%d/go?mode=practice&topic=T1&step=%s' % (sid, k1)).get_data(as_text=True)
         got = [i['id'] for i in _items(go)]
-        assert sorted(got) == sorted(qids[:3]) and 'get 3 of 3 right to open the next step' in go
+        assert sorted(got) == sorted(qids[:3]) and 'get 3 of your last 3 counting answers right to open the next step' in go
         with app.app_context():
             from models import Student
             st = db.session.get(Student, stid)
@@ -300,7 +300,7 @@ def test_rounds_are_ten_questions_and_8_of_10_opens_the_next(app, four):
         pr = ts.progress(st, sid, 'T1')
         assert [s['state'] for s in pr['steps']] == ['done', 'open', 'locked']
     steps = c.get('/exam/mock-jamb/study/%d/steps?topic=T1' % sid).get_data(as_text=True)
-    assert 'Get 8 of 10 right' in steps and 'Answer 4 real questions' in steps
+    assert 'Get 8 of your last 10 counting answers right' in steps and 'Answer 4 real questions' in steps
 
 
 def test_put_it_all_together_is_20_questions(app, four):
@@ -396,3 +396,57 @@ def test_repeats_are_left_out_fresh_questions_come_first_and_the_card_says_why(a
     with app.app_context():
         StudyRound.query.filter_by(student_id=stid).delete()
         db.session.commit()
+
+
+def test_a_round_is_7_counting_and_3_review_and_review_counts_neither_way(app, four):
+    """With enough questions a round has 7 counting questions and 3 review
+    (answered twice already, missed ones first). Review answers are marked as
+    such and count neither for nor against the step."""
+    import random
+    from models import SchoolSettings, Student
+    from utils import topic_steps as ts
+    c, sids, stid = four
+    sid = sids[0]
+    with app.app_context():
+        for i in range(20):
+            db.session.add(MockJAMBQuestion(subject_id=sid, question_text='Mixr Q%d' % i, option_a='a', option_b='b',
+                                            option_c='c', option_d='d', correct_option='A', marks=1, exam_body='JAMB',
+                                            topic='TM', exam_year='2020'))
+        db.session.add(TopicNote(subject_id=sid, topic='TM', body=NOTE, status='published', source='staff'))
+        db.session.commit()
+        qids = [q.id for q in MockJAMBQuestion.query.filter_by(subject_id=sid, topic='TM').order_by(MockJAMBQuestion.id)]
+        k1 = ts.parse(NOTE)['steps'][0]['key']
+        for q in qids:
+            ts.set_step(sid, 'TM', q, k1)
+        st = db.session.get(Student, stid)
+        SchoolSettings.set(ts.SINCE_KEY, '0'); db.session.commit()
+
+        def answer(ids, right_ids):
+            for q in ids:
+                db.session.add(StudyAnswer(student_id=stid, question_id=q, subject_id=sid, is_correct=q in right_ids, mode='practice'))
+            db.session.commit()
+
+        hard = qids[:6]
+        answer(hard, set()); answer(hard, set())            # missed twice: these are review now
+        for seed in range(3):
+            got = [q.id for q in ts.round_set(st, sid, 'TM', k1, rng=random.Random(seed))]
+            assert len(got) == 10 and len([q for q in got if q in hard]) == 3
+        assert ts.review_ids(st, qids) == set(hard)
+        items = ts.mark_review(st, sid, 'TM', k1, [{'id': q} for q in got])
+        assert sorted(i['id'] for i in items if i['review']) == sorted(q for q in got if q in hard)
+
+        def a_round(seed):
+            got = [q.id for q in ts.round_set(st, sid, 'TM', k1, rng=random.Random(seed))]
+            counting = [q for q in got if q not in hard]
+            review = [q for q in got if q in hard]
+            answer(counting, set(counting))                 # every counting one right...
+            answer(review, set())                           # ...every review one wrong (newest)
+            return got
+
+        got = a_round(10)
+        rr = ts.round_result(st, sid, 'TM', k1, got)
+        assert (rr['counting_right'], rr['counting_of'], rr['review_right'], rr['review_of']) == (7, 7, 0, 3)
+        assert not rr['done'] and rr['right'] == 7          # 7 right + 3 older counting misses
+        got = a_round(11)
+        rr = ts.round_result(st, sid, 'TM', k1, got)
+        assert rr['done'] and rr['right'] == 10             # the review misses didn't count against it

@@ -78,7 +78,11 @@
       count.textContent = finished ? 'Finished' : ('Question ' + (i + 1) + ' of ' + ITEMS.length
         + (cfg.step ? ' · ' + (ITEMS.length - answered()) + '\u00a0left' : ''));
       var live = document.getElementById('sxStepLive');
-      if (live && cfg.step) live.textContent = score() + ' right so far · need ' + cfg.step.want + ' of ' + cfg.step.need;
+      if (live && cfg.step) {
+        var revN = ITEMS.filter(function (q) { return q.review; }).length;
+        var cr = ITEMS.filter(function (q, k) { return !q.review && state[k].done && state[k].ok; }).length;
+        live.textContent = revN ? cr + ' of ' + (ITEMS.length - revN) + ' counting questions right so far' : score() + ' right so far · need ' + cfg.step.want + ' of ' + cfg.step.need;
+      }
       bar.style.width = (100 * (finished ? ITEMS.length : answered()) / ITEMS.length) + '%';
       var sc = document.querySelector('#sxScore span');
       if (sc) sc.textContent = score() + ' / ' + state.filter(function (s) { return s.done; }).length;
@@ -107,6 +111,7 @@
         + (q.repeat >= 2 ? '<span class="rp" title="This question has been set in ' + q.repeat + ' different papers"><i class="fas fa-repeat"></i> Asked ' + q.repeat + '×</span>' : '')
         + (MODE === 'sprint' && streak >= 3 ? '<span class="rv"><i class="fas fa-fire"></i> ' + streak + ' in a row</span>' : '')
         + (q.topic ? '<span>' + esc(q.topic) + '</span>' : '') + (q.theory ? '<span>Theory</span>' : '')
+        + (cfg.step && q.review ? '<span class="sx-review" title="You have answered this one twice before: practice only, it doesn\'t count for or against this step">Review · practice only</span>' : '')
         + (U.report ? '<button type="button" class="sx-flag' + (s.reported ? ' on' : '') + '" data-flag title="Report a problem with this question" aria-label="Report a problem with this question"><i class="fas fa-flag"></i></button>' : '')
         + (U.bookmark ? '<button type="button" class="sx-bm' + (q.bookmarked ? ' on' : '') + '" data-bm aria-pressed="' + (q.bookmarked ? 'true' : 'false') + '" title="Save this question" aria-label="Save this question"><i class="fas fa-bookmark"></i></button>' : '')
         + '</div>';
@@ -302,7 +307,10 @@
       var STEP = cfg.step;
       if (STEP) {
         // Learn in steps: did this round open the next step?
-        var passed = ok >= STEP.want && done >= STEP.need;
+        // (the server's verdict replaces this when the round is saved; review questions count neither way)
+        var revK = ITEMS.filter(function (q) { return q.review; }).length;
+        var okC = ITEMS.filter(function (q, k) { return !q.review && state[k].done && state[k].ok; }).length;
+        var passed = okC >= STEP.want && done - revK >= STEP.need;
         h += '<div id="sxStepRes" class="sx-stepres ' + (passed ? 'good' : 'bad') + '"><b>' + (passed
             ? (STEP.last ? '🎉 Topic mastered!' : '🎉 Step mastered! The next step is open.')
             : 'Almost there: you need ' + STEP.want + ' of ' + STEP.need + ' right.') + '</b><small>' + (passed
@@ -406,6 +414,9 @@
       if (sr.done) {
         title = last ? '🎉 Topic mastered!' : '🎉 Step mastered! The next step is open.';
         small = last ? 'You can answer every kind of question on this topic. Come back in a few days to keep it fresh.' : 'Well done. Go back to your steps for the next small piece.';
+      } else if (sr.review_of > 0) {
+        title = sr.counting_right + ' of ' + sr.counting_of + ' counting questions right, plus ' + sr.review_right + ' of ' + sr.review_of + ' review.';
+        small = 'Your last ' + sr.of + ' counting answers: ' + sr.right + ' right, you need ' + sr.want + '. Review questions (ones you had already answered twice) are practice only: they don\'t count for or against the step. Read the step again, then try a new round. Questions you missed keep coming back.';
       } else if (sr.repeats > 0) {
         title = ok + ' right, but ' + sr.repeats + (sr.repeats === 1 ? ' was a repeat' : ' were repeats') + '. Counting: ' + sr.right + ' of ' + sr.of + ', you need ' + sr.want + '.';
         small = sr.repeats + ' of your right answers ' + (sr.repeats === 1 ? 'was on a question' : 'were on questions')

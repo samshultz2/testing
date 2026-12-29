@@ -321,6 +321,8 @@ def study_questions(subject_id):
     if not qs:
         return api_error('No questions match that choice — try fewer filters.', 404, 'empty')
     items = study.serialize(qs, st, variants=variants_ok())
+    if step:
+        ts.mark_review(st, subject_id, a.get('topic'), a.get('step'), items)
     if mode == 'quiz':                         # marked on hand-in: don't ship the key
         for it in items:
             it['correct'] = None

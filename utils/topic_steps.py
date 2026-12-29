@@ -27,6 +27,8 @@ import re
 MASTER_OF = 10         # look at the last 10 tries on a step's questions...
 MASTER_RIGHT = 8       # ...and want 8 of them right (a step with fewer: 80%, rounded up)
 ROUND = 10             # questions in one round (all of them when a step has fewer)
+REVIEW_SHARE = 0.3     # of a full round: questions answered twice already (missed ones first),
+                       # practice that counts neither for nor against the step
 # Steps were 4 of the last 5 before; a step mastered that way stays mastered.
 OLD_OF, OLD_RIGHT = 5, 4
 OLD_FINAL_OF, OLD_FINAL_RIGHT = 10, 8
@@ -342,14 +344,14 @@ def _latest(student, qids):
 
 
 def _latest_ids(student, qids):
-    """As _latest, with each answer's id and whether it was right as marked:
-    [(question_id, counts_as_right, answer_id, right)].
+    """As _latest, with each answer's id, whether it was right as marked and
+    whether it counts: [(question_id, counts_as_right, answer_id, right, counts)].
 
-    A right answer on the 3rd or later try at the same question doesn't count
-    towards mastering a step (it may be remembered), unless it was on new
-    numbers (a variant) or every question in the step has already been
-    answered at least twice (nothing fresh is left). Such an answer is left out
-    of the step's last tries (see _verdict), not held against the student."""
+    Only the first two tries at a question count towards mastering a step: a
+    3rd or later try is review (a right answer may be remembered), left out of
+    the step's last tries either way (see _verdict). It counts when it was on
+    new numbers (a variant) or every question in the step has already been
+    answered at least twice (nothing fresh is left)."""
     from models import StudyAnswer
     from utils import study_fresh as sf
     if not qids:
@@ -366,8 +368,8 @@ def _latest_ids(student, qids):
     nth, out = {}, []
     for a, b, c in rows:
         nth[a] = nth.get(a, 0) + 1
-        ok = bool(b) and (nth[a] <= 2 or exhausted or c in variants)
-        out.append((a, ok, c, bool(b)))
+        counts = nth[a] <= 2 or exhausted or c in variants
+        out.append((a, bool(b) and counts, c, bool(b), counts))
     out.reverse()
     return out[:200]
 
@@ -414,8 +416,8 @@ def _verdict(tries, size, of, right):
     need = min(of, size)
     if size == 0:
         return {'done': True, 'right': 0, 'of': 0, 'tried': 0}
-    # a right answer that doesn't count (a remembered repeat) is skipped, not a miss
-    last = [t for t in tries if t[1] or len(t) < 4 or not t[3]][:need]
+    # review tries (3rd and later at a question) are skipped: neither right nor a miss
+    last = [t for t in tries if len(t) < 5 or t[4]][:need]
     got = sum(1 for t in last if t[1])
     want = _want(need, of, right)
     return {'done': len(last) >= need and got >= want, 'right': got, 'of': len(last), 'tried': len(tries),
@@ -471,9 +473,12 @@ def progress(student, subject_id, topic, note=None):
 
 
 def round_set(student, subject_id, topic, key, n=ROUND, rng=None):
-    """Questions for one round of a step. Fresh ones first, those a right
-    answer fully counts on (answered under twice): missed last time, then never
-    tried, then right once. Only then repeats: missed, then the longest ago."""
+    """Questions for one round of a step. A full round mixes counting
+    questions (answered under twice: missed last time, then never tried, then
+    right once) with about 30% review (answered twice already: missed ones
+    first, then the longest ago), so hard questions keep coming back. When one
+    kind runs short, the other fills the round; see review_ids for which is
+    which."""
     from utils import topic_notes as tn
     rng = rng or random.Random()
     note = tn.note_for(subject_id, topic, published_only=True)
@@ -499,7 +504,10 @@ def round_set(student, subject_id, topic, key, n=ROUND, rng=None):
     for part in (wrong, fresh, once, rep_wrong):
         rng.shuffle(part)
     size = (FINAL_OF if key == FINAL_KEY else n)
-    pick = (wrong + fresh + once + rep_wrong + old)[:size]
+    counting, review = wrong + fresh + once, rep_wrong + old
+    n_review = int(round(size * REVIEW_SHARE)) if len(ids) >= size else 0
+    n_review = max(n_review, size - len(counting))
+    pick = (counting[:size - min(n_review, len(review))] + review)[:size]
     rng.shuffle(pick)
     by = {q.id: q for q in qs}
     return [by[i] for i in pick if i in by]
@@ -521,20 +529,41 @@ def step_info(student, subject_id, topic, key):
     return None
 
 
+def review_ids(student, qids):
+    """Of these step questions, the ones a try doesn't count on (answered twice
+    already while fresh ones are left): shown as "Review" in a round."""
+    tries = _tries_per_question(student, qids)
+    if _fresh_left(tries, qids) == 0:
+        return set()
+    return {q for q in qids if tries.get(q, 0) >= 2}
+
+
+def _step_ids(subject_id, topic, key):
+    from utils import topic_notes as tn
+    note = tn.note_for(subject_id, topic, published_only=True)
+    parsed = parse(note.body) if note is not None else None
+    smap = step_map(subject_id, topic, parsed, pool(subject_id, topic)) if parsed else {}
+    return list(smap) if key == FINAL_KEY else [q for q, k in smap.items() if k == key]
+
+
+def mark_review(student, subject_id, topic, key, items):
+    """Tag a round's served questions that are review (see review_ids)."""
+    rev = review_ids(student, _step_ids(subject_id, topic, key)) if items else set()
+    for it in items:
+        it['review'] = it.get('id') in rev
+    return items
+
+
 def round_result(student, subject_id, topic, key, qids=None):
     """After a round: is the step mastered now, how many of the latest tries
     count, and how many right answers in this round were repeats that didn't
     count (so the score screen can say why 9 of 10 may not open the next step).
     None when there's no such step."""
-    from utils import topic_notes as tn
     pr = progress(student, subject_id, topic)
     s = next((x for x in (pr or {}).get('steps', []) if x['key'] == key), None)
     if s is None:
         return None
-    note = tn.note_for(subject_id, topic, published_only=True)
-    parsed = parse(note.body) if note is not None else None
-    smap = step_map(subject_id, topic, parsed, pool(subject_id, topic)) if parsed else {}
-    ids = list(smap) if key == FINAL_KEY else [q for q, k in smap.items() if k == key]
+    ids = _step_ids(subject_id, topic, key)
     mine = set()
     for v in (qids or []):
         try:
@@ -542,14 +571,21 @@ def round_result(student, subject_id, topic, key, qids=None):
         except (TypeError, ValueError):
             pass
     repeats, seen = 0, set()
-    for qid, ok, _aid, right in _latest_ids(student, ids):    # newest first
+    cr = co = rr = ro = 0
+    for qid, _ok, _aid, right, counts in _latest_ids(student, ids):    # newest first
         if qid in mine and qid not in seen:
             seen.add(qid)
-            if right and not ok:
-                repeats += 1
+            if counts:
+                co += 1
+                cr += right
+            else:
+                ro += 1
+                rr += right
+                repeats += right
     nxt = next((x for x in pr['steps'] if x['num'] == s['num'] + 1), None)
     return {'key': key, 'done': s['state'] == 'done', 'right': s['right'], 'of': s['of'],
             'want': s['want'], 'need': s['need'], 'repeats': repeats,
+            'counting_right': cr, 'counting_of': co, 'review_right': rr, 'review_of': ro,
             'fresh_left': _fresh_left(_tries_per_question(student, ids), ids),
             'next_open': bool(nxt and nxt['state'] != 'locked'), 'last': nxt is None}
 

@@ -5057,6 +5057,8 @@ def study_session(subject_id):
             return redirect(url_for('mock_jamb_portal.study_subject', subject_id=subject_id))
         minutes = max(5, round(len(qs) * 0.9)) if mode == 'quiz' else None   # JAMB pace: ~54s a question
         items = study.serialize(qs, student, variants=True)
+        if step:
+            ts.mark_review(student, subject_id, a.get('topic'), a.get('step'), items)
         from utils.mock_jamb_sitting import is_calculation_subject
         lesson = None
         if a.get('topic') and mode != 'quiz':        # the topic's lesson, to look back at mid-practice

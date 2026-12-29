@@ -50,7 +50,7 @@
 <section class="st-prog">
   <div class="row"><span>{{ pr.done }} of {{ pr.total }} steps mastered</span><small>{{ pr.questions }} real past questions</small></div>
   <div class="st-bar" aria-hidden="true"><i style="width:{{ (100 * pr.done / pr.total)|round|int }}%"></i></div>
-  <p class="st-how">Read one small step, then answer real JAMB/WAEC questions on just that step. Each round is {{ master_of }} questions (all of them when a step has fewer). Get {{ master_right }} of {{ master_of }} right and the next step opens. Missed ones come back until you get them.</p>
+  <p class="st-how">Read one small step, then answer real JAMB/WAEC questions on just that step. Each round is {{ master_of }} questions (all of them when a step has fewer): most are fresh and count, and about 3 are review questions you have answered twice before, which are practice only. Get {{ master_right }} of your last {{ master_of }} counting answers right and the next step opens. Missed ones come back until you get them.</p>
 </section>
 
 <div class="st-list">
