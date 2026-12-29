@@ -90,3 +90,28 @@ def add_shortcuts(body, md, tricks_line):
         '\n'.join(lines[1:] if lines and lines[0].startswith('## ') else lines)
     body = add_facts(body, {'Exam shortcuts': section}, tricks_line)
     return add_step(body, 'Exam shortcuts', md, tricks_line)
+
+
+PQ_HEAD = 'Past questions, step by step'
+FAST_HEAD = '## ⚡ Real past questions in seconds'
+
+
+def add_past_questions(parts, pq, tricks_line):
+    """Put each part's worked past questions ({part: markdown}) into its notes,
+    as a "## Past questions, step by step" section before "## Common traps"."""
+    for part, md in pq.items():
+        if part in parts:
+            parts[part] = add_facts(parts[part], {PQ_HEAD: md}, tricks_line)
+    return parts
+
+
+def shortcuts_with(table, fast, new=None):
+    """A Shortcuts table with "Real past questions in seconds" added to each
+    part ({part: markdown}), and whole entries for parts that had none."""
+    out = dict(table)
+    for part, md in (new or {}).items():
+        out.setdefault(part, md.strip('\n') + '\n')
+    for part, md in fast.items():
+        if part in out:
+            out[part] = out[part].rstrip('\n') + '\n\n' + FAST_HEAD + '\n' + md.strip('\n') + '\n'
+    return out

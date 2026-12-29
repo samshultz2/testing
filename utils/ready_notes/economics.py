@@ -5,7 +5,7 @@ and does not get these notes."""
 from utils.ready_notes import econ_basics, econ_firm, econ_macro, econ_nigeria
 from utils.ready_notes.compose import compose
 
-VERSION = '2'
+VERSION = '3'
 
 _PARTS = {}
 for _m in (econ_basics, econ_firm, econ_macro, econ_nigeria):
@@ -19,6 +19,11 @@ from utils.topic_notes import TRICKS as _TRICKS  # noqa: E402
 for _part, _adds in _MORE.items():
     if _part in _PARTS:
         _PARTS[_part] = _add(_PARTS[_part], _adds, _TRICKS)
+
+# real past questions, worked step by step (into the notes) and in seconds (Shortcuts tab)
+from utils.ready_notes import econ_pq as _pq  # noqa: E402
+from utils.ready_notes.compose import add_past_questions as _add_pq, shortcuts_with as _with  # noqa: E402
+_add_pq(_PARTS, _pq.PQ, _TRICKS)
 
 _TOPICS = ['Economics as a Science', 'Economic Systems', 'Methods and Tools of Economic Analysis',
            'The Theory of Demand', 'The Theory of Consumer Behaviour', 'The Theory of Supply',
@@ -153,7 +158,8 @@ KEYWORDS = {
 }
 
 # exam shortcuts for the topics with sums, shown in their own tab (not saved in the note)
-from utils.ready_notes.econ_shortcuts import S as SHORTCUTS  # noqa: E402
+from utils.ready_notes.econ_shortcuts import S as _S  # noqa: E402
+SHORTCUTS = _with(_S, _pq.FAST, _pq.NEW)
 
 
 def topics():

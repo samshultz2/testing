@@ -6,7 +6,7 @@ from utils.ready_notes import (crs_epistles, crs_epistles2, crs_epistles3, crs_e
                                crs_gospels2, crs_ot1, crs_ot2)
 from utils.ready_notes.compose import compose
 
-VERSION = '2'
+VERSION = '3'
 
 _PARTS = {}
 for _m in (crs_ot1, crs_ot2, crs_gospels, crs_gospels2, crs_epistles, crs_epistles2, crs_epistles3,
@@ -19,6 +19,11 @@ from utils.topic_notes import TRICKS as _TRICKS  # noqa: E402
 for _part, _adds in _MORE.items():
     if _part in _PARTS:
         _PARTS[_part] = _add(_PARTS[_part], _adds, _TRICKS)
+
+# real past questions, worked step by step (into the notes) and in seconds (Shortcuts tab)
+from utils.ready_notes import crs_pq as _pq  # noqa: E402
+from utils.ready_notes.compose import add_past_questions as _add_pq, shortcuts_with as _with  # noqa: E402
+_add_pq(_PARTS, _pq.PQ, _TRICKS)
 
 _TOPICS = [t for t in _PARTS]
 PLAN = {t: [t] for t in _TOPICS}
@@ -114,3 +119,8 @@ def topics():
         if all(p in _PARTS for p in parts):
             out[name] = compose([(p, _PARTS[p]) for p in parts], TRICKS)
     return out
+
+
+# one-clue answers for every topic, shown in their own tab (not saved in the note)
+from utils.ready_notes.crs_shortcuts import S as _S  # noqa: E402
+SHORTCUTS = _with(_S, _pq.FAST)
