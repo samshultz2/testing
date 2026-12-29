@@ -3,22 +3,22 @@
   "code": "WAEC-CIVE",
   "prefix": "CIVE",
   "version": "WAEC",
-  "total": 50,
+  "total": 40,
   "blueprint": [
     {
       "section": "ethics",
       "label": "National Ethics, Discipline, Rights and Obligations",
-      "count": 20
+      "count": 16
     },
     {
       "section": "issues",
       "label": "Emerging Issues in the Society",
-      "count": 15
+      "count": 12
     },
     {
       "section": "government",
       "label": "Governmental System and Processes",
-      "count": 15
+      "count": 12
     }
   ],
   "sections": [
