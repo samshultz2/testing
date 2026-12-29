@@ -206,6 +206,15 @@ N['Aliphatic hydrocarbons'] = r"""
 - Petroleum: fractions, cracking, octane number, petrochemicals.
 - Alkenes: addition reactions, tests, polymerisation, plastics and rubber.
 - Alkynes: ethyne, addition, acetylides, welding.
+
+## Quick revision: memory hooks
+- 🧠 **"Alk-ANE: single, sANE and steady (substitution); alk-ENE: double, ENErgetic (addition); alk-YNE: triple."**
+- 🧠 **"2n+2, 2n, 2n−2."**
+- 🧠 **"Bromine water fades = double or triple bond."**
+- 🧠 **"Ethene ripens and polymerises; ethyne welds."**
+- 🧠 **"Copper(I) red = terminal alkyne."**
+- 🧠 **"Cracking cracks big into small."**
+- 🧠 **"Kerosene Cooks, Bitumen Builds roads."**
 """
 
 N['Aromatic hydrocarbons'] = r"""
@@ -299,6 +308,14 @@ N['Aromatic hydrocarbons'] = r"""
 - Substitution: halogenation (catalyst), nitration, sulphonation, alkylation.
 - Addition: hydrogenation (Ni), chlorination (UV).
 - Uses of benzene and its derivatives.
+
+## Quick revision: memory hooks
+- 🧠 **"Benzene: Six carbons, Sweet smell, Sooty flame, Substitution first."**
+- 🧠 **"Nitrate with two acids at 60."**
+- 🧠 **"Nickel + H₂ turns benzene into cyclohexane."**
+- 🧠 **"AlCl₃ adds the alkyl"** (Friedel–Crafts).
+- 🧠 **"Three ethynes make one benzene."**
+- 🧠 **"TNT from Toluene."**
 """
 
 N['Oxygen-containing organic compounds'] = r"""
@@ -503,4 +520,13 @@ N['Oxygen-containing organic compounds'] = r"""
 - Alkanoic acids and esters.
 - Fats and oils, soaps and detergents.
 - Carbohydrates, proteins and condensation polymers.
+
+## Quick revision: memory hooks
+- 🧠 **"Primary, Secondary, Tertiary = how many carbons hold the OH carbon: 1, 2, 3."**
+- 🧠 **"Alcohol + Acid → Ester + water" (sweet smell, reversible).**
+- 🧠 **"Ester names: the alcohol's name goes first" (ethyl ethanoate).**
+- 🧠 **"Dichromate Orange → Green catches drunk drivers."**
+- 🧠 **"Hot conc. acid pulls water out of ethanol → ethene."**
+- 🧠 **"Acid fizzes with soda; alcohol doesn't."**
+- 🧠 **"Fat + alkali = Soap + Glycerol."**
 """

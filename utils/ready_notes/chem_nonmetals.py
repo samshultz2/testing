@@ -103,6 +103,14 @@ N['Hydrogen'] = r"""
 - Zinc + dilute acid; industrial methods.
 - Lightest gas; pop test; burns to water; reducing agent.
 - Uses: ammonia, margarine, fuel, welding.
+
+## Quick revision: memory hooks
+- 🧠 **"Zinc + dilute acid = hydrogen."**
+- 🧠 **"Nitric acid steals the hydrogen"** (it oxidises it to water), except with Mg.
+- 🧠 **"Burns with a pop, makes only water."**
+- 🧠 **"Water gas → Bosch → hydrogen."**
+- 🧠 **"H₂ hardens Oils and Helps make ammonia."**
+- 🧠 **"Helium for balloons: it doesn't burn."**
 """
 
 N['Halogens'] = r"""
@@ -228,6 +236,14 @@ N['Halogens'] = r"""
 - Chlorine: preparation, properties, bleaching, oxidising, uses.
 - HCl: preparation, solubility, white fumes with NH₃, hydrochloric acid uses.
 - Tests for Cl₂, HCl and Cl⁻.
+
+## Quick revision: memory hooks
+- 🧠 **"F and Cl gases, Br liquid, I solid": the halogens get heavier and darker down the group.**
+- 🧠 **"Chlorine bleaches by Oxidation, needing water"** (HOCl).
+- 🧠 **"Wash with water, dry with acid"** (chlorine's clean-up).
+- 🧠 **"Cold NaOH gives OCl⁻ (bleach); hot gives ClO₃⁻."**
+- 🧠 **"Silver test: White Cl, Cream Br, Yellow I."**
+- 🧠 **"Higher halogen kicks out the lower one."**
 """
 
 N['Oxygen and Sulphur'] = r"""
@@ -408,6 +424,15 @@ N['Oxygen and Sulphur'] = r"""
 - Water: tests, hardness and softening, treatment.
 - Sulphur: extraction, allotropes, uses; SO₂ and H₂SO₃.
 - H₂SO₄: Contact process and properties; H₂S; tests for sulphates and sulphites.
+
+## Quick revision: memory hooks
+- 🧠 **"Oxygen Owns the earth's crust."**
+- 🧠 **"Chlorate + MnO₂ → oxygen."**
+- 🧠 **"SO₂ chokes; H₂S stinks like eggs."**
+- 🧠 **"Barium chloride, white, won't dissolve = sulphate."**
+- 🧠 **"Contact: V₂O₅, 450 °C, into oleum — not straight into water."**
+- 🧠 **"Boil away Bicarbonate hardness; Soda for Sulphate hardness."**
+- 🧠 **"Sulphur vulcanises rubber."**
 """
 
 N['Nitrogen'] = r"""
@@ -581,6 +606,14 @@ N['Nitrogen'] = r"""
 - Ammonia: preparation, Haber process, properties, test, uses.
 - Ammonium salts; HNO₃ (Ostwald process, oxidising acid); nitrates (heat, brown ring test).
 - Oxides of nitrogen; the nitrogen cycle.
+
+## Quick revision: memory hooks
+- 🧠 **"Ammonia: pungent, Blue litmus, white fumes with HCl."**
+- 🧠 **"Dry ammonia with Quicklime only."**
+- 🧠 **"Fountain gases are the super-soluble ones: NH₃ and HCl."**
+- 🧠 **"Concentrated nitric gives brown NO₂; dilute gives NO."**
+- 🧠 **Nitrates on heating: "Na/K keep the nitrite; middle metals give oxide + brown gas; Ag/Hg give the metal."**
+- 🧠 **"Brown ring = nitrate."**
 """
 
 N['Carbon'] = r"""
@@ -740,4 +773,13 @@ N['Carbon'] = r"""
 - Carbonates and hydrogencarbonates: heat and tests.
 - CO: preparation, reducing agent, poison.
 - Coal, coke, producer gas, water gas, synthesis gas.
+
+## Quick revision: memory hooks
+- 🧠 **"Allotropes: same element, same state, different forms."**
+- 🧠 **"Diamond: Hard and Dark to electricity; Graphite: Greasy and conducts."**
+- 🧠 **"Milky lime water = CO₂; too much CO₂ clears it."**
+- 🧠 **"CO is Neutral and Nasty."**
+- 🧠 **"Water gas = steam + coke = CO + H₂."**
+- 🧠 **"Na and K carbonates stand the heat."**
+- 🧠 **"Coal without air → coke, tar, liquor and gas."**
 """

@@ -259,6 +259,7 @@ S['Pollution'] = """
 - **Too much sewage or fertiliser** in water → **eutrophication**: nutrients make algae grow rapidly; when they die and rot, **bacteria use up the dissolved oxygen** and fish die.
 - **Biodegradable pollutants** are still harmful because their decay **uses up oxygen** (high BOD).
 - **Chlorination** of town water **kills germs (bacteria)**. Alum coagulates suspended particles.
+- **Not a water pollutant: oxygen gas** (fish need dissolved oxygen).
 """
 
 S['Acids, bases and salts'] = """
@@ -312,7 +313,7 @@ S['Redox'] = """
 
 ## ⚡ IUPAC names
 - Oxidation number in Roman numerals; **-ate (old) → "oxo…ate"** with the number of O atoms: H₂SO₄ tetraoxosulphate(VI) acid; NaNO₃ sodium trioxonitrate(V); **NaClO sodium oxochlorate(I)**; KClO₃ potassium trioxochlorate(V).
-- ⚡ **Mercury(I) dioxonitrate(III) = HgNO₂** (Hg⁺ with NO₂⁻; often written Hg₂(NO₂)₂).
+- ⚡ **Mercury(I) dioxonitrate(III) = Hg₂(NO₂)₂**: mercury(I) exists as the Hg₂²⁺ ion, balanced by two NO₂⁻ ions.
 - **CCl₄ = tetrachloromethane.**
 """
 
@@ -379,7 +380,7 @@ S['Rates of reaction'] = """
 - Surface area affects the **rate** only, not the amount of product.
 
 ## ⚡ Catalysts
-- **Lower the activation energy** by giving another reaction pathway; they **are not used up**, they **don't change ΔH, the yield or the equilibrium position**, and speed up forward and backward reactions equally.
+- **Lower the activation energy** by giving another reaction pathway; they **are not used up**, they **don't change ΔH, the yield or the equilibrium position**, and speed up forward and backward reactions equally. A catalyst **cannot start a reaction that would not otherwise take place**.
 - ⚡ KClO₃ with MnO₂: the curve with the catalyst rises **faster** but ends at the **same volume** of oxygen.
 - **H⁺ in ester hydrolysis acts as a catalyst.**
 - **Intermediates** occur in the reaction pathway but not in the overall equation.
@@ -408,140 +409,255 @@ S['Chemical equilibria'] = """
 """
 
 S['Hydrogen'] = """
-## ⚡ Facts that settle questions
-- Lab preparation: zinc + dilute HCl or H₂SO₄ (not HNO₃ — it's oxidising). Collected over water or by downward displacement of air.
-- Test: burns with a **squeaky pop**. Lightest gas; neutral; reduces hot CuO to copper.
-- Industrial: steam + natural gas/coke; electrolysis of water. Uses: Haber process, hardening oils (margarine), rocket fuel.
+## ⚡ Preparation
+- **Laboratory:** **zinc + dilute HCl or dilute H₂SO₄** → ZnSO₄ + H₂ (in a Kipp's apparatus); collected over water.
+- **Not suitable:** copper (below hydrogen, no reaction), and **dilute HNO₃** with most metals, because it is an **oxidising agent** (it gives oxides of nitrogen, oxidising the hydrogen to water). Only **magnesium (and manganese)** liberate H₂ from **very dilute HNO₃**. Na and K react too violently.
+- **Industrial:** from **water gas** (CO + H₂) by passing steam over hot coke, then the **Bosch process** (CO + H₂O → CO₂ + H₂ over an iron oxide catalyst). From natural gas: steam reforming of methane.
+- The CO₂ formed with it is removed by **dissolving it in water under pressure** (or absorbing in alkali / potassium carbonate).
+
+## ⚡ Properties and uses
+- The **lightest gas**; colourless, odourless, burns with a pop; **water is the only product** when it burns in oxygen (or air).
+- **Uses:** **Haber process** (ammonia), **hardening of oils into margarine** (hydrogenation), making HCl and methanol, rocket fuel, the oxy-hydrogen flame for welding, **reducing metal oxides**, weather balloons (formerly).
+- **Helium is preferred for balloons** because hydrogen is **flammable / explosive** with air.
+- **Not a use:** extinguishing fires, or bleaching.
 """
 
 S['Halogens'] = """
-## ⚡ Trends and displacement
-- Down the group (F, Cl, Br, I): colour darker (pale yellow, yellow-green, red-brown, purple-black), m.p. higher, **reactivity lower**.
-- **A higher halogen displaces a lower one** from its salt: Cl₂ + 2KBr → 2KCl + Br₂ (orange). Iodine can't displace chlorine.
+## ⚡ Chlorine: preparation and test
+- **Laboratory:** conc. HCl oxidised by **MnO₂ (heated) or KMnO₄**. Wash in **water** (removes HCl), then dry with **conc. H₂SO₄**; collect by downward delivery (it is denser than air).
+- **Test:** a **greenish-yellow** gas that turns **moist blue litmus red, then bleaches it**, and turns starch-iodide paper blue-black. It is poisonous and **damages the lining of the lungs**.
 
-## ⚡ Chlorine
-- Lab: conc. HCl oxidised by MnO₂ (or KMnO₄); dried by conc. H₂SO₄; collected by downward delivery (denser than air).
-- Bleaches damp litmus (red then white); bleaching is by oxidation (HOCl). Uses: water treatment, PVC, bleach.
-- Tests for halide ions with AgNO₃: Cl⁻ white, Br⁻ cream, I⁻ yellow precipitate.
+## ⚡ Reactions of chlorine
+- **With water:** Cl₂ + H₂O ⇌ HCl + **HOCl**. **In sunlight, chlorine water gives HCl and oxygen** (2HOCl → 2HCl + O₂).
+- **Bleaching** is by **oxidation**: the **oxochlorate(I) acid (HOCl)** gives up oxygen to the dye. It needs **moisture**. HOCl bleaches because it is an **oxidising agent** (unstable, releasing oxygen).
+- **Cold dilute NaOH:** Cl₂ + 2NaOH → NaCl + NaOCl + H₂O. **Hot concentrated NaOH:** 3Cl₂ + 6NaOH → 5NaCl + **NaClO₃** + 3H₂O.
+- **With slaked lime:** **bleaching powder** CaOCl₂.
+- **Uses:** **water treatment (kills germs)**, bleaching, making **PVC**, HCl, chloroform, DDT and other pesticides, disinfectants.
+- **Restoring air polluted by chlorine:** spray with **ammonia** solution (forms NH₄Cl).
+
+## ⚡ The group
+- **Fluorine and chlorine are gases, bromine is a red-brown liquid (the only liquid non-metal at room temperature), iodine is a black solid** that sublimes to a violet vapour.
+- **Reactivity and oxidising power fall down the group**; a halogen **displaces** the ones below it from their salts (Cl₂ + 2KBr → 2KCl + Br₂).
+- **Fluorine is never found free** because it is **too reactive** (the most electronegative element).
+- **Halide tests (with AgNO₃ + dilute HNO₃):** **Cl⁻ white** precipitate, **soluble in excess dilute ammonia**; Br⁻ cream; I⁻ yellow (insoluble).
+- ⚡ A colourless liquid that **fizzes with Na₂CO₃** (an acid) and gives a **white precipitate with AgNO₃** → **hydrochloric acid**.
+- **Conc. H₂SO₄ + NaCl (solid)** → **HCl gas**, which fumes in moist air and forms dense white fumes with ammonia.
 """
 
 S['Oxygen and Sulphur'] = """
 ## ⚡ Oxygen
-- Lab: H₂O₂ with MnO₂ catalyst, or heating KClO₃ (+ MnO₂) or KMnO₄. Test: relights a glowing splint.
-- Oxides: metallic → basic; non-metallic → acidic (CO₂, SO₂); amphoteric → ZnO, Al₂O₃, PbO; neutral → CO, N₂O, NO, H₂O.
+- **Oxygen is the most abundant element in the earth's crust.**
+- **Laboratory:** heat **KClO₃ with MnO₂ (catalyst)**, or decompose **H₂O₂** with MnO₂. KMnO₄ is usually not recommended (it gives little oxygen and spatters).
+- **Oxides** (binary compounds of oxygen): acidic (CO₂, SO₂, NO₂, P₄O₁₀), basic (Na₂O, CaO, MgO), **amphoteric** (ZnO, Al₂O₃, PbO), **neutral** (CO, NO, N₂O, H₂O).
+- **Kipp's apparatus** is used for **H₂, CO₂ and H₂S** (a solid + a liquid, no heating).
 
-## ⚡ Sulphur and its compounds
-- Allotropes: rhombic (stable below 96 °C), monoclinic. Frasch process extracts sulphur.
-- SO₂: turns acidified K₂Cr₂O₇ **orange to green**, decolourises KMnO₄; bleaches by reduction. H₂S: rotten-egg smell, turns lead(II) acetate paper black.
-- **Contact process:** 2SO₂ + O₂ ⇌ 2SO₃ (V₂O₅, 450 °C); SO₃ absorbed in conc. H₂SO₄ to make oleum, not in water.
-- Conc. H₂SO₄ is a dehydrating agent (sugar → carbon), drying agent (not for NH₃), and oxidising agent.
+## ⚡ Sulphur
+- **Allotropy:** rhombic (α, stable below 96 °C), monoclinic (β), plastic sulphur and more — sulphur's several solid forms show **allotropy (polymorphism)**.
+- **Vulcanisation of rubber** uses **sulphur**.
+- **Acid anhydride XO₂:** SO₂ (sulphur) or CO₂ (carbon).
+- **SO₂:** colourless, **pungent (choking) smell**, from dilute HCl + a **sulphite (SO₃²⁻)**; bleaches by **reduction**, turns acidified **K₂Cr₂O₇ from orange to green**.
+- **H₂S:** from FeS + dilute HCl; colourless, **rotten-egg smell**, turns lead(II) ethanoate paper **black**; a reducing agent.
+- **Sulphate test:** acidify with dilute HCl, add **BaCl₂ → white precipitate (BaSO₄)** insoluble in acid. A **sulphite** gives a white precipitate that **dissolves** in dilute HCl.
+- **Metals with soluble sulphites:** sodium, potassium (and NH₄⁺).
+- **Gases with HCl:** carbonates (CO₂), sulphites (SO₂), sulphides (H₂S). Sulphates and chlorides give none.
+
+## ⚡ Sulphuric acid — the contact process
+- 2SO₂ + O₂ ⇌ 2SO₃ with a **vanadium(V) oxide** catalyst at about 450 °C.
+- **SO₃ is not dissolved directly in water** because the reaction is very exothermic and forms a **fog (mist) of acid** that is hard to collect. Instead it is dissolved in **conc. H₂SO₄ to give oleum** (H₂S₂O₇), then diluted.
+- It is a **"heavy chemical"** because it is made in **very large quantities** (and used in so many industries).
+- **Conc. H₂SO₄ is a drying agent** for neutral and acidic gases (O₂, Cl₂, SO₂, HCl, CO₂) — **not for NH₃** (it reacts) or H₂S.
+
+## ⚡ Hard water
+- **Caused by Ca²⁺ and Mg²⁺ ions.** **Temporary hardness:** Ca(HCO₃)₂ / Mg(HCO₃)₂ — **removed by boiling** (or adding slaked lime). ⚡ Water that lathers better after boiling had **temporary hardness**.
+- **Permanent hardness:** CaSO₄ / MgSO₄ — removed by **washing soda (Na₂CO₃)**, ion exchange or distillation: CaSO₄ + Na₂CO₃ → CaCO₃↓ + Na₂SO₄.
+- **Scale (fur) in kettles and boilers = CaCO₃ (and MgCO₃).**
 """
 
 S['Nitrogen'] = """
-## ⚡ Ammonia
-- Lab: ammonium salt + alkali (NH₄Cl + Ca(OH)₂), dried with **CaO** (not H₂SO₄ or CaCl₂), collected by upward delivery (lighter than air).
-- Test: turns damp red litmus **blue**; dense white fumes with HCl.
-- Fountain experiment shows it is very soluble. Haber process: N₂ + 3H₂ ⇌ 2NH₃, iron catalyst, ~200 atm, ~450 °C.
+## ⚡ Nitrogen gas
+- **Separated from oxygen by fractional distillation of liquid air** because they have **different boiling points** (N₂ −196 °C boils off first).
+- From air: remove CO₂ (alkali), water (conc. H₂SO₄) and O₂ (**heated copper**) → nitrogen (with ~1 % noble gases).
+- **Uses:** **making ammonia (Haber)**, a **refrigerant (liquid nitrogen)** for storing food and samples, filling food packets and bulbs (an inert atmosphere).
 
-## ⚡ Nitric acid and nitrates
-- Ostwald process: NH₃ oxidised over platinum. Conc. HNO₃ is a strong oxidising agent; it doesn't give H₂ with metals.
-- **Heating nitrates:** K/Na → nitrite + O₂; Ca to Cu → oxide + NO₂ (brown) + O₂; Ag/Hg → metal + NO₂ + O₂.
-- Brown-ring test for nitrate (FeSO₄ + conc. H₂SO₄).
-- Nitrogen cycle: fixation by lightning and Rhizobium (legume nodules); denitrifying bacteria return N₂.
+## ⚡ Ammonia
+- **Lab:** heat an **ammonium salt with an alkali** (NH₄Cl + Ca(OH)₂) → NH₃.
+- **Pungent, turns damp red litmus blue, forms dense white fumes with HCl** (NH₄Cl). Very soluble → the **fountain experiment** (also HCl gas).
+- **Dry it with quicklime (CaO)** — not conc. H₂SO₄ or CaCl₂ (both react with it). In a desiccator it is removed by **conc. H₂SO₄**.
+- **NH₃ over heated CuO** → copper, water and **nitrogen** (NH₃ is a reducing agent).
+- **Fertilisers:** ammonium sulphate, ammonium nitrate, urea, NPK.
+
+## ⚡ Nitric acid and its oxides
+- **Copper + concentrated HNO₃ → brown NO₂**; copper + **dilute** HNO₃ → **NO** (which turns brown in air).
+- **Aluminium containers carry conc. HNO₃** because it makes aluminium **passive** (a thin protective oxide layer).
+- **N₂O (dinitrogen(I) oxide)** relights a glowing splint (like oxygen) — "laughing gas".
+- **NO₂ dissolves in water to give two acids**: HNO₃ and HNO₂.
+- **Brown-ring test** (FeSO₄ + conc. H₂SO₄) shows a **nitrate (NO₃⁻)**.
+
+## ⚡ Heating nitrates
+- **Na and K nitrates → nitrite + oxygen** (2NaNO₃ → 2NaNO₂ + O₂).
+- **Ca to Cu nitrates → metal oxide + NO₂ + O₂** (2Pb(NO₃)₂ → 2PbO + 4NO₂ + O₂).
+- **Hg and Ag nitrates → the free metal + NO₂ + O₂.**
+- **NH₄NO₃ → N₂O + water.**
 """
 
 S['Carbon'] = """
-## ⚡ Allotropes
-- Diamond: hardest, no conduction, tetrahedral (each C bonded to 4). Graphite: soft, conducts, layers (each C bonded to 3). Fullerenes (C₆₀).
-- Amorphous forms: charcoal (adsorbs gases, decolourises), coke (fuel, reducing agent), lamp-black.
+## ⚡ Allotropy
+- **Allotropy** = an element existing in two or more forms in the **same physical state**: diamond, graphite, fullerenes (and amorphous forms: charcoal, coke, soot, lampblack).
+- Diamond: hard, non-conductor (each C bonded to 4 others). Graphite: soft, slippery, **conducts** (free electrons between layers).
+- Carbon in the combined state: **carbonates (limestone, marble), coal, petroleum, CO₂**, living things.
 
-## ⚡ Oxides
-- CO₂: lime water milky (excess makes it clear again — Ca(HCO₃)₂). Prepared from CaCO₃ + dilute HCl.
-- CO: poisonous, burns with a blue flame, reducing agent (extracts iron).
-- **Heating carbonates:** Na/K carbonates don't decompose; others → oxide + CO₂. Hydrogen carbonates → carbonate + CO₂ + water.
-- Producer gas (CO + N₂), water gas (CO + H₂).
+## ⚡ Oxides of carbon
+- **CO₂:** colourless, odourless, **turns lime water milky** (CaCO₃); excess CO₂ makes it **clear again** (soluble Ca(HCO₃)₂). Absorbed by **KOH/NaOH**. From a carbonate + acid.
+- ⚡ A salt that fizzes with HCl, giving a colourless, odourless gas that turns lime water milky → a **carbonate (CO₃²⁻) or hydrogencarbonate**.
+- **CO:** a **neutral oxide**, poisonous, burns with a blue flame; reducing agent. **Pure CO from a CO/CO₂ mixture:** pass it through **KOH (or NaOH) solution** to remove the CO₂.
+- ⚡ 2C + O₂ → 2CO: 10 dm³ of O₂ → **20 dm³ of CO**.
+- ⚡ 2NaHCO₃ → Na₂CO₃ + H₂O + CO₂: 16.8 g (0.2 mol) → 0.1 mol CO₂ = **2.24 dm³** at s.t.p.
+- **Carbonates that don't decompose on heating: Na₂CO₃ and K₂CO₃** (Group I, except Li).
+- **BaCO₃ (white precipitate from BaCl₂) dissolves in dilute acid** with fizzing → the salt was a carbonate.
+
+## ⚡ Fuel gases and coal
+- **Water gas:** steam over **red/white-hot coke** → **CO + H₂**. **Producer gas:** air over hot coke → CO + N₂.
+- **Destructive distillation of coal** (heating without air) → **coke, coal tar (the liquid), ammoniacal liquor, coal gas**.
 """
 
 S['General and alkali metals'] = """
-## ⚡ Reactivity series
-- **K Na Ca Mg Al Zn Fe Sn Pb (H) Cu Hg Ag Au**.
-- A metal displaces any metal below it from its salt solution. Metals above H give H₂ with dilute acids.
-- **Extraction:** above Al → electrolysis of the molten compound; Zn to Pb → reduction with carbon/CO; below → found free or by heating.
+## ⚡ General properties of metals
+- **Lustre, conductivity and malleability come from the free (delocalised) electrons** and layers of ions that can slide over each other. Metals are malleable because they **can be hammered into sheets without breaking**.
+- **Metallic test:** forms **basic oxides**, loses electrons to form positive ions, conducts, displaces hydrogen from acids (if above H). (An acidic oxide points to a non-metal.)
+- **Mercury is the only metal liquid at room temperature.**
+- **Copper is the usual lightning conductor** (an excellent conductor that doesn't corrode badly).
+- **Noble metals (found free / native):** gold, silver, platinum (and some copper).
 
-## ⚡ Alkali metals (group 1)
-- Reactivity rises down the group; react with water → hydroxide + H₂ (Na floats, melts, fizzes). Stored under paraffin oil.
-- Flame colours: Li red, **Na golden yellow**, K lilac, Ca brick-red, Cu blue-green, Ba apple-green.
-- NaOH: deliquescent, made by electrolysis of brine. Na₂CO₃ (Solvay process): washing soda.
+## ⚡ The reactivity series
+- **K, Na, Ca, Mg, Al, Zn, Fe, Sn, Pb, H, Cu, Hg, Ag, Au.**
+- **Cold water:** K, Na, Ca. **Steam:** Mg, Al, Zn, Fe (Zn and Fe readily). **Neither water nor steam:** Pb, Cu, Hg, Ag, Au.
+- **No hydrogen with dilute HCl:** copper, mercury, silver, gold.
+- ⚡ V > W > X > Y > Z: a higher metal **displaces** a lower one from its salt solution, and its oxide is harder to reduce.
+- ⚡ 2X + 2HCl → 2XCl + H₂ → X has valency 1, a **Group I metal (e.g. Na, K)**.
 
-## ⚡ Corrosion
-- Rusting needs water and oxygen; prevented by painting, galvanising (zinc), tinning, sacrificial protection with Mg or Zn.
+## ⚡ The alkali metals (Group I)
+- **Soft, silvery, react violently with water** (more so down the group) → Group I. **Never found free** because they are **very reactive** (they lose their one valence electron easily).
+- **Sodium is stored under kerosene (paraffin oil)** to keep air and moisture away.
+- **Sodium is made by electrolysis of molten NaCl** (Downs process).
+- **Na⁺ (with K⁺)** regulates blood volume, blood pressure and osmotic balance.
+- **Sodium chloride uses:** seasoning and preserving food, making NaOH, Cl₂ and Na₂CO₃, regenerating water softeners, de-icing roads. It is **not** used to treat polluted water.
+- **Na₂CO₃·10H₂O losing water to the air = efflorescence.** (Absorbing water but staying solid = hygroscopic; absorbing water and dissolving = deliquescence.)
+- **Baking powder:** **sodium hydrogencarbonate (NaHCO₃)** releases **CO₂**, which makes dough rise.
+- **Wood-ash soap is soft** because wood ash contains a lot of **potassium (potash, K₂CO₃/KOH)**; NaOH gives hard soap.
 """
 
 S['Alkaline-earth metals and aluminium'] = """
-## ⚡ Group 2
-- Ca + water → Ca(OH)₂ + H₂ (steady fizzing); Mg reacts with steam. Reactivity increases down.
-- Limestone cycle: CaCO₃ → (heat) CaO + CO₂; CaO + water → Ca(OH)₂ (slaked lime); lime water + CO₂ → CaCO₃.
-- Plaster of Paris: CaSO₄·½H₂O.
+## ⚡ Flame tests
+- **Calcium: brick-red. Sodium: golden yellow. Potassium: lilac. Copper: blue-green. Barium: apple green. Lithium/strontium: crimson.**
+- A compound giving a **brick-red flame contains calcium**.
+
+## ⚡ Tests with NaOH and NH₃ solution
+- **White precipitate, insoluble in excess NaOH: Ca²⁺ or Mg²⁺.** **White, soluble in excess NaOH: Zn²⁺, Al³⁺, Pb²⁺** (amphoteric). Zn²⁺ also dissolves in excess NH₃; Al³⁺ and Pb²⁺ don't.
+- **Cu²⁺: blue precipitate** (deep blue solution in excess NH₃). **Fe²⁺ green, Fe³⁺ reddish-brown.** Na⁺, K⁺ and NH₄⁺ give **no precipitate**.
+- ⚡ (NH₄)₂CO₃ added to Ca²⁺, Zn²⁺ and Na⁺ salts → **Ca and Zn** form carbonate precipitates, **Na doesn't**.
+- **Ca(OH)₂ and Mg(OH)₂ are only slightly soluble**; Mg(OH)₂ is the least soluble of the common ones.
+
+## ⚡ Calcium compounds
+- **Forms of CaCO₃: limestone, marble, chalk, egg-shells, sea shells, calcite** — all of them.
+- **CaO (quicklime) from shells or limestone:** **heat strongly** (CaCO₃ → CaO + CO₂).
+- **CaO heated with carbon** at very high temperature → **calcium carbide (CaC₂)** + CO (it is not reduced to calcium).
+- **Magnesium burning in air** → **MgO and Mg₃N₂** (it also reacts with the nitrogen).
 
 ## ⚡ Aluminium
-- Extracted by **electrolysis of alumina** dissolved in molten **cryolite** (lowers the melting point); carbon anodes burn away.
-- Protected by an oxide layer (so it seems unreactive). Amphoteric: dissolves in both acids and alkalis.
-- Alloys: duralumin (aircraft). Al₂O₃ and Al(OH)₃ are amphoteric.
-- **Ion tests with NaOH:** Al³⁺, Zn²⁺, Pb²⁺ white precipitates that dissolve in excess; Ca²⁺, Mg²⁺ white, insoluble in excess; with NH₃, only Zn²⁺ redissolves.
+- **Main ore: bauxite (Al₂O₃·2H₂O).** Others: cryolite, corundum, clay (kaolin), mica.
+- **Purifying bauxite (Bayer process):** digest it in hot **conc. NaOH**, which dissolves the alumina as sodium aluminate; the **silica and iron oxide impurities are left as solids and removed by filtration**. Then Al(OH)₃ is precipitated and heated to pure Al₂O₃.
+- **Extracted by electrolysis** of **alumina (Al₂O₃) dissolved in molten cryolite (Na₃AlF₆)**, with carbon electrodes. The cryolite lowers the melting point.
+- **Metals that can't be reduced by CO (or carbon):** those high in the series — **Al, Mg, Ca, Na, K**.
+- **Aluminium doesn't react with HNO₃** because an **oxide layer makes it passive**.
+- **Good roofing material:** light, **does not corrode** (protective oxide layer), reflects heat, malleable.
+- **Al(OH)₃ is a mordant** in dyeing (it fixes the dye to the cloth). Alum purifies water.
 """
 
 S['Tin and transition metals'] = """
-## ⚡ Transition metal properties
-- Variable oxidation states, coloured compounds, catalysts (Fe in Haber, V₂O₅ in contact, Ni in hydrogenation, Pt in Ostwald), complex ions.
-- Zn and Sc are not true transition metals (no partly filled d in ions); Zn compounds are white.
+## ⚡ Transition elements
+- They have a **partly filled d sub-shell**; valence electrons are **(n−1)d + ns**.
+- Properties: **variable oxidation states**, **coloured ions** (because of the partly filled **d orbitals**), **catalytic activity**, complex-ion formation, high melting points and densities, magnetic (Fe, Co, Ni). **Not** a property: **fixed oxidation states**.
+- **Vanadium, chromium and manganese** show many coloured oxidation states (chromium compounds are used for pigments and paints).
 
-## ⚡ Precipitate colours with NaOH
-- Cu²⁺ **blue** (deep blue solution in excess NH₃). Fe²⁺ **green** (turns brown in air). Fe³⁺ **reddish-brown**.
-- Iron extraction: blast furnace, coke → CO reduces Fe₂O₃; limestone removes silica as slag (CaSiO₃).
-- Steel: iron + carbon; stainless steel adds Cr and Ni. Tin plating protects cans; solder is Sn + Pb; bronze is Cu + Sn; brass is Cu + Zn.
+## ⚡ Iron
+- **Ores: haematite (Fe₂O₃), magnetite (Fe₃O₄), siderite (FeCO₃), limonite.**
+- **Blast furnace:** iron ore + coke + **limestone**; **hot air** is blown in through the **tuyeres**. CO reduces the ore.
+- **Limestone** decomposes to CaO, which combines with the **silica impurity** → **slag (CaSiO₃)**. So limestone's job is to **remove impurities as slag**.
+- The product is **pig (cast) iron**, about 4 % carbon. **Steel** is made by removing C, S and P with **oxygen** (basic oxygen process) and adding exact amounts of carbon and other metals.
+
+## ⚡ Copper
+- **CuSO₄** kills algae in swimming pools; **Bordeaux mixture (CuSO₄ + lime)** is a **fungicide**.
+- **Purified by electrolysis.** Metals not extracted by electrolysis: iron, copper (reduced), zinc (usually reduced), tin.
+
+## ⚡ Alloys
+- **Brass = copper + zinc. Bronze = copper + tin** (harder, doesn't corrode, takes a good finish → **medals, statues**). **Solder = tin + lead.** **Steel = iron + carbon**; stainless steel adds Cr and Ni.
+- **Duralumin = aluminium + copper (+ Mg, Mn)** — aircraft. **Alnico = aluminium + nickel + cobalt** (+ iron) — magnets. Common to both: **aluminium**.
+- **Pewter = tin + lead. Type metal = lead + tin + antimony.**
+
+## ⚡ Tin
+- Ore: **cassiterite (SnO₂)**, reduced with carbon. **Tin-plating** protects iron (food cans). Tin shows +2 and +4 oxidation states.
 """
 
 S['Aliphatic hydrocarbons'] = """
-## ⚡ Name from the formula
-- **CₙH₂ₙ₊₂ alkane, CₙH₂ₙ alkene, CₙH₂ₙ₋₂ alkyne.** ⚡ C₄H₈ → alkene (butene); C₃H₄ → alkyne (propyne).
-- Prefixes: meth 1, eth 2, prop 3, but 4, pent 5, hex 6, hept 7, oct 8.
-- **Molar mass of an alkane** = 14n + 2. ⚡ M = 72 → n = 5 → pentane.
-
-## ⚡ IUPAC names
-- Longest chain, lowest numbers to the substituents/double bond, alphabetical prefixes. ⚡ CH₃CH(CH₃)CH₃ → 2-methylpropane.
-- **Isomers of alkanes:** C₄ = 2, C₅ = 3, C₆ = 5.
+## ⚡ Homologous series
+- **Alkanes CₙH₂ₙ₊₂** (single bonds, substitution), **alkenes CₙH₂ₙ** (C=C, **addition**), **alkynes CₙH₂ₙ₋₂** (C≡C, addition). **Alkyl group CₙH₂ₙ₊₁.**
+- **Consecutive members differ by CH₂** (14 mass units).
+- **Boiling points rise with chain length**; branching lowers them. Lowest boiling point → the **smallest (or most branched)** molecule, e.g. methane.
+- **Propene CH₂=CH–CH₃ has one π bond** (a double bond = 1σ + 1π; a triple = 1σ + 2π).
+- **Naming:** longest chain, number from the end nearest the branch or the double bond: e.g. 2-methylpropane, but-2-ene.
 
 ## ⚡ Reactions
-- Alkanes: substitution (with Cl₂ in UV light), combustion. Alkenes: **addition** — decolourise bromine water; hydrogenation (Ni catalyst) → margarine; polymerisation → polyethene.
-- Alkynes: ethyne from CaC₂ + water; burns with a sooty flame (welding). Terminal alkynes give precipitates with ammoniacal AgNO₃/Cu₂Cl₂.
-- **Combustion volumes:** CₓHᵧ + (x + y/4)O₂ → xCO₂ + (y/2)H₂O. ⚡ 10 cm³ CH₄ needs **20 cm³** O₂ and gives 10 cm³ CO₂.
-- Cracking: big alkanes → smaller alkanes + alkenes (catalyst). Octane number: higher means less knocking.
+- **Alkanes:** substitution with chlorine in **light**; combustion (limited air → **CO and soot (carbon)**, as with a candle). Uses: fuels, making other chemicals.
+- **Alkenes:** **addition** — with H₂ (Ni catalyst → alkane; **hardening vegetable oils into margarine**), with Br₂ (decolourises bromine water), Cl₂ (→ 1,2-dichloroethane, an **addition reaction**), HBr, water (→ alcohols); **polymerisation** (ethene → **polyethene / polythene**). **Ethene ripens fruit.**
+- **Gases that decolourise bromine water:** alkenes and alkynes; **not alkanes** (methane, ethane).
+- **Alkynes:** ethyne from **calcium carbide + water** → burns with a very hot, sooty flame (**oxy-acetylene welding**; miners' / carbide lamps). **Terminal alkynes give a red precipitate with ammoniacal copper(I) chloride** (and white with ammoniacal AgNO₃) — **that distinguishes ethyne from ethene**. General formula **CₙH₂ₙ₋₂**.
+- **Cracking:** breaking big molecules into smaller ones (heat or catalyst). ⚡ C₁₂H₂₆ → 5C₂H₄ + C₂H₆ is **cracking**.
+
+## ⚡ Petroleum
+- **Fractions in order of rising boiling point:** refinery gas → petrol → naphtha → **kerosene (domestic cooking fuel, jet fuel)** → diesel → lubricating oil → **bitumen** (the residue, used for **road surfacing / tarring**).
+- **Nigerian crude is "light"** because of its **low sulphur content** (and low density).
+- **Octane rating:** branched alkanes knock less; 2,2,4-trimethylpentane = 100.
+- **Vulcanisation:** heating rubber with **sulphur** to make it harder, more elastic and less sticky (cross-links).
+- **Anaesthetics:** chloroform (trichloromethane), ether (ethoxyethane), halothane.
 """
 
 S['Aromatic hydrocarbons'] = """
-## ⚡ Benzene facts
-- C₆H₆; all C–C bonds equal (between single and double); planar, 120° angles; delocalised electrons → stable.
-- Prefers **substitution** over addition: nitration (conc. HNO₃ + conc. H₂SO₄ → nitrobenzene), halogenation (FeBr₃ catalyst), sulphonation, Friedel–Crafts alkylation.
-- Addition only under harsh conditions (H₂ + Ni → cyclohexane; Cl₂ in UV).
-- Burns with a very sooty flame (high carbon content). Methylbenzene = toluene.
+## ⚡ Benzene
+- **C₆H₆, six carbon atoms in a ring** with delocalised electrons; it shows **resonance** (Kekulé structures).
+- **Colourless, sweet-smelling** liquid; burns with a **very sooty flame** because it has a **high carbon-to-hydrogen ratio** (more soot than ethene).
+- **Mostly substitution** (keeps its stable ring), but it can also do **addition** under harsh conditions → benzene **undergoes both addition and substitution**.
+- **Nitration:** conc. HNO₃ + conc. H₂SO₄ at about 50–60 °C → **nitrobenzene** (substitution).
+- **Hydrogenation:** benzene + H₂ over **nickel at 180–200 °C → cyclohexane** (addition).
+- **Alkylation (Friedel–Crafts):** benzene + CH₃Cl with **anhydrous AlCl₃** → **toluene (methylbenzene)** — a **substitution**.
+- **Halogenation** with FeBr₃ or AlCl₃ catalyst; with Cl₂ in sunlight → addition (C₆H₆Cl₆).
+- **Ethyne passed through a hot (iron or nickel) tube polymerises to benzene** (3C₂H₂ → C₆H₆).
+
+## ⚡ Sources and uses
+- From **coal tar** and petroleum. **Trinitrotoluene (TNT)** — made from toluene — is an **explosive**. Benzene derivatives give dyes, drugs (phenol, aspirin), detergents, plastics.
+- **Benzene vs hexane:** both colourless liquids and non-polar solvents; benzene burns sootier and is unsaturated (aromatic), hexane is saturated.
 """
 
 S['Oxygen-containing organic compounds'] = """
-## ⚡ Functional groups at a glance
-- –OH alcohol · –CHO aldehyde · C=O (inside the chain) ketone · –COOH carboxylic acid · –COO– ester · –O– ether.
-- **General formulas:** alcohols CₙH₂ₙ₊₁OH; acids CₙH₂ₙ₊₁COOH; esters and acids with the same carbon count are isomers.
+## ⚡ Alkanols (alcohols) CₙH₂ₙ₊₁OH
+- **Primary** (–CH₂OH, e.g. propan-1-ol), **secondary** (–CH(OH)–, e.g. butan-2-ol CH₃CH₂CH(OH)CH₃), **tertiary** (C with three alkyl groups, e.g. **2-methylpropan-2-ol**).
+- **C₂H₆O = ethanol or methoxymethane** (isomers).
+- **Ethanol is made by fermentation** of sugar/starch (yeast, zymase) or by **hydration of ethene** (alkenes react first with **conc. H₂SO₄**, then water).
+- **Ethanol + excess conc. H₂SO₄ at about 170 °C → ethene** (dehydration). So a compound that gives an **alkene** with conc. H₂SO₄ is an **alkanol**.
+- **Oxidation:** with excess acidified K₂Cr₂O₇ (orange → green), **ethanol → ethanoic acid** (via ethanal). This colour change is the **breathalyser (breath test)**.
+- **Alkanols + sodium → hydrogen** (and sodium alkoxide).
+- **Bio-ethanol** can replace petrol as a fuel.
 
-## ⚡ Alcohols
-- Primary → oxidised to aldehyde then acid (K₂Cr₂O₇ orange → green). Secondary → ketone. Tertiary → not oxidised. ⚡ Turns dichromate green → primary or secondary.
-- Ethanol by **fermentation** (yeast, zymase, about 37 °C, no air) or hydration of ethene (H₃PO₄ catalyst).
-- Dehydration with conc. H₂SO₄ (excess, ~170 °C) → ethene.
+## ⚡ Alkanoic acids
+- **CH₂O₂ = methanoic acid (HCOOH).** **Citric acid** gives the sour taste of oranges (unripe fruit: citric, malic acids). Ethanoic acid is in vinegar.
+- **Distinguish ethanoic acid from ethanol:** add **NaHCO₃ / Na₂CO₃** — the acid **fizzes (CO₂)**; or use litmus.
 
-## ⚡ Acids and esters
-- Acid + alcohol ⇌ ester + water (conc. H₂SO₄ catalyst) — **esterification**; esters smell fruity. Name: alcohol part first: ethanol + ethanoic acid → **ethyl ethanoate**.
-- Fats + NaOH → soap + glycerol (**saponification**).
-- Acids give CO₂ with carbonates; alcohols don't.
+## ⚡ Esters
+- **Esterification:** alkanol + alkanoic acid ⇌ ester + water (with conc. H₂SO₄); it is **reversible**, slow, and is a **condensation**.
+- Conc. H₂SO₄ also **removes the water** to push the equilibrium forward.
+- **Names: alkyl alkanoate** — the alkanol part first. ⚡ C₄H₉COOC₃H₇ = **propyl pentanoate**. ⚡ Swapping the alkyl groups of ethyl ethanoate (CH₃COOC₂H₅) gives **methyl propanoate** (C₂H₅COOCH₃).
+- Esters smell fruity (flavourings, perfumes).
 
-## ⚡ Tests
-- Aldehydes reduce Fehling's/Benedict's (blue → brick-red) and Tollens' (silver mirror); ketones don't.
-- Iodoform test (yellow precipitate) for CH₃CO– groups and ethanol.
+## ⚡ Fats, oils and soap
+- **Fats and oils = esters of fatty acids with glycerol (propane-1,2,3-triol, a trihydric alkanol).**
+- **Saponification:** fat + NaOH → **soap + glycerol** (glycerol is the by-product of the alkaline hydrolysis of tristearin).
 """

@@ -129,6 +129,15 @@ N['General and alkali metals'] = r"""
 - Alkali metals.
 - Sodium: Downs cell, reactions, uses.
 - NaOH, Na₂CO₃ (Solvay), NaHCO₃, NaCl; flame test.
+
+## Quick revision: memory hooks
+- 🧠 **"Free electrons Shine, Conduct and Bend."**
+- 🧠 **"Mercury is the Melted metal."**
+- 🧠 **"Kerosene keeps Sodium safe."**
+- 🧠 **"Gold, Silver, Platinum lie free"** (noble metals).
+- 🧠 **"Effloresce = Exhale water; Deliquesce = Drink and Dissolve."**
+- 🧠 **"Potash soap is soft; caustic soda soap is hard."**
+- 🧠 **"Baking soda burps CO₂."**
 """
 
 N['Alkaline-earth metals and aluminium'] = r"""
@@ -271,6 +280,14 @@ N['Alkaline-earth metals and aluminium'] = r"""
 - Group II; calcium and its compounds (CaCO₃, CaO, Ca(OH)₂, CaSO₄).
 - Cement and concrete; test for Ca²⁺; magnesium.
 - Aluminium: Bayer process, Hall–Héroult electrolysis, properties, uses, compounds, test for Al³⁺.
+
+## Quick revision: memory hooks
+- 🧠 **Flames: "Calcium Brick-red, Sodium Sunny yellow, Potassium Purple-lilac, Copper Cyan-green."**
+- 🧠 **"White and gone in excess = amphoteric: Zn, Al, Pb."**
+- 🧠 **"Bauxite for aluminium, in Cryolite, by electricity."**
+- 🧠 **"Shells, chalk, marble, limestone: all CaCO₃."**
+- 🧠 **"Aluminium armours itself"** with oxide (no rusting, passive in HNO₃).
+- 🧠 **"Mordant makes the dye stay."**
 """
 
 N['Tin and transition metals'] = r"""
@@ -456,4 +473,13 @@ N['Tin and transition metals'] = r"""
 - Iron: blast furnace, types of iron and steel, reactions, Fe²⁺/Fe³⁺ tests.
 - Copper: extraction, refining, properties; CuSO₄; Cu²⁺ test.
 - Alloys and their uses.
+
+## Quick revision: memory hooks
+- 🧠 **"Transition metals are CCV": Coloured, Catalysts, Variable valency** — all from the partly filled d.
+- 🧠 **"Limestone Leaves impurities as slag."**
+- 🧠 **"Blast furnace: Coke reduces, Limestone cleans, Air blows through the tuyeres."**
+- 🧠 **"Brass is Bright Zinc; Bronze is Bold Tin."**
+- 🧠 **"Alnico: Al, Ni, Co" — the name tells you.**
+- 🧠 **"Solder = Sn + Pb."**
+- 🧠 **"Copper sulphate kills fungi and algae."**
 """
