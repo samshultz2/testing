@@ -41,6 +41,7 @@ NEW['Characteristics of living things'] = r"""
 - A feature that **non-living things also have** (weight, mass, taking up space) is never a characteristic of life.
 - "Responds to stimuli" → **irritability**; "permanent increase in size" → **growth**; "removal of metabolic waste" → **excretion** (not egestion).
 - **Virus** = the borderline case: living inside a host cell, crystal-like outside it.
+- 🧠 **Remember:** Say it as a sentence: "**MR NIGER D** lives, a stone only weighs" (life has the seven signs; weight belongs to everything).
 """
 
 PQ['Cell structure & functions'] = r"""
@@ -78,6 +79,7 @@ NEW['Cell structure & functions'] = r"""
 - **Nucleus** → controls the cell, holds DNA. **Golgi body** → packages and secretes. **Lysosome** → digests ("suicide bag").
 - **Centriole** → spindle in animal cell division, cilia and flagella. **Vacuole** → storage and turgor.
 - Plant cell only: **cell wall, large central vacuole, chloroplasts**. Animal cell only: **centrioles**.
+- 🧠 **Remember:** "**The Mighty Mitochondrion is the Powerhouse; the Ribosome is the Recipe reader; the Nucleus is the Boss.**"
 """
 
 PQ['Levels of organisation (cells, tissues, organs, systems)'] = r"""
@@ -109,6 +111,7 @@ NEW['Levels of organisation (cells, tissues, organs, systems)'] = r"""
 - **Organ** level: kidney, heart, leaf, **onion bulb**, flower, eye.
 - **System** level: digestive, nervous, root and shoot systems; flatworms and above.
 - Memory hook: **C-T-O-S-O** (Cell, Tissue, Organ, System, Organism).
+- 🧠 **Remember:** "**Smart Students Volunteer as Cells, Hard-working Hydra is Tissue, Onions and Kidneys are Organs.**"
 """
 
 PQ['Classification of living organisms'] = r"""
@@ -143,6 +146,7 @@ NEW['Classification of living organisms'] = r"""
 - Segmented worm → **Annelida**; jointed legs and exoskeleton → **Arthropoda**; soft body with shell → **Mollusca**; tentacles, one opening → **Cnidaria (Hydra)**.
 - Spores, no seeds → ferns and mosses; naked seeds → **gymnosperms**; seeds in a fruit → **angiosperms**.
 - Binomial name = **Genus species** (Linnaeus).
+- 🧠 **Remember:** "**Bacilli are Bars, Cocci are Circles, Spirilla Spiral**"; "**Gamo = Glued, Poly = Plenty apart.**"
 """
 
 # ---------------------------------------------------------------- nutrition
@@ -177,6 +181,7 @@ NEW['Autotrophic nutrition & photosynthesis'] = r"""
 - **Dark stage** (stroma): **CO\(_2\) fixed** and reduced by hydrogen to make **glucose**; needs no light directly.
 - Needs: **CO\(_2\), water, light, chlorophyll** (and a suitable temperature).
 - Starch test on a leaf: boil in water, then alcohol (removes chlorophyll), then iodine → **blue-black** where starch is.
+- 🧠 **Remember:** "**Light splits water, Dark fixes carbon.**" Light stage = **L**iberates O\(_2\); dark stage = **D**elivers glucose.
 """
 
 PQ['Heterotrophic nutrition'] = r"""
@@ -212,6 +217,7 @@ NEW['Heterotrophic nutrition'] = r"""
 - Feeds on a living host and harms it → **parasitic** (tapeworm, dodder with haustoria).
 - Green plant that traps insects for nitrogen → **insectivorous** (sundew, pitcher plant): still autotrophic.
 - Human dental formula: \(i\frac{2}{2}\,c\frac{1}{1}\,pm\frac{2}{2}\,m\frac{3}{3}\) = 32 teeth.
+- 🧠 **Remember:** "**Saprophytes Sup on the dead, Parasites Pinch the living, Holozoic Hold and swallow.**"
 """
 
 PQ['Mineral requirements & deficiencies'] = r"""
@@ -242,6 +248,7 @@ NEW['Mineral requirements & deficiencies'] = r"""
 - Plants: **N** → yellow leaves, stunted; **Mg** → chlorosis (it is in chlorophyll); **P** → poor roots; **K** → leaf margins die.
 - Humans: **iron** → anaemia; **iodine** → goitre; **calcium / vitamin D** → rickets; **vitamin C** → scurvy; **vitamin B\(_1\)** → beriberi; **vitamin A** → night blindness; **vitamin K** → blood will not clot.
 - Memory hook: "**A** for eyes, **C** for gums, **D** for bones, **K** for klotting."
+- 🧠 **Remember:** "**Mg Makes green, Fe Feeds blood, I (iodine) Inflates the neck (goitre).**"
 """
 
 PQ['Digestion in mammals'] = r"""
@@ -275,6 +282,7 @@ NEW['Digestion in mammals'] = r"""
 - Duodenum: pancreatic **amylase, trypsin, lipase**; bile emulsifies fats.
 - Ileum: **maltase, sucrase, lactase, erepsin**: final products glucose, amino acids, fatty acids and glycerol; absorbed by **villi**.
 - Colon: water absorbed. Order: ingestion, digestion, absorption, assimilation, egestion.
+- 🧠 **Remember:** "**Some People Really Taste Every Morsel**": Saliva (ptyalin), Pepsin, Rennin, Trypsin, Erepsin, Maltase. Bile: "**Liver Lays it, Gall bladder Guards it.**"
 """
 
 PQ['Food tests'] = r"""
@@ -305,6 +313,7 @@ NEW['Food tests'] = r"""
 - **Non-reducing sugar** (sucrose) → boil with dilute HCl, neutralise, then Benedict's → brick-red.
 - **Protein** → Millon's (white, then **brick-red** on warming) or Biuret → **violet / purple**.
 - **Fat** → paper → **translucent spot**; Sudan III → **red** layer.
+- 🧠 **Remember:** "**Benedict Blushes Brick-red for sugar; Iodine Is Inky for starch; Biuret Blooms violet for protein.**"
 """
 
 # ---------------------------------------------------------------- transport
@@ -337,6 +346,7 @@ NEW['Cell reactions & the internal environment'] = r"""
 - Plant cell in water → **turgid**; in strong salt → **plasmolysed** (cytoplasm pulls from the wall).
 - Diffusion: no energy, high to low. Active transport: **energy (ATP), carriers, low to high**.
 - Homeostasis: keeping the internal environment (temperature, water, sugar) steady.
+- 🧠 **Remember:** "**Water follows salt.**" Hypotonic = **H**ydrates and bursts (haemolysis); hypertonic = shrinks.
 """
 
 PQ['Transport in plants and animals'] = r"""
@@ -368,6 +378,7 @@ NEW['Transport in plants and animals'] = r"""
 - Exceptions: **pulmonary artery** carries deoxygenated blood; **pulmonary vein** carries oxygenated blood.
 - Blood: **red cells** (O\(_2\)), **white cells** (defence), **platelets** (clotting), **plasma** (carries food, CO\(_2\), hormones, urea).
 - Plant: **xylem** up (water), **phloem** both ways (food). Transpiration pull, root pressure, capillarity lift water.
+- 🧠 **Remember:** "**Arteries go Away; Veins come back with Valves.**" "**Xylem = Xtra water up; Phloem = Food.**"
 """
 
 PQ['Respiration'] = r"""
@@ -399,6 +410,7 @@ NEW['Respiration'] = r"""
 - Anaerobic in yeast: glucose → **ethanol + CO\(_2\)** + little energy (**fermentation**).
 - Anaerobic in muscle: glucose → **lactic acid** (oxygen debt, cramp).
 - Organs: gills (fish, tadpole), tracheae (insects), lungs (mammals), skin and mouth (toad), body surface (Amoeba).
+- 🧠 **Remember:** "**Yeast makes You drunk (ethanol); muscles make you sore (lactic acid).**"
 """
 
 PQ['Excretion'] = r"""
@@ -430,6 +442,7 @@ NEW['Excretion'] = r"""
 - Nephron order: **glomerulus → Bowman's capsule → tubule → loop of Henle → collecting duct**.
 - Steps: **ultrafiltration** (glomerulus), **selective reabsorption** (tubules), **ADH** controls water.
 - Lower animals: **contractile vacuole** (Amoeba), **flame cells** (flatworm), **nephridia** (earthworm), **Malpighian tubules** (insects).
+- 🧠 **Remember:** "**Kids Use Big Umbrellas**": Kidney, Ureter, Bladder, Urethra (in that order).
 """
 
 PQ['Support and movement'] = r"""
@@ -461,6 +474,7 @@ NEW['Support and movement'] = r"""
 - **Atlas** (first cervical) → nodding, no centrum. **Axis** → turning, odontoid process. Thoracic → long spine, rib facets. Lumbar → big transverse processes.
 - Joints: **ball and socket** (shoulder, hip: all directions), **hinge** (elbow, knee: one plane), **immovable** (skull), **gliding** (wrist).
 - Ligament joins **bone to bone**; tendon joins **muscle to bone**.
+- 🧠 **Remember:** "**Breakfast at 7, Lunch at 12, Dinner at 5**": 7 cervical, 12 thoracic, 5 lumbar.
 """
 
 PQ['Reproduction'] = r"""
@@ -492,6 +506,7 @@ NEW['Reproduction'] = r"""
 - **Wind**: small dull petals, no scent, light smooth pollen in large amounts, **feathery stigmas hanging out**, long filaments (grasses, maize).
 - Flower order from outside: **calyx, corolla, androecium (stamens), gynoecium (carpels)**.
 - Human: sperm made in **testes**; egg in **ovary**; fertilisation in **oviduct**; implantation in **uterus**.
+- 🧠 **Remember:** "**Fertilise in the Fallopian tube, Implant in the uterus.**" Insect flowers "**Show, Smell and Sweeten**"; wind flowers are "**dull and dusty**".
 """
 
 PQ['Growth'] = r"""
@@ -523,6 +538,7 @@ NEW['Growth'] = r"""
 - **Hypogeal** ("hypo" = below): **epicotyl** grows, cotyledons stay down: **maize**, rice, other grasses, **pea**.
 - Germination needs **water, oxygen, warmth**; light is not needed.
 - Growth in length → **apical meristem**; in thickness → **cambium (lateral meristem)**.
+- 🧠 **Remember:** "**Epi = Up (bean), Hypo = Hidden (maize).**"
 """
 
 PQ['Co-ordination and control'] = r"""
@@ -554,6 +570,7 @@ NEW['Co-ordination and control'] = r"""
 - Reflex arc: **receptor → sensory neurone → relay neurone (spinal cord) → motor neurone → effector**.
 - Hormones: **insulin** lowers sugar, **adrenaline** fight or flight, **thyroxine** metabolism, **ADH** water.
 - Plants: **auxin (IAA)** → tropisms; shoots grow **towards** light, roots **towards** gravity.
+- 🧠 **Remember:** "**Cerebrum Chooses, Cerebellum Balances, Medulla Maintains (breathing, heartbeat).**"
 """
 
 PQ['Internal structure of plant and mammal'] = r"""
@@ -586,6 +603,7 @@ NEW['Internal structure of plant and mammal'] = r"""
 - Root: xylem and phloem **alternate** in a star; stem: in **bundles** (dicot in a ring, monocot scattered).
 - Skin from outside: **cornified layer → granular layer → Malpighian layer** (innermost epidermis, makes new cells and melanin) → dermis.
 - Dermis holds **sweat glands, sebaceous glands, hair follicles, blood vessels, nerve endings**.
+- 🧠 **Remember:** "**Parenchyma Packs, Collenchyma Curves (flexible), Sclerenchyma Stiffens.**"
 """
 
 # ---------------------------------------------------------------- ecology
@@ -618,6 +636,7 @@ NEW['Structural, functional and behavioural adaptations'] = r"""
 - Hooked beak, curved claws (talons) → **hawk, eagle** (flesh). Short stout beak → **seed eater**. Long thin beak → **nectar** (sunbird). Flat sieve bill, webbed feet → **duck**.
 - Colour matches background → **camouflage**; bright warning colours → **warning colouration**; harmless copy of a dangerous species → **mimicry**.
 - Behavioural: **hibernation, aestivation, migration, courtship, social life** (bees, termites).
+- 🧠 **Remember:** "**Beak shows the menu, feet show the home.**" Hooked beak eats meat; webbed feet swim.
 """
 
 PQ['Factors affecting distribution of organisms'] = r"""
@@ -648,6 +667,7 @@ NEW['Factors affecting distribution of organisms'] = r"""
 - Temperature → **thermometer**; humidity → **hygrometer**; rainfall → **rain gauge**; wind speed → **anemometer**; wind direction → **wind vane**.
 - Light → **photometer**; water clarity → **Secchi disc**; pH → **pH meter / indicator**; salinity → **salinometer**.
 - Abiotic = non-living (light, water, soil, temperature); biotic = living (predators, pests, competitors, man).
+- 🧠 **Remember:** "**Hygrometer = Humidity, Anemometer = Air speed, Secchi = See into water, Photometer = Photons (light).**"
 """
 
 PQ['Symbiotic interactions of plants and animals'] = r"""
@@ -679,6 +699,7 @@ NEW['Symbiotic interactions of plants and animals'] = r"""
 - One gains, other harmed → **parasitism** (tapeworm, dodder, tick).
 - Nitrogen cycle: **fixation** (N\(_2\) → ammonia, Rhizobium), **nitrification** (→ nitrate), **denitrification** (nitrate → N\(_2\), Pseudomonas).
 - Only about **10%** of energy passes to the next trophic level.
+- 🧠 **Remember:** "**Mutual = Me and you both win; Commensal = Company, no harm; Parasite = Pain to the host.**"
 """
 
 PQ['Natural habitats'] = r"""
@@ -710,6 +731,7 @@ NEW['Natural habitats'] = r"""
 - Mixed, brackish water, mud → **estuarine** (lagoon, mangrove swamp, mudskipper).
 - Shore zones from the top: **splash zone → high tide → intertidal (littoral) → low tide**.
 - On land: **terrestrial** (forest, savanna, desert); in burrows → **bush rat**, earthworm.
+- 🧠 **Remember:** "**Marine = salt, Fresh = plain, Estuary = both, mixed in the middle.**"
 """
 
 PQ['Local (Nigerian) biomes'] = r"""
@@ -741,6 +763,7 @@ NEW['Local (Nigerian) biomes'] = r"""
 - Rainfall and tree height **fall** as you go north; grasses get **shorter**.
 - Rainforest: tall trees in layers (canopy, understorey, ground layer of mosses and liverworts).
 - Savanna: grasses with scattered fire-resistant trees (**baobab, shea**, thick bark). Sahel: date palm, acacia, xerophytes.
+- 🧠 **Remember:** "**Many Rich Gardeners Sell Sweet Dates**": Mangrove, Rainforest, Guinea, Sudan, Sahel, Desert (south to north).
 """
 
 PQ['The ecology of populations'] = r"""
@@ -776,6 +799,7 @@ NEW['The ecology of populations'] = r"""
 - Population rises with **natality, immigration**; falls with **mortality, emigration**.
 - Same species → **intraspecific**; different species → **interspecific** competition.
 - Succession: **pioneer → intermediate → climax** community.
+- 🧠 **Remember:** "**Density = Dwellers ÷ Distance squared (area).**" "**Same species Squabble (intra), different species Duel (inter).**"
 """
 
 PQ['Soil'] = r"""
@@ -808,6 +832,7 @@ NEW['Soil'] = r"""
 - **Loam**: a mixture with humus: **best for crops**.
 - Sedimentation layers from the bottom: **gravel, sand, silt, clay**, water, **humus floating**.
 - Lost by: leaching, erosion, bush burning, continuous cropping. Kept by: manuring, crop rotation, cover crops.
+- 🧠 **Remember:** "**Sand Sinks water fast, Clay Clings to it, Loam is Lovely for crops.**"
 """
 
 PQ['Humans and environment'] = r"""
@@ -839,6 +864,7 @@ NEW['Humans and environment'] = r"""
 - **Bacteria**: typhoid (Salmonella), cholera (Vibrio), tuberculosis, gonorrhoea, syphilis, tetanus.
 - **Protozoa**: malaria (Plasmodium, female Anopheles), sleeping sickness (Trypanosoma, tsetse fly), amoebic dysentery.
 - Pollutants: **CO** → blood carries less O\(_2\); **SO\(_2\)** → acid rain; **CO\(_2\)** → global warming; **sewage** → water-borne disease.
+- 🧠 **Remember:** "**Very Mean Polio and Measles**" (viruses); "**Bad Typhoid and Cholera**" (bacteria); "**Pro-Malaria**" (protozoan).
 """
 
 # ---------------------------------------------------------------- heredity and evolution
@@ -871,6 +897,7 @@ NEW['Variation in population'] = r"""
 - A receives **A, O**; B receives **B, O**; AB receives **all**; O receives **O only**.
 - **Continuous** variation → a range of values (height, weight, skin colour). **Discontinuous** → clear groups (blood group, tongue rolling, sex).
 - Morphological → shape or form; physiological → body chemistry (PTC tasting, blood group).
+- 🧠 **Remember:** "**O Offers to all (donor); AB Accepts all (recipient).**"
 """
 
 PQ['Heredity'] = r"""
@@ -904,6 +931,7 @@ NEW['Heredity'] = r"""
 - **AS × AS** → AA, AS, AS, SS: **25% sickle cell**, 50% carriers.
 - Sex: mother gives **X**; father gives **X (girl) or Y (boy)**: the father decides the sex.
 - Sex-linked (on X): **haemophilia, colour blindness**: shown mostly by males.
+- 🧠 **Remember:** "**3 to 1 for two hybrids, 1 to 1 for the test.**" "**Dad Decides the sex.**"
 """
 
 PQ['Biotechnology'] = r"""
@@ -935,6 +963,7 @@ NEW['Biotechnology'] = r"""
 - **Genetic engineering** → moving a gene into another organism (GMO crops, insulin-making bacteria).
 - **Cloning / tissue culture** → many identical plants from one parent (asexual).
 - Harmful side: decay of food, disease.
+- 🧠 **Remember:** "**Yeast for Yum (bread, wine), Bacteria for Bottles of medicine (antibiotics).**"
 """
 
 PQ['Theories of evolution'] = r"""
@@ -965,6 +994,7 @@ NEW['Theories of evolution'] = r"""
 - **Darwin** (with Wallace): **variation → over-production → struggle for existence → survival of the fittest → natural selection**.
 - Memory hook: **L** for **L**ife-time changes (Lamarck); **D** for **D**ying out of the unfit (Darwin).
 - Modern view: natural selection acting on variation from **mutation** and gene mixing.
+- 🧠 **Remember:** "**Lamarck = Lifetime Learning passed on (rejected); Darwin = Death of the weak, Descent of the fit.**"
 """
 
 PQ['Evidence of evolution'] = r"""
@@ -995,4 +1025,5 @@ NEW['Evidence of evolution'] = r"""
 - **Analogous** → **same job**, different structure (bird wing and butterfly wing): **convergent** evolution.
 - **Vestigial** → reduced, no clear use: appendix, coccyx, wisdom teeth, ear muscles.
 - Other evidence: **fossils** (palaeontology), embryology, geographical distribution, molecular (DNA) similarity.
+- 🧠 **Remember:** "**Homologous = Home is the same (same bones), jobs differ; Analogous = Acts the same, built differently.**"
 """

@@ -139,6 +139,10 @@ N['Periodicity'] = r"""
 - **Groups:** the **vertical columns**. For main-group elements the group number = **number of valence (outermost) electrons** (Cl: 2, 8, 7 → group VII). Elements in a group have similar chemical properties because they have the **same number of valence electrons**.
 - **Blocks:** **s-block** (groups I and II: outermost electrons in s), **p-block** (groups III–VIII/0), **d-block** (transition metals, between groups II and III), **f-block** (lanthanides and actinides).
 - **Named groups:** group I = **alkali metals** (Li, Na, K, Rb, Cs, Fr); group II = **alkaline-earth metals** (Be, Mg, Ca, Sr, Ba, Ra); group VII = **halogens** (F, Cl, Br, I, At); group VIII/0 = **noble (rare, inert) gases** (He, Ne, Ar, Kr, Xe, Rn); d-block = **transition metals**.
+  - 🧠 **Group I:** "**Li**ttle **Na**ughty **K**ids **R**u**b** **C**at**s**' **F**u**r**" → Li, Na, K, Rb, Cs, Fr (short form: "**LiNa Kids Rub Cats' Fur**").
+  - 🧠 **Group II:** "**Be**er **M**u**g**s **Ca**n **S**e**r**ve **Ba**d **Ra**m" → Be, Mg, Ca, Sr, Ba, Ra.
+  - 🧠 **Group VII:** "**F**resh **Cl**ean **Br**ead **I**s **At**tractive" → F, Cl, Br, I, At.
+  - 🧠 **Group 0:** "**He N**ever **Ar**rived; **Kr**is **Xe**roxed the **R**e**n**t" → He, Ne, Ar, Kr, Xe, Rn.
 - **Metals** are on the left and centre; **non-metals** on the right; **metalloids** (semi-metals: B, Si, Ge, As, Sb) along the staircase line between them, with properties of both (silicon and germanium are semiconductors).
 - **Diagonal relationship:** an element in period 2 resembles the element diagonally below-right of it in period 3: **Li and Mg**, **Be and Al**, **B and Si**.
 

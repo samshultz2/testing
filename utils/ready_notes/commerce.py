@@ -5,7 +5,7 @@ real past questions."""
 from utils.ready_notes import com_basics, com_business
 from utils.ready_notes.compose import compose
 
-VERSION = '1'
+VERSION = '2'
 
 _PARTS = {}
 for _m in (com_basics, com_business):
@@ -19,6 +19,13 @@ from utils.topic_notes import TRICKS as _TRICKS  # noqa: E402
 for _part, _adds in _MORE.items():
     if _part in _PARTS:
         _PARTS[_part] = _add(_PARTS[_part], _adds, _TRICKS)
+
+# real past questions worked step by step (in the notes) and answered in seconds
+# (in Shortcuts), from the question bank
+from utils.ready_notes import com_pq as _pq  # noqa: E402
+from utils.ready_notes.compose import add_past_questions as _add_pq, shortcuts_with as _with  # noqa: E402
+_add_pq(_PARTS, _pq.PQ, _TRICKS)
+SHORTCUTS = _with({}, _pq.FAST, _pq.NEW)
 
 _TOPICS = [
     'Commerce', 'Occupation', 'Production', 'Trade', 'Purchase and Sale of Goods', 'Aids-to-Trade',
