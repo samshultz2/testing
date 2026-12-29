@@ -101,6 +101,13 @@ N['Atmospheric pressure'] = r"""
 - Atmospheric pressure and evidence for it.
 - Mercury and aneroid barometers; manometers.
 - Pressure and altitude; altimeters.
+
+## Quick revision: memory hooks
+- 🧠 **"76 cm of Hg, 10 m of water, one atmosphere."**
+- 🧠 **"Barometer for the air, Manometer for the gas."**
+- 🧠 **"Aneroid = Altimeter":** pressure falls as you climb.
+- 🧠 **"Only the vertical height matters"** in a barometer.
+- 🧠 **"Air in the vacuum, column comes down."**
 """
 
 N['Pressure in liquids'] = r"""
@@ -193,6 +200,17 @@ N['Pressure in liquids'] = r"""
 - P = hρg and total pressure.
 - Comparing densities; applications.
 - Pascal's principle and hydraulic machines.
+
+## Quick revision: memory hooks
+- 🧠 **"Pressure = Height × Rho × g": "Hello Rho-g."**
+- 🧠 **"Depth and density only; shape doesn't matter."**
+- 🧠 **"One foot, most pressure."**
+- 🧠 **"Pascal Passes it on equally."**
+- 🧠 **"Small push on small piston, big force on big piston" (F ∝ area ∝ d²).**
+- 🧠 **"Ten metres of water ≈ one atmosphere."**
+
+## Quick revision: relationships
+- **P = F/A; P = hρg; total P = P_atm + hρg; ρ₁h₁ = ρ₂h₂; F₁/A₁ = F₂/A₂.**
 """
 
 N['Liquids at rest'] = r"""

@@ -236,6 +236,12 @@ N['Types and causes of motion'] = r"""
 - Translational, rotational, oscillatory, random motion.
 - Force as the cause of changes in motion.
 - Contact and field forces.
+
+## Quick revision: memory hooks
+- 🧠 **"TROR": Translational, Rotational, Oscillatory, Random.**
+- 🧠 **"Rolling = going along + spinning."**
+- 🧠 **"To and fro = oscillatory"** (pendulum, drum skin, diving board).
+- 🧠 **"Touch forces vs field forces"** (gravity, magnetic and electric act at a distance).
 """
 
 N['Linear motion'] = r"""

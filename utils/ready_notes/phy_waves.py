@@ -275,6 +275,13 @@ N['Classification'] = r"""
 - Transverse and longitudinal waves.
 - Progressive and stationary waves; nodes and antinodes.
 - Demonstrations with springs, ropes, strings and ripple tanks.
+
+## Quick revision: memory hooks
+- 🧠 **"Mechanical waves Must have a medium; EM waves go Everywhere (even a vacuum)."**
+- 🧠 **"Transverse = Teeth across (vibration at right angles); Longitudinal = Lined up (vibration along)."**
+- 🧠 **"Light, water ripples, strings: transverse. Sound: longitudinal."**
+- 🧠 **"Progressive Proceeds (carries energy along); Stationary Stays (nodes and antinodes)."**
+- 🧠 **"Node = No movement; Antinode = All the movement"**; node to node = λ/2.
 """
 
 N['Characteristics/properties'] = r"""
@@ -394,6 +401,15 @@ N['Characteristics/properties'] = r"""
 - Superposition, interference, beats.
 - Plane polarisation.
 - The Doppler effect.
+
+## Quick revision: memory hooks
+- 🧠 **"RRDIP": Reflection, Refraction, Diffraction, Interference, Polarisation** — all waves do the first four; only transverse waves polarise.
+- 🧠 **"Gap ≈ wavelength = big spread"** (diffraction).
+- 🧠 **"In step adds, out of step cancels"** (constructive and destructive interference).
+- 🧠 **"Beats = the difference"**: beat frequency = f₁ − f₂.
+- 🧠 **"Polarisation proves transverse"** — sound can't be polarised.
+- 🧠 **"Doppler: coming closer, pitch goes higher."**
+- 🧠 **"Refraction changes speed and wavelength, never frequency."**
 """
 
 N['Propagation of sound waves'] = r"""

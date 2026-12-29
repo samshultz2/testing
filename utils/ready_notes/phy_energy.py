@@ -257,6 +257,11 @@ N['Energy and society'] = r"""
 - Uses of energy; development; diversification.
 - Environmental impact; energy crises.
 - Energy-conversion devices.
+
+## Quick revision: memory hooks
+- 🧠 **"Sun, Wind, Water, Waves never run out; coal, oil and gas do."**
+- 🧠 **"Thermocouple turns heat into volts."**
+- 🧠 **"Burning fossils warms the planet."**
 """
 
 N['Energy production'] = r"""
@@ -342,4 +347,11 @@ N['Energy production'] = r"""
 - Hydroelectric dams: energy changes, siting, pros and cons.
 - Nuclear fission, reactors and fusion; E = mc².
 - Solar energy: photoelectric effect, collectors, panels.
+
+## Quick revision: memory hooks
+- 🧠 **"Fission → Heat → Steam → Turbine → Generator."**
+- 🧠 **"Moderator Makes neutrons slow; Control rods Catch them."**
+- 🧠 **"Graphite moderates; boron and cadmium control."**
+- 🧠 **"Dam wall thick at the bottom: deep water pushes hardest."**
+- 🧠 **"Solar cell: light in, electricity out."**
 """

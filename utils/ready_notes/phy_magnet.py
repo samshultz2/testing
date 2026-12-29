@@ -536,6 +536,13 @@ N['Inductance'] = r"""
 - Factors affecting inductance; mutual induction.
 - Energy stored in an inductor.
 - Inductive reactance and applications.
+
+## Quick revision: memory hooks
+- 🧠 **"Half L I squared" — like ½mv²** (L is like mass, I like speed).
+- 🧠 **"Inductors in series add like resistors."**
+- 🧠 **"X_L = 2πfL — reactance rises with frequency."**
+- 🧠 **"Inductors hate change"** (back e.m.f.).
+- 🧠 **"Henry for inductance."**
 """
 
 N['Eddy current'] = r"""
@@ -620,6 +627,11 @@ N['Eddy current'] = r"""
 - Effects: heating and damping.
 - Reducing them by lamination.
 - Applications of eddy currents.
+
+## Quick revision: memory hooks
+- 🧠 **"Eddies Eat energy as heat."**
+- 🧠 **"Laminate to Limit the loops."**
+- 🧠 **"Eddies brake, damp and cook."**
 """
 
 N['Simple a.c. circuits'] = r"""

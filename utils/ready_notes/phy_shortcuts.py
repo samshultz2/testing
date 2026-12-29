@@ -5,78 +5,94 @@ way to the answer, with a flash example (g = 10 m/s² unless told)."""
 S = {}
 
 S['Units'] = """
-## ⚡ Is the unit right?
-- Break every unit into **kg, m, s, A**: N = kg m s⁻²; J = kg m² s⁻²; W = kg m² s⁻³; Pa = kg m⁻¹ s⁻²; C = A s; V = kg m² s⁻³ A⁻¹.
-- An option with the wrong unit is wrong — check units before numbers.
-- **Unit of a constant:** rearrange the formula and put units in: k in F = ke → N m⁻¹; G in F = Gm₁m₂/r² → N m² kg⁻².
+## ⚡ Fundamental (base) SI units
+- **Seven base units:** metre (length), kilogram (mass), second (time), ampere (current), kelvin (temperature), mole (amount), candela (luminous intensity).
+- **Everything else is derived:** newton, joule, watt, pascal, coulomb, volt, ohm, hertz. ⚡ "Which is not fundamental?" → newton, joule, coulomb, etc. Area, thrust and pressure are derived; **mass is not**.
+- **SI** = Système International, the internationally agreed system built on **metre, kilogram, second** (MKS).
 
-## ⚡ Conversions
-- 1 cm² = 10⁻⁴ m²; 1 mm² = 10⁻⁶ m²; 1 cm³ = 10⁻⁶ m³; 1 litre = 10⁻³ m³ — square or cube the prefix.
-- 72 km/h = **20 m/s** (divide by 3.6); 36 km/h = 10 m/s; 108 km/h = 30 m/s.
-- 1 g/cm³ = 1000 kg/m³; 1 kWh = 3.6 × 10⁶ J; 1 eV = 1.6 × 10⁻¹⁹ J.
+## ⚡ What derived units stand for
+- **Newton = kg m s⁻²; joule = N m = kg m² s⁻²; watt = J s⁻¹; pascal = N m⁻² = kg m⁻¹ s⁻²** (pressure and also **stress**).
+- **Coulomb = ampere second** (quantity of electricity). **Hertz = s⁻¹** (frequency). Torque: **N m**. Power: **W**.
+- **Flow rate in kg/s:** volume ÷ time × density. ⚡ 540.0 m³ drained in 5.0 h → 540 × 1000 kg ÷ 18 000 s = **30 kg/s**.
 """
 
 S['Measuring instruments'] = """
-## ⚡ Reading instruments
-- **Vernier calliper:** main scale + (coinciding vernier line × 0.01 cm). ⚡ 2.3 cm + 7th line → **2.37 cm**.
-- **Micrometer:** sleeve + (thimble line × 0.01 mm). ⚡ 5.5 mm + 28 → **5.78 mm**.
-- **Zero error:** subtract a positive error, add a negative one.
+## ⚡ Pick the right length instrument
+- **Metre rule:** to 1 mm (0.1 cm) — lengths of tables, rods. **Vernier calipers:** to **0.01 cm (0.1 mm)** — internal and external diameters of tubes, beakers, the length of a glass block. **Micrometer screw gauge:** to **0.01 mm (0.001 cm)** — **thin wires, ball bearings, thickness of paper**.
+- ⚡ Internal diameter of a test tube → **vernier calipers** (their inside jaws). ⚡ Diameter of a thin constantan wire → **micrometer screw gauge**.
+- ⚡ A paper's thickness or a small ball bearing → micrometer; a measuring cylinder's diameter → vernier calipers; a long bench → metre rule or tape.
+- **Reading a vernier:** main-scale reading just before the vernier zero + (the vernier division that lines up × 0.01 cm). Answers have **2 decimal places in cm** (e.g. 2.36 cm).
+- **Reading a micrometer:** sleeve reading (mm and half-mm) + thimble division × 0.01 mm. Answers have **2 decimal places in mm** (e.g. 5.73 mm).
+- **Parallax:** read with the eye **directly (vertically) above** the mark.
 
-## ⚡ Which instrument?
-- Accuracy: metre rule 0.1 cm (1 mm) → vernier 0.01 cm (0.1 mm) → micrometer 0.001 cm (0.01 mm).
-- Wire or sheet thickness → micrometer; inside/outside diameter of a tube → vernier; length of a bench → metre rule.
-- Number of significant figures in a reading tells you the instrument: 2.37 cm → vernier; 5.78 mm → micrometer.
+## ⚡ Mass, weight, volume
+- **Beam balance / chemical balance** measure **mass**; they work on the **principle of moments**. **Spring balance** measures **weight** (Hooke's law).
+- **Irregular solid's volume:** **displacement** in a measuring cylinder or a eureka (overflow) can.
+- **Time:** stop-clock or stopwatch.
 """
 
 S['Physical quantities'] = """
-## ⚡ Fundamental or derived?
-- **Seven fundamental:** mass, length, time, current, temperature, amount of substance, luminous intensity. Anything else (force, speed, density, pressure, charge) is derived.
-- **Charge is derived** (C = A s) — a favourite trap.
+## ⚡ Fundamental vs derived
+- **Fundamental quantities:** **length, mass, time**, electric current, temperature, amount of substance, luminous intensity. They are not defined from others.
+- **Derived quantities** come from combining them: **area, volume, velocity, acceleration, force (thrust), pressure, density, work, energy, power, momentum, charge**.
+- ⚡ "Area, thrust, pressure, mass — which are derived?" → **area, thrust and pressure** (mass is fundamental).
+- ⚡ A set that is all fundamental: **length, mass, time** (or mass, current, temperature).
 
-## ⚡ Vector or scalar?
-- Vectors: displacement, velocity, acceleration, force, weight, momentum, impulse, electric field.
-- Scalars: distance, speed, mass, time, energy, work, power, pressure, temperature, charge, current (in exam answers).
-
-## ⚡ Density questions
-- ρ = m ÷ V. **Mixture of equal volumes:** average density = (ρ₁ + ρ₂) ÷ 2. **Equal masses:** 2ρ₁ρ₂ ÷ (ρ₁ + ρ₂).
-- **Relative density** = density ÷ 1000 (kg/m³) — no unit.
+## ⚡ Same units
+- **Work, energy, heat and moment of a force/torque** all have the unit of the joule (N m).
+- **PV (pressure × volume) = N m⁻² × m³ = N m = J → the same unit as work/energy.**
 """
 
 S['Dimensions and limitations'] = """
-## ⚡ Ready dimensions
-- Velocity LT⁻¹, acceleration LT⁻², force MLT⁻², momentum/impulse MLT⁻¹, work/energy ML²T⁻², power ML²T⁻³, pressure/stress/Young's modulus ML⁻¹T⁻², density ML⁻³, frequency T⁻¹.
-- **Same dimensions, different names:** work and torque (ML²T⁻²); impulse and momentum; pressure, stress and energy per volume.
+## ⚡ Build any dimension from the formula
+- **Base dimensions: M (mass), L (length), T (time).** Velocity LT⁻¹; acceleration LT⁻²; force MLT⁻².
+- **Momentum = impulse = MLT⁻¹** (impulse has the same dimensions as momentum).
+- **Work = energy = moment of a force = torque = ML²T⁻²** → for the joule, a = 1, b = 2, c = −2. (Acceleration is not one of them.)
+- **Power = ML²T⁻³. Pressure = force ÷ area = ML⁻¹T⁻².** Density ML⁻³.
+- **G** (from F = Gm₁m₂/r²): G = Fr²/m² → **M⁻¹L³T⁻²** (x = −1, y = 3, z = −2).
+- **e.m.f. (volt) = work ÷ charge = ML²T⁻³A⁻¹.**
+- **Dimensionless (no dimensions):** relative density, **efficiency**, strain, refractive index, **dielectric constant** (relative permittivity), angles in radians. Momentum is **not** dimensionless.
+- **Length only:** a steel bar's length, width, area (L²) and volume (L³) need length alone; its mass or density do not.
+- **Spot the odd one out:** compare each quantity's dimensions, e.g. work, energy and torque match; power differs.
 
-## ⚡ Find the powers
-- Write each side in M, L, T and equate powers. ⚡ T ∝ lˣgʸ: T¹ = Lˣ(LT⁻²)ʸ → y = −½, x = ½ → **T ∝ √(l/g)**.
-- **Check a formula:** every added term must have the same dimensions.
-- Dimensionless: strain, refractive index, relative density, angle, efficiency.
+## ⚡ Limitations of measurement
+- Every measurement has some **error**: from the **instrument's precision** (least count), **zero error**, **parallax**, the experimenter, and conditions like temperature.
+- **Parallax:** an apparent shift of an object against its background when the observer moves. If the object and its image move **together** (same direction), there is **no parallax** → they are in the same place (used to find image positions). Avoid parallax by reading with the eye **vertically above the mark**.
+- An **error that is NOT a limitation** of measurement is usually one with nothing to do with the reading (e.g. the colour of the object).
 """
 
 S['Scalars and vectors'] = """
-## ⚡ Resultant of two forces
-- **Range:** |a − b| ≤ R ≤ a + b — reject options outside. ⚡ 6 N and 8 N → between 2 N and 14 N.
-- **At 90°:** R = √(a² + b²) → use triples: 6 and 8 → **10 N**.
-- **Equal forces F at angle θ:** R = 2F cos(θ/2). At 60° → F√3; at 90° → F√2; at **120° → F**.
-- **Any angle:** R² = a² + b² + 2ab cos θ.
+## ⚡ Scalar or vector?
+- **A vector needs a size (magnitude) and a direction.** Vectors: displacement, velocity, acceleration, force, weight, **momentum**, **torque**, impulse, electric and magnetic field strength.
+- **Scalars (size only):** distance, speed, mass, time, temperature, **energy (KE, PE)**, work, power, **electric potential**, density, volume, charge, pressure.
+- Two equal vectors acting in the same direction have **0°** between them (they just add).
 
-## ⚡ Components
-- Along the angle: F cos θ; across: F sin θ. ⚡ 20 N at 30° to the horizontal → horizontal **10√3 N**, vertical **10 N**.
-- **Direction of the resultant:** tan α = (sum of vertical) ÷ (sum of horizontal).
+## ⚡ Adding vectors
+- **Same direction: add. Opposite: subtract. At right angles: Pythagoras; direction tan θ = opposite ÷ adjacent.**
+- ⚡ Boat 40 m/s east across a river flowing 30 m/s south → **50 m/s**, at tan⁻¹(30/40) ≈ **37° south of east**.
+- ⚡ Forces 7 N and 3 N at right angles → resultant ≈ 7.6 N at tan⁻¹(3/7) ≈ **23°** to the 7 N force.
+- ⚡ Plane heading north at 100 km/h, wind from east to west at 60 km/h → √(100² + 60²) ≈ **117 km/h**, about **31° west of north**.
+- **Any angle:** R² = A² + B² + 2AB cos θ (θ = angle between them).
+- **By components:** add the x parts and the y parts. ⚡ Q = (−3.0, 5.5) and R = (9.2, 4.4) → Q + R = **(6.2, 9.9)**.
+- **Resolving:** F_x = F cos θ, F_y = F sin θ.
 
 ## ⚡ Relative velocity
-- Same direction: subtract; opposite: add. **River crossing** straight across: boat heading upstream at sin θ = river speed ÷ boat speed.
+- Same direction → subtract. ⚡ 130 km/h and 100 km/h → the faster is moving at **30 km/h** relative to the slower. Opposite directions → add.
+- **Crossing straight over a river:** point the boat **upstream** at an angle with sin θ = river speed ÷ boat speed.
+- **Round a full circle:** distance is the whole path, but displacement is **zero** back at the start.
 """
 
 S['Position, distance and displacement'] = """
-## ⚡ Displacement vs distance
-- Full circle: distance 2πr, displacement **0**; half circle: displacement **2r** (the diameter).
-- 3 km east + 4 km north → displacement **5 km**, distance 7 km.
+## ⚡ Position
+- **Position** is where something is, measured from a chosen **origin** (reference point), e.g. as coordinates (x, y) or a distance and a bearing.
 
-## ⚡ Average speed — ready answers
-- **Equal distances** at u and v: average = 2uv ÷ (u + v). ⚡ 40 and 60 km/h → **48 km/h** (not 50).
-- **Equal times** at u and v: average = (u + v) ÷ 2.
-- Average velocity = displacement ÷ time (zero for a round trip).
+## ⚡ Distance vs displacement
+- **Distance** = the length of the whole path travelled → a **scalar** (size only).
+- **Displacement** = the straight-line distance **in a stated direction** from the start to the finish → a **vector**.
+- ⚡ Walk 3 km east then 4 km north → distance **7 km**, displacement **5 km** at tan⁻¹(4/3) ≈ **53° north of east** (N 37° E).
+- ⚡ Round a circular track once → distance = 2πr, displacement = **0**. Half-way round → displacement = **2r** (the diameter).
+- ⚡ 10 m forward then 4 m back → distance 14 m, displacement **6 m forward**.
+- Displacement can never be **more** than the distance.
 """
 
 S["Newton's laws of motion"] = """
@@ -128,14 +144,18 @@ S["Newton's laws of motion"] = """
 """
 
 S['Types and causes of motion'] = """
-## ⚡ Name the motion
-- Straight line → translational; spinning about an axis → rotational; to-and-fro about a point → oscillatory; zigzag unpredictable → random.
-- Pendulum, swing, vibrating string → oscillatory; wheel, fan, Earth on its axis → rotational; smoke particles, gas molecules → random.
-- A rolling wheel → both translational and rotational.
+## ⚡ The four types of motion
+- **Translational (linear):** the whole body moves from place to place (a car along a road, a falling stone).
+- **Rotational:** turning about an axis (a wheel, a fan, the earth spinning).
+- **Oscillatory (vibratory):** moving **to and fro about a fixed point** (a pendulum, a diving board after the diver jumps, the **skin of a talking drum**, a mass on a spring, a swing).
+- **Random:** irregular, no fixed path (gas molecules, Brownian motion of smoke particles).
+- **A drum rolling down a slope** (and the **wheels of a moving car**) does **translational and rotational** motion together.
+- **A couple** (two equal, opposite, parallel, non-collinear forces) produces **rotation** only.
 
-## ⚡ Forces
-- **Contact:** friction, tension, normal reaction, air resistance, upthrust. **Field (non-contact):** gravitational, magnetic, electric, nuclear.
-- No net force → no change in motion (rest or uniform velocity).
+## ⚡ Forces cause motion
+- **Contact forces:** tension, friction, normal reaction, push and pull, air resistance, upthrust.
+- **Field (non-contact) forces:** gravitational, magnetic and electric (electrostatic) forces.
+- **Not a force:** quantities like mass, energy, power, momentum or inertia.
 """
 
 S['Linear motion'] = """
@@ -272,18 +292,21 @@ S['Gravitational field'] = """
 """
 
 S['Equilibrium of particles'] = """
-## ⚡ Three forces
-- **Lami:** each force ÷ sine of the angle between the other two is the same.
-- Three equal forces in equilibrium are at **120°** to each other.
-- Forces in equilibrium form a closed triangle — use triples (3, 4, 5).
+## ⚡ Conditions
+- **A particle is in equilibrium when the sum (resultant) of all the forces on it is zero.** Resolving: Σ horizontal = 0 and Σ vertical = 0.
+- **The equilibrant** is equal and opposite to the resultant. ⚡ A 10 N force at P → a **10 N** force in the opposite direction stops it moving.
 
-## ⚡ Hanging weights
-- Weight W from the middle of a string making θ with the horizontal: T = W ÷ (2 sin θ). θ small → T huge.
-- Two strings at angles α and β to the vertical: resolve horizontally first (T₁ sin α = T₂ sin β).
+## ⚡ Resultant of two forces
+- **R² = A² + B² + 2AB cos θ.** Greatest when θ = **0°** (R = A + B); least when θ = 180° (R = A − B).
+- ⚡ 12 N and 5 N give 13 N → 12² + 5² = 13², so the angle between them is **90°**.
+- ⚡ Resultant 50 N of two perpendicular forces, one at 30° to it → the forces are 50 cos 30° ≈ **43.3 N** and 50 sin 30° = **25 N**.
 
-## ⚡ Slopes
-- Along the slope W sin θ; normal reaction W cos θ. ⚡ 10 kg on 30° slope → **50 N** down the slope.
-- Force to push up a smooth slope at constant speed = W sin θ.
+## ⚡ Three forces (strings holding a weight)
+- **Lami's theorem:** each force ÷ the sine of the angle **opposite** it (between the other two) is the same: T₁/sin α = T₂/sin β = W/sin γ.
+- **Triangle of forces:** three forces in equilibrium can be drawn nose to tail as a closed triangle.
+- ⚡ A 162 N bag held by two students whose arms make 60° with each other (each 30° to the vertical) → 2T cos 30° = 162 → **T ≈ 93.5 N**.
+- **Symmetrical strings at θ to the vertical:** 2T cos θ = W. **One horizontal string and one at θ to the vertical:** T cos θ = W, horizontal pull = T sin θ = W tan θ.
+- **A rope at 30° to the vertical** pulling with force F → the horizontal (useful) part is **F sin 30° = F/2**.
 """
 
 S['Principle of moments'] = """
@@ -307,23 +330,35 @@ S['Principle of moments'] = """
 """
 
 S['Equilibrium of rigid bodies'] = """
-## ⚡ Beam on two supports
-- Moments about one support give the other reaction; then reactions add to the total load.
-- ⚡ 4 m uniform 200 N plank on supports at the ends, 400 N person 1 m from the left: right support = (200 × 2 + 400 × 1) ÷ 4 = **200 N**; left = 600 − 200 = **400 N**.
-- **Load at the centre** → each support takes half.
-
 ## ⚡ Two conditions
-- Sum of forces = 0 and sum of moments = 0 (about any point).
+- **1. The resultant force is zero:** upward forces = downward forces, left = right.
+- **2. The resultant moment about any point is zero:** clockwise moments = anticlockwise moments.
+- Three non-parallel forces in equilibrium must be **concurrent** (pass through one point); for parallel forces that is not needed.
+
+## ⚡ Beams on two supports
+- **Supports share the load:** R₁ + R₂ = total weight; take moments about one support to find the other.
+- ⚡ Uniform 10 m beam weighing 200 N on supports at both ends, a 1000 N man 2 m from one end → moments about that end: R_far × 10 = 1000 × 2 + 200 × 5 → R_far = **300 N**, R_near = **900 N**.
+- ⚡ Uniform metre rule of 90 g pivoted at 40 cm → its weight acts 10 cm from the pivot (900 g cm); a mass m balancing it at the 20 cm mark gives m = 900 ÷ 20 = **45 g**.
+
+## ⚡ Components of forces
+- **Down a slope: mg sin θ. Into the slope (normal): mg cos θ.**
+- **A pull at θ to the direction of motion:** the useful part is F cos θ. ⚡ 60° → F/2.
+- ⚡ String pulling a nail at 60° to the wall with force F → the part straight out from the wall is **F cos 30° = F sin 60°**, the part along the wall is F cos 60°.
+- **Several forces at a point:** resolve each into x and y parts, add them, then R = √(X² + Y²).
+- **Hanging masses on one string:** the upper tension carries both: T = (M₁ + M₂)g; the lower one only M₂g.
 """
 
 S['Centre of gravity and stability'] = """
-## ⚡ Stable, unstable, neutral
-- **Stable:** C.G. rises when tilted (cone on its base). **Unstable:** C.G. falls (cone on its tip). **Neutral:** C.G. stays level (ball, cone on its side).
-- Topples when the vertical through the C.G. falls outside the base.
-- Improve stability: lower C.G., wider base.
+## ⚡ Centre of gravity
+- **The point where the whole weight seems to act.** For a uniform rod it is at the middle; a uniform circle its centre.
+- **Two masses on a light rod:** take moments: x̄ = (m₁x₁ + m₂x₂) ÷ (m₁ + m₂). ⚡ 40 g at 0 cm and 60 g at 100 cm → x̄ = 6000 ÷ 100 = **60 cm** from the 40 g end.
+- **A piece cut out:** treat the hole as a negative mass. For a disc with a disc of half its diameter cut out (area ¼), the centre of gravity moves **away from the hole** by r/6 from the centre.
 
-## ⚡ Locating C.G.
-- Uniform rod or rectangle: centre. Triangle: where the medians meet (⅓ of the height from the base). Lamina: crossing of plumb lines from two suspension points.
+## ⚡ The three kinds of equilibrium
+- **Stable:** when tilted slightly, it **returns**; its centre of gravity **rises** when displaced, so its PE is at a **minimum** (a cone on its base, a ball at the **bottom of a hollow**).
+- **Unstable:** when tilted, it falls further; its centre of gravity **falls**, so its PE is at a **maximum** (a cone on its tip, a ball on **top of a hump**).
+- **Neutral:** it stays where it is put; its centre of gravity stays at the **same height** (a cone or cylinder **lying on its side**, a ball on a **flat surface**).
+- **To make a body more stable:** a **low centre of gravity** and a **wide base**.
 """
 
 S['Friction'] = """
@@ -445,42 +480,74 @@ S['Work, energy and power'] = """
 """
 
 S['Energy and society'] = """
-## ⚡ Sort sources fast
-- **Renewable:** solar, wind, hydro, tidal, wave, geothermal, biomass. **Non-renewable:** coal, oil, natural gas, nuclear fuel.
-- Fossil fuels → CO₂ (global warming) and SO₂ (acid rain). Nuclear → radioactive waste, no CO₂.
-- Nigeria's hydro stations: Kainji, Jebba, Shiroro (PE of water → electrical).
+## ⚡ Renewable or not
+- **Renewable (never run out):** solar, wind, hydroelectric, **tidal**, geothermal, biomass.
+- **Non-renewable (exhaustible):** **fossil fuels** (coal, oil, natural gas) and nuclear fuel (uranium).
+- ⚡ "Solar, fossil fuels, tidal — which are exhaustible?" → **fossil fuels only**.
+
+## ⚡ Converters
+- **Heat → electrical:** the **thermocouple** (and power stations, via turbines). **Light → electrical:** the solar (photovoltaic) cell. **Chemical → electrical:** a cell or battery. **Electrical → mechanical:** a motor; **mechanical → electrical:** a generator (dynamo).
+
+## ⚡ Effects on society
+- Burning fossil fuels causes **air pollution, acid rain and global warming** (CO₂). Nuclear power leaves **radioactive waste**. Dams can flood land.
+- Save energy: insulation, efficient bulbs, switching off appliances, public transport.
 """
 
 S['Energy production'] = """
-## ⚡ Energy changes — one line each
-- Generator: mechanical → electrical · Motor: electrical → mechanical · Battery: chemical → electrical · Solar cell: light → electrical.
-- Microphone: sound → electrical · Loudspeaker: electrical → sound · Bulb: electrical → light + heat.
-- Thermal station: chemical → heat → mechanical → electrical · Nuclear station: nuclear → heat → mechanical → electrical.
-- Photosynthesis: light → chemical.
+## ⚡ Nuclear reactor
+- **Order:** fission in the fuel (uranium) gives **heat** → heat makes **steam** → steam turns the **turbine** → the turbine drives the **generator** → **electricity**.
+- **Moderator** (graphite or heavy water) **slows down fast neutrons** so they cause more fission. The graphite around the fuel rods is a moderator.
+- **Control rods** (boron or cadmium) **absorb neutrons** to control the rate of the chain reaction; they don't change the kind of fuel or the energy per fission.
+- **Coolant** (water, CO₂) carries the heat away; thick **concrete shielding** stops radiation.
+- Safety: shielding, remote handling, film badges, safe disposal of waste. (Working close to the core without protection is **not** a precaution.)
+
+## ⚡ Other sources
+- **Hydroelectric (Kainji dam):** PE of water → KE → electrical energy. **Efficiency = useful output ÷ input × 100 %.** Multiply the stage efficiencies along the chain.
+- **A dam wall is thicker at the bottom** because water pressure increases with depth.
+- **Solar:** a **concave mirror** (or converging lens) concentrates the sun's rays; **solar cells (photovoltaic cells)** convert light directly to electricity.
 """
 
 S['Atmospheric pressure'] = """
-## ⚡ Numbers to know
-- 1 atm ≈ 1.0 × 10⁵ Pa = 76 cm Hg = about **10 m of water**.
-- Barometer height h = P ÷ ρg. Liquid ratio: heights inversely as densities (mercury 13.6 × water).
+## ⚡ Barometers
+- **Normal atmospheric pressure = 760 mm (76 cm) of mercury ≈ 1.01 × 10⁵ Pa ≈ 10.3 m of water.**
+- **Least tube length for a liquid barometer:** h = P ÷ (ρg), or by ratio: h = 76 cm × 13.6 ÷ (density in g/cm³). ⚡ Liquid of 16.2 g/cm³ → 76 × 13.6 ÷ 16.2 ≈ **64 cm**.
+- **Why mercury:** it is **very dense** (short tube), does not wet the glass, is opaque and easy to see, and has a low vapour pressure.
+- **The reading does not depend on** the tube's cross-section, its length (if long enough) or its tilt; only the **vertical height** counts.
+- **Air let into the vacuum above the mercury → the column falls** (the trapped air pushes down).
+- **Aneroid barometer** (no liquid; a partly evacuated metal box) → used as an **altimeter** by pilots, because **pressure falls with height**.
+- A barometer can find the **height of a mountain** and the **depth of a mine**, and forecast weather; it does **not** measure the dew point.
+- ⚡ Plane reads 63 cmHg, ground 76 cmHg → Δh = 13 cmHg; height = (0.13 × 13 600 × 10) ÷ (ρ_air × g) — with air of 1.25 kg/m³ ≈ **1.4 km**.
 
-## ⚡ Quick facts
-- Tilting the tube: vertical height unchanged. Air in the space above: reading too low.
-- Pressure falls with altitude (≈ 1 cm Hg per 100 m near the ground).
-- Lift pump: maximum about 10 m. Siphon, straw, syringe, rubber sucker work by atmospheric pressure.
+## ⚡ Manometers and gas pressure
+- **A manometer measures gas pressure** (a Bourdon gauge too). **Gas pressure = atmospheric + h** (if the liquid is pushed down on the gas side, the gas is at the higher pressure).
+- ⚡ Atmospheric 760 mm, gas side 40 mm lower → gas = **800 mmHg**; 40 mm higher → **720 mmHg**.
+- **Trapped air in a capillary (Boyle's law):** tube open end up → air pressure = H + h; open end down → H − h; horizontal → H.
+
+## ⚡ Pressure on solids
+- **P = weight ÷ area in contact.** ⚡ 10 × 5 × 2 cm block: greatest pressure on the **smallest face** (5 × 2 cm), least on the biggest (10 × 5 cm).
 """
 
 S['Pressure in liquids'] = """
-## ⚡ Pressure at depth
-- P = hρg (add atmospheric pressure for total). ⚡ 20 m of water → 2 × 10⁵ Pa extra (≈ 2 atm).
-- Every 10 m of water adds about 1 atm.
-- Depends only on depth and density — not on shape or area.
+## ⚡ P = hρg
+- **Pressure in a liquid depends on the depth and the density only** (not on the shape of the vessel or the surface area), and acts **equally in all directions** at a point.
+- ⚡ 12 m of water → 12 × 1000 × 10 = **1.2 × 10⁵ Pa** (from the water). **Total pressure = atmospheric + hρg.**
+- ⚡ Divers at 20 m and 40 m: water alone → P₂ = **2P₁**; including the atmosphere (≈ 10 m of water) → 3 atm and 5 atm, **P₂ = 5P₁/3**.
+- **Depth for a given pressure:** h = P ÷ (ρg). ⚡ Density 2000 kg/m³ → each 10⁴ Pa needs **0.5 m**.
+- **Blood pressure head to feet:** h = ΔP ÷ (ρg). ⚡ 1.65 × 10⁴ Pa with blood ≈ 1060 kg/m³ → **≈ 1.56 m** tall.
+- **Bubbles grow as they rise** because the pressure falls nearer the surface (Boyle's law).
 
-## ⚡ Hydraulic press
-- F₁/A₁ = F₂/A₂. Area ratio = force ratio; diameter ratio squared. ⚡ Pistons of radius 1 cm and 10 cm → force × **100**.
+## ⚡ U-tubes and Hare's apparatus
+- **Balanced columns: ρ₁h₁ = ρ₂h₂.** ⚡ 8 cm of a liquid of 1000 kg/m³ balances h₂ of the other: h₂ = 8000 ÷ ρ₂.
+- **Hare's apparatus:** RD = h_water ÷ h_liquid.
 
-## ⚡ U-tube with two liquids
-- h₁ρ₁ = h₂ρ₂ (measured from the interface). ⚡ 10 cm oil balances 8 cm water → oil density **800 kg/m³**.
+## ⚡ Pressure on solids: P = F/A
+- **Smallest area → greatest pressure:** a man standing on **one foot** (or on pointed heels) presses hardest; lying down the least.
+
+## ⚡ Pascal's principle and the hydraulic press
+- **Pressure applied to an enclosed liquid is passed on equally throughout it.**
+- **Hydraulic press: F₁/A₁ = F₂/A₂ → F ∝ d².** ⚡ 40 N on 10 cm² with a 200 cm² large piston → **800 N**. ⚡ 100 Pa on the small piston → the large piston also gets **100 Pa**, so F₂ = 100 × A₂.
+- Uses: hydraulic brakes, jacks, lifts, presses.
+- **Lift pump:** on the **down-stroke** the piston valve opens and the bottom valve closes; on the up-stroke the bottom valve opens and water is pushed up by atmospheric pressure (it can only lift water about 10 m).
 """
 
 S['Liquids at rest'] = """
@@ -742,13 +809,19 @@ S['Molecular nature of matter'] = """
 """
 
 S['Kinetic theory'] = """
-## ⚡ Ratio answers
-- Average KE ∝ absolute temperature: T × 2 (in kelvin) → KE × 2.
-- r.m.s. speed ∝ √T and ∝ 1/√M: four times T → twice the speed; hydrogen (M = 2) is 4× faster than oxygen (M = 32).
-- Graham's law: rate of diffusion ∝ 1/√M.
+## ⚡ The model
+- **All matter is made of tiny particles in constant random motion.** That is the one thing solids, liquids and gases share.
+- **Solids:** particles close together, held by strong forces, **vibrating about fixed positions**. **Liquids:** close but able to slide past each other. **Gases:** far apart, very weak forces, moving fast at random.
+- **Gas pressure = the force per unit area from molecules hitting the walls** (rate of change of momentum at the walls).
+- **Mean free path** = the average distance a molecule moves between collisions.
+- **Assumptions for an ideal gas:** molecules are tiny compared with the gaps; collisions are **perfectly elastic**; no forces between molecules except during collisions; the collision time is tiny.
 
-## ⚡ Explanations
-- Pressure: molecules hitting the walls. Evaporation cools: fastest molecules escape.
+## ⚡ Temperature and the kinetic theory
+- **The average KE of the molecules ∝ the absolute (kelvin) temperature.** Temperature is a measure of this average KE.
+- **At absolute zero** the molecular motion (and the average velocity) is at a minimum, taken as **zero**.
+- **Heating a gas at constant volume:** molecules move faster → they hit the walls **more often and harder** → pressure rises. **Cooling at constant volume:** pressure falls because the molecules **move more slowly** and strike the walls less often.
+- **Compressing a gas at constant temperature:** the speed of the molecules is unchanged, but there are more hits per second on each unit of wall area → higher pressure.
+- **Evaporation:** the fastest molecules escape from the surface, so the liquid that's left **cools**; a liquid left in an open dish slowly disappears this way.
 """
 
 S['Heat transfer'] = """
@@ -937,22 +1010,40 @@ S['Characteristics of sound waves'] = """
 """
 
 S['Sources of light'] = """
-## ⚡ Sort them fast
-- Luminous (make light): Sun, stars, flames, bulbs, fireflies. Non-luminous (reflect light): Moon, planets, people, paper.
-- The Moon shines by reflected sunlight.
-- **Natural** sources: Sun, stars, lightning, glow-worms. **Artificial:** lamps, candles, torches, LEDs.
-- **Incandescent** sources glow because they are hot (filament bulb, flame); **luminescent** ones are cold (fluorescent tube, LED, firefly).
+## ⚡ Luminous or non-luminous
+- **Luminous objects produce their own light:** the sun, stars, a candle flame, a lit bulb, a firefly.
+- **Non-luminous objects** don't make light; we see them because they **reflect light** into our eyes: the **moon**, planets, a book, a mirror.
+- ⚡ "Which is not self-luminous?" → **the moon**.
+
+## ⚡ Natural or artificial
+- **Natural:** the sun, the stars, lightning, fireflies. (The moon only reflects sunlight.)
+- **Artificial:** bulbs, street lights, candles, lamps, torches.
+
+## ⚡ Incandescent sources
+- **Incandescent** = gives light because it is **very hot**: a filament (tungsten) bulb, a candle flame, the sun, a hot iron.
+- Fluorescent tubes and LEDs are **not** incandescent.
 """
 
 S['Propagation of light'] = """
+## ⚡ Light travels in straight lines (rectilinear propagation)
+- Evidence: **shadows, eclipses, the pinhole camera**, a beam through dust. The path light takes is a **ray**; many rays a **beam**.
+- **All electromagnetic waves travel at the same speed in a vacuum** (3 × 10⁸ m/s). ⚡ UV of 400 nm → f = 3 × 10⁸ ÷ 4 × 10⁻⁷ = **7.5 × 10¹⁴ Hz**.
+- The **frequency (wavelength)** of light decides its **colour**.
+
 ## ⚡ Pinhole camera
-- Magnification = image distance ÷ object distance = image height ÷ object height.
-- ⚡ 20 m tree, 50 m away, screen 10 cm behind → image **4 cm** high.
-- Image real and inverted; larger hole → brighter, blurred.
+- Image is **real and inverted**. **Magnification = image height ÷ object height = image distance ÷ object distance.**
+- ⚡ Man 1.5 m tall, 3 m away, camera 0.1 m long → image = 1.5 × 0.1/3 = **5 cm**.
+- ⚡ 4 cm object gives a 2 cm image in a 6 cm camera → object is **12 cm** away.
+- ⚡ 12 cm camera, object 60 cm away → image is **⅕** of the object's height.
+- **Smaller hole → sharper but dimmer. Bigger hole → brighter but blurred.** Several holes → several images.
 
 ## ⚡ Shadows and eclipses
-- Point source → umbra only; extended source → umbra + penumbra.
-- Solar eclipse: Moon between Sun and Earth. Lunar eclipse: Earth between Sun and Moon.
+- A point source gives a sharp **umbra**; an extended source gives an umbra plus a **penumbra**.
+- **Solar eclipse:** the **moon** is between the sun and the earth. **Lunar eclipse:** the **earth** is between the sun and the moon.
+- **Annular eclipse:** the moon is far enough away to look **smaller than the sun**, leaving a bright ring.
+- An observer in the umbra sees a **total** eclipse; in the penumbra a **partial** one.
+- Eclipses are explained by straight-line travel of light and the **relative motion of the earth, sun and moon**.
+- An upright object casts **no shadow** when the sun is **directly overhead**.
 """
 
 S['Reflection of light'] = """
@@ -1108,12 +1199,18 @@ S['Dispersion of light and colours'] = """
 """
 
 S['Electromagnetic spectrum'] = """
-## ⚡ Order
-- Increasing frequency: **R**adio, **M**icrowave, **I**nfrared, **V**isible, **U**ltraviolet, **X**-rays, **G**amma ("Raging Martians Invaded Venus Using X-ray Guns"). Wavelength runs the other way.
-- All travel at 3 × 10⁸ m/s in a vacuum. E = hf: gamma has the most energy.
+## ⚡ The order
+- **Increasing wavelength (decreasing frequency): gamma rays → X-rays → ultraviolet → visible (violet … red) → infrared → microwaves → radio waves.**
+- **Gamma rays** have the **shortest wavelength, highest frequency and most energy**; **radio waves** the longest wavelength.
+- Every part travels at **3 × 10⁸ m/s in a vacuum**, carries no charge, needs no medium and is **transverse**. **Sound, ultrasound and cathode rays (electrons) are not** in the spectrum.
+- Placing a band from its wavelength: visible 400–700 nm; infrared 10⁻⁶–10⁻³ m (longer); gamma rays well below 10⁻¹¹ m.
 
 ## ⚡ Uses and detectors
-- IR: remotes, heaters, night vision (detector: thermopile, blackened thermometer). UV: sterilising, fluorescence (fluorescent paper). X-rays: bones (photographic film). Gamma: cancer treatment (G-M tube). Microwaves: cooking, radar.
+- **Radio:** broadcasting. **Microwaves:** radar, cooking, **satellite communication** and mobile phones.
+- **Infrared:** detected by its **heating effect** (thermometer with a blackened bulb, thermopile); used in remote controls, night vision, heat treatment. It is invisible and called heat radiation; its frequency is **lower** than visible light.
+- **Visible:** sight, photography. **Ultraviolet:** sun-tanning, sterilising, detected by fluorescence; it causes skin cancer.
+- **X-rays:** pictures of bones, crystal structure, security scans. They penetrate matter, blacken photographic film, ionise gases and are **not deflected** by electric or magnetic fields.
+- **Gamma rays:** killing cancer cells, sterilising instruments.
 """
 
 S['Electrostatics'] = """
@@ -1187,17 +1284,24 @@ S['Capacitors'] = """
 """
 
 S['Electric cells'] = """
-## ⚡ Internal resistance
-- E = I(R + r); terminal p.d. V = E − Ir = IR.
-- ⚡ E = 12 V, r = 1 Ω, R = 5 Ω → I = **2 A**, V = **10 V**, lost volts 2 V.
-- **Find r from two readings:** r = (E − V)/I.
-- Short circuit current = E/r. Maximum power to R when R = r.
+## ⚡ Combining cells
+- **Series: e.m.f.s add, internal resistances add** (a reversed cell **subtracts** its e.m.f.).
+- **n identical cells in parallel: e.m.f. = one cell's E; internal resistance = r/n.**
+- ⚡ Three 1.5 V, 1.0 Ω cells in parallel → **1.5 V, ⅓ Ω**. ⚡ Four 1.5 V, 4 Ω cells in parallel → **1.5 V, 1 Ω**.
+- ⚡ Three 1.0 V, 2 Ω cells in parallel across 3 Ω → E = 1.0 V, r = ⅔ Ω → I = 1 ÷ 3.67 ≈ **0.27 A**.
+- **I = E/(R + r); terminal p.d. V = IR = E − Ir.** ⚡ r = 1 Ω with R = 3 Ω → V = **¾E**, and the cell's efficiency is **75 %**.
 
-## ⚡ Cells together
-- n in series: nE and nr. n identical in parallel: E and r/n.
+## ⚡ Primary cells
+- **Simple cell:** copper (+) and zinc (−) in dilute sulphuric acid. Its energy is stored as **chemical energy**.
+- **Defects:** **polarisation** = hydrogen bubbles on the **copper** plate (they raise the internal resistance and set up a back e.m.f., so the current falls; cured by a depolariser like MnO₂ or potassium dichromate). **Local action** = impurities in the zinc eating it away (cured by amalgamating it with mercury).
+- **Leclanché cell:** zinc and carbon rod, electrolyte **ammonium chloride**, depolariser manganese(IV) oxide. The dry cell uses ammonium chloride paste.
+- **The e.m.f. depends on the materials of the plates and the electrolyte**, not on the size of the plates or how far apart they are.
+- A good cell has a **high e.m.f. and a low internal resistance**, and does not polarise.
 
-## ⚡ Facts
-- Polarisation (H₂ bubbles) → depolariser MnO₂. Local action (impure zinc) → amalgamate. Lead–acid: 2 V per cell, rechargeable.
+## ⚡ Secondary cells (accumulators)
+- **Lead–acid:** plates of **lead (−) and lead(IV) oxide (+)** in **dilute sulphuric acid**; about 2 V per cell; its electrolyte's relative density shows the charge.
+- **Nickel–iron (NiFe, alkaline):** electrolyte **potassium hydroxide**; about 1.2 V; tougher and lighter, but lower e.m.f.
+- Capacity is measured in **ampere-hours**: ⚡ a 40 Ah battery gives 2 A for **20 h**.
 """
 
 S['Current electricity'] = """
@@ -1310,11 +1414,19 @@ S['Conduction of electricity through liquids'] = """
 """
 
 S['Gases'] = """
-## ⚡ Discharge tubes
-- Need low pressure and high voltage. Cathode rays = electrons: negative, straight lines, deflected by E and B fields, cause fluorescence, have momentum.
-- Cathode rays hitting a metal target → X-rays.
-- **Electron speed** after accelerating through V: ½mv² = eV. ⚡ Energy gained = e × V joules.
-- Uses of gas discharge: neon signs, fluorescent tubes, sodium street lamps (yellow), lightning is natural discharge.
+## ⚡ When gases conduct
+- At normal pressure a gas is an **insulator**. It conducts at **low pressure** with a **high p.d.** across it (in a discharge tube), or when it is **ionised** (by flames, X-rays, radioactivity).
+- ⚡ "I. Low pressure, II. High pressure, III. High p.d., IV. Low p.d." → the true combination is **low pressure and high p.d.**
+- Pumping most of the gas out of a discharge tube lets electricity pass at **low pressure**.
+
+## ⚡ The discharge tube as the pressure falls
+- First **sparks/streamers**, then a glow fills the tube (colour depends on the gas: **neon gives red**, sodium yellow, mercury blue-green), then dark spaces appear and the glow breaks into bands.
+- At **very low pressure** the glow disappears, and the glass opposite the cathode **fluoresces (green glow)** — hit by **cathode rays**.
+- **Cathode rays = a stream of fast electrons** from the cathode. They travel in straight lines, carry negative charge, are deflected by electric and magnetic fields, make some substances glow, and produce **X-rays** when stopped by a metal target.
+- **Cold-cathode emission** at low pressure (from positive-ion bombardment) vs **thermionic emission** (from a heated cathode).
+
+## ⚡ Uses
+- **Fluorescent tubes, neon signs, sodium and mercury street lamps**, cathode-ray tubes and X-ray tubes. Lightning is a natural discharge.
 """
 
 S['Magnets and magnetic fields'] = """
@@ -1417,19 +1529,29 @@ S['Electromagnetic induction'] = """
 """
 
 S['Inductance'] = """
-## ⚡ Formulas
-- E = −L ΔI/Δt; energy = ½LI²; Xₗ = 2πfL.
-- ⚡ L = 0.5 H, current falls 4 A in 0.1 s → e.m.f. **20 V**.
-- Inductance rises with more turns and an iron core; inductors oppose changes in current (sparks at switches).
+## ⚡ Energy in an inductor: E = ½LI²
+- ⚡ 5 mH with 6 A → ½ × 0.005 × 36 = **0.09 J**. ⚡ 0.2 H with 5 A → **2.5 J**. ⚡ 10 H with 0.2 A → **0.2 J**.
+- **Current for a given energy:** I = √(2E/L). ⚡ 2.5 J in 3 H → I = √(5/3) ≈ **1.29 A**.
+- **Series inductors add:** L = L₁ + L₂ + … ⚡ 4 H + 8 H = 12 H; with 10 A → E = ½ × 12 × 100 = **600 J**. ⚡ 5 + 10 + 20 mH = **35 mH**. ⚡ 5 mH + 15 mH = 20 mH; with 5 A → **0.25 J**.
+- **Unit of inductance: the henry (H).**
+
+## ⚡ Reactance and back e.m.f.
+- **Inductive reactance X_L = 2πfL.** ⚡ X_L = 1 Ω at f = 50/π Hz → L = 1 ÷ (2π × 50/π) = **0.01 H**.
+- **Back e.m.f. E = L × (ΔI/Δt)**, so **L = E ÷ (ΔI/Δt)**. An inductor opposes **changes** in current (Lenz's law).
+- ⚡ A back e.m.f. of 3 V while the current rises to 2 A in 0.4 s → L = 3 ÷ (2/0.4) = **0.6 H**, stored energy ½ × 0.6 × 4 = **1.2 J**.
 """
 
 S['Eddy current'] = """
-## ⚡ Facts
-- Induced in solid metal in a changing field; waste energy as heat.
-- Reduced by **laminating** cores.
-- Useful in induction cookers, metal detectors, magnetic braking, damping of meter needles.
-- **Magnet through a copper tube** falls slowly: the eddy currents oppose its motion (Lenz's law).
-- Transformer energy losses to know: eddy currents (laminate), hysteresis (soft iron), copper I²R (thick wires), flux leakage (good core design).
+## ⚡ What they are
+- **Eddy currents** are currents **induced in a solid block of metal** when it moves in a magnetic field or sits in a changing one. They swirl in loops, **waste energy as heat**, and oppose the motion (Lenz's law).
+- **A coil on a metal frame:** the induced currents in the frame **damp (slow) its motion** — used to make meter needles settle quickly (damping).
+
+## ⚡ Reducing them
+- **Laminate the iron core** (thin sheets insulated from each other) or use **bundles of insulated soft-iron wires** (as in an induction coil). This raises the resistance in the eddy paths, so the **eddy currents and the heat loss are reduced**. That's why a transformer core is laminated.
+
+## ⚡ Useful eddy currents
+- **Induction furnaces and cookers**, **electromagnetic brakes** (trains), **damping** in moving-coil meters, metal detectors, the speedometer of a car.
+- A device that does **not** use eddy currents: e.g. an ordinary electric bulb or a simple cell.
 """
 
 S['Simple a.c. circuits'] = """
@@ -1543,8 +1665,15 @@ S['Introductory electronics'] = """
 """
 
 S['Fibre optics and lasers'] = """
-## ⚡ Facts
-- Optical fibre works by **total internal reflection**; core has a higher refractive index than cladding.
-- LASER: Light Amplification by Stimulated Emission of Radiation. Light is monochromatic, coherent, directional, intense.
-- Uses: communication cables, endoscopes; laser surgery, cutting, CD readers, barcode scanners.
+## ⚡ Optical fibres
+- **Work by total internal reflection:** light enters a thin glass core with a higher refractive index than its cladding and strikes the boundary at more than the critical angle each time, so it stays inside even round bends.
+- **Uses:** telephone and internet cables (huge data, little loss, no electrical interference), **endoscopes** for seeing inside the body, decorative lamps.
+- Other total-internal-reflection uses: **prism periscopes and binoculars**, cat's-eye road reflectors, the sparkle of diamonds, mirages.
+- **Fibre-optic connector:** the **ferrule** holds and lines up the fibre end; the connector body/housing fixes it.
+
+## ⚡ Lasers
+- **LASER = Light Amplification by Stimulated Emission of Radiation.**
+- Laser light is **monochromatic** (one wavelength), **coherent** (all waves in step), **highly directional** (narrow beam) and very intense.
+- **Uses:** eye and other surgery, cutting and welding, barcode readers, CD/DVD players, range-finding, fibre-optic communication, light shows.
+- **Safety:** never look into a laser beam.
 """

@@ -466,4 +466,10 @@ N['Fibre optics and lasers'] = r"""
 - Structure and types of optical fibres.
 - Uses of optical fibres.
 - How lasers work, laser light properties, uses and dangers.
+
+## Quick revision: memory hooks
+- 🧠 **"Fibres trap light by Total Internal Reflection."**
+- 🧠 **"LASER spells itself out: Light Amplification by Stimulated Emission of Radiation."**
+- 🧠 **"Laser light is MCD: Monochromatic, Coherent, Directional."**
+- 🧠 **"Endoscope = fibre optics in medicine."**
 """

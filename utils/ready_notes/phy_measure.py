@@ -122,6 +122,12 @@ N['Units'] = r"""
 - Seven SI base units.
 - Derived units and their base forms.
 - Prefixes and conversions.
+
+## Quick revision: memory hooks
+- 🧠 **"King Henry's Metre Stick Can Measure All" — no; simply: "m, kg, s, A, K, mol, cd" — the base seven.**
+- 🧠 **"If it's named after a scientist (newton, joule, watt), it's derived"** — except the ampere and kelvin, which are base.
+- 🧠 **"Coulomb = Amp × second."**
+- 🧠 **"Stress and pressure share the pascal."**
 """
 
 N['Measuring instruments'] = r"""
@@ -214,6 +220,13 @@ N['Measuring instruments'] = r"""
 - Balances (mass) vs spring balance (weight).
 - Stop watch and timing; measuring cylinder and displacement.
 - Parallax and zero errors.
+
+## Quick revision: memory hooks
+- 🧠 **"Rule for big, Vernier for tubes, Micrometer for wires."**
+- 🧠 **"Metre rule 0.1 cm, Vernier 0.01 cm, Micrometer 0.01 mm."**
+- 🧠 **"Balance = moments; Spring = weight."**
+- 🧠 **"Odd shape? Drop it in water"** (displacement).
+- 🧠 **"Eye straight above, no parallax."**
 """
 
 N['Physical quantities'] = r"""
@@ -295,6 +308,11 @@ N['Physical quantities'] = r"""
 - Fundamental and derived quantities.
 - Mass vs weight; density.
 - Scalars, vectors, dimensionless quantities.
+
+## Quick revision: memory hooks
+- 🧠 **"Length, Mass, Time are the LMT foundations"** — everything else is built from them.
+- 🧠 **"Mass is fundamental; area, thrust and pressure are derived."**
+- 🧠 **"PV is energy."**
 """
 
 N['Dimensions and limitations'] = r"""
@@ -411,6 +429,14 @@ N['Dimensions and limitations'] = r"""
 - Dimensional formulas; checking and deriving equations.
 - Accuracy, precision, systematic and random errors; percentage error.
 - Significant figures; standard form.
+
+## Quick revision: memory hooks
+- 🧠 **"Force is MLT⁻² — 'My Little Tiger squared away'."**
+- 🧠 **"Energy, work and torque all wear ML²T⁻²."**
+- 🧠 **"Momentum and impulse are twins (MLT⁻¹)."**
+- 🧠 **"Power is energy per second: ML²T⁻³."**
+- 🧠 **"Ratios have no dimensions"** (efficiency, RD, strain, refractive index).
+- 🧠 **"Move together, no parallax."**
 """
 
 N['Scalars and vectors'] = r"""
@@ -509,6 +535,13 @@ N['Scalars and vectors'] = r"""
 - Resultant: in line, right angles, any angle; equilibrant.
 - Resolution: F cos θ, F sin θ.
 - Relative velocity and river crossing.
+
+## Quick revision: memory hooks
+- 🧠 **"Vector = Value + Vane (direction)."**
+- 🧠 **"Energy, Potential, Mass, Time — the scalar club; Force, Momentum, Torque — the vector club."**
+- 🧠 **"Right angles, Pythagoras; direction by tan."**
+- 🧠 **"3-4-5 boats"** (30 and 40 make 50).
+- 🧠 **"Same way subtract for relative speed."**
 """
 
 N['Position, distance and displacement'] = r"""
@@ -591,4 +624,9 @@ N['Position, distance and displacement'] = r"""
 - Position, origin, frame of reference, coordinates.
 - Distance (scalar) vs displacement (vector).
 - Average speed vs average velocity; graphs.
+
+## Quick revision: memory hooks
+- 🧠 **"Distance is the Diary of the whole trip; Displacement is the Direct line home."**
+- 🧠 **"Full circle, zero displacement."**
+- 🧠 **"3-4-5 walk."**
 """

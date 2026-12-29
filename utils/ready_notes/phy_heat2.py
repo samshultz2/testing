@@ -346,6 +346,13 @@ N['Kinetic theory'] = r"""
 - Assumptions of the kinetic theory.
 - Gas pressure and the gas laws explained.
 - Melting, evaporation and boiling explained.
+
+## Quick revision: memory hooks
+- 🧠 **"Everything jiggles."**
+- 🧠 **"Solids vibrate, Liquids slide, Gases fly."**
+- 🧠 **"Pressure = Pounding on the walls."**
+- 🧠 **"Hotter = faster": average KE ∝ kelvin temperature.**
+- 🧠 **"Fastest escape first, so evaporation cools."**
 """
 
 N['Heat transfer'] = r"""

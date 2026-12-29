@@ -77,6 +77,16 @@ N['Equilibrium of particles'] = r"""
 - Resultant and equilibrant.
 - Triangle and polygon of forces.
 - Lami's theorem and resolution.
+
+## Quick revision: memory hooks
+- 🧠 **"Equilibrium = zero resultant"**: up = down, left = right.
+- 🧠 **"Equilibrant is the Exact opposite of the resultant."**
+- 🧠 **"Same way, biggest; opposite, smallest."**
+- 🧠 **"5-12-13 means 90°."**
+- 🧠 **Lami: "each force over sine of the angle facing it."**
+
+## Quick revision: relationships
+- **R² = A² + B² + 2AB cos θ; Lami: F₁/sin α = F₂/sin β = F₃/sin γ.**
 """
 
 N['Principle of moments'] = r"""
@@ -246,6 +256,12 @@ N['Equilibrium of rigid bodies'] = r"""
 - Conditions for equilibrium under parallel and non-parallel forces.
 - Beam, rule and ladder problems.
 - Composition and resolution; resultant and equilibrant.
+
+## Quick revision: memory hooks
+- 🧠 **"No push, no twist":** zero resultant force and zero resultant moment.
+- 🧠 **"Supports share the load; moments split it."**
+- 🧠 **"Down the slope is sine, into the slope is cosine."**
+- 🧠 **"Upper string holds everything below it."**
 """
 
 N['Centre of gravity and stability'] = r"""
@@ -330,6 +346,13 @@ N['Centre of gravity and stability'] = r"""
 - Centre of gravity: definition and finding it.
 - Stable, unstable and neutral equilibrium.
 - Stability and its applications.
+
+## Quick revision: memory hooks
+- 🧠 **"Stable: rises and returns. Unstable: falls and fails. Neutral: stays the same."**
+- 🧠 **"Valley stable, hilltop unstable, flat neutral."**
+- 🧠 **"Cone: on its base stable, on its tip unstable, on its side neutral."**
+- 🧠 **"Low and wide is hard to tip."**
+- 🧠 **"Stable PE is least; unstable PE is most."**
 """
 
 N['Friction'] = r"""

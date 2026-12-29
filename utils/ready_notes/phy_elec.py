@@ -419,6 +419,16 @@ N['Electric cells'] = r"""
 - Daniell, Leclanché and dry cells.
 - Lead–acid, NiFe, Li-ion and mercury cells; maintenance.
 - Arrangement of cells and efficiency.
+
+## Quick revision: memory hooks
+- 🧠 **"Series stacks the volts; parallel keeps the volts, shares the r."**
+- 🧠 **"Bubbles on the copper = Polarisation; pits in the zinc = Local action."**
+- 🧠 **"Leclanché loves Ammonium chloride."**
+- 🧠 **"Lead–acid has acid, NiFe has potash (KOH)."**
+- 🧠 **"Size doesn't set the e.m.f.; materials do."**
+
+## Quick revision: relationships
+- **E = I(R + r); V = E − Ir; parallel identical cells: r/n; capacity = I × t (Ah).**
 """
 
 N['Current electricity'] = r"""
@@ -939,4 +949,10 @@ N['Gases'] = r"""
 - Spark discharge and the discharge tube.
 - Cathode rays and their properties.
 - Applications of conduction through gases.
+
+## Quick revision: memory hooks
+- 🧠 **"Low pressure, High voltage = the gas Glows."**
+- 🧠 **"Cathode rays are just electrons."**
+- 🧠 **"Neon is red."**
+- 🧠 **"Stop cathode rays with metal → X-rays."**
 """

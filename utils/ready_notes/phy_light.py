@@ -91,6 +91,11 @@ N['Sources of light'] = r"""
 - Natural and artificial sources; incandescent and luminescent.
 - Transparent, translucent, opaque.
 - Rays and beams.
+
+## Quick revision: memory hooks
+- 🧠 **"Luminous makes it, non-luminous takes it (reflects)."**
+- 🧠 **"The moon is a mirror, not a lamp."**
+- 🧠 **"Incandescent = hot enough to glow."**
 """
 
 N['Propagation of light'] = r"""
@@ -196,6 +201,13 @@ N['Propagation of light'] = r"""
 - Speed, frequency and wavelength of light.
 - Shadows and eclipses.
 - The pinhole camera.
+
+## Quick revision: memory hooks
+- 🧠 **"Straight-line proof: Shadows, Eclipses, Pinholes."**
+- 🧠 **"Pinhole: small hole Sharp, big hole Bright."**
+- 🧠 **"Image over object = camera length over distance."**
+- 🧠 **"Solar: Moon in the middle. Lunar: Land (earth) in the middle."**
+- 🧠 **"Annular = a ring (the moon looks too small)."**
 """
 
 N['Reflection of light'] = r"""
@@ -997,4 +1009,14 @@ N['Electromagnetic spectrum'] = r"""
 - The electromagnetic spectrum in order.
 - Sources, detectors and uses of each radiation.
 - Dangers and precautions.
+
+## Quick revision: memory hooks
+- 🧠 **"Raging Martians Invaded Venus Using X-ray Guns":** Radio, Microwave, Infrared, Visible, UV, X-ray, Gamma (wavelength getting shorter, frequency higher).
+- 🧠 **"Gamma is the shortest and strongest; Radio the longest and laziest."**
+- 🧠 **"Infrared = heat you can't see."**
+- 🧠 **"All EM waves race at 3 × 10⁸ m/s."**
+- 🧠 **"Sound is not EM."**
+
+## Quick revision: relationships
+- **c = fλ (c = 3 × 10⁸ m/s); E = hf** (higher frequency, more energy).
 """
