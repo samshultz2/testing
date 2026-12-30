@@ -1,0 +1,40 @@
+/* Built from mobile/src/components/steps.ts (c8981f1e1f15) by scripts/build_explain_js.sh — do not edit. */
+.xs-intro{margin:6px 0 8px}
+.xs-step{display:flex;gap:10px;align-items:flex-start;margin:10px 0}
+.xs-n{flex:0 0 24px;height:24px;border-radius:12px;background:#e0e7ff;color:#4338ca;font-weight:700;font-size:13px;line-height:24px;text-align:center;margin-top:1px}
+.xs-t{flex:1;min-width:0}
+.xs-mis,.xs-rem,.xs-quick{margin:12px 0 10px;padding:10px 12px;border-radius:12px}
+.xs-mis{background:#fffbeb;color:#92400e}.xs-rem{background:#faf5ff;color:#6b21a8}.xs-quick{background:#ecfeff;color:#155e75}
+.xs-mis b,.xs-rem b,.xs-quick b{color:inherit!important}
+.xs-fin{margin-top:10px;padding-top:9px;border-top:1px dashed #cbd5e1;font-weight:700;color:#15803d}
+.xs-l{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin:12px 0 4px;color:#64748b}
+.xs-idea{border-left:3px solid #6366f1;background:#eef2ff;border-radius:10px;padding:8px 11px;margin:6px 0 8px}
+.xs-idea .xs-l{margin:0 0 2px;color:#4338ca}
+.xs-ok .xs-l{color:#047857}.xs-no .xs-l{color:#b91c1c}
+.xs-ok ul,.xs-no ul,.xs-gv ul{margin:2px 0 4px!important;padding-left:20px!important}
+.xs-ok li::marker{content:'✓  ';color:#059669;font-weight:700}.xs-no li::marker{content:'✗  ';color:#dc2626;font-weight:700}
+.xs-fm{background:#eef2ff;border-radius:10px;padding:8px 10px;margin:4px 0;text-align:center}
+.xs-fm mjx-container,.xs-eq mjx-container{padding:3px 0 5px!important;margin:0!important}
+.xs-sol{border-left:2px solid #cbd5e1;margin:4px 0 4px 11px;padding-left:12px}
+.xs-say{color:#64748b;font-size:.92em;margin-top:6px}.xs-eq{margin-top:2px}.xs-last{color:#4338ca;font-weight:700}
+.xs-head{display:flex;gap:10px;align-items:center;margin:4px 0 6px;font-weight:700;color:#3730a3}
+.xs-head .xs-n{margin-top:0}
+.xs-part+.xs-part{border-top:1px solid #e2e8f0;margin-top:12px;padding-top:10px}
+[data-theme="dark"] .xs-n{background:#312e81;color:#c7d2fe}
+[data-theme="dark"] .xs-mis{background:rgba(245,158,11,.12);color:#fde68a}
+[data-theme="dark"] .xs-rem{background:rgba(168,85,247,.14);color:#e9d5ff}
+[data-theme="dark"] .xs-quick{background:rgba(34,211,238,.12);color:#a5f3fc}
+[data-theme="dark"] .xs-fin{border-top-color:#334155;color:#86efac}
+[data-theme="dark"] .xs-l{color:#94a3b8}
+[data-theme="dark"] .xs-idea{border-left-color:#818cf8;background:rgba(99,102,241,.12)}
+[data-theme="dark"] .xs-idea .xs-l{color:#a5b4fc}
+[data-theme="dark"] .xs-ok .xs-l{color:#6ee7b7}
+[data-theme="dark"] .xs-no .xs-l{color:#fca5a5}
+[data-theme="dark"] .xs-ok li::marker{color:#34d399}
+[data-theme="dark"] .xs-no li::marker{color:#f87171}
+[data-theme="dark"] .xs-fm{background:rgba(99,102,241,.12)}
+[data-theme="dark"] .xs-sol{border-left-color:#334155}
+[data-theme="dark"] .xs-say{color:#9aa8bc}
+[data-theme="dark"] .xs-last{color:#a5b4fc}
+[data-theme="dark"] .xs-head{color:#c7d2fe}
+[data-theme="dark"] .xs-part+.xs-part{border-top-color:#26324a}

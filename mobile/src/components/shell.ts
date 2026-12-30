@@ -1,4 +1,5 @@
 import { DARK } from '../theme';
+import { STEPS_CSS, DARK_STEPS_CSS } from './steps';
 // The HTML page questions are drawn in. MathJax and figures load from the
 // school's own website (the same files its CBT pages use). With ``localMath``
 // (the copy kept on the phone for offline sets) MathJax is written into the
@@ -13,7 +14,6 @@ img{background:#fff}
 .opt.sel .l{background:#6366f1}.opt.right{background:#0f2e26}.opt.right .l{background:#059669}.opt.wrong{background:#3a1717}.opt.wrong .l{background:#dc2626}
 .tag.correct{background:#0f2e26}.tag.wrong{background:#3a1717}.tag.skipped{background:#1e293b}
 td,th{border-color:#334155!important}#root th{background:#1e2447!important;color:#e2e8f0!important}a{color:#a5b4fc}
-.xs-n{background:#312e81;color:#c7d2fe}.xs-mis{background:rgba(245,158,11,.12);color:#fde68a}.xs-fin{border-top-color:#334155;color:#86efac}
 .whyb button{background:#151e2e!important;border-color:#26324a!important;color:#e2e8f0!important}
 #root [style*="background:#fff;"],#root [style*="background: #fff;"],#root [style$="background:#fff"],#root [style$="background: #fff"],#root [style*="background:#ffffff"],#root [style*="background: #ffffff"],#root [style*="background:#f8fafc"],#root [style*="background: #f8fafc"],#root [style*="background:#f1f5f9"],#root [style*="background: #f1f5f9"],#root [style*="background:#eef2ff"],#root [style*="background: #eef2ff"],#root [style*="background:#f9fafb"],#root [style*="background: #f9fafb"],#root [style*="background:#f3f4f6"],#root [style*="background: #f3f4f6"],#root [style*="background:white"],#root [style*="background: white"]{background:#151e2e!important}
 #root [style^="color:#000"],#root [style*=";color:#000"],#root [style*="; color:#000"],#root [style^="color: #000"],#root [style*=";color: #000"],#root [style*="; color: #000"],#root [style^="color:#0f172a"],#root [style*=";color:#0f172a"],#root [style*="; color:#0f172a"],#root [style^="color: #0f172a"],#root [style*=";color: #0f172a"],#root [style*="; color: #0f172a"],#root [style^="color:#111827"],#root [style*=";color:#111827"],#root [style*="; color:#111827"],#root [style^="color: #111827"],#root [style*=";color: #111827"],#root [style*="; color: #111827"],#root [style^="color:#1e293b"],#root [style*=";color:#1e293b"],#root [style*="; color:#1e293b"],#root [style^="color: #1e293b"],#root [style*=";color: #1e293b"],#root [style*="; color: #1e293b"],#root [style^="color:#334155"],#root [style*=";color:#334155"],#root [style*="; color:#334155"],#root [style^="color: #334155"],#root [style*=";color: #334155"],#root [style*="; color: #334155"],#root [style^="color:#374151"],#root [style*=";color:#374151"],#root [style*="; color:#374151"],#root [style^="color: #374151"],#root [style*=";color: #374151"],#root [style*="; color: #374151"],#root [style^="color:#475569"],#root [style*=";color:#475569"],#root [style*="; color:#475569"],#root [style^="color: #475569"],#root [style*=";color: #475569"],#root [style*="; color: #475569"],#root [style^="color:#333"],#root [style*=";color:#333"],#root [style*="; color:#333"],#root [style^="color: #333"],#root [style*=";color: #333"],#root [style*="; color: #333"],#root [style^="color:#222"],#root [style*=";color:#222"],#root [style*="; color:#222"],#root [style^="color: #222"],#root [style*=";color: #222"],#root [style*="; color: #222"]{color:#e2e8f0!important}
@@ -50,19 +50,13 @@ img.fit{display:block;width:100%;margin:6px 0}
 .locked .opt{cursor:default}
 .extra{margin-top:14px;padding:14px;border-radius:14px;background:#f8fafc;border:1px solid var(--line);font-size:15px}
 .extra b{color:var(--brand)}
-.xs-intro{margin:6px 0 8px}
-.xs-step{display:flex;gap:10px;align-items:flex-start;margin:10px 0}
-.xs-n{flex:0 0 24px;height:24px;border-radius:12px;background:#e0e7ff;color:#4338ca;font-weight:700;font-size:13px;line-height:24px;text-align:center;margin-top:1px}
-.xs-t{flex:1;min-width:0}
-.xs-mis{margin:12px 0 10px;padding:10px 12px;border-radius:12px;background:#fffbeb;color:#92400e}
-.extra .xs-mis b,.xs-mis b{color:inherit}
-.xs-fin{margin-top:10px;padding-top:9px;border-top:1px dashed #cbd5e1;font-weight:700;color:#15803d}
+${STEPS_CSS}
 .review-item{border-bottom:1px solid var(--line);padding:16px 0}
 .tag{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;margin-left:6px}
 .tag.correct{background:#ecfdf5;color:var(--good)}.tag.wrong{background:#fef2f2;color:var(--bad)}.tag.skipped{background:#f1f5f9;color:var(--muted)}
 h1,h2,h3{color:var(--ink);line-height:1.3}
 mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden}
-${DARK ? DARK_CSS : ''}
+${DARK ? DARK_CSS + DARK_STEPS_CSS : ''}
 </style>
 <script>
 window.MathJax={tex:{inlineMath:${inline},displayMath:${display},

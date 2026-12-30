@@ -4,4 +4,7 @@
    .page-content swap loses its nonce and is CSP-blocked). The script is
    idempotent, loads the library once, and re-typesets on every `spa:loaded`.
    See static/js/mathjax-setup.js. #}
+{# Explanations laid out step by step (built from the student app: scripts/build_explain_js.sh) #}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/explain.css') }}">
 <script src="{{ url_for('static', filename='js/mathjax-setup.js') }}"></script>
+<script src="{{ url_for('static', filename='js/explain_format.js') }}"></script>
