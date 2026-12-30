@@ -127,6 +127,7 @@ def test_website_and_app(app, client, four, monkeypatch):
     assert 'Weekend review' in home and 'Due for revision' in home
     page = c.get('/exam/mock-jamb/study/revise').get_data(as_text=True)
     assert 'Revise now' in page and 'T1' in page and 'Start the weekend review' in page
+    assert 'n=15' in page.split('Revise now')[1]            # each due topic: 15 questions
     sub = c.get('/exam/mock-jamb/study/%d' % sids[1]).get_data(as_text=True)
     assert 'revise now' in sub
     r = c.get('/exam/mock-jamb/study/review')

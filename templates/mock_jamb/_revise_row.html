@@ -1,4 +1,4 @@
-<a class="rv-row" style="text-decoration:none" href="{{ url_for('mock_jamb_portal.study_session', subject_id=r.subject_id, mode='practice', topic=r.topic, n=10) }}">
+<a class="rv-row" style="text-decoration:none" href="{{ url_for('mock_jamb_portal.study_session', subject_id=r.subject_id, mode='practice', topic=r.topic, n=15) }}">
   <span class="tx"><b>{{ r.topic }}</b>
     <small>{{ r.subject }} · last studied {{ r.last }}{% if r.accuracy is not none %} · {{ r.accuracy }}% right overall{% endif %}</small>
     <span class="rv-bar" title="How fresh it is"><i class="{{ 'good' if r.memory >= 70 else ('mid' if r.memory >= 45 else 'bad') }}" style="width:{{ r.memory }}%"></i></span>

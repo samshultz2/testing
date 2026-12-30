@@ -908,7 +908,7 @@ const reviseWhen = (t: any) => t.status === 'due'
   : t.status === 'soon' ? 'Tomorrow' : `In ${t.days_left} days`;
 
 /** Every topic the student has studied, when each is due for revision, and
- *  this week's weekend review. Tapping a topic starts 10 questions on it. */
+ *  this week's weekend review. Tapping a topic starts 15 questions on it. */
 export function ReviseScreen({ navigation }: any) {
   const { data, error, loading, reload } = useSavedLoad<any>('/study/revise');
   const first = useRef(true);
@@ -919,7 +919,7 @@ export function ReviseScreen({ navigation }: any) {
   const due = data.topics.filter((t: any) => t.status === 'due');
   const later = data.topics.filter((t: any) => t.status !== 'due');
   const open = (t: any) => navigation.navigate('Practice', { subjectId: t.subject_id, title: t.topic, mode: 'practice',
-    query: `mode=practice&pick=all&n=10&topic=${encodeURIComponent(t.topic)}` });
+    query: `mode=practice&pick=all&n=15&topic=${encodeURIComponent(t.topic)}` });
   const row = (t: any) => (
     <Row key={t.subject_id + '|' + t.topic} icon="git-branch-outline"
       tint={t.status === 'due' ? 'rose' : t.status === 'soon' ? 'amber' : 'green'} title={t.topic}
