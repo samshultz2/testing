@@ -1,6 +1,7 @@
 // The rest of the study area: the JAMB novel, topic notes, repeated questions,
 // due for revision, the weekly plan, the class leaderboard, the English sprint and offline sets.
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { formatSteps } from '../components/steps';
 import { NOVEL_READER_CSS, NOVEL_READER_JS } from '../components/novelReader';
 import {
   addSeconds, DEFAULT_PREFS, getReading, GOALS, ReadPrefs, Reading, removeBookmark, removeWord, restartChapter, savePrefs,
@@ -693,7 +694,7 @@ export function TopicNotesScreen({ route, navigation }: any) {
   if (cur === 'fast') h = `<p style="background:#fff7ed;color:#9a3412;border-radius:12px;padding:9px 12px;font-weight:600">⚡ Exam shortcuts for ${esc(topic)}: the fastest way to each answer, as if you were in a competition.</p><div class="passage" style="font-size:16px">${fast}</div>`;
   if (cur === 'past') h += `<h3>What JAMB asked (${data.total} past question${data.total === 1 ? '' : 's'})</h3>` + data.facts.map((f: any) => `<div class="review-item"><div class="qnum">${esc([f.body, f.year].filter(Boolean).join(' '))}</div>${f.html}`
     + (f.image ? `<p><img src="${esc(f.image)}"></p>` : '')
-    + `<div class="extra"><b>Answer (${esc(f.letter)}):</b> ${f.answer}${f.why ? '<br>' + f.why : ''}</div></div>`).join('')
+    + `<div class="extra"><b>Answer (${esc(f.letter)}):</b> ${f.answer}${f.why ? '<br>' + formatSteps(f.why) : ''}</div></div>`).join('')
     + (data.facts.length ? '' : '<p style="color:#64748b">No past questions on this topic yet.</p>');
   return (
     <View style={{ flex: 1, backgroundColor: tbg('#fff') }}>
@@ -987,7 +988,7 @@ export function MyReportsScreen({ navigation, route }: any) {
     else if (q.theory) b += q.answer ? `<div class="extra"><b>Model answer:</b><br>${q.answer}</div>` : '';
     else {
       b += '<div class="locked">' + (q.options || []).map((o: any) => `<div class="opt${o[0] === q.correct ? ' right' : ''}"><span class="l">${esc(o[0])}</span><span class="t">${o[1]}</span></div>`).join('') + '</div>';
-      if (q.explain) b += `<div class="extra"><b>Why:</b> ${q.explain}</div>`;
+      if (q.explain) b += `<div class="extra"><b>Why:</b> ${formatSteps(q.explain)}</div>`;
     }
     if (x.note) b += `<p style="color:#64748b;font-size:13px">Your note: “${esc(x.note)}”</p>`;
     return b + '</div>';

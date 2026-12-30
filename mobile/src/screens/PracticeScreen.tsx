@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { formatSteps } from '../components/steps';
 import { Modal, Pressable, ScrollView, View } from 'react-native';
 import { api } from '../api';
 import { useAuth } from '../auth';
@@ -258,7 +259,7 @@ export default function PracticeScreen({ route, navigation }: any) {
   const parts: string[] = [];
   if (reveal) {
     if (q.theory) { if (q.answer) parts.push(`<b>Answer:</b> ${q.answer}`); }
-    else parts.push(`<b>${mk.correct ? 'Correct!' : `Answer: ${labelOf(key)}`}</b>${explain ? '<br>' + explain : ''}`);
+    else parts.push(`<b>${mk.correct ? 'Correct!' : `Answer: ${labelOf(key)}`}</b>${explain ? '<br>' + formatSteps(explain) : ''}`);
   }
   if (note) parts.push(`<b>My note:</b> ${esc(note)}`);
   const canWhy = reveal && !offline && !q.theory && !q.novel && !explain;

@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { formatSteps } from '../components/steps';
 import { View } from 'react-native';
 import { api } from '../api';
 import { useAuth } from '../auth';
@@ -50,7 +51,7 @@ export default function CardsScreen({ navigation, route }: any) {
   // After answering: the explanation, or the right answer when there is none yet.
   const whyHtml = (x: any, pick: string | null) => {
     const right = x.correct ? `<b>Answer: ${pos(x.correct)}</b>${pick && pick !== x.correct ? ` (you picked ${pos(pick)})` : pick ? ' ✓' : ''}` : '';
-    if (x.why) return `${right}<br><br><b>Why:</b> ${x.why}`;
+    if (x.why) return `${right}<br><br><b>Why:</b> ${formatSteps(x.why)}`;
     return `${right}<br><br><span style="color:#64748b">No explanation has been added for this question yet.</span>`;
   };
   const grade = async (knew: boolean) => {

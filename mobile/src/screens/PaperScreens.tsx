@@ -3,6 +3,7 @@
 // 2 hours on one clock (a shorter paper keeps the pace: 30 minutes a subject).
 // Never counts as a school mock.
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { formatSteps } from '../components/steps';
 import { AppState, Pressable, ScrollView, View } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import { useKeepAwake } from 'expo-keep-awake';
@@ -219,7 +220,7 @@ export function PaperResultScreen({ route, navigation }: any) {
       const r = await api.post('/study/explain', { qid });
       if (r.html) {
         data.review.forEach((S: any) => S.rows.forEach((x: any) => { if (x.id === qid) x.explain = r.html; }));   // kept when switching subjects
-        put(`<div class="extra"><b>Why:</b> ${r.html}</div>`);
+        put(`<div class="extra"><b>Why:</b> ${formatSteps(r.html)}</div>`);
       } else put(`<p class="extra">${r.error === 'disputed' ? 'The marked answer to this question may be wrong — your teachers have been asked to check it.'
         : r.error === 'limit' ? "You've asked for a lot of explanations today — try again tomorrow, or ask your teacher."
         : r.error === 'novel' || r.error === 'needs_text' ? "This one depends on the set text, so it can't be explained automatically — ask your teacher."
@@ -342,7 +343,7 @@ export function RoundReviewScreen({ route, navigation }: any) {
       const r: any = await api.post('/study/explain', { qid });
       if (r.html) {
         (data.rows || []).forEach((x: any) => { if (x.id === qid) x.explain = r.html; });
-        put(`<div class="extra"><b>Why:</b> ${r.html}</div>`);
+        put(`<div class="extra"><b>Why:</b> ${formatSteps(r.html)}</div>`);
       } else put(`<p class="extra">${r.error === 'disputed' ? 'The marked answer to this question may be wrong — your teachers have been asked to check it.'
         : r.error === 'limit' ? "You've asked for a lot of explanations today — try again tomorrow, or ask your teacher."
         : r.error === 'novel' || r.error === 'needs_text' ? "This one depends on the set text, so it can't be explained automatically — ask your teacher."

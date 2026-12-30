@@ -1,3 +1,4 @@
+import { formatSteps } from './steps';
 // HTML for a list of marked questions (CBT result / Mock JAMB review).
 function esc(t: any) {
   return String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' } as any)[c]);
@@ -27,7 +28,7 @@ export function reviewHtml(rows: ReviewRow[]) {
       const c = o.right ? 'right' : o.pick ? 'wrong' : '';
       return `<div class="opt ${c}"><div class="l">${esc(o.label)}</div><div class="t">${o.html}</div></div>`;
     }).join('') + '</div>';
-    if (r.explanation) h += `<div class="extra"><b>Why:</b> ${r.explanation}</div>`;
+    if (r.explanation) h += `<div class="extra"><b>Why:</b> ${formatSteps(r.explanation)}</div>`;
     else if (r.why) h += whyButton(r.why);
     return h + '</div>';
   }).join('');

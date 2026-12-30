@@ -1,5 +1,6 @@
 /** Challenge a friend: both answer the same 10 questions, then compare. */
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { formatSteps } from '../components/steps';
 import { View } from 'react-native';
 import { api } from '../api';
 import { useAuth } from '../auth';
@@ -137,7 +138,7 @@ export function ChallengeScreen({ route, navigation }: any) {
     const extra = reviewing ? [
       `<b>${q.mine === right ? 'You got it right' : `Answer: ${label(right)}`}</b> · you picked ${label(q.mine)}`
         + (c.friend_done && c.friend_score != null ? ` · ${c.friend} picked ${label(q.friend)}` : ''),
-      q.explain || '',
+      formatSteps(q.explain || ''),
     ].filter(Boolean).join('<br><br>') : '';
     return {
       num: `${c?.subject || ''} · ${q.year || ''}`.replace(/ · $/, ''), html: q.html, image: q.image, passage: q.passage,
