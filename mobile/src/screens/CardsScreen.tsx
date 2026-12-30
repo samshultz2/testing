@@ -7,6 +7,7 @@ import { useLoad } from '../useLoad';
 import { cardSet } from '../offline/study';
 import { Button, C, CalcButton, Card, ErrorBox, H2, Loading, P, Screen, Text } from '../ui';
 import { tbg } from '../theme';
+import { WithAwake } from '../awake';
 
 /** Flash cards from the school (spaced out by box) or, with route.params.local
  *  (a subject id), from a subject kept on the phone: missed ones first. */
@@ -23,7 +24,7 @@ export default function CardsScreen({ navigation, route }: any) {
   // each card's options in a random order (kept while it's on screen), labelled A, B, C… by position
   const orders = useRef<Record<string, [string, string][]>>({});
   useEffect(() => {
-    navigation.setOptions({ headerRight: data?.calculator ? () => <CalcButton onPress={() => navigation.navigate('Calculator')} /> : undefined });
+    navigation.setOptions({ headerRight: () => <WithAwake>{data?.calculator ? <CalcButton onPress={() => navigation.navigate('Calculator')} /> : null}</WithAwake> });
   }, [data, navigation]);
   const [flipped, setFlipped] = useState(false);
   const [picked, setPicked] = useState<string | null>(null);
