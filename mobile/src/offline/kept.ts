@@ -35,3 +35,9 @@ export async function keepAll(paths: string[], onStep?: (done: number, total: nu
     n++; onStep && onStep(n, paths.length);
   }
 }
+
+/** The kept copy, if any (to show at once while a fresh one loads). */
+export async function peekKept<T = any>(path: string): Promise<T | null> {
+  const k = await vault.get<{ d: T; at: number }>(doc(path)).catch(() => null);
+  return k ? k.d : null;
+}

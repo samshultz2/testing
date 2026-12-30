@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
 import { Pressable, View } from 'react-native';
 import { api } from '../api';
-import { useLoad } from '../useLoad';
+import { useSavedFn } from '../useSaved';
 import { C, Card, Empty, ErrorBox, Icon, Loading, P, Screen, Section, Text } from '../ui';
 import { tbd, tbg } from '../theme';
 
 export default function TimetableScreen() {
-  const { data, error, loading, reload } = useLoad(() => api.get('/timetable'));
+  const { data, error, loading, reload } = useSavedFn<any>('/timetable', () => api.get('/timetable'));
   const today = new Date().getDay();               // 0 Sunday … 6 Saturday
   const [day, setDay] = useState(today >= 1 && today <= 5 ? today - 1 : 0);
   if (loading && !data) return <Loading page />;

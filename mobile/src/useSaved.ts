@@ -89,3 +89,53 @@ export function takeAhead<T = any>(path: string): Promise<T> {
   if (k && Date.now() - k.at < AHEAD_FOR) return k.p.catch(() => api.get<T>(path));
   return api.get<T>(path);
 }
+
+// ---- any loader, saved copy first ------------------------------------------
+/** Like useLoad, but the last copy saved on this phone (under ``key``) shows at
+ *  once while ``fn`` asks the school; the fresh answer then replaces it and is
+ *  saved for next time. With no connection the saved copy stays (``offline``
+ *  true); the error shows only when there's nothing to show. Copies live in the
+ *  encrypted vault, which is wiped at sign-out. */
+export function useSavedFn<T = any>(key: string | null, fn: () => Promise<T>, deps: unknown[] = [],
+  peek?: () => Promise<T | null>) {   // peek: read a copy kept elsewhere (then nothing extra is saved)
+  const [data, setData] = useState<T | null>(null);
+  const [error, setError] = useState('');
+  const [code, setCode] = useState('');
+  const [loading, setLoading] = useState(true);
+  const [saved, setSaved] = useState(false);
+  const [offline, setOffline] = useState(false);
+  const alive = useRef(true);
+  const has = useRef(false);
+  const slot = key ? 'sf_' + bytesToHex(sha256(utf8ToBytes(key))).slice(0, 24) : '';
+  const run = useCallback(async () => {
+    setLoading(true); setError(''); setCode('');
+    if (!has.current && (slot || peek)) {
+      const k = peek ? await peek().catch(() => null) : (await vault.get<{ d: T; at: number }>(slot).catch(() => null))?.d;
+      if (k && alive.current && !has.current) { setData(k); setSaved(true); has.current = true; }
+    }
+    try {
+      const d = await fn();
+      if (slot && !peek) vault.set(slot, { d, at: Date.now() }).catch(() => {});
+      if (alive.current) { setData(d); setSaved(false); setOffline(false); has.current = true; }
+    } catch (e: any) {
+      if (!alive.current) return;
+      if (e?.code === 'offline' && has.current) setOffline(true);
+      else { setError(e?.message || 'Something went wrong.'); setCode(e?.code || ''); }
+    } finally {
+      if (alive.current) setLoading(false);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [slot, ...deps]);
+  useEffect(() => { alive.current = true; has.current = false; run(); return () => { alive.current = false; }; }, [run]);
+  return { data, error, code, loading, saved, offline, reload: run, setData };
+}
+
+/** Fetch a useSavedFn page ahead of time and save it, quietly (at most every
+ *  10 minutes, only when online), so its first opening is instant too. */
+export function warmSaved(key: string, fn: () => Promise<any>) {
+  const w = 'f:' + key;
+  if (Date.now() - (warming.get(w) || 0) < 10 * 60_000 || !isOnline()) return;
+  warming.set(w, Date.now());
+  const slot = 'sf_' + bytesToHex(sha256(utf8ToBytes(key))).slice(0, 24);
+  fn().then((d) => vault.set(slot, { d, at: Date.now() })).catch(() => {});
+}

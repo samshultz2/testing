@@ -53,7 +53,7 @@ def english_ids(store=None):
         return frozenset(study._english_ids())
     v = store.get(('english_ids_f', None))
     if v is None:
-        v = store[('english_ids_f', None)] = frozenset(study._english_ids())
+        v = store[('english_ids_f', None)] = frozenset(study._req_memo('english_ids', None, study._english_ids))
     return v
 
 

@@ -7,7 +7,7 @@ import { Pressable, View } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import { api } from '../api';
 import { vault } from '../offline/vault';
-import { useLoad } from '../useLoad';
+import { useSavedFn } from '../useSaved';
 import { C, Card, Empty, ErrorBox, IconBox, Loading, Screen, Text } from '../ui';
 import type { IconName, Tint } from '../ui';
 
@@ -29,7 +29,7 @@ export async function unreadUpdates(): Promise<number> {
 }
 
 export default function UpdatesScreen({ navigation }: any) {
-  const { data, error, loading, reload } = useLoad(() => api.get('/updates'));
+  const { data, error, loading, reload } = useSavedFn<any>('/updates', () => api.get('/updates'));
   const [read, setRead] = useState<Set<string> | null>(null);
   useEffect(() => { readKeys().then((k) => setRead(new Set(k))); }, []);
   // Opening the list counts as seeing them; the marks stay until the next visit.

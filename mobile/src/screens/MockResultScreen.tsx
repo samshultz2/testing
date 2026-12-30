@@ -1,12 +1,12 @@
 import React, { useEffect } from 'react';
 import { View } from 'react-native';
 import { api } from '../api';
-import { useLoad } from '../useLoad';
+import { useSavedFn } from '../useSaved';
 import { Button, C, Card, ErrorBox, H1, H2, Loading, P, Screen, Text } from '../ui';
 
 export default function MockResultScreen({ route, navigation }: any) {
   const examId = route.params.examId;
-  const { data, error, loading, reload } = useLoad(() => api.get(`/mock/${examId}/result`));
+  const { data, error, loading, reload } = useSavedFn<any>(`/mock/${examId}/result`, () => api.get(`/mock/${examId}/result`));
   useEffect(() => {
     if (data?.status === 'grading') { const t = setTimeout(reload, 5000); return () => clearTimeout(t); }
   }, [data, reload]);

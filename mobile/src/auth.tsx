@@ -94,7 +94,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   // what the phone saved last time, for up to 30 days since it last reached
   // the school (then it must connect once, so a removed student or a changed
   // password takes effect).
-  const openSaved = useCallback(async (base: string) => {
+  const openSaved = useCallback(async (base: string, quiet = false) => {
     try {
       // Home and the Study page go out with the sign-in check, not after it
       prime(['/home', '/study?part=1', '/study/more', '/study/rhythm']);
@@ -110,7 +110,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       if (last.checked && Date.now() - last.checked > OFFLINE_DAYS * DAY) { setStale(true); return; }
       setStudent(last.student);
     }
-    if (await hasPin()) setLocked(true);
+    if (!quiet && await hasPin()) setLocked(true);
   }, []);
 
   const retry = useCallback(async () => {
@@ -142,6 +142,18 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       if (saved.baseUrl) {
         try {
           if (saved.token) {
+            // Open at once with the sign-in saved on this phone (checked with the
+            // school within the last 30 days); the school is asked in the
+            // background. A refused sign-in (student removed, password changed)
+            // still signs out and wipes the phone's copies when the answer comes.
+            const last = await vault.get<any>(ME).catch(() => null);
+            if (last && last.base === saved.baseUrl && last.checked && Date.now() - last.checked < OFFLINE_DAYS * DAY) {
+              setSchoolState(last.school); setStudent(last.student);
+              if (await hasPin()) setLocked(true);
+              setReady(true);
+              openSaved(saved.baseUrl, true).catch(() => { /* offline or refused: handled there and by the sign-out handler */ });
+              return;
+            }
             await openSaved(saved.baseUrl);
           } else {
             const s = await api.probe(saved.baseUrl, '/school');

@@ -4,12 +4,12 @@ import { api } from '../api';
 import { useAuth } from '../auth';
 import WebDoc from '../components/WebDoc';
 import { reviewHtml } from '../components/review';
-import { useLoad } from '../useLoad';
+import { useSavedFn } from '../useSaved';
 import { C, Card, ErrorBox, H1, Loading, P, Screen } from '../ui';
 
 export default function CbtResultScreen({ route }: any) {
   const { baseUrl } = useAuth();
-  const { data, error, loading, reload } = useLoad(() => api.get(`/cbt/${route.params.examId}/result`));
+  const { data, error, loading, reload } = useSavedFn<any>(`/cbt/${route.params.examId}/result`, () => api.get(`/cbt/${route.params.examId}/result`));
   useEffect(() => {                                        // still being graded: check again shortly
     if (data?.status === 'grading') { const t = setTimeout(reload, 5000); return () => clearTimeout(t); }
   }, [data, reload]);

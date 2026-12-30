@@ -6,7 +6,7 @@ import { useAuth } from '../auth';
 import WebDoc from '../components/WebDoc';
 import { loadNotices } from '../offline/notices';
 import { isOnline } from '../offline/net';
-import { useLoad } from '../useLoad';
+import { useSavedFn } from '../useSaved';
 import { DARK } from '../theme';
 import { C, Card, Empty, ErrorBox, Loading, P, Screen } from '../ui';
 
@@ -43,7 +43,7 @@ if(b)post({type:'file',url:b.getAttribute('data-u')})});</script>`;
 
 export default function NoticesScreen() {
   const { baseUrl } = useAuth();
-  const { data, error, loading, reload } = useLoad(() => loadNotices());
+  const { data, error, loading, reload } = useSavedFn<any>('/notices', () => loadNotices());
   const first = useRef(true);
   useFocusEffect(useCallback(() => { if (first.current) { first.current = false; return; } reload(); }, [reload]));
   // Opening the list counts as seeing these notices.

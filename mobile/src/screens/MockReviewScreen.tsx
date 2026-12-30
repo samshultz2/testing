@@ -4,7 +4,7 @@ import { api } from '../api';
 import { useAuth } from '../auth';
 import WebDoc from '../components/WebDoc';
 import { reviewHtml } from '../components/review';
-import { useLoad } from '../useLoad';
+import { useSavedFn } from '../useSaved';
 import { C, ErrorBox, Loading, Screen, Text } from '../ui';
 import { tbg, tfg } from '../theme';
 
@@ -12,7 +12,7 @@ export default function MockReviewScreen({ route }: any) {
   const { baseUrl } = useAuth();
   const [sid, setSid] = useState<number | null>(null);
   const [show, setShow] = useState<'todo' | 'all'>('todo');
-  const { data, error, loading, reload } = useLoad(
+  const { data, error, loading, reload } = useSavedFn<any>(`/mock/${route.params.examId}/review?s=${sid || ''}`,
     () => api.get(`/mock/${route.params.examId}/review${sid ? '?s=' + sid : ''}`), [sid]);
   if (error) return <Screen><ErrorBox message={error} onRetry={reload} /></Screen>;
   if (!data) return <Loading page />;

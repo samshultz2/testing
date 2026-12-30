@@ -4,8 +4,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { useFocusEffect } from '@react-navigation/native';
 import { api, getBaseUrl, getToken } from '../api';
 import { useAuth } from '../auth';
-import { useLoad } from '../useLoad';
-import { warm } from '../useSaved';
+import { useSavedFn, warm, warmSaved } from '../useSaved';
 import AppUpdateBar from '../components/AppUpdateBar';
 import { vault } from '../offline/vault';
 import { aheadDays, doneToday, streak } from '../offline/study';
@@ -28,19 +27,22 @@ function greeting() {
 /** Home, kept on the phone so it still opens with no data. */
 function useHome() {
   const online = useOnline();
-  const r = useLoad(async () => {
+  // the copy saved on the phone shows at once; the school's answer replaces it
+  const s = useSavedFn<any>('home', async () => {
     try {
-      const d = await api.get('/home');
+      const d = await api.get<any>('/home');
       vault.set(HOME, { ...d, saved_at: Date.now() }).catch(() => {});
       return d;
     } catch (e: any) {
       if (e?.code !== 'offline') throw e;
-      const saved = await vault.get<any>(HOME);
+      const saved = await vault.get<any>(HOME);       // the copy kept before this version
       if (!saved) throw e;
       return { ...saved, offline: true };
     }
   });
-  useEffect(() => { if (online && r.data?.offline) r.reload(); }, [online]);  // eslint-disable-line react-hooks/exhaustive-deps
+  const data = s.data ? (s.offline && !s.data.offline ? { ...s.data, offline: true } : s.data) : null;
+  const r = { ...s, data, loading: s.loading && !s.data };
+  useEffect(() => { if (online && data?.offline) s.reload(); }, [online]);  // eslint-disable-line react-hooks/exhaustive-deps
   return r;
 }
 
@@ -48,7 +50,18 @@ export default function HomeScreen({ navigation }: any) {
   const { student, school } = useAuth();
   const { data, error, loading, reload } = useHome();
   // get the Study page ready while Home is open, so the Study tab opens at once
-  useEffect(() => { if (data && !data.offline) { warm('/study?part=1'); warm('/study/more'); } }, [data]);
+  useEffect(() => {
+    if (!data || data.offline) return;
+    warm('/study?part=1'); warm('/study/more');
+    // then the other tabs, a moment later so Home itself comes first
+    const t = setTimeout(() => {
+      warmSaved('/cbt/exams', () => api.get('/cbt/exams'));
+      warmSaved('/mock/exams', () => api.get('/mock/exams'));
+      warmSaved('/timetable', () => api.get('/timetable'));
+      warmSaved('/notices', () => api.get('/notices'));     // the list only: pictures load when opened
+    }, 2500);
+    return () => clearTimeout(t);
+  }, [data]);
   const online = useOnline();
   const ost = useStudyStatus();
   const [local, setLocal] = useState<{ streak: number; done: boolean; ahead: number }>({ streak: 0, done: false, ahead: 0 });

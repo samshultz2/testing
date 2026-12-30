@@ -1,13 +1,13 @@
 import React, { useState } from 'react';
 import { Pressable, View } from 'react-native';
 import { api } from '../api';
-import { useLoad } from '../useLoad';
+import { useSavedFn } from '../useSaved';
 import { Button, C, Card, Empty, ErrorBox, Field, Icon, IconBox, Loading, P, PageHead, Pill, Screen, Text } from '../ui';
 import { tbd } from '../theme';
 
 export default function ResultsScreen({ navigation }: any) {
   // Terms, and released Mock WAEC ("competence") results for SSS3 (older servers have no list: none shown)
-  const { data, error, loading, reload } = useLoad(async () => {
+  const { data, error, loading, reload } = useSavedFn<any>('/results/terms', async () => {
     const [t, m] = await Promise.all([api.get('/results/terms'), api.get('/results/mocks').catch(() => ({ mocks: [] }))]);
     return { ...t, mocks: (m as any)?.mocks || [] };
   });

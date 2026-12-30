@@ -2,7 +2,7 @@ import React from 'react';
 import { View } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import { api } from '../api';
-import { useLoad } from '../useLoad';
+import { useSavedFn } from '../useSaved';
 import {
   Button, C, Card, Empty, ErrorBox, F, Group, Hero, HeroChips, HeroText, HeroTitle, IconBox, Loading, Meta, PageHead,
   Pill, Row, Screen, Section, Text,
@@ -42,8 +42,8 @@ function ExamCard({ e, onOpen }: { e: any; onOpen?: () => void }) {
 }
 
 export default function ExamsScreen({ navigation }: any) {
-  const cbt = useLoad(() => api.get('/cbt/exams'));
-  const mock = useLoad(() => api.get('/mock/exams'));
+  const cbt = useSavedFn<any>('/cbt/exams', () => api.get('/cbt/exams'));
+  const mock = useSavedFn<any>('/mock/exams', () => api.get('/mock/exams'));
   const reload = () => { cbt.reload(); mock.reload(); };
   useFocusEffect(React.useCallback(() => { reload(); }, []));   // eslint-disable-line react-hooks/exhaustive-deps
   const exams = cbt.data?.exams || [];

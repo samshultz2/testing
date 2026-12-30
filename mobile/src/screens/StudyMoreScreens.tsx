@@ -18,8 +18,8 @@ import { NOVEL_MARKS_JS } from '../components/novelMarksJs';
 import { notePlaceJs } from '../components/notePlaceJs';
 import { flushMarks, marksWithPending, removeMark, saveMark } from '../offline/novelMarks';
 import { useLoad } from '../useLoad';
-import { useSavedLoad } from '../useSaved';
-import { isKept, keepAll, keptGet } from '../offline/kept';
+import { useSavedFn, useSavedLoad } from '../useSaved';
+import { isKept, keepAll, keptGet, peekKept } from '../offline/kept';
 import { lessonFor, notesFromPack, subjectList } from '../offline/study';
 import { Button, C, Card, ErrorBox, Field, Group, H1, H2, Icon, Loading, P, Pill, Row, Screen, Section, Text } from '../ui';
 import { tbd, tbg, tfg } from '../theme';
@@ -98,7 +98,7 @@ export function WeakSoundRow({ sound, navigation }: { sound: any; navigation: an
 }
 
 export function NovelScreen({ navigation }: any) {
-  const { data, error, loading, reload } = useLoad(() => keptGet<any>('/study/novel'));
+  const { data, error, loading, reload } = useSavedFn<any>(null, () => keptGet<any>('/study/novel'), [], () => peekKept('/study/novel'));
   const [n, setN] = useState<number | null>(null);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
@@ -504,7 +504,7 @@ export function NovelChapterScreen({ route, navigation }: any) {
 
 // Who's who: the characters, from the chapter summaries.
 export function NovelPeopleScreen() {
-  const { data, error, loading, reload } = useLoad(() => keptGet<any>('/study/novel/characters'));
+  const { data, error, loading, reload } = useSavedFn<any>(null, () => keptGet<any>('/study/novel/characters'), [], () => peekKept('/study/novel/characters'));
   const [q, setQ] = useState('');
   if (error) return <Screen><ErrorBox message={error} onRetry={reload} /></Screen>;
   if (loading || !data) return <Loading page />;
