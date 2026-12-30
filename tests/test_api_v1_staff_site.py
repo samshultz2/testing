@@ -1844,7 +1844,7 @@ def test_app_editor_theory_questions_and_option_e(client, school, app):
     # editing it: model answer, no options, nothing asks for a correct option
     page = client.get(E + '?mock_question_id=%d' % tid, headers=h).get_data(as_text=True)
     assert 'id="optCard" hidden' in page and 'Movement of water' in page and 'name="question_type" value="theory"' in page
-    assert 'value="objective"' not in page                     # its kind isn't switched on edit
+    assert 'name="question_type" value="objective"' in page         # a saved question can change type (theory selected)
     r = client.post(U + '/bank/question/%d/edit' % tid, headers=h, data={
         'question_type': 'theory', 'question_text': '(a) Define osmosis.', 'answer_text': 'Water moving across a membrane.',
         'marks': '2', 'remove_image': '1'})

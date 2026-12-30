@@ -2497,7 +2497,22 @@ def _theory_follow(questions):
 def _read_bank_question(form, q, files, subject):
     """Populate a bank MockJAMBQuestion (section/exam_body/difficulty in addition
     to the shared fields). Returns an error string or None. A theory question
-    (WAEC/NECO written paper) has no options: question + model answer instead."""
+    (WAEC/NECO written paper) has no options: question + model answer instead.
+
+    ``question_type`` on the form changes a saved question's type (one saved
+    as theory that is really objective, or the other way). A passage's
+    questions stay objective."""
+    want = (form.get('question_type') or '').strip()
+    was = 'theory' if q.question_type == 'theory' else 'objective'
+    if q.id and want in ('objective', 'theory') and want != was and not q.passage_id:
+        if want == 'objective':
+            if not all((form.get('option_' + L) or '').strip() for L in 'abcd'):
+                return 'To make it an objective question, fill in options A to D and pick the correct one.'
+            q.question_type = 'objective'
+        else:
+            q.question_type = 'theory'
+        # nothing else is wiped (options, key, explanation, model answer): a
+        # mistaken switch, switched back, brings it all back
     if q.question_type == 'theory':
         text = (form.get('question_text') or '').strip()
         if not text:
@@ -2626,7 +2641,10 @@ def bank_edit_question(question_id):
         err = _read_bank_question(request.form, q, request.files, subject)
         if err:
             flash(err, 'error')
-            return redirect(url_for('mock_jamb.bank_edit_question', question_id=question_id))
+            db.session.rollback()
+            want = request.form.get('question_type')
+            return redirect(url_for('mock_jamb.bank_edit_question', question_id=question_id,
+                                    **({'as': want} if want in ('objective', 'theory') else {})))
         if (q.correct_option or '') != (old_key or ''):
             # the AI's verdict was about the old key
             q.ai_answer_check = q.ai_answer = q.ai_checked_at = None
@@ -2655,7 +2673,12 @@ def bank_edit_question(question_id):
         return redirect(_bank_url(q.subject_id, q.section))
     from utils import mock_figures
     from utils.cbt_symbols import editor_config as _mx_config
-    return render_template('mock_jamb/bank_edit_question.html', q=q, subject=subject,
+    # ?as=objective / ?as=theory: the form for the other type (a question saved
+    # as the wrong one); a passage's questions stay objective
+    kind = 'theory' if q.question_type == 'theory' else 'objective'
+    if request.args.get('as') in ('objective', 'theory') and not q.passage_id:
+        kind = request.args.get('as')
+    return render_template('mock_jamb/bank_edit_question.html', q=q, subject=subject, kind=kind,
                            math_editor=_mx_config(subject.name if subject else ''),
                            src_link=mock_figures.source_link,
                            sections=sections_for(subject.name),

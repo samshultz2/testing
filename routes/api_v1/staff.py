@@ -1389,7 +1389,9 @@ def staff_cbt_question_editor():
                 # theory (written paper): no options, a model answer instead. A new
                 # question can be either; a passage's questions are objective.
                 'theory': bool(mq and mq.question_type == 'theory'),
-                'can_switch': mq is None and not a.get('passage_id'),
+                # a saved question can change type too (one saved as theory that is
+                # really objective), unless it belongs to a passage
+                'can_switch': not (mq.passage_id if mq else a.get('passage_id')),
                 'answer_text': __import__('utils.mathtext', fromlist=['x']).drop_ai_note(mq.answer_text or '') if mq else ''}
         e = SimpleNamespace(subject=subj, subject_id=sid)
         return render_template('cbt/app_question_form.html', e=e, q=mq, sat=0, bank=True, mock=mock,
