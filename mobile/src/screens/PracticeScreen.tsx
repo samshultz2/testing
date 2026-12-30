@@ -20,6 +20,7 @@ import { Button, C, CalcButton, Card, ErrorBox, Icon, Loading, P, Screen, fmtClo
 import { isCalcSubject } from '../calc';
 import OralListen from '../components/OralListen';
 import { tbd, tbg, tfg } from '../theme';
+import CalcFloat from '../components/CalcFloat';
 
 type Item = {
   id: number; theory: boolean; html: string; options: [string, string][]; correct: string | null;
@@ -42,6 +43,7 @@ export const DEFAULT_REASONS: [string, string][] = [
  *  mix falls back to the one saved ahead when there is no connection.
  *  mode: practice (answers as you go) | quiz (timed, marked at the end) | drill. */
 export default function PracticeScreen({ route, navigation }: any) {
+  const [calc, setCalc] = useState(false);   // the floating calculator
   const { baseUrl } = useAuth();
   const { daily, subjectId, query, source, packKey, workId, mode: m0, title, local, doneUrl } = route.params;
   const weekly = doneUrl === '/study/review/done';   // the weekend review
@@ -406,7 +408,7 @@ export default function PracticeScreen({ route, navigation }: any) {
       <View style={{ flexDirection: 'row', alignItems: 'center', padding: 10, borderBottomWidth: 1, borderBottomColor: C.line }}>
         <Text style={{ flex: 1, fontWeight: '700', color: C.ink }} numberOfLines={1}>{data?.title || title}</Text>
         <Text style={{ fontWeight: '700', color: C.ink, marginLeft: 6, marginRight: 8 }}>{i + 1}/{items.length}</Text>
-        {q.calc || data?.calculator || isCalcSubject(q.subject) ? <CalcButton onPress={() => navigation.navigate('Calculator')} /> : null}
+        {q.calc || data?.calculator || isCalcSubject(q.subject) ? <CalcButton onPress={() => setCalc((v) => !v)} /> : null}
         {quiz && !handedIn ? <Text style={{ fontWeight: '700', fontSize: 17, color: left < 60 ? C.bad : C.brandDark }}>{fmtClock(left)}</Text>
           : <Pressable onPress={() => finishedAll && setShowRes(true)} hitSlop={8} accessibilityRole={finishedAll ? 'button' : undefined}>
               <Text style={{ color: C.brandDark, fontWeight: '700' }}>{score} right{finishedAll ? ' ›' : ''}</Text></Pressable>}
@@ -491,6 +493,7 @@ export default function PracticeScreen({ route, navigation }: any) {
       <LessonSheet visible={!!sheetHtml} onClose={() => setSheetHtml('')} topic="Formula sheet" html={sheetHtml} base={baseUrl} local={offline} />
       <QuestionTools visible={tools} onClose={() => setTools(false)} qid={q.id} note={note} reasons={reasons} local={offline}
         onNote={(t) => setNotes((n) => ({ ...n, [q.id]: t }))} />
+      <CalcFloat open={calc} onClose={() => setCalc(false)} />
     </View>
   );
 }

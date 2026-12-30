@@ -10,8 +10,10 @@ import { useAnswers, useCountdown } from '../useAnswers';
 import { Button, C, CalcButton, Card, ErrorBox, Field, H1, Loading, P, Screen, fmtClock, Text } from '../ui';
 import { isCalcSubject } from '../calc';
 import { tbg } from '../theme';
+import CalcFloat from '../components/CalcFloat';
 
 export default function CbtSitScreen({ route, navigation }: any) {
+  const [calc, setCalc] = useState(false);   // the floating calculator
   useKeepAwake();
   const { baseUrl } = useAuth();
   const exam = route.params.exam;
@@ -119,7 +121,7 @@ export default function CbtSitScreen({ route, navigation }: any) {
       <View style={{ flexDirection: 'row', alignItems: 'center', padding: 10, borderBottomWidth: 1, borderBottomColor: C.line }}>
         <Text style={{ flex: 1, fontWeight: '700', color: C.ink }}>Question {i + 1} of {qs.length}</Text>
         {/* Opening it stays inside the app, so it does not count as leaving the test. */}
-        {exam.calculator || isCalcSubject(exam.subject) ? <CalcButton onPress={() => navigation.navigate('Calculator')} /> : null}
+        {exam.calculator || isCalcSubject(exam.subject) ? <CalcButton onPress={() => setCalc((v) => !v)} /> : null}
         <Text style={{ fontWeight: '700', fontSize: 17, color: left < 60 ? C.bad : C.brandDark }}>{fmtClock(left)}</Text>
       </View>
       {warn ? <Text style={{ backgroundColor: tbg('#fff4e0'), color: C.warn, padding: 10 }} onPress={() => setWarn('')}>{warn}</Text> : null}
@@ -140,6 +142,7 @@ export default function CbtSitScreen({ route, navigation }: any) {
       </View>
       <Palette visible={pal} count={qs.length} current={i} onClose={() => setPal(false)} onPick={setI}
         answered={(k) => !!sync.answers[String(qs[k].id)]} />
+      <CalcFloat open={calc} onClose={() => setCalc(false)} />
     </View>
   );
 }

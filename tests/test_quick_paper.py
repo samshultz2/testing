@@ -210,3 +210,24 @@ def test_scores_kept_with_topics_history_and_staff_page(app, client, four, auth_
         with app.app_context():
             StudyPaper.query.filter_by(student_id=stid).delete()
             db.session.commit()
+
+
+def test_result_comes_in_two_parts_score_first(app, client, four):
+    """The app asks for the score first (small) and the answers separately,
+    so the score shows at once; with no part both come, as before."""
+    _c, sids, stid = four
+    tok = _tok(app, client, stid)
+    with app.app_context():
+        pid = client.post('/api/v1/study/papers', headers=_h(tok), json={'subject_ids': sids, 'kind': 'quick'}).get_json()['id']
+        assert client.get('/api/v1/study/papers/%d?part=score' % pid, headers=_h(tok)).get_json() == {'status': 'in_progress', 'id': pid}
+        d = client.get('/api/v1/study/papers/%d' % pid, headers=_h(tok)).get_json()
+        qs = [q for s in d['subjects'] for g in s['groups'] for q in g['questions']]
+        client.post('/api/v1/study/papers/%d/submit' % pid, headers=_h(tok), json={'answers': {str(q['id']): 'A' for q in qs[:5]}})
+        full = client.get('/api/v1/study/papers/%d' % pid, headers=_h(tok)).get_json()
+        score = client.get('/api/v1/study/papers/%d?part=score' % pid, headers=_h(tok)).get_json()
+        rv = client.get('/api/v1/study/papers/%d?part=review' % pid, headers=_h(tok)).get_json()
+    assert 'review' not in score and 'subjects' not in rv
+    assert score['total'] == full['total'] and score['subjects'] == full['subjects'] and score['look'] == full['look']
+    assert score['wrong'] == full['wrong']                      # counted from the scores, no question lookup
+    assert rv['review'] == full['review']
+    assert [s['name'] for s in rv['review']] == [s['name'] for s in score['subjects']]   # same order: the app maps one to the other

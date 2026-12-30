@@ -672,19 +672,28 @@ def study_paper(paper_id):
         return api_error('Paper not found.', 404, 'none')
     if paper.status == 'In progress' and sp.seconds_left(paper) <= 0:
         sp.submit(paper)                          # time ran out while away
+    part = request.args.get('part', '')           # 'score' (small, first) or 'review'; none = both
     if paper.status == 'Submitted':
-        per = sp.scores_of(paper)
-        review = sp.review(paper)
-        for s in review:
-            for r in s['rows']:
-                r['image'] = _abs(r.get('image'))
-        per = sp.topic_scores(paper)
-        lk = sp.look(paper)
-        return jsonify(plain({'status': 'submitted', 'id': paper.id, 'total': paper.total_score,
-                              'look': {k: lk[k] for k in ('kind', 'name', 'tag', 'color', 'ion')},
-                              'weak_pct': sp.WEAK_PCT,
-                              'out_of': 100 * len(per), 'subjects': per, 'review': review,
-                              'wrong': len(sp.wrong_ids(paper)), 'timing': sp.timing(paper)}))
+        out = {'status': 'submitted', 'id': paper.id}
+        if part != 'review':
+            per = sp.topic_scores(paper)
+            lk = sp.look(paper)
+            out.update({'total': paper.total_score, 'weak_pct': sp.WEAK_PCT,
+                        'look': {k: lk[k] for k in ('kind', 'name', 'tag', 'color', 'ion')},
+                        'out_of': 100 * len(per), 'subjects': per,
+                        'wrong': sum(max(0, (x.get('total') or 0) - (x.get('correct') or 0)) for x in per),
+                        'timing': sp.timing(paper)})
+        if part != 'score':
+            review = sp.review(paper)
+            for s in review:
+                for r in s['rows']:
+                    r['image'] = _abs(r.get('image'))
+            out['review'] = review
+            if part == '':
+                out['wrong'] = len(sp.wrong_ids(paper))
+        return jsonify(plain(out))
+    if part:                                      # still being sat: no questions in a result call
+        return jsonify(status='in_progress', id=paper.id)
     data = sp.payload(paper)
     db.session.commit()                           # a re-drawn subject is kept
     for s in data:

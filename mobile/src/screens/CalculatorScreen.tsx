@@ -41,7 +41,8 @@ export function evaluate(text: string): string {
   } catch { return 'Error'; }
 }
 
-export default function CalculatorScreen() {
+/** The keys and display. ``small`` for the floating panel over a question. */
+export function CalcPad({ small }: { small?: boolean }) {
   const [expr, setExpr] = useState('');
   const [out, setOut] = useState('');
   const press = (k: string) => {
@@ -53,24 +54,33 @@ export default function CalculatorScreen() {
     setExpr(expr + k);
   };
   const keys = [['C', '⌫', '%', '÷'], ['7', '8', '9', '×'], ['4', '5', '6', '−'], ['1', '2', '3', '+'], ['√', '0', '.', '=']];
+  const gap = small ? 6 : 10;
   return (
-    <View style={{ flex: 1, backgroundColor: tbg('#0f172a'), padding: 14 }}>
-      <View style={{ flex: 1, justifyContent: 'flex-end', paddingBottom: 16 }}>
-        <Text style={{ color: tfg('#94a3b8'), fontSize: 24, textAlign: 'right' }} numberOfLines={2}>{expr || '0'}</Text>
-        <Text style={{ color: tfg('#fff'), fontSize: 44, textAlign: 'right', fontWeight: '300' }} numberOfLines={1} adjustsFontSizeToFit>{out}</Text>
+    <View style={small ? { padding: 8 } : { flex: 1 }}>
+      <View style={small ? { paddingVertical: 6, paddingHorizontal: 4 } : { flex: 1, justifyContent: 'flex-end', paddingBottom: 16 }}>
+        <Text style={{ color: tfg('#94a3b8'), fontSize: small ? 14 : 24, textAlign: 'right' }} numberOfLines={small ? 1 : 2}>{expr || '0'}</Text>
+        <Text style={{ color: tfg('#fff'), fontSize: small ? 24 : 44, minHeight: small ? 30 : undefined, textAlign: 'right', fontWeight: '300' }} numberOfLines={1} adjustsFontSizeToFit>{out}</Text>
       </View>
       {keys.map((row, i) => (
-        <View key={i} style={{ flexDirection: 'row', gap: 10, marginBottom: 10 }}>
+        <View key={i} style={{ flexDirection: 'row', gap, marginBottom: gap }}>
           {row.map((k) => (
             <Pressable key={k} onPress={() => press(k)} style={({ pressed }) => ({
-              flex: 1, height: 64, borderRadius: 16, alignItems: 'center', justifyContent: 'center',
+              flex: 1, height: small ? 40 : 64, borderRadius: small ? 10 : 16, alignItems: 'center', justifyContent: 'center',
               backgroundColor: tbg(k === '=' ? C.brand : /[÷×−+%]/.test(k) ? '#312e81' : pressed ? '#334155' : '#1e293b'),
             })}>
-              <Text style={{ color: tfg('#fff'), fontSize: 24, fontWeight: '600' }}>{k}</Text>
+              <Text style={{ color: tfg('#fff'), fontSize: small ? 17 : 24, fontWeight: '600' }}>{k}</Text>
             </Pressable>
           ))}
         </View>
       ))}
+    </View>
+  );
+}
+
+export default function CalculatorScreen() {
+  return (
+    <View style={{ flex: 1, backgroundColor: tbg('#0f172a'), padding: 14 }}>
+      <CalcPad />
     </View>
   );
 }

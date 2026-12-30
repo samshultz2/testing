@@ -16,7 +16,7 @@ import WebDoc from '../components/WebDoc';
 import { reviewHtml, whyButton } from '../components/review';
 import { useAnswers, useCountdown } from '../useAnswers';
 import { useLoad } from '../useLoad';
-import { useSavedLoad } from '../useSaved';
+import { useSavedFn, useSavedLoad } from '../useSaved';
 import { Button, C, CalcButton, Card, ErrorBox, H1, H2, Icon, Loading, P, Row, Screen, Seg, fmtClock, Text } from '../ui';
 
 // Each kind of paper has its own colour and icon everywhere, so a student can't sit the wrong one.
@@ -33,6 +33,7 @@ export function PaperBadge({ look, big }: { look: any; big?: boolean }) {
 }
 import { isCalcSubject } from '../calc';
 import { tbg, tfg } from '../theme';
+import CalcFloat from '../components/CalcFloat';
 
 export function PaperHomeScreen({ navigation }: any) {
   const { data, error, loading, reload } = useSavedLoad<any>('/study/papers');
@@ -127,6 +128,7 @@ export function PaperHomeScreen({ navigation }: any) {
 type Flat = { id: number; html: string; image: string; options: [string, string][]; passage: any };
 
 export function PaperSitScreen({ route, navigation }: any) {
+  const [calc, setCalc] = useState(false);   // the floating calculator
   useKeepAwake();
   const { baseUrl } = useAuth();
   const id = route.params.id;
@@ -210,7 +212,7 @@ export function PaperSitScreen({ route, navigation }: any) {
       <View style={{ paddingHorizontal: 10, paddingTop: 8 }}><PaperBadge look={paper.look} /></View>
       <View style={{ flexDirection: 'row', alignItems: 'center', padding: 10, borderBottomWidth: 3, borderBottomColor: tbg((paper.look || FULL_LOOK).color) }}>
         <Text style={{ flex: 1, color: C.muted }}>{answered}/{total} answered</Text>
-        {isCalcSubject(S.name) ? <CalcButton onPress={() => navigation.navigate('Calculator')} /> : null}
+        {isCalcSubject(S.name) ? <CalcButton onPress={() => setCalc((v) => !v)} /> : null}
         <Text style={{ fontWeight: '700', fontSize: 17, color: left < 300 ? C.bad : C.brandDark }}>{fmtClock(left)}</Text>
         <Pressable onPress={askSubmit} disabled={busy} accessibilityRole="button" accessibilityLabel="Submit paper"
           style={{ marginLeft: 10, backgroundColor: C.brand, borderRadius: 10, paddingHorizontal: 12, paddingVertical: 7 }}>
@@ -243,6 +245,7 @@ export function PaperSitScreen({ route, navigation }: any) {
       </View>
       <Palette visible={pal} title={S.name} count={S.qs.length} current={i} onClose={() => setPal(false)} onPick={go}
         answered={(k) => !!sync.answers[String(S.qs[k].id)]} />
+      <CalcFloat open={calc} onClose={() => setCalc(false)} />
     </View>
   );
 }
@@ -250,7 +253,16 @@ export function PaperSitScreen({ route, navigation }: any) {
 export function PaperResultScreen({ route, navigation }: any) {
   const { baseUrl } = useAuth();
   const id = route.params.id;
-  const { data, error, loading, reload } = useLoad(() => api.get(`/study/papers/${id}`), [id]);
+  // The score first (small, kept on the phone: a marked paper never changes), the
+  // questions and answers separately, so the score shows at once.
+  const { data, error, loading, reload } = useSavedFn(`paper-score:${id}`, () => api.get(`/study/papers/${id}?part=score`), [id]);
+  const [rv, setRv] = useState<any[] | null>(null);
+  const [rvErr, setRvErr] = useState('');
+  const loadRv = useCallback(() => {
+    setRvErr('');
+    api.get<any>(`/study/papers/${id}?part=review`).then((r) => setRv(r.review || [])).catch((e: any) => setRvErr(e?.message || 'Could not load the answers.'));
+  }, [id]);
+  useEffect(() => { if (data?.status === 'submitted' && !rv) { const t = setTimeout(loadRv, 250); return () => clearTimeout(t); } }, [data?.status, rv, loadRv]);
   const [sub, setSub] = useState(0);
   const [show, setShow] = useState<'score' | 'review'>('score');
   const [onlyWrong, setOnlyWrong] = useState(true);
@@ -260,7 +272,7 @@ export function PaperResultScreen({ route, navigation }: any) {
     try {
       const r = await api.post('/study/explain', { qid });
       if (r.html) {
-        data.review.forEach((S: any) => S.rows.forEach((x: any) => { if (x.id === qid) x.explain = r.html; }));   // kept when switching subjects
+        (rv || []).forEach((S: any) => S.rows.forEach((x: any) => { if (x.id === qid) x.explain = r.html; }));   // kept when switching subjects
         put(`<div class="extra"><b>Why:</b> ${formatSteps(r.html)}</div>`);
       } else put(`<p class="extra">${r.error === 'disputed' ? 'The marked answer to this question may be wrong — your teachers have been asked to check it.'
         : r.error === 'limit' ? "You've asked for a lot of explanations today — try again tomorrow, or ask your teacher."
@@ -276,8 +288,12 @@ export function PaperResultScreen({ route, navigation }: any) {
       <Text style={{ color: tfg(on ? '#fff' : C.brandDark), fontWeight: '700' }}>{label}</Text>
     </Pressable>
   );
-  if (show === 'review') {
-    const S = data.review[sub];
+  if (show === 'review' && !rv) {
+    return rvErr ? <Screen><ErrorBox message={rvErr} onRetry={loadRv} /><Button title="Back to scores" kind="ghost" onPress={() => setShow('score')} /></Screen>
+      : <Loading page text="Loading your answers…" />;
+  }
+  if (show === 'review' && rv) {
+    const S = rv[sub];
     const all = (S?.rows || []).map((r: any, k: number) => ({ ...r, n: k + 1 }));
     const nBad = all.filter((r: any) => !r.ok).length;
     const shown = onlyWrong && nBad ? all.filter((r: any) => !r.ok) : all;
@@ -295,7 +311,7 @@ export function PaperResultScreen({ route, navigation }: any) {
         <View>
           <ScrollView horizontal contentContainerStyle={{ padding: 8, gap: 6 }} showsHorizontalScrollIndicator={false}>
             {chip('‹ Scores', false, () => setShow('score'))}
-            {data.review.map((s: any, j: number) => { const b = s.rows.filter((r: any) => !r.ok).length;
+            {rv.map((s: any, j: number) => { const b = s.rows.filter((r: any) => !r.ok).length;
               return chip(b ? `${s.name} · ${b} wrong` : `${s.name} ✓`, j === sub, () => setSub(j), s.id); })}
           </ScrollView>
           {nBad ? (
@@ -317,6 +333,10 @@ export function PaperResultScreen({ route, navigation }: any) {
         <P muted>Your score</P>
         <H1>{data.total} / {data.out_of}</H1>
       </Card>
+      {(() => { const bad = data.wrong || 0;
+        const first = (data.subjects || []).findIndex((x: any) => (x.correct || 0) < (x.total || 0));
+        return <Button title={bad ? `See the ${bad} you got wrong, with explanations` : 'See the answers'} icon="eye-outline" style={{ marginBottom: 10 }}
+          onPress={() => { setSub(Math.max(0, first)); setOnlyWrong(true); setShow('review'); }} />; })()}
       <Card>
         {data.subjects.map((s: any) => (
           <View key={s.subject_id} style={{ paddingVertical: 8 }}>
@@ -349,10 +369,6 @@ export function PaperResultScreen({ route, navigation }: any) {
         ) : null;
       })()}
       {data.timing ? <TimeCard t={data.timing} /> : null}
-      {(() => { const bad = data.review.reduce((n: number, S: any) => n + S.rows.filter((r: any) => !r.ok).length, 0);
-        const first = data.review.findIndex((S: any) => S.rows.some((r: any) => !r.ok));
-        return <Button title={bad ? `See the ${bad} you got wrong, with explanations` : 'See the answers'} icon="eye-outline"
-          onPress={() => { setSub(Math.max(0, first)); setOnlyWrong(true); setShow('review'); }} />; })()}
       {data.wrong ? (
         <Button title={`Practise the ${data.wrong} you missed`} kind="ghost" style={{ marginTop: 10 }}
           onPress={() => navigation.navigate('Practice', { source: `/study/papers/${id}/mistakes`, title: 'Paper mistakes' })} />

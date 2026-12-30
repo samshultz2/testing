@@ -9,10 +9,12 @@ import QuestionView from '../components/QuestionView';
 import { useAnswers, useCountdown } from '../useAnswers';
 import { Button, C, CalcButton, Card, ErrorBox, H1, Loading, P, Screen, fmtClock, Text } from '../ui';
 import { tbg, tfg } from '../theme';
+import CalcFloat from '../components/CalcFloat';
 
 type Flat = { id: number; html: string; image: string | null; options: any[]; passage: any };
 
 export default function MockSitScreen({ route, navigation }: any) {
+  const [calc, setCalc] = useState(false);   // the floating calculator
   useKeepAwake();
   const { baseUrl } = useAuth();
   const exam = route.params.exam;
@@ -94,7 +96,7 @@ export default function MockSitScreen({ route, navigation }: any) {
     <View style={{ flex: 1, backgroundColor: tbg('#fff') }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', padding: 10, borderBottomWidth: 1, borderBottomColor: C.line }}>
         <Text style={{ flex: 1, color: C.muted }}>{answered}/{total} answered</Text>
-        {S.calculator ? <CalcButton onPress={() => navigation.navigate('Calculator')} /> : null}
+        {S.calculator ? <CalcButton onPress={() => setCalc((v) => !v)} /> : null}
         <Text style={{ fontWeight: '700', fontSize: 17, color: left < 300 ? C.bad : C.brandDark }}>{fmtClock(left)}</Text>
       </View>
       <View>
@@ -128,6 +130,7 @@ export default function MockSitScreen({ route, navigation }: any) {
       </View>
       <Palette visible={pal} title={S.name} count={S.qs.length} current={i} onClose={() => setPal(false)} onPick={go}
         answered={(k) => !!sync.answers[String(S.qs[k].id)]} />
+      <CalcFloat open={calc} onClose={() => setCalc(false)} />
     </View>
   );
 }
