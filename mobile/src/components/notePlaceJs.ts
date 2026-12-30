@@ -7,9 +7,10 @@ export function notePlaceJs(tab: string, place: any): string {
   var SEL='h3,h4,p,li,.tn-q,.review-item,.tn-table,.tn-step-h,.tn-mem,.tn-lbl,.tn-ex', TOP=8, P=${JSON.stringify(p).replace(/</g, '\\u003c')};
   function bs(){ return Array.prototype.slice.call(document.querySelectorAll(SEL)); }
   function here(){
-    var b=bs(), i, r;
-    for(i=0;i<b.length;i++){ r=b[i].getBoundingClientRect(); if(r.height && r.bottom>TOP) break; }
-    if(i>=b.length) i=Math.max(0,b.length-1);
+    var b=bs(), i=-1, j, r;   // the innermost point under the top of the screen
+    for(j=0;j<b.length;j++){ r=b[j].getBoundingClientRect(); if(r.height && r.top<=TOP && r.bottom>TOP) i=j; }
+    if(i<0) for(j=0;j<b.length;j++){ r=b[j].getBoundingClientRect(); if(r.height && r.top>TOP){ i=j; break; } }
+    if(i<0) i=Math.max(0,b.length-1);
     r=b[i]?b[i].getBoundingClientRect():{top:0,height:1};
     var label='', k; for(k=i;k>=0;k--) if(/^H[34]$/.test(b[k].tagName)){ label=b[k].textContent; break; }
     var max=Math.max(1,document.documentElement.scrollHeight-window.innerHeight);

@@ -730,7 +730,10 @@ export function TopicNotesScreen({ route, navigation }: any) {
           accessibilityRole="button" accessibilityLabel="Start from the top"
           style={{ marginHorizontal: 10, marginTop: 8, borderRadius: 12, paddingVertical: 8, paddingHorizontal: 12, backgroundColor: tbg('#1e1b4b'), flexDirection: 'row', alignItems: 'center', gap: 8 }}>
           <Icon name="bookmark" size={15} color="#fff" />
-          <Text numberOfLines={1} style={{ flex: 1, color: tfg('#fff'), fontSize: 12.5 }}>Picked up where you stopped{resumed ? `: ${resumed}` : ''}.</Text>
+          <View style={{ flex: 1 }}>
+            <Text style={{ color: tfg('#fff'), fontSize: 12.5 }}>Picked up where you stopped</Text>
+            {resumed ? <Text numberOfLines={1} style={{ color: tfg('#fff'), opacity: 0.8, fontSize: 11.5 }}>{resumed}</Text> : null}
+          </View>
           <Text style={{ color: tfg('#fff'), fontSize: 12.5, fontWeight: '800' }}>Start from the top</Text>
         </Pressable>
       ) : null}

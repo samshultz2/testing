@@ -56,3 +56,12 @@ def test_app_saves_the_place_and_it_opens_on_another_device(app, client, four):
         StudyNotePlace.query.filter_by(student_id=stid).delete()
         TopicNote.query.filter_by(subject_id=sids[1]).delete()
         db.session.commit()
+
+
+def test_the_innermost_point_is_counted_not_the_point_around_it():
+    """A sub-point inside a bullet is its own place, so the page reopens on the sub-point."""
+    import pathlib
+    web = pathlib.Path('templates/mock_jamb/study_topic_notes.html').read_text()
+    app_js = pathlib.Path('mobile/src/components/notePlaceJs.ts').read_text()
+    assert 'r.top <= TOP && r.bottom > TOP) i = j' in web            # last (deepest) match wins
+    assert 'r.top<=TOP && r.bottom>TOP) i=j' in app_js
