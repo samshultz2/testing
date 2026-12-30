@@ -42,8 +42,6 @@ import './src/routes';
 import { AppLock, NotificationsScreen, OfflineBar, OutboxScreen, ScanScreen, SearchScreen } from './src/screens/NativeScreens';
 import { touchWatch } from './src/touch';
 import { navRef, openPath, rootNav, startNotifications } from './src/push';
-import { startAutoUpdate } from './src/autoUpdate';
-import UpdatingCover from './src/components/UpdatingCover';
 import { report, setScreen, startProblemReports } from './src/crash';
 import { startOutbox } from './src/outbox';
 import { biometricsReady, lockPref } from './src/native';
@@ -544,11 +542,6 @@ function SignedInExtras() {
   const { user, features, locked, offline } = useAuth();
   const [lock, setLock] = useState<{ on: boolean; label: string }>({ on: false, label: 'Fingerprint' });
   const live = !!user && !user.must_change_password && !locked;
-  // Back after a while: pick up a new update on a main tab (not the register).
-  useEffect(() => {
-    if (!live) return;
-    return startAutoUpdate(navRef, ['Home', 'Students', 'FeesTab', 'All', 'Me']);
-  }, [live]);
   // Registers kept on the phone, synced in the background.
   useEffect(() => {
     if (!live || !features.attendance || !user) return;
@@ -685,7 +678,6 @@ export default function App() {
           <Root />
           <SignedInExtras />
         </NavigationContainer>
-        <UpdatingCover />
       </AuthProvider>
       </View>
     </SafeAreaProvider>
