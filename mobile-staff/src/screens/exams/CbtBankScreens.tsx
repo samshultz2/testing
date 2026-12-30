@@ -13,6 +13,7 @@ import { HBars, Panel } from '../results/charts';
 import { plain } from './CbtScreens';
 import { tbg, tfg, tbd } from '../../theme';
 import StudyTopics from '../../components/StudyTopics';
+import TrendChart from '../../components/TrendChart';
 
 /* The CBT question bank and everything around it: the bank itself (browse,
  * filter, write, import, remove), the WAEC/JAMB syllabus that feeds the topic
@@ -684,12 +685,13 @@ function ActJamb({ j }: { j: any }) {
 }
 
 /** How far the student has got in the JAMB novel: chapters finished, where they stopped, this week's plan. */
-function ActPapers({ papers, n }: { papers: any[]; n: number }) {
+function ActPapers({ papers, n, trend }: { papers: any[]; n: number; trend?: any[] }) {
   if (!papers?.length) return null;
   return (
     <View style={s.card}>
       <Text style={{ color: C.ink, fontWeight: '800', fontSize: 15, marginBottom: 2 }}>Practice papers</Text>
       <Text style={{ color: C.muted, fontSize: 12.5, marginBottom: 6 }}>{n} sat{n > papers.length ? ` · latest ${papers.length} shown` : ''}</Text>
+      {(trend || []).length >= 2 ? <View style={{ marginBottom: 8 }}><TrendChart rows={trend!} /></View> : null}
       {papers.map((p: any) => (
         <View key={p.id} style={{ borderTopWidth: 1, borderTopColor: C.line, paddingTop: 8, marginTop: 6 }}>
           <View style={{ flexDirection: 'row', alignItems: 'center' }}>
@@ -797,7 +799,7 @@ export function CbtStudentActivityScreen({ route, navigation: nav }: any) {
         <Tiles hero items={[{ label: 'Days active', value: d.days_active }, { label: 'Sign-ins', value: d.n_logins }, { label: 'Practice answers', value: d.n_answers }]} />
         <Tiles items={[{ label: 'Minutes today', value: d.spent?.today ?? 0 }, { label: 'Per day used', value: `${d.spent?.average ?? 0} min` }, { label: 'Wrong passwords', value: d.failed ?? 0 }]} />
         <ActJamb j={d.jamb} />
-        <ActPapers papers={d.papers} n={d.n_papers} />
+        <ActPapers papers={d.papers} n={d.n_papers} trend={d.trend} />
         <ActNovel n={d.novel} />
         <ActPerformance perf={d.perf} />
         <ActUsage d={d} onSignOut={signOut} busy={busy} />
