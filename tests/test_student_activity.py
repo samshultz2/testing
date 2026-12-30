@@ -292,3 +292,47 @@ def test_busy_hours_and_daily_trend_add_up_in_the_database(app):
         assert d[mon.date()] == 2 and d[datetime(2026, 3, 17).date()] == 1
         assert sum(d.values()) == 3
         assert sa.daily_active([a.id], 30, now)['peak'] == 1
+
+
+def test_back_to_back_sets_show_separately_with_the_score_the_student_saw(app, kid, auth_client):
+    """Two finished sets on one topic within minutes (4 of 11, then 9 of 10)
+    were joined into one "13 of 21" entry. Each finished set is now its own entry;
+    answers of a set never finished still group by time."""
+    import json as _json
+    from datetime import datetime as _dt
+    from models import StudyRound
+    from utils.timeutil import now as school_now
+    c, sid, stid = kid
+    skew = school_now() - _dt.now()                       # sets use the school's clock, answers the server's
+    t0 = _dt.now().replace(microsecond=0) - timedelta(hours=2)
+    with app.app_context():
+        for i in range(25):
+            db.session.add(MockJAMBQuestion(subject_id=sid, question_text='Elasticity %d: Hooke law question' % i, option_a='a',
+                                            option_b='b', option_c='c', option_d='d', correct_option='A', marks=1,
+                                            topic='Elasticity', exam_body='JAMB', exam_year='2015'))
+        db.session.commit()
+        qids = [q.id for q in MockJAMBQuestion.query.filter_by(subject_id=sid, topic='Elasticity').order_by(MockJAMBQuestion.id)]
+
+        def answer(ids, right, start):
+            for i, q in enumerate(ids):
+                db.session.add(StudyAnswer(student_id=stid, question_id=q, subject_id=sid, selected='A', mode='practice',
+                                           is_correct=i < right, seconds=40, created_at=start + timedelta(seconds=50 * i)))
+            end = start + timedelta(seconds=50 * len(ids))
+            return end
+        e1 = answer(qids[:11], 4, t0)                                         # set 1: 4 of 11
+        db.session.add(StudyRound(student_id=stid, subject_id=sid, mode='practice', topic='Elasticity', correct=4, answered=11,
+                                  asked=11, question_ids=_json.dumps(qids[:11]), created_at=e1 + skew))
+        s2 = e1 + timedelta(minutes=2)
+        e2 = answer(qids[11:21], 9, s2)                                       # set 2: 9 of 10, straight after
+        db.session.add(StudyRound(student_id=stid, subject_id=sid, mode='practice', topic='Elasticity', correct=9, answered=10,
+                                  asked=10, question_ids=_json.dumps(qids[11:21]), created_at=e2 + skew))
+        answer(qids[21:24], 1, e2 + timedelta(minutes=3))                     # a third set left unfinished: 1 of 3
+        db.session.commit()
+    try:
+        d = auth_client.get('/cbt/activity/%d' % stid).get_data(as_text=True)
+        assert '4 of 11 right' in d and '9 of 10 right (90%)' in d and '1 of 3 right' in d
+        assert '13 of 21' not in d and '14 of 24' not in d
+    finally:
+        with app.app_context():
+            StudyRound.query.filter_by(student_id=stid).delete()
+            db.session.commit()

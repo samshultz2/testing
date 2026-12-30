@@ -263,6 +263,42 @@ def _topic_lines(per, limit=6, subject=None):
     return out
 
 
+def _finished_sets(student, rows):
+    """For each answer row (oldest first), the id of the finished set it was part
+    of, or None. A finished set (StudyRound) keeps its questions and is saved when
+    it ends; an answer belongs to the first set ending after it (within 3 hours)
+    that lists its question. Sets are stamped on the school's clock and answers on
+    the server's, so the gap between the two clocks is taken off first."""
+    import json as _json
+    from datetime import datetime as _dt
+    from models import StudyRound
+    from utils.timeutil import now as _school_now
+    if not rows:
+        return []
+    skew = _school_now() - _dt.now()
+    sets = []
+    for r in (StudyRound.query.filter(StudyRound.student_id == student.id,
+                                      StudyRound.created_at >= rows[0][0] + skew - timedelta(minutes=5))
+              .order_by(StudyRound.created_at).all()):
+        try:
+            ids = {int(x) for x in _json.loads(r.question_ids or '[]')}
+        except (ValueError, TypeError):
+            ids = set()
+        if ids:
+            sets.append((r.created_at - skew, r.id, ids))
+    out = []
+    for row in rows:
+        at, qid, rid = row[0], row[5], None
+        if qid is not None:
+            for end, set_id, ids in sets:
+                if end >= at - timedelta(seconds=5) and qid in ids:
+                    if end - at <= timedelta(hours=3):
+                        rid = set_id
+                    break
+        out.append(rid)
+    return out
+
+
 def _study_events(student, since, names):
     """Study answers grouped into sessions (one subject and mode, answers no
     more than STUDY_GAP_MINUTES apart), each with its topics and score, plus
@@ -281,8 +317,9 @@ def _study_events(student, since, names):
             .filter(StudyAnswer.student_id == student.id, StudyAnswer.created_at >= since)
             .order_by(StudyAnswer.created_at).limit(8000).all())
     maps, coded = label_maps({r[1] for r in rows if r[1]})
-    labels, cur, sessions, last_at = {}, None, [], {}
-    for at, sid, mode, ok, secs, qid, code, topic, sub, sec, text in rows:
+    set_of = _finished_sets(student, rows)
+    labels, cur, sessions, last_at, by_set = {}, None, [], {}, {}
+    for (at, sid, mode, ok, secs, qid, code, topic, sub, sec, text), rid in zip(rows, set_of):
         if qid not in labels:
             try:
                 t = (er.label(sid, code, topic, sub, sec, text or '', maps, coded) or '').strip()
@@ -291,16 +328,24 @@ def _study_events(student, since, names):
             labels[qid] = '' if t == NOT_CODED else t
         t = labels[qid] or 'Other questions'
         key = (sid, mode)
-        if cur and cur['key'] == key and (at - cur['end']).total_seconds() <= STUDY_GAP_MINUTES * 60:
+        if rid is not None:                    # part of a finished set: that set is its own entry
+            cur = None
+            ss = by_set.get(rid)
+            if ss is None:
+                ss = by_set[rid] = {'key': key, 'start': at, 'end': at, 'ok': 0, 'n': 0, 'secs': [], 'topics': {}}
+                sessions.append(ss)
+            ss['end'] = at
+        elif cur and cur['key'] == key and (at - cur['end']).total_seconds() <= STUDY_GAP_MINUTES * 60:
             cur['end'] = at
+            ss = cur
         else:
-            cur = {'key': key, 'start': at, 'end': at, 'ok': 0, 'n': 0, 'secs': [], 'topics': {}}
+            ss = cur = {'key': key, 'start': at, 'end': at, 'ok': 0, 'n': 0, 'secs': [], 'topics': {}}
             sessions.append(cur)
-        cur['n'] += 1
-        cur['ok'] += 1 if ok else 0
+        ss['n'] += 1
+        ss['ok'] += 1 if ok else 0
         if secs:
-            cur['secs'].append(secs)
-        tp = cur['topics'].setdefault(t, [0, 0])
+            ss['secs'].append(secs)
+        tp = ss['topics'].setdefault(t, [0, 0])
         tp[0] += 1 if ok else 0
         tp[1] += 1
         d = at.date()
