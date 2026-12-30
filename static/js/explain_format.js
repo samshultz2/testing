@@ -1,4 +1,4 @@
-/* Built from mobile/src/components/steps.ts (c8981f1e1f15) by scripts/build_explain_js.sh — do not edit. */
+/* Built from mobile/src/components/steps.ts (6edf34cd828a) by scripts/build_explain_js.sh — do not edit. */
 (function () {
 // Lays out a question's explanation (the HTML the school's server sends) so it
 // is easy to follow. Three shapes are recognised:
@@ -18,7 +18,7 @@
 // Light look; DARK_STEPS_CSS goes after it in the dark look.
 const STEPS_CSS = `.xs-intro{margin:6px 0 8px}
 .xs-step{display:flex;gap:10px;align-items:flex-start;margin:10px 0}
-.xs-n{flex:0 0 24px;height:24px;border-radius:12px;background:#e0e7ff;color:#4338ca;font-weight:700;font-size:13px;line-height:24px;text-align:center;margin-top:1px}
+.xs-n{flex:0 0 24px;height:24px;border-radius:12px;background:#e0e7ff;color:#4338ca;font-weight:700;font-size:13px;line-height:1;display:flex;align-items:center;justify-content:center;padding-top:3px;box-sizing:border-box;margin-top:1px}
 .xs-t{flex:1;min-width:0}
 .xs-mis,.xs-rem,.xs-quick{margin:12px 0 10px;padding:10px 12px;border-radius:12px}
 .xs-mis{background:#fffbeb;color:#92400e}.xs-rem{background:#faf5ff;color:#6b21a8}.xs-quick{background:#ecfeff;color:#155e75}
@@ -38,11 +38,11 @@ const STEPS_CSS = `.xs-intro{margin:6px 0 8px}
 .xs-head .xs-n{margin-top:0}
 .xs-part+.xs-part{border-top:1px solid #e2e8f0;margin-top:12px;padding-top:10px}`;
 const DARK_STEPS_CSS = `.xs-n{background:#312e81;color:#c7d2fe}
-.xs-mis{background:rgba(245,158,11,.12);color:#fde68a}.xs-rem{background:rgba(168,85,247,.14);color:#e9d5ff}.xs-quick{background:rgba(34,211,238,.12);color:#a5f3fc}
+.xs-mis{background:#332a1c;color:#fde68a}.xs-rem{background:#2c2242;color:#ede9fe}.xs-quick{background:#12303a;color:#a5f3fc}
 .xs-fin{border-top-color:#334155;color:#86efac}.xs-l{color:#94a3b8}
-.xs-idea{border-left-color:#818cf8;background:rgba(99,102,241,.12)}.xs-idea .xs-l{color:#a5b4fc}
+.xs-idea{border-left-color:#818cf8;background:#1f2547;color:#e2e8f0}.xs-idea .xs-l{color:#a5b4fc}
 .xs-ok .xs-l{color:#6ee7b7}.xs-no .xs-l{color:#fca5a5}.xs-ok li::marker{color:#34d399}.xs-no li::marker{color:#f87171}
-.xs-fm{background:rgba(99,102,241,.12)}.xs-sol{border-left-color:#334155}.xs-say{color:#9aa8bc}.xs-last{color:#a5b4fc}
+.xs-fm{background:#1f2547;color:#e2e8f0}.xs-sol{border-left-color:#334155}.xs-say{color:#9aa8bc}.xs-last{color:#a5b4fc}
 .xs-head{color:#c7d2fe}.xs-part+.xs-part{border-top-color:#26324a}`;
 const STEP = /(?:<(?:b|strong)>\s*)?\bStep\s*(\d{1,2})\s*[:.)]\s*(?:<\/(?:b|strong)>\s*)?/gi;
 const MISTAKE = /(?:<(?:b|strong)>\s*)?\b(?:Common mistakes?|Common error|Watch out)\s*:\s*(?:<\/(?:b|strong)>\s*)?/gi;
