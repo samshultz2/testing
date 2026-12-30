@@ -47,6 +47,12 @@
 .as-bars i{flex:1;background:#10b981;border-radius:3px 3px 0 0;min-height:2px}
 .as-kv{display:flex;justify-content:space-between;font-size:.84rem;padding:.25rem 0;border-top:1px dashed var(--border-color)}
 .as-kv:first-of-type{border-top:0}
+.as-nv-bar{height:10px;border-radius:6px;background:var(--border-color);overflow:hidden;margin:.45rem 0 .3rem}
+.as-nv-bar i{display:block;height:100%;background:#0d9488;border-radius:6px}
+.as-nv-ch{display:flex;flex-wrap:wrap;gap:4px;margin-top:.5rem}
+.as-nv-ch span{min-width:30px;padding:2px 6px;border-radius:7px;font-size:.74rem;text-align:center;border:1px solid var(--border-color);color:var(--text-muted)}
+.as-nv-ch span.done{background:#0d9488;border-color:#0d9488;color:#fff}
+.as-nv-ch span.part{background:rgba(13,148,136,.14);border-color:#0d9488;color:#0f766e;font-weight:700}
 .as-hm{display:grid;grid-template-columns:28px repeat(24,1fr);gap:2px;font-size:.6rem;color:var(--text-muted)}
 .as-hm b{font-weight:600;align-self:center}
 .as-hm i{display:block;aspect-ratio:1;border-radius:2px;background:var(--gray-100)}
@@ -130,6 +136,24 @@
     </section>
     {% endif %}
   </div>
+  {% endif %}
+
+  {% if novel %}
+  <section class="as-card" id="asNovel" style="margin-bottom:.9rem">
+    <h2>Novel: {{ novel.title }} <small>{{ novel.finished }} of {{ novel.total }} chapter{{ '' if novel.total == 1 else 's' }} finished · {{ novel.overall }}% of the book</small></h2>
+    <div class="as-nv-bar" role="img" aria-label="{{ novel.overall }}% of the novel read"><i style="width:{{ novel.overall }}%"></i></div>
+    {% if novel.place %}
+    <div class="as-kv"><span>Stopped at</span><b>Chapter {{ novel.place.chapter }}{% if novel.place.title %}: {{ novel.place.title }}{% endif %} · {{ novel.place.pct }}% through it</b></div>
+    {% if novel.place.at %}<div class="as-kv"><span>Last read</span><b>{{ novel.place.at.strftime('%a %-d %b, %H:%M') }} ({{ ago(novel.place.at) }})</b></div>{% endif %}
+    {% else %}
+    <div class="as-kv"><span>Stopped at</span><b>Hasn't started reading</b></div>
+    {% endif %}
+    {% if novel.furthest and novel.place and novel.furthest != novel.place.chapter %}<div class="as-kv"><span>Furthest chapter opened</span><b>Chapter {{ novel.furthest }}</b></div>{% endif %}
+    <div class="as-kv"><span>Reading time</span><b>{{ novel.today_minutes }} min today · {{ novel.minutes_week }} min in 7 days{% if novel.streak %} · {{ novel.streak }}-day streak{% endif %}</b></div>
+    {% if novel.week %}<div class="as-kv"><span>This week's plan</span><b>{% for c in novel.week %}Ch {{ c.number }}{{ ' ✓' if c.read }}{{ ', ' if not loop.last }}{% endfor %}</b></div>{% endif %}
+    {% if novel.plan_note %}<small class="muted" style="display:block;margin-top:.3rem">{{ novel.plan_note }}</small>{% endif %}
+    <div class="as-nv-ch" aria-label="Each chapter">{% for c in novel.chapters %}<span class="{{ 'done' if c.done else ('part' if c.pct else '') }}" title="Chapter {{ c.number }}{% if c.title %}: {{ c.title }}{% endif %} — {{ 'finished' if c.done else (c.pct ~ '% read' if c.pct else 'not opened') }}">{{ c.number }}{% if c.pct and not c.done %} · {{ c.pct }}%{% endif %}</span>{% endfor %}</div>
+  </section>
   {% endif %}
 
   <div class="as-grid">

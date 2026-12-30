@@ -1835,7 +1835,13 @@ def student_activity_detail(student_id):
     failed = sa.failed_logins([st.id], days).get(st.id, 0)
     weak, studied_n = sa.struggling(st)
     idle = bool(online and pres.last_seen < now - timedelta(minutes=sa.IDLE_MINUTES))
-    return render_template('cbt/activity_student.html', st=st, where=where, pres=pres, online=online, idle=idle,
+    try:                                         # how far they are in the JAMB novel
+        from utils.novel_plan import teacher_view
+        novel = teacher_view(st)
+    except Exception:
+        db.session.rollback()
+        novel = None
+    return render_template('cbt/activity_student.html', st=st, where=where, pres=pres, online=online, idle=idle, novel=novel,
                            last_login=logins, groups=groups, days=days, n_logins=n_logins, n_answers=n_answers,
                            days_active=days_active, ago=sa.ago, today=now.date(), perf=perf, spent=spent, weak=weak, studied_n=studied_n,
                            hours=hours, devices=sdev.for_student(st.id), failed=failed,

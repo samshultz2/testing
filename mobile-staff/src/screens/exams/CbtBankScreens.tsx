@@ -683,6 +683,42 @@ function ActJamb({ j }: { j: any }) {
   );
 }
 
+/** How far the student has got in the JAMB novel: chapters finished, where they stopped, this week's plan. */
+function ActNovel({ n }: { n: any }) {
+  if (!n) return null;
+  const at = n.place?.at ? String(n.place.at).slice(0, 16).replace('T', ' ') : '';
+  const row = (k: string, v: string) => (
+    <View key={k} style={{ flexDirection: 'row', justifyContent: 'space-between', paddingVertical: 4, gap: 10 }}>
+      <Text style={{ color: C.muted, fontSize: 13 }}>{k}</Text>
+      <Text style={{ color: C.ink, fontWeight: '700', fontSize: 13, flex: 1, textAlign: 'right' }}>{v}</Text>
+    </View>
+  );
+  return (
+    <Panel icon="book-outline" title={`Novel: ${n.title}`} sub={`${n.finished} of ${n.total} chapters finished · ${n.overall}% of the book`}>
+      <View style={{ height: 10, borderRadius: 6, backgroundColor: tbg('#e2e8f0'), overflow: 'hidden', marginBottom: 8 }}>
+        <View style={{ width: `${n.overall}%`, height: '100%', backgroundColor: tbg('#0d9488'), borderRadius: 6 }} />
+      </View>
+      {row('Stopped at', n.place ? `Chapter ${n.place.chapter}${n.place.title ? `: ${n.place.title}` : ''} · ${n.place.pct}% through it` : "Hasn't started reading")}
+      {at ? row('Last read', at) : null}
+      {n.furthest && n.place && n.furthest !== n.place.chapter ? row('Furthest chapter opened', `Chapter ${n.furthest}`) : null}
+      {row('Reading time', `${n.today_minutes} min today · ${n.minutes_week} min in 7 days${n.streak ? ` · ${n.streak}-day streak` : ''}`)}
+      {n.week?.length ? row("This week's plan", n.week.map((c: any) => `Ch ${c.number}${c.read ? ' ✓' : ''}`).join(', ')) : null}
+      {n.plan_note ? <Text style={{ color: C.muted, fontSize: 12.5, marginTop: 2 }}>{n.plan_note}</Text> : null}
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 4, marginTop: 8 }}>
+        {(n.chapters || []).map((c: any) => (
+          <View key={c.number} accessibilityLabel={`Chapter ${c.number}: ${c.done ? 'finished' : c.pct ? `${c.pct}% read` : 'not opened'}`}
+            style={{ minWidth: 30, paddingHorizontal: 6, paddingVertical: 2, borderRadius: 7, borderWidth: 1,
+              borderColor: tbd(c.done || c.pct ? '#0d9488' : '#e2e8f0'), backgroundColor: tbg(c.done ? '#0d9488' : c.pct ? '#ccfbf1' : 'transparent') }}>
+            <Text style={{ fontSize: 11.5, textAlign: 'center', color: c.done ? '#fff' : tfg(c.pct ? '#0f766e' : '#64748b'), fontWeight: c.pct && !c.done ? '700' : '400' }}>
+              {c.number}{c.pct && !c.done ? ` · ${c.pct}%` : ''}
+            </Text>
+          </View>
+        ))}
+      </View>
+    </Panel>
+  );
+}
+
 export function CbtStudentTopicsScreen({ route }: any) {
   const p = useSite(route.params?.url);
   const d = p.data;
@@ -730,6 +766,7 @@ export function CbtStudentActivityScreen({ route, navigation: nav }: any) {
         <Tiles hero items={[{ label: 'Days active', value: d.days_active }, { label: 'Sign-ins', value: d.n_logins }, { label: 'Practice answers', value: d.n_answers }]} />
         <Tiles items={[{ label: 'Minutes today', value: d.spent?.today ?? 0 }, { label: 'Per day used', value: `${d.spent?.average ?? 0} min` }, { label: 'Wrong passwords', value: d.failed ?? 0 }]} />
         <ActJamb j={d.jamb} />
+        <ActNovel n={d.novel} />
         <ActPerformance perf={d.perf} />
         <ActUsage d={d} onSignOut={signOut} busy={busy} />
         {d.can_clear_topics ? <Button title="Study history by topic" icon="layers-outline" kind="ghost" style={{ marginBottom: 10 }}

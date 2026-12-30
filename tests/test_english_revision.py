@@ -237,3 +237,22 @@ def test_website_todo_pushes_once_and_not_to_app_users(app, eng, monkeypatch):
             StudentPushSubscription.query.filter_by(student_id=stid).delete()
             AnalyticsCache.query.filter(AnalyticsCache.cache_key.like('webtodo-%d-%%' % stid)).delete(synchronize_session=False)
             db.session.commit()
+
+
+def test_activity_page_shows_how_far_the_student_is_in_the_novel(app, eng, auth_client):
+    from utils import novel_reading
+    import time
+    now = int(time.time() * 1000)
+    with app.app_context():
+        novel_reading.merge(eng['stid'], eng['novel_id'], {
+            'chapters': {'1': {'pct': 1, 'done': True, 'at': now - 9000}, '2': {'pct': 1, 'done': True, 'at': now - 5000},
+                         '3': {'pct': 0.4, 'para': 12, 'at': now}},
+            'last': {'chapter': 3, 'pct': 0.4, 'para': 12, 'at': now}})
+        v = novel_plan.teacher_view(db.session.get(Student, eng['stid']))
+        assert (v['total'], v['finished'], v['furthest']) == (7, 2, 3)
+        assert v['place']['chapter'] == 3 and v['place']['pct'] == 40 and v['place']['title'] == 'Ch 3'
+        assert v['overall'] == round((100 + 100 + 40) / 7)
+        assert [c['pct'] for c in v['chapters'][:4]] == [100, 100, 40, 0]
+    page = auth_client.get('/cbt/activity/%d' % eng['stid']).get_data(as_text=True)
+    assert 'id="asNovel"' in page and '2 of 7 chapters finished' in page
+    assert 'Chapter 3: Ch 3 · 40% through it' in page and 'Last read' in page

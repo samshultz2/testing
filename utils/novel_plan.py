@@ -167,3 +167,76 @@ def line(p):
     if p['finish_by']:
         out += ' · finish by %s' % datetime.fromisoformat(p['finish_by']).strftime('%d %b')
     return out + '.'
+
+
+def teacher_view(student, today=None):
+    """How far a student has got in the current novel, for the activity page:
+    {title, total, finished, overall (% of the book), place: {chapter, title,
+    pct, at} (where they last stopped), furthest (the highest chapter
+    started), chapters: [{number, title, pct, done}], week: this week's
+    plan, minutes_week, streak, today_minutes, plan_note}. None when there is
+    no novel with chapters to read."""
+    from datetime import datetime as _dt, timezone
+    from models import db
+    from utils import novel_reading
+    try:
+        book = _book()
+    except Exception:
+        db.session.rollback()
+        return None
+    if book is None:
+        return None
+    title, row, chapters = book
+    d = novel_reading._load(student.id, row.id)
+    marks = d.get('chapters') or {}
+    rows = []
+    for c in chapters:
+        m = marks.get(str(c.number)) or {}
+        pct = 100 if m.get('done') else int(round(100 * (m.get('pct') or 0)))
+        rows.append({'number': c.number, 'title': c.title or '', 'pct': pct, 'done': bool(m.get('done'))})
+    total = len(rows)
+    finished = sum(1 for r in rows if r['done'])
+    overall = int(round(sum(r['pct'] for r in rows) / total)) if total else 0
+    names = {c.number: c.title or '' for c in chapters}
+
+    def when(ms):
+        if not ms:
+            return None
+        try:
+            from zoneinfo import ZoneInfo
+            from utils.timeutil import get_timezone
+            t = _dt.fromtimestamp(ms / 1000, tz=timezone.utc).astimezone(ZoneInfo(get_timezone() or 'UTC'))
+            return t.replace(tzinfo=None)
+        except Exception:
+            return _dt.fromtimestamp(ms / 1000)
+    last = d.get('last')
+    place = None
+    if last and last.get('chapter') in names:
+        n = last['chapter']
+        m = marks.get(str(n)) or {}
+        place = {'chapter': n, 'title': names[n], 'at': when(last.get('at') or m.get('at')),
+                 'pct': 100 if m.get('done') else int(round(100 * (last.get('pct') or m.get('pct') or 0)))}
+    started = [r['number'] for r in rows if r['pct'] > 0]
+    st = novel_reading.stats(d)
+    try:
+        p = plan(student, today)
+    except Exception:
+        db.session.rollback()
+        p = None
+    week, note = [], ''
+    if p:
+        week = [{'number': c['number'], 'title': c['title'], 'read': c['read']} for c in p['this_week']]
+        if p['finished']:
+            note = 'Finished the novel.'
+        elif not week:
+            note = ''
+        elif p['week_left']:
+            note = '%d of this week\'s %d chapter%s still to read' % (p['week_left'], len(week), '' if len(week) == 1 else 's')
+        else:
+            note = "This week's chapters read: on track."
+        if p.get('finish_by') and not p['finished']:
+            note += (' · ' if note else '') + 'plan: finish by %s' % _dt.fromisoformat(p['finish_by']).strftime('%-d %b')
+    return {'title': title, 'total': total, 'finished': finished, 'overall': overall, 'place': place,
+            'furthest': max(started) if started else None, 'chapters': rows, 'week': week, 'plan_note': note,
+            'minutes_week': st['week_minutes'], 'today_minutes': st['today_minutes'], 'streak': st['streak'],
+            'started': bool(started)}
