@@ -1,5 +1,5 @@
-// "Keep screen on" for study screens: one button in the top bar. The choice is
-// remembered on the phone; while it is on and a study screen is open the screen
+// "Keep screen on" for study screens: one button in the top bar, on by default.
+// The choice is remembered on the phone; while it is on and a study screen is open the screen
 // does not dim or lock. (Test, Mock JAMB and paper screens always stay on.)
 import React, { useEffect, useRef, useState } from 'react';
 import { Platform, Pressable, ToastAndroid, View } from 'react-native';
@@ -9,8 +9,9 @@ import { C, Icon, Text } from './ui';
 import { tbg } from './theme';
 
 const KEY = 'ess_pref_awake';
+// On unless the student has turned it off (saved as '0').
 let on = (() => {
-  try { return (Platform.OS === 'web' ? globalThis.localStorage?.getItem(KEY) : SecureStore.getItem(KEY)) === '1'; } catch { return false; }
+  try { return (Platform.OS === 'web' ? globalThis.localStorage?.getItem(KEY) : SecureStore.getItem(KEY)) !== '0'; } catch { return true; }
 })();
 const subs = new Set<(v: boolean) => void>();
 
