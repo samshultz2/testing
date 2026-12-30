@@ -190,9 +190,56 @@ def timeline(student, days=30, now=None):
         ev.append({'at': d.completed_at, 'kind': 'study', 'icon': 'fa-calendar-day', 'title': 'Finished the Daily mix',
                    'detail': _score(d.correct or 0, d.total or 0)})
     ev.extend(_card_events(student, since, names))
+    ev.extend(_screen_events(student, since))
     ev = [e for e in ev if e['at']]
     ev.sort(key=lambda e: e['at'], reverse=True)
     return ev[:300]
+
+
+# Screens a student reads or looks at without answering anything, from the
+# activity log ("App: Reading notes: Physics · Motion" for 12 minutes). Answers,
+# papers, the Daily mix and flashcards have entries of their own above.
+_SCREENS = (
+    ('Reading notes: ', 'Read notes: ', 'fa-book-open', 0),
+    ('Learning in steps: ', 'Learnt in steps: ', 'fa-stairs', 0),
+    ('Formula and fact sheet: ', 'Looked at the formula and fact sheet: ', 'fa-table-list', 0),
+    ('Reading the novel', 'Read the novel', 'fa-book', 0),
+    ('Novel characters', 'Looked at the novel characters', 'fa-users', 0),
+    ('Novel word list', 'Looked at the novel word list', 'fa-spell-check', 0),
+    ('Repeated questions: ', 'Looked at repeated questions: ', 'fa-repeat', 0),
+    ('Studying: ', 'Looked through the topics: ', 'fa-list', 2),   # the subject page: only a real look (2+ min)
+)
+
+
+def _screen_events(student, since):
+    """Reading and looking: one entry per stretch on a reading screen (stretches
+    of the same screen a few minutes apart are joined), with how long it was."""
+    out, cur = [], None
+    for _sid, start, end, _area, act, src in _log_rows([student.id], since):
+        text = (act or '')
+        app = text.startswith('App: ')
+        text = text[5:] if app else text
+        hit = next((x for x in _SCREENS if text.startswith(x[0])), None)
+        if hit is None:
+            cur = None
+            continue
+        end = end or start
+        if cur and cur['act'] == text and (start - cur['end']).total_seconds() <= 10 * 60:
+            cur['end'] = max(cur['end'], end)
+            continue
+        cur = {'act': text, 'hit': hit, 'start': start, 'end': end, 'app': app}
+        out.append(cur)
+    ev = []
+    for c in out:
+        prefix, title, icon, least = c['hit']
+        mins = (c['end'] - c['start']).total_seconds() / 60.0
+        if mins < least:
+            continue
+        rest = c['act'][len(prefix):] if prefix.endswith(': ') else ''
+        took = 'under a minute' if mins < 1 else '%d min' % round(mins)
+        ev.append({'at': c['end'], 'kind': 'study', 'icon': icon, 'title': title + rest,
+                   'detail': took + (' · on the app' if c['app'] else ' · on the website')})
+    return ev
 
 
 def _score(right, asked):
