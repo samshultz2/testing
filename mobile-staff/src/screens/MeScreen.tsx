@@ -3,6 +3,7 @@ import { View } from 'react-native';
 import { api, Form } from '../api';
 import { useAuth } from '../auth';
 import { APP_VERSION } from '../config';
+import UpdateCheck, { updateLabel } from '../components/UpdateCheck';
 import { confirm } from '../confirm';
 import { attStatus } from '../offline/attendance';
 import { scoreStatus } from '../offline/scores';
@@ -125,6 +126,7 @@ export default function MeScreen({ navigation }: any) {
       <Section title="Account" />
       <Group>
         {features.attendance || features.scores || features.library_desk ? <Row title="Working offline" sub={[features.attendance && 'Registers', features.scores && 'scores', features.library_desk && 'library desk'].filter(Boolean).join(', ').replace(/^./, (c) => c.toUpperCase()) + ' with no internet'} icon="cloud-offline" tint="green" onPress={() => navigation.navigate('Offline')} /> : null}
+        <UpdateCheck />
         <Row title="Change password" icon="key" tint="indigo" onPress={() => navigation.navigate('Password')} />
         <Row title="Change school" sub={school?.name} icon="business" tint="sky"
           onPress={async () => { if (await confirm('Change school?', 'You’ll be signed out of this school.', 'Change')) changeSchool(); }} />
@@ -136,7 +138,7 @@ export default function MeScreen({ navigation }: any) {
             if (await confirm(waiting ? 'Marks not sent yet' : 'Sign out?', msg, waiting ? 'Sign out anyway' : 'Sign out')) signOut();
           }} />
       </Group>
-      <Text style={{ textAlign: 'center', marginTop: 8, fontSize: 12.5, color: C.faint }}>EduSyncra Staff {APP_VERSION}</Text>
+      <Text style={{ textAlign: 'center', marginTop: 8, fontSize: 12.5, color: C.faint }}>EduSyncra Staff {APP_VERSION} · {updateLabel()}</Text>
     </Screen>
   );
 }

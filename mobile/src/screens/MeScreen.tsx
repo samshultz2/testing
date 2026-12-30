@@ -6,6 +6,7 @@ import { hasPin } from '../offline/lock';
 import { registerPush, setPushOff, setUpdatesOn, testNotifications, updatesOn } from '../updates';
 import { PinSettingsCard } from './LockScreens';
 import { APP_VERSION } from '../config';
+import UpdateCheck, { updateLabel } from '../components/UpdateCheck';
 import { saveThemeChoice, themeChoice, ThemeChoice } from '../theme';
 import { Avatar, C, Group, Hero, HeroChips, HeroText, HeroTitle, PageHead, Row, Screen, Section, Seg, Text } from '../ui';
 
@@ -85,11 +86,12 @@ export default function MeScreen({ navigation }: any) {
       <PinSettingsCard on={pinOn} onChange={setPinOn} />
       <Section title="Account" />
       <Group>
+        <UpdateCheck />
         <Row icon="log-out-outline" tint="rose" title="Sign out" sub="Sign out of this phone" onPress={() => confirm('Sign out of this phone?', signOut)} />
         <Row icon="swap-horizontal" tint="slate" title="Change school" sub="Sign out and choose another school"
           onPress={() => confirm('Sign out and choose another school?', changeSchool)} />
       </Group>
-      <Text style={{ textAlign: 'center', marginTop: 8, fontSize: 12.5, color: C.faint }}>EduSyncra app {APP_VERSION}</Text>
+      <Text style={{ textAlign: 'center', marginTop: 8, fontSize: 12.5, color: C.faint }}>EduSyncra app {APP_VERSION} · {updateLabel()}</Text>
     </Screen>
   );
 }
