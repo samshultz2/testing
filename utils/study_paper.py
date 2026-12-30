@@ -17,13 +17,25 @@ PAPER_SUBJECTS = 4                # the UTME: Use of English plus three subjects
 FULL_MINUTES = 120                # ... in 2 hours, all on one clock
 PACE_SECONDS = 40                 # 180 questions in 2 hours: 40 seconds a question
 SLOW_SECONDS = 60                 # a topic averaging this long is "slow"
-# The quick paper: the same four subjects in 35 minutes, 56 questions, still
-# out of 400 (each subject out of 100). Drawn only from topics the student has
-# studied, questions they have never seen first. The full paper is unchanged.
-QUICK_MINUTES = 35
-QUICK_ENGLISH = 20
-QUICK_OTHER = 12
+# Shorter papers: the same four subjects, still out of 400 (each subject out
+# of 100), drawn from topics the student has studied, never-seen questions
+# first. The full paper is unchanged.
+#   quick: 35 minutes, 56 questions (Use of English 20, 12 each other subject)
+#   half:  1 hour, 90 questions (Use of English 30, 20 each), JAMB's own pace
+SHORT_PAPERS = {
+    'quick': {'minutes': 35, 'english': 20, 'other': 12, 'use': 'A quick daily check'},
+    'half': {'minutes': 60, 'english': 30, 'other': 20, 'use': 'A steadier check, about once a week'},
+}
 QUICK_KIND = 'quick'
+QUICK_MINUTES = SHORT_PAPERS['quick']['minutes']
+QUICK_ENGLISH = SHORT_PAPERS['quick']['english']
+QUICK_OTHER = SHORT_PAPERS['quick']['other']
+
+
+def short_papers():
+    """The short papers for the start page, shortest first."""
+    return [dict(v, kind=k, questions=v['english'] + 3 * v['other']) for k, v in
+            sorted(SHORT_PAPERS.items(), key=lambda kv: kv[1]['minutes'])]
 
 
 def minutes_for(n_subjects):
@@ -92,13 +104,26 @@ def subject_id_list(paper):
     return [int(x) for x in (paper.subject_ids or '').split(',') if x.strip().isdigit()]
 
 
-def is_quick(paper):
+def kind_of(paper):
+    """'quick' or 'half' for a short paper, '' for the full one."""
     from utils.mock_jamb_sitting import _load_paper
-    return _load_paper(paper).get('_kind') == QUICK_KIND
+    k = _load_paper(paper).get('_kind')
+    return k if k in SHORT_PAPERS else ''
 
 
-def quick_count(sid, eng):
-    return QUICK_ENGLISH if sid == eng else QUICK_OTHER
+def is_quick(paper):
+    """Any short paper (drawn by these rules, never as a full paper)."""
+    return bool(kind_of(paper))
+
+
+def short_minutes(paper):
+    k = kind_of(paper)
+    return SHORT_PAPERS[k]['minutes'] if k else None
+
+
+def quick_count(sid, eng, kind=QUICK_KIND):
+    size = SHORT_PAPERS[kind]
+    return size['english'] if sid == eng else size['other']
 
 
 def _seen_history(student, subject_id):
@@ -208,9 +233,11 @@ def _scaled(sections, n, rng):
 
 def _quick_english(student, subject_id, n, rng):
     """Use of English drawn the way JAMB sets it, smaller: each section keeps its
-    share of the 60 (a comprehension passage with 2 of its questions, 3 blanks
-    of a cloze passage, 3 on the reading text, 2 sentence interpretation, 2
-    antonyms, 2 synonyms, 3 grammar, 3 oral forms), in JAMB's order. Within each
+    share of the 60, in JAMB's order. At 20: a comprehension passage with 2 of
+    its questions, 3 blanks of a cloze passage, 3 on the reading text, 2 each
+    of sentence interpretation, antonyms and synonyms, 3 grammar, 3 oral forms.
+    At 30: 5 cloze blanks, 5 reading text, 5 grammar, one of each oral form,
+    2 or 3 of the rest. Within each
     section the same rule as the other subjects: never-seen questions from
     studied topics first."""
     from models import MockJAMBPassage
@@ -265,8 +292,11 @@ def _quick_english(student, subject_id, n, rng):
     return items
 
 
-def start_quick(student, subject_ids):
-    """Open a quick paper: 35 minutes, English 20 and 12 from each other subject."""
+def start_quick(student, subject_ids, kind=QUICK_KIND):
+    """Open a short paper (SHORT_PAPERS[kind]): four subjects, English and
+    each other subject at that paper's size."""
+    if kind not in SHORT_PAPERS:
+        return None
     from models import db, StudyPaper, Subject, local_now
     from utils.mock_jamb_sitting import _store_paper_subject
     cur = in_progress(student)
@@ -284,15 +314,15 @@ def start_quick(student, subject_ids):
     if not sids:
         return None
     paper = StudyPaper(student_id=student.id, subject_ids=','.join(map(str, sids)),
-                       duration_minutes=QUICK_MINUTES, status='In progress', answers='{}',
-                       started_at=local_now(), paper=json.dumps({'_kind': QUICK_KIND}))
+                       duration_minutes=SHORT_PAPERS[kind]['minutes'], status='In progress', answers='{}',
+                       started_at=local_now(), paper=json.dumps({'_kind': kind}))
     db.session.add(paper)
     db.session.flush()
     rng = random.Random('quick-%s' % paper.id)
     served_any = False
     for sid in sids:
         draw = _quick_english if sid == eng else _quick_draw
-        items = draw(student, sid, quick_count(sid, eng), rng)
+        items = draw(student, sid, quick_count(sid, eng, kind), rng)
         if items:
             _store_paper_subject(paper, sid, items)
             served_any = True

@@ -25,7 +25,7 @@ export function PaperHomeScreen({ navigation }: any) {
   const { data, error, loading, reload } = useSavedLoad<any>('/study/papers');
   useFocusEffect(React.useCallback(() => { reload(); }, [reload]));
   const [chosen, setChosen] = useState<number[] | null>(null);
-  const [busy, setBusy] = useState<'' | 'full' | 'quick'>('');
+  const [busy, setBusy] = useState<string>('');
   const [err, setErr] = useState('');
   if (loading && !data) return <Loading page />;
   if (error && !data) return <Screen><ErrorBox message={error} onRetry={reload} /></Screen>;
@@ -36,11 +36,12 @@ export function PaperHomeScreen({ navigation }: any) {
     : pick.length >= data.max_subjects ? pick : [...pick, id]);
   const full = pick.length >= data.max_subjects;
   const mins = full ? data.full_minutes : pick.length * data.minutes_per_subject;
-  const qk = data.quick;
-  const start = async (quick = false) => {
-    setBusy(quick ? 'quick' : 'full'); setErr('');
+  const shorts: any[] = data.short || (data.quick ? [{ ...data.quick, kind: 'quick', questions: data.quick.english + 3 * data.quick.other, use: 'A quick daily check' }] : []);
+  const label = (m: number) => m === 60 ? '1-hour' : `${m}-minute`;
+  const start = async (kind = '') => {
+    setBusy(kind || 'full'); setErr('');
     try {
-      const r = await api.post('/study/papers', quick ? { subject_ids: pick, quick: true } : { subject_ids: pick });
+      const r = await api.post('/study/papers', kind ? { subject_ids: pick, kind } : { subject_ids: pick });
       navigation.navigate('PaperSit', { id: r.id });
     } catch (e: any) { setErr(e.message); } finally { setBusy(''); }
   };
@@ -67,12 +68,17 @@ export function PaperHomeScreen({ navigation }: any) {
           </View>
           <P muted style={{ marginBottom: 10 }}>{pick.length} chosen · {mins >= 60 ? `${Math.floor(mins / 60)} h${mins % 60 ? ` ${mins % 60} min` : ''}` : `${mins} min`} · {full ? 'full UTME' : 'short paper'}</P>
           <Button title="Start paper" busy={busy === 'full'} disabled={!pick.length || !!busy} onPress={() => start()} />
-          {qk ? (
+          {shorts.length ? (
             <View style={{ marginTop: 14, paddingTop: 12, borderTopWidth: 1, borderTopColor: C.line }}>
-              <Text style={{ color: C.ink, fontWeight: '700', marginBottom: 2 }}>Short on time?</Text>
-              <P muted style={{ marginBottom: 8 }}>{`${qk.minutes} minutes, ${qk.english + 3 * qk.other} questions (Use of English ${qk.english}, ${qk.other} from each other subject), still out of 400. Questions you haven't seen, from topics you've studied.`}</P>
-              <Button title={`${qk.minutes}-minute paper`} kind="ghost" busy={busy === 'quick'} disabled={!full || !!busy} onPress={() => start(true)} />
-              {!full ? <P muted style={{ marginTop: 6 }}>Choose all four subjects first.</P> : null}
+              <Text style={{ color: C.ink, fontWeight: '700', marginBottom: 2 }}>Shorter papers</Text>
+              <P muted style={{ marginBottom: 8 }}>Still out of 400, with questions you haven't seen from topics you've studied.</P>
+              {shorts.map((k) => (
+                <View key={k.kind} style={{ marginBottom: 8 }}>
+                  <Button title={`${label(k.minutes)} paper`} kind="ghost" busy={busy === k.kind} disabled={!full || !!busy} onPress={() => start(k.kind)} />
+                  <P muted style={{ marginTop: 4 }}>{`${k.use}: ${k.questions} questions (Use of English ${k.english}, ${k.other} from each other subject)`}</P>
+                </View>
+              ))}
+              {!full ? <P muted>Choose all four subjects first.</P> : null}
             </View>
           ) : null}
           {err ? <Text style={{ color: C.bad, marginTop: 8 }}>{err}</Text> : null}
@@ -83,7 +89,7 @@ export function PaperHomeScreen({ navigation }: any) {
           <H2>Past papers</H2>
           <Card style={{ paddingVertical: 4 }}>
             {data.past.map((p: any) => (
-              <Row key={p.id} title={`${p.total} / ${p.out_of}${p.quick ? ' · 35 min' : ''}`} sub={`${p.subjects.join(', ')}${p.submitted_at ? ' · ' + p.submitted_at.slice(0, 10) : ''}`}
+              <Row key={p.id} title={`${p.total} / ${p.out_of}${p.quick ? (p.minutes === 60 ? ' · 1 hour' : ` · ${p.minutes || 35} min`) : ''}`} sub={`${p.subjects.join(', ')}${p.submitted_at ? ' · ' + p.submitted_at.slice(0, 10) : ''}`}
                 onPress={() => navigation.navigate('PaperResult', { id: p.id })} />
             ))}
           </Card>

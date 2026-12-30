@@ -48,9 +48,12 @@
       <button class="p-btn wide" id="ppStart"><i class="fas fa-play" aria-hidden="true"></i> Start paper</button>
     </div>
     <section class="sa-card" style="margin-top:14px">
-      <b>Short on time?</b>
-      <p class="sa-muted" style="margin:4px 0 10px">{{ sp.QUICK_MINUTES }} minutes, {{ sp.QUICK_ENGLISH + 3 * sp.QUICK_OTHER }} questions (Use of English {{ sp.QUICK_ENGLISH }}, {{ sp.QUICK_OTHER }} from each other subject), still out of 400. Questions you haven't seen, from topics you've studied.</p>
-      <button class="p-btn ghost wide" id="ppQuick" name="quick" value="1"><i class="fas fa-stopwatch" aria-hidden="true"></i> {{ sp.QUICK_MINUTES }}-minute paper</button>
+      <b>Shorter papers</b>
+      <p class="sa-muted" style="margin:4px 0 10px">Still out of 400, with questions you haven't seen from topics you've studied. Use of English keeps JAMB's sections, smaller.</p>
+      {% for k in sp.short_papers() %}
+      <button class="p-btn ghost wide pp-short" name="kind" value="{{ k.kind }}" style="margin-bottom:4px"><i class="fas fa-stopwatch" aria-hidden="true"></i> {{ '1-hour' if k.minutes == 60 else k.minutes ~ '-minute' }} paper</button>
+      <small class="sa-muted" style="display:block;margin:0 0 10px">{{ k.use }}: {{ k.questions }} questions (Use of English {{ k.english }}, {{ k.other }} from each other subject)</small>
+      {% endfor %}
       <small class="sa-muted" id="ppQuickNote">Choose all four subjects first.</small>
     </section>
   </form>
@@ -65,7 +68,7 @@
     {% for p in past %}{% set per = scores_of(p) %}
     <a class="sa-row" href="{{ url_for('mock_jamb_portal.study_paper_sit', paper_id=p.id) }}">
       <span class="ic"><i class="fas fa-file-circle-check" aria-hidden="true"></i></span>
-      <span class="tx"><b>{{ p.total_score }} / {{ 100 * per|length }}{% if sp.is_quick(p) %} · {{ sp.QUICK_MINUTES }} min{% endif %}</b><small>{{ p.submitted_at.strftime('%a %d %b') if p.submitted_at }} · {{ per|map(attribute='name')|join(', ') }}</small></span>
+      <span class="tx"><b>{{ p.total_score }} / {{ 100 * per|length }}{% if sp.is_quick(p) %} · {{ '1 hour' if sp.short_minutes(p) == 60 else sp.short_minutes(p) ~ ' min' }}{% endif %}</b><small>{{ p.submitted_at.strftime('%a %d %b') if p.submitted_at }} · {{ per|map(attribute='name')|join(', ') }}</small></span>
       <span class="end"><i class="fas fa-chevron-right" aria-hidden="true"></i></span>
     </a>
     {% endfor %}
@@ -88,14 +91,15 @@
     var mins = on >= MAX ? FULL : on * PER;
     facts.innerHTML = '<span>' + on + ' subject' + (on === 1 ? '' : 's') + '</span><span>' + (mins >= 60 ? Math.floor(mins / 60) + ' h ' + (mins % 60 ? mins % 60 + ' min' : '') : mins + ' min') + '</span><span>Out of ' + (100 * on) + '</span>' + (on >= MAX ? '<span>Full UTME</span>' : '<span>Short paper</span>');
     go.disabled = !on;
-    var qk = document.getElementById('ppQuick'), note = document.getElementById('ppQuickNote');
-    if (qk) { qk.disabled = on < MAX; note.style.display = on < MAX ? '' : 'none'; }
+    var note = document.getElementById('ppQuickNote');
+    [].forEach.call(form.querySelectorAll('.pp-short'), function(b){ b.disabled = on < MAX; });
+    if (note) note.style.display = on < MAX ? '' : 'none';
   }
   form.addEventListener('change', sync); sync();
   form.addEventListener('submit', function(e){
-    var b = (e.submitter && e.submitter.id === 'ppQuick') ? e.submitter : go;
-    if (b.id === 'ppQuick') { var h = document.createElement('input'); h.type = 'hidden'; h.name = 'quick'; h.value = '1'; form.appendChild(h); }
-    setTimeout(function(){ go.disabled = true; var q = document.getElementById('ppQuick'); if (q) q.disabled = true; }, 0);
+    var b = (e.submitter && e.submitter.classList.contains('pp-short')) ? e.submitter : go;
+    if (b !== go) { var h = document.createElement('input'); h.type = 'hidden'; h.name = 'kind'; h.value = b.value; form.appendChild(h); }
+    setTimeout(function(){ [].forEach.call(form.querySelectorAll('button'), function(x){ x.disabled = true; }); }, 0);
     b.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> Preparing your paper…';
   });
 })();

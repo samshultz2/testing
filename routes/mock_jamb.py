@@ -5930,11 +5930,13 @@ def study_paper_start():
         from utils import study_paper as sp
         student = _study_student()
         sids = [int(x) for x in request.form.getlist('subject_id') if str(x).isdigit()]
-        quick = request.form.get('quick') == '1'
-        if quick and len(set(sids)) != sp.PAPER_SUBJECTS:
-            flash('The 35-minute paper needs your four UTME subjects.', 'info')
+        kind = request.form.get('kind') or ''
+        if kind and kind not in sp.SHORT_PAPERS:
+            kind = ''
+        if kind and len(set(sids)) != sp.PAPER_SUBJECTS:
+            flash('A shorter paper needs your four UTME subjects.', 'info')
             return redirect(url_for('mock_jamb_portal.study_paper_home'))
-        paper = (sp.start_quick if quick else sp.start)(student, sids)
+        paper = sp.start_quick(student, sids, kind) if kind else sp.start(student, sids)
         if paper is None:
             flash('Choose up to four subjects that have questions (Use of English is always in).', 'info')
             return redirect(url_for('mock_jamb_portal.study_paper_home'))

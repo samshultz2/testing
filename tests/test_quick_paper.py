@@ -127,3 +127,53 @@ def test_english_is_drawn_the_jamb_way_but_smaller(app):
             MockJAMBPassage.query.filter(MockJAMBPassage.id.in_(made_p)).delete(synchronize_session=False)
             db.session.delete(st)
             db.session.commit()
+
+
+def test_one_hour_paper(app, client, four):
+    _c, sids, stid = four
+    tok = _tok(app, client, stid)
+    try:
+        home = client.get('/api/v1/study/papers', headers=_h(tok)).get_json()
+        assert [(k['kind'], k['minutes'], k['questions']) for k in home['short']] == [('quick', 35, 56), ('half', 60, 90)]
+        assert client.post('/api/v1/study/papers', headers=_h(tok),
+                           json={'subject_ids': sids, 'kind': 'nope'}).status_code == 400
+        pid = client.post('/api/v1/study/papers', headers=_h(tok), json={'subject_ids': sids, 'kind': 'half'}).get_json()['id']
+        d = client.get('/api/v1/study/papers/%d' % pid, headers=_h(tok)).get_json()
+        assert 59 * 60 < d['remaining'] <= 60 * 60
+        with app.app_context():
+            p = db.session.get(StudyPaper, pid)
+            assert sp.kind_of(p) == 'half' and sp.short_minutes(p) == 60
+    finally:
+        with app.app_context():
+            StudyPaper.query.filter_by(student_id=stid).delete()
+            db.session.commit()
+
+
+def test_half_paper_english_split():
+    from utils.syllabus_sections import bundled_blueprint
+    from utils.jamb_blueprint import JAMB_BLUEPRINT
+    for bp in (JAMB_BLUEPRINT['english language']['sections'], bundled_blueprint('English Language')):
+        for seed in range(5):
+            got = sp._scaled(bp, 30, random.Random(seed))
+            assert sum(got.values()) == 30 and got['cloze'] == 5
+            assert got.get('novel', got.get('reading_text')) == 5
+            assert got.get('lexis_structure', got.get('basic_grammar')) == 5
+            if 'vowels' in got:              # every oral form once
+                assert [got[k] for k in ('vowels', 'consonants', 'rhymes', 'word_stress', 'emphatic_stress')] == [1] * 5
+    assert sp.quick_count(7, 7, 'half') == 30 and sp.quick_count(8, 7, 'half') == 20
+
+
+def test_website_offers_both_shorter_papers(app, four):
+    c, sids, stid = four
+    try:
+        home = c.get('/exam/mock-jamb/study/paper').get_data(as_text=True)
+        assert '35-minute paper' in home and '1-hour paper' in home and 'Start paper' in home
+        r = c.post('/exam/mock-jamb/study/paper/start', data={'_csrf_token': 'tok', 'subject_id': sids, 'kind': 'half'})
+        assert r.status_code in (302, 303) and '/study/paper/' in r.headers['Location']
+        with app.app_context():
+            p = StudyPaper.query.filter_by(student_id=stid).first()
+            assert p.duration_minutes == 60 and sp.kind_of(p) == 'half'
+    finally:
+        with app.app_context():
+            StudyPaper.query.filter_by(student_id=stid).delete()
+            db.session.commit()
