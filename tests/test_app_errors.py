@@ -38,6 +38,7 @@ def test_reports_are_scrubbed_grouped_and_listed(app, auth_client):
     assert page.status_code == 200
     html = page.get_data(as_text=True)
     assert 'Tecno Spark 8, Samsung Galaxy A10' in html and 'Crash' in html and '[email]' in html
+    assert html.count('class="rs-btn sm ghost ap-copy"') == 2 and 'PHONE:' in html and 'TRACE:' in html   # one Copy per problem
     assert 'Staff app' in auth_client.get('/cbt/app-problems?app=staff').get_data(as_text=True)
     # mark fixed → leaves the open list; the same error again → back
     with app.app_context():

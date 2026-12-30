@@ -18,6 +18,7 @@
 .ap-item pre{white-space:pre-wrap;word-break:break-word;font-size:.75rem;background:var(--gray-50,#f9fafb);border-radius:8px;padding:8px;max-height:260px;overflow:auto;margin:6px 0 0}
 .ap-act{margin-left:auto}
 .ap-filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.ap-tools{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px;margin-top:8px}.ap-tools details{flex:1 1 100%;margin-top:0}.ap-tools .ap-copy{flex:none}
 .ap-note{color:var(--rs-muted,#6b7280);font-size:.85rem;margin:0 0 12px}
 </style>
 {% endblock %}
@@ -78,7 +79,20 @@
         <span>Last {{ r.last_at.strftime('%d %b %Y, %H:%M') if r.last_at }}{% if r.first_at and r.first_at != r.last_at %} · first {{ r.first_at.strftime('%d %b') }}{% endif %}</span>
         {% if r.resolved_at %}<span>Marked fixed {{ r.resolved_at.strftime('%d %b') }}</span>{% endif %}
       </div>
-      {% if r.stack %}<details><summary>Technical details</summary><pre>{{ r.stack }}</pre></details>{% endif %}
+      <textarea class="ap-copytext" hidden aria-hidden="true">{{ 'WHEN: ' ~ (r.last_at.strftime('%Y-%m-%d %H:%M') if r.last_at else '?') }}
+TYPE: {{ 'staff' if r.app == 'staff' else 'student' }} app {{ r.kind or 'error' }}
+WHAT: {{ r.message }}
+SCREEN: {{ r.screen or '?' }}
+VERSION: {{ r.app_version or '?' }}{% if r.update_id %} (update {{ r.update_id }}){% endif %}
+PHONE: {{ r.platform or '' }} {{ r.os_version or '' }} · {{ r.phones or r.device or 'unknown' }}
+TIMES: {{ r.count }}{% if r.first_at %} since {{ r.first_at.strftime('%Y-%m-%d %H:%M') }}{% endif %}{% if r.stack %}
+
+TRACE:
+{{ r.stack }}{% endif %}</textarea>
+      <div class="ap-tools">
+        <button type="button" class="rs-btn sm ghost ap-copy" title="Copy this problem to paste elsewhere"><i class="fas fa-copy" aria-hidden="true"></i> <span>Copy</span></button>
+        {% if r.stack %}<details><summary>Technical details</summary><pre>{{ r.stack }}</pre></details>{% endif %}
+      </div>
     </div>
     {% endfor %}
   </div>
@@ -89,4 +103,27 @@
   </div>
   {% endif %}
 </div>
+<script nonce="{{ csp_nonce }}">
+(function () {
+  // Copy one problem (what, where, version, phone, trace) as plain text.
+  function fallback(text, done) {
+    var ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); done(); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+  document.querySelectorAll('.ap-copy').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var text = btn.closest('.ap-item').querySelector('.ap-copytext').value;
+      var label = btn.querySelector('span'), icon = btn.querySelector('i');
+      var done = function () {
+        icon.className = 'fas fa-check'; label.textContent = 'Copied';
+        setTimeout(function () { icon.className = 'fas fa-copy'; label.textContent = 'Copy'; }, 1500);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function () { fallback(text, done); });
+      else fallback(text, done);
+    });
+  });
+})();
+</script>
 {% endblock %}
