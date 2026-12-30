@@ -5917,7 +5917,7 @@ def study_paper_home():
                                chosen=sp.default_subject_ids(student), current=sp.in_progress(student),
                                past=sp.history(student), per_subject=sp.MINUTES_PER_SUBJECT,
                                max_subjects=sp.PAPER_SUBJECTS, scores_of=sp.scores_of,
-                               full_minutes=sp.FULL_MINUTES, english_id=sp.english_id(subs))
+                               full_minutes=sp.FULL_MINUTES, english_id=sp.english_id(subs), sp=sp)
     return _inner()
 
 
@@ -5930,7 +5930,11 @@ def study_paper_start():
         from utils import study_paper as sp
         student = _study_student()
         sids = [int(x) for x in request.form.getlist('subject_id') if str(x).isdigit()]
-        paper = sp.start(student, sids)
+        quick = request.form.get('quick') == '1'
+        if quick and len(set(sids)) != sp.PAPER_SUBJECTS:
+            flash('The 35-minute paper needs your four UTME subjects.', 'info')
+            return redirect(url_for('mock_jamb_portal.study_paper_home'))
+        paper = (sp.start_quick if quick else sp.start)(student, sids)
         if paper is None:
             flash('Choose up to four subjects that have questions (Use of English is always in).', 'info')
             return redirect(url_for('mock_jamb_portal.study_paper_home'))

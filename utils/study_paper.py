@@ -17,6 +17,13 @@ PAPER_SUBJECTS = 4                # the UTME: Use of English plus three subjects
 FULL_MINUTES = 120                # ... in 2 hours, all on one clock
 PACE_SECONDS = 40                 # 180 questions in 2 hours: 40 seconds a question
 SLOW_SECONDS = 60                 # a topic averaging this long is "slow"
+# The quick paper: the same four subjects in 35 minutes, 56 questions, still
+# out of 400 (each subject out of 100). Drawn only from topics the student has
+# studied, questions they have never seen first. The full paper is unchanged.
+QUICK_MINUTES = 35
+QUICK_ENGLISH = 20
+QUICK_OTHER = 12
+QUICK_KIND = 'quick'
 
 
 def minutes_for(n_subjects):
@@ -85,6 +92,217 @@ def subject_id_list(paper):
     return [int(x) for x in (paper.subject_ids or '').split(',') if x.strip().isdigit()]
 
 
+def is_quick(paper):
+    from utils.mock_jamb_sitting import _load_paper
+    return _load_paper(paper).get('_kind') == QUICK_KIND
+
+
+def quick_count(sid, eng):
+    return QUICK_ENGLISH if sid == eng else QUICK_OTHER
+
+
+def _seen_history(student, subject_id):
+    """{question_id: (times answered, times right, last answered, right last time)}
+    over all time, plus questions served in earlier papers and school mocks
+    (seen even if left blank)."""
+    from models import db, StudyAnswer, StudyPaper, MockJAMBAttempt, MockJAMBAnswer
+    from utils.mock_jamb_sitting import _load_paper
+    out = {}
+    rows = (db.session.query(StudyAnswer.question_id, StudyAnswer.is_correct, StudyAnswer.created_at)
+            .filter(StudyAnswer.student_id == student.id, StudyAnswer.subject_id == subject_id)
+            .order_by(StudyAnswer.id).all())
+    for qid, ok, at in rows:
+        n, r, _last, _ok = out.get(qid, (0, 0, None, False))
+        out[qid] = (n + 1, r + (1 if ok else 0), at, bool(ok))
+    for p in StudyPaper.query.filter_by(student_id=student.id).with_entities(StudyPaper.paper, StudyPaper.started_at).all():
+        for e in (_load_paper(p).get(str(subject_id)) or []):
+            for qid in ([e['q']] if isinstance(e.get('q'), int) else (e.get('q') or [])):
+                out.setdefault(qid, (1, 0, p.started_at, False))
+    try:
+        for qid, ok, at in (db.session.query(MockJAMBAnswer.question_id, MockJAMBAnswer.is_correct, MockJAMBAttempt.started_at)
+                            .join(MockJAMBAttempt, MockJAMBAttempt.id == MockJAMBAnswer.attempt_id)
+                            .filter(MockJAMBAttempt.student_id == student.id).all()):
+            if qid not in out:
+                out[qid] = (1, 1 if ok else 0, at, bool(ok))
+    except Exception:
+        db.session.rollback()
+    return out
+
+
+def _spread(rows, rng):
+    """Shuffle, then take topics in turn so one topic can't fill the paper."""
+    by = {}
+    for q in rows:
+        by.setdefault(q.syllabus_item_code or (q.topic or '').strip().lower(), []).append(q)
+    groups = list(by.values())
+    for g in groups:
+        rng.shuffle(g)
+    rng.shuffle(groups)
+    out = []
+    while any(groups):
+        for g in groups:
+            if g:
+                out.append(g.pop())
+    return out
+
+
+def _seen_key(seen, rng):
+    """Seen questions, least likely to be remembered first: got wrong last
+    time, fewest times right, fewest tries, longest ago."""
+    def key(q):
+        t, right, last, ok_last = seen[q.id]
+        return (ok_last, right, t, last.timestamp() if last else 0, rng.random())
+    return key
+
+
+def _fresh_order(qs, studied, seen, rng):
+    """Order for picking: never seen from studied topics (topics in turn), then
+    seen ones from studied topics, then never seen from other topics, then the
+    rest seen."""
+    out = []
+    for inside in (True, False):
+        part = [q for q in qs if (q.id in studied) == inside]
+        out += _spread([q for q in part if q.id not in seen], rng)
+        out += sorted([q for q in part if q.id in seen], key=_seen_key(seen, rng))
+    return out
+
+
+def _quick_pool(subject_id, passages=False):
+    from models import MockJAMBQuestion as Q
+    from utils import study
+    q = study.usable(subject_id).filter((Q.question_type.is_(None)) | (Q.question_type != 'theory'),
+                                        Q.option_a.isnot(None), Q.option_b.isnot(None))
+    if not passages:
+        q = q.filter(Q.passage_id.is_(None))
+    return q.all()
+
+
+def _quick_draw(student, subject_id, n, rng):
+    """n stand-alone objective questions for one subject:
+    1. never seen, from topics the student has studied (topics in turn);
+    2. if short, questions seen before from those topics: ones they got wrong
+       before ones they got right, fewest tries and longest ago first (a
+       remembered answer mustn't lift the score);
+    3. only if those topics are still too small, never-seen questions from the
+       rest of the subject, then the rest of the subject's seen questions."""
+    from utils import study_review
+    rows = _quick_pool(subject_id)
+    order = _fresh_order(rows, study_review.studied_ids(student, subject_id),
+                         _seen_history(student, subject_id), rng)
+    pick = order[:n]
+    rng.shuffle(pick)
+    return [{'kind': 'question', 'q': q} for q in pick]
+
+
+def _scaled(sections, n, rng):
+    """{section: count} for an n-question paper with the same share of each
+    section as the full one (largest remainder; ties go either way)."""
+    full = sum(x['count'] for x in sections) or 1
+    raw = [(x['section'], x['count'] * n / full) for x in sections if x['count']]
+    out = {k: int(v) for k, v in raw}
+    left = n - sum(out.values())
+    for k, _v in sorted(raw, key=lambda kv: (-(kv[1] - int(kv[1])), rng.random()))[:left]:
+        out[k] += 1
+    return out
+
+
+def _quick_english(student, subject_id, n, rng):
+    """Use of English drawn the way JAMB sets it, smaller: each section keeps its
+    share of the 60 (a comprehension passage with 2 of its questions, 3 blanks
+    of a cloze passage, 3 on the reading text, 2 sentence interpretation, 2
+    antonyms, 2 synonyms, 3 grammar, 3 oral forms), in JAMB's order. Within each
+    section the same rule as the other subjects: never-seen questions from
+    studied topics first."""
+    from models import MockJAMBPassage
+    from utils import study_review
+    from utils.jamb_blueprint import blueprint_for, canon_section
+    from utils.mock_jamb_sitting import _current_novel_only
+    from models import Subject, db
+    subject = db.session.get(Subject, subject_id)
+    bp = blueprint_for(subject.name if subject else 'English Language')['sections']
+    want = _scaled(bp, n, rng)
+    rows = _current_novel_only(_stand_in_exam(), _quick_pool(subject_id, passages=True))
+    studied = study_review.studied_ids(student, subject_id)
+    seen = _seen_history(student, subject_id)
+    by_passage, by_section = {}, {}
+    for q in rows:
+        if q.passage_id:
+            by_passage.setdefault(q.passage_id, []).append(q)
+        else:
+            by_section.setdefault(canon_section(q.section or ''), []).append(q)
+    pmap = {p.id: p for p in MockJAMBPassage.query.filter(MockJAMBPassage.id.in_(list(by_passage) or [-1])).all()}
+    used, items = set(), []
+
+    def fresh_score(qs):                      # a passage: how new it is to the student
+        return (sum(1 for q in qs if q.id not in seen), sum(1 for q in qs if q.id in studied), rng.random())
+
+    for sec in bp:
+        k = want.get(sec['section'], 0)
+        if not k:
+            continue
+        if sec['passage']:
+            groups = [(pmap[pid], sorted(qs, key=lambda q: q.id)) for pid, qs in by_passage.items()
+                      if pid in pmap and canon_section(pmap[pid].section or '') == sec['section'] and pid not in used]
+            if not groups:
+                continue
+            p, qs = max(groups, key=lambda g: fresh_score(g[1]))
+            used.add(p.id)
+            if sec['section'] == 'cloze':
+                take = qs[:k]                 # the first blanks, in order
+            else:
+                take = sorted(_fresh_order(qs, studied, seen, rng)[:k], key=lambda q: q.id)
+            items.append({'kind': 'passage', 'passage': p, 'questions': take})
+        else:
+            pool = [q for q in by_section.get(sec['section'], []) if q.id not in used]
+            for q in _fresh_order(pool, studied, seen, rng)[:k]:
+                used.add(q.id)
+                items.append({'kind': 'question', 'q': q})
+    have = sum(len(it['questions']) if it['kind'] == 'passage' else 1 for it in items)
+    if have < n:                              # a thin section: top up from the other stand-alone questions
+        rest = [q for qs in by_section.values() for q in qs if q.id not in used]
+        for q in _fresh_order(rest, studied, seen, rng)[:n - have]:
+            items.append({'kind': 'question', 'q': q})
+    return items
+
+
+def start_quick(student, subject_ids):
+    """Open a quick paper: 35 minutes, English 20 and 12 from each other subject."""
+    from models import db, StudyPaper, Subject, local_now
+    from utils.mock_jamb_sitting import _store_paper_subject
+    cur = in_progress(student)
+    if cur is not None:
+        return cur
+    ok = {s.id for s in Subject.query.filter(Subject.id.in_(subject_ids or [-1])).all()}
+    sids = []
+    for sid in subject_ids:
+        if sid in ok and sid not in sids:
+            sids.append(sid)
+    eng = english_id(choosable_subjects(student))
+    if eng and eng in ok:
+        sids = _english_first(sids, eng)
+    sids = sids[:PAPER_SUBJECTS]
+    if not sids:
+        return None
+    paper = StudyPaper(student_id=student.id, subject_ids=','.join(map(str, sids)),
+                       duration_minutes=QUICK_MINUTES, status='In progress', answers='{}',
+                       started_at=local_now(), paper=json.dumps({'_kind': QUICK_KIND}))
+    db.session.add(paper)
+    db.session.flush()
+    rng = random.Random('quick-%s' % paper.id)
+    served_any = False
+    for sid in sids:
+        draw = _quick_english if sid == eng else _quick_draw
+        items = draw(student, sid, quick_count(sid, eng), rng)
+        if items:
+            _store_paper_subject(paper, sid, items)
+            served_any = True
+    if not served_any:
+        db.session.rollback()
+        return None
+    db.session.commit()
+    return paper
+
+
 def start(student, subject_ids):
     """Open a new practice paper (or return the one still in progress)."""
     from models import db, StudyPaper, Subject, local_now
@@ -121,7 +339,9 @@ def start(student, subject_ids):
 
 
 def _items(paper, sid):
-    from utils.mock_jamb_sitting import subject_items
+    from utils.mock_jamb_sitting import subject_items, _rebuild_from_paper
+    if is_quick(paper):                  # never topped up or re-drawn as a full paper
+        return _rebuild_from_paper(paper, sid) or ([], set())
     return subject_items(_stand_in_exam(), sid, paper)
 
 

@@ -85,7 +85,7 @@ def _paper_row(p):
     from utils import study_paper as sp
     per = sp.scores_of(p)
     return {'id': p.id, 'total': p.total_score, 'out_of': 100 * len(per),
-            'subjects': [x['name'] for x in per],
+            'subjects': [x['name'] for x in per], 'quick': sp.is_quick(p),
             'submitted_at': p.submitted_at.isoformat() if p.submitted_at else None}
 
 
@@ -636,7 +636,9 @@ def study_papers():
                           'current': cur.id if cur is not None else None,
                           'past': [_paper_row(p) for p in sp.history(st)],
                           'minutes_per_subject': sp.MINUTES_PER_SUBJECT, 'max_subjects': sp.PAPER_SUBJECTS,
-                          'full_minutes': sp.FULL_MINUTES, 'english_id': sp.english_id(sp.choosable_subjects(st))}))
+                          'full_minutes': sp.FULL_MINUTES,
+                          'quick': {'minutes': sp.QUICK_MINUTES, 'english': sp.QUICK_ENGLISH, 'other': sp.QUICK_OTHER},
+                          'english_id': sp.english_id(sp.choosable_subjects(st))}))
 
 
 @api_v1_bp.route('/study/papers', methods=['POST'])
@@ -645,7 +647,10 @@ def study_paper_start():
     from utils import study_paper as sp
     raw = body().get('subject_ids') or []
     sids = [int(x) for x in raw if str(x).isdigit()] if isinstance(raw, list) else []
-    paper = sp.start(g.api_student, sids)
+    quick = bool(body().get('quick'))
+    if quick and len(sids) != sp.PAPER_SUBJECTS:
+        return api_error('The 35-minute paper needs your four UTME subjects.', 400, 'subjects')
+    paper = (sp.start_quick if quick else sp.start)(g.api_student, sids)
     if paper is None:
         return api_error('Choose up to four subjects that have questions (Use of English is always in).', 400, 'subjects')
     return jsonify(ok=True, id=paper.id)

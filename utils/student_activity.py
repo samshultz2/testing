@@ -177,13 +177,15 @@ def timeline(student, days=30, now=None):
                        'detail': 'Score %s / 400' % (a.total_score if a.total_score is not None else '—')})
     names = {sid: n for sid, n in db.session.query(Subject.id, Subject.name).all()}
     ev.extend(_study_events(student, since, names))
+    from utils import study_paper as _sp
     for p in StudyPaper.query.filter(StudyPaper.student_id == student.id, StudyPaper.started_at >= since).all():
+        _name = '%d-minute practice paper' % _sp.QUICK_MINUTES if _sp.is_quick(p) else 'Practice paper'
         if p.submitted_at:
             n = len([x for x in (p.subject_ids or '').split(',') if x])
-            ev.append({'at': p.submitted_at, 'kind': 'study', 'icon': 'fa-file-lines', 'title': 'Practice paper (self-study)',
+            ev.append({'at': p.submitted_at, 'kind': 'study', 'icon': 'fa-file-lines', 'title': _name + ' (self-study)',
                        'detail': 'Score %s / %d' % (p.total_score if p.total_score is not None else '—', 100 * n)})
         else:
-            ev.append({'at': p.started_at, 'kind': 'study', 'icon': 'fa-file-lines', 'title': 'Started a practice paper',
+            ev.append({'at': p.started_at, 'kind': 'study', 'icon': 'fa-file-lines', 'title': 'Started a ' + _name.lower().replace('practice paper', 'practice paper'),
                        'detail': 'Not finished'})
     for d in StudyDaily.query.filter(StudyDaily.student_id == student.id, StudyDaily.completed_at.isnot(None),
                                      StudyDaily.completed_at >= since).all():
