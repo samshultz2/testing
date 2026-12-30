@@ -220,6 +220,13 @@ export default function StudySubjectScreen({ route, navigation }: any) {
       {(data.noted || []).length ? (
         <>
           <H2>Topic notes</H2>
+          {data.reading ? (
+            <Card style={{ paddingVertical: 4 }}>
+              <Row title={`Continue reading: ${data.reading.topic}`}
+                sub={`${data.reading.pct}% read${data.reading.label ? ` · stopped at ${data.reading.label}` : ''}`}
+                onPress={() => navigation.navigate('TopicNotes', { subjectId, topic: data.reading.topic })} />
+            </Card>
+          ) : null}
           <GroupedTopics groups={data.noted_groups || null} flat={data.noted}
             onOpen={(t) => navigation.navigate('TopicNotes', { subjectId, topic: t })} />
         </>

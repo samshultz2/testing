@@ -206,6 +206,12 @@
 {% if noted %}
 {% macro tgrow(t, mark, sub=False) %}<a class="tg-row{{ ' tg-sub' if sub }}" href="{{ url_for('mock_jamb_portal.study_topic_notes', subject_id=subject.id, topic=t) }}"><span class="tg-n">{{ mark }}</span><span class="tg-t"><b>{{ t }}</b><small>Lesson notes and what JAMB asked</small></span><i class="fas fa-chevron-right" aria-hidden="true"></i></a>{% endmacro %}
 <section class="ss-card" id="tgCard">
+  {% if reading %}
+  <a class="tg-row tg-resume" href="{{ url_for('mock_jamb_portal.study_topic_notes', subject_id=subject.id, topic=reading.topic) }}" style="background:#eef2ff;border-radius:12px;margin-bottom:.6rem">
+    <span class="tg-n"><i class="fas fa-bookmark" aria-hidden="true"></i></span>
+    <span class="tg-t"><b>Continue reading: {{ reading.topic }}</b><small>{{ reading.pct }}% read{% if reading.label %} · stopped at {{ reading.label }}{% endif %}</small></span>
+    <i class="fas fa-chevron-right" aria-hidden="true"></i></a>
+  {% endif %}
   <h2>Topic notes <span class="p-muted" style="font-weight:500;font-size:.8rem">— rules, examples and Learn in steps</span></h2>
   {% if noted_groups %}
   <div class="tg-bar" role="group" aria-label="Order">

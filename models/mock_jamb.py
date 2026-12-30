@@ -930,6 +930,26 @@ class TopicStepTag(db.Model):
     __table_args__ = (db.UniqueConstraint('subject_id', 'topic', 'question_id', name='unique_topic_step_tag'),)
 
 
+class StudyNotePlace(db.Model):
+    """Where a student stopped reading a topic's notes: the tab, the paragraph at
+    the top of the screen and how far into it, so the note opens there again
+    (utils/note_places.py). One row per student and topic."""
+    __tablename__ = 'study_note_places'
+    __table_args__ = (db.UniqueConstraint('student_id', 'subject_id', 'topic', name='unique_study_note_place'),
+                      db.Index('ix_study_note_places_student_at', 'student_id', 'updated_at'))
+
+    id = db.Column(db.Integer, primary_key=True)
+    student_id = db.Column(db.Integer, db.ForeignKey('students.id', ondelete='CASCADE'), nullable=False)
+    subject_id = db.Column(db.Integer, nullable=False)
+    topic = db.Column(db.String(150), nullable=False)
+    tab = db.Column(db.String(10))              # lesson | tricks | fast | past
+    block = db.Column(db.Integer)               # paragraph / list item / heading number in that tab
+    frac = db.Column(db.Float)                  # how far into that block (0-1)
+    pct = db.Column(db.Integer)                 # how far through the tab (for "62% read")
+    label = db.Column(db.String(150))           # the heading above it, shown as "Continue from …"
+    updated_at = db.Column(db.DateTime, default=datetime.now)
+
+
 class StudyNote(db.Model):
     """A student's own short note on a past question, shown when it comes back."""
     __tablename__ = 'study_notes'

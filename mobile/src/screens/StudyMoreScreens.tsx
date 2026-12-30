@@ -1,6 +1,6 @@
 // The rest of the study area: the JAMB novel, topic notes, repeated questions,
 // due for revision, the weekly plan, the class leaderboard, the English sprint and offline sets.
-import React, { useCallback, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { NOVEL_READER_CSS, NOVEL_READER_JS } from '../components/novelReader';
 import {
   addSeconds, DEFAULT_PREFS, getReading, GOALS, ReadPrefs, Reading, removeBookmark, removeWord, restartChapter, savePrefs,
@@ -15,6 +15,7 @@ import { confirm } from '../confirm';
 import { openPdf } from '../pdf';
 import WebDoc, { WebDocHandle } from '../components/WebDoc';
 import { NOVEL_MARKS_JS } from '../components/novelMarksJs';
+import { notePlaceJs } from '../components/notePlaceJs';
 import { flushMarks, marksWithPending, removeMark, saveMark } from '../offline/novelMarks';
 import { useLoad } from '../useLoad';
 import { useSavedLoad } from '../useSaved';
@@ -653,6 +654,26 @@ export function TopicNotesScreen({ route, navigation }: any) {
     }
   }, [subjectId, topic]);
   const [tab, setTab] = useState<'notes' | 'tricks' | 'fast' | 'past'>('notes');
+  // where they stopped last time (website or another phone): open that tab, then that paragraph
+  const place = useRef<any>(undefined);
+  const [top, setTop] = useState(0);
+  const [resumed, setResumed] = useState<string | null>(null);
+  if (data && place.current === undefined) {
+    place.current = data.place || null;
+    const t = data.place ? (data.place.tab === 'lesson' ? 'notes' : data.place.tab) : null;
+    if (t && t !== tab) setTab(t);
+    if (data.place) setResumed(data.place.label || '');
+  }
+  useEffect(() => {                                       // the "picked up" bar goes after a few seconds
+    if (resumed === null) return;
+    const id = setTimeout(() => setResumed(null), 9000);
+    return () => clearTimeout(id);
+  }, [resumed]);
+  const onPlace = (m: any) => {
+    if (m?.type !== 'place') return;
+    place.current = { ...m, tab: m.tab };
+    api.post(`/study/subjects/${subjectId}/notes/place`, { ...m, topic }).catch(() => {});
+  };
   if (error) return <Screen><ErrorBox message={error} onRetry={reload} /></Screen>;
   if (loading || !data) return <Loading page />;
   // a note may carry "Easy ways to remember" after the marker: its own tab
@@ -704,7 +725,17 @@ export function TopicNotesScreen({ route, navigation }: any) {
           ))}
         </View>
       ) : null}
-      <WebDoc key={cur} base={baseUrl} body={h} />
+      {resumed !== null ? (
+        <Pressable onPress={() => { place.current = null; setResumed(null); api.post(`/study/subjects/${subjectId}/notes/place`, { topic, tab: 'lesson', block: 0, frac: 0, pct: 0 }).catch(() => {}); setTop((n) => n + 1); }}
+          accessibilityRole="button" accessibilityLabel="Start from the top"
+          style={{ marginHorizontal: 10, marginTop: 8, borderRadius: 12, paddingVertical: 8, paddingHorizontal: 12, backgroundColor: tbg('#1e1b4b'), flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+          <Icon name="bookmark" size={15} color="#fff" />
+          <Text numberOfLines={1} style={{ flex: 1, color: tfg('#fff'), fontSize: 12.5 }}>Picked up where you stopped{resumed ? `: ${resumed}` : ''}.</Text>
+          <Text style={{ color: tfg('#fff'), fontSize: 12.5, fontWeight: '800' }}>Start from the top</Text>
+        </Pressable>
+      ) : null}
+      <WebDoc key={`${cur}-${top}`} base={baseUrl} onMessage={onPlace}
+        body={h + notePlaceJs(cur === 'notes' ? 'lesson' : cur, place.current)} />
       <View style={{ padding: 10, borderTopWidth: 1, borderTopColor: C.line }}>
         <Button title={n ? `Start the ${n} questions` : 'Practise this topic'} onPress={async () => {
           // offline: practise from the subject saved on this phone

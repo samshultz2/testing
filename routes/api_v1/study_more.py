@@ -489,9 +489,20 @@ def study_topic_notes(subject_id):
             steps = {'done': pr['done'], 'total': pr['total'], 'mastered': pr['mastered']}
     from utils import ready_notes as rn
     fast = rn.shortcuts_for(subject, topic)                   # their own "Shortcuts" tab in the app
+    from utils import note_places as np_
     return jsonify(subject=subject.name, topic=topic, lesson=str(tn.render(note.body)) if note else '',
+                   place=np_.get(g.api_student, subject_id, topic),
                    shortcuts=str(tn.render(fast)) if fast else '',
                    facts=plain(items), total=len(tn.topic_questions(subject_id, topic)), steps=steps)
+
+
+@api_v1_bp.route('/study/subjects/<int:subject_id>/notes/place', methods=['POST'])
+@student_required
+def study_note_place(subject_id):
+    """Remember where the student stopped reading this topic's notes."""
+    from utils import note_places as np_
+    d = body()
+    return jsonify(ok=np_.save(g.api_student, subject_id, d.get('topic'), d))
 
 
 @api_v1_bp.route('/study/subjects/<int:subject_id>/steps')

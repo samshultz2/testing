@@ -4874,8 +4874,12 @@ def study_subject(subject_id):
             revise = {}
         from utils import topic_groups as _tg
         noted = _published_note_topics(subject_id)
+        from utils import note_places as _np
+        reading = _np.last(student, subject_id)
+        if reading and reading['topic'] not in noted:
+            reading = None                              # that note is gone (unpublished or deleted)
         return render_template('mock_jamb/study_subject.html', student=student, subject=subject, revise=revise,
-                               has_sheet=_fs.has_sheet(subject_id),
+                               has_sheet=_fs.has_sheet(subject_id), reading=reading,
                                due=len(study.due_ids(student, subject_id)),
                                topics=study.topic_stats(student, subject_id),
                                opts=study.filter_options(subject_id),
@@ -6647,10 +6651,27 @@ def study_topic_notes(subject_id):
         if note is not None:
             from utils import topic_steps as ts
             steps = ts.progress(student, subject_id, topic, note=note)
+        from utils import note_places as _np
         return render_template('mock_jamb/study_topic_notes.html', student=student, subject=subject, topic=topic,
                                note=note, lesson=lesson, tricks=tricks, shortcuts=shortcuts, items=items, steps=steps,
+                               place=_np.get(student, subject_id, topic),
                                total=len(tn.topic_questions(subject_id, topic)),
                                plan_n=plan_n if plan_n and 0 < plan_n <= 100 else None)
+    return _inner()
+
+
+@mock_jamb_portal_bp.route('/study/<int:subject_id>/notes/place', methods=['POST'])
+def study_note_place(subject_id):
+    """Remember where the student stopped reading this topic's notes."""
+    from routes.cbt import cbt_login_required
+
+    @cbt_login_required
+    @csrf_protect
+    def _inner():
+        from utils import note_places as _np
+        d = request.get_json(silent=True) or {}
+        ok = _np.save(_study_student(), subject_id, d.get('topic'), d)
+        return jsonify(ok=ok)
     return _inner()
 
 

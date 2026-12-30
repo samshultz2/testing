@@ -267,7 +267,11 @@ def study_subject(subject_id):
     from utils import fact_sheets
     from utils.topic_groups import groups as _groups
     noted = sorted(_published_note_topics(subject_id))
-    return jsonify(plain({'subject': {'id': subject.id, 'name': subject.name},
+    from utils import note_places as _np
+    reading = _np.last(st, subject_id)
+    if reading and reading['topic'] not in noted:
+        reading = None                                  # that note is gone
+    return jsonify(plain({'subject': {'id': subject.id, 'name': subject.name}, 'reading': reading,
                           'sheet': fact_sheets.has_sheet(subject_id),
                           'bookmarks': _study_bookmark_count(st, subject_id),
                           'noted': noted,
