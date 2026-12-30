@@ -546,7 +546,7 @@ def timing(paper):
             tot, n = subj[sid]
             per.append({'subject_id': sid, 'name': names.get(sid, ''), 'seconds': tot, 'questions': n,
                         'average': round(tot / n) if n else 0})
-    tops = [{'subject': names.get(sid, ''), 'topic': top, 'average': round(t / n), 'questions': n, 'right': r}
+    tops = [{'subject_id': sid, 'subject': names.get(sid, ''), 'topic': top, 'average': round(t / n), 'questions': n, 'right': r}
             for (sid, top), (t, n, r) in topics.items() if n >= 2]
     slow = sorted([x for x in tops if x['average'] >= SLOW_SECONDS], key=lambda x: -x['average'])[:6]
     total = sum(x['seconds'] for x in per)

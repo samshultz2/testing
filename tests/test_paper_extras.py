@@ -124,3 +124,18 @@ def test_staff_activity_shows_trend(app, client, four, auth_client, school):  # 
     assert 'id="ppTrend"' in page and 'paper_trend.js' in page
     d = client.get('/api/v1/staff/site/cbt/activity/%d' % stid, headers=_hdr(client, 'sapp_admin')).get_json()
     assert len(d['trend']) == 2 and d['trend'][0]['kind'] == 'quick' and len(d['trend'][0]['subjects']) == 4
+
+
+def test_good_paper_still_points_to_notes(app, client, four):
+    """No topic under half right: the result still lists the topics where marks were lost, with notes."""
+    _c, sids, stid = four
+    tok = _tok(app, client, stid)
+    pid = client.post('/api/v1/study/papers', headers=_h(tok), json={'subject_ids': sids, 'kind': 'quick'}).get_json()['id']
+    qs = _qs(client.get('/api/v1/study/papers/%d' % pid, headers=_h(tok)).get_json())
+    ans = {str(x['id']): 'A' for x in qs}
+    ans[str(qs[0]['id'])] = 'B'                                   # one slip
+    client.post('/api/v1/study/papers/%d/submit' % pid, headers=_h(tok), json={'answers': ans, 'times': {str(x['id']): 60 for x in qs}})
+    page = _c.get('/exam/mock-jamb/study/paper/%d' % pid).get_data(as_text=True)
+    assert 'Topics to work on' not in page and 'Topics to revise' in page and 'Key points' in page
+    score = client.get('/api/v1/study/papers/%d?part=score' % pid, headers=_h(tok)).get_json()
+    assert score['timing']['slow_topics'] and all('subject_id' in t for t in score['timing']['slow_topics'])

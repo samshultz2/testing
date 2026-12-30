@@ -488,12 +488,7 @@ export function PaperResultScreen({ route, navigation }: any) {
                   <View key={t.topic} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 3 }}>
                     <Text style={{ flex: 1, color: C.ink }}>{t.topic}</Text>
                     <Text style={{ color: tfg(t.pct < 30 ? C.bad : C.warn), fontWeight: '700', marginRight: 8 }}>{t.right} of {t.total}</Text>
-                    <Pressable onPress={() => navigation.navigate('TopicNotes', { subjectId: x.sid, topic: t.topic })} accessibilityRole="button"
-                      accessibilityLabel={`Key points for ${t.topic}`} hitSlop={6}
-                      style={{ flexDirection: 'row', alignItems: 'center', backgroundColor: C.soft, borderRadius: 999, paddingHorizontal: 9, paddingVertical: 4 }}>
-                      <Icon name="book-outline" size={13} color={C.brandDark} style={{ marginRight: 4 }} />
-                      <Text style={{ color: C.brandDark, fontWeight: '700', fontSize: 12 }}>Key points</Text>
-                    </Pressable>
+                    <KeyPoints onPress={() => navigation.navigate('TopicNotes', { subjectId: x.sid, topic: t.topic })} topic={t.topic} />
                   </View>
                 ))}
               </View>
@@ -502,7 +497,25 @@ export function PaperResultScreen({ route, navigation }: any) {
             {data.weak_n ? <Button title="Practise these topics · new questions" icon="locate-outline" style={{ marginTop: 8 }}
               onPress={() => navigation.navigate('Practice', { source: `/study/papers/${id}/weak`, title: 'Weak topics' })} /> : null}
           </Card>
-        ) : null;
+        ) : (() => {
+          // no weak topic: still point to the notes for every topic where marks were lost
+          const slips = data.subjects.flatMap((s: any) => (s.topics || []).filter((t: any) => t.right < t.total)
+            .map((t: any) => ({ ...t, sid: s.subject_id, subject: s.name, lost: t.total - t.right })))
+            .sort((a: any, b: any) => b.lost - a.lost).slice(0, 8);
+          return slips.length ? (
+            <Card>
+              <H2>Topics to revise</H2>
+              {slips.map((t: any) => (
+                <View key={`${t.sid}-${t.topic}`} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 3 }}>
+                  <Text style={{ flex: 1, color: C.ink }}>{t.topic} <Text style={{ color: C.muted }}>({t.subject})</Text></Text>
+                  <Text style={{ color: tfg(C.warn), fontWeight: '700', marginRight: 8 }}>{t.right} of {t.total}</Text>
+                  <KeyPoints onPress={() => navigation.navigate('TopicNotes', { subjectId: t.sid, topic: t.topic })} topic={t.topic} />
+                </View>
+              ))}
+              <P muted>No weak topics — well done. You still lost marks here: a quick read of the key points fixes most slips.</P>
+            </Card>
+          ) : null;
+        })();
       })()}
       {(() => {
         const h = data.habits?.counts;
@@ -521,7 +534,7 @@ export function PaperResultScreen({ route, navigation }: any) {
           </Card>
         );
       })()}
-      {data.timing ? <TimeCard t={data.timing} /> : null}
+      {data.timing ? <TimeCard t={data.timing} notes={(sid: number, topic: string) => navigation.navigate('TopicNotes', { subjectId: sid, topic })} /> : null}
       {data.wrong ? (
         <Button title={`Practise the ${data.wrong} you missed`} kind="ghost" style={{ marginTop: 10 }}
           onPress={() => navigation.navigate('Practice', { source: `/study/papers/${id}/mistakes`, title: 'Paper mistakes' })} />
@@ -531,7 +544,18 @@ export function PaperResultScreen({ route, navigation }: any) {
   );
 }
 
-function TimeCard({ t }: { t: any }) {
+/** The small "Key points" chip that opens a topic's notes. */
+function KeyPoints({ onPress, topic }: { onPress: () => void; topic: string }) {
+  return (
+    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={`Key points for ${topic}`} hitSlop={6}
+      style={{ flexDirection: 'row', alignItems: 'center', backgroundColor: C.soft, borderRadius: 999, paddingHorizontal: 9, paddingVertical: 4 }}>
+      <Icon name="book-outline" size={13} color={C.brandDark} style={{ marginRight: 4 }} />
+      <Text style={{ color: C.brandDark, fontWeight: '700', fontSize: 12 }}>Key points</Text>
+    </Pressable>
+  );
+}
+
+function TimeCard({ t, notes }: { t: any; notes?: (sid: number, topic: string) => void }) {
   const tone = (a: number) => (a > 1.5 * t.pace ? C.bad : a > t.pace ? tfg('#b45309') : C.good);
   return (
     <Card>
@@ -550,9 +574,12 @@ function TimeCard({ t }: { t: any }) {
         <View style={{ marginTop: 8 }}>
           <Text style={{ fontWeight: '700', color: C.ink, marginBottom: 4 }}>Topics that slowed you down</Text>
           {t.slow_topics.map((x: any, k: number) => (
-            <Text key={k} style={{ color: C.ink, fontSize: 13, marginBottom: 3 }}>• {x.topic} <Text style={{ color: C.muted }}>({x.subject})</Text> · {x.average} s a question · {x.right} of {x.questions} right</Text>
+            <View key={k} style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 5 }}>
+              <Text style={{ flex: 1, color: C.ink, fontSize: 13 }}>• {x.topic} <Text style={{ color: C.muted }}>({x.subject})</Text> · {x.average} s a question · {x.right} of {x.questions} right</Text>
+              {notes && x.subject_id ? <View style={{ marginLeft: 8 }}><KeyPoints onPress={() => notes(x.subject_id, x.topic)} topic={x.topic} /></View> : null}
+            </View>
           ))}
-          <Text style={{ color: C.muted, fontSize: 12, marginTop: 4 }}>Practise these with short timed quizzes, so the steps become quick.</Text>
+          <Text style={{ color: C.muted, fontSize: 12, marginTop: 4 }}>Read the key points for the quick methods, then practise with short timed quizzes.</Text>
         </View>
       ) : null}
     </Card>

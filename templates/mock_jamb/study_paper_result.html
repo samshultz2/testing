@@ -70,6 +70,17 @@
     <small class="sa-muted">Under {{ weak_pct }}% right in this paper. Read each topic's key points first, then practise it.</small>
     {% if weak_n %}<a class="sa-btn" style="display:flex;justify-content:center;gap:.4rem;margin-top:.7rem;text-decoration:none" href="{{ url_for('mock_jamb_portal.study_paper_weak', paper_id=paper.id) }}"><i class="fas fa-bullseye" aria-hidden="true"></i> Practise these topics · new questions</a>{% endif %}
   </section>
+  {% else %}{% set slips = [] %}{% for p in per %}{% for t in p.topics or [] %}{% if t.right < t.total %}{% set _ = slips.append((t.total - t.right, p, t)) %}{% endif %}{% endfor %}{% endfor %}
+  {% if slips %}
+  <h2 class="sa-h">Topics to revise</h2>
+  <section class="sa-card">
+    {% for lost, p, t in (slips|sort(attribute='0', reverse=true))[:8] %}
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:.5rem;font-size:.9rem;padding:.2rem 0"><span style="flex:1">{{ t.topic }} <span class="sa-muted">({{ p.name }})</span></span><span class="mid" style="white-space:nowrap">{{ t.right }} of {{ t.total }}</span>
+      <a class="pr-kp" href="{{ url_for('mock_jamb_portal.study_topic_notes', subject_id=p.subject_id, topic=t.topic) }}"><i class="fas fa-book-open" aria-hidden="true"></i> Key points</a></div>
+    {% endfor %}
+    <small class="sa-muted">No weak topics — well done. You still lost marks here: a quick read of the key points fixes most slips.</small>
+  </section>
+  {% endif %}
   {% endif %}
   {% if habits.tracked and (habits.counts.unsure_right or habits.counts.unsure_wrong or habits.counts.right_to_wrong or habits.counts.wrong_to_right) %}
   <h2 class="sa-h">How sure you were</h2>
@@ -91,8 +102,8 @@
     {% endfor %}
     {% if timing.slow_topics %}
     <h3 class="pr-h3">Topics that slowed you down</h3>
-    <ul class="pr-list">{% for t in timing.slow_topics %}<li><b>{{ t.topic }}</b> <span class="sa-muted">({{ t.subject }})</span> · {{ t.average }} s a question · {{ t.right }} of {{ t.questions }} right</li>{% endfor %}</ul>
-    <p class="sa-muted" style="margin:.4rem 0 0;font-size:.82rem">Practise these with short timed quizzes, so the steps become quick.</p>
+    <ul class="pr-list">{% for t in timing.slow_topics %}<li><b>{{ t.topic }}</b> <span class="sa-muted">({{ t.subject }})</span> · {{ t.average }} s a question · {{ t.right }} of {{ t.questions }} right{% if t.subject_id %} <a class="pr-kp" href="{{ url_for('mock_jamb_portal.study_topic_notes', subject_id=t.subject_id, topic=t.topic) }}"><i class="fas fa-book-open" aria-hidden="true"></i> Key points</a>{% endif %}</li>{% endfor %}</ul>
+    <p class="sa-muted" style="margin:.4rem 0 0;font-size:.82rem">Read the key points for the quick methods, then practise with short timed quizzes.</p>
     {% endif %}
     {% if timing.slow_questions %}
     <h3 class="pr-h3">Your 5 longest questions</h3>
