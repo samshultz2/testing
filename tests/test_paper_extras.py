@@ -120,10 +120,13 @@ def test_staff_activity_shows_trend(app, client, four, auth_client, school):  # 
         pid = client.post('/api/v1/study/papers', headers=_h(tok), json={'subject_ids': sids, 'kind': 'quick'}).get_json()['id']
         qs = _qs(client.get('/api/v1/study/papers/%d' % pid, headers=_h(tok)).get_json())
         client.post('/api/v1/study/papers/%d/submit' % pid, headers=_h(tok), json={'answers': {str(x['id']): 'A' for x in qs[:10]}})
+    empty = client.post('/api/v1/study/papers', headers=_h(tok), json={'subject_ids': sids, 'kind': 'quick'}).get_json()['id']
+    client.post('/api/v1/study/papers/%d/submit' % empty, headers=_h(tok), json={'answers': {}})   # left empty: scores 0
     page = auth_client.get('/cbt/activity/%d' % stid).get_data(as_text=True)
     assert 'id="ppTrend"' in page and 'paper_trend.js' in page
     d = client.get('/api/v1/staff/site/cbt/activity/%d' % stid, headers=_hdr(client, 'sapp_admin')).get_json()
     assert len(d['trend']) == 2 and d['trend'][0]['kind'] == 'quick' and len(d['trend'][0]['subjects']) == 4
+    assert d['n_papers'] == 2 and empty not in [x['id'] for x in d['papers']]     # the all-zero paper is left out
 
 
 def test_good_paper_still_points_to_notes(app, client, four):

@@ -43,6 +43,7 @@ import { AppLock, NotificationsScreen, OfflineBar, OutboxScreen, ScanScreen, Sea
 import { touchWatch } from './src/touch';
 import { navRef, openPath, rootNav, startNotifications } from './src/push';
 import { startAutoUpdate } from './src/autoUpdate';
+import UpdatingCover from './src/components/UpdatingCover';
 import { report, setScreen, startProblemReports } from './src/crash';
 import { startOutbox } from './src/outbox';
 import { biometricsReady, lockPref } from './src/native';
@@ -684,6 +685,7 @@ export default function App() {
           <Root />
           <SignedInExtras />
         </NavigationContainer>
+        <UpdatingCover />
       </AuthProvider>
       </View>
     </SafeAreaProvider>

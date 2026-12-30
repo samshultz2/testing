@@ -187,7 +187,9 @@ def test_scores_kept_with_topics_history_and_staff_page(app, client, four, auth_
         d = client.get('/api/v1/study/papers/%d' % pid, headers=_h(tok)).get_json()
         assert d['look']['name'] == '35-minute paper' and d['look']['color'] == sp.LOOK['quick']['color']
         qs = [q for s in d['subjects'] for g in s['groups'] for q in g['questions']]
-        client.post('/api/v1/study/papers/%d/submit' % pid, headers=_h(tok), json={'answers': {str(q['id']): 'B' for q in qs[:3]}})
+        ans = {str(q['id']): 'B' for q in qs[:3]}
+        ans[str(qs[0]['id'])] = 'A'                               # one right, so it isn't an all-zero paper
+        client.post('/api/v1/study/papers/%d/submit' % pid, headers=_h(tok), json={'answers': ans})
         done = client.get('/api/v1/study/papers/%d' % pid, headers=_h(tok)).get_json()
         assert done['look']['kind'] == 'quick'
         t1 = done['subjects'][0]['topics']

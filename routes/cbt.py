@@ -1835,11 +1835,11 @@ def student_activity_detail(student_id):
     failed = sa.failed_logins([st.id], days).get(st.id, 0)
     weak, studied_n = sa.struggling(st)
     idle = bool(online and pres.last_seen < now - timedelta(minutes=sa.IDLE_MINUTES))
-    try:                                         # their own practice papers, every one kept
+    try:                                         # their own practice papers (not ones left empty)
         from utils import study_paper as _sp
-        papers = [_sp.summary(p) for p in _sp.history(st, limit=20)]
-        n_papers = len(_sp.history(st, limit=None))
-        trend = _sp.trend(st)
+        papers = [_sp.summary(p) for p in _sp.history(st, limit=20, scored=True)]   # all-zero papers left out
+        n_papers = len(_sp.history(st, limit=None, scored=True))
+        trend = _sp.trend(st, scored=True)
     except Exception:
         db.session.rollback()
         papers, n_papers, trend = [], 0, []

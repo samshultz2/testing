@@ -123,11 +123,15 @@ def in_progress(student):
             .order_by(StudyPaper.id.desc()).first())
 
 
-def history(student, limit=10):
-    """Marked papers, newest first; every paper is kept (limit=None for all)."""
+def history(student, limit=10, scored=False):
+    """Marked papers, newest first; every paper is kept (limit=None for all).
+    scored=True leaves out papers that scored nothing at all (left empty), for
+    the staff activity page."""
     from models import StudyPaper
-    q = (StudyPaper.query.filter_by(student_id=student.id, status='Submitted')
-         .order_by(StudyPaper.submitted_at.desc()))
+    q = StudyPaper.query.filter_by(student_id=student.id, status='Submitted')
+    if scored:
+        q = q.filter(StudyPaper.total_score > 0)
+    q = q.order_by(StudyPaper.submitted_at.desc())
     return q.limit(limit).all() if limit else q.all()
 
 
@@ -900,10 +904,10 @@ def weak_set(paper, student, limit=WEAK_SET):
 
 
 # ---- score trend -------------------------------------------------------------
-def trend(student, limit=30):
+def trend(student, limit=30, scored=False):
     """Marked papers, oldest first, for the trend chart: each paper's kind,
     colour, date, total and each subject's score (out of 100)."""
-    rows = list(reversed(history(student, limit=limit)))
+    rows = list(reversed(history(student, limit=limit, scored=scored)))
     out = []
     for p in rows:
         lk = look(p)

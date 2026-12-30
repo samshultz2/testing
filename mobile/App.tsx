@@ -61,6 +61,7 @@ import { rememberRhythm, schedule } from './src/remind';
 import { ChallengeScreen, ChallengesScreen } from './src/screens/ChallengeScreens';
 import { navRef, startUpdates } from './src/updates';
 import { startAutoUpdate } from './src/autoUpdate';
+import UpdatingCover from './src/components/UpdatingCover';
 import { report, setScreen, startProblemReports } from './src/crash';
 import { DARK, tbg, tfg } from './src/theme';
 
@@ -234,6 +235,7 @@ export default function App() {
           <StatusBar style={DARK ? 'light' : 'dark'} />
           <Root />
         </NavigationContainer>
+        <UpdatingCover />
       </AuthProvider>
     </SafeAreaProvider>
     </ErrorBoundary>
