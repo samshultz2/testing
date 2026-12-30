@@ -317,3 +317,8 @@ def test_not_learnt_on_the_revise_page_and_app(app, four):
     d = client.get('/api/v1/study/revise', headers=_h(tok)).get_json()
     assert d['topics'] == [] and d['not_learnt_total'] == 1
     assert d['not_learnt'][0]['topic'] == 'T1' and d['not_learnt'][0]['wrong'] == 3 and d['studied_min'] == 5
+
+
+def test_weekend_review_is_up_to_30_questions():
+    assert sr.REVIEW_MAX == 30
+    assert sr.REVIEW_TOPICS * sr.PER_WEEK_TOPIC >= sr.REVIEW_MAX    # a full week can fill all 30

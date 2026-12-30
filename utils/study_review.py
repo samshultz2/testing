@@ -18,7 +18,7 @@
    papers included, moves its revision date.
 
 2. **Weekend review.** On Saturday and Sunday a fixed set (like the Daily
-   mix) of up to 25 objective questions: for each topic practised Monday to
+   mix) of up to 30 objective questions: for each topic practised Monday to
    Sunday, a question the student got wrong this week (asked again) and two
    they haven't seen this week, then one or two from each older topic that's
    due. Stored one row per student per week (``study_weekly``).
@@ -36,7 +36,7 @@ STUDIED_MIN = 5                    # answers "on purpose" before a topic counts 
 MIXED_MODES = ('paper', 'daily', 'challenge', 'review')   # answers that don't make a topic studied
 NOT_LEARNT_SHOWN = 8
 
-REVIEW_MAX = 25                    # questions in a weekend review
+REVIEW_MAX = 30                    # questions in a weekend review
 PER_WEEK_TOPIC = 3                 # one missed this week + two not seen this week
 PER_DUE_TOPIC = 2
 REVIEW_TOPICS = 10                 # this week's topics in the review, most missed first
