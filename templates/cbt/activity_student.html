@@ -63,6 +63,8 @@
 .as-dev .warn{color:#b45309;font-weight:700}
 @media (max-width:560px){.as-sub{grid-template-columns:minmax(0,1fr) 46px 80px}.as-sub .as-spark{display:none}}
 @media (max-width:560px){.as-ev{grid-template-columns:44px 30px minmax(0,1fr);gap:.45rem}.as-ev .ic{width:30px;height:30px}}
+.pp-tk{display:flex;gap:.35rem;flex-wrap:wrap;margin:.3rem 0 .5rem}.pp-tk button{border:1px solid #e2e8f0;background:#fff;border-radius:999px;padding:.2rem .65rem;font-size:.8rem;font-weight:600;color:#334155;cursor:pointer}
+.pp-tk button.on{background:#4f46e5;border-color:#4f46e5;color:#fff}
 </style>
 {% endblock %}
 {% block content %}
@@ -194,6 +196,12 @@
   {% if papers %}
   <section class="as-card" style="margin-bottom:1rem" aria-label="Practice papers">
     <h2>Practice papers <small>{{ n_papers }} sat{% if n_papers > papers|length %} · latest {{ papers|length }} shown{% endif %}</small></h2>
+    {% if trend|length >= 2 %}
+    <div class="pp-tk" id="ppTrendKinds" role="tablist" aria-label="Paper type"></div>
+    <div style="position:relative;height:200px;margin-bottom:.4rem"><canvas id="ppTrend" data-who="their" role="img" aria-label="Each subject's score in {{ st.first_name }}'s practice papers over time"></canvas></div>
+    <small class="muted" id="ppTrendNote"></small>
+    <script type="application/json" id="ppTrendData">{{ trend|tojson }}</script>
+    {% endif %}
     {% for p in papers %}
     <div style="padding:.55rem 0;border-top:1px solid #eef2f7">
       <div class="as-kv"><span><b style="color:{{ p.color }}"><i class="fas {{ p.fa }}" aria-hidden="true"></i> {{ p.name }}</b> <small class="muted">{{ p.submitted_at.strftime('%a %d %b %Y, %H:%M') if p.submitted_at }} · {{ p.tag }}</small></span><b>{{ p.total }} / {{ p.out_of }}</b></div>
@@ -238,4 +246,8 @@
     {% endfor %}
   </section>
 </div>
+{% endblock %}
+{% block extra_js %}{% if papers and trend|length >= 2 %}
+<script src="{{ url_for('static', filename='vendor/chart.umd.min.js') }}"></script>
+<script src="{{ url_for('static', filename='js/paper_trend.js') }}"></script>{% endif %}
 {% endblock %}

@@ -6,6 +6,7 @@ from models import db, MockJAMBQuestion, StudyPaper, StudyPaperTime
 from tests.test_api_v1_auth import _h
 from tests.test_api_v1_study_more import _tok
 from tests.test_study_more import four  # noqa: F401  (fixture)
+from tests.test_api_v1_staff import school  # noqa: F401  (fixture)
 from utils import study_paper as sp
 
 H = {'X-CSRFToken': 'tok'}
@@ -109,3 +110,17 @@ def test_trend_and_offline_paper(app, client, four):
         client.post('/api/v1/study/papers', headers=_h(tok), json={'subject_ids': sids, 'kind': 'quick', 'offline': True})
     r = client.post('/api/v1/study/papers', headers=_h(tok), json={'subject_ids': sids, 'kind': 'quick', 'offline': True})
     assert r.status_code == 400 and r.get_json()['code'] == 'full'
+
+
+def test_staff_activity_shows_trend(app, client, four, auth_client, school):  # noqa: F811
+    from tests.test_api_v1_staff_site import _hdr
+    _c, sids, stid = four
+    tok = _tok(app, client, stid)
+    for _ in range(2):
+        pid = client.post('/api/v1/study/papers', headers=_h(tok), json={'subject_ids': sids, 'kind': 'quick'}).get_json()['id']
+        qs = _qs(client.get('/api/v1/study/papers/%d' % pid, headers=_h(tok)).get_json())
+        client.post('/api/v1/study/papers/%d/submit' % pid, headers=_h(tok), json={'answers': {str(x['id']): 'A' for x in qs[:10]}})
+    page = auth_client.get('/cbt/activity/%d' % stid).get_data(as_text=True)
+    assert 'id="ppTrend"' in page and 'paper_trend.js' in page
+    d = client.get('/api/v1/staff/site/cbt/activity/%d' % stid, headers=_hdr(client, 'sapp_admin')).get_json()
+    assert len(d['trend']) == 2 and d['trend'][0]['kind'] == 'quick' and len(d['trend'][0]['subjects']) == 4

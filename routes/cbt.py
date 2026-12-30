@@ -1839,9 +1839,10 @@ def student_activity_detail(student_id):
         from utils import study_paper as _sp
         papers = [_sp.summary(p) for p in _sp.history(st, limit=20)]
         n_papers = len(_sp.history(st, limit=None))
+        trend = _sp.trend(st)
     except Exception:
         db.session.rollback()
-        papers, n_papers = [], 0
+        papers, n_papers, trend = [], 0, []
     try:                                         # how far they are in the JAMB novel
         from utils.novel_plan import teacher_view
         novel = teacher_view(st)
@@ -1849,7 +1850,7 @@ def student_activity_detail(student_id):
         db.session.rollback()
         novel = None
     return render_template('cbt/activity_student.html', st=st, where=where, pres=pres, online=online, idle=idle, novel=novel,
-                           last_login=logins, groups=groups, papers=papers, n_papers=n_papers, days=days, n_logins=n_logins, n_answers=n_answers,
+                           last_login=logins, groups=groups, papers=papers, n_papers=n_papers, trend=trend, days=days, n_logins=n_logins, n_answers=n_answers,
                            days_active=days_active, ago=sa.ago, today=now.date(), perf=perf, spent=spent, weak=weak, studied_n=studied_n,
                            hours=hours, devices=sdev.for_student(st.id), failed=failed,
                            sessions=[{'kind': t.kind, 'device': t.device, 'created_at': t.created_at, 'last_used_at': t.last_used_at}
