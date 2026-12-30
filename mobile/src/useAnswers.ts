@@ -11,7 +11,7 @@ export function useAnswers(path: string, initial: Record<string, string> = {}) {
   const busy = useRef(false);
 
   const flush = useCallback(async () => {
-    if (busy.current) return;
+    if (busy.current || !path) return;          // no path: kept on the phone only (a paper sat offline)
     const batch = pending.current;
     if (!Object.keys(batch).length) return;
     pending.current = {};

@@ -31,6 +31,10 @@
 .pr-why[disabled]{opacity:.6;cursor:default}
 .pr-ok{margin:0 1rem .6rem}.pr-oksum{cursor:pointer;font-weight:700;font-size:.9rem;color:#15803d;padding:.5rem 0;list-style:revert}
 .pr-msg{margin-top:.6rem;font-size:.85rem;color:#64748b}.pr-msg.bad{color:#b91c1c}
+.pr-kp{flex:none;font-size:.78rem;font-weight:700;color:#4f46e5;text-decoration:none;background:#eef2ff;border-radius:999px;padding:.15rem .55rem}
+.pr-tags{display:flex;flex-wrap:wrap;gap:.3rem;margin-bottom:.35rem}.pr-tag{font-size:.74rem;font-weight:700;border-radius:999px;padding:.1rem .5rem}
+.pr-tag.u{background:#fef3c7;color:#92400e}.pr-tag.rw{background:#fee2e2;color:#991b1b}.pr-tag.wr{background:#dcfce7;color:#166534}
+[data-theme=dark] .pr-kp{background:#1e1b4b;color:#c7d2fe}
 </style>{% endblock %}
 {% block content %}
 {% set total = per|sum(attribute='score') %}
@@ -60,9 +64,20 @@
   <section class="sa-card">
     {% for p in per %}{% set w = (p.topics or [])|selectattr('pct', 'lt', weak_pct)|list %}{% if w %}
     <div style="margin-bottom:.6rem"><b>{{ p.name }}</b>
-      {% for t in w %}<div style="display:flex;justify-content:space-between;gap:.5rem;font-size:.9rem;padding:.15rem 0"><span>{{ t.topic }}</span><span class="{{ 'bad' if t.pct < 30 else 'mid' }}" style="white-space:nowrap">{{ t.right }} of {{ t.total }}</span></div>{% endfor %}
+      {% for t in w %}<div style="display:flex;align-items:center;justify-content:space-between;gap:.5rem;font-size:.9rem;padding:.2rem 0"><span style="flex:1">{{ t.topic }}</span><span class="{{ 'bad' if t.pct < 30 else 'mid' }}" style="white-space:nowrap">{{ t.right }} of {{ t.total }}</span>
+        <a class="pr-kp" href="{{ url_for('mock_jamb_portal.study_topic_notes', subject_id=p.subject_id, topic=t.topic) }}"><i class="fas fa-book-open" aria-hidden="true"></i> Key points</a></div>{% endfor %}
     </div>{% endif %}{% endfor %}
-    <small class="sa-muted">Under {{ weak_pct }}% right in this paper. Practise these topics, then try another paper.</small>
+    <small class="sa-muted">Under {{ weak_pct }}% right in this paper. Read each topic's key points first, then practise it.</small>
+    {% if weak_n %}<a class="sa-btn" style="display:flex;justify-content:center;gap:.4rem;margin-top:.7rem;text-decoration:none" href="{{ url_for('mock_jamb_portal.study_paper_weak', paper_id=paper.id) }}"><i class="fas fa-bullseye" aria-hidden="true"></i> Practise these topics · new questions</a>{% endif %}
+  </section>
+  {% endif %}
+  {% if habits.tracked and (habits.counts.unsure_right or habits.counts.unsure_wrong or habits.counts.right_to_wrong or habits.counts.wrong_to_right) %}
+  <h2 class="sa-h">How sure you were</h2>
+  <section class="sa-card">
+    {% if habits.counts.unsure_right %}<p style="margin:0 0 .5rem"><b class="mid">{{ habits.counts.unsure_right }} right, but you weren't sure.</b> Lucky guesses are tomorrow's mistakes — look at them again below.</p>{% endif %}
+    {% if habits.counts.unsure_wrong %}<p style="margin:0 0 .5rem"><b>{{ habits.counts.unsure_wrong }} flagged as unsure and wrong.</b> Good instinct — these are the topics to read up.</p>{% endif %}
+    {% if habits.counts.right_to_wrong or habits.counts.wrong_to_right %}<p style="margin:0">You changed <b class="no">{{ habits.counts.right_to_wrong }} right answer{{ '' if habits.counts.right_to_wrong == 1 else 's' }} to wrong</b> and <b class="ok">{{ habits.counts.wrong_to_right }} wrong to right</b>.
+      {% if habits.counts.right_to_wrong > habits.counts.wrong_to_right %}Your first answer is usually better — change it only when you find a real mistake.{% elif habits.counts.wrong_to_right %}Checking is paying off for you.{% endif %}</p>{% endif %}
   </section>
   {% endif %}
   {% if timing %}{% set pace = timing.pace %}
@@ -88,6 +103,7 @@
   <h2 class="sa-h" id="prAnswers">{{ "What you got wrong" if nwrong else "Your answers" }}</h2>
   {% macro prq(r, n) %}
       <div class="pr-q{{ ' is-ok' if r.ok }}" id="prq{{ r.id }}">
+        {% if r.unsure or r.changed %}<div class="pr-tags">{% if r.unsure %}<span class="pr-tag u"><i class="fas fa-flag" aria-hidden="true"></i> {{ 'Right, but unsure' if r.ok else 'Unsure' }}</span>{% endif %}{% if r.changed == 'rw' %}<span class="pr-tag rw">Changed from right to wrong</span>{% elif r.changed == 'wr' %}<span class="pr-tag wr">Changed from wrong to right</span>{% endif %}</div>{% endif %}
         <div class="rq">{{ n }}. {% if r.passage %}<span class="sa-muted">({{ r.passage }})</span> {% endif %}{{ r.html|safe }}</div>
         {% if r.image %}<img src="{{ r.image }}" alt="Figure for this question" loading="lazy" referrerpolicy="no-referrer" data-qpic>{% endif %}
         <div class="ro">
@@ -99,6 +115,9 @@
         {% else %}<button type="button" class="pr-why" data-why="{{ r.id }}"><i class="fas fa-lightbulb" aria-hidden="true"></i> Why is that the answer?</button>{% endif %}
       </div>
   {% endmacro %}
+  {% set lucky = [] %}{% for sub in review %}{% for r in sub.rows %}{% if r.ok and r.unsure %}{% set _ = lucky.append((r, loop.index)) %}{% endif %}{% endfor %}{% endfor %}
+  {% if lucky %}<details class="pr-rev" style="margin-bottom:.7rem"><summary><span>Right, but you weren't sure</span><span class="sa-muted" style="flex:none"><b class="mid">{{ lucky|length }}</b></span><i class="fas fa-chevron-down" aria-hidden="true"></i></summary>
+    {% for r, n in lucky %}{{ prq(r, n) }}{% endfor %}</details>{% endif %}
   <div class="sa-list">
     {% for sub in review %}{% set bad = sub.rows|rejectattr('ok')|list %}{% set good = sub.rows|selectattr('ok')|list %}
     <details class="pr-rev"{{ ' open' if bad }}>
@@ -116,6 +135,7 @@
   <h2 class="sa-h">Next</h2>
   <div class="sa-list">
     {% if wrong %}<a class="sa-row" href="{{ url_for('mock_jamb_portal.study_paper_mistakes', paper_id=paper.id) }}"><span class="ic rd"><i class="fas fa-rotate-left" aria-hidden="true"></i></span><span class="tx"><b>Practise what I missed</b><small>{{ wrong }} question{{ '' if wrong == 1 else 's' }}, with answers as you go</small></span><span class="end"><i class="fas fa-chevron-right" aria-hidden="true"></i></span></a>{% endif %}
+    {% if weak_n %}<a class="sa-row" href="{{ url_for('mock_jamb_portal.study_paper_weak', paper_id=paper.id) }}"><span class="ic"><i class="fas fa-bullseye" aria-hidden="true"></i></span><span class="tx"><b>Practise my weak topics</b><small>New questions from the {{ weak_n }} topic{{ '' if weak_n == 1 else 's' }} under {{ weak_pct }}%</small></span><span class="end"><i class="fas fa-chevron-right" aria-hidden="true"></i></span></a>{% endif %}
     <a class="sa-row" href="{{ url_for('mock_jamb_portal.study_paper_home') }}"><span class="ic"><i class="fas fa-file-lines" aria-hidden="true"></i></span><span class="tx"><b>Another practice paper</b><small>New questions each time</small></span><span class="end"><i class="fas fa-chevron-right" aria-hidden="true"></i></span></a>
     <a class="sa-row" href="{{ url_for('mock_jamb_portal.study_progress') }}"><span class="ic gr"><i class="fas fa-chart-line" aria-hidden="true"></i></span><span class="tx"><b>My progress</b><small>Your projected JAMB score over time</small></span><span class="end"><i class="fas fa-chevron-right" aria-hidden="true"></i></span></a>
   </div>

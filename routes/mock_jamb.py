@@ -5917,7 +5917,8 @@ def study_paper_home():
                                chosen=sp.default_subject_ids(student), current=sp.in_progress(student),
                                past=sp.history(student, limit=200), per_subject=sp.MINUTES_PER_SUBJECT,
                                max_subjects=sp.PAPER_SUBJECTS, scores_of=sp.scores_of,
-                               full_minutes=sp.FULL_MINUTES, english_id=sp.english_id(subs), sp=sp)
+                               full_minutes=sp.FULL_MINUTES, english_id=sp.english_id(subs), sp=sp,
+                               trend=sp.trend(student))
     return _inner()
 
 
@@ -5968,6 +5969,7 @@ def study_paper_sit(paper_id):
             per = sp.topic_scores(paper)
             return render_template('mock_jamb/study_paper_result.html', student=student, paper=paper,
                                    per=per, look=sp.look(paper), weak_pct=sp.WEAK_PCT, out_of=100 * len(per), review=sp.review(paper),
+                                   habits=sp.habits(paper), weak_n=len(sp.weak_topics(paper)),
                                    wrong=len(sp.wrong_ids(paper)), timing=sp.timing(paper))
         data = sp.payload(paper)
         db.session.commit()                        # a re-drawn subject is kept
@@ -5991,6 +5993,7 @@ def study_paper_save(paper_id):
         d = request.get_json(silent=True) or {}
         got = sp.save_answers(paper, d.get('answers') or {})
         sp.save_times(paper, d.get('times') or {})
+        sp.save_marks(paper, d.get('flags'), d.get('first'), d.get('answers'))
         db.session.commit()
         return jsonify({'ok': True, 'saved': len(got), 'seconds_left': sp.seconds_left(paper)})
     return _inner()
@@ -6009,8 +6012,32 @@ def study_paper_submit(paper_id):
         if paper.status == 'In progress':
             sp.save_answers(paper, d.get('answers') or {})
             sp.save_times(paper, d.get('times') or {})
+            sp.save_marks(paper, d.get('flags'), d.get('first'), d.get('answers'))
             sp.submit(paper)
         return jsonify({'ok': True, 'url': url_for('mock_jamb_portal.study_paper_sit', paper_id=paper.id)})
+    return _inner()
+
+
+@mock_jamb_portal_bp.route('/study/paper/<int:paper_id>/weak')
+def study_paper_weak(paper_id):
+    """Fresh questions from the paper's weak topics (not the paper's own)."""
+    from routes.cbt import cbt_login_required
+
+    @cbt_login_required
+    def _inner():
+        from utils import study, study_paper as sp
+        student = _study_student()
+        paper = _own_paper(paper_id, student)
+        back = url_for('mock_jamb_portal.study_paper_sit', paper_id=paper.id)
+        qs = sp.weak_set(paper, student) if paper.status == 'Submitted' else []
+        items = study.serialize(qs, student, variants=True)
+        if not items:
+            if sp.weak_topics(paper) if paper.status == 'Submitted' else False:
+                flash("No new questions left in those topics yet — read each topic's key points, or practise what you missed.", 'info')
+            else:
+                flash('No weak topics on that paper — well done.', 'success')
+            return redirect(back)
+        return _study_session_page(student, items, 'fix', 'Weak topics from your paper', back, request.path)
     return _inner()
 
 

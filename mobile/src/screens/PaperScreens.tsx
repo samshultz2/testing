@@ -34,6 +34,8 @@ export function PaperBadge({ look, big }: { look: any; big?: boolean }) {
 import { isCalcSubject } from '../calc';
 import { tbg, tfg } from '../theme';
 import CalcFloat from '../components/CalcFloat';
+import TrendChart from '../components/TrendChart';
+import { OffPaper, getOffline, keepPaper, downloadPaper, listOffline, offlineLeft, putOffline, sendPaper, sendWaiting } from '../offline/papers';
 
 export function PaperHomeScreen({ navigation }: any) {
   const { data, error, loading, reload } = useSavedLoad<any>('/study/papers');
@@ -42,6 +44,13 @@ export function PaperHomeScreen({ navigation }: any) {
   const [busy, setBusy] = useState<string>('');
   const [err, setErr] = useState('');
   const [tab, setTab] = useState<'start' | 'history'>('start');
+  const [off, setOff] = useState<OffPaper[]>([]);
+  const [offMsg, setOffMsg] = useState('');
+  const loadOff = useCallback(async () => { setOff(await listOffline().catch(() => [])); }, []);
+  useFocusEffect(React.useCallback(() => {
+    loadOff();
+    sendWaiting().then((n) => { if (n) { setOffMsg(`${n} paper${n === 1 ? '' : 's'} you sat offline ${n === 1 ? 'has' : 'have'} been marked — see History.`); loadOff(); reload(); } }).catch(() => {});
+  }, [loadOff, reload]));
   if (loading && !data) return <Loading page />;
   if (error && !data) return <Screen><ErrorBox message={error} onRetry={reload} /></Screen>;
   const eng = data.english_id;
@@ -60,9 +69,35 @@ export function PaperHomeScreen({ navigation }: any) {
       navigation.navigate('PaperSit', { id: r.id });
     } catch (e: any) { setErr(e.message); } finally { setBusy(''); }
   };
+  const save = async (kind = '') => {
+    setBusy('off-' + (kind || 'full')); setErr(''); setOffMsg('');
+    try {
+      await downloadPaper(pick, kind);
+      setOffMsg('Saved. You can sit it with no data — the clock starts when you open it.');
+      await loadOff(); reload();
+    } catch (e: any) { setErr(e.message); } finally { setBusy(''); }
+  };
+  const fetchAgain = async (id: number) => {
+    setBusy('again-' + id); setErr('');
+    try { await keepPaper(id); await loadOff(); } catch (e: any) { setErr(e.message); } finally { setBusy(''); }
+  };
+  const sendNow = async (p: OffPaper) => {
+    setBusy('send-' + p.id);
+    const ok = await sendPaper(p);
+    setBusy('');
+    if (ok) { await loadOff(); reload(); navigation.navigate('PaperResult', { id: p.id }); }
+    else setErr("Couldn't send it yet — it will be sent when you're online.");
+  };
+  const here = new Set(off.map((p) => p.id));
+  const elsewhere = (data.downloaded || []).filter((p: any) => !here.has(p.id));
+  const room = (data.downloaded || []).length < (data.max_downloaded || 3);
   return (
     <Screen refreshing={loading} onRefresh={reload}>
       <Seg value={tab} onChange={setTab} options={[{ value: 'start', label: 'Start a paper' }, { value: 'history', label: `History (${data.past.length})` }]} />
+      {offMsg ? <Text style={{ color: C.good, fontWeight: '600', marginVertical: 6 }}>{offMsg}</Text> : null}
+      {tab === 'history' && (data.trend || []).length >= 2 ? (
+        <Card><H2>Your scores over time</H2><TrendChart rows={data.trend} /></Card>
+      ) : null}
       {tab === 'history' ? (
         data.past.length ? data.past.map((p: any) => {
           const l = p.look || FULL_LOOK;
@@ -120,6 +155,42 @@ export function PaperHomeScreen({ navigation }: any) {
           {err ? <Text style={{ color: C.bad, marginTop: 8 }}>{err}</Text> : null}
         </Card>
       )}
+      <Card>
+        <H2>Sit with no data</H2>
+        <P muted style={{ marginBottom: 8 }}>Save a paper now while you're online, sit it later anywhere. The clock starts when you open it, and it's marked as soon as you're back online.</P>
+        {off.map((p) => {
+          const l = p.look || FULL_LOOK;
+          const left = offlineLeft(p);
+          return (
+            <View key={p.id} style={{ borderLeftWidth: 4, borderLeftColor: tbg(l.color), paddingLeft: 10, marginBottom: 10 }}>
+              <Text style={{ color: tfg(l.color), fontWeight: '800' }}>{l.name}</Text>
+              <Text style={{ color: C.muted, fontSize: 12.5, marginBottom: 4 }}>
+                {p.done ? 'Finished — waiting to be marked when you are online'
+                  : p.startedAt ? `Started · ${Math.ceil(left / 60)} min left` : `Saved ${new Date(p.savedAt).toDateString().slice(4)} · ${p.minutes} min`}</Text>
+              {p.done
+                ? <Button title="Send for marking" icon="cloud-upload-outline" kind="ghost" busy={busy === 'send-' + p.id} onPress={() => sendNow(p)} />
+                : <Button title={p.startedAt ? 'Carry on' : 'Sit now'} icon={l.ion} style={{ backgroundColor: tbg(l.color) }}
+                    onPress={() => navigation.navigate('PaperSit', { id: p.id, offline: true })} />}
+            </View>
+          );
+        })}
+        {elsewhere.map((p: any) => (
+          <View key={p.id} style={{ marginBottom: 10 }}>
+            <Text style={{ color: C.ink, fontWeight: '700' }}>{(p.look || FULL_LOOK).name} — saved, but not on this phone</Text>
+            <Button title="Download it again" kind="ghost" busy={busy === 'again-' + p.id} onPress={() => fetchAgain(p.id)} />
+          </View>
+        ))}
+        {room ? (
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+            {shorts.map((k) => (
+              <Button key={k.kind} title={`Save ${label(k.minutes)}`} icon="download-outline" kind="ghost" busy={busy === 'off-' + k.kind}
+                disabled={!full || !!busy} onPress={() => save(k.kind)} />
+            ))}
+            <Button title={full ? 'Save full UTME' : 'Save paper'} icon="download-outline" kind="ghost" busy={busy === 'off-full'}
+              disabled={!pick.length || !!busy} onPress={() => save('')} />
+          </View>
+        ) : <P muted>You have {data.max_downloaded || 3} papers saved. Sit one to save another.</P>}
+      </Card>
       </> : null}
     </Screen>
   );
@@ -132,13 +203,18 @@ export function PaperSitScreen({ route, navigation }: any) {
   useKeepAwake();
   const { baseUrl } = useAuth();
   const id = route.params.id;
+  const offline = !!route.params.offline;       // a paper saved on the phone, sat with no data
   const [paper, setPaper] = useState<any>(null);
   const [err, setErr] = useState('');
   const [busy, setBusy] = useState(false);
   const [sub, setSub] = useState(0);
   const [pos, setPos] = useState<number[]>([]);
   const [pal, setPal] = useState(false);
-  const sync = useAnswers(`/study/papers/${id}/answers`);
+  const sync = useAnswers(offline ? '' : `/study/papers/${id}/answers`);
+  // flagged as unsure (or to come back to), and each question's first answer (to spot changed answers)
+  const [flags, setFlags] = useState<Record<string, boolean>>({});
+  const first = useRef<Record<string, string>>({});
+  const off = useRef<OffPaper | null>(null);
   const submitted = useRef(false);
   // seconds on each question, for the "where your time went" report
   const times = useRef<Record<string, number>>({});
@@ -151,9 +227,24 @@ export function PaperSitScreen({ route, navigation }: any) {
   const timesOut = () => Object.fromEntries(Object.entries(times.current).filter(([, v]) => v >= 1).map(([k, v]) => [k, Math.round(v)]));
   useEffect(() => {
     const sub = AppState.addEventListener('change', (st) => clock(undefined, st !== 'active'));
-    const t = setInterval(() => { if (submitted.current) return; clock(); api.post(`/study/papers/${id}/answers`, { answers: {}, times: timesOut() }).catch(() => {}); }, 30000);
+    const t = setInterval(() => {
+      if (submitted.current || offline) return;
+      clock(); api.post(`/study/papers/${id}/answers`, { answers: {}, times: timesOut(), first: first.current }).catch(() => {});
+    }, 30000);
     return () => { sub.remove(); clearInterval(t); };
-  }, [clock, id]);
+  }, [clock, id, offline]);
+  // a paper sat offline: everything is kept on the phone as it changes
+  useEffect(() => {
+    if (!offline || !off.current || submitted.current) return;
+    clock();
+    off.current = { ...off.current, answers: sync.answers, flags, first: first.current, times: timesOut() };
+    putOffline(off.current).catch(() => {});
+  }, [offline, sync.answers, flags]);   // eslint-disable-line react-hooks/exhaustive-deps
+  const toggleFlag = (qid: number) => {
+    const next = { ...flags, [String(qid)]: !flags[String(qid)] };
+    setFlags(next);
+    if (!offline) api.post(`/study/papers/${id}/answers`, { answers: {}, flags: next }).catch(() => {});
+  };
 
   const subjects: { id: number; name: string; qs: Flat[] }[] = useMemo(() => (paper?.subjects || []).map((s: any) => ({
     id: s.id, name: s.name,
@@ -163,6 +254,18 @@ export function PaperSitScreen({ route, navigation }: any) {
   const load = useCallback(async () => {
     setErr('');
     try {
+      if (offline) {
+        const o = await getOffline(id);
+        if (!o) { setErr('This paper is no longer on this phone.'); return; }
+        if (o.done) { submitted.current = true; navigation.goBack(); return; }
+        if (!o.startedAt) { o.startedAt = Date.now(); await putOffline(o); }
+        off.current = o;
+        first.current = o.first || {}; times.current = { ...(o.times || {}) };
+        setFlags(o.flags || {});
+        setPaper({ ...o.payload, look: o.look, minutes: o.minutes, remaining: offlineLeft(o) });
+        sync.setAnswers(o.answers || {}); setPos(o.payload.subjects.map(() => 0));
+        return;
+      }
       const p = await api.get(`/study/papers/${id}`);
       if (p.status === 'submitted') { submitted.current = true; navigation.replace('PaperResult', { id }); return; }
       setPaper(p); sync.setAnswers(p.answers || {}); setPos(p.subjects.map(() => 0));
@@ -173,22 +276,32 @@ export function PaperSitScreen({ route, navigation }: any) {
   const finish = useCallback(async () => {
     if (submitted.current) return;
     submitted.current = true; setBusy(true);
+    if (offline && off.current) {
+      clock(undefined, true);
+      const o: OffPaper = { ...off.current, answers: sync.answers, flags, first: first.current, times: timesOut(), done: true,
+        usedSeconds: Math.min(off.current.minutes * 60, Math.round((Date.now() - (off.current.startedAt || Date.now())) / 1000)) };
+      await putOffline(o).catch(() => {});
+      if (await sendPaper(o)) { navigation.replace('PaperResult', { id }); return; }
+      await confirm('Paper finished', "Your answers are kept on this phone. It will be marked as soon as you're online — open Practice paper then.", 'OK');
+      navigation.goBack();
+      return;
+    }
     try {
       try { await sync.flush(); } catch { /* sent with the submit */ }
       clock(undefined, true);
-      await api.post(`/study/papers/${id}/submit`, { answers: sync.answers, times: timesOut() });
+      await api.post(`/study/papers/${id}/submit`, { answers: sync.answers, times: timesOut(), flags, first: first.current });
       navigation.replace('PaperResult', { id });
     } catch (e: any) {
       submitted.current = false; setBusy(false);
       setErr(e.message + ' Your answers are kept — tap Submit again when you are online.');
     }
-  }, [id, navigation, sync]);
+  }, [id, navigation, sync, flags, offline]);   // eslint-disable-line react-hooks/exhaustive-deps
   const left = useCountdown(paper ? paper.remaining : null, () => finish());
 
   useEffect(() => navigation.addListener('beforeRemove', (e: any) => {
     if (!paper || submitted.current) return;
     e.preventDefault();
-    confirm('Leave the paper?', 'Your answers are saved and the timer keeps running.', 'Leave').then((ok) => {
+    confirm('Leave the paper?', offline ? 'Your answers are kept on this phone and the clock keeps running.' : 'Your answers are saved and the timer keeps running.', 'Leave').then((ok) => {
       if (ok) { sync.flush().catch(() => {}); navigation.dispatch(e.data.action); }
     });
   }), [navigation, paper, sync]);
@@ -202,6 +315,11 @@ export function PaperSitScreen({ route, navigation }: any) {
   const go = (k: number) => setPos(pos.map((p, j) => (j === sub ? k : p)));
   const lastOfAll = sub === subjects.length - 1 && i === S.qs.length - 1;
   if (q && onQ.current.q !== q.id) clock(q.id);
+  // quietly amber when more than 3 minutes behind an even pace (no pop-ups)
+  const allSecs = (paper.minutes || Math.round((paper.remaining || 0) / 60) || 120) * 60;
+  const perQ = allSecs / Math.max(1, total);
+  const behind = ((allSecs - left) / perQ - answered) * perQ;
+  const slow = left >= 300 && behind > 180;
   const askSubmit = async () => {
     const missing = total - answered;
     if (await confirm('Submit your paper?', missing ? `You have ${missing} unanswered question(s) — they count as wrong.` : 'Mark your paper now?', 'Submit')) finish();
@@ -212,8 +330,13 @@ export function PaperSitScreen({ route, navigation }: any) {
       <View style={{ paddingHorizontal: 10, paddingTop: 8 }}><PaperBadge look={paper.look} /></View>
       <View style={{ flexDirection: 'row', alignItems: 'center', padding: 10, borderBottomWidth: 3, borderBottomColor: tbg((paper.look || FULL_LOOK).color) }}>
         <Text style={{ flex: 1, color: C.muted }}>{answered}/{total} answered</Text>
+        <Pressable onPress={() => toggleFlag(q.id)} accessibilityRole="button" accessibilityState={{ selected: !!flags[String(q.id)] }}
+          accessibilityLabel="Flag if you're unsure or want to come back" hitSlop={8} style={{ marginRight: 10 }}>
+          <Icon name={flags[String(q.id)] ? 'flag' : 'flag-outline'} size={20} color={flags[String(q.id)] ? tfg('#d97706') : C.muted} />
+        </Pressable>
         {isCalcSubject(S.name) ? <CalcButton onPress={() => setCalc((v) => !v)} /> : null}
-        <Text style={{ fontWeight: '700', fontSize: 17, color: left < 300 ? C.bad : C.brandDark }}>{fmtClock(left)}</Text>
+        <Text accessibilityLabel={slow ? `${fmtClock(left)} left, about ${Math.round(behind / 60)} minutes behind an even pace` : undefined}
+          style={{ fontWeight: '700', fontSize: 17, color: left < 300 ? C.bad : slow ? tfg('#d97706') : C.brandDark }}>{fmtClock(left)}</Text>
         <Pressable onPress={askSubmit} disabled={busy} accessibilityRole="button" accessibilityLabel="Submit paper"
           style={{ marginLeft: 10, backgroundColor: C.brand, borderRadius: 10, paddingHorizontal: 12, paddingVertical: 7 }}>
           <Text style={{ color: tfg('#fff'), fontWeight: '700' }}>Submit</Text>
@@ -230,7 +353,8 @@ export function PaperSitScreen({ route, navigation }: any) {
       </View>
       {err ? <Text style={{ backgroundColor: tbg('#fff6f5'), color: C.bad, padding: 10 }}>{err}</Text> : null}
       {sync.lastError ? <Text style={{ backgroundColor: tbg('#f2f2f2'), color: C.muted, padding: 8, fontSize: 13 }}>{sync.lastError}</Text> : null}
-      <QuestionView base={baseUrl} onPick={(k) => sync.set(q.id, k)}
+      {offline ? <Text style={{ backgroundColor: tbg('#f0fdfa'), color: tfg('#0f766e'), padding: 8, fontSize: 13 }}>Sitting with no data — everything is kept on this phone.</Text> : null}
+      <QuestionView base={baseUrl} local={offline} onPick={(k) => { if (!first.current[String(q.id)]) first.current[String(q.id)] = k; sync.set(q.id, k); }}
         q={{ num: `${S.name} · Question ${i + 1} of ${S.qs.length}`, html: q.html, image: q.image || null, passage: q.passage,
              selected: sync.answers[String(q.id)] || null,
              // options arrive shuffled as [letter, html]; show them A–D in that order
@@ -244,7 +368,7 @@ export function PaperSitScreen({ route, navigation }: any) {
           : <Button title="Submit" busy={busy} style={{ flex: 1 }} onPress={askSubmit} />}
       </View>
       <Palette visible={pal} title={S.name} count={S.qs.length} current={i} onClose={() => setPal(false)} onPick={go}
-        answered={(k) => !!sync.answers[String(S.qs[k].id)]} />
+        answered={(k) => !!sync.answers[String(S.qs[k].id)]} flagged={(k) => !!flags[String(S.qs[k].id)]} />
       <CalcFloat open={calc} onClose={() => setCalc(false)} />
     </View>
   );
@@ -266,6 +390,7 @@ export function PaperResultScreen({ route, navigation }: any) {
   const [sub, setSub] = useState(0);
   const [show, setShow] = useState<'score' | 'review'>('score');
   const [onlyWrong, setOnlyWrong] = useState(true);
+  const [lucky, setLucky] = useState(false);   // only the right-but-unsure ones
   const doc = useRef<any>(null);
   const askWhy = async (qid: number) => {
     const put = (html: string) => doc.current?.run(`(function(){var b=document.querySelector('#rv${qid} .whyb');if(b){b.outerHTML=${JSON.stringify(html)};window.__typeset&&window.__typeset();}})()`);
@@ -296,8 +421,10 @@ export function PaperResultScreen({ route, navigation }: any) {
     const S = rv[sub];
     const all = (S?.rows || []).map((r: any, k: number) => ({ ...r, n: k + 1 }));
     const nBad = all.filter((r: any) => !r.ok).length;
-    const shown = onlyWrong && nBad ? all.filter((r: any) => !r.ok) : all;
+    const nLucky = all.filter((r: any) => r.ok && r.unsure).length;
+    const shown = lucky && nLucky ? all.filter((r: any) => r.ok && r.unsure) : onlyWrong && nBad ? all.filter((r: any) => !r.ok) : all;
     const rows = shown.map((r: any) => ({
+      note: [r.unsure ? (r.ok ? 'Right, but unsure' : 'Unsure') : '', r.changed === 'rw' ? 'Changed from right to wrong' : r.changed === 'wr' ? 'Changed from wrong to right' : ''].filter(Boolean).join(' · '),
       n: r.n, html: r.html, image: r.image || null, why: r.id, passage: r.passage ? { title: r.passage, html: '' } : null,
       state: r.ok ? 'correct' : r.mine ? 'wrong' : 'skipped',
       options: [
@@ -314,14 +441,15 @@ export function PaperResultScreen({ route, navigation }: any) {
             {rv.map((s: any, j: number) => { const b = s.rows.filter((r: any) => !r.ok).length;
               return chip(b ? `${s.name} · ${b} wrong` : `${s.name} ✓`, j === sub, () => setSub(j), s.id); })}
           </ScrollView>
-          {nBad ? (
-            <View style={{ flexDirection: 'row', gap: 6, paddingHorizontal: 8, paddingBottom: 8 }}>
-              {chip(`What I got wrong (${nBad})`, onlyWrong, () => setOnlyWrong(true))}
-              {chip(`All ${all.length}`, !onlyWrong, () => setOnlyWrong(false))}
-            </View>
+          {nBad || nLucky ? (
+            <ScrollView horizontal contentContainerStyle={{ gap: 6, paddingHorizontal: 8, paddingBottom: 8 }} showsHorizontalScrollIndicator={false}>
+              {nBad ? chip(`What I got wrong (${nBad})`, onlyWrong && !lucky, () => { setLucky(false); setOnlyWrong(true); }) : null}
+              {nLucky ? chip(`Right, but unsure (${nLucky})`, lucky, () => setLucky(true)) : null}
+              {chip(`All ${all.length}`, !onlyWrong && !lucky, () => { setLucky(false); setOnlyWrong(false); })}
+            </ScrollView>
           ) : <Text style={{ paddingHorizontal: 14, paddingBottom: 8, color: C.good, fontWeight: '700' }}>Every answer right in {S?.name} 🎉</Text>}
         </View>
-        <WebDoc ref={doc} key={`${sub}-${onlyWrong}`} base={baseUrl} body={reviewHtml(rows.map((r: any) => ({ ...r, passage: null })))}
+        <WebDoc ref={doc} key={`${sub}-${onlyWrong}-${lucky}`} base={baseUrl} body={reviewHtml(rows.map((r: any) => ({ ...r, passage: null })))}
           onMessage={(m: any) => { if (m?.type === 'why' && m.qid) askWhy(Number(m.qid)); }} />
       </View>
     );
@@ -336,7 +464,7 @@ export function PaperResultScreen({ route, navigation }: any) {
       {(() => { const bad = data.wrong || 0;
         const first = (data.subjects || []).findIndex((x: any) => (x.correct || 0) < (x.total || 0));
         return <Button title={bad ? `See the ${bad} you got wrong, with explanations` : 'See the answers'} icon="eye-outline" style={{ marginBottom: 10 }}
-          onPress={() => { setSub(Math.max(0, first)); setOnlyWrong(true); setShow('review'); }} />; })()}
+          onPress={() => { setSub(Math.max(0, first)); setLucky(false); setOnlyWrong(true); setShow('review'); }} />; })()}
       <Card>
         {data.subjects.map((s: any) => (
           <View key={s.subject_id} style={{ paddingVertical: 8 }}>
@@ -349,7 +477,7 @@ export function PaperResultScreen({ route, navigation }: any) {
         ))}
       </Card>
       {(() => {
-        const weak = data.subjects.map((s: any) => ({ name: s.name, rows: (s.topics || []).filter((t: any) => t.pct < (data.weak_pct ?? 50)) })).filter((x: any) => x.rows.length);
+        const weak = data.subjects.map((s: any) => ({ name: s.name, sid: s.subject_id, rows: (s.topics || []).filter((t: any) => t.pct < (data.weak_pct ?? 50)) })).filter((x: any) => x.rows.length);
         return weak.length ? (
           <Card>
             <H2>Topics to work on</H2>
@@ -357,16 +485,41 @@ export function PaperResultScreen({ route, navigation }: any) {
               <View key={x.name} style={{ marginBottom: 8 }}>
                 <Text style={{ fontWeight: '700', color: C.ink, marginBottom: 2 }}>{x.name}</Text>
                 {x.rows.map((t: any) => (
-                  <View key={t.topic} style={{ flexDirection: 'row', paddingVertical: 2 }}>
+                  <View key={t.topic} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 3 }}>
                     <Text style={{ flex: 1, color: C.ink }}>{t.topic}</Text>
-                    <Text style={{ color: tfg(t.pct < 30 ? C.bad : C.warn), fontWeight: '700' }}>{t.right} of {t.total}</Text>
+                    <Text style={{ color: tfg(t.pct < 30 ? C.bad : C.warn), fontWeight: '700', marginRight: 8 }}>{t.right} of {t.total}</Text>
+                    <Pressable onPress={() => navigation.navigate('TopicNotes', { subjectId: x.sid, topic: t.topic })} accessibilityRole="button"
+                      accessibilityLabel={`Key points for ${t.topic}`} hitSlop={6}
+                      style={{ flexDirection: 'row', alignItems: 'center', backgroundColor: C.soft, borderRadius: 999, paddingHorizontal: 9, paddingVertical: 4 }}>
+                      <Icon name="book-outline" size={13} color={C.brandDark} style={{ marginRight: 4 }} />
+                      <Text style={{ color: C.brandDark, fontWeight: '700', fontSize: 12 }}>Key points</Text>
+                    </Pressable>
                   </View>
                 ))}
               </View>
             ))}
-            <P muted>Under {data.weak_pct ?? 50}% right in this paper. Practise these topics, then try another paper.</P>
+            <P muted>Under {data.weak_pct ?? 50}% right in this paper. Read each topic's key points first, then practise it.</P>
+            {data.weak_n ? <Button title="Practise these topics · new questions" icon="locate-outline" style={{ marginTop: 8 }}
+              onPress={() => navigation.navigate('Practice', { source: `/study/papers/${id}/weak`, title: 'Weak topics' })} /> : null}
           </Card>
         ) : null;
+      })()}
+      {(() => {
+        const h = data.habits?.counts;
+        if (!data.habits?.tracked || !h || !(h.unsure_right || h.unsure_wrong || h.right_to_wrong || h.wrong_to_right)) return null;
+        return (
+          <Card>
+            <H2>How sure you were</H2>
+            {h.unsure_right ? <P><Text style={{ fontWeight: '700', color: tfg('#b45309') }}>{h.unsure_right} right, but you weren't sure.</Text> Lucky guesses are tomorrow's mistakes — look at them again.</P> : null}
+            {h.unsure_wrong ? <P><Text style={{ fontWeight: '700', color: C.ink }}>{h.unsure_wrong} flagged as unsure and wrong.</Text> Good instinct — read up those topics.</P> : null}
+            {h.right_to_wrong || h.wrong_to_right ? (
+              <P>You changed <Text style={{ fontWeight: '700', color: C.bad }}>{h.right_to_wrong} right to wrong</Text> and <Text style={{ fontWeight: '700', color: C.good }}>{h.wrong_to_right} wrong to right</Text>.
+                {h.right_to_wrong > h.wrong_to_right ? ' Your first answer is usually better — change it only when you find a real mistake.' : h.wrong_to_right ? ' Checking is paying off for you.' : ''}</P>
+            ) : null}
+            {h.unsure_right ? <Button title="See the lucky ones" kind="ghost" icon="flag-outline"
+              onPress={() => { if (rv) setSub(Math.max(0, rv.findIndex((S: any) => S.rows.some((r: any) => r.ok && r.unsure)))); setLucky(true); setShow('review'); }} /> : null}
+          </Card>
+        );
       })()}
       {data.timing ? <TimeCard t={data.timing} /> : null}
       {data.wrong ? (

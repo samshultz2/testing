@@ -59,8 +59,12 @@ def four(app):
         QuestionReport.query.filter(QuestionReport.question_id.in_(
             db.session.query(MockJAMBQuestion.id).filter(MockJAMBQuestion.subject_id.in_(sids)))).delete(
             synchronize_session=False)
-        from models import StudentEnrollment
+        from models import StudentEnrollment, StudyPaper, StudyPaperTime
         StudentEnrollment.query.filter_by(student_id=stid).delete()
+        pids = [p.id for p in StudyPaper.query.filter_by(student_id=stid).all()]
+        if pids:
+            StudyPaperTime.query.filter(StudyPaperTime.paper_id.in_(pids)).delete(synchronize_session=False)
+            StudyPaper.query.filter(StudyPaper.id.in_(pids)).delete(synchronize_session=False)
         for sid in sids:
             MockJAMBQuestion.query.filter_by(subject_id=sid).delete()
             db.session.delete(db.session.get(Subject, sid))

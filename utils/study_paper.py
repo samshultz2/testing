@@ -323,14 +323,14 @@ def _quick_english(student, subject_id, n, rng):
     return items
 
 
-def start_quick(student, subject_ids, kind=QUICK_KIND):
+def start_quick(student, subject_ids, kind=QUICK_KIND, status='In progress'):
     """Open a short paper (SHORT_PAPERS[kind]): four subjects, English and
     each other subject at that paper's size."""
     if kind not in SHORT_PAPERS:
         return None
     from models import db, StudyPaper, Subject, local_now
     from utils.mock_jamb_sitting import _store_paper_subject
-    cur = in_progress(student)
+    cur = in_progress(student) if status == 'In progress' else None
     if cur is not None:
         return cur
     ok = {s.id for s in Subject.query.filter(Subject.id.in_(subject_ids or [-1])).all()}
@@ -345,7 +345,7 @@ def start_quick(student, subject_ids, kind=QUICK_KIND):
     if not sids:
         return None
     paper = StudyPaper(student_id=student.id, subject_ids=','.join(map(str, sids)),
-                       duration_minutes=SHORT_PAPERS[kind]['minutes'], status='In progress', answers='{}',
+                       duration_minutes=SHORT_PAPERS[kind]['minutes'], status=status, answers='{}',
                        started_at=local_now(), paper=json.dumps({'_kind': kind}))
     db.session.add(paper)
     db.session.flush()
@@ -364,11 +364,11 @@ def start_quick(student, subject_ids, kind=QUICK_KIND):
     return paper
 
 
-def start(student, subject_ids):
+def start(student, subject_ids, status='In progress'):
     """Open a new practice paper (or return the one still in progress)."""
     from models import db, StudyPaper, Subject, local_now
     from utils.mock_jamb_sitting import subject_items
-    cur = in_progress(student)
+    cur = in_progress(student) if status == 'In progress' else None
     if cur is not None:
         return cur
     ok = {s.id for s in Subject.query.filter(Subject.id.in_(subject_ids or [-1])).all()}
@@ -383,7 +383,7 @@ def start(student, subject_ids):
     if not sids:
         return None
     paper = StudyPaper(student_id=student.id, subject_ids=','.join(map(str, sids)),
-                       duration_minutes=minutes_for(len(sids)), status='In progress', answers='{}',
+                       duration_minutes=minutes_for(len(sids)), status=status, answers='{}',
                        started_at=local_now())
     db.session.add(paper)
     db.session.flush()                       # an id to seed the draw
@@ -423,6 +423,8 @@ def served_ids(paper):
 
 def seconds_left(paper, now=None):
     from models import local_now
+    if paper.status == DOWNLOADED:              # its clock starts when it is sat
+        return (paper.duration_minutes or 120) * 60
     now = now or local_now()
     end = paper.started_at.timestamp() + (paper.duration_minutes or 120) * 60
     return max(0, int(end - now.timestamp()))
@@ -485,7 +487,7 @@ def times_of(paper):
     row = db.session.get(StudyPaperTime, paper.id)
     try:
         d = json.loads(row.data) if row is not None else {}
-        return {int(k): int(v) for k, v in d.items()} if isinstance(d, dict) else {}
+        return {int(k): int(v) for k, v in d.items() if not str(k).startswith('_')} if isinstance(d, dict) else {}
     except (ValueError, TypeError):
         return {}
 
@@ -505,11 +507,9 @@ def save_times(paper, given):
             continue
         if qid in served and 0 < sec <= 3 * 3600:
             cur[qid] = max(cur.get(qid, 0), sec)
-    row = db.session.get(StudyPaperTime, paper.id)
-    if row is None:
-        row = StudyPaperTime(paper_id=paper.id)
-        db.session.add(row)
-    row.data = json.dumps({str(k): v for k, v in cur.items()})
+    row, d = _time_row(paper)
+    d.update({str(k): v for k, v in cur.items()})
+    row.data = json.dumps(d)
 
 
 def timing(paper):
@@ -657,6 +657,7 @@ def review(paper):
     from models import Subject
     from utils.mathtext import question_html
     ans = answers_of(paper)
+    flags, first = marks_of(paper)
     names = {s.id: s.name for s in Subject.query.filter(Subject.id.in_(subject_id_list(paper) or [-1])).all()}
     out = []
     for sid in subject_id_list(paper):
@@ -670,7 +671,8 @@ def review(paper):
                              'mine': ans.get(q.id), 'key': key, 'ok': ans.get(q.id) == key,
                              'mine_text': opts.get(ans.get(q.id) or '', ''), 'key_text': opts.get(key, ''),
                              'passage': (it['passage'].title or it['passage'].kind_label) if it['kind'] == 'passage' else '',
-                             'explain': str(question_html(q.explanation)) if q.explanation else ''})
+                             'explain': str(question_html(q.explanation)) if q.explanation else '',
+                             'unsure': q.id in flags, 'changed': _changed(first.get(q.id), ans.get(q.id), key)})
         out.append({'id': sid, 'name': names.get(sid, ''), 'rows': rows})
     return out
 
@@ -723,3 +725,224 @@ def mock_wrong_ids(student, subject_id=None):
         return list(f['left'])
     from models import MockJAMBQuestion as Q
     return [i for (i,) in Q.query.with_entities(Q.id).filter(Q.id.in_(f['left']), Q.subject_id == subject_id).all()]
+
+
+# ---- unsure flags and first answers ----------------------------------------
+# Kept with the seconds per question (StudyPaperTime.data) under '_flag' (the
+# questions flagged as unsure) and '_first' (the first answer given to each).
+DOWNLOADED = 'Downloaded'          # drawn for the phone, not sat yet
+MAX_DOWNLOADED = 3
+
+
+def _time_row(paper):
+    from models import db, StudyPaperTime
+    row = db.session.get(StudyPaperTime, paper.id)
+    if row is None:
+        row = StudyPaperTime(paper_id=paper.id, data='{}')
+        db.session.add(row)
+    try:
+        d = json.loads(row.data or '{}')
+    except ValueError:
+        d = {}
+    return row, d if isinstance(d, dict) else {}
+
+
+def marks_of(paper):
+    """(set of flagged question ids, {question id: first answer})."""
+    from models import db, StudyPaperTime
+    row = db.session.get(StudyPaperTime, paper.id)
+    try:
+        d = json.loads(row.data) if row is not None else {}
+    except ValueError:
+        d = {}
+    flags, first = set(), {}
+    for x in (d.get('_flag') or []) if isinstance(d, dict) else []:
+        try:
+            flags.add(int(x))
+        except (TypeError, ValueError):
+            pass
+    for k, v in ((d.get('_first') or {}) if isinstance(d, dict) else {}).items():
+        try:
+            first[int(k)] = str(v)[:1]
+        except (TypeError, ValueError):
+            pass
+    return flags, first
+
+
+def save_marks(paper, flags=None, first=None, answers=None):
+    """Merge the sitting page's unsure flags (its whole set: dict id -> bool)
+    and first answers (first one kept). Answers sent without a first answer
+    count as first if none is known yet (older apps)."""
+    if paper.status != 'In progress':
+        return
+    if not isinstance(flags, dict) and not first and not answers:
+        return
+    served = served_ids(paper)
+    row, d = _time_row(paper)
+    if isinstance(flags, dict):
+        keep = set()
+        for k, v in flags.items():
+            try:
+                qid = int(k)
+            except (TypeError, ValueError):
+                continue
+            if v and qid in served:
+                keep.add(qid)
+        d['_flag'] = sorted(keep)
+    cur = dict(d.get('_first') or {})
+    for src in (first, answers):
+        for k, v in (src or {}).items() if isinstance(src, dict) else []:
+            try:
+                qid = int(k)
+            except (TypeError, ValueError):
+                continue
+            letter = str(v or '').strip().upper()[:1]
+            if qid in served and letter and letter in 'ABCDE' and str(qid) not in cur:
+                cur[str(qid)] = letter
+    d['_first'] = cur
+    row.data = json.dumps(d)
+
+
+def _changed(first, final, key):
+    """'rw' right changed to wrong, 'wr' wrong changed to right, else None."""
+    if not first or not final or first == final or not key:
+        return None
+    if first == key:
+        return 'rw'
+    if final == key:
+        return 'wr'
+    return None
+
+
+def habits(paper):
+    """Right but unsure (lucky guesses: tomorrow's mistakes), wrong and
+    unsure, and changed answers, for a marked paper."""
+    from models import MockJAMBQuestion as Q
+    flags, first = marks_of(paper)
+    ans = answers_of(paper)
+    out = {'unsure_right': [], 'unsure_wrong': [], 'right_to_wrong': [], 'wrong_to_right': []}
+    ids = served_ids(paper)
+    for q in Q.query.filter(Q.id.in_(ids or {-1})).order_by(Q.subject_id, Q.id).all():
+        key = (q.correct_option or '').upper()
+        ok = ans.get(q.id) == key
+        if q.id in flags:
+            out['unsure_right' if ok else 'unsure_wrong'].append(q.id)
+        c = _changed(first.get(q.id), ans.get(q.id), key)
+        if c == 'rw':
+            out['right_to_wrong'].append(q.id)
+        elif c == 'wr':
+            out['wrong_to_right'].append(q.id)
+    out['counts'] = {k: len(v) for k, v in out.items()}
+    out['tracked'] = bool(flags or first)
+    return out
+
+
+# ---- practice the weak topics of a paper ------------------------------------
+WEAK_SET = 20
+
+
+def _topic_name(sid, q, maps, coded):
+    from utils.coded_topics import label, NOT_CODED
+    try:
+        t, _s = label(sid, q.syllabus_item_code, q.topic, q.subtopic, maps, coded)
+    except Exception:
+        t = q.topic
+    if not t or t == NOT_CODED:
+        t = (q.section or '').replace('_', ' ').capitalize() or (q.topic or 'Other')
+    return t
+
+
+def weak_topics(paper):
+    """[(subject_id, subject name, topic, pct)] under WEAK_PCT, weakest first."""
+    out = []
+    for x in topic_scores(paper):
+        for t in x.get('topics') or []:
+            if t['pct'] < WEAK_PCT:
+                out.append((x['subject_id'], x['name'], t['topic'], t['pct']))
+    return sorted(out, key=lambda r: r[3])
+
+
+def weak_set(paper, student, limit=WEAK_SET):
+    """Up to ``limit`` questions from the paper's weak topics, not on the
+    paper: never-seen first, then the ones least likely to be remembered.
+    Topics take turns, so each weak topic gets its share."""
+    from utils.coded_topics import label_maps
+    weak = weak_topics(paper)
+    if not weak:
+        return []
+    own = served_ids(paper)
+    rng = random.Random()
+    lists = []
+    by_sid = {}
+    for sid, _n, topic, _p in weak:
+        by_sid.setdefault(sid, []).append(topic)
+    for sid, topics in by_sid.items():
+        maps, coded = label_maps({sid})
+        seen = _seen_history(student, sid)
+        buckets = {t: [] for t in topics}
+        for q in _quick_pool(sid):
+            if q.id in own:
+                continue
+            t = _topic_name(sid, q, maps, coded)
+            if t in buckets:
+                buckets[t].append(q)
+        for t in topics:
+            qs = buckets[t]
+            fresh = [q for q in qs if q.id not in seen]
+            rng.shuffle(fresh)
+            lists.append(fresh + sorted([q for q in qs if q.id in seen], key=_seen_key(seen, rng)))
+    picked = []
+    while len(picked) < limit and any(lists):
+        for lst in lists:
+            if lst and len(picked) < limit:
+                picked.append(lst.pop(0))
+    return picked
+
+
+# ---- score trend -------------------------------------------------------------
+def trend(student, limit=30):
+    """Marked papers, oldest first, for the trend chart: each paper's kind,
+    colour, date, total and each subject's score (out of 100)."""
+    rows = list(reversed(history(student, limit=limit)))
+    out = []
+    for p in rows:
+        lk = look(p)
+        out.append({'id': p.id, 'kind': lk['kind'], 'name': lk['name'], 'color': lk['color'],
+                    'date': p.submitted_at.strftime('%Y-%m-%d') if p.submitted_at else '',
+                    'label': p.submitted_at.strftime('%d %b') if p.submitted_at else '',
+                    'total': p.total_score, 'out_of': 100 * len(scores_of(p)),
+                    'subjects': {x['name']: x['score'] for x in scores_of(p)}})
+    return out
+
+
+# ---- papers saved to sit with no data -----------------------------------------
+def downloaded(student):
+    from models import StudyPaper
+    return (StudyPaper.query.filter_by(student_id=student.id, status=DOWNLOADED)
+            .order_by(StudyPaper.id).all())
+
+
+def download(student, subject_ids, kind=''):
+    """Draw a paper for the phone (its clock starts when it is sat). None when
+    the student already has MAX_DOWNLOADED waiting."""
+    if len(downloaded(student)) >= MAX_DOWNLOADED:
+        return None
+    if kind:
+        return start_quick(student, subject_ids, kind, status=DOWNLOADED)
+    return start(student, subject_ids, status=DOWNLOADED)
+
+
+def begin_offline(paper, seconds_used):
+    """A downloaded paper sat on the phone: its clock is set back by the time
+    the phone says it took (never more than the paper's time)."""
+    from models import local_now
+    from datetime import timedelta
+    if paper.status != DOWNLOADED:
+        return
+    try:
+        used = int(float(seconds_used or 0))
+    except (TypeError, ValueError):
+        used = 0
+    used = max(0, min(used, (paper.duration_minutes or 120) * 60))
+    paper.started_at = local_now() - timedelta(seconds=used)
+    paper.status = 'In progress'

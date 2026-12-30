@@ -4,8 +4,8 @@ import { Button, C, Text } from '../ui';
 import { tbg, tfg } from '../theme';
 
 /** Grid of question numbers: answered ones filled, the current one outlined. */
-export default function Palette({ visible, count, current, answered, onPick, onClose, title }:
-  { visible: boolean; count: number; current: number; answered: (i: number) => boolean;
+export default function Palette({ visible, count, current, answered, onPick, onClose, title, flagged }:
+  { visible: boolean; count: number; current: number; answered: (i: number) => boolean; flagged?: (i: number) => boolean;
     onPick: (i: number) => void; onClose: () => void; title?: string }) {
   return (
     <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
@@ -22,6 +22,7 @@ export default function Palette({ visible, count, current, answered, onPick, onC
                   borderColor: i === current ? C.warn : done ? C.brand : C.line,
                 }}>
                   <Text style={{ color: tfg(done ? '#fff' : C.ink), fontWeight: '700' }}>{i + 1}</Text>
+                  {flagged && flagged(i) ? <View style={{ position: 'absolute', top: 3, right: 3, width: 9, height: 9, borderRadius: 5, backgroundColor: tbg('#f59e0b') }} /> : null}
                 </Pressable>
               );
             })}

@@ -642,6 +642,9 @@ def study_papers():
                           'full_minutes': sp.FULL_MINUTES,
                           'quick': {'minutes': sp.QUICK_MINUTES, 'english': sp.QUICK_ENGLISH, 'other': sp.QUICK_OTHER},
                           'short': sp.short_papers(),
+                          'trend': sp.trend(st),
+                          'downloaded': [_paper_row(p) for p in sp.downloaded(st)],
+                          'max_downloaded': sp.MAX_DOWNLOADED,
                           'english_id': sp.english_id(sp.choosable_subjects(st))}))
 
 
@@ -656,10 +659,15 @@ def study_paper_start():
         return api_error('Unknown paper.', 400, 'kind')
     if kind and len(set(sids)) != sp.PAPER_SUBJECTS:
         return api_error('A shorter paper needs your four UTME subjects.', 400, 'subjects')
-    paper = sp.start_quick(g.api_student, sids, kind) if kind else sp.start(g.api_student, sids)
+    if body().get('offline'):                     # drawn now, sat later on the phone with no data
+        if len(sp.downloaded(g.api_student)) >= sp.MAX_DOWNLOADED:
+            return api_error('You already have %d papers saved to sit offline. Sit one first.' % sp.MAX_DOWNLOADED, 400, 'full')
+        paper = sp.download(g.api_student, sids, kind)
+    else:
+        paper = sp.start_quick(g.api_student, sids, kind) if kind else sp.start(g.api_student, sids)
     if paper is None:
         return api_error('Choose up to four subjects that have questions (Use of English is always in).', 400, 'subjects')
-    return jsonify(ok=True, id=paper.id)
+    return jsonify(ok=True, id=paper.id, status=paper.status)
 
 
 @api_v1_bp.route('/study/papers/<int:paper_id>')
@@ -678,7 +686,10 @@ def study_paper(paper_id):
         if part != 'review':
             per = sp.topic_scores(paper)
             lk = sp.look(paper)
+            hb = sp.habits(paper)
             out.update({'total': paper.total_score, 'weak_pct': sp.WEAK_PCT,
+                        'habits': {'counts': hb['counts'], 'tracked': hb['tracked']},
+                        'weak_n': len(sp.weak_topics(paper)),
                         'look': {k: lk[k] for k in ('kind', 'name', 'tag', 'color', 'ion')},
                         'out_of': 100 * len(per), 'subjects': per,
                         'wrong': sum(max(0, (x.get('total') or 0) - (x.get('correct') or 0)) for x in per),
@@ -693,7 +704,7 @@ def study_paper(paper_id):
                 out['wrong'] = len(sp.wrong_ids(paper))
         return jsonify(plain(out))
     if part:                                      # still being sat: no questions in a result call
-        return jsonify(status='in_progress', id=paper.id)
+        return jsonify(status='downloaded' if paper.status == sp.DOWNLOADED else 'in_progress', id=paper.id)
     data = sp.payload(paper)
     db.session.commit()                           # a re-drawn subject is kept
     for s in data:
@@ -703,7 +714,8 @@ def study_paper(paper_id):
             for q in grp['questions']:
                 q['image'] = _abs(q.get('image'))
     lk = sp.look(paper)
-    return jsonify(plain({'status': 'in_progress', 'id': paper.id, 'subjects': data,
+    return jsonify(plain({'status': 'downloaded' if paper.status == sp.DOWNLOADED else 'in_progress',
+                          'id': paper.id, 'subjects': data, 'minutes': paper.duration_minutes,
                           'look': {k: lk[k] for k in ('kind', 'name', 'tag', 'color', 'ion')},
                           'answers': {str(k): v for k, v in sp.answers_of(paper).items()},
                           'remaining': sp.seconds_left(paper)}))
@@ -721,6 +733,7 @@ def study_paper_save(paper_id):
         return api_error('This paper has been marked.', 409, 'submitted')
     got = sp.save_answers(paper, body().get('answers') or {})
     sp.save_times(paper, body().get('times') or {})
+    sp.save_marks(paper, body().get('flags'), body().get('first'), body().get('answers'))
     db.session.commit()
     return jsonify(ok=True, saved=len(got), remaining=sp.seconds_left(paper))
 
@@ -732,11 +745,30 @@ def study_paper_submit(paper_id):
     paper = _own_paper(paper_id)
     if paper is None:
         return api_error('Paper not found.', 404, 'none')
+    if paper.status == sp.DOWNLOADED:             # sat on the phone with no data
+        sp.begin_offline(paper, body().get('seconds_used'))
     if paper.status == 'In progress':
         sp.save_answers(paper, body().get('answers') or {})
         sp.save_times(paper, body().get('times') or {})
+        sp.save_marks(paper, body().get('flags'), body().get('first'), body().get('answers'))
         sp.submit(paper)
     return jsonify(ok=True, id=paper.id)
+
+
+@api_v1_bp.route('/study/papers/<int:paper_id>/weak')
+@student_required
+def study_paper_weak(paper_id):
+    """Fresh questions from the paper's weak topics (not the paper's own)."""
+    from utils import study_paper as sp
+    paper = _own_paper(paper_id)
+    if paper is None or paper.status != 'Submitted':
+        return api_error('Paper not found.', 404, 'none')
+    qs = sp.weak_set(paper, g.api_student)
+    if not qs:
+        if sp.weak_topics(paper):
+            return api_error("No new questions left in those topics yet — read each topic's key points, or practise what you missed.", 404, 'empty')
+        return api_error('No weak topics on that paper — well done.', 404, 'empty')
+    return _items_for(qs, title='Weak topics from your paper')
 
 
 @api_v1_bp.route('/study/papers/<int:paper_id>/mistakes')

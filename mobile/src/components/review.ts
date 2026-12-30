@@ -22,7 +22,7 @@ export function reviewHtml(rows: ReviewRow[]) {
       h += `<div class="passage">${r.passage.title ? '<h4>' + esc(r.passage.title) + '</h4>' : ''}${r.passage.html}</div>`;
     }
     const tag = r.state === 'correct' ? 'Correct' : r.state === 'wrong' ? 'Wrong' : 'Not answered';
-    h += `<div class="qnum">Question ${r.n}<span class="tag ${r.state}">${tag}</span></div>${r.html}`;
+    h += `<div class="qnum">Question ${r.n}<span class="tag ${r.state}">${tag}</span>${(r as any).note ? `<span class="tag" style="background:#fef3c7;color:#92400e;margin-left:6px">${esc((r as any).note)}</span>` : ''}</div>${r.html}`;
     if (r.image) h += `<p><img src="${esc(r.image)}"></p>`;
     h += '<div class="locked">' + r.options.map((o) => {
       const c = o.right ? 'right' : o.pick ? 'wrong' : '';
