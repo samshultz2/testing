@@ -686,13 +686,15 @@ function ActJamb({ j }: { j: any }) {
 
 /** How far the student has got in the JAMB novel: chapters finished, where they stopped, this week's plan. */
 function ActPapers({ papers, n, trend }: { papers: any[]; n: number; trend?: any[] }) {
+  const [all, setAll] = useState(false);       // the latest 3 at first: drawing 20 papers made the page slow
   if (!papers?.length) return null;
+  const shown = all ? papers : papers.slice(0, 3);
   return (
     <View style={s.card}>
       <Text style={{ color: C.ink, fontWeight: '800', fontSize: 15, marginBottom: 2 }}>Practice papers</Text>
       <Text style={{ color: C.muted, fontSize: 12.5, marginBottom: 6 }}>{n} sat{n > papers.length ? ` · latest ${papers.length} shown` : ''}</Text>
       {(trend || []).length >= 2 ? <View style={{ marginBottom: 8 }}><TrendChart rows={trend!} /></View> : null}
-      {papers.map((p: any) => (
+      {shown.map((p: any) => (
         <View key={p.id} style={{ borderTopWidth: 1, borderTopColor: C.line, paddingTop: 8, marginTop: 6 }}>
           <View style={{ flexDirection: 'row', alignItems: 'center' }}>
             <View style={{ backgroundColor: tbg(p.color), borderRadius: 8, padding: 5, marginRight: 8 }}><Icon name={p.ion} size={15} color="#fff" /></View>
@@ -713,6 +715,7 @@ function ActPapers({ papers, n, trend }: { papers: any[]; n: number; trend?: any
           ))}
         </View>
       ))}
+      {papers.length > shown.length ? <Button title={`Show ${papers.length - shown.length} more paper${papers.length - shown.length === 1 ? '' : 's'}`} kind="ghost" style={{ marginTop: 8 }} onPress={() => setAll(true)} /> : null}
     </View>
   );
 }
@@ -767,11 +770,25 @@ export function CbtStudentTopicsScreen({ route }: any) {
   );
 }
 
+// "What they did": the first `n` events, day headings kept (a busy student has
+// up to 300; drawing them all at once made the page slow to open).
+const countEvents = (groups: any[] | undefined) => (groups || []).reduce((t, [, evs]: any) => t + evs.length, 0);
+function cut(groups: any[], n: number) {
+  const out: any[] = [];
+  for (const [date, evs] of groups) {
+    if (n <= 0) break;
+    out.push([date, evs.slice(0, n)]);
+    n -= evs.length;
+  }
+  return out;
+}
+
 export function CbtStudentActivityScreen({ route, navigation: nav }: any) {
   const p = useSite(route.params?.url);
   const d = p.data;
   const { notify, banner } = useNotice();
   const [busy, setBusy] = useState(false);
+  const [upto, setUpto] = useState(40);
   const signOut = async () => {
     if (!(await confirm(`Sign ${d.st?.name || 'this student'} out of every device?`, 'Every phone and browser they are signed in on. They will need their password to sign in again.', 'Sign out'))) return;
     setBusy(true);
@@ -806,7 +823,7 @@ export function CbtStudentActivityScreen({ route, navigation: nav }: any) {
         {d.can_clear_topics ? <Button title="Study history by topic" icon="layers-outline" kind="ghost" style={{ marginBottom: 10 }}
           onPress={() => nav.navigate('CbtStudentTopics', { url: `${B}/activity/${d.st?.id}/topics` })} /> : null}
         <Text style={{ color: C.ink, fontWeight: '800', fontSize: 15, marginTop: 6, marginBottom: 2 }}>What they did</Text>
-        {(d.groups || []).map(([date, evs]: any) => (
+        {cut(d.groups || [], upto).map(([date, evs]: any) => (
           <View key={date} style={{ marginBottom: 6 }}>
             <Text style={{ color: C.slate, fontWeight: '700', marginBottom: 6, marginTop: 4 }}>{day(date)}</Text>
             {evs.map((e: any, i: number) => {
@@ -824,6 +841,7 @@ export function CbtStudentActivityScreen({ route, navigation: nav }: any) {
             })}
           </View>
         ))}
+        {countEvents(d.groups) > upto ? <Button title={`Show more (${countEvents(d.groups) - upto} left)`} kind="ghost" style={{ marginBottom: 10 }} onPress={() => setUpto(upto + 60)} /> : null}
         {!d.groups?.length ? <Blank icon="time-outline" title="No activity" text={`Nothing in the last ${d.days} days.`} /> : null}
       </>
     )}</PageView>
