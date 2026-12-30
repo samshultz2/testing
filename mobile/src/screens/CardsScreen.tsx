@@ -9,6 +9,7 @@ import { cardSet } from '../offline/study';
 import { Button, C, CalcButton, Card, ErrorBox, H2, Loading, P, Screen, Text } from '../ui';
 import { tbg } from '../theme';
 import { WithAwake } from '../awake';
+import CalcFloat from '../components/CalcFloat';
 
 /** Flash cards from the school (spaced out by box) or, with route.params.local
  *  (a subject id), from a subject kept on the phone: missed ones first. */
@@ -22,10 +23,11 @@ export default function CardsScreen({ navigation, route }: any) {
       why: x.explain, why_ai: !!(x as any).explain_ai, topic: x.topic, image: x.image, box: 0 })) };
   });
   const [i, setI] = useState(0);
+  const [calc, setCalc] = useState(false);   // the floating calculator
   // each card's options in a random order (kept while it's on screen), labelled A, B, C… by position
   const orders = useRef<Record<string, [string, string][]>>({});
   useEffect(() => {
-    navigation.setOptions({ headerRight: () => <WithAwake>{data?.calculator ? <CalcButton onPress={() => navigation.navigate('Calculator')} /> : null}</WithAwake> });
+    navigation.setOptions({ headerRight: () => <WithAwake>{data?.calculator ? <CalcButton onPress={() => setCalc((v) => !v)} /> : null}</WithAwake> });
   }, [data, navigation]);
   const [flipped, setFlipped] = useState(false);
   const [picked, setPicked] = useState<string | null>(null);
@@ -77,6 +79,7 @@ export default function CardsScreen({ navigation, route }: any) {
         )}
         <Text style={{ textAlign: 'center', color: C.muted, marginTop: 6, fontSize: 12 }}>{data.local ? 'From this phone · works with no data' : `${c.box ? `Box ${c.box}` : 'New card'} · cards you know come back less often`}</Text>
       </View>
+      <CalcFloat open={calc} onClose={() => setCalc(false)} />
     </View>
   );
 }

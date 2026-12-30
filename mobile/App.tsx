@@ -148,15 +148,15 @@ function Routes({ baseUrl, school, student }: { baseUrl: string; school: any; st
         <>
           <Stack.Screen name="Main" component={MainTabs} options={{ headerShown: false }} />
           <Stack.Screen name="Report" component={ReportScreen} options={{ title: 'Report card' }} />
-          <Stack.Screen name="MockWaecResult" component={MockWaecResultScreen} options={{ title: 'Competence result' }} />
+          <Stack.Screen name="MockWaecResult" component={MockWaecResultScreen} options={{ title: 'Competence result', headerRight: awake }} />
           <Stack.Screen name="Timetable" component={TimetableScreen} />
           <Stack.Screen name="Notices" component={NoticesScreen} />
           <Stack.Screen name="Updates" component={UpdatesScreen} options={{ title: 'Updates from school' }} />
           <Stack.Screen name="CbtSit" component={CbtSitScreen} options={{ title: 'Test', gestureEnabled: false }} />
-          <Stack.Screen name="CbtResult" component={CbtResultScreen} options={{ title: 'Test result' }} />
+          <Stack.Screen name="CbtResult" component={CbtResultScreen} options={{ title: 'Test result', headerRight: awake }} />
           <Stack.Screen name="MockSit" component={MockSitScreen} options={{ title: 'Mock JAMB', gestureEnabled: false }} />
-          <Stack.Screen name="MockResult" component={MockResultScreen} options={{ title: 'Mock JAMB result' }} />
-          <Stack.Screen name="MockReview" component={MockReviewScreen} options={{ title: 'Answers' }} />
+          <Stack.Screen name="MockResult" component={MockResultScreen} options={{ title: 'Mock JAMB result', headerRight: awake }} />
+          <Stack.Screen name="MockReview" component={MockReviewScreen} options={{ title: 'Answers', headerRight: awake }} />
           <Stack.Screen name="StudySubject" component={StudySubjectScreen} options={({ route }: any) => ({ title: route.params?.name || 'Subject' })} />
           <Stack.Screen name="Practice" component={PracticeScreen} options={({ route }: any) => ({ title: route.params?.title || 'Practice', headerRight: awake })} />
           <Stack.Screen name="Cards" component={CardsScreen} options={{ title: 'Flashcards' }} />
@@ -164,7 +164,7 @@ function Routes({ baseUrl, school, student }: { baseUrl: string; school: any; st
           <Stack.Screen name="Calculator" component={CalculatorScreen} options={{ title: 'Calculator', presentation: 'modal' }} />
           <Stack.Screen name="PaperHome" component={PaperHomeScreen} options={{ title: 'Practice paper' }} />
           <Stack.Screen name="PaperSit" component={PaperSitScreen} options={{ title: 'Practice paper', gestureEnabled: false }} />
-          <Stack.Screen name="PaperResult" component={PaperResultScreen} options={{ title: 'Paper result' }} />
+          <Stack.Screen name="PaperResult" component={PaperResultScreen} options={{ title: 'Paper result', headerRight: awake }} />
           <Stack.Screen name="RoundReview" component={RoundReviewScreen} options={{ title: 'Review', headerRight: awake }} />
           <Stack.Screen name="Novel" component={NovelScreen} options={{ title: 'The JAMB novel' }} />
           <Stack.Screen name="NovelChapter" component={NovelChapterScreen} options={{ title: 'Chapter', headerRight: awake }} />
@@ -176,11 +176,11 @@ function Routes({ baseUrl, school, student }: { baseUrl: string; school: any; st
           <Stack.Screen name="Friends" component={FriendsScreen} options={{ title: 'Study friends' }} />
           <Stack.Screen name="Badges" component={BadgesScreen} options={{ title: 'Badges' }} />
           <Stack.Screen name="Sheet" component={SheetScreen} options={({ route }: any) => ({ title: `${route.params?.name || 'Formula'} sheet`, headerRight: awake })} />
-          <Stack.Screen name="TopicSteps" component={TopicStepsScreen} options={({ route }: any) => ({ title: `${route.params?.topic || 'Topic'} in steps` })} />
+          <Stack.Screen name="TopicSteps" component={TopicStepsScreen} options={({ route }: any) => ({ title: `${route.params?.topic || 'Topic'} in steps`, headerRight: awake })} />
           <Stack.Screen name="TopicStep" component={TopicStepScreen} options={({ route }: any) => ({ title: route.params?.step?.key === route.params?.finalKey ? (route.params?.step?.title || 'Step') : `Step ${route.params?.step?.num || ''}`, headerRight: awake })} />
           <Stack.Screen name="MyReports" component={MyReportsScreen} options={{ title: 'Questions you reported' }} />
           <Stack.Screen name="Revise" component={ReviseScreen} options={{ title: 'Due for revision', headerRight: awake }} />
-          <Stack.Screen name="Repeats" component={RepeatsScreen} options={({ route }: any) => ({ title: 'Repeated · ' + (route.params?.name || '') })} />
+          <Stack.Screen name="Repeats" component={RepeatsScreen} options={({ route }: any) => ({ title: 'Repeated · ' + (route.params?.name || ''), headerRight: awake })} />
           <Stack.Screen name="Plan" component={PlanScreen} options={{ title: 'Study plan' }} />
           <Stack.Screen name="Leaderboard" component={LeaderboardScreen} options={{ title: 'Class leaderboard' }} />
           <Stack.Screen name="Challenges" component={ChallengesScreen} options={{ title: 'Challenges' }} />
