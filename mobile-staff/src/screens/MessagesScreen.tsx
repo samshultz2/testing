@@ -3,6 +3,7 @@ import { Linking, Pressable, View } from 'react-native';
 import { afterTouch } from '../touch';
 import { api, Form } from '../api';
 import { useLoad } from '../useLoad';
+import { useKeptLoad } from '../offline/kept';
 import { confirm } from '../confirm';
 import { Avatar, Button, C, Card, Choices, Empty, ErrorBox, F, Field, Icon, IconName, Loading, Pill, Row, Screen, Section, Text } from '../ui';
 import { tbg, tfg, tbd } from '../theme';
@@ -43,7 +44,7 @@ function SentBar({ sent, total }: { sent: number; total: number }) {
 }
 
 export default function MessagesScreen({ navigation }: any) {
-  const list = useLoad(() => api.web('messages'));
+  const list = useKeptLoad<any>('msg_list', () => api.web('messages'), []);
   const items = (list.data?.items || []).filter((i: any) => i.kind === 'campaign');
   return (
     <Screen refreshing={list.loading && !!list.data} onRefresh={list.reload}>

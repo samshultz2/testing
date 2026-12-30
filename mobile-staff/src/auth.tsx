@@ -74,7 +74,21 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           const kept = await savedSession().catch(() => null);
           // the dashboard's figures go out with the sign-in check, not after it
           if (kept && !kept.expired) primeHome(kept.features || {}, kept.user);
-          online(await (kept ? api.getWithin('/staff/me', 5000) : api.get('/staff/me')));
+          if (kept && !kept.expired && kept.school && kept.user) {
+            // Open at once on the saved account; the school checks the sign-in
+            // in the background. A refused sign-in signs out (and wipes the
+            // phone) through the sign-out handler; no connection at all locks
+            // the app for offline use, as before.
+            setSchoolState(kept.school); setUser(kept.user); setFeatures(kept.features || {});
+            setReady(true);
+            api.get('/staff/me').then(online).catch((e: any) => {
+              if (e instanceof ApiError && e.code === 'offline') {
+                setOffline(true); setLocked(true); setDaysLeft(kept.days_left);
+              }
+            });
+            return;
+          }
+          online(await api.get('/staff/me'));
         } catch (e: any) {
           const noNet = e instanceof ApiError && e.code === 'offline';
           const s = noNet && saved.token ? await savedSession().catch(() => null) : null;

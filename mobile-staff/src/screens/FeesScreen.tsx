@@ -5,6 +5,7 @@ import { afterTouch } from '../touch';
 import { api, Form } from '../api';
 import { useAuth } from '../auth';
 import { useLoad } from '../useLoad';
+import { useKeptLoad } from '../offline/kept';
 import { Avatar, Button, C, Card, Choices, Empty, ErrorBox, F, Field, Hero, HeroChips, Icon, IconName, Loading, naira, Screen, Section, Text } from '../ui';
 import { Search } from '../kit';
 import { DARK, tbg, tfg, tbd } from '../theme';
@@ -21,7 +22,7 @@ export default function FeesScreen({ navigation }: any) {
     }), 350);
     return () => clearTimeout(t);
   }, [q]);
-  const recent = useLoad(() => api.web('fees/payments'));
+  const recent = useKeptLoad<any>('fees_payments', () => api.web('fees/payments'), []);
   const r = recent.data;
   const termName = r?.terms?.find((t: any) => t.id === r.term_id)?.full_name || 'This term';
   const pays: any[] = r?.payments || [];
@@ -104,7 +105,7 @@ function methodIcon(m: string): IconName {
 export function FeeStudentScreen({ route }: any) {
   const { features } = useAuth();
   const id = route.params.id;
-  const st = useLoad(() => api.web(`fees/statement/${id}`), [id]);
+  const st = useKeptLoad<any>(`fees_st_${id}`, () => api.web(`fees/statement/${id}`), [id]);
   const form = useLoad(() => (features.record_payment ? api.web('fees/record', { student_id: id }) : Promise.resolve(null)), [id]);
   const [amount, setAmount] = useState('');
   const [method, setMethod] = useState('Cash');

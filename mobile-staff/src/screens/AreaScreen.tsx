@@ -4,6 +4,7 @@ import React from 'react';
 import { Pressable, View } from 'react-native';
 import { api } from '../api';
 import { useLoad } from '../useLoad';
+import { useKeptLoad } from '../offline/kept';
 import { C, Card, Empty, ErrorBox, F, Icon, IconBox, Loading, naira, nairaShort, Screen, Text } from '../ui';
 import { haptic } from '../native';
 import { togglePin } from '../menuAreas';
@@ -60,7 +61,7 @@ export default function AreaScreen({ navigation, route }: any) {
 
 /** This term's money in three short figures; tap one for the exact amount. */
 function FinanceTotals() {
-  const d = useLoad(() => api.web('finance').catch(() => null));
+  const d = useKeptLoad<any>('finance_area', () => api.web('finance').catch(() => null), []);
   const [exact, setExact] = React.useState(false);
   const f: any = d.data;
   if (!f) return null;
