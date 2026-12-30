@@ -60,6 +60,7 @@ import { loadLocalMath } from './src/offline/maths';
 import { rememberRhythm, schedule } from './src/remind';
 import { ChallengeScreen, ChallengesScreen } from './src/screens/ChallengeScreens';
 import { navRef, startUpdates } from './src/updates';
+import { startAutoUpdate } from './src/autoUpdate';
 import { report, setScreen, startProblemReports } from './src/crash';
 import { DARK, tbg, tfg } from './src/theme';
 
@@ -115,8 +116,9 @@ function SignedIn({ id }: { id: number }) {
     api.get('/study/rhythm').then((r: any) => rememberRhythm({ chosen: r.chosen })).catch(() => {}).finally(() => { schedule(); });
     getAndKeep('/study?part=1').then((d: any) => rememberRhythm({ size: d?.daily?.size || 0 })).catch(() => {});   // also kept, so Study opens at once
     const stopUpdates = startUpdates();
+    const stopAuto = startAutoUpdate(navRef, ['Home', 'Exams', 'Study', 'Results', 'Me']);
     startProblemReports();
-    return () => { stop(); stopUpdates(); };
+    return () => { stop(); stopUpdates(); stopAuto(); };
   }, [id]);
   useReminderRefresh();
   return null;
