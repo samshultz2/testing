@@ -946,3 +946,13 @@ def begin_offline(paper, seconds_used):
     used = max(0, min(used, (paper.duration_minutes or 120) * 60))
     paper.started_at = local_now() - timedelta(seconds=used)
     paper.status = 'In progress'
+
+
+def lock(paper):
+    """Claim the paper's row before changing it or its timings. Saves for one
+    paper (answers every few seconds, timings, flags, submit) can arrive
+    together; taking the paper first makes them wait their turn, so they can't
+    deadlock or overwrite each other's merged answers. (SQLite: no-op.)"""
+    from models import db
+    db.session.refresh(paper, with_for_update=True)
+    return paper

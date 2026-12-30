@@ -5987,7 +5987,7 @@ def study_paper_save(paper_id):
     def _inner():
         from utils import study_paper as sp
         student = _study_student()
-        paper = _own_paper(paper_id, student)
+        paper = sp.lock(_own_paper(paper_id, student))
         if paper.status != 'In progress':
             return jsonify({'ok': False, 'submitted': True})
         d = request.get_json(silent=True) or {}
@@ -6007,7 +6007,7 @@ def study_paper_submit(paper_id):
     def _inner():
         from utils import study_paper as sp
         student = _study_student()
-        paper = _own_paper(paper_id, student)
+        paper = sp.lock(_own_paper(paper_id, student))
         d = request.get_json(silent=True) or {}
         if paper.status == 'In progress':
             sp.save_answers(paper, d.get('answers') or {})

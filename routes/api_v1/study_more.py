@@ -729,6 +729,7 @@ def study_paper_save(paper_id):
     paper = _own_paper(paper_id)
     if paper is None:
         return api_error('Paper not found.', 404, 'none')
+    sp.lock(paper)
     if paper.status != 'In progress':
         return api_error('This paper has been marked.', 409, 'submitted')
     got = sp.save_answers(paper, body().get('answers') or {})
@@ -745,6 +746,7 @@ def study_paper_submit(paper_id):
     paper = _own_paper(paper_id)
     if paper is None:
         return api_error('Paper not found.', 404, 'none')
+    sp.lock(paper)
     if paper.status == sp.DOWNLOADED:             # sat on the phone with no data
         sp.begin_offline(paper, body().get('seconds_used'))
     if paper.status == 'In progress':
