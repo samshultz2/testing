@@ -36,11 +36,11 @@
 {% set total = per|sum(attribute='score') %}
 <header class="sa-bar">
   <a href="{{ url_for('mock_jamb_portal.study_home') }}" class="ic-btn" aria-label="Back to study"><i class="fas fa-arrow-left" aria-hidden="true"></i></a>
-  <div class="t"><h1>Practice paper</h1><p>{{ paper.submitted_at.strftime('%a %d %b %Y, %H:%M') if paper.submitted_at }} · just for you, not a school mock</p></div>
+  <div class="t"><h1 style="color:{{ look.color }}"><i class="fas {{ look.fa }}" aria-hidden="true"></i> {{ look.name }}</h1><p>{{ look.tag }} · {{ paper.submitted_at.strftime('%a %d %b %Y, %H:%M') if paper.submitted_at }} · just for you, not a school mock</p></div>
 </header>
 <div class="sa-cols">
 <main>
-  <section class="sa-card pr-hero">
+  <section class="sa-card pr-hero" style="border-top:4px solid {{ look.color }}">
     <div class="big {{ 'good' if total >= 0.7 * out_of else ('mid' if total >= 0.5 * out_of else 'bad') }}">{{ total }}<small>/ {{ out_of }}</small></div>
     {% set nwrong = review|map(attribute='rows')|sum(start=[])|rejectattr('ok')|list|length %}
     <p>{% if total >= 0.7 * out_of %}Excellent — that's a strong JAMB score.{% elif total >= 0.5 * out_of %}Good — fix the questions you missed to push it higher.{% else %}Keep going — practise the questions you missed, then try another paper.{% endif %}</p>
@@ -54,6 +54,17 @@
       <div class="bar" aria-hidden="true"><i style="width:{{ p.score }}%;background:{{ {'good': '#16a34a', 'mid': '#f59e0b', 'bad': '#ef4444'}[c] }}"></i></div></div>
     {% endfor %}
   </section>
+  {% set weak_any = namespace(n=0) %}{% for p in per %}{% for t in p.topics or [] %}{% if t.pct < weak_pct %}{% set weak_any.n = weak_any.n + 1 %}{% endif %}{% endfor %}{% endfor %}
+  {% if weak_any.n %}
+  <h2 class="sa-h">Topics to work on</h2>
+  <section class="sa-card">
+    {% for p in per %}{% set w = (p.topics or [])|selectattr('pct', 'lt', weak_pct)|list %}{% if w %}
+    <div style="margin-bottom:.6rem"><b>{{ p.name }}</b>
+      {% for t in w %}<div style="display:flex;justify-content:space-between;gap:.5rem;font-size:.9rem;padding:.15rem 0"><span>{{ t.topic }}</span><span class="{{ 'bad' if t.pct < 30 else 'mid' }}" style="white-space:nowrap">{{ t.right }} of {{ t.total }}</span></div>{% endfor %}
+    </div>{% endif %}{% endfor %}
+    <small class="sa-muted">Under {{ weak_pct }}% right in this paper. Practise these topics, then try another paper.</small>
+  </section>
+  {% endif %}
   {% if timing %}{% set pace = timing.pace %}
   <h2 class="sa-h">Where your time went</h2>
   <section class="sa-card pr-time">

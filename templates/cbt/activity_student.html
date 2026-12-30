@@ -191,6 +191,20 @@
     </section>
   </div>
 
+  {% if papers %}
+  <section class="as-card" style="margin-bottom:1rem" aria-label="Practice papers">
+    <h2>Practice papers <small>{{ n_papers }} sat{% if n_papers > papers|length %} · latest {{ papers|length }} shown{% endif %}</small></h2>
+    {% for p in papers %}
+    <div style="padding:.55rem 0;border-top:1px solid #eef2f7">
+      <div class="as-kv"><span><b style="color:{{ p.color }}"><i class="fas {{ p.fa }}" aria-hidden="true"></i> {{ p.name }}</b> <small class="muted">{{ p.submitted_at.strftime('%a %d %b %Y, %H:%M') if p.submitted_at }} · {{ p.tag }}</small></span><b>{{ p.total }} / {{ p.out_of }}</b></div>
+      {% for x in p.subjects %}
+      <div class="as-kv" style="font-size:.88rem"><span>{{ x.name }} <small class="muted">{{ x.correct }} of {{ x.total }} right{% if x.weak %} · weak: {% for t in x.weak %}{{ t.topic }} ({{ t.right }}/{{ t.total }}){{ ', ' if not loop.last }}{% endfor %}{% endif %}</small></span><b>{{ x.score }}</b></div>
+      {% endfor %}
+    </div>
+    {% endfor %}
+  </section>
+  {% endif %}
+
   {% if studied_n %}
   <section class="as-card" style="margin-bottom:1rem" aria-label="Topics still being struggled with">
     <h2>Studied topics {{ st.first_name or 'they' }} still struggle{{ 's' if st.first_name }} with

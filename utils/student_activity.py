@@ -184,7 +184,8 @@ def timeline(student, days=30, now=None):
         if p.submitted_at:
             n = len([x for x in (p.subject_ids or '').split(',') if x])
             ev.append({'at': p.submitted_at, 'kind': 'study', 'icon': 'fa-file-lines', 'title': _name + ' (self-study)',
-                       'detail': 'Score %s / %d' % (p.total_score if p.total_score is not None else '—', 100 * n)})
+                       'detail': 'Score %s / %d' % (p.total_score if p.total_score is not None else '—', 100 * n)
+                       + ''.join(' · %s %s' % (x.get('name', ''), x.get('score', '')) for x in _sp.scores_of(p))})
         else:
             ev.append({'at': p.started_at, 'kind': 'study', 'icon': 'fa-file-lines', 'title': 'Started a ' + _name.lower().replace('practice paper', 'practice paper'),
                        'detail': 'Not finished'})

@@ -5915,7 +5915,7 @@ def study_paper_home():
         subs = sp.choosable_subjects(student)
         return render_template('mock_jamb/study_paper_home.html', student=student, subjects=subs,
                                chosen=sp.default_subject_ids(student), current=sp.in_progress(student),
-                               past=sp.history(student), per_subject=sp.MINUTES_PER_SUBJECT,
+                               past=sp.history(student, limit=200), per_subject=sp.MINUTES_PER_SUBJECT,
                                max_subjects=sp.PAPER_SUBJECTS, scores_of=sp.scores_of,
                                full_minutes=sp.FULL_MINUTES, english_id=sp.english_id(subs), sp=sp)
     return _inner()
@@ -5965,13 +5965,13 @@ def study_paper_sit(paper_id):
         if paper.status == 'In progress' and sp.seconds_left(paper) <= 0:
             sp.submit(paper)                       # time ran out while away
         if paper.status == 'Submitted':
-            per = sp.scores_of(paper)
+            per = sp.topic_scores(paper)
             return render_template('mock_jamb/study_paper_result.html', student=student, paper=paper,
-                                   per=per, out_of=100 * len(per), review=sp.review(paper),
+                                   per=per, look=sp.look(paper), weak_pct=sp.WEAK_PCT, out_of=100 * len(per), review=sp.review(paper),
                                    wrong=len(sp.wrong_ids(paper)), timing=sp.timing(paper))
         data = sp.payload(paper)
         db.session.commit()                        # a re-drawn subject is kept
-        return render_template('mock_jamb/study_paper_sit.html', student=student, paper=paper, data=data,
+        return render_template('mock_jamb/study_paper_sit.html', student=student, paper=paper, data=data, look=sp.look(paper),
                                answers={str(k): v for k, v in sp.answers_of(paper).items()},
                                seconds_left=sp.seconds_left(paper))
     return _inner()

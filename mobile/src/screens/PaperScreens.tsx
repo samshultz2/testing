@@ -17,7 +17,20 @@ import { reviewHtml, whyButton } from '../components/review';
 import { useAnswers, useCountdown } from '../useAnswers';
 import { useLoad } from '../useLoad';
 import { useSavedLoad } from '../useSaved';
-import { Button, C, CalcButton, Card, ErrorBox, H1, H2, Loading, P, Row, Screen, fmtClock, Text } from '../ui';
+import { Button, C, CalcButton, Card, ErrorBox, H1, H2, Icon, Loading, P, Row, Screen, Seg, fmtClock, Text } from '../ui';
+
+// Each kind of paper has its own colour and icon everywhere, so a student can't sit the wrong one.
+const FULL_LOOK = { kind: 'full', name: 'Full UTME paper', color: '#4f46e5', ion: 'school-outline', tag: '2 hours · 180 questions' };
+export function PaperBadge({ look, big }: { look: any; big?: boolean }) {
+  const l = look || FULL_LOOK;
+  return (
+    <View style={{ flexDirection: 'row', alignItems: 'center', backgroundColor: tbg(l.color), borderRadius: 12, paddingHorizontal: 12, paddingVertical: big ? 10 : 6 }}>
+      <Icon name={l.ion} size={big ? 20 : 16} color="#fff" style={{ marginRight: 8 }} />
+      <Text style={{ color: '#fff', fontWeight: '800', flex: 1, fontSize: big ? 16 : 14 }}>{l.name}</Text>
+      {l.tag ? <Text style={{ color: '#fff', opacity: 0.9, fontSize: 12.5 }}>{l.tag}</Text> : null}
+    </View>
+  );
+}
 import { isCalcSubject } from '../calc';
 import { tbg, tfg } from '../theme';
 
@@ -27,6 +40,7 @@ export function PaperHomeScreen({ navigation }: any) {
   const [chosen, setChosen] = useState<number[] | null>(null);
   const [busy, setBusy] = useState<string>('');
   const [err, setErr] = useState('');
+  const [tab, setTab] = useState<'start' | 'history'>('start');
   if (loading && !data) return <Loading page />;
   if (error && !data) return <Screen><ErrorBox message={error} onRetry={reload} /></Screen>;
   const eng = data.english_id;
@@ -47,7 +61,27 @@ export function PaperHomeScreen({ navigation }: any) {
   };
   return (
     <Screen refreshing={loading} onRefresh={reload}>
-      <P muted style={{ marginBottom: 10 }}>Timed like the real UTME: Use of English plus three subjects, 180 questions in 2 hours on one clock. Move between subjects whenever you like. It doesn't count towards school mocks.</P>
+      <Seg value={tab} onChange={setTab} options={[{ value: 'start', label: 'Start a paper' }, { value: 'history', label: `History (${data.past.length})` }]} />
+      {tab === 'history' ? (
+        data.past.length ? data.past.map((p: any) => {
+          const l = p.look || FULL_LOOK;
+          return (
+            <Pressable key={p.id} onPress={() => navigation.navigate('PaperResult', { id: p.id })} accessibilityRole="button"
+              style={{ backgroundColor: C.card, borderRadius: 16, padding: 12, marginBottom: 10, borderLeftWidth: 5, borderLeftColor: tbg(l.color) }}>
+              <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                <Icon name={l.ion} size={18} color={tfg(l.color)} style={{ marginRight: 8 }} />
+                <Text style={{ flex: 1, color: tfg(l.color), fontWeight: '800' }}>{l.name}</Text>
+                <Text style={{ color: C.ink, fontWeight: '800', fontSize: 16 }}>{p.total} / {p.out_of}</Text>
+              </View>
+              <Text style={{ color: C.muted, fontSize: 12.5, marginTop: 2 }}>{p.submitted_at ? p.submitted_at.slice(0, 16).replace('T', ' ') : ''}</Text>
+              <Text style={{ color: C.ink, fontSize: 13, marginTop: 4 }}>{(p.scores || []).map((x: any) => `${x.name} ${x.score}`).join(' · ')}</Text>
+              <Text style={{ color: C.brand, fontSize: 12.5, marginTop: 4, fontWeight: '600' }}>See errors and topics to work on</Text>
+            </Pressable>
+          );
+        }) : <P muted>No papers yet. Every paper you finish is kept here with its errors.</P>
+      ) : null}
+      {tab === 'start' ? <>
+      <P muted style={{ marginBottom: 10 }}>Use of English plus three subjects. Move between subjects whenever you like. Papers don't count towards school mocks.</P>
       {data.current ? (
         <Card style={{ borderColor: C.brand }}>
           <H2>You have a paper in progress</H2>
@@ -67,14 +101,15 @@ export function PaperHomeScreen({ navigation }: any) {
             })}
           </View>
           <P muted style={{ marginBottom: 10 }}>{pick.length} chosen · {mins >= 60 ? `${Math.floor(mins / 60)} h${mins % 60 ? ` ${mins % 60} min` : ''}` : `${mins} min`} · {full ? 'full UTME' : 'short paper'}</P>
-          <Button title="Start paper" busy={busy === 'full'} disabled={!pick.length || !!busy} onPress={() => start()} />
+          <Button title={full ? 'Start full UTME paper' : 'Start paper'} icon="school-outline" busy={busy === 'full'} disabled={!pick.length || !!busy} onPress={() => start()} style={{ backgroundColor: tbg(FULL_LOOK.color) }} />
+          <P muted style={{ marginTop: 4 }}>{full ? '2 hours · 180 questions, like the real UTME' : 'Fewer than four subjects: 30 minutes a subject'}</P>
           {shorts.length ? (
             <View style={{ marginTop: 14, paddingTop: 12, borderTopWidth: 1, borderTopColor: C.line }}>
               <Text style={{ color: C.ink, fontWeight: '700', marginBottom: 2 }}>Shorter papers</Text>
               <P muted style={{ marginBottom: 8 }}>Still out of 400, with questions you haven't seen from topics you've studied.</P>
               {shorts.map((k) => (
                 <View key={k.kind} style={{ marginBottom: 8 }}>
-                  <Button title={`${label(k.minutes)} paper`} kind="ghost" busy={busy === k.kind} disabled={!full || !!busy} onPress={() => start(k.kind)} />
+                  <Button title={`Start ${label(k.minutes)} paper`} icon={k.ion || 'stopwatch-outline'} busy={busy === k.kind} disabled={!full || !!busy} onPress={() => start(k.kind)} style={{ backgroundColor: tbg(k.color || C.brand) }} />
                   <P muted style={{ marginTop: 4 }}>{`${k.use}: ${k.questions} questions (Use of English ${k.english}, ${k.other} from each other subject)`}</P>
                 </View>
               ))}
@@ -84,17 +119,7 @@ export function PaperHomeScreen({ navigation }: any) {
           {err ? <Text style={{ color: C.bad, marginTop: 8 }}>{err}</Text> : null}
         </Card>
       )}
-      {data.past.length ? (
-        <>
-          <H2>Past papers</H2>
-          <Card style={{ paddingVertical: 4 }}>
-            {data.past.map((p: any) => (
-              <Row key={p.id} title={`${p.total} / ${p.out_of}${p.quick ? (p.minutes === 60 ? ' · 1 hour' : ` · ${p.minutes || 35} min`) : ''}`} sub={`${p.subjects.join(', ')}${p.submitted_at ? ' · ' + p.submitted_at.slice(0, 10) : ''}`}
-                onPress={() => navigation.navigate('PaperResult', { id: p.id })} />
-            ))}
-          </Card>
-        </>
-      ) : null}
+      </> : null}
     </Screen>
   );
 }
@@ -182,7 +207,8 @@ export function PaperSitScreen({ route, navigation }: any) {
   if (!q) return <Screen><P muted>No questions in {S.name}.</P></Screen>;
   return (
     <View style={{ flex: 1, backgroundColor: tbg('#fff') }}>
-      <View style={{ flexDirection: 'row', alignItems: 'center', padding: 10, borderBottomWidth: 1, borderBottomColor: C.line }}>
+      <View style={{ paddingHorizontal: 10, paddingTop: 8 }}><PaperBadge look={paper.look} /></View>
+      <View style={{ flexDirection: 'row', alignItems: 'center', padding: 10, borderBottomWidth: 3, borderBottomColor: tbg((paper.look || FULL_LOOK).color) }}>
         <Text style={{ flex: 1, color: C.muted }}>{answered}/{total} answered</Text>
         {isCalcSubject(S.name) ? <CalcButton onPress={() => navigation.navigate('Calculator')} /> : null}
         <Text style={{ fontWeight: '700', fontSize: 17, color: left < 300 ? C.bad : C.brandDark }}>{fmtClock(left)}</Text>
@@ -286,7 +312,8 @@ export function PaperResultScreen({ route, navigation }: any) {
   }
   return (
     <Screen>
-      <Card style={{ alignItems: 'center' }}>
+      <PaperBadge look={data.look} big />
+      <Card style={{ alignItems: 'center', marginTop: 10 }}>
         <P muted>Your score</P>
         <H1>{data.total} / {data.out_of}</H1>
       </Card>
@@ -301,6 +328,26 @@ export function PaperResultScreen({ route, navigation }: any) {
           </View>
         ))}
       </Card>
+      {(() => {
+        const weak = data.subjects.map((s: any) => ({ name: s.name, rows: (s.topics || []).filter((t: any) => t.pct < (data.weak_pct ?? 50)) })).filter((x: any) => x.rows.length);
+        return weak.length ? (
+          <Card>
+            <H2>Topics to work on</H2>
+            {weak.map((x: any) => (
+              <View key={x.name} style={{ marginBottom: 8 }}>
+                <Text style={{ fontWeight: '700', color: C.ink, marginBottom: 2 }}>{x.name}</Text>
+                {x.rows.map((t: any) => (
+                  <View key={t.topic} style={{ flexDirection: 'row', paddingVertical: 2 }}>
+                    <Text style={{ flex: 1, color: C.ink }}>{t.topic}</Text>
+                    <Text style={{ color: tfg(t.pct < 30 ? C.bad : C.warn), fontWeight: '700' }}>{t.right} of {t.total}</Text>
+                  </View>
+                ))}
+              </View>
+            ))}
+            <P muted>Under {data.weak_pct ?? 50}% right in this paper. Practise these topics, then try another paper.</P>
+          </Card>
+        ) : null;
+      })()}
       {data.timing ? <TimeCard t={data.timing} /> : null}
       {(() => { const bad = data.review.reduce((n: number, S: any) => n + S.rows.filter((r: any) => !r.ok).length, 0);
         const first = data.review.findIndex((S: any) => S.rows.some((r: any) => !r.ok));

@@ -32,9 +32,38 @@ QUICK_ENGLISH = SHORT_PAPERS['quick']['english']
 QUICK_OTHER = SHORT_PAPERS['quick']['other']
 
 
+# Each kind of paper looks different everywhere it appears (start page,
+# the sitting screen, results, history), so a student can't sit the wrong one.
+LOOK = {
+    'full': {'name': 'Full UTME paper', 'color': '#4f46e5', 'fa': 'fa-graduation-cap', 'ion': 'school-outline'},
+    'half': {'name': '1-hour paper', 'color': '#0d9488', 'fa': 'fa-hourglass-half', 'ion': 'hourglass-outline'},
+    'quick': {'name': '35-minute paper', 'color': '#d97706', 'fa': 'fa-stopwatch', 'ion': 'stopwatch-outline'},
+}
+WEAK_PCT = 50          # a topic under this share right is one to work on
+
+
+def look(paper):
+    """{kind, name, color, fa, ion, tag} for a paper."""
+    k = kind_of(paper) or 'full'
+    out = dict(LOOK[k], kind=k)
+    n = len(subject_id_list(paper))
+    if k == 'full':
+        if n < PAPER_SUBJECTS:
+            out['name'] = 'Practice paper · %d subject%s' % (n, '' if n == 1 else 's')
+        mins = paper.duration_minutes or FULL_MINUTES
+        out['tag'] = '%s · %s' % ('2 hours' if mins == 120 else '%d min' % mins,
+                                  '180 questions' if n >= PAPER_SUBJECTS else 'JAMB sections')
+    else:
+        sz = SHORT_PAPERS[k]
+        out['tag'] = '%s · %d questions' % ('1 hour' if sz['minutes'] == 60 else '%d min' % sz['minutes'],
+                                             sz['english'] + 3 * sz['other'])
+    return out
+
+
 def short_papers():
     """The short papers for the start page, shortest first."""
-    return [dict(v, kind=k, questions=v['english'] + 3 * v['other']) for k, v in
+    return [dict(v, kind=k, questions=v['english'] + 3 * v['other'], **{x: LOOK[k][x] for x in ('name', 'color', 'fa', 'ion')})
+            for k, v in
             sorted(SHORT_PAPERS.items(), key=lambda kv: kv[1]['minutes'])]
 
 
@@ -95,9 +124,11 @@ def in_progress(student):
 
 
 def history(student, limit=10):
+    """Marked papers, newest first; every paper is kept (limit=None for all)."""
     from models import StudyPaper
-    return (StudyPaper.query.filter_by(student_id=student.id, status='Submitted')
-            .order_by(StudyPaper.submitted_at.desc()).limit(limit).all())
+    q = (StudyPaper.query.filter_by(student_id=student.id, status='Submitted')
+         .order_by(StudyPaper.submitted_at.desc()))
+    return q.limit(limit).all() if limit else q.all()
 
 
 def subject_id_list(paper):
@@ -551,13 +582,66 @@ def submit(paper):
         total = len(qs)
         per.append({'subject_id': sid, 'name': names.get(sid, ''), 'correct': right, 'total': total,
                     'answered': sum(1 for q in qs if ans.get(q.id)),
-                    'score': round(100 * right / total) if total else 0})
+                    'score': round(100 * right / total) if total else 0,
+                    'topics': _topic_scores(sid, qs, ans)})
     paper.scores = json.dumps(per)
     paper.total_score = sum(p['score'] for p in per)
     paper.status = 'Submitted'
     paper.submitted_at = now
     db.session.commit()
     return per
+
+
+def _topic_scores(sid, qs, ans):
+    """[{topic, right, total, pct}] for one subject of a paper, weakest first
+    (a blank counts as wrong). Topics are named as the student sees them."""
+    from utils.coded_topics import label_maps, label, NOT_CODED
+    maps, coded = label_maps({sid})
+    tops = {}
+    for q in qs:
+        try:
+            t, _s = label(sid, q.syllabus_item_code, q.topic, q.subtopic, maps, coded)
+        except Exception:
+            t = q.topic
+        if not t or t == NOT_CODED:
+            t = (q.section or '').replace('_', ' ').capitalize() or (q.topic or 'Other')
+        r = tops.setdefault(t, [0, 0])
+        r[0] += 1 if ans.get(q.id) and ans.get(q.id) == (q.correct_option or '').upper() else 0
+        r[1] += 1
+    rows = [{'topic': t, 'right': r, 'total': n, 'pct': round(100 * r / n)} for t, (r, n) in tops.items()]
+    return sorted(rows, key=lambda x: (x['pct'], -x['total'], x['topic'].lower()))
+
+
+def topic_scores(paper):
+    """Per subject topic scores for a marked paper; older papers (marked
+    before topic scores were kept) are worked out once and saved."""
+    from models import db, MockJAMBQuestion as Q
+    per = scores_of(paper)
+    if per and all('topics' in x for x in per):
+        return per
+    ans = answers_of(paper)
+    for x in per:
+        _i, served = _items(paper, x['subject_id'])
+        x['topics'] = _topic_scores(x['subject_id'], Q.query.filter(Q.id.in_(served or {-1})).all(), ans)
+    try:
+        paper.scores = json.dumps(per)
+        db.session.commit()
+    except Exception:
+        db.session.rollback()
+    return per
+
+
+def summary(paper, weak_limit=5):
+    """A marked paper for history lists and the staff activity page: its look,
+    total, each subject's score and the topics to work on."""
+    per = topic_scores(paper)
+    lk = look(paper)
+    return {'id': paper.id, 'kind': lk['kind'], 'name': lk['name'], 'tag': lk['tag'], 'color': lk['color'],
+            'fa': lk['fa'], 'ion': lk['ion'], 'total': paper.total_score, 'out_of': 100 * len(per),
+            'submitted_at': paper.submitted_at,
+            'subjects': [{'name': x['name'], 'score': x['score'], 'correct': x['correct'], 'total': x['total'],
+                          'weak': [t for t in x.get('topics') or [] if t['pct'] < WEAK_PCT][:weak_limit]}
+                         for x in per]}
 
 
 def scores_of(paper):

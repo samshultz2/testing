@@ -44,9 +44,10 @@
 </style>{% endblock %}
 {% block content %}
 {% set ns = namespace(calc=false) %}{% for sub in data %}{% if is_calc_subject(sub.name) %}{% set ns.calc = true %}{% endif %}{% endfor %}
-<div class="pq-top">
+<div class="pq-kind" style="display:flex;align-items:center;gap:.5rem;margin:.4rem 0 0;padding:.5rem .8rem;border-radius:12px;background:{{ look.color }};color:#fff;font-weight:700"><i class="fas {{ look.fa }}" aria-hidden="true"></i> {{ look.name }}<span style="margin-left:auto;font-weight:500;opacity:.9;font-size:.85rem">{{ look.tag }}</span></div>
+<div class="pq-top" style="border-bottom:3px solid {{ look.color }}">
   <a class="ic-btn" href="{{ url_for('mock_jamb_portal.study_paper_home') }}" aria-label="Leave — your answers are saved" style="width:40px;height:40px;border-radius:12px;background:#fff;border:1px solid #e2e8f0;display:inline-flex;align-items:center;justify-content:center;color:#334155;text-decoration:none"><i class="fas fa-xmark"></i></a>
-  <div class="ttl"><b>Practice paper</b><small><span id="pqCount"></span> · <span class="pq-saved" id="pqSaved">Saved</span></small></div>
+  <div class="ttl"><small style="font-size:.85rem"><span id="pqCount"></span> · <span class="pq-saved" id="pqSaved">Saved</span></small></div>
   {% if ns.calc %}{{ calc_toggle() }}{% endif %}
   <span class="sx-pill" id="pqTimer" aria-live="off"><i class="fas fa-clock" aria-hidden="true"></i> <span>--:--</span></span>
   <button type="button" class="p-btn sm" id="pqSubmitTop">Submit</button>

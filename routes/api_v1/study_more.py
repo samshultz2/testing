@@ -84,8 +84,11 @@ def home_extras(st):
 def _paper_row(p):
     from utils import study_paper as sp
     per = sp.scores_of(p)
+    lk = sp.look(p)
     return {'id': p.id, 'total': p.total_score, 'out_of': 100 * len(per),
             'subjects': [x['name'] for x in per], 'quick': sp.is_quick(p), 'kind': sp.kind_of(p), 'minutes': p.duration_minutes,
+            'look': {k: lk[k] for k in ('kind', 'name', 'tag', 'color', 'ion')},
+            'scores': [{'name': x['name'], 'score': x['score']} for x in per],
             'submitted_at': p.submitted_at.isoformat() if p.submitted_at else None}
 
 
@@ -634,7 +637,7 @@ def study_papers():
     cur = sp.in_progress(st)
     return jsonify(plain({'subjects': sp.choosable_subjects(st), 'chosen': sp.default_subject_ids(st),
                           'current': cur.id if cur is not None else None,
-                          'past': [_paper_row(p) for p in sp.history(st)],
+                          'past': [_paper_row(p) for p in sp.history(st, limit=200)],
                           'minutes_per_subject': sp.MINUTES_PER_SUBJECT, 'max_subjects': sp.PAPER_SUBJECTS,
                           'full_minutes': sp.FULL_MINUTES,
                           'quick': {'minutes': sp.QUICK_MINUTES, 'english': sp.QUICK_ENGLISH, 'other': sp.QUICK_OTHER},
@@ -675,7 +678,11 @@ def study_paper(paper_id):
         for s in review:
             for r in s['rows']:
                 r['image'] = _abs(r.get('image'))
+        per = sp.topic_scores(paper)
+        lk = sp.look(paper)
         return jsonify(plain({'status': 'submitted', 'id': paper.id, 'total': paper.total_score,
+                              'look': {k: lk[k] for k in ('kind', 'name', 'tag', 'color', 'ion')},
+                              'weak_pct': sp.WEAK_PCT,
                               'out_of': 100 * len(per), 'subjects': per, 'review': review,
                               'wrong': len(sp.wrong_ids(paper)), 'timing': sp.timing(paper)}))
     data = sp.payload(paper)
@@ -686,7 +693,9 @@ def study_paper(paper_id):
                 grp['passage']['image'] = _abs(grp['passage'].get('image'))
             for q in grp['questions']:
                 q['image'] = _abs(q.get('image'))
+    lk = sp.look(paper)
     return jsonify(plain({'status': 'in_progress', 'id': paper.id, 'subjects': data,
+                          'look': {k: lk[k] for k in ('kind', 'name', 'tag', 'color', 'ion')},
                           'answers': {str(k): v for k, v in sp.answers_of(paper).items()},
                           'remaining': sp.seconds_left(paper)}))
 

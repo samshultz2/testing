@@ -14,7 +14,7 @@
 {% block content %}
 <header class="sa-bar">
   <a href="{{ url_for('mock_jamb_portal.study_home') }}" class="ic-btn" aria-label="Back to study"><i class="fas fa-arrow-left" aria-hidden="true"></i></a>
-  <div class="t"><h1>Practice paper</h1><p>A full JAMB paper, just for you — it doesn't count towards school mocks</p></div>
+  <div class="t"><h1>Practice paper</h1><p>Your own JAMB papers, full, 1 hour or 35 minutes. Each one doesn't count towards school mocks</p></div>
 </header>
 
 <div class="sa-cols">
@@ -45,13 +45,13 @@
     </div>
     <div class="pp-go">
       <div class="pp-facts" id="ppFacts"></div>
-      <button class="p-btn wide" id="ppStart"><i class="fas fa-play" aria-hidden="true"></i> Start paper</button>
+      <button class="p-btn wide" id="ppStart" style="background:{{ sp.LOOK.full.color }}"><i class="fas {{ sp.LOOK.full.fa }}" aria-hidden="true"></i> Start full UTME paper</button>
     </div>
     <section class="sa-card" style="margin-top:14px">
       <b>Shorter papers</b>
       <p class="sa-muted" style="margin:4px 0 10px">Still out of 400, with questions you haven't seen from topics you've studied. Use of English keeps JAMB's sections, smaller.</p>
       {% for k in sp.short_papers() %}
-      <button class="p-btn ghost wide pp-short" name="kind" value="{{ k.kind }}" style="margin-bottom:4px"><i class="fas fa-stopwatch" aria-hidden="true"></i> {{ '1-hour' if k.minutes == 60 else k.minutes ~ '-minute' }} paper</button>
+      <button class="p-btn wide pp-short" name="kind" value="{{ k.kind }}" style="margin-bottom:4px;background:{{ k.color }};border-color:{{ k.color }};color:#fff"><i class="fas {{ k.fa }}" aria-hidden="true"></i> Start {{ k.name }}</button>
       <small class="sa-muted" style="display:block;margin:0 0 10px">{{ k.use }}: {{ k.questions }} questions (Use of English {{ k.english }}, {{ k.other }} from each other subject)</small>
       {% endfor %}
       <small class="sa-muted" id="ppQuickNote">Choose all four subjects first.</small>
@@ -60,20 +60,21 @@
   {% endif %}
 </main>
 <aside class="sa-side">
-  <h2 class="sa-h">How it works</h2>
-  <section class="sa-card"><p class="sa-muted" style="margin:0">Like the real UTME: Use of English (compulsory) plus three subjects, 180 questions in <b>2 hours on one clock</b>. Use of English has 60 questions, the others 40, drawn by JAMB's own sections. Move between subjects whenever you like, as in the CBT centre: A–D to answer, N next, P previous, S submit. Fewer than four subjects makes a short paper at the same pace ({{ per_subject }} minutes a subject). Your answers save as you go, so you can close it and carry on later — but the clock keeps running. At the end you see your score out of 100 per subject and every answer.</p></section>
   {% if past %}
-  <h2 class="sa-h">Past papers</h2>
+  <h2 class="sa-h">History · {{ past|length }} paper{{ 's' if past|length != 1 }}</h2>
   <div class="sa-list">
     {% for p in past %}{% set per = scores_of(p) %}
     <a class="sa-row" href="{{ url_for('mock_jamb_portal.study_paper_sit', paper_id=p.id) }}">
-      <span class="ic"><i class="fas fa-file-circle-check" aria-hidden="true"></i></span>
-      <span class="tx"><b>{{ p.total_score }} / {{ 100 * per|length }}{% if sp.is_quick(p) %} · {{ '1 hour' if sp.short_minutes(p) == 60 else sp.short_minutes(p) ~ ' min' }}{% endif %}</b><small>{{ p.submitted_at.strftime('%a %d %b') if p.submitted_at }} · {{ per|map(attribute='name')|join(', ') }}</small></span>
+      {% set lk = sp.look(p) %}<span class="ic" style="background:{{ lk.color }};color:#fff"><i class="fas {{ lk.fa }}" aria-hidden="true"></i></span>
+      <span class="tx"><b>{{ p.total_score }} / {{ 100 * per|length }} <span style="color:{{ lk.color }};font-weight:600;font-size:.85em">{{ lk.name }}</span></b><small>{{ p.submitted_at.strftime('%a %d %b %Y') if p.submitted_at }} · {% for x in per %}{{ x.name }} {{ x.score }}{{ ', ' if not loop.last }}{% endfor %}</small></span>
       <span class="end"><i class="fas fa-chevron-right" aria-hidden="true"></i></span>
     </a>
     {% endfor %}
   </div>
   {% endif %}
+  <h2 class="sa-h">How it works</h2>
+  <section class="sa-card"><p class="sa-muted" style="margin:0">Like the real UTME: Use of English (compulsory) plus three subjects, 180 questions in <b>2 hours on one clock</b>. Use of English has 60 questions, the others 40, drawn by JAMB's own sections. Move between subjects whenever you like, as in the CBT centre: A–D to answer, N next, P previous, S submit. Fewer than four subjects makes a short paper at the same pace ({{ per_subject }} minutes a subject). Your answers save as you go, so you can close it and carry on later — but the clock keeps running. At the end you see your score out of 100 per subject, the topics to work on and every answer. The 35-minute and 1-hour papers are the same four subjects, smaller, at the same pace. Every paper stays in your history.</p></section>
+
 </aside>
 </div>
 {% endblock %}

@@ -167,12 +167,45 @@ def test_website_offers_both_shorter_papers(app, four):
     c, sids, stid = four
     try:
         home = c.get('/exam/mock-jamb/study/paper').get_data(as_text=True)
-        assert '35-minute paper' in home and '1-hour paper' in home and 'Start paper' in home
+        assert '35-minute paper' in home and '1-hour paper' in home and 'Start full UTME paper' in home
         r = c.post('/exam/mock-jamb/study/paper/start', data={'_csrf_token': 'tok', 'subject_id': sids, 'kind': 'half'})
         assert r.status_code in (302, 303) and '/study/paper/' in r.headers['Location']
         with app.app_context():
             p = StudyPaper.query.filter_by(student_id=stid).first()
             assert p.duration_minutes == 60 and sp.kind_of(p) == 'half'
+    finally:
+        with app.app_context():
+            StudyPaper.query.filter_by(student_id=stid).delete()
+            db.session.commit()
+
+
+def test_scores_kept_with_topics_history_and_staff_page(app, client, four, auth_client):
+    _c, sids, stid = four
+    tok = _tok(app, client, stid)
+    try:
+        pid = client.post('/api/v1/study/papers', headers=_h(tok), json={'subject_ids': sids, 'kind': 'quick'}).get_json()['id']
+        d = client.get('/api/v1/study/papers/%d' % pid, headers=_h(tok)).get_json()
+        assert d['look']['name'] == '35-minute paper' and d['look']['color'] == sp.LOOK['quick']['color']
+        qs = [q for s in d['subjects'] for g in s['groups'] for q in g['questions']]
+        client.post('/api/v1/study/papers/%d/submit' % pid, headers=_h(tok), json={'answers': {str(q['id']): 'B' for q in qs[:3]}})
+        done = client.get('/api/v1/study/papers/%d' % pid, headers=_h(tok)).get_json()
+        assert done['look']['kind'] == 'quick'
+        t1 = done['subjects'][0]['topics']
+        assert {t['topic'] for t in t1} == {'T1', 'T2'} and all(t['pct'] < 50 for t in t1)
+        assert done['review'] and any(not r['ok'] for r in done['review'][0]['rows'])      # errors kept for review
+        with app.app_context():                                   # topic scores saved with the paper
+            import json as _j
+            p = db.session.get(StudyPaper, pid)
+            assert 'topics' in _j.loads(p.scores)[0]
+        for i in range(12):                                       # history keeps every paper, not just 10
+            with app.app_context():
+                db.session.add(StudyPaper(student_id=stid, subject_ids=str(sids[0]), status='Submitted',
+                                          total_score=50, scores='[]', submitted_at=local_now() - timedelta(days=i + 1)))
+                db.session.commit()
+        home = client.get('/api/v1/study/papers', headers=_h(tok)).get_json()
+        assert len(home['past']) == 13 and home['past'][0]['look']['kind'] == 'quick'
+        page = auth_client.get('/cbt/activity/%d' % stid).get_data(as_text=True)
+        assert 'Practice papers' in page and '35-minute paper' in page and ('weak: T1' in page or 'weak: T2' in page)
     finally:
         with app.app_context():
             StudyPaper.query.filter_by(student_id=stid).delete()
