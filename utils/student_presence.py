@@ -50,6 +50,17 @@ _LABELS = {
     'mock_jamb_portal.study_leaderboard': ('study', 'Leaderboard'),
     'mock_jamb_portal.study_offline': ('study', 'Offline sets'),
     'mock_jamb_portal.study_settings_page': ('study', 'Study settings'),
+    'mock_jamb_portal.portal_review': ('mock', 'Reviewing Mock JAMB: {mock}'),
+    'mock_jamb_portal.study_steps': ('study', 'Learning in steps: {subject}'),
+    'mock_jamb_portal.study_sheet': ('study', 'Formula and fact sheet: {subject}'),
+    'mock_jamb_portal.study_round_review': ('study', 'Reviewing a recent score'),
+    'mock_jamb_portal.study_my_reports': ('study', 'My reported questions'),
+    'mock_jamb_portal.study_badges': ('study', 'Badges'),
+    'mock_jamb_portal.study_friends': ('study', 'Study friends'),
+    'mock_jamb_portal.study_admission': ('study', 'Admission aggregate'),
+    'mock_jamb_portal.study_novel_read': ('study', 'Reading the novel'),
+    'mock_jamb_portal.study_novel_people': ('study', 'Novel characters'),
+    'mock_jamb_portal.study_novel_words': ('study', 'Novel word list'),
 }
 _MODES = {'quiz': 'timed quiz', 'drill': 'speed drill'}
 
@@ -93,6 +104,16 @@ _APP_LABELS = {_APP + k: v for k, v in {
     'study_paper': ('study', 'App: Sitting a practice paper'),
     'study_paper_mistakes': ('study', 'App: Reviewing a practice paper'),
     'study_offline_pack': ('study', 'App: Saving {subject} for offline'),
+    'study_topic_steps': ('study', 'App: Learning in steps: {subject}'),
+    'study_sheet': ('study', 'App: Formula and fact sheet: {subject}'),
+    'study_round_review': ('study', 'App: Reviewing a recent score'),
+    'study_my_reports': ('study', 'App: My reported questions'),
+    'study_badges': ('study', 'App: Badges'),
+    'challenges_list': ('study', 'App: Challenges'),
+    'challenges_one': ('study', 'App: A challenge from a friend'),
+    'friends_list': ('study', 'App: Study friends'),
+    'study_novel_questions': ('study', 'App: Answering novel questions'),
+    'study_reports_practice': ('study', 'App: Answering fixed reported questions'),
 }.items()}
 # POSTs that are worth a label of their own.
 _APP_POSTS = {
@@ -143,7 +164,7 @@ def _label(endpoint, args, view_args, labels=None):
             s = db.session.get(Subject, va['subject_id'])
             vals['subject'] = s.name if s else 'a subject'
             topic = (args.get('topic') or '').strip()
-            if topic and endpoint.endswith('study_session'):
+            if topic and endpoint.endswith(('study_session', 'study_questions', 'study_steps', 'study_topic_steps', 'study_topic_notes')):
                 vals['subject'] += ' · ' + topic
         vals['mode'] = _MODES.get(args.get('mode') or '', 'practice')
     except Exception:
