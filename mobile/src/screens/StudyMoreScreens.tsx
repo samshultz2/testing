@@ -752,7 +752,11 @@ export function TopicNotesScreen({ route, navigation }: any) {
         </Pressable>
       ) : null}
       <WebDoc key={`${cur}-${top}`} base={baseUrl} onMessage={onPlace} selectable
-        body={h + notePlaceJs(cur === 'notes' ? 'lesson' : cur, place.current) + (data.ai_explain && cur !== 'past' ? SEL_JS : '')} />
+        body={(data.ai_explain && cur !== 'past' ? `<div style="-webkit-user-select:text;user-select:text">${h}</div>` : h)
+          + notePlaceJs(cur === 'notes' ? 'lesson' : cur, place.current) + (data.ai_explain && cur !== 'past' ? SEL_JS : '')} />
+      {data.ai_explain && !sel && cur !== 'past' ? (
+        <Text style={{ marginHorizontal: 12, marginTop: 6, color: C.faint, fontSize: 12.5 }}>✨ Press and hold on any line to highlight it, then tap “Explain this”.</Text>
+      ) : null}
       {data.ai_explain && sel && cur !== 'past' ? (
         <Pressable onPress={explain} accessibilityRole="button" accessibilityLabel="Explain the highlighted text"
           style={({ pressed }) => [{ marginHorizontal: 10, marginTop: 6, borderRadius: 14, paddingVertical: 10, paddingHorizontal: 14, backgroundColor: tbg('#4f46e5'), flexDirection: 'row', alignItems: 'center', gap: 8 }, pressed && { opacity: 0.85 }]}>
@@ -794,7 +798,7 @@ export function TopicNotesScreen({ route, navigation }: any) {
 }
 
 // "Explain this": tell the app what is highlighted in the notes (and the paragraph around it)
-const SEL_JS = `<script>(function(){var t=null,last='';document.addEventListener('selectionchange',function(){clearTimeout(t);t=setTimeout(function(){
+const SEL_JS = `<script>window.__nmSelect=true;(function(){var t=null,last='';document.addEventListener('selectionchange',function(){clearTimeout(t);t=setTimeout(function(){
 var s=window.getSelection(),x=s?String(s).replace(/\\s+/g,' ').trim():'',c='';
 if(x&&s.anchorNode){var n=s.anchorNode.nodeType===1?s.anchorNode:s.anchorNode.parentElement;var b=n&&n.closest('p,li,h3,h4,td,.tn-mem,.tn-ex,.passage');c=b?b.textContent.replace(/\\s+/g,' ').trim().slice(0,1500):'';}
 if(x===last)return;last=x;window.ReactNativeWebView&&ReactNativeWebView.postMessage(JSON.stringify({type:'sel',text:x.slice(0,1200),context:c}));},300);});})();</script>`;

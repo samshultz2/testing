@@ -84,6 +84,7 @@
 
 <section class="sa-card tn-pane" data-pane="lesson" {{ 'hidden' if not lesson }}>
   {% if lesson %}
+  {% if ai_explain %}<p class="sa-muted" style="margin:0 0 .6rem;font-size:.85rem">✨ Highlight any line to have it explained, with an easy way to remember it.</p>{% endif %}
   <div class="tn-lesson">{{ lesson }}</div>
   {% if note.source != 'ai' %}<p class="tn-by"><i class="fas fa-circle-check" style="color:#16a34a" aria-hidden="true"></i> From your teachers</p>{% endif %}
   {% endif %}
