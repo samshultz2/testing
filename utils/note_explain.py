@@ -52,7 +52,7 @@ def from_notes(text, words):
 
 
 def key_for(subject_id, topic, text):
-    return hashlib.sha1(('v3|%s|%s|%s' % (subject_id, _norm(topic).lower(), _norm(text).lower())).encode('utf-8')).hexdigest()
+    return hashlib.sha1(('v4|%s|%s|%s' % (subject_id, _norm(topic).lower(), _norm(text).lower())).encode('utf-8')).hexdigest()
 
 
 _PROMPT = """You are an experienced {subject} professional and teacher. A student preparing for JAMB, WAEC and NECO is reading the school's notes on "{topic}" and highlighted this part because they want it explained in detail:
@@ -99,6 +99,7 @@ _SHORTCUT = """
 
 The highlighted part has a formula or calculation in it, so add this section just before "## Easy way to remember":
 ## Shortcut formula and fastest way
+- What each letter stands for: every symbol in the formula (and in the shortcut formula) on its own bullet with its meaning and SI unit, e.g. "- \\(P\\) – pressure, in pascals (Pa)". Give the value of any constant (e.g. \\(g\\) = 10 m/s² in JAMB). Never leave a letter unexplained.
 - The shortest form of the formula to memorise, and the formula already rearranged for each quantity JAMB can ask you to find.
 - The quickest route to the answer in a multiple-choice exam, as if in a competition: a shortcut formula that skips steps, ratios or proportion instead of full working, cancelling before multiplying, a units check that rules out options, sensible rounding then picking the nearest option, or trying the options backwards, whichever is truly fastest here.
 - One JAMB-style multiple-choice example (four options, A to D) solved the fast way in two to four lines, with the answer.

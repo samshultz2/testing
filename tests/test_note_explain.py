@@ -134,6 +134,7 @@ def test_formula_gets_shortcut_section_and_fastest_way(monkeypatch):
     monkeypatch.setattr(ai_tag_params, 'create', lambda c, m, mt, messages: sent.update(p=messages[0]['content']) or R())
     ne.ask('Physics', 'Motion', r'\( v = u + at \)', '')
     assert '## Shortcut formula and fastest way' in sent['p'] and 'competition' in sent['p']
+    assert 'What each letter stands for' in sent['p'] and 'SI unit' in sent['p']
     ne.ask('Biology', 'Cells', 'Osmosis is the movement of water', '')
     assert 'Shortcut formula' not in sent['p'] and '## Easy way to remember' in sent['p']
     assert ne.from_notes(r'\( v = u + at \)', {'v', 'u', 'at'}) and not ne.from_notes(r'\( x + y \)', {'a'})
