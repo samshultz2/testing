@@ -14,7 +14,6 @@ import re
 MIN_CHARS = 3
 MAX_CHARS = 1200
 MAX_CONTEXT = 1500
-DAILY_LIMIT = 40          # new (not already saved) explanations per student per day
 
 _WORD = re.compile(r"[a-z0-9]+")
 _TAG = re.compile(r"<[^>]+>")
@@ -112,20 +111,11 @@ def tidy(body):
     return body.replace('$', '').strip()
 
 
-def _today_new(student_id):
-    from datetime import datetime, time as _t
-    from models import NoteExplanation
-    start = datetime.combine(datetime.now().date(), _t.min)
-    return NoteExplanation.query.filter(NoteExplanation.student_id == student_id,
-                                        NoteExplanation.created_at >= start).count()
-
-
 MESSAGES = {
     'off': 'Explanations are turned off by your school.',
     'short': 'Highlight a few more words first.',
     'long': 'That is too much at once. Highlight one paragraph or less.',
     'notfound': 'Highlight words from these notes to have them explained.',
-    'limit': 'You have asked for many explanations today. Try again tomorrow.',
     'failed': 'Could not get an explanation just now. Please try again.',
 }
 
@@ -152,8 +142,6 @@ def explain(student, subject, topic, text, context='', ask_fn=None):
         return _msg('notfound')
     if not ai_on():
         return _msg('off')
-    if _today_new(student.id) >= DAILY_LIMIT:
-        return _msg('limit')
     context = _norm(context)[:MAX_CONTEXT]
     if context and not from_notes(context, words):
         context = ''

@@ -76,9 +76,10 @@ def test_refuses_text_not_in_the_notes_and_other_cases(app, note, monkeypatch):
         # the AI failed: nothing saved, can try again
         assert ne.explain(st, subj, topic, 'hypertonic solution', ask_fn=lambda *a: None)['status'] == 'failed'
         assert NoteExplanation.query.filter_by(subject_id=sid, text='hypertonic solution').count() == 0
-        # daily limit on new explanations
-        monkeypatch.setattr(ne, 'DAILY_LIMIT', 1)
-        assert ne.explain(st, subj, topic, 'partially permeable membrane', ask_fn=never)['status'] == 'limit'
+        # no daily limit: one student can ask for many in a day
+        for line in ('partially permeable membrane', 'region of low water potential', 'plasmolysis happens',
+                     'hypertonic solution', 'water molecules'):
+            assert ne.explain(st, subj, topic, line, ask_fn=lambda *a: ANSWER)['status'] == 'ok'
 
 
 def test_prompt_asks_for_a_memory_aid_that_matches_the_list():

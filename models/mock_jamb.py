@@ -1121,7 +1121,7 @@ class NoteExplanation(db.Model):
     """"Explain this" on a line of a topic's notes (utils/note_explain.py): the
     highlighted text and the AI's explanation, kept so the same line is
     explained once and then shown to everyone free. ``student_id`` is who first
-    asked (for the daily limit only; nothing about them goes to the AI)."""
+    asked (nothing about them goes to the AI)."""
     __tablename__ = 'note_explanations'
 
     id = db.Column(db.Integer, primary_key=True)
