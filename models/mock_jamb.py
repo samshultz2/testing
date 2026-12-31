@@ -972,6 +972,7 @@ class QuestionReport(db.Model):
     REASONS = (('wrong_answer', 'The marked answer is wrong'),
                ('missing_picture', 'A picture or diagram is missing'),
                ('broken_text', 'The question or table looks broken'),
+               ('unclear_picture', 'The picture is unclear'),
                ('typo', 'Spelling or wording mistake'),
                ('other', 'Something else'))
 
@@ -1084,6 +1085,30 @@ class QuestionFormatFix(db.Model):
     before = db.Column(db.Text, nullable=False)        # JSON {text, options}
     after = db.Column(db.Text)
     note = db.Column(db.String(200))                   # why a version was refused
+    created_at = db.Column(db.DateTime, default=datetime.now, index=True)
+    applied_at = db.Column(db.DateTime)
+    undone_at = db.Column(db.DateTime)
+    undone_by = db.Column(db.Integer)
+
+
+class QuestionPictureFix(db.Model):
+    """A student's "Fix the picture" (utils/picture_fix.py): the question's
+    picture before, the cleaned-up and/or redrawn versions made, and the one the
+    student picked. Staff can undo it. Status: proposed | applied | rejected |
+    undone | failed | stale."""
+    __tablename__ = 'question_picture_fixes'
+
+    id = db.Column(db.Integer, primary_key=True)
+    question_id = db.Column(db.Integer, db.ForeignKey('mock_jamb_questions.id', ondelete='CASCADE'), nullable=False,
+                            index=True)
+    student_id = db.Column(db.Integer, index=True)
+    status = db.Column(db.String(10), nullable=False, default='proposed', index=True)
+    before_url = db.Column(db.String(300), nullable=False)
+    clean_url = db.Column(db.String(300))
+    redraw_url = db.Column(db.String(300))
+    chosen = db.Column(db.String(10))                  # clean | redraw
+    chosen_url = db.Column(db.String(300))
+    note = db.Column(db.String(300))                   # why a version wasn't made
     created_at = db.Column(db.DateTime, default=datetime.now, index=True)
     applied_at = db.Column(db.DateTime)
     undone_at = db.Column(db.DateTime)

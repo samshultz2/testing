@@ -486,7 +486,7 @@ function Root() {
           <Stack.Screen name="MockBankAnalytics" component={MockBankAnalyticsScreen} options={{ title: 'Bank analytics' }} />
           <Stack.Screen name="MockNeedsImages" component={MockNeedsImagesScreen} options={{ title: 'Need a picture' }} />
           <Stack.Screen name="MockReports" component={MockReportsScreen} options={{ title: 'Reported questions' }} />
-          <Stack.Screen name="MockFormatFixes" component={MockFormatFixesScreen} options={{ title: 'Formatting fixed' }} />
+          <Stack.Screen name="MockFormatFixes" component={MockFormatFixesScreen} options={{ title: 'Fixed by students' }} />
           <Stack.Screen name="MockNovels" component={MockNovelsScreen} options={{ title: 'Recommended novels' }} />
           <Stack.Screen name="MockNovelReading" component={MockNovelReadingScreen} options={{ title: 'How students are reading' }} />
           <Stack.Screen name="MockAdmissionTargets" component={MockAdmissionTargetsScreen} options={{ title: 'Admission targets' }} />

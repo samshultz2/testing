@@ -1,8 +1,8 @@
 {% extends "base.html" %}
 {% from "results/_board_shell.html" import bx_head with context %}
 {% from "mock_jamb/_shell.html" import mj_nav with context %}
-{% block title %}Formatting fixed by students — Mock JAMB - {{ app_name }}{% endblock %}
-{% block breadcrumb %}<a href="{{ index_url }}">Mock JAMB</a> / <a href="{{ reports_url }}">Reports</a> / <span>Formatting fixed</span>{% endblock %}
+{% block title %}Fixed by students — Mock JAMB - {{ app_name }}{% endblock %}
+{% block breadcrumb %}<a href="{{ index_url }}">Mock JAMB</a> / <a href="{{ reports_url }}">Reports</a> / <span>Fixed by students</span>{% endblock %}
 {% block extra_css %}
 <link rel="stylesheet" href="{{ bundle_url('css/results-kit.css') }}">
 <style>
@@ -21,10 +21,32 @@
 {% block content %}
 {% set can_edit = can_write_sub('external_exams', 'mock_jamb_bank_edit') %}
 <div class="rs bx">
-  {% call bx_head('fa-wand-magic-sparkles', 'Formatting fixed by students', (total ~ ' fix' ~ ('' if total == 1 else 'es')) if total else 'None yet — students fix broken maths from the report box') %}
+  {% call bx_head('fa-wand-magic-sparkles', 'Fixed by students', 'Formatting and pictures students fixed from the report box') %}
     <a href="{{ reports_url }}" class="rs-btn ghost"><i class="fas fa-arrow-left" aria-hidden="true"></i><span class="rs-hide-sm">Reported questions</span></a>
   {% endcall %}
   <div class="no-print">{{ mj_nav('reports') }}</div>
+  {% if pictures %}
+  <h3 style="font-size:1rem;margin:.4rem 0 .6rem">Pictures</h3>
+  <p class="text-muted" style="font-size:.88rem">A cleaned-up picture is the same picture made clearer. A redrawn one was checked to hold exactly the labels and numbers of the old one. Undo puts the old picture back.</p>
+  {% for it in pictures %}
+  <div class="ff-item">
+    <div class="ff-meta"><span class="ff-tag {{ it.status }}">{{ 'Undone' if it.status == 'undone' else it.kind }}</span>
+      <span>{{ it.subject }}{% if it.topic %} · {{ it.topic }}{% endif %}</span><span>Question {{ it.question_id }}</span>
+      {% if it.student %}<span>by {{ it.student }}</span>{% endif %}{% if it.at %}<span>{{ it.at }}</span>{% endif %}</div>
+    <div class="ff-grid">
+      <div><h5>Before</h5><img src="{{ it.before }}" alt="Before" style="max-width:100%;background:#fff"></div>
+      <div><h5>After</h5><img src="{{ it.after }}" alt="After" style="max-width:100%;background:#fff"></div>
+    </div>
+    {% if it.can_undo and can_edit %}
+    <form class="ff-row" method="post" action="{{ url_for('mock_jamb.bank_picture_fix_undo', fix_id=it.id) }}">
+      <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+      <button class="rs-btn ghost" type="submit"><i class="fas fa-rotate-left" aria-hidden="true"></i> Undo</button>
+    </form>
+    {% endif %}
+  </div>
+  {% endfor %}
+  {% endif %}
+  <h3 style="font-size:1rem;margin:.8rem 0 .6rem">Formatting{% if total %} ({{ total }}){% endif %}</h3>
   <p class="text-muted" style="font-size:.88rem">Only the formatting changed: the school checked that every word, number and option stayed the same, and the answer key is never touched. Undo puts a question back as it was.</p>
   {% for it in items %}
   <div class="ff-item">

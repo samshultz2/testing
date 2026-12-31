@@ -134,3 +134,7 @@
 .sx-fmtopts{list-style:none;padding:0;margin:.4rem 0 0;font-size:.88rem}
 .sx-fmtopts li{padding:.15rem 0}
 @media (max-width:640px){.sx-fmtgrid{grid-template-columns:1fr}}
+/* "Fix the picture": tap the clearer one */
+.sx-picimg{display:block;max-width:100%;height:auto;margin:0 auto;background:#fff}
+.sx-pick{cursor:pointer;border-width:3px!important}
+.sx-pick.on{border-color:#2563eb!important}

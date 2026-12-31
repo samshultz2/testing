@@ -133,6 +133,7 @@
         }).join('') + '<textarea id="sxRepNote" maxlength="500" placeholder="Tell us more (optional)"></textarea>'
           + '<div class="row"><button class="p-btn ghost" data-cancel>Cancel</button>'
           + (U.fmt && AI && !q.theory ? '<button class="p-btn ghost" data-fmt title="The maths or symbols look wrong"><i class="fas fa-wand-magic-sparkles"></i> Fix the formatting</button>' : '')
+          + (U.pic && q.image ? '<button class="p-btn ghost" data-pic title="The picture is unclear"><i class="fas fa-image"></i> Fix the picture</button>' : '')
           + '<button class="p-btn" data-send-report><i class="fas fa-paper-plane"></i> Send</button></div></div>';
       } else if (s.panel === 'fmt' && s.fix) {
         var blk = function (title, v) {
@@ -142,6 +143,12 @@
         h += '<div class="sx-panel sx-fmt"><h4>Does the fixed version look right?</h4><div class="sx-fmtgrid"><div>' + blk('Now', s.fix.before)
           + '</div><div>' + blk('Fixed', s.fix.after) + '</div></div><p class="sx-msg">Only the formatting was changed: the words, numbers and answer are the same.</p>'
           + '<div class="row"><button class="p-btn ghost" data-fmt-no>Still wrong</button><button class="p-btn" data-fmt-yes><i class="fas fa-check"></i> Yes, that\'s right</button></div></div>';
+      } else if (s.panel === 'pic' && s.pic) {
+        h += '<div class="sx-panel sx-fmt"><h4>Which picture is clearer?</h4><div class="sx-fmtgrid"><div><h5>Now</h5><img class="sx-picimg" src="' + esc(s.pic.before) + '" alt="The picture now"></div>'
+          + s.pic.choices.map(function (c) {
+            return '<div class="sx-pick' + (s.pick === c.key ? ' on' : '') + '" data-pick="' + esc(c.key) + '" role="button" tabindex="0"><h5>' + esc(c.label) + (s.pick === c.key ? ' ✓' : '') + '</h5><img class="sx-picimg" src="' + esc(c.url) + '" alt="' + esc(c.label) + ' picture"></div>';
+          }).join('') + '</div><p class="sx-msg">Tap the clearer one. Only that picture is kept for this question.</p>'
+          + '<div class="row"><button class="p-btn ghost" data-pic-no>Still unclear</button><button class="p-btn" data-pic-yes' + (s.pick ? '' : ' disabled') + '><i class="fas fa-check"></i> Use this picture</button></div></div>';
       } else if (s.panel === 'note') {
         h += '<div class="sx-panel"><h4>Your note on this question</h4><textarea id="sxNote" maxlength="500" placeholder="e.g. Remember: the angle at the centre is twice the angle at the circumference">' + esc(q.note || '') + '</textarea>'
           + '<div class="row"><button class="p-btn ghost" data-cancel>Cancel</button><button class="p-btn" data-save-note><i class="fas fa-check"></i> Save note</button></div></div>';
@@ -450,6 +457,8 @@
 
     app.addEventListener('input', function (e) { if (e.target.id === 'sxMine') state[i].mine = e.target.value; });
     app.addEventListener('click', function (e) {
+      var pk = e.target.closest('[data-pick]');
+      if (pk) { state[i].pick = pk.getAttribute('data-pick'); render(); return; }
       var t = e.target.closest('button'); if (!t || t.disabled) return;
       var q = ITEMS[i], s = state[i];
       if (t.hasAttribute('data-sure')) { var v = t.getAttribute('data-sure') === '1'; s.sure = s.sure === v ? null : v; render(); return; }
@@ -486,6 +495,21 @@
           }
           if (act === 'reject') s.reported = true;
           s.fix = null; s.panel = null; s.msg = esc(r.message || ''); s.msgCls = r.status === 'applied' || r.status === 'reported' ? 'ok' : 'bad'; render(); math(app);
+        }).catch(function () { t.disabled = false; needNet(s); });
+      }
+      else if (t.hasAttribute('data-pic') || t.hasAttribute('data-pic-yes') || t.hasAttribute('data-pic-no')) {
+        if (!online()) return needNet(s);
+        var pact = t.hasAttribute('data-pic') ? 'propose' : (t.hasAttribute('data-pic-yes') ? 'accept' : 'reject');
+        var pnote = document.getElementById('sxRepNote');
+        t.disabled = true; if (pact === 'propose') t.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Making it clearer…';
+        send(U.pic, {action: pact, qid: q.id, fix_id: s.pic ? s.pic.fix_id : null, choice: s.pick || '', note: pnote ? pnote.value : ''}).then(function (r) {
+          if (pact === 'propose' && r.status === 'preview') { s.pic = r; s.pick = r.choices.length === 1 ? r.choices[0].key : ''; s.panel = 'pic'; s.msg = null; render(); return; }
+          if (pact === 'accept' && r.status === 'applied' && s.pic) {
+            var ch = s.pic.choices.filter(function (c) { return c.key === s.pick; })[0];
+            if (ch) { q.image = ch.url; s.showImg = true; }
+          }
+          if (pact === 'reject') s.reported = true;
+          s.pic = null; s.pick = ''; s.panel = null; s.msg = esc(r.message || ''); s.msgCls = r.status === 'applied' || r.status === 'reported' ? 'ok' : 'bad'; render();
         }).catch(function () { t.disabled = false; needNet(s); });
       }
       else if (t.hasAttribute('data-save-note')) {

@@ -182,6 +182,22 @@ def study_format_fix():
     return jsonify(ok=True, **qf.respond(g.api_student, q, action, d.get('fix_id'), str(d.get('note') or '')[:400]))
 
 
+@api_v1_bp.route('/study/picture-fix', methods=['POST'])
+@student_required
+def study_picture_fix():
+    """"Fix the picture": {action: propose|accept|reject, qid, fix_id, choice, note}."""
+    from utils import picture_fix as pf
+    d = body()
+    action = d.get('action') or 'propose'
+    if action not in ('propose', 'accept', 'reject'):
+        return api_error('Unknown action.', 400, 'action')
+    q = _bank_question(d.get('qid'))
+    if q is None:
+        return api_error('Question not found.', 404, 'none')
+    return jsonify(ok=True, **pf.respond(g.api_student, q, action, d.get('fix_id'), d.get('choice'),
+                                         str(d.get('note') or '')[:400]))
+
+
 _EXPLAIN_ERRORS = {
     'theory': 'There is no single answer to explain for a theory question.',
     'novel': 'No explanation for novel questions — read the chapter again.',

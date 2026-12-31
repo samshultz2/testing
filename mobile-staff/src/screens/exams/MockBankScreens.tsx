@@ -1777,10 +1777,10 @@ export function MockFormatFixesScreen({ navigation, route }: any) {
   useRefocus(navigation, p.refresh);
   const { notify, banner } = useNotice();
   const [busy, setBusy] = useState(0);
-  const undo = async (id: number) => {
-    if (!(await confirm('Undo this fix?', 'The question goes back to how it was before the student fixed it.', 'Undo'))) return;
-    setBusy(id);
-    const r = await act(`${M}/bank/format-fixes/${id}/undo`);
+  const undo = async (id: number, pic = false) => {
+    if (!(await confirm('Undo this fix?', pic ? 'The old picture goes back on the question.' : 'The question goes back to how it was before the student fixed it.', 'Undo'))) return;
+    setBusy(pic ? -id : id);
+    const r = await act(`${M}/bank/${pic ? 'picture' : 'format'}-fixes/${id}/undo`);
     setBusy(0);
     if (r.ok) { notify('success', r.message || 'Put back as it was.'); p.refresh(); } else notify('error', r.error);
   };
@@ -1792,8 +1792,24 @@ export function MockFormatFixesScreen({ navigation, route }: any) {
   return (
     <PageView p={p}>{() => { const d: any = p.data; return (
       <>
-        <Head title="Formatting fixed by students" sub={d.total ? `${d.total} fix${d.total === 1 ? '' : 'es'}` : 'None yet: students fix broken maths from the report box'} />
+        <Head title="Fixed by students" sub="Formatting and pictures students fixed from the report box" />
         {banner}
+        {(d.pictures || []).length ? <GroupHead title="Pictures" /> : null}
+        {(d.pictures || []).map((x: any) => (
+          <View key={'p' + x.id} style={[s.card, { marginBottom: 12 }]}>
+            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, alignItems: 'center', marginBottom: 6 }}>
+              <Badge text={x.status === 'undone' ? 'Undone' : x.kind} tint={x.status === 'undone' ? 'slate' : 'green'} />
+              <Text style={{ color: C.muted, fontSize: 12.5 }}>{[x.subject, x.topic, x.student ? `by ${x.student}` : '', x.at].filter(Boolean).join(' · ')}</Text>
+            </View>
+            {canDrawMaths() ? (
+              <MathList flat={C.card} onAction={(id) => undo(id, true)} items={[
+                { id: x.id, num: 'Before', html: '', image: figure(x.before), options: [] },
+                { id: x.id, num: 'After', html: '', image: figure(x.after), options: [], actions: x.can_undo ? [{ key: 'undo', label: busy === -x.id ? 'Undoing…' : 'Undo' }] : undefined },
+              ]} />
+            ) : x.can_undo ? <Button title="Undo" kind="ghost" busy={busy === -x.id} onPress={() => undo(x.id, true)} /> : null}
+          </View>
+        ))}
+        {(d.pictures || []).length ? <GroupHead title={`Formatting${d.total ? ` (${d.total})` : ''}`} /> : null}
         <Text style={{ color: C.muted, fontSize: 12.5, lineHeight: 18, marginBottom: 10 }}>Only the formatting changed: every word, number and option was checked to be the same, and the answer key is never touched.</Text>
         {(d.items || []).map((x: any) => (
           <View key={x.id} style={[s.card, { marginBottom: 12 }]}>
@@ -1889,7 +1905,7 @@ export function MockReportsScreen({ navigation, route }: any) {
         <>
           <Head title="Reported questions" sub={nopen ? `${nopen} question${nopen === 1 ? '' : 's'} waiting for a check` : 'Nothing waiting: students report problems from their study page'}
             right={<ActionMenu items={[{ icon: 'library-outline', label: 'Back to the question bank', onPress: () => navigation.navigate('MockBank', { url: M + '/bank' }) },
-              { icon: 'color-wand-outline', label: 'Formatting fixed by students', onPress: () => navigation.push('MockFormatFixes', { url: M + '/bank/format-fixes' }) }]} />} />
+              { icon: 'color-wand-outline', label: 'Fixed by students', onPress: () => navigation.push('MockFormatFixes', { url: M + '/bank/format-fixes' }) }]} />} />
           {banner}
           <Seg value={d.status} onChange={(v) => p.go({ status: v === 'open' ? '' : v, subject_id: '', page: '' })}
             options={[{ value: 'open', label: 'Waiting', count: nopen }, { value: 'fixed', label: 'Fixed', count: d.counts?.fixed || 0 }, { value: 'dismissed', label: 'Dismissed', count: d.counts?.dismissed || 0 }]} />

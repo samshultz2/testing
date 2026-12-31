@@ -5302,6 +5302,25 @@ def study_format_fix():
     return _inner()
 
 
+@mock_jamb_portal_bp.route('/study/picture-fix', methods=['POST'])
+def study_picture_fix():
+    """"Fix the picture" from the report box (see utils.picture_fix)."""
+    from routes.cbt import cbt_login_required
+
+    @cbt_login_required
+    def _inner():
+        from utils import picture_fix as pf
+        student = _study_student()
+        d = request.get_json(silent=True) or request.form
+        action = d.get('action') or 'propose'
+        q = _study_q_from(d)
+        if q is None or action not in ('propose', 'accept', 'reject'):
+            return jsonify({'error': 'not found'}), 404
+        return jsonify(ok=True, **pf.respond(student, q, action, d.get('fix_id'), d.get('choice'),
+                                             str(d.get('note') or '')[:400]))
+    return _inner()
+
+
 @mock_jamb_portal_bp.route('/study/explain', methods=['POST'])
 def study_explain():
     """Why is the key right? A saved explanation, or (when the school turned it
@@ -5721,8 +5740,24 @@ def bank_format_fixes():
                       'before': qf.html_of(_json.loads(r.before)), 'after': qf.html_of(after) if after else None,
                       # Undo only while the fix is still what the question says
                       'can_undo': r.status == 'applied' and q is not None and after == qf.snapshot(q)})
+    # pictures fixed ("Fix the picture"): newest first, one page
+    from models import QuestionPictureFix
+    prows = (QuestionPictureFix.query.filter(QuestionPictureFix.status.in_(('applied', 'undone')))
+             .order_by(QuestionPictureFix.id.desc()).limit(60).all())
+    pqs = {q.id: q for q in MockJAMBQuestion.query.filter(MockJAMBQuestion.id.in_([r.question_id for r in prows] or [-1]))}
+    pnames = {s.id: s.name for s in Subject.query.filter(Subject.id.in_({q.subject_id for q in pqs.values()} or {-1}))}
+    pstuds = {s.id: s for s in Student.query.filter(Student.id.in_({r.student_id for r in prows if r.student_id} or {-1}))}
+    pictures = []
+    for r in prows:
+        q, st = pqs.get(r.question_id), pstuds.get(r.student_id)
+        pictures.append({'id': r.id, 'question_id': r.question_id, 'status': r.status, 'before': r.before_url,
+                         'after': r.chosen_url, 'kind': 'Redrawn' if r.chosen == 'redraw' else 'Cleaned up',
+                         'subject': pnames.get(q.subject_id, '') if q else '', 'topic': (q.topic or '') if q else '',
+                         'student': ('%s %s' % (st.first_name or '', st.surname or '')).strip() if st else '',
+                         'at': r.applied_at.strftime('%d %b %Y, %H:%M') if r.applied_at else '',
+                         'can_undo': r.status == 'applied' and q is not None and q.image_url == r.chosen_url})
     pages = max(1, (total + per - 1) // per)
-    data = {'items': items, 'total': total, 'page': page, 'pages': pages}
+    data = {'items': items, 'total': total, 'page': page, 'pages': pages, 'pictures': pictures}
     if request.headers.get('X-Requested-With') == 'fetch':
         return jsonify(data)
     return render_template('mock_jamb/bank_format_fixes.html', **data, bank_url=url_for('mock_jamb.bank'),
@@ -5737,6 +5772,20 @@ def bank_format_fix_undo(fix_id):
     from utils import question_format as qf
     ok = qf.undo(fix_id, getattr(current_user, 'id', None))
     msg = 'Put back as it was.' if ok else 'This fix can\'t be undone: the question was changed again since.'
+    if request.headers.get('X-Requested-With') == 'fetch':
+        return jsonify(ok=ok, message=msg), (200 if ok else 409)
+    flash(msg, 'success' if ok else 'warning')
+    return redirect(url_for('mock_jamb.bank_format_fixes'))
+
+
+@mock_jamb_bp.route('/bank/picture-fixes/<int:fix_id>/undo', methods=['POST'])
+@login_required
+@csrf_protect
+def bank_picture_fix_undo(fix_id):
+    from flask_login import current_user
+    from utils import picture_fix as pf
+    ok = pf.undo(fix_id, getattr(current_user, 'id', None))
+    msg = 'The old picture is back.' if ok else 'This fix can\'t be undone: the picture was changed again since.'
     if request.headers.get('X-Requested-With') == 'fetch':
         return jsonify(ok=ok, message=msg), (200 if ok else 409)
     flash(msg, 'success' if ok else 'warning')

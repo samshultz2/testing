@@ -12,18 +12,22 @@ type Props = {
   reasons: [string, string][]; onNote: (text: string) => void;
   /** No connection: reports wait on the phone; notes need the school. */
   local?: boolean;
+  /** The question has a picture: "Fix the picture" can be offered. */
+  picture?: boolean;
 };
 
 /** "My note" and "Something's wrong with this question" for one question. */
-export default function QuestionTools({ visible, onClose, qid, note, reasons, onNote, local }: Props) {
+export default function QuestionTools({ visible, onClose, qid, note, reasons, onNote, local, picture }: Props) {
   const [text, setText] = useState(note);
   const [reason, setReason] = useState('');
   const [detail, setDetail] = useState('');
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState('');
   const [fix, setFix] = useState<any>(null);       // the formatting fix being shown: before and after
+  const [pic, setPic] = useState<any>(null);       // the picture fix: the picture now and the new version(s)
+  const [pick, setPick] = useState('');
   const { baseUrl } = useAuth();
-  useEffect(() => { if (visible) { setText(note); setReason(''); setDetail(''); setMsg(''); setFix(null); } }, [visible, note, qid]);
+  useEffect(() => { if (visible) { setText(note); setReason(''); setDetail(''); setMsg(''); setFix(null); setPic(null); setPick(''); } }, [visible, note, qid]);
 
   // "Fix the formatting": the AI tidies the maths, the school checks only the
   // formatting changed, and the student says whether it now looks right.
@@ -63,6 +67,19 @@ export default function QuestionTools({ visible, onClose, qid, note, reasons, on
     } finally { setBusy(false); }
   };
 
+  // "Fix the picture": a cleaned-up copy and (simple diagrams) a checked redraw;
+  // the student picks the clearer one, and only that one replaces the picture.
+  const pictureFix = async (action: 'propose' | 'accept' | 'reject') => {
+    if (action === 'accept' && !pick) { setMsg('Tap the clearer picture first.'); return; }
+    setBusy(true); setMsg('');
+    try {
+      const r = await api.post('/study/picture-fix', { action, qid, fix_id: pic?.fix_id, choice: pick, note: detail });
+      if (action === 'propose' && r.status === 'preview') { setPic(r); setPick(r.choices.length === 1 ? r.choices[0].key : ''); }
+      else { setPic(null); setPick(''); setMsg(r.message || ''); }
+      if (action !== 'propose') { setReason(''); setDetail(''); }
+    } catch (e: any) { setMsg(e.message); } finally { setBusy(false); }
+  };
+
   return (
     <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined}
@@ -99,7 +116,20 @@ export default function QuestionTools({ visible, onClose, qid, note, reasons, on
                 <WebDoc base={baseUrl} body={fixHtml(fix)} />
               </View>
             ) : null}
-            {fix?.fix_id ? (
+            {reason === 'unclear_picture' && picture && !local && !pic ? (
+              <Button title="Fix the picture" busy={busy} onPress={() => pictureFix('propose')} style={{ marginTop: 8 }} />
+            ) : null}
+            {pic ? (
+              <View style={{ height: 420, marginTop: 10, borderRadius: 12, overflow: 'hidden', borderWidth: 1, borderColor: C.line }}>
+                <WebDoc base={baseUrl} body={picHtml(pic, pick)} onMessage={(m) => { if (m && m.type === 'pick' && typeof m.key === 'string') setPick(m.key); }} />
+              </View>
+            ) : null}
+            {pic ? (
+              <View style={{ flexDirection: 'row', gap: 8, marginTop: 8 }}>
+                <Button title={pick ? 'Use this picture' : 'Tap the clearer one'} busy={busy} onPress={() => pictureFix('accept')} style={{ flex: 1 }} />
+                <Button title="Still unclear" kind="ghost" busy={busy} onPress={() => pictureFix('reject')} style={{ flex: 1 }} />
+              </View>
+            ) : fix?.fix_id ? (
               <View style={{ flexDirection: 'row', gap: 8, marginTop: 8 }}>
                 <Button title="Yes, that's right" busy={busy} onPress={() => formatFix('accept')} style={{ flex: 1 }} />
                 <Button title="Still wrong" kind="ghost" busy={busy} onPress={() => formatFix('reject')} style={{ flex: 1 }} />
@@ -125,4 +155,16 @@ function block(title: string, v: any) {
 function fixHtml(fix: any) {
   if (fix.now) return block('How it looks now', fix.now);
   return block('Now', fix.before) + '<hr>' + block('Fixed', fix.after);
+}
+
+function esc(t: string) { return String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' } as any)[c]); }
+
+/** The picture now and the new version(s); a tap on one picks it. */
+function picHtml(pic: any, pick: string) {
+  const img = (u: string) => `<img src="${esc(u)}" style="max-width:100%;height:auto;display:block;margin:4px auto;background:#fff">`;
+  const choices = pic.choices.map((c: any) => `<div onclick="window.ReactNativeWebView&&ReactNativeWebView.postMessage(JSON.stringify({type:'pick',key:'${esc(c.key)}'}))"
+    style="border:3px solid ${pick === c.key ? '#2563eb' : '#e2e8f0'};border-radius:12px;padding:6px;margin:8px 0;cursor:pointer">
+    <b>${esc(c.label)}${pick === c.key ? ' ✓' : ''}</b>${img(c.url)}</div>`).join('');
+  return `<h4 style="margin:6px 0">Now</h4><div style="border:1px solid #e2e8f0;border-radius:12px;padding:6px">${img(pic.before)}</div>`
+    + `<h4 style="margin:12px 0 0">Tap the clearer one</h4>${choices}`;
 }

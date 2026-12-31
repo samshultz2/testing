@@ -163,7 +163,7 @@ def test_staff_page_lists_fixes_and_undoes(app, four, auth_client):
             study_work.ai_on = orig
     try:
         html = auth_client.get('/mock-jamb/bank/format-fixes').get_data(as_text=True)
-        assert 'Formatting fixed by students' in html and 'x^{2}' in html and 'Undo' in html
+        assert 'Fixed by students' in html and 'x^{2}' in html and 'Undo' in html
         j = auth_client.get('/mock-jamb/bank/format-fixes', headers={'X-Requested-With': 'fetch'}).get_json()
         it = [x for x in j['items'] if x['id'] == fix_id][0]
         assert it['can_undo'] and it['status'] == 'applied' and it['after']['text']
@@ -175,7 +175,7 @@ def test_staff_page_lists_fixes_and_undoes(app, four, auth_client):
         assert rv.status_code == 200, rv.get_data(as_text=True)
         with app.app_context():
             assert db.session.get(MockJAMBQuestion, qid).question_text == 'If x2 = 16, find x'
-        assert 'Formatting fixed by students' in auth_client.get('/mock-jamb/bank/reports').get_data(as_text=True)
+        assert 'Fixed by students' in auth_client.get('/mock-jamb/bank/reports').get_data(as_text=True)
     finally:
         with app.app_context():
             QuestionFormatFix.query.filter_by(question_id=qid).delete()
