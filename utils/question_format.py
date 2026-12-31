@@ -255,7 +255,7 @@ def accept(student, fix_id):
     return True
 
 
-def reject(student, fix_id, note=''):
+def reject(student, fix_id, note='', reason='broken_text'):
     """"Still wrong": nothing changes; a normal report goes to the teachers."""
     from models import db, QuestionFormatFix, MockJAMBQuestion
     from utils.study_work import report
@@ -265,7 +265,7 @@ def reject(student, fix_id, note=''):
     row.status = 'rejected'
     q = db.session.get(MockJAMBQuestion, row.question_id)
     if q is not None:
-        report(student, q, 'broken_text', ('Tried "Fix the formatting"; still wrong. ' + (note or '')).strip()[:500])
+        report(student, q, reason if reason in ('broken_text', 'broken_options') else 'broken_text', ('Tried "Fix the formatting"; still wrong. ' + (note or '')).strip()[:500])
     db.session.commit()
     return True
 
@@ -300,7 +300,7 @@ MESSAGES = {
 }
 
 
-def respond(student, q, action, fix_id=None, note='', ask_fn=None):
+def respond(student, q, action, fix_id=None, note='', ask_fn=None, reason='broken_text'):
     """The JSON reply shared by the app and the website."""
     if action == 'propose':
         r = propose(student, q, ask_fn=ask_fn)
@@ -314,6 +314,6 @@ def respond(student, q, action, fix_id=None, note='', ask_fn=None):
         if accept(student, fix_id):
             return {'status': 'applied', 'message': 'Thanks, it is fixed for everyone.'}
         return {'status': 'stale', 'message': 'The question changed while you were looking. Open it again.'}
-    if reject(student, fix_id, note):
+    if reject(student, fix_id, note, reason):
         return {'status': 'reported', 'message': 'Thanks, your teachers will check this question.'}
     return {'status': 'none', 'message': 'Fix not found.'}

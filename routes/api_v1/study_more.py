@@ -179,7 +179,8 @@ def study_format_fix():
     q = _bank_question(d.get('qid'))
     if q is None:
         return api_error('Question not found.', 404, 'none')
-    return jsonify(ok=True, **qf.respond(g.api_student, q, action, d.get('fix_id'), str(d.get('note') or '')[:400]))
+    return jsonify(ok=True, **qf.respond(g.api_student, q, action, d.get('fix_id'), str(d.get('note') or '')[:400],
+                                    reason=str(d.get('reason') or 'broken_text')))
 
 
 @api_v1_bp.route('/study/picture-fix', methods=['POST'])

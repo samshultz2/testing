@@ -132,8 +132,8 @@
           return '<label class="r"><input type="radio" name="sxReason" value="' + esc(r[0]) + '"' + (k === 0 ? ' checked' : '') + '> ' + esc(r[1]) + '</label>';
         }).join('') + '<textarea id="sxRepNote" maxlength="500" placeholder="Tell us more (optional)"></textarea>'
           + '<div class="row"><button class="p-btn ghost" data-cancel>Cancel</button>'
-          + (U.fmt && AI && !q.theory ? '<button class="p-btn ghost" data-fmt title="The maths or symbols look wrong"><i class="fas fa-wand-magic-sparkles"></i> Fix the formatting</button>' : '')
-          + (U.pic && q.image ? '<button class="p-btn ghost" data-pic title="The picture is unclear"><i class="fas fa-image"></i> Fix the picture</button>' : '')
+          + (U.fmt && AI && !q.theory ? '<button class="p-btn ghost" data-fmt data-for="broken_text broken_options" hidden title="The maths or symbols look wrong"><i class="fas fa-wand-magic-sparkles"></i> Fix the formatting</button>' : '')
+          + (U.pic && q.image ? '<button class="p-btn ghost" data-pic data-for="unclear_picture" hidden title="The picture is unclear"><i class="fas fa-image"></i> Fix the picture</button>' : '')
           + '<button class="p-btn" data-send-report><i class="fas fa-paper-plane"></i> Send</button></div></div>';
       } else if (s.panel === 'fmt' && s.fix) {
         var blk = function (title, v) {
@@ -456,6 +456,12 @@
     function needNet(s) { s.msg = 'This needs a connection — try again when you\'re online.'; s.msgCls = 'bad'; render(); }
 
     app.addEventListener('input', function (e) { if (e.target.id === 'sxMine') state[i].mine = e.target.value; });
+    // the "Fix" buttons show only for the reason they can help with
+    function fixButtons() {
+      var rr = app.querySelector('input[name=sxReason]:checked'), v = rr ? rr.value : '';
+      app.querySelectorAll('[data-for]').forEach(function (b) { b.hidden = b.getAttribute('data-for').split(' ').indexOf(v) < 0; });
+    }
+    app.addEventListener('change', function (e) { if (e.target.name === 'sxReason') fixButtons(); });
     app.addEventListener('click', function (e) {
       var pk = e.target.closest('[data-pick]');
       if (pk) { state[i].pick = pk.getAttribute('data-pick'); render(); return; }
@@ -472,7 +478,7 @@
       else if (t.hasAttribute('data-self')) selfMark(t.getAttribute('data-self'));
       else if (t.hasAttribute('data-cancel')) { s.panel = null; render(); }
       else if (t.hasAttribute('data-img')) { s.showImg = true; render(); }
-      else if (t.hasAttribute('data-flag')) { s.msg = null; s.panel = s.panel === 'report' ? null : 'report'; render(); }
+      else if (t.hasAttribute('data-flag')) { s.msg = null; s.panel = s.panel === 'report' ? null : 'report'; render(); fixButtons(); }
       else if (t.hasAttribute('data-note')) { s.msg = null; s.panel = 'note'; render(); var ta = document.getElementById('sxNote'); if (ta) ta.focus(); }
       else if (t.hasAttribute('data-send-report')) {
         if (!online()) return needNet(s);
@@ -487,7 +493,8 @@
         var act = t.hasAttribute('data-fmt') ? 'propose' : (t.hasAttribute('data-fmt-yes') ? 'accept' : 'reject');
         var fnote = document.getElementById('sxRepNote');
         t.disabled = true; t.innerHTML = act === 'propose' ? '<i class="fas fa-spinner fa-spin"></i> Fixing…' : t.innerHTML;
-        send(U.fmt, {action: act, qid: q.id, fix_id: s.fix ? s.fix.fix_id : null, note: fnote ? fnote.value : ''}).then(function (r) {
+        if (act === 'propose') { var rr = app.querySelector('input[name=sxReason]:checked'); s.fmtReason = rr ? rr.value : 'broken_text'; }
+        send(U.fmt, {action: act, qid: q.id, fix_id: s.fix ? s.fix.fix_id : null, note: fnote ? fnote.value : '', reason: s.fmtReason || 'broken_text'}).then(function (r) {
           if (act === 'propose' && r.status === 'preview') { s.fix = r; s.panel = 'fmt'; s.msg = null; render(); math(app); return; }
           if (act === 'accept' && r.status === 'applied' && s.fix) {      // show the fixed version straight away
             q.html = s.fix.after.text;

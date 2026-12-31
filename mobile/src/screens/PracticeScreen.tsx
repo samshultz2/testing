@@ -32,8 +32,10 @@ type Item = {
 type Mark = { picked: string | null; correct: boolean | null; key?: string; explain?: string };
 
 export const DEFAULT_REASONS: [string, string][] = [
-  ['wrong_answer', 'The marked answer is wrong'], ['missing_picture', 'A picture or diagram is missing'],
-  ['broken_text', 'The question or table looks broken'], ['unclear_picture', 'The picture is unclear'], ['typo', 'Spelling or wording mistake'], ['other', 'Something else'],
+  ['wrong_answer', 'The marked answer is wrong'], ['broken_text', 'The question is poorly formatted'],
+  ['broken_options', 'The options are poorly formatted'], ['missing_picture', 'A picture or diagram is missing'],
+  ['broken_picture', "The picture won't load"], ['unclear_picture', 'The picture is unclear'],
+  ['typo', 'Spelling or wording mistake'], ['other', 'Something else'],
 ];
 
 /** Any set of study questions. Where they come from (route params):

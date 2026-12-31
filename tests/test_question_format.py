@@ -227,3 +227,30 @@ def test_website_route(app, four, monkeypatch):
             QuestionReport.query.filter_by(question_id=qid).delete()
             QuestionFormatFix.query.filter_by(question_id=qid).delete()
             db.session.delete(db.session.get(MockJAMBQuestion, qid)); db.session.commit()
+
+
+def test_report_box_has_formatting_and_picture_reasons(app, four):
+    """The report box offers poorly formatted question / options and broken / unclear
+    pictures, and 'Still wrong' on an options fix files it under the options reason."""
+    reasons = dict(QuestionReport.REASONS)
+    for k in ('broken_text', 'broken_options', 'missing_picture', 'broken_picture', 'unclear_picture', 'wrong_answer', 'other'):
+        assert k in reasons
+    assert 'formatted' in reasons['broken_text'] and 'options' in reasons['broken_options']
+    _c, sids, stid = four
+    qid = _question(app, sids[0], text='Simplify x2 + x2 (opts)')
+    with app.app_context():
+        from utils import study_work
+        orig = study_work.ai_on
+        study_work.ai_on = lambda: True
+        try:
+            st = db.session.get(Student, stid)
+            q = db.session.get(MockJAMBQuestion, qid)
+            g = {'changed': True, 'text': r'Simplify \(x^{2} + x^{2}\) (opts)', 'options': {'A': '4', 'B': '-4', 'C': '16', 'D': '2'}}
+            r = qf.respond(st, q, 'propose', ask_fn=_fake(g))
+            assert qf.respond(st, q, 'reject', r['fix_id'], 'option B', reason='broken_options')['status'] == 'reported'
+            assert QuestionReport.query.filter_by(question_id=qid, student_id=stid).one().reason == 'broken_options'
+        finally:
+            study_work.ai_on = orig
+            QuestionReport.query.filter_by(question_id=qid).delete()
+            QuestionFormatFix.query.filter_by(question_id=qid).delete()
+            db.session.delete(db.session.get(MockJAMBQuestion, qid)); db.session.commit()

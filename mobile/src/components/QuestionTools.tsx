@@ -34,7 +34,7 @@ export default function QuestionTools({ visible, onClose, qid, note, reasons, on
   const formatFix = async (action: 'propose' | 'accept' | 'reject') => {
     setBusy(true); setMsg('');
     try {
-      const r = await api.post('/study/format-fix', { action, qid, fix_id: fix?.fix_id, note: detail });
+      const r = await api.post('/study/format-fix', { action, qid, fix_id: fix?.fix_id, note: detail, reason: reason || 'broken_text' });
       if (action === 'propose' && r.status === 'preview') setFix(r);
       else { setFix(action === 'propose' && r.status === 'already' ? { now: r.now } : null); setMsg(r.message || ''); }
       if (action !== 'propose') { setReason(''); setDetail(''); }
@@ -108,7 +108,7 @@ export default function QuestionTools({ visible, onClose, qid, note, reasons, on
               <TextInput value={detail} onChangeText={setDetail} maxLength={500} placeholder="Anything to add (optional)"
                 placeholderTextColor={C.faint} style={[s.inputWrap, s.input, { flex: 0, marginTop: 10 }]} />
             ) : null}
-            {reason === 'broken_text' && !local && !fix ? (
+            {(reason === 'broken_text' || reason === 'broken_options') && !local && !fix ? (
               <Button title="Fix the formatting" busy={busy} onPress={() => formatFix('propose')} style={{ marginTop: 8 }} />
             ) : null}
             {fix ? (

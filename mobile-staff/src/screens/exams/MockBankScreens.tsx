@@ -1759,7 +1759,7 @@ export function MockNeedsImagesScreen({ navigation, route }: any) {
   );
 }
 
-const REASON: Record<string, string> = { wrong_answer: 'Wrong answer', wrong_key: 'Wrong answer', typo: 'Typo', unclear: 'Unclear', missing_image: 'Picture missing', no_image: 'Picture missing', explanation: 'Bad explanation', other: 'Other', ai_key: 'AI thinks the key is wrong' };
+const REASON: Record<string, string> = { wrong_answer: 'Wrong answer', wrong_key: 'Wrong answer', typo: 'Typo', unclear: 'Unclear', missing_image: 'Picture missing', no_image: 'Picture missing', explanation: 'Bad explanation', other: 'Other', broken_text: 'Question poorly formatted', broken_options: 'Options poorly formatted', missing_picture: 'Picture missing', broken_picture: "Picture won't load", unclear_picture: 'Picture unclear', ai_key: 'AI thinks the key is wrong' };
 
 /** Questions students reported while studying. */
 /** A small rounded label, like the website's tags. */

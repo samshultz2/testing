@@ -970,8 +970,10 @@ class QuestionReport(db.Model):
     __tablename__ = 'question_reports'
 
     REASONS = (('wrong_answer', 'The marked answer is wrong'),
+               ('broken_text', 'The question is poorly formatted'),
+               ('broken_options', 'The options are poorly formatted'),
                ('missing_picture', 'A picture or diagram is missing'),
-               ('broken_text', 'The question or table looks broken'),
+               ('broken_picture', "The picture won't load"),
                ('unclear_picture', 'The picture is unclear'),
                ('typo', 'Spelling or wording mistake'),
                ('other', 'Something else'))

@@ -5298,7 +5298,8 @@ def study_format_fix():
         q = _study_q_from(d)
         if q is None or action not in ('propose', 'accept', 'reject'):
             return jsonify({'error': 'not found'}), 404
-        return jsonify(ok=True, **qf.respond(student, q, action, d.get('fix_id'), str(d.get('note') or '')[:400]))
+        return jsonify(ok=True, **qf.respond(student, q, action, d.get('fix_id'), str(d.get('note') or '')[:400],
+                                    reason=str(d.get('reason') or 'broken_text')))
     return _inner()
 
 

@@ -138,3 +138,4 @@
 .sx-picimg{display:block;max-width:100%;height:auto;margin:0 auto;background:#fff}
 .sx-pick{cursor:pointer;border-width:3px!important}
 .sx-pick.on{border-color:#2563eb!important}
+.sx-panel [hidden]{display:none!important}
