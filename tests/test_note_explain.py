@@ -81,6 +81,12 @@ def test_refuses_text_not_in_the_notes_and_other_cases(app, note, monkeypatch):
         assert ne.explain(st, subj, topic, 'partially permeable membrane', ask_fn=never)['status'] == 'limit'
 
 
+def test_prompt_asks_for_a_memory_aid_that_matches_the_list():
+    p = ne._PROMPT
+    assert '## Easy way to remember' in p and 'mnemonic' in p
+    assert 'same order' in p and 'never leave out, add or reorder' in p
+
+
 def test_tidy_turns_dollars_into_brackets():
     assert ne.tidy('Area $A = \\pi r^2$ and $$E = mc^2$$') == 'Area \\(A = \\pi r^2\\) and \\[E = mc^2\\]'
 

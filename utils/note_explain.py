@@ -51,7 +51,7 @@ def from_notes(text, words):
 
 
 def key_for(subject_id, topic, text):
-    return hashlib.sha1(('%s|%s|%s' % (subject_id, _norm(topic).lower(), _norm(text).lower())).encode('utf-8')).hexdigest()
+    return hashlib.sha1(('v2|%s|%s|%s' % (subject_id, _norm(topic).lower(), _norm(text).lower())).encode('utf-8')).hexdigest()
 
 
 _PROMPT = """You are an experienced {subject} professional and teacher. A student preparing for JAMB, WAEC and NECO is reading the school's notes on "{topic}" and highlighted this part because they want it explained in detail:
@@ -70,14 +70,20 @@ Explain what the highlighted part means, accurately and in depth, the way an exp
 ## Why it is so
 ## Example
 ## In the exam
-(In the exam: how JAMB/WAEC ask about it and the usual trap. Leave out a section only if it truly doesn't apply.)
+## Easy way to remember
+(In the exam: how JAMB/WAEC ask about it and the usual trap. Leave out a section only if it truly doesn't apply, except Easy way to remember, which is always given.)
+
+Easy way to remember:
+- If the highlighted part has a list (stages, properties, causes, names, steps), give a mnemonic: a short, memorable sentence or word whose first letters are the items, in the same order as the notes. Then show each letter with its item on its own bullet, e.g. "- **M** – Movement". Every item must appear and the letters must match exactly; never leave out, add or reorder items to make a mnemonic fit.
+- For a single fact, rule, formula or definition, give a short catchy phrase, rhyme, comparison or picture to imagine that holds the key words or numbers, and say in one line how it links to the fact.
+- Use everyday words a Nigerian secondary school student knows. Make it vivid or funny, but never wrong or rude.
 
 Rules:
 - Correct facts only. If the highlighted text is wrong or out of date, say so politely and give the correct fact.
 - Explain only the highlighted part (use the paragraph for context). Don't add unrelated topics.
 - Plain text with "## " headings, "- " bullet points and **bold**. No tables, no HTML.
 - Maths and formulae in LaTeX inside \\( \\) or \\[ \\] only. Never use the dollar sign. Money in naira: N or ₦.
-- British English. About 200 to 400 words. Start straight with the first heading: no greeting, no restating the question."""
+- British English. About 250 to 450 words. Start straight with the first heading: no greeting, no restating the question."""
 
 
 def ask(subject, topic, text, context):
@@ -88,7 +94,7 @@ def ask(subject, topic, text, context):
     cfg = _ai_cfg()
     client = anthropic.Anthropic(api_key=cfg['key'], timeout=90, max_retries=1)
     prompt = _PROMPT.format(subject=subject, topic=topic, text=text, context=context or text)
-    resp = create(client, cfg['model'], 2000, messages=[{'role': 'user', 'content': prompt}])
+    resp = create(client, cfg['model'], 2400, messages=[{'role': 'user', 'content': prompt}])
     if getattr(resp, 'stop_reason', '') == 'refusal':
         return None
     out = ''.join(getattr(b, 'text', '') or '' for b in (resp.content or [])).strip()
