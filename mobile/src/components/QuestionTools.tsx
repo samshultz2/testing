@@ -14,10 +14,12 @@ type Props = {
   local?: boolean;
   /** The question has a picture: "Fix the picture" can be offered. */
   picture?: boolean;
+  /** a fix was accepted: show it on the open question straight away */
+  onFixed?: (f: { html?: string; options?: { letter: string; html: string }[]; image?: string }) => void;
 };
 
 /** "My note" and "Something's wrong with this question" for one question. */
-export default function QuestionTools({ visible, onClose, qid, note, reasons, onNote, local, picture }: Props) {
+export default function QuestionTools({ visible, onClose, qid, note, reasons, onNote, local, picture, onFixed }: Props) {
   const [text, setText] = useState(note);
   const [reason, setReason] = useState('');
   const [detail, setDetail] = useState('');
@@ -38,6 +40,7 @@ export default function QuestionTools({ visible, onClose, qid, note, reasons, on
     setBusy(true); setMsg('');
     try {
       const r = await api.post('/study/format-fix', { action, qid, fix_id: fix?.fix_id, note: detail, reason: reason || 'broken_text' });
+      if (action === 'accept' && r.status === 'applied' && fix?.after) onFixed?.({ html: fix.after.text, options: fix.after.options });
       if (action === 'propose' && r.status === 'preview') setFix(r);
       else { setFix(action === 'propose' && r.status === 'already' ? { now: r.now } : null); setMsg(r.message || ''); }
       if (action !== 'propose') { setReason(''); setDetail(''); }
@@ -77,6 +80,10 @@ export default function QuestionTools({ visible, onClose, qid, note, reasons, on
     setBusy(true); setMsg('');
     try {
       const r = await api.post('/study/picture-fix', { action, qid, fix_id: pic?.fix_id, choice: pick, note: detail });
+      if (action === 'accept' && r.status === 'applied') {
+        const ch = (pic?.choices || []).find((c: any) => c.key === pick);
+        if (ch) onFixed?.({ image: ch.url });
+      }
       if (action === 'propose' && r.status === 'preview') { setPic(r); setPick(r.choices.length === 1 ? r.choices[0].key : ''); }
       else { setPic(null); setPick(''); setMsg(r.message || ''); }
       if (action !== 'propose') { setReason(''); setDetail(''); }

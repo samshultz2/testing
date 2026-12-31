@@ -110,7 +110,14 @@ export default function PracticeScreen({ route, navigation }: any) {
   const shown = useRef(Date.now());
   const reported = useRef(false);
 
-  const q = items[i];
+  // fixes a student accepted while studying, shown on the question straight away
+  const [fixed, setFixed] = useState<Record<number, { html?: string; options?: { letter: string; html: string }[]; image?: string }>>({});
+  const q: Item = useMemo(() => {
+    const x = items[i], f = x ? fixed[x.id] : undefined;
+    if (!x || !f) return x;
+    const opts = f.options ? x.options.map(([L, h]) => [L, f.options!.find((o) => o.letter === L)?.html ?? h] as [string, string]) : x.options;
+    return { ...x, html: f.html ?? x.html, options: opts, image: f.image ?? x.image };
+  }, [items, i, fixed]);
   const secs = () => Math.round((Date.now() - shown.current) / 1000);
   const goto = (k: number) => { setI(k); shown.current = Date.now(); };
 
@@ -494,7 +501,8 @@ export default function PracticeScreen({ route, navigation }: any) {
         html={data.lesson} base={baseUrl} local={offline} /> : null}
       <LessonSheet visible={!!sheetHtml} onClose={() => setSheetHtml('')} topic="Formula sheet" html={sheetHtml} base={baseUrl} local={offline} />
       <QuestionTools visible={tools} onClose={() => setTools(false)} qid={q.id} note={note} reasons={reasons} local={offline} picture={!!q.image}
-        onNote={(t) => setNotes((n) => ({ ...n, [q.id]: t }))} />
+        onNote={(t) => setNotes((n) => ({ ...n, [q.id]: t }))}
+        onFixed={(f) => setFixed((m) => ({ ...m, [q.id]: { ...m[q.id], ...f } }))} />
       <CalcFloat open={calc} onClose={() => setCalc(false)} />
     </View>
   );
