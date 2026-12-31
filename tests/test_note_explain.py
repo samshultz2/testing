@@ -120,3 +120,27 @@ def test_website_route_and_page(app, note, four, monkeypatch):
     r = client.post('/exam/mock-jamb/study/%d/notes/explain' % sid, json={'topic': topic, 'text': 'water potential'},
                     headers={'X-CSRFToken': 'tok'})
     assert r.status_code == 200 and r.get_json()['status'] == 'ok'
+
+
+def test_formula_gets_shortcut_section_and_fastest_way(monkeypatch):
+    """A highlighted formula gets a shortcut formula and the fastest multiple-choice route."""
+    sent = {}
+
+    class R:
+        stop_reason = 'end_turn'
+        content = [type('B', (), {'text': '## What it means\nx'})()]
+    from utils import ai_tag_params, study_work
+    monkeypatch.setattr(study_work, '_ai_cfg', lambda: {'key': 'x', 'model': 'm'})
+    monkeypatch.setattr(ai_tag_params, 'create', lambda c, m, mt, messages: sent.update(p=messages[0]['content']) or R())
+    ne.ask('Physics', 'Motion', r'\( v = u + at \)', '')
+    assert '## Shortcut formula and fastest way' in sent['p'] and 'competition' in sent['p']
+    ne.ask('Biology', 'Cells', 'Osmosis is the movement of water', '')
+    assert 'Shortcut formula' not in sent['p'] and '## Easy way to remember' in sent['p']
+    assert ne.from_notes(r'\( v = u + at \)', {'v', 'u', 'at'}) and not ne.from_notes(r'\( x + y \)', {'a'})
+
+
+def test_app_copy_of_the_selection_code_is_up_to_date():
+    import subprocess
+    import sys
+    assert subprocess.run([sys.executable, 'scripts/build_note_select.py', '--check']).returncode == 0, \
+        'run: python scripts/build_note_select.py'

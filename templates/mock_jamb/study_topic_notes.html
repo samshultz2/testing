@@ -84,7 +84,7 @@
 
 <section class="sa-card tn-pane" data-pane="lesson" {{ 'hidden' if not lesson }}>
   {% if lesson %}
-  {% if ai_explain %}<p class="sa-muted" style="margin:0 0 .6rem;font-size:.85rem">✨ Highlight any line to have it explained, with an easy way to remember it.</p>{% endif %}
+  {% if ai_explain %}<p class="sa-muted" style="margin:0 0 .6rem;font-size:.85rem">✨ Highlight any line, or click a formula, to have it explained with an easy way to remember it.</p>{% endif %}
   <div class="tn-lesson">{{ lesson }}</div>
   {% if note.source != 'ai' %}<p class="tn-by"><i class="fas fa-circle-check" style="color:#16a34a" aria-hidden="true"></i> From your teachers</p>{% endif %}
   {% endif %}
@@ -203,6 +203,7 @@
 </script>
 
 {% if ai_explain %}
+<script src="{{ url_for('static', filename='js/note_select.js') }}" nonce="{{ csp_nonce }}"></script>
 <button type="button" class="tn-xbtn" id="tnX" hidden><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i> Explain this</button>
 <div class="tn-xwrap" id="tnXWrap" hidden><div class="tn-xbox" role="dialog" aria-modal="true" aria-labelledby="tnXTitle">
   <div class="hd"><b id="tnXTitle">✨ Explained</b><button type="button" id="tnXClose" aria-label="Close">&times;</button></div>
@@ -215,19 +216,11 @@
   var url = {{ url_for('mock_jamb_portal.study_note_explain', subject_id=subject.id)|tojson }}, topic = {{ topic|tojson }};
   var token = (document.querySelector('meta[name=csrf-token]') || {}).content;
   var btn = document.getElementById('tnX'), wrap = document.getElementById('tnXWrap');
-  var tEl = document.getElementById('tnXText'), bEl = document.getElementById('tnXBody'), pick = null, timer = null;
-  function current(){
-    var s = window.getSelection(), x = s ? String(s).replace(/\s+/g, ' ').trim() : '';
-    if (x.length < 3 || !s.anchorNode) return null;
-    var n = s.anchorNode.nodeType === 1 ? s.anchorNode : s.anchorNode.parentElement;
-    if (!n || !n.closest('.tn-pane[data-pane="lesson"], .tn-pane[data-pane="tricks"], .tn-pane[data-pane="fast"]')) return null;
-    var b = n.closest('p,li,h3,h4,td,.tn-mem,.tn-ex,.tn-lesson');
-    return {text: x.slice(0, 1200), context: b ? b.textContent.replace(/\s+/g, ' ').trim().slice(0, 1500) : ''};
-  }
-  document.addEventListener('selectionchange', function(){
-    clearTimeout(timer);
-    timer = setTimeout(function(){ pick = current(); btn.hidden = !pick; }, 250);
-  });
+  var tEl = document.getElementById('tnXText'), bEl = document.getElementById('tnXBody'), pick = null;
+  // what is highlighted (formulas as their source), or a tapped formula
+  window.noteSelect(function(n){
+    return !!(n && n.closest && n.closest('.tn-pane[data-pane="lesson"], .tn-pane[data-pane="tricks"], .tn-pane[data-pane="fast"]'));
+  }, function(p){ pick = p; btn.hidden = !p; });
   function close(){ wrap.hidden = true; }
   document.getElementById('tnXClose').addEventListener('click', close);
   wrap.addEventListener('click', function(e){ if (e.target === wrap) close(); });

@@ -41,6 +41,8 @@ def from_notes(text, words):
     """True when the highlighted text comes from the notes. Maths that MathJax
     has drawn copies out oddly, so most words (not all) must be there."""
     got = [w for w in _words(text) if len(w) > 1]
+    if not got:                              # a formula of single letters, e.g. \\( v = u + at \\) -> v, u
+        got = _words(text)
     if not got:
         return False
     found = sum(1 for w in got if w in words)
@@ -50,7 +52,7 @@ def from_notes(text, words):
 
 
 def key_for(subject_id, topic, text):
-    return hashlib.sha1(('v2|%s|%s|%s' % (subject_id, _norm(topic).lower(), _norm(text).lower())).encode('utf-8')).hexdigest()
+    return hashlib.sha1(('v3|%s|%s|%s' % (subject_id, _norm(topic).lower(), _norm(text).lower())).encode('utf-8')).hexdigest()
 
 
 _PROMPT = """You are an experienced {subject} professional and teacher. A student preparing for JAMB, WAEC and NECO is reading the school's notes on "{topic}" and highlighted this part because they want it explained in detail:
@@ -85,6 +87,25 @@ Rules:
 - British English. About 250 to 450 words. Start straight with the first heading: no greeting, no restating the question."""
 
 
+_FORMULA = re.compile(r"\\[(\[]|=|[a-zA-Z]\s*[\^/]\s*\w|\bformula\b")
+
+
+def has_formula(text):
+    """The highlighted part has a formula, equation or calculation in it."""
+    return bool(_FORMULA.search(str(text or '')))
+
+
+_SHORTCUT = """
+
+The highlighted part has a formula or calculation in it, so add this section just before "## Easy way to remember":
+## Shortcut formula and fastest way
+- The shortest form of the formula to memorise, and the formula already rearranged for each quantity JAMB can ask you to find.
+- The quickest route to the answer in a multiple-choice exam, as if in a competition: a shortcut formula that skips steps, ratios or proportion instead of full working, cancelling before multiplying, a units check that rules out options, sensible rounding then picking the nearest option, or trying the options backwards, whichever is truly fastest here.
+- One JAMB-style multiple-choice example (four options, A to D) solved the fast way in two to four lines, with the answer.
+- Only shortcuts that are always correct for this kind of question; say plainly when a shortcut does not apply.
+For this answer you may use up to about 550 words."""
+
+
 def ask(subject, topic, text, context):
     """The AI's explanation (notes Markdown), or None."""
     import anthropic
@@ -93,7 +114,9 @@ def ask(subject, topic, text, context):
     cfg = _ai_cfg()
     client = anthropic.Anthropic(api_key=cfg['key'], timeout=90, max_retries=1)
     prompt = _PROMPT.format(subject=subject, topic=topic, text=text, context=context or text)
-    resp = create(client, cfg['model'], 2400, messages=[{'role': 'user', 'content': prompt}])
+    if has_formula(text):
+        prompt += _SHORTCUT
+    resp = create(client, cfg['model'], 3000, messages=[{'role': 'user', 'content': prompt}])
     if getattr(resp, 'stop_reason', '') == 'refusal':
         return None
     out = ''.join(getattr(b, 'text', '') or '' for b in (resp.content or [])).strip()

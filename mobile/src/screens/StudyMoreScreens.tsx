@@ -17,6 +17,7 @@ import { openPdf } from '../pdf';
 import WebDoc, { WebDocHandle } from '../components/WebDoc';
 import { NOVEL_MARKS_JS } from '../components/novelMarksJs';
 import { notePlaceJs } from '../components/notePlaceJs';
+import { NOTE_SELECT_JS } from '../components/noteSelectJs';
 import { flushMarks, marksWithPending, removeMark, saveMark } from '../offline/novelMarks';
 import { useLoad } from '../useLoad';
 import { useSavedFn, useSavedLoad } from '../useSaved';
@@ -753,9 +754,9 @@ export function TopicNotesScreen({ route, navigation }: any) {
       ) : null}
       <WebDoc key={`${cur}-${top}`} base={baseUrl} onMessage={onPlace} selectable
         body={(data.ai_explain && cur !== 'past' ? `<div style="-webkit-user-select:text;user-select:text">${h}</div>` : h)
-          + notePlaceJs(cur === 'notes' ? 'lesson' : cur, place.current) + (data.ai_explain && cur !== 'past' ? SEL_JS : '')} />
+          + notePlaceJs(cur === 'notes' ? 'lesson' : cur, place.current) + (data.ai_explain && cur !== 'past' ? NOTE_SELECT_JS : '')} />
       {data.ai_explain && !sel && cur !== 'past' ? (
-        <Text style={{ marginHorizontal: 12, marginTop: 6, color: C.faint, fontSize: 12.5 }}>✨ Press and hold on any line to highlight it, then tap “Explain this”.</Text>
+        <Text style={{ marginHorizontal: 12, marginTop: 6, color: C.faint, fontSize: 12.5 }}>✨ Press and hold a line to highlight it, or tap a formula, then tap “Explain this”.</Text>
       ) : null}
       {data.ai_explain && sel && cur !== 'past' ? (
         <Pressable onPress={explain} accessibilityRole="button" accessibilityLabel="Explain the highlighted text"
@@ -796,12 +797,6 @@ export function TopicNotesScreen({ route, navigation }: any) {
     </View>
   );
 }
-
-// "Explain this": tell the app what is highlighted in the notes (and the paragraph around it)
-const SEL_JS = `<script>window.__nmSelect=true;(function(){var t=null,last='';document.addEventListener('selectionchange',function(){clearTimeout(t);t=setTimeout(function(){
-var s=window.getSelection(),x=s?String(s).replace(/\\s+/g,' ').trim():'',c='';
-if(x&&s.anchorNode){var n=s.anchorNode.nodeType===1?s.anchorNode:s.anchorNode.parentElement;var b=n&&n.closest('p,li,h3,h4,td,.tn-mem,.tn-ex,.passage');c=b?b.textContent.replace(/\\s+/g,' ').trim().slice(0,1500):'';}
-if(x===last)return;last=x;window.ReactNativeWebView&&ReactNativeWebView.postMessage(JSON.stringify({type:'sel',text:x.slice(0,1200),context:c}));},300);});})();</script>`;
 
 function explainHtml(x: { text: string; html?: string; msg?: string }) {
   const quote = `<blockquote style="margin:0 0 12px;padding:9px 12px;border-left:4px solid #6366f1;background:rgba(99,102,241,.1);border-radius:8px">${esc(x.text.length > 300 ? x.text.slice(0, 300) + '…' : x.text)}</blockquote>`;
