@@ -133,7 +133,7 @@ export default function QuestionTools({ visible, onClose, qid, note, reasons, on
               <Button title="Fix the picture" busy={busy} onPress={() => pictureFix('propose')} style={{ marginTop: 8 }} />
             ) : null}
             {pic ? (
-              <View style={{ height: 420, marginTop: 10, borderRadius: 12, overflow: 'hidden', borderWidth: 1, borderColor: C.line }}>
+              <View style={{ height: pic.choices.length > 1 ? 480 : 270, marginTop: 10, borderRadius: 12, overflow: 'hidden', borderWidth: 1, borderColor: C.line }}>
                 <WebDoc base={baseUrl} body={picHtml(pic, pick)} onMessage={(m) => { if (m && m.type === 'pick' && typeof m.key === 'string') setPick(m.key); }} />
               </View>
             ) : null}
@@ -174,10 +174,15 @@ function esc(t: string) { return String(t).replace(/[&<>"']/g, (c) => ({ '&': '&
 
 /** The picture now and the new version(s); a tap on one picks it. */
 function picHtml(pic: any, pick: string) {
-  const img = (u: string) => `<img src="${esc(u)}" style="max-width:100%;height:auto;display:block;margin:4px auto;background:#fff">`;
-  const choices = pic.choices.map((c: any) => `<div onclick="window.ReactNativeWebView&&ReactNativeWebView.postMessage(JSON.stringify({type:'pick',key:'${esc(c.key)}'}))"
-    style="border:3px solid ${pick === c.key ? '#2563eb' : '#e2e8f0'};border-radius:12px;padding:6px;margin:8px 0;cursor:pointer">
-    <b>${esc(c.label)}${pick === c.key ? ' ✓' : ''}</b>${img(c.url)}</div>`).join('');
-  return `<h4 style="margin:6px 0">Now</h4><div style="border:1px solid #e2e8f0;border-radius:12px;padding:6px">${img(pic.before)}</div>`
-    + `<h4 style="margin:12px 0 0">Tap the clearer one</h4>${choices}`;
+  // Side by side, sized to fit the box: a WebView inside the sheet can't be scrolled on Android.
+  const img = (u: string) => `<img src="${esc(u)}" style="width:100%;height:150px;object-fit:contain;display:block;background:#fff;border-radius:8px">`;
+  const tile = (label: string, u: string, key?: string) => {
+    const on = !!key && pick === key;
+    const tap = key ? ` onclick="window.ReactNativeWebView&&ReactNativeWebView.postMessage(JSON.stringify({type:'pick',key:'${esc(key)}'}))"` : '';
+    return `<div${tap} style="flex:1 1 45%;min-width:45%;box-sizing:border-box;border:3px solid ${on ? '#2563eb' : (key ? '#94a3b8' : 'transparent')};border-radius:12px;padding:5px;cursor:${key ? 'pointer' : 'default'}">`
+      + `<div style="font-weight:700;font-size:14px;margin:0 0 4px">${esc(label)}${on ? ' ✓' : ''}</div>${img(u)}</div>`;
+  };
+  return `<div style="display:flex;flex-wrap:wrap;gap:8px">${tile('Now', pic.before)}`
+    + pic.choices.map((c: any) => tile(c.label, c.url, c.key)).join('') + `</div>`
+    + `<p style="margin:8px 0 0;font-size:13px;opacity:.75">Tap the clearer new version.</p>`;
 }
