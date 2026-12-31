@@ -129,7 +129,8 @@
       var h = '';
       if (s.panel === 'report') {
         h += '<div class="sx-panel"><h4>What\'s wrong with this question?</h4>' + REASONS.map(function (r, k) {
-          return '<label class="r"><input type="radio" name="sxReason" value="' + esc(r[0]) + '"' + (k === 0 ? ' checked' : '') + '> ' + esc(r[1]) + '</label>';
+          var fixable = (U.fmt && AI && !q.theory && (r[0] === 'broken_text' || r[0] === 'broken_options')) || (U.pic && q.image && r[0] === 'unclear_picture');
+          return '<label class="r"><input type="radio" name="sxReason" value="' + esc(r[0]) + '"' + (k === 0 ? ' checked' : '') + '> ' + esc(r[1]) + (fixable ? ' <small class="sx-canfix">✨ fix it yourself</small>' : '') + '</label>';
         }).join('') + '<textarea id="sxRepNote" maxlength="500" placeholder="Tell us more (optional)"></textarea>'
           + '<div class="row"><button class="p-btn ghost" data-cancel>Cancel</button>'
           + (U.fmt && AI && !q.theory ? '<button class="p-btn ghost" data-fmt data-for="broken_text broken_options" hidden title="The maths or symbols look wrong"><i class="fas fa-wand-magic-sparkles"></i> Fix the formatting</button>' : '')

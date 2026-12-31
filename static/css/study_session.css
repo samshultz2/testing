@@ -139,3 +139,4 @@
 .sx-pick{cursor:pointer;border-width:3px!important}
 .sx-pick.on{border-color:#2563eb!important}
 .sx-panel [hidden]{display:none!important}
+.sx-canfix{color:#6366f1;font-weight:700;margin-left:.25rem}

@@ -31,6 +31,9 @@ export default function QuestionTools({ visible, onClose, qid, note, reasons, on
 
   // "Fix the formatting": the AI tidies the maths, the school checks only the
   // formatting changed, and the student says whether it now looks right.
+  // reasons the student can fix themselves (shown with a ✨)
+  const canFix = (k: string) => !local && (k === 'broken_text' || k === 'broken_options' || (k === 'unclear_picture' && !!picture));
+
   const formatFix = async (action: 'propose' | 'accept' | 'reject') => {
     setBusy(true); setMsg('');
     try {
@@ -100,10 +103,13 @@ export default function QuestionTools({ visible, onClose, qid, note, reasons, on
                 <Pressable key={k} onPress={() => setReason(k)} style={{
                   paddingHorizontal: 12, paddingVertical: 8, borderRadius: 999,
                   backgroundColor: reason === k ? C.brand : C.soft }}>
-                  <Text style={{ color: tfg(reason === k ? '#fff' : C.brandDark), fontWeight: '600' }}>{label}</Text>
+                  <Text style={{ color: tfg(reason === k ? '#fff' : C.brandDark), fontWeight: '600' }}>{label}{canFix(k) ? '  ✨' : ''}</Text>
                 </Pressable>
               ))}
             </View>
+            {!reason && !local && (reasons.some(([k]) => canFix(k))) ? (
+              <Text style={{ color: C.faint, marginTop: 8, fontSize: 13 }}>✨ You can fix these yourself: tap one to see how.</Text>
+            ) : null}
             {reason ? (
               <TextInput value={detail} onChangeText={setDetail} maxLength={500} placeholder="Anything to add (optional)"
                 placeholderTextColor={C.faint} style={[s.inputWrap, s.input, { flex: 0, marginTop: 10 }]} />
