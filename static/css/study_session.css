@@ -126,3 +126,11 @@
 .sx-revok{margin-top:1rem}.sx-revok summary{cursor:pointer;font-weight:700;font-size:.95rem;color:#15803d;padding:.5rem 0}
 .sx-rev .sx-tool{margin-top:.6rem}
 .sx-review{background:#fef3c7;color:#92400e;border-radius:8px;padding:0 .45rem;font-weight:700}
+/* "Fix the formatting": the question now and fixed, side by side */
+.sx-fmtgrid{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.sx-fmtgrid>div{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:.6rem .7rem;min-width:0;overflow-x:auto}
+.sx-fmtgrid h5{margin:0 0 .35rem;font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;color:#64748b}
+.sx-fmtgrid .sx-q{font-size:.92rem;margin:0}
+.sx-fmtopts{list-style:none;padding:0;margin:.4rem 0 0;font-size:.88rem}
+.sx-fmtopts li{padding:.15rem 0}
+@media (max-width:640px){.sx-fmtgrid{grid-template-columns:1fr}}

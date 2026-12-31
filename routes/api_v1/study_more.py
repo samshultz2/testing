@@ -167,6 +167,21 @@ def study_report():
     return jsonify(ok=True)
 
 
+@api_v1_bp.route('/study/format-fix', methods=['POST'])
+@student_required
+def study_format_fix():
+    """"Fix the formatting": {action: propose|accept|reject, qid, fix_id, note}."""
+    from utils import question_format as qf
+    d = body()
+    action = d.get('action') or 'propose'
+    if action not in ('propose', 'accept', 'reject'):
+        return api_error('Unknown action.', 400, 'action')
+    q = _bank_question(d.get('qid'))
+    if q is None:
+        return api_error('Question not found.', 404, 'none')
+    return jsonify(ok=True, **qf.respond(g.api_student, q, action, d.get('fix_id'), str(d.get('note') or '')[:400]))
+
+
 _EXPLAIN_ERRORS = {
     'theory': 'There is no single answer to explain for a theory question.',
     'novel': 'No explanation for novel questions — read the chapter again.',

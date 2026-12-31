@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, TextInput, View } from 'react-native';
 import { api } from '../api';
+import { useAuth } from '../auth';
+import WebDoc from './WebDoc';
 import { reportLocal } from '../offline/study';
 import { Button, C, s, Text } from '../ui';
 import { tbg, tfg } from '../theme';
@@ -19,7 +21,21 @@ export default function QuestionTools({ visible, onClose, qid, note, reasons, on
   const [detail, setDetail] = useState('');
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState('');
-  useEffect(() => { if (visible) { setText(note); setReason(''); setDetail(''); setMsg(''); } }, [visible, note, qid]);
+  const [fix, setFix] = useState<any>(null);       // the formatting fix being shown: before and after
+  const { baseUrl } = useAuth();
+  useEffect(() => { if (visible) { setText(note); setReason(''); setDetail(''); setMsg(''); setFix(null); } }, [visible, note, qid]);
+
+  // "Fix the formatting": the AI tidies the maths, the school checks only the
+  // formatting changed, and the student says whether it now looks right.
+  const formatFix = async (action: 'propose' | 'accept' | 'reject') => {
+    setBusy(true); setMsg('');
+    try {
+      const r = await api.post('/study/format-fix', { action, qid, fix_id: fix?.fix_id, note: detail });
+      if (action === 'propose' && r.status === 'preview') setFix(r);
+      else { setFix(action === 'propose' && r.status === 'already' ? { now: r.now } : null); setMsg(r.message || ''); }
+      if (action !== 'propose') { setReason(''); setDetail(''); }
+    } catch (e: any) { setMsg(e.message); } finally { setBusy(false); }
+  };
 
   const saveNote = async () => {
     setBusy(true); setMsg('');
@@ -75,7 +91,22 @@ export default function QuestionTools({ visible, onClose, qid, note, reasons, on
               <TextInput value={detail} onChangeText={setDetail} maxLength={500} placeholder="Anything to add (optional)"
                 placeholderTextColor={C.faint} style={[s.inputWrap, s.input, { flex: 0, marginTop: 10 }]} />
             ) : null}
-            <Button title="Send report" kind="ghost" busy={busy} onPress={report} style={{ marginTop: 8 }} />
+            {reason === 'broken_text' && !local && !fix ? (
+              <Button title="Fix the formatting" busy={busy} onPress={() => formatFix('propose')} style={{ marginTop: 8 }} />
+            ) : null}
+            {fix ? (
+              <View style={{ height: 340, marginTop: 10, borderRadius: 12, overflow: 'hidden', borderWidth: 1, borderColor: C.line }}>
+                <WebDoc base={baseUrl} body={fixHtml(fix)} />
+              </View>
+            ) : null}
+            {fix?.fix_id ? (
+              <View style={{ flexDirection: 'row', gap: 8, marginTop: 8 }}>
+                <Button title="Yes, that's right" busy={busy} onPress={() => formatFix('accept')} style={{ flex: 1 }} />
+                <Button title="Still wrong" kind="ghost" busy={busy} onPress={() => formatFix('reject')} style={{ flex: 1 }} />
+              </View>
+            ) : (
+              <Button title="Send report" kind="ghost" busy={busy} onPress={report} style={{ marginTop: 8 }} />
+            )}
             {msg ? <Text style={{ color: C.brandDark, marginTop: 10 }}>{msg}</Text> : null}
             <Button title="Close" onPress={onClose} style={{ marginTop: 14 }} />
           </ScrollView>
@@ -83,4 +114,15 @@ export default function QuestionTools({ visible, onClose, qid, note, reasons, on
       </KeyboardAvoidingView>
     </Modal>
   );
+}
+
+function block(title: string, v: any) {
+  const opts = (v.options || []).map((o: any) => `<li><b>${o.letter}.</b> ${o.html}</li>`).join('');
+  return `<h4 style="margin:10px 0 4px">${title}</h4><div>${v.text}</div><ul style="list-style:none;padding:0;margin:6px 0">${opts}</ul>`;
+}
+
+/** Before and after, or (already fixed) the question as it is now. */
+function fixHtml(fix: any) {
+  if (fix.now) return block('How it looks now', fix.now);
+  return block('Now', fix.before) + '<hr>' + block('Fixed', fix.after);
 }

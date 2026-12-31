@@ -131,7 +131,17 @@
         h += '<div class="sx-panel"><h4>What\'s wrong with this question?</h4>' + REASONS.map(function (r, k) {
           return '<label class="r"><input type="radio" name="sxReason" value="' + esc(r[0]) + '"' + (k === 0 ? ' checked' : '') + '> ' + esc(r[1]) + '</label>';
         }).join('') + '<textarea id="sxRepNote" maxlength="500" placeholder="Tell us more (optional)"></textarea>'
-          + '<div class="row"><button class="p-btn ghost" data-cancel>Cancel</button><button class="p-btn" data-send-report><i class="fas fa-paper-plane"></i> Send</button></div></div>';
+          + '<div class="row"><button class="p-btn ghost" data-cancel>Cancel</button>'
+          + (U.fmt && AI && !q.theory ? '<button class="p-btn ghost" data-fmt title="The maths or symbols look wrong"><i class="fas fa-wand-magic-sparkles"></i> Fix the formatting</button>' : '')
+          + '<button class="p-btn" data-send-report><i class="fas fa-paper-plane"></i> Send</button></div></div>';
+      } else if (s.panel === 'fmt' && s.fix) {
+        var blk = function (title, v) {
+          return '<h5>' + esc(title) + '</h5><div class="sx-q">' + v.text + '</div><ul class="sx-fmtopts">'
+            + v.options.map(function (o) { return '<li><b>' + esc(o.letter) + '.</b> ' + o.html + '</li>'; }).join('') + '</ul>';
+        };
+        h += '<div class="sx-panel sx-fmt"><h4>Does the fixed version look right?</h4><div class="sx-fmtgrid"><div>' + blk('Now', s.fix.before)
+          + '</div><div>' + blk('Fixed', s.fix.after) + '</div></div><p class="sx-msg">Only the formatting was changed: the words, numbers and answer are the same.</p>'
+          + '<div class="row"><button class="p-btn ghost" data-fmt-no>Still wrong</button><button class="p-btn" data-fmt-yes><i class="fas fa-check"></i> Yes, that\'s right</button></div></div>';
       } else if (s.panel === 'note') {
         h += '<div class="sx-panel"><h4>Your note on this question</h4><textarea id="sxNote" maxlength="500" placeholder="e.g. Remember: the angle at the centre is twice the angle at the circumference">' + esc(q.note || '') + '</textarea>'
           + '<div class="row"><button class="p-btn ghost" data-cancel>Cancel</button><button class="p-btn" data-save-note><i class="fas fa-check"></i> Save note</button></div></div>';
@@ -461,6 +471,21 @@
         t.disabled = true;
         send(U.report, {qid: q.id, reason: r ? r.value : 'other', note: note ? note.value : ''}).then(function () {
           s.panel = null; s.reported = true; s.msg = '<i class="fas fa-circle-check"></i> Thanks — your teachers will check this question.'; s.msgCls = 'ok'; render();
+        }).catch(function () { t.disabled = false; needNet(s); });
+      }
+      else if (t.hasAttribute('data-fmt') || t.hasAttribute('data-fmt-yes') || t.hasAttribute('data-fmt-no')) {
+        if (!online()) return needNet(s);
+        var act = t.hasAttribute('data-fmt') ? 'propose' : (t.hasAttribute('data-fmt-yes') ? 'accept' : 'reject');
+        var fnote = document.getElementById('sxRepNote');
+        t.disabled = true; t.innerHTML = act === 'propose' ? '<i class="fas fa-spinner fa-spin"></i> Fixing…' : t.innerHTML;
+        send(U.fmt, {action: act, qid: q.id, fix_id: s.fix ? s.fix.fix_id : null, note: fnote ? fnote.value : ''}).then(function (r) {
+          if (act === 'propose' && r.status === 'preview') { s.fix = r; s.panel = 'fmt'; s.msg = null; render(); math(app); return; }
+          if (act === 'accept' && r.status === 'applied' && s.fix) {      // show the fixed version straight away
+            q.html = s.fix.after.text;
+            s.fix.after.options.forEach(function (o) { q.options.forEach(function (x) { if (x[0] === o.letter) x[1] = o.html; }); });
+          }
+          if (act === 'reject') s.reported = true;
+          s.fix = null; s.panel = null; s.msg = esc(r.message || ''); s.msgCls = r.status === 'applied' || r.status === 'reported' ? 'ok' : 'bad'; render(); math(app);
         }).catch(function () { t.disabled = false; needNet(s); });
       }
       else if (t.hasAttribute('data-save-note')) {

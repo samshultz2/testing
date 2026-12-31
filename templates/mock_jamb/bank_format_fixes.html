@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% from "results/_board_shell.html" import bx_head with context %}
+{% from "mock_jamb/_shell.html" import mj_nav with context %}
+{% block title %}Formatting fixed by students — Mock JAMB - {{ app_name }}{% endblock %}
+{% block breadcrumb %}<a href="{{ index_url }}">Mock JAMB</a> / <a href="{{ reports_url }}">Reports</a> / <span>Formatting fixed</span>{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ bundle_url('css/results-kit.css') }}">
+<style>
+.ff-item{border:1px solid var(--border-color);border-radius:14px;padding:.8rem .9rem;margin-bottom:.8rem;background:var(--bg-card)}
+.ff-meta{font-size:.8rem;color:var(--text-secondary);display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-bottom:.5rem}
+.ff-tag{border-radius:999px;padding:.1rem .55rem;font-weight:700;font-size:.72rem;background:#dcfce7;color:#166534}
+.ff-tag.undone{background:#f1f5f9;color:#475569}
+.ff-grid{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.ff-grid>div{border:1px solid var(--border-color);border-radius:10px;padding:.55rem .7rem;min-width:0;overflow-x:auto}
+.ff-grid h5{margin:0 0 .3rem;font-size:.72rem;text-transform:uppercase;letter-spacing:.04em;color:var(--text-secondary)}
+.ff-grid ul{list-style:none;padding:0;margin:.35rem 0 0;font-size:.9rem}
+.ff-row{display:flex;justify-content:flex-end;margin-top:.55rem}
+@media (max-width:700px){.ff-grid{grid-template-columns:1fr}}
+</style>
+{% endblock %}
+{% block content %}
+{% set can_edit = can_write_sub('external_exams', 'mock_jamb_bank_edit') %}
+<div class="rs bx">
+  {% call bx_head('fa-wand-magic-sparkles', 'Formatting fixed by students', (total ~ ' fix' ~ ('' if total == 1 else 'es')) if total else 'None yet — students fix broken maths from the report box') %}
+    <a href="{{ reports_url }}" class="rs-btn ghost"><i class="fas fa-arrow-left" aria-hidden="true"></i><span class="rs-hide-sm">Reported questions</span></a>
+  {% endcall %}
+  <div class="no-print">{{ mj_nav('reports') }}</div>
+  <p class="text-muted" style="font-size:.88rem">Only the formatting changed: the school checked that every word, number and option stayed the same, and the answer key is never touched. Undo puts a question back as it was.</p>
+  {% for it in items %}
+  <div class="ff-item">
+    <div class="ff-meta"><span class="ff-tag {{ it.status }}">{{ 'Undone' if it.status == 'undone' else 'Fixed' }}</span>
+      <span>{{ it.subject }}{% if it.topic %} · {{ it.topic }}{% endif %}</span><span>Question {{ it.question_id }}</span>
+      {% if it.student %}<span>by {{ it.student }}</span>{% endif %}{% if it.at %}<span>{{ it.at }}</span>{% endif %}</div>
+    <div class="ff-grid">
+      {% for title, v in [('Before', it.before), ('After', it.after)] if v %}
+      <div><h5>{{ title }}</h5><div>{{ v.text|safe }}</div>
+        <ul>{% for o in v.options %}<li><b>{{ o.letter }}.</b> {{ o.html|safe }}</li>{% endfor %}</ul></div>
+      {% endfor %}
+    </div>
+    {% if it.can_undo and can_edit %}
+    <form class="ff-row" method="post" action="{{ url_for('mock_jamb.bank_format_fix_undo', fix_id=it.id) }}">
+      <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+      <button class="rs-btn ghost" type="submit"><i class="fas fa-rotate-left" aria-hidden="true"></i> Undo</button>
+    </form>
+    {% endif %}
+  </div>
+  {% endfor %}
+  {% if pages > 1 %}
+  <div class="ff-row" style="gap:.4rem">
+    {% if page > 1 %}<a class="rs-btn ghost" href="{{ url_for('mock_jamb.bank_format_fixes', page=page - 1) }}">Newer</a>{% endif %}
+    {% if page < pages %}<a class="rs-btn ghost" href="{{ url_for('mock_jamb.bank_format_fixes', page=page + 1) }}">Older</a>{% endif %}
+  </div>
+  {% endif %}
+</div>
+{% endblock %}
+{% block extra_js %}{% include "mock_jamb/_mathjax.html" %}{% endblock %}

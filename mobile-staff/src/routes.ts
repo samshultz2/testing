@@ -245,6 +245,7 @@ registerRoutes([
   [/^\/mock-jamb\/bank\/analytics\/?(\?|$)/, 'MockBankAnalytics'],
   [/^\/mock-jamb\/bank\/needs-images\/?(\?|$)/, 'MockNeedsImages'],
   [/^\/mock-jamb\/bank\/reports\/?(\?|$)/, 'MockReports'],
+  [/^\/mock-jamb\/bank\/format-fixes\/?(\?|$)/, 'MockFormatFixes'],
   [/^\/mock-jamb\/admission-targets\/?(\?|$)/, 'MockAdmissionTargets'],
   [/^\/mock-jamb\/novels\/?(\?|$)/, 'MockNovels'],
   [/^\/mock-jamb\/novels\/[^/?]+\/chapter\/(new|\d+)\/?(\?|$)/, 'MockNovelChapter'],

@@ -1,0 +1,205 @@
+"""Students fix a question's formatting from the report box (utils.question_format).
+The AI is replaced by a stand-in: these tests check the safety rules and the flow."""
+import json
+
+import pytest
+
+from models import db, MockJAMBQuestion, QuestionFormatFix, QuestionReport, Student
+from utils import question_format as qf
+from tests.test_api_v1_auth import _h
+from tests.test_api_v1_study_more import _tok
+from tests.test_study_more import four  # noqa: F401  (fixture)
+
+
+def _before(text, **opts):
+    return {'text': text, 'options': opts}
+
+
+def test_safe_allows_formatting_only():
+    b = _before('Find x if x2 = 16 and the angle is 30 degrees', A='4', B='sqrt(2)', C='1/2', D='H2SO4')
+    ok = _before(r'Find \(x\) if \(x^{2} = 16\) and the angle is 30 degrees', A=r'\(4\)', B=r'\(\sqrt{2}\)',
+                 C=r'\(\frac{1}{2}\)', D=r'\(\mathrm{H_2SO_4}\)')
+    assert qf.safe(b, ok) == ''
+    assert qf.safe(_before('angle θ is 30', A='a'), _before(r'angle \(\theta\) is 30', A='a')) == ''
+    # a number changed, a word changed, a word added, an option lost, a dollar, unbalanced markers
+    assert qf.safe(b, {**ok, 'text': ok['text'].replace('16', '18')}) == 'a number changed'
+    assert qf.safe(b, {**ok, 'text': ok['text'].replace('angle', 'corner')}) == 'the wording changed'
+    assert qf.safe(b, {**ok, 'text': ok['text'] + ' exactly'}) == 'the wording changed'
+    assert qf.safe(b, {**ok, 'options': {k: v for k, v in ok['options'].items() if k != 'D'}}) == 'options changed'
+    assert qf.safe(b, {**ok, 'text': '$x^2 = 16$ Find x if and the angle is 30 degrees'}) == 'maths markers do not match'
+    assert qf.safe(b, {**ok, 'text': r'Find \(x if x^{2} = 16 and the angle is 30 degrees'}) == 'maths markers do not match'
+    assert qf.safe(b, {**ok, 'options': {**ok['options'], 'A': r'\(5\)'}}) == 'a number changed'
+
+
+def _question(app, sid, text='If x2 = 16, find x', a='4', b='-4', c='16', d='2'):
+    with app.app_context():
+        q = MockJAMBQuestion(subject_id=sid, question_text=text, option_a=a, option_b=b, option_c=c, option_d=d,
+                             correct_option='A', marks=1, topic='Indices', exam_body='JAMB', exam_year='2015')
+        db.session.add(q); db.session.commit()
+        return q.id
+
+
+def _fake(after):
+    return lambda before: after
+
+
+def test_fix_flow_preview_accept_and_undo(app, four):
+    _c, sids, stid = four
+    sid = sids[0]
+    qid = _question(app, sid)
+    good = {'changed': True, 'text': r'If \(x^{2} = 16\), find \(x\)', 'options': {'A': '4', 'B': r'\(-4\)', 'C': '16', 'D': '2'}}
+    with app.app_context():
+        from utils import study_work
+        st, q = db.session.get(Student, stid), db.session.get(MockJAMBQuestion, qid)
+        orig = study_work.ai_on
+        study_work.ai_on = lambda: True
+        try:
+            r = qf.respond(st, q, 'propose', ask_fn=_fake(good))
+            assert r['status'] == 'preview' and 'x^{2}' in r['after']['text']
+            assert q.question_text == 'If x2 = 16, find x'                     # nothing saved yet
+            assert qf.respond(st, q, 'accept', r['fix_id'])['status'] == 'applied'
+            db.session.refresh(q)
+            assert q.question_text == good['text'] and q.option_b == r'\(-4\)' and q.correct_option == 'A'
+            # the next student sees it fixed, with no second AI call
+            again = qf.respond(st, q, 'propose', ask_fn=lambda b: pytest.fail('asked the AI again'))
+            assert again['status'] == 'already'
+            # staff undo puts it back
+            fix = db.session.get(QuestionFormatFix, r['fix_id'])
+            assert qf.undo(fix.id, user_id=1)
+            db.session.refresh(q)
+            assert q.question_text == 'If x2 = 16, find x' and q.option_b == '-4'
+            assert db.session.get(QuestionFormatFix, fix.id).status == 'undone'
+        finally:
+            study_work.ai_on = orig
+            QuestionFormatFix.query.filter_by(question_id=qid).delete()
+            db.session.delete(db.session.get(MockJAMBQuestion, qid)); db.session.commit()
+
+
+def test_unsafe_same_reject_and_skips(app, four):
+    _c, sids, stid = four
+    sid = sids[0]
+    qid = _question(app, sid)
+    pic = _question(app, sid, text='Use the figure to find x2')
+    with app.app_context():
+        from utils import study_work
+        db.session.get(MockJAMBQuestion, pic).image_url = '/static/x.png'; db.session.commit()
+        st, q = db.session.get(Student, stid), db.session.get(MockJAMBQuestion, qid)
+        orig = study_work.ai_on
+        study_work.ai_on = lambda: True
+        try:
+            sneaky = {'changed': True, 'text': r'If \(x^{2} = 25\), find \(x\)', 'options': {'A': '5', 'B': '-5', 'C': '25', 'D': '2'}}
+            assert qf.respond(st, q, 'propose', ask_fn=_fake(sneaky))['status'] == 'unsafe'
+            db.session.refresh(q); assert q.question_text == 'If x2 = 16, find x'
+            same = {'changed': False, 'text': q.question_text, 'options': {'A': '4', 'B': '-4', 'C': '16', 'D': '2'}}
+            assert qf.respond(st, q, 'propose', ask_fn=_fake(same))['status'] == 'same'
+            assert qf.respond(st, q, 'propose', ask_fn=lambda b: None)['status'] == 'failed'
+            # "Still wrong": nothing changes and the teachers get a report
+            good = {'changed': True, 'text': r'If \(x^{2} = 16\), find \(x\)', 'options': {'A': '4', 'B': '-4', 'C': '16', 'D': '2'}}
+            r = qf.respond(st, q, 'propose', ask_fn=_fake(good))
+            assert qf.respond(st, q, 'reject', r['fix_id'], 'the power is still wrong')['status'] == 'reported'
+            db.session.refresh(q); assert q.question_text == 'If x2 = 16, find x'
+            rep = QuestionReport.query.filter_by(question_id=qid, student_id=stid, status='open').one()
+            assert rep.reason == 'broken_text' and 'power is still wrong' in rep.note
+            # pictures are not sent
+            p = db.session.get(MockJAMBQuestion, pic)
+            assert qf.respond(st, p, 'propose', ask_fn=lambda b: pytest.fail('sent a picture question'))['status'] == 'picture'
+            # someone else's fix can't be saved
+            other = qf.respond(st, q, 'propose', ask_fn=_fake(good))
+            row = db.session.get(QuestionFormatFix, other['fix_id']); row.student_id = stid + 999; db.session.commit()
+            assert qf.respond(st, q, 'accept', other['fix_id'])['status'] == 'stale'
+            db.session.refresh(q); assert q.question_text == 'If x2 = 16, find x'
+            # a daily limit
+            QuestionFormatFix.query.filter_by(question_id=qid).delete(); db.session.commit()
+            for _ in range(qf.DAILY_LIMIT):
+                qf.respond(st, q, 'propose', ask_fn=_fake(same))
+            assert qf.respond(st, q, 'propose', ask_fn=_fake(good))['status'] == 'limit'
+        finally:
+            study_work.ai_on = orig
+            QuestionReport.query.filter_by(question_id=qid).delete()
+            QuestionFormatFix.query.filter(QuestionFormatFix.question_id.in_([qid, pic])).delete()
+            for x in (qid, pic):
+                db.session.delete(db.session.get(MockJAMBQuestion, x))
+            db.session.commit()
+
+
+def test_app_route(app, client, four, monkeypatch):
+    _c, sids, stid = four
+    sid = sids[0]
+    qid = _question(app, sid)
+    good = {'changed': True, 'text': r'If \(x^{2} = 16\), find \(x\)', 'options': {'A': '4', 'B': '-4', 'C': '16', 'D': '2'}}
+    from utils import study_work
+    monkeypatch.setattr(study_work, 'ai_on', lambda: True)
+    monkeypatch.setattr(qf, 'ask', lambda before: good)
+    tok = _tok(app, client, stid)
+    try:
+        r = client.post('/api/v1/study/format-fix', json={'action': 'propose', 'qid': qid}, headers=_h(tok)).get_json()
+        assert r['status'] == 'preview' and r['before']['text'] and len(r['after']['options']) == 4
+        r2 = client.post('/api/v1/study/format-fix', json={'action': 'accept', 'qid': qid, 'fix_id': r['fix_id']},
+                         headers=_h(tok)).get_json()
+        assert r2['status'] == 'applied'
+        with app.app_context():
+            assert db.session.get(MockJAMBQuestion, qid).question_text == good['text']
+    finally:
+        with app.app_context():
+            QuestionFormatFix.query.filter_by(question_id=qid).delete()
+            db.session.delete(db.session.get(MockJAMBQuestion, qid)); db.session.commit()
+
+
+def test_staff_page_lists_fixes_and_undoes(app, four, auth_client):
+    _c, sids, stid = four
+    sid = sids[0]
+    qid = _question(app, sid)
+    good = {'changed': True, 'text': r'If \(x^{2} = 16\), find \(x\)', 'options': {'A': '4', 'B': '-4', 'C': '16', 'D': '2'}}
+    with app.app_context():
+        from utils import study_work
+        orig = study_work.ai_on
+        study_work.ai_on = lambda: True
+        try:
+            st, q = db.session.get(Student, stid), db.session.get(MockJAMBQuestion, qid)
+            r = qf.respond(st, q, 'propose', ask_fn=_fake(good))
+            qf.respond(st, q, 'accept', r['fix_id'])
+            fix_id = r['fix_id']
+        finally:
+            study_work.ai_on = orig
+    try:
+        html = auth_client.get('/mock-jamb/bank/format-fixes').get_data(as_text=True)
+        assert 'Formatting fixed by students' in html and 'x^{2}' in html and 'Undo' in html
+        j = auth_client.get('/mock-jamb/bank/format-fixes', headers={'X-Requested-With': 'fetch'}).get_json()
+        it = [x for x in j['items'] if x['id'] == fix_id][0]
+        assert it['can_undo'] and it['status'] == 'applied' and it['after']['text']
+        with auth_client.session_transaction() as sess:
+            tok = sess.get('_csrf_token') or 'tok'
+            sess['_csrf_token'] = tok
+        rv = auth_client.post('/mock-jamb/bank/format-fixes/%d/undo' % fix_id, data={'_csrf_token': tok},
+                              headers={'X-Requested-With': 'fetch'})
+        assert rv.status_code == 200, rv.get_data(as_text=True)
+        with app.app_context():
+            assert db.session.get(MockJAMBQuestion, qid).question_text == 'If x2 = 16, find x'
+        assert 'Formatting fixed by students' in auth_client.get('/mock-jamb/bank/reports').get_data(as_text=True)
+    finally:
+        with app.app_context():
+            QuestionFormatFix.query.filter_by(question_id=qid).delete()
+            db.session.delete(db.session.get(MockJAMBQuestion, qid)); db.session.commit()
+
+
+def test_website_route(app, four, monkeypatch):
+    c, sids, stid = four
+    qid = _question(app, sids[0])
+    good = {'changed': True, 'text': r'If \(x^{2} = 16\), find \(x\)', 'options': {'A': '4', 'B': '-4', 'C': '16', 'D': '2'}}
+    from utils import study_work
+    monkeypatch.setattr(study_work, 'ai_on', lambda: True)
+    monkeypatch.setattr(qf, 'ask', lambda before: good)
+    H = {'X-CSRFToken': 'tok'}
+    try:
+        r = c.post('/exam/mock-jamb/study/format-fix', json={'action': 'propose', 'qid': qid}, headers=H).get_json()
+        assert r['status'] == 'preview'
+        r2 = c.post('/exam/mock-jamb/study/format-fix', json={'action': 'reject', 'qid': qid, 'fix_id': r['fix_id']},
+                    headers=H).get_json()
+        assert r2['status'] == 'reported'
+        with app.app_context():
+            assert db.session.get(MockJAMBQuestion, qid).question_text == 'If x2 = 16, find x'
+    finally:
+        with app.app_context():
+            QuestionReport.query.filter_by(question_id=qid).delete()
+            QuestionFormatFix.query.filter_by(question_id=qid).delete()
+            db.session.delete(db.session.get(MockJAMBQuestion, qid)); db.session.commit()

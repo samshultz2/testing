@@ -1771,6 +1771,59 @@ function Tag({ text, bg = '#f1f5f9', fg = '#475569', bold }: { text: string; bg?
   );
 }
 
+/** Questions students fixed with "Fix the formatting": before and after, and Undo. */
+export function MockFormatFixesScreen({ navigation, route }: any) {
+  const p = useSite(route.params?.url || M + '/bank/format-fixes');
+  useRefocus(navigation, p.refresh);
+  const { notify, banner } = useNotice();
+  const [busy, setBusy] = useState(0);
+  const undo = async (id: number) => {
+    if (!(await confirm('Undo this fix?', 'The question goes back to how it was before the student fixed it.', 'Undo'))) return;
+    setBusy(id);
+    const r = await act(`${M}/bank/format-fixes/${id}/undo`);
+    setBusy(0);
+    if (r.ok) { notify('success', r.message || 'Put back as it was.'); p.refresh(); } else notify('error', r.error);
+  };
+  const item = (x: any, v: any, title: string, undoable: boolean) => ({
+    id: x.id, num: title, html: v.text,
+    options: (v.options || []).map((o: any) => ({ L: o.letter, html: o.html })),
+    actions: undoable ? [{ key: 'undo', label: busy === x.id ? 'Undoing…' : 'Undo' }] : undefined,
+  });
+  return (
+    <PageView p={p}>{() => { const d: any = p.data; return (
+      <>
+        <Head title="Formatting fixed by students" sub={d.total ? `${d.total} fix${d.total === 1 ? '' : 'es'}` : 'None yet: students fix broken maths from the report box'} />
+        {banner}
+        <Text style={{ color: C.muted, fontSize: 12.5, lineHeight: 18, marginBottom: 10 }}>Only the formatting changed: every word, number and option was checked to be the same, and the answer key is never touched.</Text>
+        {(d.items || []).map((x: any) => (
+          <View key={x.id} style={[s.card, { marginBottom: 12 }]}>
+            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, alignItems: 'center', marginBottom: 6 }}>
+              <Badge text={x.status === 'undone' ? 'Undone' : 'Fixed'} tint={x.status === 'undone' ? 'slate' : 'green'} />
+              <Text style={{ color: C.muted, fontSize: 12.5 }}>{[x.subject, x.topic, x.student ? `by ${x.student}` : '', x.at].filter(Boolean).join(' · ')}</Text>
+            </View>
+            {canDrawMaths() ? (
+              <MathList flat={C.card} onAction={(id) => undo(id)}
+                items={[item(x, x.before, 'Before', false), ...(x.after ? [item(x, x.after, 'After', x.can_undo)] : [])]} />
+            ) : (
+              <>
+                <Text style={{ fontWeight: '700' }}>Before</Text><Text>{plain(x.before.text)}</Text>
+                {x.after ? <><Text style={{ fontWeight: '700', marginTop: 6 }}>After</Text><Text>{plain(x.after.text)}</Text></> : null}
+                {x.can_undo ? <Button title="Undo" kind="ghost" busy={busy === x.id} onPress={() => undo(x.id)} style={{ marginTop: 8 }} /> : null}
+              </>
+            )}
+          </View>
+        ))}
+        {d.pages > 1 ? (
+          <View style={{ flexDirection: 'row', gap: 8 }}>
+            {d.page > 1 ? <Button title="Newer" kind="ghost" onPress={() => p.go({ page: d.page - 1 })} style={{ flex: 1 }} /> : null}
+            {d.page < d.pages ? <Button title="Older" kind="ghost" onPress={() => p.go({ page: d.page + 1 })} style={{ flex: 1 }} /> : null}
+          </View>
+        ) : null}
+      </>
+    ); }}</PageView>
+  );
+}
+
 export function MockReportsScreen({ navigation, route }: any) {
   const p = useSite(route.params?.url || M + '/bank/reports');
   useRefocus(navigation, p.refresh);
@@ -1835,7 +1888,8 @@ export function MockReportsScreen({ navigation, route }: any) {
       return (
         <>
           <Head title="Reported questions" sub={nopen ? `${nopen} question${nopen === 1 ? '' : 's'} waiting for a check` : 'Nothing waiting: students report problems from their study page'}
-            right={<ActionMenu items={[{ icon: 'library-outline', label: 'Back to the question bank', onPress: () => navigation.navigate('MockBank', { url: M + '/bank' }) }]} />} />
+            right={<ActionMenu items={[{ icon: 'library-outline', label: 'Back to the question bank', onPress: () => navigation.navigate('MockBank', { url: M + '/bank' }) },
+              { icon: 'color-wand-outline', label: 'Formatting fixed by students', onPress: () => navigation.push('MockFormatFixes', { url: M + '/bank/format-fixes' }) }]} />} />
           {banner}
           <Seg value={d.status} onChange={(v) => p.go({ status: v === 'open' ? '' : v, subject_id: '', page: '' })}
             options={[{ value: 'open', label: 'Waiting', count: nopen }, { value: 'fixed', label: 'Fixed', count: d.counts?.fixed || 0 }, { value: 'dismissed', label: 'Dismissed', count: d.counts?.dismissed || 0 }]} />

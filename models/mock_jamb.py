@@ -1069,6 +1069,27 @@ class StudyRound(db.Model):
     created_at = db.Column(db.DateTime, default=datetime.now, index=True)
 
 
+class QuestionFormatFix(db.Model):
+    """A student's "Fix the formatting" on a question: the AI's tidied version
+    and the question as it was, so staff can see and undo it. Status: proposed
+    (shown to the student) | applied | rejected | undone | same | unsafe |
+    failed | stale (the question changed before it was saved)."""
+    __tablename__ = 'question_format_fixes'
+
+    id = db.Column(db.Integer, primary_key=True)
+    question_id = db.Column(db.Integer, db.ForeignKey('mock_jamb_questions.id', ondelete='CASCADE'), nullable=False,
+                            index=True)
+    student_id = db.Column(db.Integer, index=True)
+    status = db.Column(db.String(10), nullable=False, default='proposed', index=True)
+    before = db.Column(db.Text, nullable=False)        # JSON {text, options}
+    after = db.Column(db.Text)
+    note = db.Column(db.String(200))                   # why a version was refused
+    created_at = db.Column(db.DateTime, default=datetime.now, index=True)
+    applied_at = db.Column(db.DateTime)
+    undone_at = db.Column(db.DateTime)
+    undone_by = db.Column(db.Integer)
+
+
 class MockJAMBSyllabus(db.Model):
     """A subject's imported JAMB syllabus (one canonical row per subject).
 

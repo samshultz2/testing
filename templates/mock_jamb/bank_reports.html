@@ -65,6 +65,7 @@
       {% for k, label in [('open', 'Waiting'), ('fixed', 'Fixed'), ('dismissed', 'Dismissed')] %}
       <a class="qr-chip {{ 'on' if status == k }}" href="{{ url_for('mock_jamb.bank_reports', status=(k if k != 'open' else none)) }}">{{ label }} <em>{{ counts.get(k, 0) }}</em></a>
       {% endfor %}
+      <a class="qr-chip" href="{{ url_for('mock_jamb.bank_format_fixes') }}"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i> Formatting fixed by students</a>
     </div>
     {% if subject_counts %}
     <div class="qr-chips" role="navigation" aria-label="Subject">
