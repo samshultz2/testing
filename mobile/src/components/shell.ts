@@ -1,5 +1,6 @@
 import { DARK } from '../theme';
 import { STEPS_CSS, DARK_STEPS_CSS } from './steps';
+import { MATH_WRAP_JS } from './mathWrapJs';
 // The HTML page questions are drawn in. MathJax and figures load from the
 // school's own website (the same files its CBT pages use). With ``localMath``
 // (the copy kept on the phone for offline sets) MathJax is written into the
@@ -59,6 +60,7 @@ mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden}
 .mx-g{white-space:normal}.mx-d{display:block;text-align:center;margin:.6em 0}
 ${DARK ? DARK_CSS + DARK_STEPS_CSS : ''}
 </style>
+<script>${MATH_WRAP_JS.replace(/<\/script/gi, '<\\/script')}</script>
 <script>
 window.MathJax={tex:{inlineMath:${inline},displayMath:${display},
  macros:{exponentialE:'{e}',imaginaryI:'{i}',imaginaryJ:'{j}',differentialD:'{\\\\mathrm{d}}',placeholder:['',1],href:['{#2}',2],url:['{\\\\texttt{#1}}',1],style:['{#2}',2],class:['{#2}',2],cssId:['{#2}',2],data:['{#2}',2],tooltip:['{#1}',2],toggle:['{#1}',1],mathtip:['{#1}',2]}},
@@ -66,7 +68,7 @@ window.MathJax={tex:{inlineMath:${inline},displayMath:${display},
  chtml:{fontURL:'${base}/static/vendor/mathjax/output/chtml/fonts/woff-v2'},svg:{fontCache:'global'},
  startup:{typeset:false,ready:function(){MathJax.startup.defaultReady();window.__mjReady=true;window.__typeset&&window.__typeset();}}};
 function post(m){var s=JSON.stringify(m);if(window.ReactNativeWebView){window.ReactNativeWebView.postMessage(s)}else if(window.parent!==window){window.parent.postMessage(s,'*')}}
-window.__typeset=function(){if(!window.__mjReady){return}var r=document.getElementById('root');
+window.__typeset=function(){var r=document.getElementById('root');window.mathWrap&&mathWrap(r);if(!window.__mjReady){return}
  MathJax.typesetClear&&MathJax.typesetClear([r]);MathJax.typesetPromise([r]).then(function(){fitMath(r)}).catch(function(){})};
 // a formula that can't break and is wider than its line: shrink it a little, then let it scroll in its own box
 function fitMath(root){var l=(root||document).querySelectorAll('mjx-container');for(var i=0;i<l.length;i++){var c=l[i],b=c.parentElement;

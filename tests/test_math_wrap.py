@@ -35,3 +35,32 @@ def test_notes_tables_become_cards_on_a_phone():
     from utils import topic_notes as tn
     h = str(tn.render('| Property | Alpha | Beta |\n|---|---|---|\n| Charge | +2 | -1 |'))
     assert 'tn-stack' in h and 'data-label="Alpha"' in h and '@media (max-width:600px)' in h
+
+
+SAMPLES = [
+    r'n(A \cup B \cup C) = n(A) + n(B) + n(C) - n(A \cap B) - n(A \cap C) - n(B \cap C) + n(A \cap B \cap C)',
+    r'P \div \sin \alpha = Q \div \sin \beta = R \div \sin \gamma', r'x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}',
+    r'\mathrm{2C_{2}H_{6} + 7O_{2} \longrightarrow 4CO_{2} + 6H_{2}O}', r'A = \{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12\}',
+    r'0.125[3 + 1.5 + 2(2.8235 + 2.4 + 1.92)] = 0.125(18.787)', r'1,000 + 2,000 + 3,000 = 6,000', 'v = u + at',
+    r'\left( a + b \right)^2 = a^2 + 2ab + b^2 + c + d', r'\begin{array}{|c|c|} p & q \\ T & F \end{array}',
+    r'A = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \Rightarrow A^{-1} = \dfrac{1}{ad - bc}\begin{pmatrix} d & -b \\ -c & a \end{pmatrix}',
+    r'59\,410 + 20\,000 + 2500 + 90 + 6500 = 88\,500', r'{a \over b} + c + d + e + f + g + h = 1',
+]
+
+
+def test_browser_copy_cuts_formulas_like_the_server():
+    """static/js/math_wrap.js (every maths page in the student app) follows the same rules."""
+    import json, os, shutil, subprocess
+    import pytest
+    if not shutil.which('node'):
+        pytest.skip('node not installed')
+    src = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'static', 'js', 'math_wrap.js')
+    js = ("var window={};var document={};eval(require('fs').readFileSync(%s,'utf8'));"
+          "console.log(JSON.stringify(%s.map(function(t){return window.mathWrapPieces(t)})))") % (json.dumps(src), json.dumps(SAMPLES))
+    got = json.loads(subprocess.run(['node', '-e', js], capture_output=True, text=True, check=True).stdout)
+    assert got == [pieces(t) for t in SAMPLES]
+
+
+def test_app_copy_of_math_wrap_is_up_to_date():
+    import subprocess, sys
+    assert subprocess.run([sys.executable, 'scripts/build_note_select.py', '--check']).returncode == 0

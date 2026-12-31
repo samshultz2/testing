@@ -1,4 +1,5 @@
-"""Copy static/js/note_select.js into the student app (mobile/src/components/noteSelectJs.ts).
+"""Copy static/js/note_select.js into the student app (mobile/src/components/noteSelectJs.ts),
+and static/js/math_wrap.js (long formulas break nicely) into mobile/src/components/mathWrapJs.ts.
 
     python scripts/build_note_select.py          write it
     python scripts/build_note_select.py --check  exit 1 if the app copy is out of date
@@ -9,6 +10,8 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'static', 'js', 'note_select.js')
 OUT = os.path.join(ROOT, 'mobile', 'src', 'components', 'noteSelectJs.ts')
+WRAP_SRC = os.path.join(ROOT, 'static', 'js', 'math_wrap.js')
+WRAP_OUT = os.path.join(ROOT, 'mobile', 'src', 'components', 'mathWrapJs.ts')
 
 APP_CALL = ("noteSelect(function(n){return !!n},function(p){var k=p?p.text:'';if(k===window.__nxLast)return;window.__nxLast=k;"
             "window.ReactNativeWebView&&ReactNativeWebView.postMessage(JSON.stringify({type:'sel',text:k,context:p?p.context:''}))});")
@@ -23,9 +26,18 @@ def build():
             'export const NOTE_SELECT_JS = `' + lit + '`;\n')
 
 
+def build_wrap():
+    js = open(WRAP_SRC, encoding='utf-8').read()
+    lit = js.replace('\\', '\\\\').replace('`', '\\`').replace('${', '\\${')
+    return ('// Made by scripts/build_note_select.py from static/js/math_wrap.js: do not edit here.\n'
+            '// Long formulas break onto the next line at sensible places (every maths page in the app).\n'
+            'export const MATH_WRAP_JS = `' + lit + '`;\n')
+
+
 if __name__ == '__main__':
-    text = build()
+    outs = [(OUT, build()), (WRAP_OUT, build_wrap())]
     if '--check' in sys.argv:
-        sys.exit(0 if os.path.exists(OUT) and open(OUT, encoding='utf-8').read() == text else 1)
-    open(OUT, 'w', encoding='utf-8').write(text)
-    print('wrote', os.path.relpath(OUT, ROOT))
+        sys.exit(0 if all(os.path.exists(o) and open(o, encoding='utf-8').read() == t for o, t in outs) else 1)
+    for o, t in outs:
+        open(o, 'w', encoding='utf-8').write(t)
+        print('wrote', os.path.relpath(o, ROOT))
