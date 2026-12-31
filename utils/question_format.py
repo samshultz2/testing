@@ -121,12 +121,13 @@ Rules:
 - Change FORMATTING ONLY. Keep every word, every number and the meaning exactly as they are. Do not correct, reword, translate, add or remove anything.
 - Write maths, units with powers, chemical formulas and symbols in LaTeX inside \\( ... \\) (inline) or \\[ ... \\] (display). Never use $.
 - Keep plain words outside the LaTeX. Keep [b] [i] [br] marks as they are.
+- Chemistry and physics symbols: element letters upright with \\text{ }. An atomic number goes at the bottom left and a mass number at the top left, written after an empty {} so they sit against the symbol: \\( {}_{20}\\text{Q} \\), \\( {}^{23}_{11}\\text{Na} \\), \\( {}^{4}_{2}\\text{He} \\). Charges at the top right: \\( \\text{Fe}^{3+} \\).
+- The background below (subject, topic, correct answer, explanation) is only to help you understand what each symbol and number means, e.g. whether 20 is an atomic number, a mass number, a subscript in a formula or a power. Never change the question or options to match it, never add the answer, and never copy anything from it.
 - If it already displays properly, return it unchanged with "changed": false.
 
 Reply with JSON only, no other text:
 {"changed": true|false, "text": "<question>", "options": {"A": "...", "B": "..."}}
 
-Question:
 """
 
 
@@ -145,14 +146,25 @@ def _parse(text):
             'options': {str(k).strip().upper()[:1]: str(v) for k, v in obj['options'].items()}}
 
 
-def ask(before):
+def context_of(q):
+    """Background for the AI (question content only): what the symbols are about."""
+    from utils.mathtext import plain_preview
+    subj = getattr(q, 'subject', None)
+    return {'subject': getattr(subj, 'name', '') or '', 'topic': q.topic or '',
+            'correct_answer': (q.correct_option or '').upper(),
+            'explanation': plain_preview(q.explanation or '', limit=1500)}
+
+
+def ask(before, context=None):
     """Claude's formatted version, or None."""
     import anthropic
     from utils.ai_tag_params import create
     from utils.study_work import _ai_cfg
     cfg = _ai_cfg()
     client = anthropic.Anthropic(api_key=cfg['key'], timeout=60, max_retries=0)
-    resp = create(client, cfg['model'], 1500, messages=[{'role': 'user', 'content': _PROMPT + json.dumps(before, ensure_ascii=False)}])
+    resp = create(client, cfg['model'], 1500, messages=[{'role': 'user', 'content': _PROMPT
+               + ('\nBackground (for understanding only):\n' + json.dumps(context, ensure_ascii=False) + '\n' if context else '')
+               + '\nQuestion:\n' + json.dumps(before, ensure_ascii=False)}])
     if getattr(resp, 'stop_reason', '') == 'refusal':
         return None
     return _parse(''.join(getattr(b, 'text', '') or '' for b in (resp.content or [])))
@@ -163,6 +175,15 @@ def html_of(snap):
     from utils.mathtext import question_html
     return {'text': str(question_html(snap['text'])),
             'options': [{'letter': L, 'html': str(question_html(v))} for L, v in snap['options'].items()]}
+
+
+def _call(fn, before, context):
+    import inspect
+    try:
+        two = len(inspect.signature(fn).parameters) >= 2
+    except (TypeError, ValueError):
+        two = False
+    return fn(before, context) if two else fn(before)
 
 
 def tried_before(question_id):
@@ -207,7 +228,7 @@ def propose(student, q, ask_fn=None):
         return {'status': 'off'}
     row = QuestionFormatFix(question_id=q.id, student_id=student.id, before=json.dumps(now, ensure_ascii=False))
     try:
-        got = (ask_fn or ask)(now)
+        got = _call(ask_fn or ask, now, context_of(q))
     except Exception:
         got, row.note = None, NO_ANSWER          # the AI couldn't be reached: it may be tried again
     db.session.add(row)

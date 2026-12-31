@@ -254,3 +254,32 @@ def test_report_box_has_formatting_and_picture_reasons(app, four):
             QuestionReport.query.filter_by(question_id=qid).delete()
             QuestionFormatFix.query.filter_by(question_id=qid).delete()
             db.session.delete(db.session.get(MockJAMBQuestion, qid)); db.session.commit()
+
+
+def test_ai_gets_the_answer_and_explanation_as_background(app, four):
+    """Knowing the answer helps it tell an atomic number from a subscript; only
+    question content is sent, and the server checks still apply."""
+    _c, sids, stid = four
+    qid = _question(app, sids[0], text='The atoms are 20Q, 16R, 10S and 8T. Which is unreactive?', a='Q', b='R', c='S', d='T')
+    seen = {}
+
+    def fake(before, context):
+        seen.update(context)
+        return {'changed': True, 'text': r'The atoms are \( {}_{20}\text{Q} \), \( {}_{16}\text{R} \), \( {}_{10}\text{S} \) and \( {}_{8}\text{T} \). Which is unreactive?',
+                'options': {'A': 'Q', 'B': 'R', 'C': 'S', 'D': 'T'}}
+    with app.app_context():
+        from utils import study_work
+        orig = study_work.ai_on
+        study_work.ai_on = lambda: True
+        try:
+            q = db.session.get(MockJAMBQuestion, qid)
+            q.correct_option, q.explanation = 'C', '<p>S has atomic number 10: <b>neon</b>, a noble gas with a full outer shell.</p>'
+            db.session.commit()
+            r = qf.respond(db.session.get(Student, stid), q, 'propose', ask_fn=fake)
+            assert r['status'] == 'preview'
+            assert seen['correct_answer'] == 'C' and 'noble gas' in seen['explanation'] and '<' not in seen['explanation']
+            assert set(seen) == {'subject', 'topic', 'correct_answer', 'explanation'}      # nothing about the student
+        finally:
+            study_work.ai_on = orig
+            QuestionFormatFix.query.filter_by(question_id=qid).delete()
+            db.session.delete(db.session.get(MockJAMBQuestion, qid)); db.session.commit()
