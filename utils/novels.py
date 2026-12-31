@@ -446,6 +446,39 @@ def _li(t):
     return _inline(t)
 
 
+_PARA_END = '.!?"\u201d\u2019)\u2026:'
+
+
+def reflow_long_blocks(t):
+    """A chapter copied from a PDF often has a blank line only after its
+    title, so the whole story would join into one wall of text. In a long
+    block (12+ lines), a short line ending a sentence ends a paragraph (the
+    last line of a paragraph in a PDF is shorter than the rest); when the
+    lines are long (pasted from Word or a website), each line is a paragraph."""
+    out = []
+    for block in t.split('\n\n'):
+        lines = [ln for ln in block.split('\n') if ln.strip()]
+        if len(lines) < 12:
+            out.append(block)
+            continue
+        lens = sorted(len(ln.strip()) for ln in lines)
+        med = lens[len(lens) // 2]
+        if med > 110:
+            out.append('\n\n'.join(lines))
+            continue
+        paras, cur = [], []
+        for i, ln in enumerate(lines):
+            cur.append(ln)
+            st = ln.strip()
+            if i < len(lines) - 1 and len(st) < 0.8 * med and st[-1:] in _PARA_END:
+                paras.append('\n'.join(cur))
+                cur = []
+        if cur:
+            paras.append('\n'.join(cur))
+        out.append('\n\n'.join(paras))
+    return '\n\n'.join(out)
+
+
 def summary_html(text, chapter=False):
     """Safe HTML for a summary or study notes: headings ('#' lines, or short
     lines standing alone or before a list), bullet and numbered lists (with
@@ -455,6 +488,8 @@ def summary_html(text, chapter=False):
     t = clean_body(text)
     if not t:
         return Markup('')
+    if chapter and '\n\n' in t:
+        t = reflow_long_blocks(t)
     each_line = '\n\n' not in t               # no blank lines at all: every line is its own paragraph
     blocks = [t] if each_line else t.split('\n\n')
     bullet = _BULLET_CH if chapter else _BULLET

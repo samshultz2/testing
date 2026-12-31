@@ -46,7 +46,9 @@ window.NovelRead=(function(){
  function focus(){var i=at(window.innerHeight*0.33);if(i===cur)return;if(blocks[cur])blocks[cur].classList.remove('nr-now');cur=i;if(blocks[i])blocks[i].classList.add('nr-now')}
  // % read counts words above the screen (the website counts the same way, so both agree).
  // The bottom isn't the end of reading: the last screen counts once there was time to read it.
- function send(){var para=window.scrollY<40?0:at(70);var p=window.scrollY<40?0:cum[para]/total;
+ function inside(i,y){var b=blocks[i];if(!b)return 0;var r=b.getBoundingClientRect();if(r.height<1)return 0;
+  var w=(i+1<cum.length?cum[i+1]:total)-cum[i];return w*Math.min(1,Math.max(0,(y-r.top)/r.height))}
+ function send(){var para=window.scrollY<40?0:at(70);var p=window.scrollY<40?0:Math.min(1,(cum[para]+inside(para,70))/total);
   // at the end: the chapter text's last line is on screen (notes below it don't move the end)
   if(max()<=1||window.scrollY>=max()-4||root.getBoundingClientRect().bottom<=window.innerHeight+40){var need=Math.max(4,(total-cum[para])*60/wpm*0.6)*1000;
    if(forced||credit()>=0.5*expect())need=0;
@@ -66,7 +68,8 @@ window.NovelRead=(function(){
   init:function(o){root=o.root;if(o.wpm)wpm=o.wpm;bl();
    document.body.insertAdjacentHTML('beforeend','<div id="nrBar"></div><div id="nrToast"></div>');
    startP=o.spot&&o.spot.pct?Math.min(1,o.spot.pct):0;
-   ['scroll','touchstart','keydown'].forEach(function(e){window.addEventListener(e,function(){act=Date.now()},{passive:true})});
+   var told=0;['scroll','touchstart','keydown'].forEach(function(e){window.addEventListener(e,function(){act=Date.now();
+    if(act-told>20000){told=act;post({type:'act'})}},{passive:true})});   // still reading (for the reading time)
    setInterval(function(){if(document.visibilityState!=='hidden'&&Date.now()-act<90000)ss++;
     var f=document.getElementById('nrFin');if(f&&f.style.display==='block'){finMsg();var b=document.getElementById('nrFinBtn');if(b&&credit()>=0.3*expect())b.style.display='block'}},1000);
    root.insertAdjacentHTML('afterend','<div id="nrFin" style="display:none;margin:18px 0 6px;padding:12px 14px;border-radius:12px;background:#eef2ff;color:#3730a3;font:14px/1.45 sans-serif">'

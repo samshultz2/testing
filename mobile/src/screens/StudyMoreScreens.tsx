@@ -380,6 +380,7 @@ export function NovelChapterScreen({ route, navigation }: any) {
       if (data) navigation.navigate('Practice', { source: `/study/novel/questions?ch=${data.number}&n=${Math.min(3, data.questions)}&shuffle=1`, title: `Chapter ${data.number} check` });
       return;
     }
+    if (m?.type === 'act') { lastAct.current = Date.now(); return; }
     if (m?.type === 'end') return;
     if (m?.type === 'rd') {                                  // where they are now (saved on the phone)
       lastAct.current = Date.now();

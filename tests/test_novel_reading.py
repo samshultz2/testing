@@ -304,3 +304,25 @@ def test_reading_a_summary_shows_on_the_activity_page(app, novel):
         nr.merge(st.id, nid, {'last': {'chapter': 1, 'para': 1, 'pct': 0.2, 'at': now + 1000}})
         v = novel_plan.teacher_view(st)
         assert v['summary'] is None and v['last_at'] == v['place']['at']
+
+
+def test_chapter_pasted_from_a_pdf_is_split_into_paragraphs():
+    """A blank line only after the title used to make the whole chapter one paragraph."""
+    from utils import novels
+    pdf = 'REALITY CHECK\n\n' + '\n'.join(['Tola walked home slowly through the busy market and thought',
+                                            'about everything his father had said that morning before',
+                                            'he left for work.'] * 6)
+    h = novels.chapter_html(pdf)
+    assert h.count('<p>') == 7 and 'thought about everything' in h
+    word = 'TITLE\n\n' + '\n'.join(['A long paragraph pasted from a word processor that goes on and on, '
+                                     'well past a hundred characters, as whole paragraphs do.'] * 14)
+    assert novels.chapter_html(word).count('<p>') == 15
+    assert novels.chapter_html('One.\nline two.\n\nPara two.').count('<p>') == 2   # short chapters unchanged
+
+
+def test_readers_measure_progress_inside_a_long_paragraph():
+    import pathlib
+    app_js = pathlib.Path('mobile/src/components/novelReader.ts').read_text()
+    web = pathlib.Path('templates/mock_jamb/study_novel_read.html').read_text()
+    assert 'inside(para,70)' in app_js and "type:'act'" in app_js
+    assert '(70-br.top)/br.height' in web

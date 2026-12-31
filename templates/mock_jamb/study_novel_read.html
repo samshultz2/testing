@@ -200,7 +200,10 @@
   function prog(){
     var r=text.getBoundingClientRect();
     if(r.top>60)return {para:0,p:0};
-    var para=at(70), p=cum[para]/total;
+    // how far down the paragraph too: a chapter pasted as one long paragraph still moves
+    var para=at(70), br=blocks[para]?blocks[para].getBoundingClientRect():null;
+    var w=(para+1<cum.length?cum[para+1]:total)-cum[para];
+    var p=Math.min(1,(cum[para]+(br&&br.height>0?w*Math.min(1,Math.max(0,(70-br.top)/br.height)):0))/total);
     if(r.bottom<=window.innerHeight+40){
       var need=Math.max(4,(total-cum[para])*60/wpm*0.6)*1000;
       if(forced||credit()>=0.5*expect())need=0;
