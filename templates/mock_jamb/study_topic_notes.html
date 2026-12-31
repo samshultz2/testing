@@ -230,6 +230,7 @@
     if (!pick) return;
     var p = pick;
     tEl.textContent = p.text.length > 300 ? p.text.slice(0, 300) + '…' : p.text;
+    if (window.renderMath) window.renderMath(tEl);                         // draw any formula in the quote
     bEl.innerHTML = '<p class="wait"><i class="fas fa-spinner fa-spin" aria-hidden="true"></i> Explaining… this can take up to a minute.</p>';
     wrap.hidden = false; btn.hidden = true;
     fetch(url, {method: 'POST', credentials: 'same-origin', headers: {'Content-Type': 'application/json', 'X-CSRFToken': token},
