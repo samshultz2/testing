@@ -23,7 +23,6 @@ import re
 import unicodedata
 from collections import Counter
 
-DAILY_LIMIT = 5                 # AI formatting requests per student per day
 LETTERS = 'ABCDE'
 
 # Greek letters typed as characters: compared by name, so \theta matches θ
@@ -166,38 +165,51 @@ def html_of(snap):
             'options': [{'letter': L, 'html': str(question_html(v))} for L, v in snap['options'].items()]}
 
 
-def _today_count(student_id):
-    from datetime import datetime, time as _t
+def tried_before(question_id):
+    """The question's last fixer run, or None. Each question goes to the AI once
+    only, whoever asks; after that it can only be reported. A run where the AI
+    gave no answer at all (it couldn't be reached) doesn't count."""
     from models import QuestionFormatFix
-    start = datetime.combine(datetime.now().date(), _t.min)
-    return QuestionFormatFix.query.filter(QuestionFormatFix.student_id == student_id,
-                                          QuestionFormatFix.created_at >= start).count()
+    return (QuestionFormatFix.query.filter(QuestionFormatFix.question_id == question_id,
+                                           db_or_none(QuestionFormatFix.note))
+            .order_by(QuestionFormatFix.id.desc()).first())
+
+
+def db_or_none(col):
+    from sqlalchemy import or_
+    return or_(col.is_(None), col != NO_ANSWER)
+
+
+NO_ANSWER = 'no answer'
 
 
 def propose(student, q, ask_fn=None):
     """{'status': ...}. 'preview' carries the fix id and both versions (as HTML);
     'already' when an earlier fix is the question as it is now; 'same' when it
     already looks right; 'unsafe' when the AI's version changed more than the
-    formatting; 'picture'/'table'/'theory', 'off', 'limit', 'failed'."""
+    formatting; 'tried' when the question went to the AI before (it can then
+    only be reported); 'picture'/'table'/'theory', 'off', 'failed'."""
     from models import db, QuestionFormatFix
     from utils.study_work import ai_on
     why = skip_reason(q)
     if why:
         return {'status': why}
     now = snapshot(q)
-    done = (QuestionFormatFix.query.filter_by(question_id=q.id, status='applied')
-            .order_by(QuestionFormatFix.id.desc()).first())
-    if done is not None and json.loads(done.after) == now:
-        return {'status': 'already', 'now': html_of(now)}
+    prev = tried_before(q.id)
+    if prev is not None:
+        if prev.status == 'applied' and json.loads(prev.after or 'null') == now:
+            return {'status': 'already', 'now': html_of(now)}
+        if prev.status == 'proposed' and prev.student_id == student.id and json.loads(prev.before) == now:
+            # the same student closed the box before answering: show it again (no new AI call)
+            return {'status': 'preview', 'fix_id': prev.id, 'before': html_of(now), 'after': html_of(json.loads(prev.after))}
+        return {'status': 'tried'}
     if not ai_on():
         return {'status': 'off'}
-    if _today_count(student.id) >= DAILY_LIMIT:
-        return {'status': 'limit'}
+    row = QuestionFormatFix(question_id=q.id, student_id=student.id, before=json.dumps(now, ensure_ascii=False))
     try:
         got = (ask_fn or ask)(now)
     except Exception:
-        got = None
-    row = QuestionFormatFix(question_id=q.id, student_id=student.id, before=json.dumps(now, ensure_ascii=False))
+        got, row.note = None, NO_ANSWER          # the AI couldn't be reached: it may be tried again
     db.session.add(row)
     if got is None:
         row.status = 'failed'
@@ -280,7 +292,7 @@ MESSAGES = {
     'variant': 'This question comes with changing numbers, so it can\'t be fixed here. Send a report instead.',
     'theory': 'Theory questions can\'t be fixed here. Send a report instead.',
     'off': 'Your school has not turned on AI help. Send a report instead.',
-    'limit': 'You have fixed many questions today. Send a report instead.',
+    'tried': 'This question has been through the fixer already. Send a report and your teachers will fix it.',
     'failed': 'Could not fix it right now. Send a report instead.',
     'unsafe': 'The fix changed more than the formatting, so it was not used. Send a report and your teachers will check it.',
     'same': 'This question already looks right to the checker. If it still looks wrong to you, send a report.',

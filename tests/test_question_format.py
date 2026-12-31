@@ -75,49 +75,73 @@ def test_fix_flow_preview_accept_and_undo(app, four):
             db.session.delete(db.session.get(MockJAMBQuestion, qid)); db.session.commit()
 
 
-def test_unsafe_same_reject_and_skips(app, four):
+def test_each_question_goes_to_the_ai_once_only(app, four):
+    """However it ends (unsafe, same, rejected, applied, undone), a question goes
+    to the AI once; after that every student can only report it. Students have
+    no daily limit. A run where the AI couldn't be reached doesn't count."""
     _c, sids, stid = four
     sid = sids[0]
-    qid = _question(app, sid)
+    ids = [_question(app, sid, text='If x2 = 16, find x (%d)' % n) for n in range(6)]
     pic = _question(app, sid, text='Use the figure to find x2')
+    good = {'changed': True, 'text': None, 'options': {'A': '4', 'B': '-4', 'C': '16', 'D': '2'}}
+    never = lambda b: pytest.fail('sent to the AI a second time')
     with app.app_context():
         from utils import study_work
         db.session.get(MockJAMBQuestion, pic).image_url = '/static/x.png'; db.session.commit()
-        st, q = db.session.get(Student, stid), db.session.get(MockJAMBQuestion, qid)
+        st = db.session.get(Student, stid)
+        other = Student.query.filter(Student.id != stid).first() or st
         orig = study_work.ai_on
         study_work.ai_on = lambda: True
         try:
-            sneaky = {'changed': True, 'text': r'If \(x^{2} = 25\), find \(x\)', 'options': {'A': '5', 'B': '-5', 'C': '25', 'D': '2'}}
-            assert qf.respond(st, q, 'propose', ask_fn=_fake(sneaky))['status'] == 'unsafe'
-            db.session.refresh(q); assert q.question_text == 'If x2 = 16, find x'
-            same = {'changed': False, 'text': q.question_text, 'options': {'A': '4', 'B': '-4', 'C': '16', 'D': '2'}}
-            assert qf.respond(st, q, 'propose', ask_fn=_fake(same))['status'] == 'same'
-            assert qf.respond(st, q, 'propose', ask_fn=lambda b: None)['status'] == 'failed'
-            # "Still wrong": nothing changes and the teachers get a report
-            good = {'changed': True, 'text': r'If \(x^{2} = 16\), find \(x\)', 'options': {'A': '4', 'B': '-4', 'C': '16', 'D': '2'}}
-            r = qf.respond(st, q, 'propose', ask_fn=_fake(good))
-            assert qf.respond(st, q, 'reject', r['fix_id'], 'the power is still wrong')['status'] == 'reported'
-            db.session.refresh(q); assert q.question_text == 'If x2 = 16, find x'
-            rep = QuestionReport.query.filter_by(question_id=qid, student_id=stid, status='open').one()
+            def Q(i):
+                return db.session.get(MockJAMBQuestion, ids[i])
+            # 0: the AI changed a number -> refused, and the question is done with the fixer
+            sneaky = {'changed': True, 'text': r'If \(x^{2} = 25\), find \(x\) (0)', 'options': {'A': '5', 'B': '-5', 'C': '25', 'D': '2'}}
+            assert qf.respond(st, Q(0), 'propose', ask_fn=_fake(sneaky))['status'] == 'unsafe'
+            assert Q(0).question_text == 'If x2 = 16, find x (0)'
+            assert qf.respond(st, Q(0), 'propose', ask_fn=never)['status'] == 'tried'
+            assert qf.respond(other, Q(0), 'propose', ask_fn=never)['status'] == 'tried'
+            # 1: already looks right -> done
+            same = {'changed': False, 'text': Q(1).question_text, 'options': {'A': '4', 'B': '-4', 'C': '16', 'D': '2'}}
+            assert qf.respond(st, Q(1), 'propose', ask_fn=_fake(same))['status'] == 'same'
+            assert qf.respond(other, Q(1), 'propose', ask_fn=never)['status'] == 'tried'
+            # 2: the AI couldn't be reached -> may be tried again; an unreadable answer counts
+            def down(b):
+                raise RuntimeError('network')
+            assert qf.respond(st, Q(2), 'propose', ask_fn=down)['status'] == 'failed'
+            assert qf.respond(st, Q(2), 'propose', ask_fn=lambda b: None)['status'] == 'failed'
+            assert qf.respond(st, Q(2), 'propose', ask_fn=never)['status'] == 'tried'
+            # 3: "Still wrong" -> nothing changes, a report goes to the teachers, done
+            g3 = dict(good, text=r'If \(x^{2} = 16\), find \(x\) (3)')
+            r = qf.respond(st, Q(3), 'propose', ask_fn=_fake(g3))
+            assert qf.respond(st, Q(3), 'reject', r['fix_id'], 'the power is still wrong')['status'] == 'reported'
+            assert Q(3).question_text == 'If x2 = 16, find x (3)'
+            rep = QuestionReport.query.filter_by(question_id=ids[3], student_id=stid, status='open').one()
             assert rep.reason == 'broken_text' and 'power is still wrong' in rep.note
+            assert qf.respond(other, Q(3), 'propose', ask_fn=never)['status'] == 'tried'
+            # 4: closed the box before answering: the same student sees the same preview, others can't
+            g4 = dict(good, text=r'If \(x^{2} = 16\), find \(x\) (4)')
+            r = qf.respond(st, Q(4), 'propose', ask_fn=_fake(g4))
+            again = qf.respond(st, Q(4), 'propose', ask_fn=never)
+            assert again['status'] == 'preview' and again['fix_id'] == r['fix_id']
+            if other.id != stid:
+                assert qf.respond(other, Q(4), 'propose', ask_fn=never)['status'] == 'tried'
+                assert qf.respond(other, Q(4), 'accept', r['fix_id'])['status'] == 'stale'     # not theirs
+            # 5: fixed, then undone by staff -> still can't go back to the AI
+            g5 = dict(good, text=r'If \(x^{2} = 16\), find \(x\) (5)')
+            r = qf.respond(st, Q(5), 'propose', ask_fn=_fake(g5))
+            qf.respond(st, Q(5), 'accept', r['fix_id'])
+            assert qf.undo(r['fix_id'], 1)
+            assert qf.respond(other, Q(5), 'propose', ask_fn=never)['status'] == 'tried'
+            # no daily limit: one student can use the fixer on many questions in a day
+            assert QuestionFormatFix.query.filter_by(student_id=stid).count() >= 7
             # pictures are not sent
-            p = db.session.get(MockJAMBQuestion, pic)
-            assert qf.respond(st, p, 'propose', ask_fn=lambda b: pytest.fail('sent a picture question'))['status'] == 'picture'
-            # someone else's fix can't be saved
-            other = qf.respond(st, q, 'propose', ask_fn=_fake(good))
-            row = db.session.get(QuestionFormatFix, other['fix_id']); row.student_id = stid + 999; db.session.commit()
-            assert qf.respond(st, q, 'accept', other['fix_id'])['status'] == 'stale'
-            db.session.refresh(q); assert q.question_text == 'If x2 = 16, find x'
-            # a daily limit
-            QuestionFormatFix.query.filter_by(question_id=qid).delete(); db.session.commit()
-            for _ in range(qf.DAILY_LIMIT):
-                qf.respond(st, q, 'propose', ask_fn=_fake(same))
-            assert qf.respond(st, q, 'propose', ask_fn=_fake(good))['status'] == 'limit'
+            assert qf.respond(st, db.session.get(MockJAMBQuestion, pic), 'propose', ask_fn=never)['status'] == 'picture'
         finally:
             study_work.ai_on = orig
-            QuestionReport.query.filter_by(question_id=qid).delete()
-            QuestionFormatFix.query.filter(QuestionFormatFix.question_id.in_([qid, pic])).delete()
-            for x in (qid, pic):
+            QuestionReport.query.filter(QuestionReport.question_id.in_(ids + [pic])).delete()
+            QuestionFormatFix.query.filter(QuestionFormatFix.question_id.in_(ids + [pic])).delete()
+            for x in ids + [pic]:
                 db.session.delete(db.session.get(MockJAMBQuestion, x))
             db.session.commit()
 

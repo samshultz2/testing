@@ -30,7 +30,6 @@ import secrets
 import xml.etree.ElementTree as ET
 from collections import Counter
 
-DAILY_LIMIT = 5
 REDRAW_SUBJECTS = ('mathematics', 'further mathematics', 'physics', 'chemistry', 'maths')
 MAX_SVG = 80_000
 RASTER = ('png', 'jpg', 'jpeg', 'gif', 'webp')
@@ -334,19 +333,18 @@ def try_redraw(q, read_fn=None, draw_fn=None):
 
 
 # ---- the flow ---------------------------------------------------------------------
-def _today_count(student_id):
-    from datetime import datetime, time as _t
+def tried_before(question_id):
+    """The question's last picture fix, or None. Each question's picture is
+    fixed once only, whoever asks; after that it can only be reported."""
     from models import QuestionPictureFix
-    start = datetime.combine(datetime.now().date(), _t.min)
-    return QuestionPictureFix.query.filter(QuestionPictureFix.student_id == student_id,
-                                           QuestionPictureFix.created_at >= start).count()
+    return QuestionPictureFix.query.filter_by(question_id=question_id).order_by(QuestionPictureFix.id.desc()).first()
 
 
 MESSAGES = {
     'none': 'This question has no picture of its own. Send a report instead.',
     'svg': 'This picture is already a clean drawing. If it still looks wrong, send a report.',
     'external': 'This picture can\'t be fixed here. Send a report and your teachers will fix it.',
-    'limit': 'You have fixed many pictures today. Send a report instead.',
+    'tried': 'This picture has been through the fixer already. Send a report and your teachers will fix it.',
     'failed': 'Could not make a clearer picture. Send a report and your teachers will fix it.',
     'already': 'This picture was fixed already. Open the question again to see it.',
 }
@@ -358,18 +356,22 @@ def propose(student, q, read_fn=None, draw_fn=None):
     url = q.image_url or ''
     if not url:
         return {'status': 'none'}
-    done = QuestionPictureFix.query.filter_by(question_id=q.id, status='applied').order_by(
-        QuestionPictureFix.id.desc()).first()
-    if done is not None and done.chosen_url == url:
-        return {'status': 'already'}
+    prev = tried_before(q.id)
+    if prev is not None:
+        if prev.status == 'applied' and prev.chosen_url == url:
+            return {'status': 'already'}
+        if prev.status == 'proposed' and prev.student_id == student.id and prev.before_url == url:
+            # the same student closed the box before picking: show the same versions again
+            choices = [{'key': k, 'url': u, 'label': lab} for k, u, lab in
+                       (('clean', prev.clean_url, 'Cleaned up'), ('redraw', prev.redraw_url, 'Redrawn')) if u]
+            return {'status': 'preview', 'fix_id': prev.id, 'before': url, 'choices': choices}
+        return {'status': 'tried'}
     ext = url.split('?')[0].rsplit('.', 1)[-1].lower()
     if ext == 'svg':
         return {'status': 'svg'}
     path = local_path(url)
     if not path or ext not in RASTER:
         return {'status': 'external'}
-    if _today_count(student.id) >= DAILY_LIMIT:
-        return {'status': 'limit'}
     row = QuestionPictureFix(question_id=q.id, student_id=student.id, before_url=url, status='failed')
     db.session.add(row)
     folder = _folder()

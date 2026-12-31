@@ -82,31 +82,46 @@ def test_redraw_must_hold_exactly_the_labels_read():
 
 
 @pytest.fixture
-def picq(app, four):
+def mkq(app, four):
+    """Makes Physics questions with a poor scan as their picture: mkq() -> (qid, url)."""
     _c, sids, stid = four
+    made = []
     with app.app_context():
         subj = Subject(name='Physics ' + uuid.uuid4().hex[:4], is_active=True)
-        db.session.add(subj); db.session.flush()
-        folder = pf._folder()
-        name = 'test-%s.png' % uuid.uuid4().hex[:8]
-        _faint_scan(os.path.join(folder, name))
-        q = MockJAMBQuestion(subject_id=subj.id, question_text='In the triangle ABC shown, find the side opposite A.',
-                             option_a='5 cm', option_b='6 cm', option_c='7 cm', option_d='8 cm', correct_option='A',
-                             marks=1, topic='Triangles', exam_body='JAMB', exam_year='2015', image_url=pf._url(name))
-        db.session.add(q); db.session.commit()
-        qid, url, sid = q.id, q.image_url, subj.id
-    yield qid, url, stid
+        db.session.add(subj); db.session.commit()
+        sid = subj.id
+
+    def make():
+        with app.app_context():
+            name = 'test-%s.png' % uuid.uuid4().hex[:8]
+            _faint_scan(os.path.join(pf._folder(), name))
+            q = MockJAMBQuestion(subject_id=sid, question_text='In the triangle ABC shown, find the side opposite A.',
+                                 option_a='5 cm', option_b='6 cm', option_c='7 cm', option_d='8 cm', correct_option='A',
+                                 marks=1, topic='Triangles', exam_body='JAMB', exam_year='2015', image_url=pf._url(name))
+            db.session.add(q); db.session.commit()
+            made.append((q.id, q.image_url))
+            return q.id, q.image_url
+    yield make, sid, stid
     with app.app_context():
-        for r in QuestionPictureFix.query.filter_by(question_id=qid).all():
-            for u in (r.clean_url, r.redraw_url):
-                pf._remove(u)
-        QuestionPictureFix.query.filter_by(question_id=qid).delete()
-        QuestionReport.query.filter_by(question_id=qid).delete()
-        db.session.delete(db.session.get(MockJAMBQuestion, qid)); db.session.delete(db.session.get(Subject, sid))
+        for qid, url in made:
+            for r in QuestionPictureFix.query.filter_by(question_id=qid).all():
+                for u in (r.clean_url, r.redraw_url):
+                    pf._remove(u)
+            QuestionPictureFix.query.filter_by(question_id=qid).delete()
+            QuestionReport.query.filter_by(question_id=qid).delete()
+            db.session.delete(db.session.get(MockJAMBQuestion, qid))
+            p = pf.local_path(url)
+            if p:
+                os.remove(p)
+        db.session.delete(db.session.get(Subject, sid))
         db.session.commit()
-        p = pf.local_path(url)
-        if p:
-            os.remove(p)
+
+
+@pytest.fixture
+def picq(mkq):
+    make, _sid, stid = mkq
+    qid, url = make()
+    return qid, url, stid
 
 
 def _ai_on(monkeypatch):
@@ -135,42 +150,60 @@ def test_flow_pick_redrawn_keeps_only_it_then_undo(app, picq, monkeypatch):
         assert db.session.get(MockJAMBQuestion, qid).image_url == url
 
 
-def test_flow_unsafe_redraw_is_dropped_and_clean_up_still_offered(app, picq, monkeypatch):
-    qid, url, stid = picq
+def test_flow_unsafe_redraw_is_dropped_and_clean_up_still_offered(app, mkq, monkeypatch):
+    make, _sid, stid = mkq
     _ai_on(monkeypatch)
+    never = lambda q: pytest.fail('sent to the fixer a second time')
     wrong = SVG.replace('5 cm', '6 cm')
     with app.app_context():
-        st, q = db.session.get(Student, stid), db.session.get(MockJAMBQuestion, qid)
+        st = db.session.get(Student, stid)
+        other = Student.query.filter(Student.id != stid).first()
+        # a redraw with a changed label is dropped; the clean-up is still offered
+        qid, url = make()
+        q = db.session.get(MockJAMBQuestion, qid)
         r = pf.respond(st, q, 'propose', read_fn=lambda q: READ, draw_fn=lambda q: {'svg': wrong})
         assert r['status'] == 'preview' and [c['key'] for c in r['choices']] == ['clean']
-        assert 'labels differ' in QuestionPictureFix.query.get(r['fix_id']).note
-        # not sure it can read the picture: no redraw is even attempted
-        r2 = pf.respond(st, q, 'propose', read_fn=lambda q: {**READ, 'readable': False},
-                        draw_fn=lambda q: pytest.fail('drew a picture it could not read'))
-        assert [c['key'] for c in r2['choices']] == ['clean']
-        # "Still unclear": nothing changes, both new files go, the teachers get a report
-        made = r2['choices'][0]['url']
-        assert pf.respond(st, q, 'reject', r2['fix_id'], note='labels too small')['status'] == 'reported'
+        assert 'labels differ' in db.session.get(QuestionPictureFix, r['fix_id']).note
+        # the same student closes the box and opens it again: the same versions, no new run
+        again = pf.respond(st, q, 'propose', read_fn=never, draw_fn=never)
+        assert again['status'] == 'preview' and again['fix_id'] == r['fix_id']
+        # anyone else can only report it now
+        if other is not None:
+            assert pf.respond(other, q, 'propose', read_fn=never)['status'] == 'tried'
+            assert pf.respond(other, q, 'accept', r['fix_id'], 'clean')['status'] == 'stale'
+        # "Still unclear": nothing changes, the new file goes, the teachers get a report, done for good
+        made = r['choices'][0]['url']
+        assert pf.respond(st, q, 'reject', r['fix_id'], note='labels too small')['status'] == 'reported'
         assert db.session.get(MockJAMBQuestion, qid).image_url == url and pf.local_path(made) is None
         rep = QuestionReport.query.filter_by(question_id=qid, student_id=stid, status='open').one()
         assert rep.reason == 'unclear_picture' and 'too small' in rep.note
-        # a fix that isn't this student's can't be used
-        r3 = pf.respond(st, q, 'propose', read_fn=lambda q: None)
-        row = db.session.get(QuestionPictureFix, r3['fix_id']); row.student_id = stid + 999; db.session.commit()
-        assert pf.respond(st, q, 'accept', r3['fix_id'], 'clean')['status'] == 'stale'
-        assert db.session.get(MockJAMBQuestion, qid).image_url == url
+        assert pf.respond(st, q, 'propose', read_fn=never)['status'] == 'tried'
+        # not sure it can read the picture: no redraw is even attempted
+        qid2, _u = make()
+        r2 = pf.respond(st, db.session.get(MockJAMBQuestion, qid2), 'propose', read_fn=lambda q: {**READ, 'readable': False},
+                        draw_fn=lambda q: pytest.fail('drew a picture it could not read'))
+        assert [c['key'] for c in r2['choices']] == ['clean']
+        # after a staff undo it still can't go back to the fixer
+        qid3, url3 = make()
+        q3 = db.session.get(MockJAMBQuestion, qid3)
+        r3 = pf.respond(st, q3, 'propose', read_fn=lambda q: READ, draw_fn=lambda q: {'svg': SVG})
+        pf.respond(st, q3, 'accept', r3['fix_id'], 'clean')
+        assert pf.undo(r3['fix_id'], 1) and db.session.get(MockJAMBQuestion, qid3).image_url == url3
+        assert pf.respond(st, db.session.get(MockJAMBQuestion, qid3), 'propose', read_fn=never)['status'] == 'tried'
 
 
-def test_no_redraw_outside_the_four_subjects_or_with_ai_off(app, picq, monkeypatch):
-    qid, url, stid = picq
+def test_no_redraw_outside_the_four_subjects_or_with_ai_off(app, mkq, monkeypatch):
+    make, sid, stid = mkq
     with app.app_context():
-        st, q = db.session.get(Student, stid), db.session.get(MockJAMBQuestion, qid)
+        st = db.session.get(Student, stid)
         # AI off: the clean-up still works, the AI is never asked
-        r = pf.respond(st, q, 'propose', read_fn=lambda q: pytest.fail('asked the AI'))
+        qid, _u = make()
+        r = pf.respond(st, db.session.get(MockJAMBQuestion, qid), 'propose', read_fn=lambda q: pytest.fail('asked the AI'))
         assert [c['key'] for c in r['choices']] == ['clean']
         _ai_on(monkeypatch)
-        db.session.get(Subject, q.subject_id).name = 'Biology ' + uuid.uuid4().hex[:4]; db.session.commit()
-        r = pf.respond(st, q, 'propose', read_fn=lambda q: pytest.fail('asked the AI for Biology'))
+        db.session.get(Subject, sid).name = 'Biology ' + uuid.uuid4().hex[:4]; db.session.commit()
+        qid2, _u = make()
+        r = pf.respond(st, db.session.get(MockJAMBQuestion, qid2), 'propose', read_fn=lambda q: pytest.fail('asked the AI for Biology'))
         assert [c['key'] for c in r['choices']] == ['clean']
 
 
