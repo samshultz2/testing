@@ -125,7 +125,7 @@ export default function StudySubjectScreen({ route, navigation }: any) {
   const { subjectId, name } = route.params;
   const { data, error, loading, reload } = useSavedLoad(`/study/subjects/${subjectId}`);   // last copy at once, then fresh
   const [mode, setMode] = useState('practice');
-  const [pick, setPick] = useState('all');
+  const [pick, setPick] = useState('new');
   const [n, setN] = useState(20);
   const [topic, setTopic] = useState('');
   const [allTopics, setAllTopics] = useState(false);
