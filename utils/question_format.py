@@ -121,7 +121,8 @@ Rules:
 - Change FORMATTING ONLY. Keep every word, every number and the meaning exactly as they are. Do not correct, reword, translate, add or remove anything.
 - Write maths, units with powers, chemical formulas and symbols in LaTeX inside \\( ... \\) (inline) or \\[ ... \\] (display). Never use $.
 - Keep plain words outside the LaTeX. Keep [b] [i] [br] marks as they are.
-- Chemistry and physics symbols: element letters upright with \\text{ }. An atomic number goes at the bottom left and a mass number at the top left, written after an empty {} so they sit against the symbol: \\( {}_{20}\\text{Q} \\), \\( {}^{23}_{11}\\text{Na} \\), \\( {}^{4}_{2}\\text{He} \\). Charges at the top right: \\( \\text{Fe}^{3+} \\).
+- Chemistry and physics symbols: element letters upright with \\text{ }. An atomic number goes at the bottom left and a mass number at the top left, written after an empty {} so they sit against the symbol: \\( {}_{20}\\text{Q} \\), \\( {}^{23}_{11}\\text{Na} \\), \\( {}^{4}_{2}\\text{He} \\). Charges at the top right: \\( \\text{Fe}^{3+} \\). Work out from the question, the options and the background whether a number by a symbol is an atomic number (bottom left), a mass number (top left), a count in a formula (bottom right, H₂O) or a power (top right); a question about reactivity, electron arrangement, groups or periods with one number per element usually gives atomic numbers.
+- Never guess. If you can't tell what a number or symbol means, leave that question unchanged and reply with "changed": false.
 - The background below (subject, topic, correct answer, explanation) is only to help you understand what each symbol and number means, e.g. whether 20 is an atomic number, a mass number, a subscript in a formula or a power. Never change the question or options to match it, never add the answer, and never copy anything from it.
 - If it already displays properly, return it unchanged with "changed": false.
 
