@@ -29,6 +29,26 @@
     };
   }
 
+  // A formula that can't break (a long fraction, a matrix) and is wider than its
+  // line: shrink it a little (not below 72%), then let it scroll inside its own box
+  // rather than push the page sideways.
+  function fitMath(root) {
+    var list = (root || document).querySelectorAll('mjx-container');
+    for (var i = 0; i < list.length; i++) {
+      var c = list[i], box = c.parentElement;
+      while (box && getComputedStyle(box).display.indexOf('inline') === 0) box = box.parentElement;
+      if (!box) continue;
+      var room = box.clientWidth, w = c.getBoundingClientRect().width;
+      if (!room || w <= room + 1) continue;
+      c.style.fontSize = Math.max(72, Math.floor(100 * room / w)) + '%';
+      if (c.getBoundingClientRect().width > room + 1) {
+        c.style.display = c.getAttribute('display') === 'true' ? 'block' : 'inline-block';
+        c.style.maxWidth = '100%'; c.style.overflowX = 'auto'; c.style.overflowY = 'hidden'; c.style.verticalAlign = 'middle';
+      }
+    }
+  }
+  window.fitMath = fitMath;
+
   // Re-typeset a node (or the whole page) after client-side DOM changes.
   // The library (~260KB) is only fetched when the page actually has maths:
   // a \( or \[ delimiter in the content, or a caller asking for it
@@ -58,13 +78,15 @@
     s.id = 'MathJax-script';
     s.async = true;
     s.src = '/static/vendor/mathjax/tex-mml-chtml.js';
+    // after its first drawing of the page, fit formulas that are too wide
+    s.onload = function () { try { MathJax.startup.promise.then(function () { fitMath(); }); } catch (e) {} };
     document.head.appendChild(s);
   }
   window.loadMathJax = loadLib;
 
   window.renderMath = function (el) {
     if (window.MathJax && window.MathJax.typesetPromise) {
-      try { window.MathJax.typesetPromise(el ? [el] : undefined).catch(function () {}); }
+      try { window.MathJax.typesetPromise(el ? [el] : undefined).then(function () { fitMath(el); }).catch(function () {}); }
       catch (e) { /* ignore */ }
     } else if (hasMath(el)) {
       loadLib();

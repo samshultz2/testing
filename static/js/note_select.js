@@ -9,11 +9,23 @@ window.noteSelect = function (inNotes, SEND) {
     try { var it = window.MathJax && MathJax.startup.document.getMathItemsWithin(c); if (it && it.length) return it[0].math; } catch (e) {}
     var a = c.querySelector('mjx-assistive-mml'); return a ? a.textContent : (c.textContent || '');
   }
-  function wrap(c){ var d = c.getAttribute('display'); return (d === 'true' || d === 'block') ? '\\[' + texOf(c) + '\\]' : '\\(' + texOf(c) + '\\)'; }
+  // a long formula is drawn in pieces (so it can break onto the next line) inside one
+  // <span class="mx-g" data-tex="whole formula">: any piece stands for the whole formula
+  function group(c){ return c && c.closest ? c.closest('.mx-g') : null; }
+  function wrap(c){
+    var g = group(c);
+    if (g) return g.getAttribute('data-display') ? '\\[' + g.getAttribute('data-tex') + '\\]' : '\\(' + g.getAttribute('data-tex') + '\\)';
+    var d = c.getAttribute('display'); return (d === 'true' || d === 'block') ? '\\[' + texOf(c) + '\\]' : '\\(' + texOf(c) + '\\)';
+  }
   function swap(orig, copy){
     var cs = copy.querySelectorAll('mjx-container');
     if (cs.length !== orig.length) return null;
-    for (var i = 0; i < cs.length; i++) cs[i].parentNode.replaceChild(document.createTextNode(' ' + wrap(orig[i]) + ' '), cs[i]);
+    var done = [];
+    for (var i = 0; i < cs.length; i++) {
+      var g = group(orig[i]), txt = '';
+      if (!g || done.indexOf(g) < 0) { txt = ' ' + wrap(orig[i]) + ' '; if (g) done.push(g); }
+      cs[i].parentNode.replaceChild(document.createTextNode(txt), cs[i]);
+    }
     return copy.textContent;
   }
   function clean(t){ return String(t || '').replace(/\s+/g, ' ').trim(); }
@@ -42,7 +54,7 @@ window.noteSelect = function (inNotes, SEND) {
     var c = e.target && e.target.closest ? e.target.closest('mjx-container') : null;
     if (!c || !inNotes(c)) { if (tapped) { tapped = null; mark(null); SEND(null); } return; }
     try { window.getSelection().removeAllRanges(); } catch (er) {}
-    mark(c);
+    mark(group(c) || c);
     tapped = {text: wrap(c).slice(0, 1200), context: blockText(c)};
     SEND(tapped);
   });

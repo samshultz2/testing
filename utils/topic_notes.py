@@ -56,7 +56,11 @@ def topic_questions(subject_id, topic, limit=None):
 def facts(subject_id, topic, limit=FACTS_LIMIT):
     """Past questions with their right answers, for the student page (repeats
     of the same question shown once)."""
-    from utils.mathtext import question_html
+    from utils.mathtext import question_html as _qh
+    from utils.math_wrap import breakable
+
+    def question_html(v):                        # long formulas break nicely on a phone
+        return breakable(str(_qh(v)))
     out, seen = [], set()
     for q in topic_questions(subject_id, topic):
         key = re.sub(r'\W+', '', (q.question_text or '').lower())[:160]
@@ -190,6 +194,16 @@ NOTES_CSS = (
     'background:rgba(245,158,11,.12);border-left:3px solid #f59e0b}'
     '.tn-lbl{margin:1rem 0 .35rem;font-weight:800;font-size:.9em;letter-spacing:.03em;color:#6366f1}'
     '.tn-ln{display:block;margin-top:.3rem;padding-left:.9rem}'
+    # long formulas break at their operators (utils.math_wrap); wide display maths scrolls in its own box
+    '.mx-g{white-space:normal}.mx-d{display:block;text-align:center;margin:.6em 0}'
+    'mjx-container[display="true"]{max-width:100%;overflow-x:auto;overflow-y:hidden}'
+    '.tn-doc{overflow-wrap:break-word}'
+    # tables on a phone: each row a card, each cell with its column name
+    '@media (max-width:600px){.tn-stack table,.tn-stack tbody,.tn-stack tr,.tn-stack td{display:block;width:auto!important}'
+    '.tn-stack tr.tn-th{display:none}.tn-stack tr{margin:0 0 .6rem;border:1px solid rgba(148,163,184,.45);border-radius:10px;overflow:hidden}'
+    '.tn-stack td{border:0!important;border-top:1px solid rgba(148,163,184,.25)!important;padding:.4rem .65rem!important}'
+    '.tn-stack td:first-child{border-top:0!important;font-weight:700;background:rgba(99,102,241,.10)}'
+    '.tn-stack td[data-label]::before{content:attr(data-label) ": ";font-weight:700;color:#6366f1}}'
     '.tn-doc li.tn-exli{list-style:none;margin-left:-1.25rem;padding:.55rem .75rem;border-radius:10px;'
     'background:rgba(249,115,22,.09);border-left:3px solid #f97316}'
     '</style>')
@@ -333,12 +347,15 @@ def _render(body):
         if len(rows) > 1 and all(re.match(r'^:?-{2,}:?$', c) for c in rows[1] if c):
             head, rows = rows[0], rows[2:]
         cell = 'border:1px solid #cbd5e1;padding:.4rem .55rem;vertical-align:top;text-align:left'
-        h = ['<div class="tn-table" style="overflow-x:auto;margin:.6rem 0"><table style="border-collapse:collapse;'
-             'width:100%;font-size:.9em">']
+        # with a header row, a phone shows each row as a small card ("Header: value")
+        h = ['<div class="tn-table%s" style="overflow-x:auto;margin:.6rem 0"><table style="border-collapse:collapse;'
+             'width:100%%;font-size:.9em">' % (' tn-stack' if head and len(head) > 1 else '')]
         if head:
-            h.append('<tr>%s</tr>' % ''.join('<th style="%s;background:#eef2ff;color:#1e1b4b">%s</th>' % (cell, _inline(c)) for c in head))
+            h.append('<tr class="tn-th">%s</tr>' % ''.join('<th style="%s;background:#eef2ff;color:#1e1b4b">%s</th>' % (cell, _inline(c)) for c in head))
+        lab = [re.sub(r'<[^>]+>', '', str(_inline(c))).replace('"', '&quot;') for c in head] if head else []
         for r in rows:
-            h.append('<tr>%s</tr>' % ''.join('<td style="%s">%s</td>' % (cell, _inline(c)) for c in r))
+            h.append('<tr>%s</tr>' % ''.join('<td style="%s"%s>%s</td>' % (
+                cell, ' data-label="%s"' % lab[k] if k < len(lab) and lab[k] else '', _inline(c)) for k, c in enumerate(r)))
         h.append('</table></div>')
         out.append(''.join(h))
         table.clear()
@@ -415,7 +432,8 @@ def _render(body):
         close_list()
         para.append(s)
     flush_table(); flush_para(); close_list()
-    return Markup('%s<div class="tn-doc">%s</div>' % (NOTES_CSS, '\n'.join(out)))
+    from utils.math_wrap import breakable
+    return Markup('%s<div class="tn-doc">%s</div>' % (NOTES_CSS, breakable('\n'.join(out))))
 
 
 # ---- writing notes with Claude ---------------------------------------------

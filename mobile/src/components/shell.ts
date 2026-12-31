@@ -56,6 +56,7 @@ ${STEPS_CSS}
 .tag.correct{background:#ecfdf5;color:var(--good)}.tag.wrong{background:#fef2f2;color:var(--bad)}.tag.skipped{background:#f1f5f9;color:var(--muted)}
 h1,h2,h3{color:var(--ink);line-height:1.3}
 mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden}
+.mx-g{white-space:normal}.mx-d{display:block;text-align:center;margin:.6em 0}
 ${DARK ? DARK_CSS + DARK_STEPS_CSS : ''}
 </style>
 <script>
@@ -66,7 +67,12 @@ window.MathJax={tex:{inlineMath:${inline},displayMath:${display},
  startup:{typeset:false,ready:function(){MathJax.startup.defaultReady();window.__mjReady=true;window.__typeset&&window.__typeset();}}};
 function post(m){var s=JSON.stringify(m);if(window.ReactNativeWebView){window.ReactNativeWebView.postMessage(s)}else if(window.parent!==window){window.parent.postMessage(s,'*')}}
 window.__typeset=function(){if(!window.__mjReady){return}var r=document.getElementById('root');
- MathJax.typesetClear&&MathJax.typesetClear([r]);MathJax.typesetPromise([r]).catch(function(){})};
+ MathJax.typesetClear&&MathJax.typesetClear([r]);MathJax.typesetPromise([r]).then(function(){fitMath(r)}).catch(function(){})};
+// a formula that can't break and is wider than its line: shrink it a little, then let it scroll in its own box
+function fitMath(root){var l=(root||document).querySelectorAll('mjx-container');for(var i=0;i<l.length;i++){var c=l[i],b=c.parentElement;
+ while(b&&getComputedStyle(b).display.indexOf('inline')===0)b=b.parentElement;if(!b)continue;var room=b.clientWidth,w=c.getBoundingClientRect().width;
+ if(!room||w<=room+1)continue;c.style.fontSize=Math.max(72,Math.floor(100*room/w))+'%';
+ if(c.getBoundingClientRect().width>room+1){c.style.display=c.getAttribute('display')==='true'?'block':'inline-block';c.style.maxWidth='100%';c.style.overflowX='auto';c.style.verticalAlign='middle'}}}
 function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 // A single question with tappable options. q: {num, passage, html, image, options:[{key,label,html,state}], selected, locked, extra}
 window.renderQ=function(q){var h='';
