@@ -45,6 +45,18 @@
 .tn-resume small{display:block;opacity:.8;font-size:.76rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tn-resume button{flex:none;border:0;border-radius:10px;background:#fff;color:#1e1b4b;font-weight:800;font-size:.78rem;padding:.4rem .6rem;cursor:pointer}
 .tn-go{position:sticky;bottom:0;padding:.7rem 0 .3rem;background:linear-gradient(transparent,#eef2f7 30%)}
+/* "Explain this": a highlighted line of the notes explained by the AI */
+.tn-xbtn{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;border:0;border-radius:999px;padding:.7rem 1.2rem;background:#4f46e5;color:#fff;font-weight:800;font-size:.95rem;box-shadow:0 8px 24px rgba(79,70,229,.35);cursor:pointer}
+.tn-xbtn[hidden]{display:none}
+.tn-xwrap{position:fixed;inset:0;z-index:70;background:rgba(15,23,42,.45);display:flex;align-items:flex-end;justify-content:center}
+.tn-xwrap[hidden]{display:none}
+.tn-xbox{background:var(--card,#fff);color:inherit;width:min(720px,100%);max-height:85vh;overflow:auto;border-radius:18px 18px 0 0;padding:1rem 1.1rem 1.4rem}
+.tn-xbox .hd{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:.5rem}
+.tn-xbox .hd b{font-size:1.05rem}
+.tn-xbox .hd button{border:0;background:transparent;font-size:1.3rem;cursor:pointer;color:inherit}
+.tn-xbox blockquote{margin:0 0 .8rem;padding:.55rem .75rem;border-left:4px solid #6366f1;background:color-mix(in srgb,#6366f1 9%,transparent);border-radius:8px;font-size:.92rem}
+.tn-xbox .wait{opacity:.75}
+.tn-xbox small.src{display:block;margin-top:.8rem;opacity:.65}
 </style>{% endblock %}
 {% block content %}
 <header class="sa-bar">
@@ -188,5 +200,55 @@
   window.addEventListener('load', function(){ jump(); setTimeout(jump, 700); setTimeout(jump, 2000); });
 })();
 </script>
+
+{% if ai_explain %}
+<button type="button" class="tn-xbtn" id="tnX" hidden><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i> Explain this</button>
+<div class="tn-xwrap" id="tnXWrap" hidden><div class="tn-xbox" role="dialog" aria-modal="true" aria-labelledby="tnXTitle">
+  <div class="hd"><b id="tnXTitle">✨ Explained</b><button type="button" id="tnXClose" aria-label="Close">&times;</button></div>
+  <blockquote id="tnXText"></blockquote><div id="tnXBody" class="tn-lesson"></div>
+  <small class="src">Explained by AI from your notes. If something looks wrong, ask your teacher.</small>
+</div></div>
+<script nonce="{{ csp_nonce }}">
+// Highlight a line or paragraph of the notes, then "Explain this".
+(function(){
+  var url = {{ url_for('mock_jamb_portal.study_note_explain', subject_id=subject.id)|tojson }}, topic = {{ topic|tojson }};
+  var token = (document.querySelector('meta[name=csrf-token]') || {}).content;
+  var btn = document.getElementById('tnX'), wrap = document.getElementById('tnXWrap');
+  var tEl = document.getElementById('tnXText'), bEl = document.getElementById('tnXBody'), pick = null, timer = null;
+  function current(){
+    var s = window.getSelection(), x = s ? String(s).replace(/\s+/g, ' ').trim() : '';
+    if (x.length < 3 || !s.anchorNode) return null;
+    var n = s.anchorNode.nodeType === 1 ? s.anchorNode : s.anchorNode.parentElement;
+    if (!n || !n.closest('.tn-pane[data-pane="lesson"], .tn-pane[data-pane="tricks"], .tn-pane[data-pane="fast"]')) return null;
+    var b = n.closest('p,li,h3,h4,td,.tn-mem,.tn-ex,.tn-lesson');
+    return {text: x.slice(0, 1200), context: b ? b.textContent.replace(/\s+/g, ' ').trim().slice(0, 1500) : ''};
+  }
+  document.addEventListener('selectionchange', function(){
+    clearTimeout(timer);
+    timer = setTimeout(function(){ pick = current(); btn.hidden = !pick; }, 250);
+  });
+  function close(){ wrap.hidden = true; }
+  document.getElementById('tnXClose').addEventListener('click', close);
+  wrap.addEventListener('click', function(e){ if (e.target === wrap) close(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') close(); });
+  btn.addEventListener('mousedown', function(e){ e.preventDefault(); });      // keep the highlight
+  btn.addEventListener('click', function(){
+    if (!pick) return;
+    var p = pick;
+    tEl.textContent = p.text.length > 300 ? p.text.slice(0, 300) + '…' : p.text;
+    bEl.innerHTML = '<p class="wait"><i class="fas fa-spinner fa-spin" aria-hidden="true"></i> Explaining… this can take up to a minute.</p>';
+    wrap.hidden = false; btn.hidden = true;
+    fetch(url, {method: 'POST', credentials: 'same-origin', headers: {'Content-Type': 'application/json', 'X-CSRFToken': token},
+      body: JSON.stringify({topic: topic, text: p.text, context: p.context})})
+      .then(function(r){ return r.json(); })
+      .then(function(r){
+        if (r.status === 'ok') { bEl.innerHTML = r.html; if (window.renderMath) window.renderMath(bEl); }
+        else { bEl.innerHTML = ''; var m = document.createElement('p'); m.textContent = r.message || 'Could not explain that.'; bEl.appendChild(m); }
+      })
+      .catch(function(){ bEl.innerHTML = '<p>No connection. Please try again.</p>'; });
+  });
+})();
+</script>
+{% endif %}
 {% include "mock_jamb/_study_sw.html" %}
 {% endblock %}

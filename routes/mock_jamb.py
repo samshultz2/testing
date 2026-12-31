@@ -6799,6 +6799,7 @@ def study_topic_notes(subject_id):
     @cbt_login_required
     def _inner():
         from utils import topic_notes as tn
+        from utils import study_work as _sw
         student = _study_student()
         subject = db.get_or_404(Subject, subject_id)
         from utils.study import subject_allowed as _sub_ok
@@ -6829,8 +6830,29 @@ def study_topic_notes(subject_id):
         return render_template('mock_jamb/study_topic_notes.html', student=student, subject=subject, topic=topic,
                                note=note, lesson=lesson, tricks=tricks, shortcuts=shortcuts, items=items, steps=steps,
                                place=_np.get(student, subject_id, topic),
+                               ai_explain=bool(note is not None and _sw.ai_on()),
                                total=len(tn.topic_questions(subject_id, topic)),
                                plan_n=plan_n if plan_n and 0 < plan_n <= 100 else None)
+    return _inner()
+
+
+@mock_jamb_portal_bp.route('/study/<int:subject_id>/notes/explain', methods=['POST'])
+def study_note_explain(subject_id):
+    """'Explain this': the AI explains a highlighted line of the topic's notes."""
+    from routes.cbt import cbt_login_required
+
+    @cbt_login_required
+    @csrf_protect
+    def _inner():
+        from utils import note_explain as ne
+        from utils.study import subject_allowed as _sub_ok
+        student = _study_student()
+        subject = db.get_or_404(Subject, subject_id)
+        if not _sub_ok(student, subject_id):
+            return jsonify(ok=False, status='off', message='Not one of your subjects.'), 403
+        d = request.get_json(silent=True) or {}
+        r = ne.explain(student, subject, str(d.get('topic') or ''), str(d.get('text') or ''), str(d.get('context') or ''))
+        return jsonify(ok=r['status'] == 'ok', **r)
     return _inner()
 
 

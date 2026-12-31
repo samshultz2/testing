@@ -8,7 +8,7 @@ import {
   saveSpot, saveWord, setGoal, syncReading, todayMinutes, toggleBookmark,
 } from '../offline/reading';
 import { speech } from '../offline/speech';
-import { AppState, Pressable, View } from 'react-native';
+import { AppState, Modal, Pressable, View } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import { api } from '../api';
 import { useAuth } from '../auth';
@@ -659,6 +659,18 @@ export function TopicNotesScreen({ route, navigation }: any) {
   const place = useRef<any>(undefined);
   const [top, setTop] = useState(0);
   const [resumed, setResumed] = useState<string | null>(null);
+  // "Explain this": the line the student highlighted, and the AI's explanation of it
+  const [sel, setSel] = useState<{ text: string; context: string } | null>(null);
+  const [xp, setXp] = useState<{ text: string; html?: string; msg?: string } | null>(null);
+  const explain = async () => {
+    if (!sel) return;
+    const p = sel;
+    setXp({ text: p.text });
+    try {
+      const r = await api.post(`/study/subjects/${subjectId}/notes/explain`, { topic, text: p.text, context: p.context });
+      setXp({ text: p.text, html: r.status === 'ok' ? r.html : undefined, msg: r.status === 'ok' ? undefined : r.message });
+    } catch (e: any) { setXp({ text: p.text, msg: e?.code === 'offline' ? 'You are offline. Explanations need the internet.' : (e?.message || 'Could not explain that.') }); }
+  };
   if (data && place.current === undefined) {
     place.current = data.place || null;
     const t = data.place ? (data.place.tab === 'lesson' ? 'notes' : data.place.tab) : null;
@@ -671,6 +683,7 @@ export function TopicNotesScreen({ route, navigation }: any) {
     return () => clearTimeout(id);
   }, [resumed]);
   const onPlace = (m: any) => {
+    if (m?.type === 'sel') { setSel(m.text && m.text.length >= 3 ? { text: String(m.text).slice(0, 1200), context: String(m.context || '').slice(0, 1500) } : null); return; }
     if (m?.type !== 'place') return;
     place.current = { ...m, tab: m.tab };
     api.post(`/study/subjects/${subjectId}/notes/place`, { ...m, topic }).catch(() => {});
@@ -738,8 +751,32 @@ export function TopicNotesScreen({ route, navigation }: any) {
           <Text style={{ color: tfg('#fff'), fontSize: 12.5, fontWeight: '800' }}>Start from the top</Text>
         </Pressable>
       ) : null}
-      <WebDoc key={`${cur}-${top}`} base={baseUrl} onMessage={onPlace}
-        body={h + notePlaceJs(cur === 'notes' ? 'lesson' : cur, place.current)} />
+      <WebDoc key={`${cur}-${top}`} base={baseUrl} onMessage={onPlace} selectable
+        body={h + notePlaceJs(cur === 'notes' ? 'lesson' : cur, place.current) + (data.ai_explain && cur !== 'past' ? SEL_JS : '')} />
+      {data.ai_explain && sel && cur !== 'past' ? (
+        <Pressable onPress={explain} accessibilityRole="button" accessibilityLabel="Explain the highlighted text"
+          style={({ pressed }) => [{ marginHorizontal: 10, marginTop: 6, borderRadius: 14, paddingVertical: 10, paddingHorizontal: 14, backgroundColor: tbg('#4f46e5'), flexDirection: 'row', alignItems: 'center', gap: 8 }, pressed && { opacity: 0.85 }]}>
+          <Icon name="sparkles" size={18} color="#fff" />
+          <View style={{ flex: 1 }}>
+            <Text style={{ color: tfg('#fff'), fontWeight: '800', fontSize: 14.5 }}>Explain this</Text>
+            <Text numberOfLines={1} style={{ color: tfg('#fff'), opacity: 0.85, fontSize: 12 }}>“{sel.text}”</Text>
+          </View>
+          <Icon name="arrow-forward" size={18} color="#fff" />
+        </Pressable>
+      ) : null}
+      <Modal visible={!!xp} transparent animationType="slide" onRequestClose={() => setXp(null)}>
+        <View style={{ flex: 1, backgroundColor: 'rgba(0,0,0,.4)', justifyContent: 'flex-end' }}>
+          <View style={{ backgroundColor: tbg('#fff'), borderTopLeftRadius: 18, borderTopRightRadius: 18, height: '85%', overflow: 'hidden' }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', padding: 14, borderBottomWidth: 1, borderBottomColor: C.line }}>
+              <Text style={{ flex: 1, fontWeight: '800', fontSize: 16, color: C.ink }}>✨ Explained</Text>
+              <Pressable onPress={() => setXp(null)} accessibilityRole="button" accessibilityLabel="Close" hitSlop={10}>
+                <Icon name="close" size={24} color={C.muted} />
+              </Pressable>
+            </View>
+            {xp ? <WebDoc base={baseUrl} selectable body={explainHtml(xp)} /> : null}
+          </View>
+        </View>
+      </Modal>
       <View style={{ padding: 10, borderTopWidth: 1, borderTopColor: C.line }}>
         <Button title={n ? `Start the ${n} questions` : 'Practise this topic'} onPress={async () => {
           // offline: practise from the subject saved on this phone
@@ -754,6 +791,19 @@ export function TopicNotesScreen({ route, navigation }: any) {
       </View>
     </View>
   );
+}
+
+// "Explain this": tell the app what is highlighted in the notes (and the paragraph around it)
+const SEL_JS = `<script>(function(){var t=null,last='';document.addEventListener('selectionchange',function(){clearTimeout(t);t=setTimeout(function(){
+var s=window.getSelection(),x=s?String(s).replace(/\\s+/g,' ').trim():'',c='';
+if(x&&s.anchorNode){var n=s.anchorNode.nodeType===1?s.anchorNode:s.anchorNode.parentElement;var b=n&&n.closest('p,li,h3,h4,td,.tn-mem,.tn-ex,.passage');c=b?b.textContent.replace(/\\s+/g,' ').trim().slice(0,1500):'';}
+if(x===last)return;last=x;window.ReactNativeWebView&&ReactNativeWebView.postMessage(JSON.stringify({type:'sel',text:x.slice(0,1200),context:c}));},300);});})();</script>`;
+
+function explainHtml(x: { text: string; html?: string; msg?: string }) {
+  const quote = `<blockquote style="margin:0 0 12px;padding:9px 12px;border-left:4px solid #6366f1;background:rgba(99,102,241,.1);border-radius:8px">${esc(x.text.length > 300 ? x.text.slice(0, 300) + '…' : x.text)}</blockquote>`;
+  if (x.html) return quote + `<div class="passage" style="font-size:16px">${x.html}</div><p style="opacity:.65;font-size:13px;margin-top:16px">Explained by AI from your notes. If something looks wrong, ask your teacher.</p>`;
+  if (x.msg) return quote + `<p>${esc(x.msg)}</p>`;
+  return quote + '<p style="opacity:.75">Explaining… this can take up to a minute.</p>';
 }
 
 // ---- Learn in steps ----------------------------------------------------------

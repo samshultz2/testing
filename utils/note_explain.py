@@ -1,0 +1,171 @@
+"""'Explain this': a student highlights a line or paragraph of a topic's notes
+and the AI explains it in detail, the way an expert in that subject would.
+
+- Only text that is really in the topic's notes (or its Shortcuts) is
+  explained, so this can't be used as a general chatbot.
+- Each explanation is kept (NoteExplanation): the same line asked again, by
+  anyone, is shown at once and costs nothing.
+- The AI gets the subject, the topic, the highlighted text and the paragraph
+  around it. Nothing about the student goes to it.
+"""
+import hashlib
+import re
+
+MIN_CHARS = 3
+MAX_CHARS = 1200
+MAX_CONTEXT = 1500
+DAILY_LIMIT = 40          # new (not already saved) explanations per student per day
+
+_WORD = re.compile(r"[a-z0-9]+")
+_TAG = re.compile(r"<[^>]+>")
+_MD = re.compile(r"[*_#`>\[\]|]")
+
+
+def _words(text):
+    return _WORD.findall(str(text or '').lower())
+
+
+def _norm(text):
+    return ' '.join(str(text or '').split())
+
+
+def note_words(subject, topic):
+    """Every word in the topic's published notes and Shortcuts."""
+    from utils import topic_notes as tn
+    from utils import ready_notes as rn
+    note = tn.note_for(subject.id, topic, published_only=True)
+    raw = (note.body if note else '') + '\n' + (rn.shortcuts_for(subject, topic) or '')
+    return set(_words(_MD.sub(' ', _TAG.sub(' ', raw))))
+
+
+def from_notes(text, words):
+    """True when the highlighted text comes from the notes. Maths that MathJax
+    has drawn copies out oddly, so most words (not all) must be there."""
+    got = [w for w in _words(text) if len(w) > 1]
+    if not got:
+        return False
+    found = sum(1 for w in got if w in words)
+    if len(got) <= 3:
+        return found == len(got)
+    return found >= 0.7 * len(got)
+
+
+def key_for(subject_id, topic, text):
+    return hashlib.sha1(('%s|%s|%s' % (subject_id, _norm(topic).lower(), _norm(text).lower())).encode('utf-8')).hexdigest()
+
+
+_PROMPT = """You are an experienced {subject} professional and teacher. A student preparing for JAMB, WAEC and NECO is reading the school's notes on "{topic}" and highlighted this part because they want it explained in detail:
+
+<highlighted>
+{text}
+</highlighted>
+
+The paragraph it comes from:
+<paragraph>
+{context}
+</paragraph>
+
+Explain what the highlighted part means, accurately and in depth, the way an expert in {subject} would, but in simple words a secondary school student understands. Use these short sections, each starting with a line "## " and its title:
+## What it means
+## Why it is so
+## Example
+## In the exam
+(In the exam: how JAMB/WAEC ask about it and the usual trap. Leave out a section only if it truly doesn't apply.)
+
+Rules:
+- Correct facts only. If the highlighted text is wrong or out of date, say so politely and give the correct fact.
+- Explain only the highlighted part (use the paragraph for context). Don't add unrelated topics.
+- Plain text with "## " headings, "- " bullet points and **bold**. No tables, no HTML.
+- Maths and formulae in LaTeX inside \\( \\) or \\[ \\] only. Never use the dollar sign. Money in naira: N or ₦.
+- British English. About 200 to 400 words. Start straight with the first heading: no greeting, no restating the question."""
+
+
+def ask(subject, topic, text, context):
+    """The AI's explanation (notes Markdown), or None."""
+    import anthropic
+    from utils.ai_tag_params import create
+    from utils.study_work import _ai_cfg
+    cfg = _ai_cfg()
+    client = anthropic.Anthropic(api_key=cfg['key'], timeout=90, max_retries=1)
+    prompt = _PROMPT.format(subject=subject, topic=topic, text=text, context=context or text)
+    resp = create(client, cfg['model'], 2000, messages=[{'role': 'user', 'content': prompt}])
+    if getattr(resp, 'stop_reason', '') == 'refusal':
+        return None
+    out = ''.join(getattr(b, 'text', '') or '' for b in (resp.content or [])).strip()
+    return tidy(out) or None
+
+
+_DD = re.compile(r"\$\$(.+?)\$\$", re.S)
+_D = re.compile(r"(?<![\\\w])\$(?!\s)([^$\n]{1,200}?)(?<!\s)\$(?!\w)")
+
+
+def tidy(body):
+    """Dollar-sign maths (if the AI slips) becomes \\( \\) / \\[ \\]."""
+    body = _DD.sub(lambda m: '\\[' + m.group(1).strip() + '\\]', str(body or ''))
+    body = _D.sub(lambda m: '\\(' + m.group(1) + '\\)', body)
+    return body.replace('$', '').strip()
+
+
+def _today_new(student_id):
+    from datetime import datetime, time as _t
+    from models import NoteExplanation
+    start = datetime.combine(datetime.now().date(), _t.min)
+    return NoteExplanation.query.filter(NoteExplanation.student_id == student_id,
+                                        NoteExplanation.created_at >= start).count()
+
+
+MESSAGES = {
+    'off': 'Explanations are turned off by your school.',
+    'short': 'Highlight a few more words first.',
+    'long': 'That is too much at once. Highlight one paragraph or less.',
+    'notfound': 'Highlight words from these notes to have them explained.',
+    'limit': 'You have asked for many explanations today. Try again tomorrow.',
+    'failed': 'Could not get an explanation just now. Please try again.',
+}
+
+
+def explain(student, subject, topic, text, context='', ask_fn=None):
+    """{'status': 'ok', 'html', 'body', 'cached'} or {'status': <reason>, 'message'}."""
+    from models import db, NoteExplanation
+    from utils.study_work import ai_on
+    from utils import topic_notes as tn
+    text = _norm(text)[:MAX_CHARS + 1]
+    topic = _norm(topic)[:200]
+    if len(text) < MIN_CHARS or not _words(text):
+        return _msg('short')
+    if len(text) > MAX_CHARS:
+        return _msg('long')
+    key = key_for(subject.id, topic, text)
+    row = NoteExplanation.query.filter_by(key=key).first()
+    if row is not None:
+        row.uses = (row.uses or 0) + 1
+        db.session.commit()
+        return {'status': 'ok', 'html': str(tn.render(row.body)), 'body': row.body, 'cached': True}
+    words = note_words(subject, topic)
+    if not from_notes(text, words):
+        return _msg('notfound')
+    if not ai_on():
+        return _msg('off')
+    if _today_new(student.id) >= DAILY_LIMIT:
+        return _msg('limit')
+    context = _norm(context)[:MAX_CONTEXT]
+    if context and not from_notes(context, words):
+        context = ''
+    try:
+        body = (ask_fn or ask)(subject.name, topic, text, context)
+    except Exception:
+        body = None
+    if not body:
+        return _msg('failed')
+    body = tidy(body)
+    row = NoteExplanation(subject_id=subject.id, topic=topic, key=key, text=text, body=body, student_id=student.id)
+    db.session.add(row)
+    try:
+        db.session.commit()
+    except Exception:                       # someone asked the same line at the same moment
+        db.session.rollback()
+    return {'status': 'ok', 'html': str(tn.render(body)), 'body': body, 'cached': False}
+
+
+def _msg(status):
+    return {'status': status, 'message': MESSAGES[status]}

@@ -23,6 +23,7 @@ const WebDoc = forwardRef<WebDocHandle, Props>(({ base, dollars = false, body = 
       <WebView ref={wv} originWhitelist={['*']} source={{ html, baseUrl: base + '/' }}
         javaScriptEnabled domStorageEnabled={false} setSupportMultipleWindows={false}
         allowsLinkPreview={false} textInteractionEnabled={selectable}
+        nestedScrollEnabled // scrolls inside a scrolling sheet (report box previews) on Android
         onShouldStartLoadWithRequest={(r) => r.url === 'about:blank' || r.url.startsWith(base) || r.url.startsWith('data:')}
         onMessage={(e) => {
           let m: any; try { m = JSON.parse(e.nativeEvent.data); } catch { return; }

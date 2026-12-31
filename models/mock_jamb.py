@@ -1117,6 +1117,24 @@ class QuestionPictureFix(db.Model):
     undone_by = db.Column(db.Integer)
 
 
+class NoteExplanation(db.Model):
+    """"Explain this" on a line of a topic's notes (utils/note_explain.py): the
+    highlighted text and the AI's explanation, kept so the same line is
+    explained once and then shown to everyone free. ``student_id`` is who first
+    asked (for the daily limit only; nothing about them goes to the AI)."""
+    __tablename__ = 'note_explanations'
+
+    id = db.Column(db.Integer, primary_key=True)
+    subject_id = db.Column(db.Integer, index=True)
+    topic = db.Column(db.String(200))
+    key = db.Column(db.String(40), nullable=False, unique=True)      # sha1 of subject, topic and the text
+    text = db.Column(db.Text, nullable=False)
+    body = db.Column(db.Text, nullable=False)
+    student_id = db.Column(db.Integer, index=True)
+    uses = db.Column(db.Integer, default=1)
+    created_at = db.Column(db.DateTime, default=datetime.now, index=True)
+
+
 class MockJAMBSyllabus(db.Model):
     """A subject's imported JAMB syllabus (one canonical row per subject).
 

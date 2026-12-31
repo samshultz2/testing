@@ -525,10 +525,29 @@ def study_topic_notes(subject_id):
     from utils import ready_notes as rn
     fast = rn.shortcuts_for(subject, topic)                   # their own "Shortcuts" tab in the app
     from utils import note_places as np_
+    from utils import study_work
     return jsonify(subject=subject.name, topic=topic, lesson=str(tn.render(note.body)) if note else '',
                    place=np_.get(g.api_student, subject_id, topic),
                    shortcuts=str(tn.render(fast)) if fast else '',
-                   facts=plain(items), total=len(tn.topic_questions(subject_id, topic)), steps=steps)
+                   facts=plain(items), total=len(tn.topic_questions(subject_id, topic)), steps=steps,
+                   ai_explain=bool(note is not None and study_work.ai_on()))
+
+
+@api_v1_bp.route('/study/subjects/<int:subject_id>/notes/explain', methods=['POST'])
+@student_required
+def study_note_explain(subject_id):
+    """'Explain this': the AI explains a highlighted line of the topic's notes."""
+    _off = jamb_only(subject_id)
+    if _off is not None:
+        return _off
+    from models import db, Subject
+    from utils import note_explain as ne
+    subject = db.session.get(Subject, subject_id)
+    if subject is None:
+        return api_error('Not found.', 404, 'none')
+    d = body()
+    r = ne.explain(g.api_student, subject, str(d.get('topic') or ''), str(d.get('text') or ''), str(d.get('context') or ''))
+    return jsonify(ok=r['status'] == 'ok', **r)
 
 
 @api_v1_bp.route('/study/subjects/<int:subject_id>/notes/place', methods=['POST'])

@@ -1125,6 +1125,13 @@
 ]
 ],
 [
+"api_v1.study_note_explain",
+"/api/v1/study/subjects/<int:subject_id>/notes/explain",
+[
+"POST"
+]
+],
+[
 "api_v1.study_note_place",
 "/api/v1/study/subjects/<int:subject_id>/notes/place",
 [
@@ -6997,6 +7004,13 @@
 [
 "mock_jamb_portal.study_note",
 "/exam/mock-jamb/study/note",
+[
+"POST"
+]
+],
+[
+"mock_jamb_portal.study_note_explain",
+"/exam/mock-jamb/study/<int:subject_id>/notes/explain",
 [
 "POST"
 ]

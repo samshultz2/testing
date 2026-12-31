@@ -124,8 +124,9 @@ export default function QuestionTools({ visible, onClose, qid, note, reasons, on
             {(reason === 'broken_text' || reason === 'broken_options') && !local && !fix ? (
               <Button title="Fix the formatting" busy={busy} onPress={() => formatFix('propose')} style={{ marginTop: 8 }} />
             ) : null}
+            {fix?.fix_id ? <Text style={{ color: C.faint, fontSize: 12.5, marginTop: 8 }}>Scroll inside the box to see all of it.</Text> : null}
             {fix ? (
-              <View style={{ height: 340, marginTop: 10, borderRadius: 12, overflow: 'hidden', borderWidth: 1, borderColor: C.line }}>
+              <View style={{ height: 420, marginTop: 10, borderRadius: 12, overflow: 'hidden', borderWidth: 1, borderColor: C.line }}>
                 <WebDoc base={baseUrl} body={fixHtml(fix)} />
               </View>
             ) : null}

@@ -133,7 +133,7 @@ from models.mock_jamb import (MockJAMBExam, MockJAMBResult, MockJAMBAnalytics,
                               MockJAMBAnswer, MockJAMBSyllabus, MockJAMBSyllabusNode,
                               StudyAnswer, StudyBookmark, StudyDaily, StudyWeekly, StudyCardReview, StudyNotePlace, QuestionTemplate, QuestionVariantAnswer, QuestionReportVariant, QuestionAIVersion, StudyNote,
                               QuestionReport, StudyAssignment, StudyAssignmentResult,
-                              StudyPaper, StudyPaperTime, SubjectSheet, StudyBadge, StudyBuddy, StudyProgress, StudyPrefs, StudentPushSubscription, StudyWeekGoal, StudyRound, QuestionFormatFix, QuestionPictureFix,
+                              StudyPaper, StudyPaperTime, SubjectSheet, StudyBadge, StudyBuddy, StudyProgress, StudyPrefs, StudentPushSubscription, StudyWeekGoal, StudyRound, QuestionFormatFix, QuestionPictureFix, NoteExplanation,
                               TopicNote, TopicStepTag, StudyCard, StudyPlan, JambNovel, JambNovelChapter, NovelMark, NovelReading, NovelWordMeaning,
                               MockJAMBOfflinePackage)
 from models.mock_waec import MockWAECExam, MockWAECResult, MockWAECAnalytics
