@@ -30,6 +30,7 @@ export type Reading = {
   goal: number;
   goalAt: number;
   stats: Stats | null;                       // from the school, as of the last sync
+  seen?: { chapter: number; at: number } | null;   // the last chapter summary read (teachers see it)
 };
 
 const KEY = 'novel_reading';
@@ -82,6 +83,7 @@ function mergeInto(r: Reading, server: any) {
 function payload(r: Reading, extra?: any) {
   const body: any = { chapters: r.chapters, last: r.last, bookmarks: r.bookmarks, words: r.words,
                       bookmarks_gone: r.gone.bookmarks, words_gone: r.gone.words, ...(extra || {}) };
+  if (r.seen) body.seen = r.seen;
   if (Object.keys(r.pendingSecs).length) body.add_seconds = r.pendingSecs;
   if (r.pendingCh && Object.keys(r.pendingCh).length) body.add_chapter_seconds = r.pendingCh;
   if (r.goalAt) { body.goal = r.goal; body.goal_at = r.goalAt; }
@@ -147,9 +149,15 @@ export async function saveSpot(book: string, chapter: number, para: number, pct:
   pushSoon(book);          // up to the school a moment after they stop scrolling
 }
 
-/** Add reading time (seconds) to today; sent with the next sync. */
-export async function addSeconds(book: string, secs: number, chapter?: number) {
+/** Add reading time (seconds) to today; sent with the next sync. Reading a
+ *  summary (no chapter) also notes which summary, so teachers see it. */
+export async function addSeconds(book: string, secs: number, chapter?: number, summaryOf?: number) {
   const r = await getReading(book);
+  if (summaryOf) {
+    const first = !r.seen || r.seen.chapter !== summaryOf;
+    r.seen = { chapter: summaryOf, at: Date.now() };
+    if (first) { await vault.set(KEY, r); pushSoon(book, 500); }
+  }
   const d = today();
   r.pendingSecs[d] = (r.pendingSecs[d] || 0) + secs;
   if (chapter) { r.pendingCh = r.pendingCh || {}; r.pendingCh[String(chapter)] = (r.pendingCh[String(chapter)] || 0) + secs; }

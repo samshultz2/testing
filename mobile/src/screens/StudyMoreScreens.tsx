@@ -316,10 +316,10 @@ export function NovelChapterScreen({ route, navigation }: any) {
     const sub = AppState.addEventListener('change', (st) => { active = st === 'active'; if (!active) stopSay(); });
     const t = setInterval(() => {
       if (!active || (!say.current.on && Date.now() - lastAct.current > 90000)) return;
-      addSeconds(book, 15, summary ? undefined : data.number).then((r) => setMins(todayMinutes(r)));
+      addSeconds(book, 15, summary ? undefined : data.number, summary ? data.number : undefined).then((r) => setMins(todayMinutes(r)));
     }, 15000);
     return () => { clearInterval(t); sub.remove(); stopSay(); syncReading(book).catch(() => {}); };
-  }, [data?.title, data?.number]));
+  }, [data?.title, data?.number, summary]));
   const view = summary ? 'summary' : 'full';
   // Read aloud with the phone's voice, a paragraph at a time from where they are
   function stopSay() {

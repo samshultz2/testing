@@ -216,6 +216,12 @@ def teacher_view(student, today=None):
         m = marks.get(str(n)) or {}
         place = {'chapter': n, 'title': names[n], 'at': when(last.get('at') or m.get('at')),
                  'pct': 100 if m.get('done') else int(round(100 * (last.get('pct') or m.get('pct') or 0)))}
+    # a chapter summary read after the last place in the full text
+    seen, last_at = d.get('seen'), when((last or {}).get('at'))
+    summary = None
+    if seen and seen.get('chapter') in names and (not last or seen['at'] > (last.get('at') or 0)):
+        summary = {'chapter': seen['chapter'], 'title': names[seen['chapter']], 'at': when(seen['at'])}
+        last_at = summary['at']
     started = [r['number'] for r in rows if r['pct'] > 0]
     st = novel_reading.stats(d)
     try:
@@ -239,4 +245,4 @@ def teacher_view(student, today=None):
     return {'title': title, 'total': total, 'finished': finished, 'overall': overall, 'place': place,
             'furthest': max(started) if started else None, 'chapters': rows, 'week': week, 'plan_note': note,
             'minutes_week': st['week_minutes'], 'today_minutes': st['today_minutes'], 'streak': st['streak'],
-            'started': bool(started)}
+            'started': bool(started), 'summary': summary, 'last_at': last_at}

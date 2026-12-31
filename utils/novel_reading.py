@@ -112,10 +112,13 @@ def _clean(d):
     for k, v in list((d.get('days') or {}).items())[-400:] if isinstance(d.get('days'), dict) else []:
         if re.match(r'^\d{4}-\d{2}-\d{2}$', str(k)):
             days[str(k)] = _int(v, 0, 86400)
+    seen = None                     # the last chapter summary read: {chapter, at}
+    if isinstance(d.get('seen'), dict) and str(d['seen'].get('chapter', '')).isdigit():
+        seen = {'chapter': int(d['seen']['chapter']), 'at': _at(d['seen'].get('at'))}
     goal = _int(d.get('goal'), 1, 120, DEFAULT_GOAL) if d.get('goal') not in (None, '') else DEFAULT_GOAL
     chsec = {str(int(k)): _int(v, 0, CHAPTER_SECONDS_MAX) for k, v in list((d.get('chsec') or {}).items())[:MAX_CHAPTERS]
              if str(k).isdigit()} if isinstance(d.get('chsec'), dict) else {}
-    return {'chapters': chapters, 'chsec': chsec, 'last': last, 'bookmarks': bookmarks, 'bookmarks_gone': gone('bookmarks_gone'),
+    return {'chapters': chapters, 'chsec': chsec, 'last': last, 'seen': seen, 'bookmarks': bookmarks, 'bookmarks_gone': gone('bookmarks_gone'),
             'words': words, 'words_gone': gone('words_gone'), 'days': days, 'goal': goal,
             'goal_at': _at(d.get('goal_at'))}
 
@@ -224,6 +227,8 @@ def merge(student_id, novel_id, incoming):
             old['done'] = True
     if new['last'] and (have['last'] is None or new['last']['at'] >= have['last']['at']):
         have['last'] = new['last']
+    if new['seen'] and (have.get('seen') is None or new['seen']['at'] >= have['seen']['at']):
+        have['seen'] = new['seen']
     if len(have['chapters']) > MAX_CHAPTERS:
         have['chapters'] = dict(sorted(have['chapters'].items(), key=lambda kv: -kv[1]['at'])[:MAX_CHAPTERS])
 

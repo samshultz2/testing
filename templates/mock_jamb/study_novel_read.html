@@ -217,7 +217,7 @@
   function act(){lastAct=Date.now();}
   ['scroll','keydown','pointerdown','touchstart'].forEach(function(e){window.addEventListener(e,act,{passive:true});});
   function day(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
-  setInterval(function(){if(full&&document.visibilityState==='visible'&&(speaking||Date.now()-lastAct<90000)){secs+=15;stats.today_minutes=Math.floor(((stats._s||0)+secs)/60);goal();}},15000);
+  setInterval(function(){if(document.visibilityState==='visible'&&(speaking||Date.now()-lastAct<90000)){secs+=15;if(!full&&!seenSent)save();stats.today_minutes=Math.floor(((stats._s||0)+secs)/60);goal();}},15000);
   if(stats.today_minutes)stats._s=stats.today_minutes*60;
   function goal(){var g=document.getElementById('nrGoal');if(!g||!stats.goal)return;
     var m=Math.floor(((stats._s||0)+secs)/60);
@@ -229,8 +229,17 @@
   function pct(){var r=text.getBoundingClientRect(), vh=window.innerHeight, span=r.height-vh*.5;
     return span>0?Math.min(1,Math.max(0,(vh*.5-r.top)/span)):1;}
   function at(y){for(var i=0;i<blocks.length;i++){if(blocks[i].getBoundingClientRect().bottom>y)return i;}return Math.max(0,blocks.length-1);}
+  var seenSent=false;
   function save(){
-    if(!full)return;
+    if(!full){
+      // a summary: the reading time and which summary (teachers see it), not a place in the chapter
+      if(!secs&&seenSent)return;
+      var give0=secs, b0={seen:{chapter:me,at:Date.now()}};
+      if(give0){b0.add_seconds={};b0.add_seconds[day()]=give0;stats._s=(stats._s||0)+give0;secs=0;}
+      seenSent=true;
+      send(b0,function(ok){if(!ok){seenSent=false;if(give0){secs+=give0;stats._s-=give0;}}});
+      return;
+    }
     // % read counts paragraphs (the app counts the same way, so both agree); the end of the text is 100%
     var pr=prog(), para=pr.para, p=pr.p;
     var k=para+':'+p.toFixed(3); if(k===sent&&secs<60)return; sent=k;

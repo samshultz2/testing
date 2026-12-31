@@ -283,3 +283,24 @@ def test_reading_time_uses_the_students_own_pace(app, client, novel):
     assert 'wpm=100' in page.replace(' ', '')
     with app.app_context():
         NovelReading.query.filter_by(novel_id=nid).delete(); db.session.commit()
+
+
+def test_reading_a_summary_shows_on_the_activity_page(app, novel):
+    """Reading a chapter summary counts: the minutes, and teachers see which summary and when."""
+    from models import Student
+    from utils import novel_reading as nr, novel_plan, timeutil
+    nid = _chapter(app, novel)
+    with app.app_context():
+        st = Student.query.filter_by(student_id=novel['student']).first()
+        now = int(time.time() * 1000)
+        nr.merge(st.id, nid, {'chapters': {'1': {'para': 0, 'pct': 0, 'at': now - 86400000}},
+                              'last': {'chapter': 1, 'para': 0, 'pct': 0, 'at': now - 86400000}})
+        nr.merge(st.id, nid, {'seen': {'chapter': 1, 'at': now}, 'add_seconds': {timeutil.today().isoformat(): 300}})
+        nr.merge(st.id, nid, {'seen': {'chapter': 1, 'at': now - 5000}})          # older: ignored
+        v = novel_plan.teacher_view(st)
+        assert v['today_minutes'] == 5 and v['summary']['chapter'] == 1
+        assert v['last_at'] and v['last_at'] > v['place']['at']
+        # reading the full chapter again afterwards: the summary line goes, last read moves on
+        nr.merge(st.id, nid, {'last': {'chapter': 1, 'para': 1, 'pct': 0.2, 'at': now + 1000}})
+        v = novel_plan.teacher_view(st)
+        assert v['summary'] is None and v['last_at'] == v['place']['at']

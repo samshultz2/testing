@@ -722,7 +722,8 @@ function ActPapers({ papers, n, trend }: { papers: any[]; n: number; trend?: any
 
 function ActNovel({ n }: { n: any }) {
   if (!n) return null;
-  const at = n.place?.at ? String(n.place.at).slice(0, 16).replace('T', ' ') : '';
+  const lastAt = n.last_at || n.place?.at;
+  const at = lastAt ? String(lastAt).slice(0, 16).replace('T', ' ') : '';
   const row = (k: string, v: string) => (
     <View key={k} style={{ flexDirection: 'row', justifyContent: 'space-between', paddingVertical: 4, gap: 10 }}>
       <Text style={{ color: C.muted, fontSize: 13 }}>{k}</Text>
@@ -734,7 +735,8 @@ function ActNovel({ n }: { n: any }) {
       <View style={{ height: 10, borderRadius: 6, backgroundColor: tbg('#e2e8f0'), overflow: 'hidden', marginBottom: 8 }}>
         <View style={{ width: `${n.overall}%`, height: '100%', backgroundColor: tbg('#0d9488'), borderRadius: 6 }} />
       </View>
-      {row('Stopped at', n.place ? `Chapter ${n.place.chapter}${n.place.title ? `: ${n.place.title}` : ''} · ${n.place.pct}% through it` : "Hasn't started reading")}
+      {n.place || !n.summary ? row('Stopped at', n.place ? `Chapter ${n.place.chapter}${n.place.title ? `: ${n.place.title}` : ''} · ${n.place.pct}% through it` : "Hasn't started reading") : null}
+      {n.summary ? row('Last read a summary', `Chapter ${n.summary.chapter}${n.summary.title ? `: ${n.summary.title}` : ''} (summary)`) : null}
       {at ? row('Last read', at) : null}
       {n.furthest && n.place && n.furthest !== n.place.chapter ? row('Furthest chapter opened', `Chapter ${n.furthest}`) : null}
       {row('Reading time', `${n.today_minutes} min today · ${n.minutes_week} min in 7 days${n.streak ? ` · ${n.streak}-day streak` : ''}`)}

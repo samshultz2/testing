@@ -146,10 +146,11 @@
     <div class="as-nv-bar" role="img" aria-label="{{ novel.overall }}% of the novel read"><i style="width:{{ novel.overall }}%"></i></div>
     {% if novel.place %}
     <div class="as-kv"><span>Stopped at</span><b>Chapter {{ novel.place.chapter }}{% if novel.place.title %}: {{ novel.place.title }}{% endif %} · {{ novel.place.pct }}% through it</b></div>
-    {% if novel.place.at %}<div class="as-kv"><span>Last read</span><b>{{ novel.place.at.strftime('%a %-d %b, %H:%M') }} ({{ ago(novel.place.at) }})</b></div>{% endif %}
-    {% else %}
+    {% elif not novel.summary %}
     <div class="as-kv"><span>Stopped at</span><b>Hasn't started reading</b></div>
     {% endif %}
+    {% if novel.summary %}<div class="as-kv"><span>Last read a summary</span><b>Chapter {{ novel.summary.chapter }}{% if novel.summary.title %}: {{ novel.summary.title }}{% endif %} (summary)</b></div>{% endif %}
+    {% if novel.last_at %}<div class="as-kv"><span>Last read</span><b>{{ novel.last_at.strftime('%a %-d %b, %H:%M') }} ({{ ago(novel.last_at) }})</b></div>{% endif %}
     {% if novel.furthest and novel.place and novel.furthest != novel.place.chapter %}<div class="as-kv"><span>Furthest chapter opened</span><b>Chapter {{ novel.furthest }}</b></div>{% endif %}
     <div class="as-kv"><span>Reading time</span><b>{{ novel.today_minutes }} min today · {{ novel.minutes_week }} min in 7 days{% if novel.streak %} · {{ novel.streak }}-day streak{% endif %}</b></div>
     {% if novel.week %}<div class="as-kv"><span>This week's plan</span><b>{% for c in novel.week %}Ch {{ c.number }}{{ ' ✓' if c.read }}{{ ', ' if not loop.last }}{% endfor %}</b></div>{% endif %}
