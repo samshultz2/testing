@@ -177,6 +177,20 @@ mjx-container[display="true"]{max-width:100%;overflow-x:auto;overflow-y:hidden}
   document.querySelectorAll('input[name=tnTab]').forEach(function(r){ r.addEventListener('change', function(){ setTimeout(send, 300); }); });
   document.addEventListener('visibilitychange', function(){ if (document.visibilityState === 'hidden') send(); });
   window.addEventListener('pagehide', send);
+  // opened from a question they got wrong: go to the line that answers it
+  var hereEl = document.getElementById('tn-here');
+  if (hereEl) {
+    var rl = document.querySelector('input[name=tnTab][value="lesson"]');
+    if (rl && !rl.checked) { rl.checked = true; rl.dispatchEvent(new Event('change')); }
+    var toHere = function(){
+      if (moved) return;
+      var r = hereEl.getBoundingClientRect(); jumping = true;
+      window.scrollTo(0, window.scrollY + r.top - 110);
+      setTimeout(function(){ jumping = false; }, 100);
+    };
+    toHere(); window.addEventListener('load', function(){ toHere(); setTimeout(toHere, 700); setTimeout(toHere, 2000); });
+    return;
+  }
   if (!place) return;
   function jump(){
     if (moved) return;                       // the student has scrolled since: leave them there

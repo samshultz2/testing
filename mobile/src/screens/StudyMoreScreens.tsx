@@ -645,18 +645,23 @@ export function openPlanBlock(navigation: any, b: any) {
 }
 
 // ---- topic notes and repeated questions --------------------------------------
+// opened from a question they got wrong: scroll to the marked line (again once maths has taken its space)
+const TO_HERE_JS = `<script>(function(){var moved=false,j=false;window.addEventListener('scroll',function(){if(!j)moved=true},{passive:true});
+function go(){var e=document.getElementById('tn-here');if(!e||moved)return;j=true;window.scrollTo(0,window.scrollY+e.getBoundingClientRect().top-24);setTimeout(function(){j=false},100)}
+go();setTimeout(go,400);setTimeout(go,1200);setTimeout(go,2500)})();</script>`;
 export function TopicNotesScreen({ route, navigation }: any) {
   const { baseUrl } = useAuth();
-  const { subjectId, topic, n } = route.params;
+  // q: a question they got wrong; the notes open at the line that answers it
+  const { subjectId, topic, n, q: wrongQ } = route.params;
   const { data, error, loading, reload } = useLoad(async () => {
-    const path = `/study/subjects/${subjectId}/notes?topic=${encodeURIComponent(topic)}`;
+    const path = `/study/subjects/${subjectId}/notes?topic=${encodeURIComponent(topic)}${wrongQ ? `&q=${Number(wrongQ)}` : ''}`;
     try { return await keptGet<any>(path); } catch (e: any) {
       // offline and never opened: make it from the subject saved on this phone
       const local = e?.code === 'offline' ? await notesFromPack(subjectId, topic) : null;
       if (local) return local;
       throw e;
     }
-  }, [subjectId, topic]);
+  }, [subjectId, topic, wrongQ]);
   const [tab, setTab] = useState<'notes' | 'tricks' | 'fast' | 'past'>('notes');
   // where they stopped last time (website or another phone): open that tab, then that paragraph
   const place = useRef<any>(undefined);
@@ -757,7 +762,7 @@ export function TopicNotesScreen({ route, navigation }: any) {
       <WebDoc key={`${cur}-${top}`} base={baseUrl} onMessage={onPlace} selectable
         body={(data.ai_explain && cur !== 'past' ? `<div style="-webkit-user-select:text;user-select:text">${h}</div>` : h)
           + notePlaceJs(cur === 'notes' ? 'lesson' : cur, place.current) + (data.ai_explain && cur !== 'past' ? NOTE_SELECT_JS : '')
-          + (cur === 'notes' ? QUICK_CHECK_JS : '')} />
+          + (cur === 'notes' ? QUICK_CHECK_JS : '') + (cur === 'notes' && data.jump ? TO_HERE_JS : '')} />
       {data.ai_explain && !sel && cur !== 'past' ? (
         <Text style={{ marginHorizontal: 12, marginTop: 6, color: C.faint, fontSize: 12.5 }}>✨ Press and hold a line to highlight it, or tap a formula, then tap “Explain this”.</Text>
       ) : null}

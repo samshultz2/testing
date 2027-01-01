@@ -6807,6 +6807,17 @@ def study_topic_notes(subject_id):
             flash('Until JAMB is over, the study area keeps to your four JAMB subjects.', 'info')
             return redirect(url_for('mock_jamb_portal.study_home'))
         topic = (request.args.get('topic') or '').strip()
+        # ?q=<question>: a question they got wrong; open its topic at the line that answers it
+        from utils import note_jump as _nj
+        jq = None
+        _qid = request.args.get('q', type=int)
+        if _qid:
+            from models import MockJAMBQuestion as _MQ
+            jq = db.session.get(_MQ, _qid)
+            if jq is None or jq.mock_exam_id is not None or jq.subject_id != subject_id:
+                jq = None
+            elif not topic:
+                topic = _nj.topic_of(jq)
         if not topic:
             return redirect(url_for('mock_jamb_portal.study_subject', subject_id=subject_id))
         note = tn.note_for(subject_id, topic, published_only=True)
@@ -6819,6 +6830,9 @@ def study_topic_notes(subject_id):
                 db.session.rollback()
         plan_n = request.args.get('plan', type=int)
         lesson, tricks = tn.render_parts_checked(note.body, subject_id, topic) if note else (None, None)
+        jump = False
+        if lesson and jq is not None:
+            lesson, jump = _nj.mark(lesson, jq)
         from utils import ready_notes as _rn
         fast = _rn.shortcuts_for(subject, topic)
         shortcuts = tn.render(fast) if fast else None
@@ -6829,7 +6843,7 @@ def study_topic_notes(subject_id):
         from utils import note_places as _np
         return render_template('mock_jamb/study_topic_notes.html', student=student, subject=subject, topic=topic,
                                note=note, lesson=lesson, tricks=tricks, shortcuts=shortcuts, items=items, steps=steps,
-                               place=_np.get(student, subject_id, topic),
+                               place=None if jump else _np.get(student, subject_id, topic), jump=jump,
                                ai_explain=bool(note is not None and _sw.ai_on()),
                                total=len(tn.topic_questions(subject_id, topic)),
                                plan_n=plan_n if plan_n and 0 < plan_n <= 100 else None)

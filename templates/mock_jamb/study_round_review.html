@@ -24,6 +24,7 @@
 .rr-why{margin-top:.55rem;display:inline-flex;gap:.4rem;align-items:center;border:1px solid #e2e8f0;background:#fff;border-radius:999px;padding:.4rem .8rem;font-weight:650;font-size:.82rem;color:#334155;cursor:pointer;font-family:inherit}
 .rr-msg{font-size:.85rem;color:#475569;margin:.5rem 0 0}.rr-msg.bad{color:#b91c1c}
 .rr-hide{display:none}
+.tn-tonotes{display:inline-flex;align-items:center;gap:.4rem;margin-top:.45rem;padding:.4rem .8rem;border-radius:999px;border:1px solid #c7d2fe;background:#eef2ff;color:#3730a3;font-weight:700;font-size:.88rem;text-decoration:none}
 </style>{% endblock %}
 {% block content %}
 <header class="sa-bar">
@@ -64,6 +65,7 @@
     {% if not r.theory %}
       {% if r.explain %}<div class="why"><b>Why:</b> {{ r.explain|safe }}</div>
       {% elif not r.variant_note and not r.novel %}<button type="button" class="rr-why" data-why="{{ r.id }}"><i class="fas fa-lightbulb" aria-hidden="true"></i> Why is that the answer?</button>{% endif %}
+      {% if not r.ok and r.notes_topic %}<a class="tn-tonotes" href="{{ url_for('mock_jamb_portal.study_topic_notes', subject_id=r.subject_id, topic=r.notes_topic, q=r.id) }}"><i class="fas fa-book-open" aria-hidden="true"></i> Read this in the notes</a>{% endif %}
     {% endif %}
   </article>
   {% endfor %}

@@ -676,7 +676,13 @@ def review(paper):
                              'mine_text': opts.get(ans.get(q.id) or '', ''), 'key_text': opts.get(key, ''),
                              'passage': (it['passage'].title or it['passage'].kind_label) if it['kind'] == 'passage' else '',
                              'explain': str(question_html(q.explanation)) if q.explanation else '',
-                             'unsure': q.id in flags, 'changed': _changed(first.get(q.id), ans.get(q.id), key)})
+                             'unsure': q.id in flags, 'changed': _changed(first.get(q.id), ans.get(q.id), key),
+                             '_q': q})
+        from utils.note_jump import notes_topics
+        nt = notes_topics([r.pop('_q') for r in rows])
+        for r in rows:
+            r['notes_topic'] = nt.get(r['id'], '')
+            r['subject_id'] = sid
         out.append({'id': sid, 'name': names.get(sid, ''), 'rows': rows})
     return out
 

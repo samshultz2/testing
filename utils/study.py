@@ -1724,6 +1724,11 @@ def round_review(student, round_id, shown_for=ROUND_SHOWN_FOR):
                      'answer': str(question_html(q.answer_text)) if (theory and q.answer_text) else '',
                      'partly': theory and a.selected == 'P',
                      'explain': str(question_html(explain)) if explain else '', 'novel': novel, 'variant_note': note})
+    from utils.note_jump import notes_topics
+    nt = notes_topics(list(qs.values()))
+    for x in rows:
+        x['notes_topic'] = nt.get(x['id'], '')
+        x['subject_id'] = qs[x['id']].subject_id
     right = sum(1 for x in rows if x['ok'])
     return {'id': r.id, 'label': ROUND_LABEL.get(r.mode, r.mode), 'mode': r.mode, 'topic': r.topic or '', 'step': r.step or '',
             'subject_id': r.subject_id, 'subject': sub.name if sub else '',

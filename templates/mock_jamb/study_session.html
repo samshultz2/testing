@@ -16,7 +16,8 @@
   {% else %}<span class="sx-pill" id="sxScore" title="Correct so far"><i class="fas fa-check" style="color:#16a34a" aria-hidden="true"></i> <span>0</span></span>{% endif %}
 </div>
 {% if step %}<div class="sx-stepbar"><i class="fas fa-stairs" aria-hidden="true"></i> <span><b>{{ step.label }}</b> · get {{ step.want }} of your last {{ step.need }} counting answers right to {{ 'finish the topic' if step.last else 'open the next step' }}{% set rv = items|selectattr('review')|list|length %}{% if rv %} · {{ rv }} review question{{ '' if rv == 1 else 's' }} (practice only){% endif %}<br><b id="sxStepLive">0 right so far</b></span></div>
-<style>.sx-stepbar{display:flex;gap:.5rem;align-items:center;background:#f5f3ff;color:#4c1d95;border-radius:12px;padding:.5rem .75rem;font-size:.85rem;margin:.2rem 0 .6rem}</style>{% endif %}
+<style>.sx-stepbar{display:flex;gap:.5rem;align-items:center;background:#f5f3ff;color:#4c1d95;border-radius:12px;padding:.5rem .75rem;font-size:.85rem;margin:.2rem 0 .6rem}a.sx-tool.sx-tonotes{text-decoration:none;display:inline-flex;align-items:center;gap:.4rem;border-color:#c7d2fe;background:#eef2ff;color:#3730a3}
+</style>{% endif %}
 <div class="sx-off" id="sxOff" role="status"><i class="fas fa-wifi" aria-hidden="true"></i> You're offline — keep going; answers are saved on this phone and sent later.</div>
 <div class="sx-prog" aria-hidden="true"><i id="sxBar"></i></div>
 <div id="sxApp" class="sx-card" aria-live="polite"></div>

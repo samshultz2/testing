@@ -504,6 +504,17 @@ def study_topic_notes(subject_id):
     from utils import topic_notes as tn
     subject = db.session.get(Subject, subject_id)
     topic = (request.args.get('topic') or '').strip()
+    # ?q=<question>: a question they got wrong; open its topic at the line that answers it
+    from utils import note_jump as nj
+    jq = None
+    qid = request.args.get('q', type=int)
+    if qid:
+        from models import MockJAMBQuestion
+        jq = db.session.get(MockJAMBQuestion, qid)
+        if jq is None or jq.mock_exam_id is not None or jq.subject_id != subject_id:
+            jq = None
+        elif not topic:
+            topic = nj.topic_of(jq)
     if subject is None or not topic:
         return api_error('Choose a topic.', 404, 'none')
     note = tn.note_for(subject_id, topic, published_only=True)
@@ -526,8 +537,11 @@ def study_topic_notes(subject_id):
     fast = rn.shortcuts_for(subject, topic)                   # their own "Shortcuts" tab in the app
     from utils import note_places as np_
     from utils import study_work
-    return jsonify(subject=subject.name, topic=topic, lesson=str(tn.render_checked(note.body, subject_id, topic)) if note else '',
-                   place=np_.get(g.api_student, subject_id, topic),
+    lesson, jump = (tn.render_checked(note.body, subject_id, topic) if note else ''), False
+    if lesson and jq is not None:
+        lesson, jump = nj.mark(lesson, jq)
+    return jsonify(subject=subject.name, topic=topic, lesson=str(lesson), jump=jump,
+                   place=None if jump else np_.get(g.api_student, subject_id, topic),
                    shortcuts=str(tn.render(fast)) if fast else '',
                    facts=plain(items), total=len(tn.topic_questions(subject_id, topic)), steps=steps,
                    ai_explain=bool(note is not None and study_work.ai_on()))

@@ -469,6 +469,13 @@ export default function PracticeScreen({ route, navigation }: any) {
           <Button title="Why is that the answer?" kind="ghost" busy={whyBusy} onPress={askWhy} />
         </View>
       ) : null}
+      {reveal && !mk.correct && !q.theory && !q.novel && q.has_notes && (q.subject_id || subjectId) ? (
+        <View style={{ paddingHorizontal: 10, paddingTop: 8 }}>
+          {/* the line in the notes that answers this question */}
+          <Button title="Read this in the notes" icon="book-outline" kind="ghost"
+            onPress={() => navigation.navigate('TopicNotes', { subjectId: q.subject_id || subjectId, topic: q.notes_topic || q.topic, q: q.id })} />
+        </View>
+      ) : null}
       <View style={{ flexDirection: 'row', padding: 10, gap: 8, borderTopWidth: 1, borderTopColor: C.line }}>
         <Button title="" label="Back" icon="chevron-back" kind="ghost" onPress={() => goto(Math.max(0, i - 1))} disabled={i === 0} style={{ width: 52 }} />
         {!offline ? <Button title="" label={isBookmarked ? 'Remove bookmark' : 'Bookmark'} icon={isBookmarked ? 'star' : 'star-outline'} kind="ghost" onPress={bookmark} style={{ width: 52 }} /> : null}

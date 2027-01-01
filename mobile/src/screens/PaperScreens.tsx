@@ -432,6 +432,7 @@ export function PaperResultScreen({ route, navigation }: any) {
         { label: r.key, html: r.key_text, pick: r.mine === r.key, right: true },
       ],
       explanation: r.explain,
+      notes: r.notes_topic ? { sid: r.subject_id || S?.id, topic: r.notes_topic, qid: r.id } : null,
     }));
     return (
       <View style={{ flex: 1, backgroundColor: tbg('#fff') }}>
@@ -450,7 +451,8 @@ export function PaperResultScreen({ route, navigation }: any) {
           ) : <Text style={{ paddingHorizontal: 14, paddingBottom: 8, color: C.good, fontWeight: '700' }}>Every answer right in {S?.name} 🎉</Text>}
         </View>
         <WebDoc ref={doc} key={`${sub}-${onlyWrong}-${lucky}`} base={baseUrl} body={reviewHtml(rows.map((r: any) => ({ ...r, passage: null })))}
-          onMessage={(m: any) => { if (m?.type === 'why' && m.qid) askWhy(Number(m.qid)); }} />
+          onMessage={(m: any) => { if (m?.type === 'why' && m.qid) askWhy(Number(m.qid));
+            if (m?.type === 'notes' && m.sid && m.qid) navigation.navigate('TopicNotes', { subjectId: Number(m.sid), topic: String(m.topic || ''), q: Number(m.qid) }); }} />
       </View>
     );
   }
@@ -626,6 +628,7 @@ export function RoundReviewScreen({ route, navigation }: any) {
     ],
     explanation: r.theory ? '' : r.explain,
     why: !r.theory && !r.explain && !r.variant_note && !r.novel ? r.id : undefined,
+    notes: r.notes_topic && r.subject_id ? { sid: r.subject_id, topic: r.notes_topic, qid: r.id } : null,
   }));
   const chip = (label: string, on: boolean, press: () => void) => (
     <Pressable key={label} onPress={press} accessibilityRole="button" accessibilityState={{ selected: on }}
@@ -652,7 +655,8 @@ export function RoundReviewScreen({ route, navigation }: any) {
         : <P muted style={{ paddingHorizontal: 14 }}>The questions of this set couldn't be found, but your score is saved.</P>}
       {all.length ? (
         <WebDoc ref={doc} key={String(onlyWrong)} base={baseUrl} body={reviewHtml(rows)}
-          onMessage={(m: any) => { if (m?.type === 'why' && m.qid) askWhy(Number(m.qid)); }} />
+          onMessage={(m: any) => { if (m?.type === 'why' && m.qid) askWhy(Number(m.qid));
+            if (m?.type === 'notes' && m.sid && m.qid) navigation.navigate('TopicNotes', { subjectId: Number(m.sid), topic: String(m.topic || ''), q: Number(m.qid) }); }} />
       ) : null}
       {nBad && data.subject_id ? (
         <View style={{ padding: 10 }}>

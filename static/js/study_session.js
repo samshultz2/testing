@@ -157,9 +157,18 @@
       if (s.msg) h += '<p class="sx-msg ' + (s.msgCls || '') + '">' + s.msg + '</p>';
       return h;
     }
+    // a question they got wrong: open its topic's notes at the line that answers it
+    function notesLink(q) {
+      if (!U.notes || !q.has_notes || q.theory || q.novel || !q.subject_id) return '';
+      return '<a class="sx-tool sx-tonotes" href="' + esc(U.notes.replace('987654321', q.subject_id) + '?topic='
+        + encodeURIComponent(q.notes_topic || q.topic || '') + '&q=' + q.id) + '"><i class="fas fa-book-open"></i> Read this in the notes</a>';
+    }
     function whyBlock(q, s) {
       if (q.theory || !LIKE_PRACTICE || !s.done) return '';
-      if (q.explain) return '<div class="sx-why"><h4><i class="fas fa-lightbulb"></i> Why ' + esc(lab(q, q.correct)) + '?</h4>' + q.explain + '</div>';
+      var nl = s.ok ? '' : notesLink(q);
+      if (nl) nl = '<div class="sx-tools">' + nl + '</div>';
+      if (q.explain) return '<div class="sx-why"><h4><i class="fas fa-lightbulb"></i> Why ' + esc(lab(q, q.correct)) + '?</h4>' + q.explain + '</div>' + nl;
+      if (nl && !s.whyLoading) return (s.whyMsg ? '<p class="sx-msg ' + (s.whyCls || '') + '">' + s.whyMsg + '</p>' : '') + nl;
       if (s.whyLoading) return '<p class="sx-msg"><i class="fas fa-circle-notch fa-spin"></i> Getting an explanation…</p>';
       if (s.whyMsg) return '<p class="sx-msg ' + (s.whyCls || '') + '">' + s.whyMsg + '</p>';
       return '';
@@ -290,7 +299,8 @@
       return '<article id="sxRv' + k + '"><div class="rq">' + (k + 1) + '. ' + q.html + '</div><div class="ro">'
         + (s.ok ? '<b class="ok"><i class="fas fa-check"></i> ' + esc(lab(q, q.correct)) + '.</b> ' + key
                 : (s.sel ? '<b class="no"><i class="fas fa-xmark"></i> You chose ' + esc(lab(q, s.sel)) + '.</b> ' + mine + '<br>' : '<b class="no">Not answered.</b><br>')
-                  + '<b class="ok">Answer ' + esc(lab(q, q.correct)) + '.</b> ' + key) + '</div>' + why + '</article>';
+                  + '<b class="ok">Answer ' + esc(lab(q, q.correct)) + '.</b> ' + key) + '</div>' + why
+        + (s.ok ? '' : notesLink(q)) + '</article>';
     }
 
     // ---- results ----------------------------------------------------------
