@@ -19,6 +19,7 @@ import { NOVEL_MARKS_JS } from '../components/novelMarksJs';
 import { notePlaceJs } from '../components/notePlaceJs';
 import { NOTE_SELECT_JS } from '../components/noteSelectJs';
 import { QUICK_CHECK_JS } from '../components/quickCheckJs';
+import { vault } from '../offline/vault';
 import { flushMarks, marksWithPending, removeMark, saveMark } from '../offline/novelMarks';
 import { useLoad } from '../useLoad';
 import { useSavedFn, useSavedLoad } from '../useSaved';
@@ -645,6 +646,8 @@ export function openPlanBlock(navigation: any, b: any) {
 }
 
 // ---- topic notes and repeated questions --------------------------------------
+const NOTE_SIZES = [85, 100, 115, 130, 150];   // same as utils/note_places.py SIZES
+const NOTE_SIZE_KEY = 'note_size';
 // opened from a question they got wrong: scroll to the marked line (again once maths has taken its space)
 const TO_HERE_JS = `<script>(function(){var moved=false,j=false;window.addEventListener('scroll',function(){if(!j)moved=true},{passive:true});
 function go(){var e=document.getElementById('tn-here');if(!e||moved)return;j=true;window.scrollTo(0,window.scrollY+e.getBoundingClientRect().top-24);setTimeout(function(){j=false},100)}
@@ -663,6 +666,36 @@ export function TopicNotesScreen({ route, navigation }: any) {
     }
   }, [subjectId, topic, wrongQ]);
   const [tab, setTab] = useState<'notes' | 'tricks' | 'fast' | 'past'>('notes');
+  // text size (A− / A+ in the header): one setting for every topic, kept on the school's server
+  // (so the website and other phones match) and on this phone for offline reading
+  const [size, setSize] = useState<number | null>(null);
+  const [keptSize, setKeptSize] = useState<number | null>(null);
+  useEffect(() => { vault.get<number>(NOTE_SIZE_KEY).then((v) => { if (typeof v === 'number') setKeptSize(v); }).catch(() => {}); }, []);
+  const fresh: number | null = data && !data._kept_at && !data.from_phone && NOTE_SIZES.includes(data.size) ? data.size : null;
+  useEffect(() => { if (fresh) vault.set(NOTE_SIZE_KEY, fresh).catch(() => {}); }, [fresh]);
+  const fs: number = size ?? fresh ?? keptSize ?? (data && NOTE_SIZES.includes(data.size) ? data.size : 100);
+  const bump = (d: number) => {
+    const i = NOTE_SIZES.indexOf(fs) + d;
+    if (i < 0 || i >= NOTE_SIZES.length) return;
+    const v = NOTE_SIZES[i];
+    setSize(v);
+    vault.set(NOTE_SIZE_KEY, v).catch(() => {});
+    api.post('/study/notes/size', { size: v }).catch(() => {});
+  };
+  useEffect(() => {
+    const at = NOTE_SIZES.indexOf(fs);
+    const btn = (d: number, label: string, big: boolean, off: boolean) => (
+      <Pressable onPress={() => bump(d)} disabled={off} accessibilityRole="button" accessibilityLabel={label} hitSlop={6}
+        style={{ paddingHorizontal: 8, paddingVertical: 4, opacity: off ? 0.35 : 1 }}>
+        <Text style={{ fontWeight: '800', fontSize: big ? 17 : 13, color: C.ink }}>{big ? 'A+' : 'A−'}</Text>
+      </Pressable>
+    );
+    navigation.setOptions({ headerRight: () => (
+      <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+        {btn(-1, 'Smaller text', false, at <= 0)}{btn(1, 'Bigger text', true, at >= NOTE_SIZES.length - 1)}
+      </View>
+    ) });
+  }, [fs, navigation]);
   // where they stopped last time (website or another phone): open that tab, then that paragraph
   const place = useRef<any>(undefined);
   const [top, setTop] = useState(0);
@@ -712,9 +745,9 @@ export function TopicNotesScreen({ route, navigation }: any) {
   if (tabs.length) tabs.push(['past', tabs.length > 2 ? 'Past Qs' : 'Past questions', 'list-outline']);
   const cur = tabs.some((t) => t[0] === tab) ? tab : tabs.length ? tabs[0][0] : 'past';
   let h = '';
-  if (cur === 'notes') h = `<div class="passage" style="font-size:16px">${full}</div>`;
-  if (cur === 'tricks') h = `<p style="background:#faf5ff;color:#6b21a8;border-radius:12px;padding:9px 12px;font-weight:600">🧠 Easy ways to remember ${esc(topic)}: short rules and memory tricks.</p><div class="passage" style="font-size:16px">${tricks}</div>`;
-  if (cur === 'fast') h = `<p style="background:#fff7ed;color:#9a3412;border-radius:12px;padding:9px 12px;font-weight:600">⚡ Exam shortcuts for ${esc(topic)}: the fastest way to each answer, as if you were in a competition.</p><div class="passage" style="font-size:16px">${fast}</div>`;
+  if (cur === 'notes') h = `<div class="passage" style="font-size:${(16 * fs / 100).toFixed(1)}px">${full}</div>`;
+  if (cur === 'tricks') h = `<p style="background:#faf5ff;color:#6b21a8;border-radius:12px;padding:9px 12px;font-weight:600">🧠 Easy ways to remember ${esc(topic)}: short rules and memory tricks.</p><div class="passage" style="font-size:${(16 * fs / 100).toFixed(1)}px">${tricks}</div>`;
+  if (cur === 'fast') h = `<p style="background:#fff7ed;color:#9a3412;border-radius:12px;padding:9px 12px;font-weight:600">⚡ Exam shortcuts for ${esc(topic)}: the fastest way to each answer, as if you were in a competition.</p><div class="passage" style="font-size:${(16 * fs / 100).toFixed(1)}px">${fast}</div>`;
   if (cur === 'past') h += `<h3>What JAMB asked (${data.total} past question${data.total === 1 ? '' : 's'})</h3>` + data.facts.map((f: any) => `<div class="review-item"><div class="qnum">${esc([f.body, f.year].filter(Boolean).join(' '))}</div>${f.html}`
     + (f.image ? `<p><img src="${esc(f.image)}"></p>` : '')
     + `<div class="extra"><b>Answer (${esc(f.letter)}):</b> ${f.answer}${f.why ? '<br>' + formatSteps(f.why) : ''}</div></div>`).join('')

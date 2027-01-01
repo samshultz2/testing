@@ -26,9 +26,9 @@
 .mx-g{white-space:normal}.mx-d{display:block;text-align:center;margin:.6em 0}
 mjx-container[display="true"]{max-width:100%;overflow-x:auto;overflow-y:hidden}
 .tn-q .qq,.tn-q .ans,.tn-q .why{overflow-wrap:break-word}
-.tn-lesson h3{font-family:'Space Grotesk',sans-serif;font-size:1.12rem;margin:1.3rem 0 .45rem;color:#0f172a;padding-bottom:.3rem;border-bottom:2px solid #eef2ff}
+.tn-lesson h3{font-family:'Space Grotesk',sans-serif;font-size:1.12em;margin:1.3rem 0 .45rem;color:#0f172a;padding-bottom:.3rem;border-bottom:2px solid #eef2ff}
 .tn-lesson h3:first-child{margin-top:0}
-.tn-lesson h4{font-size:.98rem;margin:.9rem 0 .25rem;color:#3730a3}
+.tn-lesson h4{font-size:.98em;margin:.9rem 0 .25rem;color:#3730a3}
 .tn-lesson ul,.tn-lesson ol{padding-left:1.25rem;margin:.3rem 0 .6rem}
 .tn-lesson li{margin:.3rem 0}
 .tn-lesson p{margin:.4rem 0}
@@ -60,12 +60,19 @@ mjx-container[display="true"]{max-width:100%;overflow-x:auto;overflow-y:hidden}
 .tn-xbox blockquote{margin:0 0 .8rem;padding:.55rem .75rem;border-left:4px solid #6366f1;background:color-mix(in srgb,#6366f1 9%,transparent);border-radius:8px;font-size:.92rem}
 .tn-xbox .wait{opacity:.75}
 .tn-xbox small.src{display:block;margin-top:.8rem;opacity:.65}
+.tn-size{display:flex;gap:.3rem;margin-left:auto;flex:none}
+.tn-size .ic-btn[disabled]{opacity:.35}
 </style>{% endblock %}
 {% block content %}
 <header class="sa-bar">
   <a href="{{ url_for('mock_jamb_portal.study_subject', subject_id=subject.id) }}" class="ic-btn" data-nav="back" aria-label="Back to {{ subject.name }}"><i class="fas fa-arrow-left" aria-hidden="true"></i></a>
   <div class="t"><h1>{{ topic }}</h1><p>{{ subject.name }} · {{ total }} past question{{ '' if total == 1 else 's' }}</p></div>
+  {% if lesson %}<div class="tn-size" role="group" aria-label="Text size">
+    <button type="button" class="ic-btn" data-size="-1" aria-label="Smaller text"><span aria-hidden="true" style="font-size:.78rem;font-weight:800">A−</span></button>
+    <button type="button" class="ic-btn" data-size="1" aria-label="Bigger text"><span aria-hidden="true" style="font-size:1.05rem;font-weight:800">A+</span></button>
+  </div>{% endif %}
 </header>
+<style id="tnSizeCss">.tn-pane .tn-lesson{font-size:{{ note_size or 100 }}%}</style>
 
 {% if steps %}
 <a class="tn-steps" data-nav="replace" href="{{ url_for('mock_jamb_portal.study_steps', subject_id=subject.id, topic=topic) }}">
@@ -219,6 +226,24 @@ mjx-container[display="true"]{max-width:100%;overflow-x:auto;overflow-y:hidden}
 })();
 </script>
 
+<script nonce="{{ csp_nonce }}">
+// text size: A− / A+ in the header, kept for every topic (and in the app)
+(function(){
+  var SIZES = {{ note_sizes|list|tojson }}, cur = {{ (note_size or 100)|tojson }}, css = document.getElementById('tnSizeCss');
+  var url = {{ url_for('mock_jamb_portal.study_note_size')|tojson }}, token = (document.querySelector('meta[name=csrf-token]') || {}).content, t;
+  function show(){ document.querySelectorAll('.tn-size [data-size]').forEach(function(b){
+    var i = SIZES.indexOf(cur) + Number(b.getAttribute('data-size')); b.disabled = i < 0 || i >= SIZES.length; }); }
+  document.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('.tn-size [data-size]') : null; if (!b) return;
+    var i = SIZES.indexOf(cur) + Number(b.getAttribute('data-size')); if (i < 0 || i >= SIZES.length) return;
+    cur = SIZES[i]; css.textContent = '.tn-pane .tn-lesson{font-size:' + cur + '%}'; show();
+    if (window.fitMath) document.querySelectorAll('.tn-pane').forEach(function(p){ window.fitMath(p); });
+    clearTimeout(t); t = setTimeout(function(){ try { fetch(url, {method: 'POST', credentials: 'same-origin',
+      headers: {'Content-Type': 'application/json', 'X-CSRFToken': token}, body: JSON.stringify({size: cur})}); } catch (er) {} }, 600);
+  });
+  show();
+})();
+</script>
 <script nonce="{{ csp_nonce }}">window.__unsaveUrl = {{ url_for('mock_jamb_portal.study_note_unsave', subject_id=subject.id)|tojson }};</script>
 <script src="{{ url_for('static', filename='js/quick_check.js') }}" nonce="{{ csp_nonce }}"></script>
 {% if ai_explain %}

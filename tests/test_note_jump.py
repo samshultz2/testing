@@ -121,3 +121,25 @@ def test_explain_saves_for_the_student(app, four):
         SavedNoteExplanation.query.filter_by(student_id=stid).delete()
         NoteExplanation.query.filter(NoteExplanation.topic == topic).delete()
         db.session.commit()
+
+
+def test_text_size_is_kept_for_the_student(app, four):
+    from models import db, TopicNote
+    client, sids, stid = four
+    topic = 'Plants ' + uuid.uuid4().hex[:4]
+    with app.app_context():
+        db.session.add(TopicNote(subject_id=sids[3], topic=topic, status='published', source='staff', body=BODY))
+        db.session.commit()
+    url = '/exam/mock-jamb/study/%d/notes?topic=%s' % (sids[3], topic)
+    page = client.get(url).data.decode()
+    assert '.tn-pane .tn-lesson{font-size:100%}' in page and 'aria-label="Bigger text"' in page
+    r = client.post('/exam/mock-jamb/study/notes/size', json={'size': 128}, headers={'X-CSRFToken': 'tok'})
+    assert r.get_json() == {'ok': True, 'size': 130}                 # nearest allowed size
+    assert '.tn-pane .tn-lesson{font-size:130%}' in client.get(url).data.decode()
+    assert client.post('/exam/mock-jamb/study/notes/size', json={'size': 'big'},
+                       headers={'X-CSRFToken': 'tok'}).get_json()['ok'] is False
+    from pathlib import Path
+    app_src = Path('mobile/src/screens/StudyMoreScreens.tsx').read_text()
+    assert "api.post('/study/notes/size'" in app_src and 'NOTE_SIZES = [85, 100, 115, 130, 150]' in app_src
+    from utils.note_places import SIZES
+    assert SIZES == (85, 100, 115, 130, 150)

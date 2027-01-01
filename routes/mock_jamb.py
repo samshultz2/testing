@@ -6847,6 +6847,7 @@ def study_topic_notes(subject_id):
         return render_template('mock_jamb/study_topic_notes.html', student=student, subject=subject, topic=topic,
                                note=note, lesson=lesson, tricks=tricks, shortcuts=shortcuts, items=items, steps=steps,
                                place=None if jump else _np.get(student, subject_id, topic), jump=jump,
+                               note_size=_np.size_of(student), note_sizes=_np.SIZES,
                                ai_explain=bool(note is not None and _sw.ai_on()),
                                total=len(tn.topic_questions(subject_id, topic)),
                                plan_n=plan_n if plan_n and 0 < plan_n <= 100 else None)
@@ -6888,6 +6889,20 @@ def study_note_unsave(subject_id):
         from utils import note_saved as _ns
         d = request.get_json(silent=True) or {}
         return jsonify(ok=_ns.remove(_study_student(), d.get('id')))
+    return _inner()
+
+
+@mock_jamb_portal_bp.route('/study/notes/size', methods=['POST'])
+def study_note_size():
+    """The student's notes text size (kept for every topic, here and in the app)."""
+    from routes.cbt import cbt_login_required
+
+    @cbt_login_required
+    @csrf_protect
+    def _inner():
+        from utils import note_places as _np
+        v = _np.set_size(_study_student(), (request.get_json(silent=True) or {}).get('size'))
+        return jsonify(ok=v is not None, size=v)
     return _inner()
 
 

@@ -74,3 +74,38 @@ def last(student, subject_id):
     if row is None or (row.pct or 0) >= 98 or (not row.block and not row.frac):
         return None
     return dict(topic=row.topic, pct=row.pct or 0, label=row.label, tab=row.tab or 'lesson')
+
+
+# ---- notes text size (one setting per student, every topic and device) ------
+SIZES = (85, 100, 115, 130, 150)
+
+
+def size_of(student):
+    """The student's notes text size in % (100 when never set)."""
+    from models import StudyPrefs
+    try:
+        row = StudyPrefs.query.filter_by(student_id=student.id).first()
+        v = row.note_size if row is not None else None
+    except Exception:
+        return 100
+    return v if v in SIZES else 100
+
+
+def set_size(student, value):
+    """Keep the student's notes text size; the size kept (nearest allowed), or None."""
+    from models import db, StudyPrefs
+    try:
+        v = min(SIZES, key=lambda s: abs(s - int(value)))
+    except (TypeError, ValueError):
+        return None
+    row = StudyPrefs.query.filter_by(student_id=student.id).first()
+    if row is None:
+        row = StudyPrefs(student_id=student.id, remind=False, remind_at='18:00')
+        db.session.add(row)
+    row.note_size = v
+    try:
+        db.session.commit()
+    except Exception:
+        db.session.rollback()
+        return None
+    return v

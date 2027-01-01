@@ -545,6 +545,7 @@ def study_topic_notes(subject_id):
         lesson = ns.add(lesson, ns.for_topic(g.api_student, subject_id, topic))
     return jsonify(subject=subject.name, topic=topic, lesson=str(lesson), jump=jump,
                    place=None if jump else np_.get(g.api_student, subject_id, topic),
+                   size=np_.size_of(g.api_student),
                    shortcuts=str(tn.render(fast)) if fast else '',
                    facts=plain(items), total=len(tn.topic_questions(subject_id, topic)), steps=steps,
                    ai_explain=bool(note is not None and study_work.ai_on()))
@@ -577,6 +578,15 @@ def study_note_unsave(subject_id):
     """Remove an 'Explain this' answer from the student's notes."""
     from utils import note_saved as ns
     return jsonify(ok=ns.remove(g.api_student, body().get('id')))
+
+
+@api_v1_bp.route('/study/notes/size', methods=['POST'])
+@student_required
+def study_note_size():
+    """The student's notes text size (kept for every topic, in the app and on the website)."""
+    from utils import note_places as np_
+    v = np_.set_size(g.api_student, body().get('size'))
+    return jsonify(ok=v is not None, size=v)
 
 
 @api_v1_bp.route('/study/subjects/<int:subject_id>/notes/place', methods=['POST'])
