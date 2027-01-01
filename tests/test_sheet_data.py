@@ -8,7 +8,8 @@ from utils import fact_sheets as fs
 from utils import topic_notes as tn
 
 DONE = {'mathematics': 'mathematics', 'physics': 'physics', 'chemistry': 'chemistry',
-        'further mathematics': 'further_mathematics', 'economics': 'economics'}          # sheet key -> ready_notes module (its PLAN = syllabus topics)
+        'further mathematics': 'further_mathematics', 'economics': 'economics',
+        'accounting': 'accounting'}          # sheet key -> ready_notes module (its PLAN = syllabus topics)
 
 
 @pytest.mark.parametrize('key,mod', sorted(DONE.items()))
