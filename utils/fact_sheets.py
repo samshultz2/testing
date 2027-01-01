@@ -300,6 +300,8 @@ from utils.sheet_data import economics as _econ    # noqa: E402
 SHEETS['economics'] = _econ.BODY
 from utils.sheet_data import accounting as _acc    # noqa: E402
 SHEETS['accounting'] = _acc.BODY
+from utils.sheet_data import geography as _geo    # noqa: E402
+SHEETS['geography'] = _geo.BODY
 
 
 def _ready(subject):
