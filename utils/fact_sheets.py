@@ -287,6 +287,11 @@ SHEETS['geography'] = r"""
 """
 
 
+# complete sheets, every syllabus topic with what each letter means and shortcuts
+from utils.sheet_data import mathematics as _maths      # noqa: E402
+SHEETS['mathematics'] = _maths.BODY
+
+
 def _ready(subject):
     from utils.jamb_blueprint import norm_subject
     name = norm_subject(getattr(subject, 'name', '') or '')

@@ -214,6 +214,8 @@ NOTES_CSS = (
     'background:rgba(249,115,22,.18);color:#ea580c;font-size:.72em;font-weight:800;letter-spacing:.04em;'
     'text-transform:uppercase;vertical-align:.12em}'
     '.tn-ex-t.pq{background:rgba(16,185,129,.18);color:#059669}'
+    '.tn-ex-t.sc{background:rgba(234,88,12,.16);color:#c2410c}.tn-ex-t.wh{background:rgba(99,102,241,.14);color:#4338ca}'
+    '.tn-ex.wh{background:rgba(99,102,241,.07)!important;border-left-color:#6366f1!important}'
     '.tn-mem{display:block;margin:-.2rem 0 .8rem;padding:.5rem .75rem;border-radius:10px;'
     'background:rgba(168,85,247,.10);border-left:3px solid #a855f7;font-weight:600}'
     '.tn-doc li.tn-memli{list-style:none;margin-left:-1.25rem;padding:.5rem .75rem;border-radius:10px;'
@@ -237,6 +239,7 @@ NOTES_CSS = (
     '</style>')
 
 _EX_SPLIT = re.compile(r"\s*⚡\s*")
+_KIND = re.compile(r"^(shortcut|quick route|where|trick)\s*:\s*", re.I)
 _PQ = re.compile(r"^\(?((?:JAMB|UTME|WAEC|NECO|SSCE|GCE|PUTME|Post-UTME)[^):]{0,24})\)?\s*[:·-]\s*", re.I)
 
 
@@ -340,9 +343,16 @@ def _item(text, calc=False):
         else show(head) if head else ''
     for x in exs:
         m = _PQ.match(x)
+        k = _KIND.match(x)
         if m:
             tag = '<span class="tn-ex-t pq">%s</span>' % escape(m.group(1).strip())
             x = x[m.end():]
+        elif k:                             # formula sheets: "⚡ Shortcut: ..." / "⚡ Where: ..."
+            word = k.group(1).lower()
+            kind = 'wh' if word == 'where' else 'sc'
+            out += '<span class="tn-ex %s"><span class="tn-ex-t %s">%s</span>%s</span>' % (
+                kind, kind, escape(k.group(1).capitalize()), _inline(x[k.end():]))   # one sentence, not steps
+            continue
         else:
             tag = '<span class="tn-ex-t">Example</span>'
         out += '<span class="tn-ex">%s%s</span>' % (tag, _lines(x))
