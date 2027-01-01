@@ -296,6 +296,8 @@ from utils.sheet_data import chemistry as _chem    # noqa: E402
 SHEETS['chemistry'] = _chem.BODY
 from utils.sheet_data import further_mathematics as _fm    # noqa: E402
 SHEETS['further mathematics'] = _fm.BODY
+from utils.sheet_data import economics as _econ    # noqa: E402
+SHEETS['economics'] = _econ.BODY
 
 
 def _ready(subject):
