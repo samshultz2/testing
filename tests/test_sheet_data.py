@@ -9,7 +9,8 @@ from utils import topic_notes as tn
 
 DONE = {'mathematics': 'mathematics', 'physics': 'physics', 'chemistry': 'chemistry',
         'further mathematics': 'further_mathematics', 'economics': 'economics',
-        'accounting': 'accounting', 'geography': 'geography'}          # sheet key -> ready_notes module (its PLAN = syllabus topics)
+        'accounting': 'accounting', 'geography': 'geography',
+        'biology': 'biology'}          # sheet key -> ready_notes module (its PLAN = syllabus topics)
 
 
 @pytest.mark.parametrize('key,mod', sorted(DONE.items()))
