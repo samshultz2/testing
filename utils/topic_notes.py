@@ -159,9 +159,8 @@ def _inline(text):
 def render_checked(body, subject_id, topic, qs=None):
     """``render`` with a quick check (real past questions) after each lesson
     section; the memory tricks are left as they are."""
-    from utils import quick_check
     a, b = split(body)
-    lesson = quick_check.add(_render(a), subject_id, topic, qs)
+    lesson = _checked(_render(a), subject_id, topic, qs)
     if not b:
         return Markup(lesson)
     return Markup('%s\n%s\n<h3 class="tn-tricks-h">🧠 %s</h3>\n%s' % (lesson, TRICKS_HTML, TRICKS_TITLE, _render(b)))
@@ -169,9 +168,20 @@ def render_checked(body, subject_id, topic, qs=None):
 
 def render_parts_checked(body, subject_id, topic, qs=None):
     """``render_parts`` with the quick checks in the lesson part."""
-    from utils import quick_check
     a, b = split(body)
-    return Markup(quick_check.add(_render(a), subject_id, topic, qs)), _render(b)
+    return Markup(_checked(_render(a), subject_id, topic, qs)), _render(b)
+
+
+def _checked(html, subject_id, topic, qs=None):
+    """Lesson HTML with 'asked N times' tags on its most-tested lines, then a
+    quick check after each section (both from the topic's past questions)."""
+    from utils import asked_tags, quick_check
+    if qs is None:
+        try:
+            qs = topic_questions(subject_id, topic, limit=400)
+        except Exception:
+            qs = []
+    return quick_check.add(asked_tags.add(html, qs), subject_id, topic, qs)
 
 
 def render(body):

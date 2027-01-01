@@ -61,3 +61,22 @@ def test_app_copy_of_quick_check_script_is_up_to_date():
     from pathlib import Path
     assert 'QUICK_CHECK_JS' in Path('mobile/src/screens/StudyMoreScreens.tsx').read_text()
     assert 'js/quick_check.js' in Path('templates/mock_jamb/study_topic_notes.html').read_text()
+
+
+def test_asked_tags_on_the_lines_past_papers_test_most():
+    qs = QS + [q(7, 'Which pigment traps the light energy used by green plants?', 'Chlorophyll', 'Carotene', 'Xanthophyll', 'Anthocyanin')]
+    qs[0].repeat_count = 2                                            # set twice in the same form
+    html = str(tn.render_checked(BODY, 1, 'Plants', qs=qs))
+    lesson = html.split('<!--tn-tricks-->')[0]
+    i = lesson.index('🔥 JAMB asked this 3 times')
+    assert 'chlorophyll traps the light' in lesson[i:i + 400]         # the tag is on the chlorophyll line
+    assert lesson.count('tn-asked"') + lesson.count('tn-asked hot"') == 1   # one question alone is not a tag
+    assert 'title="Years: 2020, 2022"' in lesson
+
+
+def test_not_all_jamb_says_past_papers():
+    from utils import asked_tags
+    qs = [q(1, 'Which pigment traps light energy?', 'Chlorophyll', 'b', 'c', 'd'), q(2, 'Light energy is trapped by which pigment', 'Chlorophyll', 'b', 'c', 'd')]
+    qs[1].exam_body = 'WAEC'
+    html = asked_tags.add(str(tn.render(BODY)), qs)
+    assert 'Asked 2 times in past papers' in html
