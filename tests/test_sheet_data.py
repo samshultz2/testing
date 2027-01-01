@@ -7,7 +7,8 @@ import pytest
 from utils import fact_sheets as fs
 from utils import topic_notes as tn
 
-DONE = {'mathematics': 'mathematics', 'physics': 'physics', 'chemistry': 'chemistry'}          # sheet key -> ready_notes module (its PLAN = syllabus topics)
+DONE = {'mathematics': 'mathematics', 'physics': 'physics', 'chemistry': 'chemistry',
+        'further mathematics': 'further_mathematics'}          # sheet key -> ready_notes module (its PLAN = syllabus topics)
 
 
 @pytest.mark.parametrize('key,mod', sorted(DONE.items()))
@@ -27,3 +28,9 @@ def test_every_topic_has_a_section(key, mod):
 def test_shortcut_cards_stay_one_sentence():
     h = str(tn.render('- **A:** x ⚡ Where: a = 1; b = 2 ⚡ Shortcut: do this; then that'))
     assert 'tn-ex sc' in h and 'tn-ex wh' in h and 'class="tn-ln"' not in h
+
+
+def test_further_maths_subject_gets_its_sheet():
+    from types import SimpleNamespace as NS
+    assert 'Binomial Theorem' in fs.ready_body(NS(name='Further Mathematics'))
+    assert 'Binomial Theorem' not in fs.ready_body(NS(name='Mathematics'))
