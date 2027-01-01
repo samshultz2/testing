@@ -6818,7 +6818,7 @@ def study_topic_notes(subject_id):
             except Exception:
                 db.session.rollback()
         plan_n = request.args.get('plan', type=int)
-        lesson, tricks = tn.render_parts(note.body) if note else (None, None)
+        lesson, tricks = tn.render_parts_checked(note.body, subject_id, topic) if note else (None, None)
         from utils import ready_notes as _rn
         fast = _rn.shortcuts_for(subject, topic)
         shortcuts = tn.render(fast) if fast else None

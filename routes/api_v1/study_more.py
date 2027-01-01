@@ -526,7 +526,7 @@ def study_topic_notes(subject_id):
     fast = rn.shortcuts_for(subject, topic)                   # their own "Shortcuts" tab in the app
     from utils import note_places as np_
     from utils import study_work
-    return jsonify(subject=subject.name, topic=topic, lesson=str(tn.render(note.body)) if note else '',
+    return jsonify(subject=subject.name, topic=topic, lesson=str(tn.render_checked(note.body, subject_id, topic)) if note else '',
                    place=np_.get(g.api_student, subject_id, topic),
                    shortcuts=str(tn.render(fast)) if fast else '',
                    facts=plain(items), total=len(tn.topic_questions(subject_id, topic)), steps=steps,

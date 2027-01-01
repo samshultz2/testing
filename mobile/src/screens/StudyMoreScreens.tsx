@@ -18,6 +18,7 @@ import WebDoc, { WebDocHandle } from '../components/WebDoc';
 import { NOVEL_MARKS_JS } from '../components/novelMarksJs';
 import { notePlaceJs } from '../components/notePlaceJs';
 import { NOTE_SELECT_JS } from '../components/noteSelectJs';
+import { QUICK_CHECK_JS } from '../components/quickCheckJs';
 import { flushMarks, marksWithPending, removeMark, saveMark } from '../offline/novelMarks';
 import { useLoad } from '../useLoad';
 import { useSavedFn, useSavedLoad } from '../useSaved';
@@ -755,7 +756,8 @@ export function TopicNotesScreen({ route, navigation }: any) {
       ) : null}
       <WebDoc key={`${cur}-${top}`} base={baseUrl} onMessage={onPlace} selectable
         body={(data.ai_explain && cur !== 'past' ? `<div style="-webkit-user-select:text;user-select:text">${h}</div>` : h)
-          + notePlaceJs(cur === 'notes' ? 'lesson' : cur, place.current) + (data.ai_explain && cur !== 'past' ? NOTE_SELECT_JS : '')} />
+          + notePlaceJs(cur === 'notes' ? 'lesson' : cur, place.current) + (data.ai_explain && cur !== 'past' ? NOTE_SELECT_JS : '')
+          + (cur === 'notes' ? QUICK_CHECK_JS : '')} />
       {data.ai_explain && !sel && cur !== 'past' ? (
         <Text style={{ marginHorizontal: 12, marginTop: 6, color: C.faint, fontSize: 12.5 }}>✨ Press and hold a line to highlight it, or tap a formula, then tap “Explain this”.</Text>
       ) : null}

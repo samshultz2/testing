@@ -66,7 +66,7 @@ def _subject_meta(subject_id, base):
     topics = tn.topic_counts(subject_id)
     notes = tn.notes_by_topic(subject_id)
     from utils import fact_sheets
-    lessons = {t: str(tn.render(n.body)) for t, n in notes.items() if n.status == 'published' and n.body}
+    lessons = {t: str(tn.render_checked(n.body, n.subject_id, t)) for t, n in notes.items() if n.status == 'published' and n.body}
     sheet = fact_sheets.sheet_html(subject_id)
     if sheet:
         lessons[fact_sheets.OFFLINE_KEY] = sheet          # the formula sheet rides along with the lessons

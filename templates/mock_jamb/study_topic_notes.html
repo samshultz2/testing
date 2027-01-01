@@ -207,6 +207,7 @@ mjx-container[display="true"]{max-width:100%;overflow-x:auto;overflow-y:hidden}
 
 {% if ai_explain %}
 <script src="{{ url_for('static', filename='js/note_select.js') }}" nonce="{{ csp_nonce }}"></script>
+<script src="{{ url_for('static', filename='js/quick_check.js') }}" nonce="{{ csp_nonce }}"></script>
 <button type="button" class="tn-xbtn" id="tnX" hidden><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i> Explain this</button>
 <div class="tn-xwrap" id="tnXWrap" hidden><div class="tn-xbox" role="dialog" aria-modal="true" aria-labelledby="tnXTitle">
   <div class="hd"><b id="tnXTitle">✨ Explained</b><button type="button" id="tnXClose" aria-label="Close">&times;</button></div>
