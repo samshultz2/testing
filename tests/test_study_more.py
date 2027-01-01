@@ -51,7 +51,8 @@ def four(app):
         sess['_csrf_token'] = 'tok'
     yield c, sids, stid
     with app.app_context():
-        for M in (StudyAnswer, StudyDaily, StudyNote, QuestionReport, StudyAssignmentResult):
+        from models import SavedNoteExplanation
+        for M in (StudyAnswer, StudyDaily, StudyNote, QuestionReport, StudyAssignmentResult, SavedNoteExplanation):
             M.query.filter_by(student_id=stid).delete()
         for a in StudyAssignment.query.filter(StudyAssignment.subject_id.in_(sids)).all():
             StudyAssignmentResult.query.filter_by(assignment_id=a.id).delete()

@@ -676,7 +676,8 @@ export function TopicNotesScreen({ route, navigation }: any) {
     setXp({ text: p.text });
     try {
       const r = await api.post(`/study/subjects/${subjectId}/notes/explain`, { topic, text: p.text, context: p.context });
-      setXp({ text: p.text, html: r.status === 'ok' ? r.html : undefined, msg: r.status === 'ok' ? undefined : r.message });
+      setXp({ text: p.text, html: r.status === 'ok' ? r.html + (r.saved ? '<p style="color:#4f46e5;font-weight:700">💡 Kept in your notes, under this line.</p>' : '') : undefined,
+        msg: r.status === 'ok' ? undefined : r.message });
     } catch (e: any) { setXp({ text: p.text, msg: e?.code === 'offline' ? 'You are offline. Explanations need the internet.' : (e?.message || 'Could not explain that.') }); }
   };
   if (data && place.current === undefined) {
@@ -691,6 +692,7 @@ export function TopicNotesScreen({ route, navigation }: any) {
     return () => clearTimeout(id);
   }, [resumed]);
   const onPlace = (m: any) => {
+    if (m?.type === 'unsave' && m.id) { api.post(`/study/subjects/${subjectId}/notes/unsave`, { id: Number(m.id) }).catch(() => {}); return; }
     if (m?.type === 'sel') { setSel(m.text && m.text.length >= 3 ? { text: String(m.text).slice(0, 1200), context: String(m.context || '').slice(0, 1500) } : null); return; }
     if (m?.type !== 'place') return;
     place.current = { ...m, tab: m.tab };

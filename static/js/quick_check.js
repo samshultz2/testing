@@ -1,4 +1,5 @@
 /* Quick check under each notes section (utils/quick_check.py): tap an option,
+   (also the ✕ that removes a saved "Explain this" answer, utils/note_saved.py)
    it turns green or red, the right answer and its explanation show, and the
    card shows "2 of 3 right" when all are done. Source for
    mobile/src/components/quickCheckJs.ts too: after changing this file run
@@ -7,6 +8,19 @@
   if (window.__qcOn) return;
   window.__qcOn = true;
   document.addEventListener('click', function (e) {
+    // ✕ on a saved "Explain this" answer: remove it from their notes
+    var x = e.target && e.target.closest ? e.target.closest('[data-unsave]') : null;
+    if (x) {
+      e.preventDefault();
+      var id = Number(x.getAttribute('data-unsave')), box = x.closest('.tn-saved');
+      if (window.ReactNativeWebView) window.ReactNativeWebView.postMessage(JSON.stringify({type: 'unsave', id: id}));
+      else if (window.__unsaveUrl) {
+        try { fetch(window.__unsaveUrl, {method: 'POST', credentials: 'same-origin', headers: {'Content-Type': 'application/json',
+          'X-CSRFToken': (document.querySelector('meta[name=csrf-token]') || {}).content}, body: JSON.stringify({id: id})}); } catch (er) {}
+      }
+      if (box) box.remove();
+      return;
+    }
     var b = e.target && e.target.closest ? e.target.closest('.tn-qo') : null;
     if (!b) return;
     var q = b.closest('.tn-qq');

@@ -64,3 +64,60 @@ def test_links_under_wrong_answers():
         assert 'q=r.id' in Path('templates/mock_jamb/' + t).read_text()
     assert "type === 'notes'" in Path('mobile/src/screens/PaperScreens.tsx').read_text()
     assert "q: q.id" in Path('mobile/src/screens/PracticeScreen.tsx').read_text()
+
+
+def test_explain_answers_are_kept_under_their_line(app, four):
+    from models import db, TopicNote, NoteExplanation, SavedNoteExplanation, Student
+    from utils import note_saved
+    client, sids, stid = four
+    topic = 'Plants ' + uuid.uuid4().hex[:4]
+    with app.app_context():
+        db.session.add(TopicNote(subject_id=sids[3], topic=topic, status='published', source='staff', body=BODY))
+        e = NoteExplanation(subject_id=sids[3], topic=topic, key=uuid.uuid4().hex[:40],
+                            text='Oxygen is given off as a by-product.', body='Plants release the oxygen from water.')
+        lost = NoteExplanation(subject_id=sids[3], topic=topic, key=uuid.uuid4().hex[:40],
+                               text='a line the note no longer has at all', body='Still kept.')
+        db.session.add_all([e, lost]); db.session.commit()
+        st = db.session.get(Student, stid)
+        a = note_saved.save(st, e.id, sids[3], topic)
+        assert a and note_saved.save(st, e.id, sids[3], topic) == a          # once only
+        note_saved.save(st, lost.id, sids[3], topic)
+    r0 = client.get('/exam/mock-jamb/study/%d/notes?topic=%s' % (sids[3], topic))
+    page = r0.data.decode()
+    assert 'Oxygen is given off' in page, (r0.status_code, r0.headers.get('Location'), page[:300])
+    at = page.index('Oxygen is given off')
+    box = page.index('data-saved="%d"' % a)
+    assert at < box < page.index('Respiration', at), 'shown under its own line'
+    assert 'Plants release the oxygen' in page and '💡 Your explanations' in page and 'Still kept.' in page
+    assert 'study_note_unsave' not in page and '/notes/unsave' in page
+    r = client.post('/exam/mock-jamb/study/%d/notes/unsave' % sids[3], json={'id': a}, headers={'X-CSRFToken': 'tok'})
+    assert r.get_json()['ok']
+    with app.app_context():
+        assert SavedNoteExplanation.query.filter_by(id=a).first() is None
+        SavedNoteExplanation.query.filter_by(student_id=stid).delete()
+        NoteExplanation.query.filter(NoteExplanation.topic == topic).delete()
+        db.session.commit()
+
+
+def test_explain_saves_for_the_student(app, four):
+    from models import db, TopicNote, SavedNoteExplanation, Subject, Student, NoteExplanation
+    from utils import note_explain as ne, note_saved
+    client, sids, stid = four
+    topic = 'Plants ' + uuid.uuid4().hex[:4]
+    with app.app_context():
+        db.session.add(TopicNote(subject_id=sids[3], topic=topic, status='published', source='staff', body=BODY))
+        db.session.commit()
+        import utils.study_work as sw
+        old = sw.ai_on
+        sw.ai_on = lambda: True
+        try:
+            r = ne.explain(db.session.get(Student, stid), db.session.get(Subject, sids[3]), topic,
+                           'Oxygen is given off as a by-product.', ask_fn=lambda *a: 'Because water is split.')
+        finally:
+            sw.ai_on = old
+        assert r['status'] == 'ok' and r['id']
+        sid = note_saved.save(db.session.get(Student, stid), r['id'], sids[3], topic)
+        assert db.session.get(SavedNoteExplanation, sid).topic == topic
+        SavedNoteExplanation.query.filter_by(student_id=stid).delete()
+        NoteExplanation.query.filter(NoteExplanation.topic == topic).delete()
+        db.session.commit()

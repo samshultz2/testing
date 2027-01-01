@@ -540,6 +540,9 @@ def study_topic_notes(subject_id):
     lesson, jump = (tn.render_checked(note.body, subject_id, topic) if note else ''), False
     if lesson and jq is not None:
         lesson, jump = nj.mark(lesson, jq)
+    if lesson:                                       # their own "Explain this" answers, under their lines
+        from utils import note_saved as ns
+        lesson = ns.add(lesson, ns.for_topic(g.api_student, subject_id, topic))
     return jsonify(subject=subject.name, topic=topic, lesson=str(lesson), jump=jump,
                    place=None if jump else np_.get(g.api_student, subject_id, topic),
                    shortcuts=str(tn.render(fast)) if fast else '',
@@ -561,7 +564,19 @@ def study_note_explain(subject_id):
         return api_error('Not found.', 404, 'none')
     d = body()
     r = ne.explain(g.api_student, subject, str(d.get('topic') or ''), str(d.get('text') or ''), str(d.get('context') or ''))
+    if r['status'] == 'ok':                      # kept in their notes, under this line
+        from utils import note_saved as ns
+        r['saved'] = ns.save(g.api_student, r.pop('id', None), subject_id, ne._norm(str(d.get('topic') or ''))[:200])
+    r.pop('id', None)
     return jsonify(ok=r['status'] == 'ok', **r)
+
+
+@api_v1_bp.route('/study/subjects/<int:subject_id>/notes/unsave', methods=['POST'])
+@student_required
+def study_note_unsave(subject_id):
+    """Remove an 'Explain this' answer from the student's notes."""
+    from utils import note_saved as ns
+    return jsonify(ok=ns.remove(g.api_student, body().get('id')))
 
 
 @api_v1_bp.route('/study/subjects/<int:subject_id>/notes/place', methods=['POST'])

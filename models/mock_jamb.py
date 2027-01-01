@@ -1135,6 +1135,22 @@ class NoteExplanation(db.Model):
     created_at = db.Column(db.DateTime, default=datetime.now, index=True)
 
 
+class SavedNoteExplanation(db.Model):
+    """An "Explain this" answer a student keeps in their notes: shown under the
+    line they asked about (utils/note_saved.py). Points at the shared
+    explanation; one row per student and explanation."""
+    __tablename__ = 'saved_note_explanations'
+    __table_args__ = (db.UniqueConstraint('student_id', 'explanation_id', name='unique_saved_note_explanation'),
+                      db.Index('ix_saved_note_explanations_topic', 'student_id', 'subject_id', 'topic'))
+
+    id = db.Column(db.Integer, primary_key=True)
+    student_id = db.Column(db.Integer, db.ForeignKey('students.id', ondelete='CASCADE'), nullable=False)
+    subject_id = db.Column(db.Integer, nullable=False)
+    topic = db.Column(db.String(200), nullable=False)
+    explanation_id = db.Column(db.Integer, db.ForeignKey('note_explanations.id', ondelete='CASCADE'), nullable=False)
+    created_at = db.Column(db.DateTime, default=datetime.now)
+
+
 class MockJAMBSyllabus(db.Model):
     """A subject's imported JAMB syllabus (one canonical row per subject).
 

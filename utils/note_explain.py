@@ -160,7 +160,7 @@ def explain(student, subject, topic, text, context='', ask_fn=None):
     if row is not None:
         row.uses = (row.uses or 0) + 1
         db.session.commit()
-        return {'status': 'ok', 'html': str(tn.render(row.body)), 'body': row.body, 'cached': True}
+        return {'status': 'ok', 'html': str(tn.render(row.body)), 'body': row.body, 'cached': True, 'id': row.id}
     words = note_words(subject, topic)
     if not from_notes(text, words):
         return _msg('notfound')
@@ -180,9 +180,12 @@ def explain(student, subject, topic, text, context='', ask_fn=None):
     db.session.add(row)
     try:
         db.session.commit()
+        rid = row.id
     except Exception:                       # someone asked the same line at the same moment
         db.session.rollback()
-    return {'status': 'ok', 'html': str(tn.render(body)), 'body': body, 'cached': False}
+        other = NoteExplanation.query.filter_by(key=key).first()
+        rid = other.id if other is not None else None
+    return {'status': 'ok', 'html': str(tn.render(body)), 'body': body, 'cached': False, 'id': rid}
 
 
 def _msg(status):

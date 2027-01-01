@@ -67,6 +67,17 @@ def _subject_meta(subject_id, base):
     notes = tn.notes_by_topic(subject_id)
     from utils import fact_sheets
     lessons = {t: str(tn.render_checked(n.body, n.subject_id, t)) for t, n in notes.items() if n.status == 'published' and n.body}
+    try:                                                   # their own "Explain this" answers ride along too
+        from flask import g
+        from utils import note_saved as ns
+        st = getattr(g, 'api_student', None)
+        if st is not None:
+            for t in list(lessons):
+                saved = ns.for_topic(st, subject_id, t)
+                if saved:
+                    lessons[t] = str(ns.add(lessons[t], saved))
+    except Exception:
+        pass
     sheet = fact_sheets.sheet_html(subject_id)
     if sheet:
         lessons[fact_sheets.OFFLINE_KEY] = sheet          # the formula sheet rides along with the lessons

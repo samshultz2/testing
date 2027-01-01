@@ -6833,6 +6833,9 @@ def study_topic_notes(subject_id):
         jump = False
         if lesson and jq is not None:
             lesson, jump = _nj.mark(lesson, jq)
+        if lesson:                                   # their own "Explain this" answers, under their lines
+            from utils import note_saved as _ns
+            lesson = _ns.add(lesson, _ns.for_topic(student, subject_id, topic))
         from utils import ready_notes as _rn
         fast = _rn.shortcuts_for(subject, topic)
         shortcuts = tn.render(fast) if fast else None
@@ -6866,7 +6869,25 @@ def study_note_explain(subject_id):
             return jsonify(ok=False, status='off', message='Not one of your subjects.'), 403
         d = request.get_json(silent=True) or {}
         r = ne.explain(student, subject, str(d.get('topic') or ''), str(d.get('text') or ''), str(d.get('context') or ''))
+        if r['status'] == 'ok':                  # kept in their notes, under this line
+            from utils import note_saved as _ns
+            r['saved'] = _ns.save(student, r.pop('id', None), subject_id, ne._norm(str(d.get('topic') or ''))[:200])
+        r.pop('id', None)
         return jsonify(ok=r['status'] == 'ok', **r)
+    return _inner()
+
+
+@mock_jamb_portal_bp.route('/study/<int:subject_id>/notes/unsave', methods=['POST'])
+def study_note_unsave(subject_id):
+    """Remove an 'Explain this' answer from the student's notes."""
+    from routes.cbt import cbt_login_required
+
+    @cbt_login_required
+    @csrf_protect
+    def _inner():
+        from utils import note_saved as _ns
+        d = request.get_json(silent=True) or {}
+        return jsonify(ok=_ns.remove(_study_student(), d.get('id')))
     return _inner()
 
 
